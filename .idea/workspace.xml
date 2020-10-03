@@ -11,7 +11,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Carthography view">
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/Cartography.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/identity/Login.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/Cartography.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +39,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/carthography" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/identity" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="npm" />
@@ -42,6 +48,7 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/carthography" />
       <recent name="$PROJECT_DIR$" />
     </key>
@@ -77,7 +84,14 @@
       <option name="project" value="LOCAL" />
       <updated>1601742537959</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Carthography view">
+      <created>1601744998458</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1601744998458</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -100,6 +114,10 @@
     <option name="LAST_COMMIT_MESSAGE" value="Carthography view" />
   </component>
   <component name="WindowStateProjectService">
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601746411603" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1601676429081">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -108,10 +126,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601380353651" />
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601742401172">
+    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601746934817">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601742401172" />
+    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601746934817" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601676454101">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>

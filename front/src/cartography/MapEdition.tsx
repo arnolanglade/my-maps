@@ -14,7 +14,7 @@ import {
     ListItem,
     ListItemText
 } from '@material-ui/core';
-import {makeStyles, useTheme} from '@material-ui/core/styles';
+import {makeStyles} from '@material-ui/core/styles';
 
 const sidebarWidth = 500;
 
@@ -56,7 +56,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const Cartography: React.FC = () => {
+const MapEdition: React.FC = () => {
     const classes = useStyles();
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
 
@@ -141,5 +141,5 @@ const Cartography: React.FC = () => {
     );
 }
 
-export default Cartography;
+export default MapEdition;
 

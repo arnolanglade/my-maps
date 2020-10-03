@@ -1,143 +1,25 @@
-import React, {useState} from 'react';
-import logo from './logo.svg';
-import AccountCircleIcon from '@material-ui/icons/AccountCircle';
-import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
-import ExitToAppIcon from '@material-ui/icons/ExitToApp';
-import MapIcon from '@material-ui/icons/Map';
-import {
-    Button,
-    IconButton,
-    Popover,
-    Typography,
-    Divider,
-    Drawer,
-    List,
-    ListItem,
-    ListItemText
-} from '@material-ui/core';
-import {makeStyles, useTheme} from '@material-ui/core/styles';
-
-const sidebarWidth = 500;
-
-const useStyles = makeStyles((theme) => ({
-    profilePopover: {
-        padding: theme.spacing(2),
-        width: 250,
-        height: 140,
-        textAlign: 'center'
-    },
-    profilePopoverLogoutButton: {
-        top: 30,
-        width: 250,
-        textAlign: 'center'
-    },
-    openProfileButton: {
-        position: 'absolute',
-        top: 10,
-        right: 10
-    },
-    sidebar: {
-        width: sidebarWidth,
-        flexShrink: 0,
-    },
-    sidebarTitle: {
-        padding: theme.spacing(2),
-        margin: 0
-    },
-    sidebarPaper: {
-        width: sidebarWidth,
-    },
-    sidebarHeader: {
-        display: 'flex',
-        alignItems: 'center',
-        padding: theme.spacing(0, 1),
-        // necessary for content to be below app bar
-        ...theme.mixins.toolbar,
-        justifyContent: 'flex-end',
-    },
-}));
+import React from 'react';
+import {Router, Switch, Route, Redirect} from 'react-router-dom';
+import {createBrowserHistory} from 'history';
+import MapEdition from './cartography/MapEdition';
+import CreateAccount from './identity/CreateAccount';
+import Login from './identity/Login';
+import ResetPassword from './identity/ResetPassword';
 
 function App() {
-    const classes = useStyles();
-    const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
-
-    const [profilePopoverAnchor, setProfilePopoverAnchor] = React.useState<HTMLButtonElement|null>(null);
-    const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
-    const profilePopoverId = isProfilePopoverOpen ? 'simple-popover' : undefined;
-
-    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-
-        toggleSidebarState(open);
-    };
+    const history = createBrowserHistory();
 
     return (
         <div className="App">
-            <Drawer variant="persistent" anchor={'left'}
-                    open={isSidebarOpen}
-                    className={classes.sidebar}
-                    classes={{
-                        paper: classes.sidebarPaper,
-                    }}
-                    onClose={onCloseSidebar(false)}>
-                <div className={classes.sidebarHeader}>
-                    <IconButton onClick={() => toggleSidebarState(false)}>
-                        <ChevronLeftIcon/>
-                    </IconButton>
-                </div>
-                <Divider/>
-                <h2 className={classes.sidebarTitle}>
-                    <MapIcon/> Your Maps
-                </h2>
-                <List>
-                    {['Voyage au Portugal', 'Bons plans sur Nantes', 'Spots Skate Bordeaux', 'Spot Landes'].map((text, index) => (
-                        <ListItem button key={text}>
-                            <ListItemText primary={text}/>
-                        </ListItem>
-                    ))}
-                </List>
-            </Drawer>
-
-            <div>
-                <IconButton className={classes.openProfileButton} onClick={(event) => setProfilePopoverAnchor(event.currentTarget)}>
-                    <AccountCircleIcon fontSize={"large"} color={"primary"} />
-                </IconButton>
-
-                <Popover
-                    id={profilePopoverId}
-                    open={isProfilePopoverOpen}
-                    anchorEl={profilePopoverAnchor}
-                    onClose={() => setProfilePopoverAnchor(null)}
-                    anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'center',
-                    }}
-                    transformOrigin={{
-                        vertical: 'top',
-                        horizontal: 'center',
-                    }}
-                >
-                    <div className={classes.profilePopover}>
-                        <AccountCircleIcon fontSize={"large"} color={"primary"} />
-                        <Typography variant={"h5"}>arn0</Typography>
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            fullWidth={true}
-                            className={classes.profilePopoverLogoutButton}
-                            startIcon={<ExitToAppIcon />}
-                        >
-                            Logout
-                        </Button>
-                    </div>
-                </Popover>
-
-                <Button onClick={() => toggleSidebarState(true)}>
-                    Open side bar
-                </Button>
-            </div>
+            <Router history={history}>
+                <Switch>
+                    <Route exact path="/maps" component={MapEdition}/>
+                    <Route exact path="/login" component={Login}/>
+                    <Route exact path="/accounts/create" component={CreateAccount}/>
+                    <Route exact path="/accounts/reset-password" component={ResetPassword}/>
+                    <Route exact path="/" render={() => <Redirect to="/maps" />}/>
+                </Switch>
+            </Router>
         </div>
     );
 }
