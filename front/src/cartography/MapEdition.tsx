@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import { useIntl } from 'react-intl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -58,6 +59,8 @@ const useStyles = makeStyles((theme) => ({
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
+    const { formatMessage } = useIntl();
+
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
 
     const [profilePopoverAnchor, setProfilePopoverAnchor] = React.useState<HTMLButtonElement|null>(null);
@@ -88,7 +91,7 @@ const MapEdition: React.FC = () => {
                 </div>
                 <Divider/>
                 <h2 className={classes.sidebarTitle}>
-                    <MapIcon/> Your Maps
+                    <MapIcon/> {formatMessage({ id: 'cartography.maps.title' })}
                 </h2>
                 <List>
                     {['Voyage au Portugal', 'Bons plans sur Nantes', 'Spots Skate Bordeaux', 'Spot Landes'].map((text, index) => (
@@ -128,7 +131,7 @@ const MapEdition: React.FC = () => {
                             className={classes.profilePopoverLogoutButton}
                             startIcon={<ExitToAppIcon />}
                         >
-                            Logout
+                            {formatMessage({ id: 'cartography.logout' })}
                         </Button>
                     </div>
                 </Popover>

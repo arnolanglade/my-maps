@@ -1,6 +1,7 @@
 import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import {createBrowserHistory} from 'history';
+import Test from './application/internationalization';
 import MapEdition from './cartography/MapEdition';
 import CreateAccount from './identity/CreateAccount';
 import Login from './identity/Login';
@@ -10,17 +11,17 @@ function App() {
     const history = createBrowserHistory();
 
     return (
-        <div className="App">
+        <Test>
             <Router history={history}>
                 <Switch>
                     <Route exact path="/maps" component={MapEdition}/>
                     <Route exact path="/login" component={Login}/>
                     <Route exact path="/accounts/create" component={CreateAccount}/>
                     <Route exact path="/accounts/reset-password" component={ResetPassword}/>
-                    <Route exact path="/" render={() => <Redirect to="/maps" />}/>
+                    <Route exact path="/" render={() => <Redirect to="/maps"/>}/>
                 </Switch>
             </Router>
-        </div>
+        </Test>
     );
 }
 
