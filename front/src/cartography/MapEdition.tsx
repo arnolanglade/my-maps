@@ -131,7 +131,7 @@ const MapEdition: React.FC = () => {
                             className={classes.profilePopoverLogoutButton}
                             startIcon={<ExitToAppIcon />}
                         >
-                            {formatMessage({ id: 'cartography.logout' })}
+                            {formatMessage({ id: 'logout' })}
                         </Button>
                     </div>
                 </Popover>

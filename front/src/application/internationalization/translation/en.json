@@ -1,4 +1,9 @@
 {
-  "cartography.logout": "logout",
+  "login": "Login",
+  "logout": "Logout",
+  "password": "Password",
+  "email": "Email Address",
+  "identity.resetPassword": "Forgot password?",
+  "identity.createAccount": "Don't have an account? Sign Up",
   "cartography.maps.title": "Your maps"
 }
