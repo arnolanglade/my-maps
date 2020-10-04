@@ -23,7 +23,7 @@ const useStyles = makeStyles((theme) => ({
     profilePopover: {
         padding: theme.spacing(2),
         width: 250,
-        height: 140,
+        height: 156,
         textAlign: 'center'
     },
     profilePopoverLogoutButton: {
@@ -124,6 +124,7 @@ const MapEdition: React.FC = () => {
                     <div className={classes.profilePopover}>
                         <AccountCircleIcon fontSize={"large"} color={"primary"} />
                         <Typography variant={"h5"}>arn0</Typography>
+                        arnaud.langlade@gmail.com
                         <Button
                             variant="contained"
                             color="primary"
