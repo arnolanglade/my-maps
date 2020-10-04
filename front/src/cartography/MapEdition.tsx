@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {useIntl} from 'react-intl';
+import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -41,7 +42,14 @@ const useStyles = makeStyles((theme) => ({
     openProfileButton: {
         position: 'absolute',
         top: 10,
-        right: 10
+        right: 10,
+        zIndex: 1000
+    },
+    openSidebarButton: {
+        position: 'absolute',
+        top: 10,
+        left: 10,
+        zIndex: 1000
     },
     sidebar: {
         width: sidebarWidth,
@@ -68,6 +76,10 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
+    mapContainer: {
+        width: '100%',
+        height: '100vh'
+    }
 }));
 
 const MapEdition: React.FC = () => {
@@ -81,6 +93,12 @@ const MapEdition: React.FC = () => {
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
     const profilePopoverId = isProfilePopoverOpen ? 'simple-popover' : undefined;
 
+    const [viewport, setViewport] = useState({
+        latitude: 37.7577,
+        longitude: -122.4376,
+        zoom: 8
+    });
+
     const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
@@ -90,7 +108,7 @@ const MapEdition: React.FC = () => {
     };
 
     return (
-        <div className="App">
+        <div className={classes.mapContainer}>
             <Drawer variant="persistent" anchor={'left'}
                     open={isSidebarOpen}
                     className={classes.sidebar}
@@ -146,7 +164,7 @@ const MapEdition: React.FC = () => {
                 </Dialog>
             </Drawer>
 
-            <div>
+            <div className={classes.mapContainer}>
                 <IconButton className={classes.openProfileButton}
                             onClick={(event) => setProfilePopoverAnchor(event.currentTarget)}>
                     <AccountCircleIcon fontSize={"large"} color={"primary"}/>
@@ -183,8 +201,15 @@ const MapEdition: React.FC = () => {
                         </Link>
                     </div>
                 </Popover>
-
-                <Button onClick={() => toggleSidebarState(true)}>
+                <ReactMapGL
+                    width="100%"
+                    height="100%"
+                    {...viewport}
+                    mapStyle="mapbox://styles/mapbox/streets-v9"
+                    mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                    onViewportChange={nextViewport => setViewport(nextViewport)}
+                />
+                <Button className={classes.openSidebarButton} onClick={() => toggleSidebarState(true)}>
                     Open side bar
                 </Button>
             </div>

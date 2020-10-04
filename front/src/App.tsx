@@ -6,6 +6,7 @@ import MapEdition from './cartography/MapEdition';
 import CreateAccount from './identity/CreateAccount';
 import Login from './identity/Login';
 import ResetPassword from './identity/ResetPassword';
+import {makeStyles} from "@material-ui/core/styles";
 
 function App() {
     const history = createBrowserHistory();
