@@ -18,7 +18,7 @@ function App() {
                     <Route exact path="/login" component={Login}/>
                     <Route exact path="/accounts/create" component={CreateAccount}/>
                     <Route exact path="/accounts/reset-password" component={ResetPassword}/>
-                    <Route exact path="/" render={() => <Redirect to="/maps"/>}/>
+                    <Route exact path="/" render={() => <Redirect to="/login"/>}/>
                 </Switch>
             </Router>
         </Test>

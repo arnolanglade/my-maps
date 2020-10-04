@@ -16,6 +16,7 @@ import {
     ListItemText
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
+import {Link} from "react-router-dom";
 
 const sidebarWidth = 500;
 
@@ -125,15 +126,17 @@ const MapEdition: React.FC = () => {
                         <AccountCircleIcon fontSize={"large"} color={"primary"} />
                         <Typography variant={"h5"}>arn0</Typography>
                         arnaud.langlade@gmail.com
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            fullWidth={true}
-                            className={classes.profilePopoverLogoutButton}
-                            startIcon={<ExitToAppIcon />}
-                        >
-                            {formatMessage({ id: 'logout' })}
-                        </Button>
+                        <Link to={'/login'}>
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                fullWidth={true}
+                                className={classes.profilePopoverLogoutButton}
+                                startIcon={<ExitToAppIcon />}
+                            >
+                                {formatMessage({ id: 'logout' })}
+                            </Button>
+                        </Link>
                     </div>
                 </Popover>
 

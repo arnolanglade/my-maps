@@ -1,6 +1,6 @@
 import React from 'react';
 import {useIntl} from "react-intl";
-import { makeStyles } from '@material-ui/core/styles';
+import {makeStyles} from '@material-ui/core/styles';
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -44,19 +44,19 @@ const useStyles = makeStyles((theme) => ({
 
 const Login: React.FC = () => {
     const classes = useStyles();
-    const { formatMessage } = useIntl();
+    const {formatMessage} = useIntl();
 
     return (
         <Grid container component="main" className={classes.root}>
-            <CssBaseline />
-            <Grid item xs={false} sm={4} md={7} className={classes.image} />
+            <CssBaseline/>
+            <Grid item xs={false} sm={4} md={7} className={classes.image}/>
             <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
                 <div className={classes.paper}>
                     <Avatar className={classes.avatar}>
-                        <LockOutlinedIcon />
+                        <LockOutlinedIcon/>
                     </Avatar>
                     <Typography component="h1" variant="h5">
-                        {formatMessage({ id: 'login' })}
+                        {formatMessage({id: 'login'})}
                     </Typography>
                     <form className={classes.form} noValidate>
                         <TextField
@@ -65,7 +65,7 @@ const Login: React.FC = () => {
                             required
                             fullWidth
                             id="email"
-                            label={formatMessage({ id: 'email' })}
+                            label={formatMessage({id: 'email'})}
                             name="email"
                             autoComplete="email"
                             autoFocus
@@ -76,29 +76,31 @@ const Login: React.FC = () => {
                             required
                             fullWidth
                             name="password"
-                            label={formatMessage({ id: 'password' })}
+                            label={formatMessage({id: 'password'})}
                             type="password"
                             id="password"
                             autoComplete="current-password"
                         />
-                        <Button
-                            type="submit"
-                            fullWidth
-                            variant="contained"
-                            color="primary"
-                            className={classes.submit}
-                        >
-                            {formatMessage({ id: 'login' })}
-                        </Button>
+                        <Link to={'/maps'}>
+                            <Button
+                                type="submit"
+                                fullWidth
+                                variant="contained"
+                                color="primary"
+                                className={classes.submit}
+                            >
+                                {formatMessage({id: 'login'})}
+                            </Button>
+                        </Link>
                         <Grid container>
                             <Grid item xs>
                                 <Link to={'/accounts/reset-password'}>
-                                    {formatMessage({ id: 'identity.forgotPassword' })}
+                                    {formatMessage({id: 'identity.forgotPassword'})}
                                 </Link>
                             </Grid>
                             <Grid item>
                                 <Link to={'/accounts/create'}>
-                                    {formatMessage({ id: 'identity.noAccountYet' })}
+                                    {formatMessage({id: 'identity.noAccountYet'})}
                                 </Link>
                             </Grid>
                         </Grid>
