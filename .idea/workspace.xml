@@ -10,13 +10,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Login form">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Other identity forms">
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/Login.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/account.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -162,7 +160,14 @@
       <option name="project" value="LOCAL" />
       <updated>1601807978695</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Other identity forms">
+      <created>1601808718771</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1601808718771</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -189,7 +194,8 @@
     <MESSAGE value="Add email" />
     <MESSAGE value="Rework routing" />
     <MESSAGE value="Login form" />
-    <option name="LAST_COMMIT_MESSAGE" value="Login form" />
+    <MESSAGE value="Other identity forms" />
+    <option name="LAST_COMMIT_MESSAGE" value="Other identity forms" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
@@ -220,10 +226,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601802746370" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601749438600">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601811962696">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601749438600" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601811962696" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,4 +1,7 @@
 {
+  "create": "Create",
+  "cancel": "Cancel",
+  "name": "Name",
   "login": "Login",
   "logout": "Logout",
   "username": "Username",
@@ -10,5 +13,6 @@
   "identity.forgotPassword": "Forgot password?",
   "identity.noAccountYet": "Don't have an account? Sign Up",
   "identity.loginError": "Your e-mail or password seems to be wrong. Please, try again.",
-  "cartography.maps.title": "Your maps"
+  "cartography.maps.title": "Your maps",
+  "cartography.createNewMap": "Create new map"
 }

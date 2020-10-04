@@ -1,4 +1,7 @@
 {
+  "create": "Créer",
+  "cancel": "Annuler",
+  "name": "Nom",
   "login": "Connexion",
   "logout": "Déconnexion",
   "username": "Identifiant",
@@ -10,5 +13,6 @@
   "identity.forgotPassword": "Mot de passe perdu ?",
   "identity.noAccountYet": "Vous n'avez pas de compte ? Crées-en un",
   "identity.loginError": "Votre e-mail ou votre mot de passe semble être incorrect. Veuillez réessayer.",
-  "cartography.maps.title": "Vos Cartes"
+  "cartography.maps.title": "Vos Cartes",
+  "cartography.createNewMap": "Créer une nouvelle carte"
 }
