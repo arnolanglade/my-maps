@@ -74,8 +74,11 @@ const Login: React.FC = () => {
                     <Typography component="h1" variant="h5">
                         {formatMessage({id: 'login'})}
                     </Typography>
-                    <form className={classes.form} noValidate
-                          onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}>
+                    <form
+                        className={classes.form}
+                        noValidate
+                        onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
+                    >
                         <TextField
                             variant="outlined"
                             margin="normal"
@@ -103,12 +106,12 @@ const Login: React.FC = () => {
                             value={password}
                         />
                         <Button
-                            onClick={onSubmit}
                             type="submit"
                             fullWidth
                             variant="contained"
                             color="primary"
                             className={classes.submit}
+                            onClick={onSubmit}
                         >
                             {formatMessage({id: 'login'})}
                         </Button>

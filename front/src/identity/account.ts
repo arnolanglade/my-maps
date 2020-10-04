@@ -4,16 +4,14 @@ type Account = {
     password: string;
 }
 
-export const login = (email: string, password: string) => {
+export const login = (username: string, password: string) => {
 
 }
 
-export const createNewAccount = () => {
+export const createNewAccount = (username: string, password: string, email: string) => {
 
 }
 
-export const resetPassword = () => {
+export const resetPassword = (password: string) => {
 
 }
-
-export {}

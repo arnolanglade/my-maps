@@ -1,6 +1,8 @@
-import React from 'react';
+import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
-import { makeStyles } from '@material-ui/core/styles';
+import {makeStyles} from '@material-ui/core/styles';
+import {useHistory} from "react-router-dom";
+import {resetPassword} from "./account";
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -43,31 +45,51 @@ const useStyles = makeStyles((theme) => ({
 
 const ResetPassword: React.FC = () => {
     const classes = useStyles();
-    const { formatMessage } = useIntl();
+    const {formatMessage} = useIntl();
+    const history = useHistory();
+
+    const [password, setPassword] = useState<string>('');
+    const [passwordConfirmed, setPasswordConfirmed] = useState<string>('');
+    const [errorMessage, setErrorMessage] = useState<string>('');
+
+    const onSubmit = async () => {
+        try {
+            resetPassword(password);
+            history.push(`/login`);
+        } catch (e) {
+            setErrorMessage(formatMessage({id: 'identity.loginError'}));
+        }
+    };
 
     return (
         <Grid container component="main" className={classes.root}>
-            <CssBaseline />
-            <Grid item xs={false} sm={4} md={7} className={classes.image} />
+            <CssBaseline/>
+            <Grid item xs={false} sm={4} md={7} className={classes.image}/>
             <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
                 <div className={classes.paper}>
                     <Avatar className={classes.avatar}>
-                        <LockOutlinedIcon />
+                        <LockOutlinedIcon/>
                     </Avatar>
                     <Typography component="h1" variant="h5">
-                        {formatMessage({ id: 'identity.resetPassword' })}
+                        {formatMessage({id: 'identity.resetPassword'})}
                     </Typography>
-                    <form className={classes.form} noValidate>
+                    <form
+                        className={classes.form}
+                        noValidate
+                        onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
+                    >
                         <TextField
                             variant="outlined"
                             margin="normal"
                             required
                             fullWidth
                             name="password"
-                            label={formatMessage({ id: 'password' })}
+                            label={formatMessage({id: 'password'})}
                             type="password"
                             id="password"
                             autoComplete="current-password"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                            value={password}
                         />
                         <TextField
                             variant="outlined"
@@ -75,10 +97,12 @@ const ResetPassword: React.FC = () => {
                             required
                             fullWidth
                             name="password-confirm"
-                            label={formatMessage({ id: 'password-confirm' })}
+                            label={formatMessage({id: 'password-confirm'})}
                             type="password"
                             id="password-confirm"
                             autoComplete="current-password"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirmed(e.target.value)}
+                            value={passwordConfirmed}
                         />
                         <Button
                             type="submit"
@@ -86,8 +110,9 @@ const ResetPassword: React.FC = () => {
                             variant="contained"
                             color="primary"
                             className={classes.submit}
+                            onClick={onSubmit}
                         >
-                            {formatMessage({ id: 'identity.resetPassword' })}
+                            {formatMessage({id: 'identity.resetPassword'})}
                         </Button>
 
                     </form>

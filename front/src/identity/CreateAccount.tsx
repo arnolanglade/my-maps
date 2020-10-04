@@ -1,6 +1,8 @@
-import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
+import React, {ChangeEvent, FormEvent, useState} from 'react';
+import {makeStyles} from '@material-ui/core/styles';
 import {useIntl} from "react-intl";
+import {useHistory} from "react-router-dom";
+import {createNewAccount} from "./account";
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -43,31 +45,52 @@ const useStyles = makeStyles((theme) => ({
 
 const CreateAccount: React.FC = () => {
     const classes = useStyles();
-    const { formatMessage } = useIntl();
+    const {formatMessage} = useIntl();
+    const history = useHistory();
+
+    const [username, setUsername] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [email, setEmail] = useState<string>('');
+    const [errorMessage, setErrorMessage] = useState<string>('');
+
+    const onSubmit = async () => {
+        try {
+            createNewAccount(username, password, email);
+            history.push(`/login`);
+        } catch (e) {
+            setErrorMessage(formatMessage({id: 'identity.loginError'}));
+        }
+    };
 
     return (
         <Grid container component="main" className={classes.root}>
-            <CssBaseline />
-            <Grid item xs={false} sm={4} md={7} className={classes.image} />
+            <CssBaseline/>
+            <Grid item xs={false} sm={4} md={7} className={classes.image}/>
             <Grid item xs={12} sm={8} md={5} component={Paper} elevation={6} square>
                 <div className={classes.paper}>
                     <Avatar className={classes.avatar}>
-                        <LockOutlinedIcon />
+                        <LockOutlinedIcon/>
                     </Avatar>
                     <Typography component="h1" variant="h5">
-                        {formatMessage({ id: 'identity.createAccount' })}
+                        {formatMessage({id: 'identity.createAccount'})}
                     </Typography>
-                    <form className={classes.form} noValidate>
+                    <form
+                        className={classes.form}
+                        noValidate
+                        onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
+                    >
                         <TextField
                             variant="outlined"
                             margin="normal"
                             required
                             fullWidth
                             id="username"
-                            label={formatMessage({ id: 'username' })}
+                            label={formatMessage({id: 'username'})}
                             name="username"
                             autoComplete="username"
                             autoFocus
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
+                            value={username}
                         />
                         <TextField
                             variant="outlined"
@@ -75,10 +98,12 @@ const CreateAccount: React.FC = () => {
                             required
                             fullWidth
                             id="email"
-                            label={formatMessage({ id: 'email' })}
+                            label={formatMessage({id: 'email'})}
                             name="email"
                             autoComplete="email"
                             autoFocus
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
+                            value={email}
                         />
                         <TextField
                             variant="outlined"
@@ -86,10 +111,12 @@ const CreateAccount: React.FC = () => {
                             required
                             fullWidth
                             name="password"
-                            label={formatMessage({ id: 'password' })}
+                            label={formatMessage({id: 'password'})}
                             type="password"
                             id="password"
                             autoComplete="current-password"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                            value={password}
                         />
                         <TextField
                             variant="outlined"
@@ -97,7 +124,7 @@ const CreateAccount: React.FC = () => {
                             required
                             fullWidth
                             name="password-confirm"
-                            label={formatMessage({ id: 'password-confirm' })}
+                            label={formatMessage({id: 'password-confirm'})}
                             type="password"
                             id="password-confirm"
                             autoComplete="current-password"
@@ -108,8 +135,9 @@ const CreateAccount: React.FC = () => {
                             variant="contained"
                             color="primary"
                             className={classes.submit}
+                            onClick={onSubmit}
                         >
-                            {formatMessage({ id: 'identity.createAccount' })}
+                            {formatMessage({id: 'identity.createAccount'})}
                         </Button>
                     </form>
                 </div>
