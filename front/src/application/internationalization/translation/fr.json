@@ -9,5 +9,6 @@
   "identity.resetPassword": "Réinitialiser votre mot de passe",
   "identity.forgotPassword": "Mot de passe perdu ?",
   "identity.noAccountYet": "Vous n'avez pas de compte ? Crées-en un",
+  "identity.loginError": "Votre e-mail ou votre mot de passe semble être incorrect. Veuillez réessayer.",
   "cartography.maps.title": "Vos Cartes"
 }

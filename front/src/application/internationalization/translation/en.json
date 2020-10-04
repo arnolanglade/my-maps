@@ -9,5 +9,6 @@
   "identity.resetPassword": "Reset password",
   "identity.forgotPassword": "Forgot password?",
   "identity.noAccountYet": "Don't have an account? Sign Up",
+  "identity.loginError": "Your e-mail or password seems to be wrong. Please, try again.",
   "cartography.maps.title": "Your maps"
 }

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
+import {useHistory} from 'react-router-dom';
 import {makeStyles} from '@material-ui/core/styles';
+import {login} from './account';
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -45,6 +47,20 @@ const useStyles = makeStyles((theme) => ({
 const Login: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const history = useHistory();
+
+    const [username, setUsername] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [errorMessage, setErrorMessage] = useState<string>('');
+
+    const onSubmit = async () => {
+        try {
+            login(username, password);
+            history.push(`/maps`);
+        } catch (e) {
+            setErrorMessage(formatMessage({id: 'identity.loginError'}));
+        }
+    };
 
     return (
         <Grid container component="main" className={classes.root}>
@@ -58,17 +74,20 @@ const Login: React.FC = () => {
                     <Typography component="h1" variant="h5">
                         {formatMessage({id: 'login'})}
                     </Typography>
-                    <form className={classes.form} noValidate>
+                    <form className={classes.form} noValidate
+                          onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}>
                         <TextField
                             variant="outlined"
                             margin="normal"
                             required
                             fullWidth
-                            id="email"
-                            label={formatMessage({id: 'email'})}
-                            name="email"
-                            autoComplete="email"
+                            id="username"
+                            label={formatMessage({id: 'username'})}
+                            name="username"
+                            autoComplete="username"
                             autoFocus
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
+                            value={username}
                         />
                         <TextField
                             variant="outlined"
@@ -80,18 +99,19 @@ const Login: React.FC = () => {
                             type="password"
                             id="password"
                             autoComplete="current-password"
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+                            value={password}
                         />
-                        <Link to={'/maps'}>
-                            <Button
-                                type="submit"
-                                fullWidth
-                                variant="contained"
-                                color="primary"
-                                className={classes.submit}
-                            >
-                                {formatMessage({id: 'login'})}
-                            </Button>
-                        </Link>
+                        <Button
+                            onClick={onSubmit}
+                            type="submit"
+                            fullWidth
+                            variant="contained"
+                            color="primary"
+                            className={classes.submit}
+                        >
+                            {formatMessage({id: 'login'})}
+                        </Button>
                         <Grid container>
                             <Grid item xs>
                                 <Link to={'/accounts/reset-password'}>
