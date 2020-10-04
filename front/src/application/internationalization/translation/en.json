@@ -1,9 +1,13 @@
 {
   "login": "Login",
   "logout": "Logout",
+  "username": "Username",
   "password": "Password",
+  "password-confirm": "Confirm your password",
   "email": "Email Address",
-  "identity.resetPassword": "Forgot password?",
-  "identity.createAccount": "Don't have an account? Sign Up",
+  "identity.createAccount": "Create your account",
+  "identity.resetPassword": "Reset password",
+  "identity.forgotPassword": "Forgot password?",
+  "identity.noAccountYet": "Don't have an account? Sign Up",
   "cartography.maps.title": "Your maps"
 }

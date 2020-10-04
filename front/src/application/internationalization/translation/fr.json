@@ -1,4 +1,13 @@
 {
-  "cartography.logout": "Déconnection",
+  "login": "Connexion",
+  "logout": "Déconnexion",
+  "username": "Identifiant",
+  "password": "Mot de passe",
+  "password-confirm": "Confirmer votre mot de passe",
+  "email": "Couriel",
+  "identity.createAccount": "Créé votre compte",
+  "identity.resetPassword": "Réinitialiser votre mot de passe",
+  "identity.forgotPassword": "Mot de passe perdu ?",
+  "identity.noAccountYet": "Vous n'avez pas de compte ? Crées-en un",
   "cartography.maps.title": "Vos Cartes"
 }
