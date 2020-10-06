@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback} from 'react';
+import React, {useState, useRef, useCallback, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
@@ -93,6 +93,36 @@ const useStyles = makeStyles((theme) => ({
     }
 }));
 
+const TopBar: React.FC<{
+    mapName: string,
+    openSidebar: () => void,
+    openProfile: (event: MouseEvent<HTMLButtonElement>) => void
+}> = ({mapName, openSidebar, openProfile}) => {
+    const classes = useStyles();
+
+    return (
+        <AppBar>
+            <Toolbar className={classes.menu}>
+                <IconButton
+                    color="inherit"
+                    aria-label="open drawer"
+                    onClick={openSidebar}
+                    edge="start"
+                >
+                    <MenuIcon/>
+                </IconButton>
+                <Typography variant="h6" noWrap className={classes.menuTitle}>
+                    {mapName}
+                </Typography>
+                <IconButton onClick={openProfile}>
+                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton} />
+                </IconButton>
+            </Toolbar>
+        </AppBar>
+    );
+};
+
+
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
@@ -139,24 +169,11 @@ const MapEdition: React.FC = () => {
 
     return (
         <div>
-            <AppBar>
-                <Toolbar className={classes.menu}>
-                    <IconButton
-                        color="inherit"
-                        aria-label="open drawer"
-                        onClick={() => toggleSidebarState(true)}
-                        edge="start"
-                    >
-                        <MenuIcon/>
-                    </IconButton>
-                    <Typography variant="h6" noWrap className={classes.menuTitle}>
-                        Bons plans sur Nantes
-                    </Typography>
-                    <IconButton onClick={(event) => setProfilePopoverAnchor(event.currentTarget)}>
-                        <AccountCircleIcon fontSize={"large"} className={classes.profileButton} />
-                    </IconButton>
-                </Toolbar>
-            </AppBar>
+            <TopBar
+                mapName="Bons plans sur Nantes"
+                openSidebar={() => toggleSidebarState(true)}
+                openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
+            />
 
 
             <Popover
