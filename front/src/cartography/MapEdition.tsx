@@ -1,10 +1,11 @@
-import React, {useState} from 'react';
+import React, {useState, useRef, useCallback} from 'react';
 import {useIntl} from 'react-intl';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import AddIcon from '@material-ui/icons/Add';
+import Geocoder from 'react-map-gl-geocoder'
 import {
     Button,
     IconButton,
@@ -24,6 +25,7 @@ import {
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
 import {Link} from "react-router-dom";
+import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const sidebarWidth = 500;
 
@@ -89,15 +91,34 @@ const MapEdition: React.FC = () => {
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
 
-    const [profilePopoverAnchor, setProfilePopoverAnchor] = React.useState<HTMLButtonElement | null>(null);
+    const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
     const profilePopoverId = isProfilePopoverOpen ? 'simple-popover' : undefined;
 
+    const mapElementReference = useRef<ReactMapGL>(null);
     const [viewport, setViewport] = useState({
         latitude: 37.7577,
         longitude: -122.4376,
         zoom: 8
     });
+
+    const handleViewportChange = useCallback(
+        (newViewport) => setViewport(newViewport),
+        []
+    );
+
+    // if you are happy with Geocoder default settings, you can just use handleViewportChange directly
+    const handleGeocoderViewportChange = useCallback(
+        (newViewport) => {
+            const geocoderDefaultOverrides = { transitionDuration: 1000 };
+
+            return handleViewportChange({
+                ...newViewport,
+                ...geocoderDefaultOverrides
+            });
+        },
+        []
+    );
 
     const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -202,13 +223,21 @@ const MapEdition: React.FC = () => {
                     </div>
                 </Popover>
                 <ReactMapGL
+                    ref={mapElementReference}
                     width="100%"
                     height="100%"
                     {...viewport}
                     mapStyle="mapbox://styles/mapbox/streets-v9"
                     mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                    onViewportChange={nextViewport => setViewport(nextViewport)}
-                />
+                    onViewportChange={handleViewportChange}
+                >
+                    <Geocoder
+                        mapRef={mapElementReference}
+                        onViewportChange={handleGeocoderViewportChange}
+                        mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                        position="top-left"
+                    />
+                </ReactMapGL>
                 <Button className={classes.openSidebarButton} onClick={() => toggleSidebarState(true)}>
                     Open side bar
                 </Button>

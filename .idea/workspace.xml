@@ -10,11 +10,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create map dialog">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add amp">
+      <change afterPath="$PROJECT_DIR$/front/src/application/map/geocoder.d.ts" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
@@ -70,6 +70,8 @@
       <updated>1601376701424</updated>
       <workItem from="1601376702455" duration="1570000" />
       <workItem from="1601378323189" duration="2029000" />
+      <workItem from="1601897750013" duration="1283000" />
+      <workItem from="1601983648219" duration="544000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -176,7 +178,14 @@
       <option name="project" value="LOCAL" />
       <updated>1601812170415</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Add amp">
+      <created>1601829701780</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1601829701780</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -205,7 +214,8 @@
     <MESSAGE value="Login form" />
     <MESSAGE value="Other identity forms" />
     <MESSAGE value="Create map dialog" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create map dialog" />
+    <MESSAGE value="Add amp" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add amp" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
@@ -240,10 +250,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601827882189" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601827319714">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601830383415">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601827319714" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601830383415" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -251,7 +261,6 @@
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/front/src/application/internationalization/index.tsx</url>
           <line>13</line>
-          <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="1" />
         </line-breakpoint>
       </breakpoints>
