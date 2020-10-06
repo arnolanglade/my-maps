@@ -211,6 +211,40 @@ const Sidebar: React.FC<{
         </Drawer>
     );
 };
+const CreateMapDialog: React.FC<{
+    isCreateMapDialogOpen: boolean,
+    closeDialog: () => void,
+}> = ({isCreateMapDialogOpen, closeDialog}) => {
+    const {formatMessage} = useIntl();
+
+    return (
+        <Dialog
+            open={isCreateMapDialogOpen}
+            fullWidth={true}
+            onClose={closeDialog}
+            aria-labelledby="form-dialog-title"
+        >
+            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
+            <DialogContent>
+                <TextField
+                    autoFocus
+                    margin="dense"
+                    id="name"
+                    label={formatMessage({id: 'name'})}
+                    fullWidth
+                />
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={closeDialog} color="primary">
+                    {formatMessage({id: 'cancel'})}
+                </Button>
+                <Button onClick={closeDialog} color="primary">
+                    {formatMessage({id: 'create'})}
+                </Button>
+            </DialogActions>
+        </Dialog>
+    );
+};
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
@@ -277,33 +311,11 @@ const MapEdition: React.FC = () => {
                 openCreateMapDialog={() => toggleCreateMapDialog(true)}
             />
 
+            <CreateMapDialog
+                isCreateMapDialogOpen={isCreateMapDialogOpen}
+                closeDialog={() => toggleCreateMapDialog(false)}
+            />
 
-
-            <Dialog
-                open={isCreateMapDialogOpen}
-                fullWidth={true}
-                onClose={() => toggleCreateMapDialog(false)}
-                aria-labelledby="form-dialog-title"
-            >
-                <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
-                <DialogContent>
-                    <TextField
-                        autoFocus
-                        margin="dense"
-                        id="name"
-                        label={formatMessage({id: 'name'})}
-                        fullWidth
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
-                        {formatMessage({id: 'cancel'})}
-                    </Button>
-                    <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
-                        {formatMessage({id: 'create'})}
-                    </Button>
-                </DialogActions>
-            </Dialog>
 
 
             <div className={classes.mapContainer}>
