@@ -10,9 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add geocoder">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="App bar component">
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -69,7 +68,7 @@
       <workItem from="1601378323189" duration="2029000" />
       <workItem from="1601897750013" duration="1283000" />
       <workItem from="1601983648219" duration="1957000" />
-      <workItem from="1602000488350" duration="3003000" />
+      <workItem from="1602000488350" duration="5012000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -197,7 +196,21 @@
       <option name="project" value="LOCAL" />
       <updated>1601984249537</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Add header">
+      <created>1602006416150</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1602006416150</updated>
+    </task>
+    <task id="LOCAL-00020" summary="App bar component">
+      <created>1602007847442</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1602007847442</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -228,7 +241,9 @@
     <MESSAGE value="Create map dialog" />
     <MESSAGE value="Add amp" />
     <MESSAGE value="Add geocoder" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add geocoder" />
+    <MESSAGE value="Add header" />
+    <MESSAGE value="App bar component" />
+    <option name="LAST_COMMIT_MESSAGE" value="App bar component" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
@@ -278,7 +293,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="javascript">
           <url>file://$PROJECT_DIR$/front/src/cartography/MapEdition.tsx</url>
-          <line>201</line>
+          <line>235</line>
           <properties lambdaOrdinal="-1" />
           <option name="timeStamp" value="2" />
         </line-breakpoint>

@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback, MouseEvent} from 'react';
+import React, {useState, useRef, useCallback, MouseEvent, RefObject} from 'react';
 import {useIntl} from 'react-intl';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
@@ -122,6 +122,48 @@ const TopBar: React.FC<{
     );
 };
 
+const ProfilePopover: React.FC<{
+    user: {username: string, email: string}
+    isProfilePopoverOpen: boolean,
+    profilePopoverAnchor: HTMLButtonElement | null,
+    closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
+}> = ({user, isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
+    const classes = useStyles();
+    const {formatMessage} = useIntl();
+
+    return (
+        <Popover
+            open={isProfilePopoverOpen}
+            anchorEl={profilePopoverAnchor}
+            onClose={closeProfilePopover}
+            anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'center',
+            }}
+            transformOrigin={{
+                vertical: 'top',
+                horizontal: 'center',
+            }}
+        >
+            <div className={classes.profilePopover}>
+                <AccountCircleIcon fontSize={"large"} color={"primary"}/>
+                <Typography variant={"h5"}>{user.username}</Typography>
+                {user.email}
+                <Link to={'/login'}>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        fullWidth={true}
+                        className={classes.profilePopoverLogoutButton}
+                        startIcon={<ExitToAppIcon/>}
+                    >
+                        {formatMessage({id: 'logout'})}
+                    </Button>
+                </Link>
+            </div>
+        </Popover>
+    );
+};
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
@@ -175,38 +217,13 @@ const MapEdition: React.FC = () => {
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
+            <ProfilePopover
+                user={{username: 'arn0', email: 'al@gmail.com'}}
+                isProfilePopoverOpen={isProfilePopoverOpen}
+                closeProfilePopover={() => setProfilePopoverAnchor(null)}
+                profilePopoverAnchor={profilePopoverAnchor}
+            />
 
-            <Popover
-                id={profilePopoverId}
-                open={isProfilePopoverOpen}
-                anchorEl={profilePopoverAnchor}
-                onClose={() => setProfilePopoverAnchor(null)}
-                anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'center',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'center',
-                }}
-            >
-                <div className={classes.profilePopover}>
-                    <AccountCircleIcon fontSize={"large"} color={"primary"}/>
-                    <Typography variant={"h5"}>arn0</Typography>
-                    arnaud.langlade@gmail.com
-                    <Link to={'/login'}>
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            fullWidth={true}
-                            className={classes.profilePopoverLogoutButton}
-                            startIcon={<ExitToAppIcon/>}
-                        >
-                            {formatMessage({id: 'logout'})}
-                        </Button>
-                    </Link>
-                </div>
-            </Popover>
 
 
             <Drawer variant="persistent" anchor={'left'}
