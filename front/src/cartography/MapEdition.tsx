@@ -5,6 +5,7 @@ import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import AddIcon from '@material-ui/icons/Add';
+import MenuIcon from '@material-ui/icons/Menu';
 import Geocoder from 'react-map-gl-geocoder'
 import {
     Button,
@@ -21,7 +22,10 @@ import {
     DialogContent,
     DialogActions,
     TextField,
-    Dialog
+    Dialog,
+    Toolbar,
+    AppBar,
+    Container,
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
 import {Link} from "react-router-dom";
@@ -36,6 +40,9 @@ const useStyles = makeStyles((theme) => ({
         height: 156,
         textAlign: 'center'
     },
+    profileButton: {
+        color: '#FFFFFF'
+    },
     profilePopoverLogoutButton: {
         top: 30,
         width: 250,
@@ -47,11 +54,12 @@ const useStyles = makeStyles((theme) => ({
         right: 10,
         zIndex: 1000
     },
-    openSidebarButton: {
-        position: 'absolute',
-        top: 10,
-        left: 10,
-        zIndex: 1000
+    menu: {
+        flexGrow: 1,
+        padding: theme.spacing(1)
+    },
+    menuTitle: {
+        flexGrow: 1,
     },
     sidebar: {
         width: sidebarWidth,
@@ -80,7 +88,8 @@ const useStyles = makeStyles((theme) => ({
     },
     mapContainer: {
         width: '100%',
-        height: '100vh'
+        height: 'calc(100vh - 80px)',
+        paddingTop: 80,
     }
 }));
 
@@ -110,7 +119,7 @@ const MapEdition: React.FC = () => {
     // if you are happy with Geocoder default settings, you can just use handleViewportChange directly
     const handleGeocoderViewportChange = useCallback(
         (newViewport) => {
-            const geocoderDefaultOverrides = { transitionDuration: 1000 };
+            const geocoderDefaultOverrides = {transitionDuration: 1000};
 
             return handleViewportChange({
                 ...newViewport,
@@ -129,7 +138,60 @@ const MapEdition: React.FC = () => {
     };
 
     return (
-        <div className={classes.mapContainer}>
+        <div>
+            <AppBar>
+                <Toolbar className={classes.menu}>
+                    <IconButton
+                        color="inherit"
+                        aria-label="open drawer"
+                        onClick={() => toggleSidebarState(true)}
+                        edge="start"
+                    >
+                        <MenuIcon/>
+                    </IconButton>
+                    <Typography variant="h6" noWrap className={classes.menuTitle}>
+                        Bons plans sur Nantes
+                    </Typography>
+                    <IconButton onClick={(event) => setProfilePopoverAnchor(event.currentTarget)}>
+                        <AccountCircleIcon fontSize={"large"} className={classes.profileButton} />
+                    </IconButton>
+                </Toolbar>
+            </AppBar>
+
+
+            <Popover
+                id={profilePopoverId}
+                open={isProfilePopoverOpen}
+                anchorEl={profilePopoverAnchor}
+                onClose={() => setProfilePopoverAnchor(null)}
+                anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'center',
+                }}
+                transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'center',
+                }}
+            >
+                <div className={classes.profilePopover}>
+                    <AccountCircleIcon fontSize={"large"} color={"primary"}/>
+                    <Typography variant={"h5"}>arn0</Typography>
+                    arnaud.langlade@gmail.com
+                    <Link to={'/login'}>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            fullWidth={true}
+                            className={classes.profilePopoverLogoutButton}
+                            startIcon={<ExitToAppIcon/>}
+                        >
+                            {formatMessage({id: 'logout'})}
+                        </Button>
+                    </Link>
+                </div>
+            </Popover>
+
+
             <Drawer variant="persistent" anchor={'left'}
                     open={isSidebarOpen}
                     className={classes.sidebar}
@@ -158,70 +220,37 @@ const MapEdition: React.FC = () => {
                         </ListItem>
                     ))}
                 </List>
-                <Dialog
-                    open={isCreateMapDialogOpen}
-                    fullWidth={true}
-                    onClose={() => toggleCreateMapDialog(false)}
-                    aria-labelledby="form-dialog-title"
-                >
-                    <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
-                    <DialogContent>
-                        <TextField
-                            autoFocus
-                            margin="dense"
-                            id="name"
-                            label={formatMessage({id: 'name'})}
-                            fullWidth
-                        />
-                    </DialogContent>
-                    <DialogActions>
-                        <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
-                            {formatMessage({id: 'cancel'})}
-                        </Button>
-                        <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
-                            {formatMessage({id: 'create'})}
-                        </Button>
-                    </DialogActions>
-                </Dialog>
             </Drawer>
 
-            <div className={classes.mapContainer}>
-                <IconButton className={classes.openProfileButton}
-                            onClick={(event) => setProfilePopoverAnchor(event.currentTarget)}>
-                    <AccountCircleIcon fontSize={"large"} color={"primary"}/>
-                </IconButton>
 
-                <Popover
-                    id={profilePopoverId}
-                    open={isProfilePopoverOpen}
-                    anchorEl={profilePopoverAnchor}
-                    onClose={() => setProfilePopoverAnchor(null)}
-                    anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'center',
-                    }}
-                    transformOrigin={{
-                        vertical: 'top',
-                        horizontal: 'center',
-                    }}
-                >
-                    <div className={classes.profilePopover}>
-                        <AccountCircleIcon fontSize={"large"} color={"primary"}/>
-                        <Typography variant={"h5"}>arn0</Typography>
-                        arnaud.langlade@gmail.com
-                        <Link to={'/login'}>
-                            <Button
-                                variant="contained"
-                                color="primary"
-                                fullWidth={true}
-                                className={classes.profilePopoverLogoutButton}
-                                startIcon={<ExitToAppIcon/>}
-                            >
-                                {formatMessage({id: 'logout'})}
-                            </Button>
-                        </Link>
-                    </div>
-                </Popover>
+            <Dialog
+                open={isCreateMapDialogOpen}
+                fullWidth={true}
+                onClose={() => toggleCreateMapDialog(false)}
+                aria-labelledby="form-dialog-title"
+            >
+                <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
+                <DialogContent>
+                    <TextField
+                        autoFocus
+                        margin="dense"
+                        id="name"
+                        label={formatMessage({id: 'name'})}
+                        fullWidth
+                    />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
+                        {formatMessage({id: 'cancel'})}
+                    </Button>
+                    <Button onClick={() => toggleCreateMapDialog(false)} color="primary">
+                        {formatMessage({id: 'create'})}
+                    </Button>
+                </DialogActions>
+            </Dialog>
+
+
+            <div className={classes.mapContainer}>
                 <ReactMapGL
                     ref={mapElementReference}
                     width="100%"
@@ -238,9 +267,6 @@ const MapEdition: React.FC = () => {
                         position="top-left"
                     />
                 </ReactMapGL>
-                <Button className={classes.openSidebarButton} onClick={() => toggleSidebarState(true)}>
-                    Open side bar
-                </Button>
             </div>
         </div>
     );

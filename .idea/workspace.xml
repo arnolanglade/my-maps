@@ -10,13 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add amp">
-      <change afterPath="$PROJECT_DIR$/front/src/application/map/geocoder.d.ts" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add geocoder">
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +68,8 @@
       <workItem from="1601376702455" duration="1570000" />
       <workItem from="1601378323189" duration="2029000" />
       <workItem from="1601897750013" duration="1283000" />
-      <workItem from="1601983648219" duration="544000" />
+      <workItem from="1601983648219" duration="1957000" />
+      <workItem from="1602000488350" duration="3003000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -185,7 +183,21 @@
       <option name="project" value="LOCAL" />
       <updated>1601829701780</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="Add geocoder">
+      <created>1601984213625</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1601984213625</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Add geocoder">
+      <created>1601984249537</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1601984249537</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,7 +227,8 @@
     <MESSAGE value="Other identity forms" />
     <MESSAGE value="Create map dialog" />
     <MESSAGE value="Add amp" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add amp" />
+    <MESSAGE value="Add geocoder" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add geocoder" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
@@ -262,6 +275,12 @@
           <url>file://$PROJECT_DIR$/front/src/application/internationalization/index.tsx</url>
           <line>13</line>
           <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/front/src/cartography/MapEdition.tsx</url>
+          <line>201</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
