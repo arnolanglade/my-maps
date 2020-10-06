@@ -1,4 +1,4 @@
-import React, {useState, useRef, useCallback, MouseEvent, RefObject} from 'react';
+import React, {useState, useRef, useCallback, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
@@ -25,7 +25,6 @@ import {
     Dialog,
     Toolbar,
     AppBar,
-    Container,
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
 import {Link} from "react-router-dom";
@@ -211,6 +210,7 @@ const Sidebar: React.FC<{
         </Drawer>
     );
 };
+
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
     closeDialog: () => void,
@@ -248,14 +248,10 @@ const CreateMapDialog: React.FC<{
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
-    const {formatMessage} = useIntl();
-
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
-
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
-    const profilePopoverId = isProfilePopoverOpen ? 'simple-popover' : undefined;
 
     const mapElementReference = useRef<ReactMapGL>(null);
     const [viewport, setViewport] = useState({
@@ -282,14 +278,6 @@ const MapEdition: React.FC = () => {
         []
     );
 
-    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-
-        toggleSidebarState(open);
-    };
-
     return (
         <div>
             <TopBar
@@ -315,8 +303,6 @@ const MapEdition: React.FC = () => {
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 closeDialog={() => toggleCreateMapDialog(false)}
             />
-
-
 
             <div className={classes.mapContainer}>
                 <ReactMapGL

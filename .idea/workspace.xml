@@ -10,7 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="App bar component">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Clean">
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
@@ -68,7 +68,7 @@
       <workItem from="1601378323189" duration="2029000" />
       <workItem from="1601897750013" duration="1283000" />
       <workItem from="1601983648219" duration="1957000" />
-      <workItem from="1602000488350" duration="5012000" />
+      <workItem from="1602000488350" duration="6646000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -210,7 +210,35 @@
       <option name="project" value="LOCAL" />
       <updated>1602007847442</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="Profile popover component">
+      <created>1602008388661</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1602008388661</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Sidebar component">
+      <created>1602008845288</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1602008845288</updated>
+    </task>
+    <task id="LOCAL-00023" summary="CreateMapDialog component">
+      <created>1602009129641</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1602009129641</updated>
+    </task>
+    <task id="LOCAL-00024" summary="Clean">
+      <created>1602010351642</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1602010351642</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -243,7 +271,11 @@
     <MESSAGE value="Add geocoder" />
     <MESSAGE value="Add header" />
     <MESSAGE value="App bar component" />
-    <option name="LAST_COMMIT_MESSAGE" value="App bar component" />
+    <MESSAGE value="Profile popover component" />
+    <MESSAGE value="Sidebar component" />
+    <MESSAGE value="CreateMapDialog component" />
+    <MESSAGE value="Clean" />
+    <option name="LAST_COMMIT_MESSAGE" value="Clean" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
@@ -290,12 +322,6 @@
           <url>file://$PROJECT_DIR$/front/src/application/internationalization/index.tsx</url>
           <line>13</line>
           <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/front/src/cartography/MapEdition.tsx</url>
-          <line>235</line>
-          <properties lambdaOrdinal="-1" />
-          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
