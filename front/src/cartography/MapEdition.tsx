@@ -115,7 +115,7 @@ const TopBar: React.FC<{
                     {mapName}
                 </Typography>
                 <IconButton onClick={openProfile}>
-                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton} />
+                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton}/>
                 </IconButton>
             </Toolbar>
         </AppBar>
@@ -123,7 +123,7 @@ const TopBar: React.FC<{
 };
 
 const ProfilePopover: React.FC<{
-    user: {username: string, email: string}
+    user: { username: string, email: string }
     isProfilePopoverOpen: boolean,
     profilePopoverAnchor: HTMLButtonElement | null,
     closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
@@ -162,6 +162,53 @@ const ProfilePopover: React.FC<{
                 </Link>
             </div>
         </Popover>
+    );
+};
+
+const Sidebar: React.FC<{
+    isSidebarOpen: boolean,
+    closeSidebar: () => void,
+    openCreateMapDialog: () => void
+}> = ({isSidebarOpen, closeSidebar, openCreateMapDialog}) => {
+    const classes = useStyles();
+    const {formatMessage} = useIntl();
+
+    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
+        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+            return;
+        }
+    };
+
+    return (
+        <Drawer variant="persistent" anchor={'left'}
+                open={isSidebarOpen}
+                className={classes.sidebar}
+                classes={{
+                    paper: classes.sidebarPaper,
+                }}
+                onClose={onCloseSidebar(false)}>
+            <div className={classes.sidebarHeader}>
+                <IconButton onClick={closeSidebar}>
+                    <ChevronLeftIcon/>
+                </IconButton>
+            </div>
+            <Divider/>
+            <Typography variant="h5" className={classes.sidebarTitle}>
+                {formatMessage({id: 'cartography.maps.title'})}
+                <IconButton className={classes.addMapButton} onClick={openCreateMapDialog}>
+                    <Avatar>
+                        <AddIcon/>
+                    </Avatar>
+                </IconButton>
+            </Typography>
+            <List>
+                {['Voyage au Portugal', 'Bons plans sur Nantes', 'Spots Skate Bordeaux', 'Spot Landes'].map((text, index) => (
+                    <ListItem button key={text}>
+                        <ListItemText primary={text}/>
+                    </ListItem>
+                ))}
+            </List>
+        </Drawer>
     );
 };
 
@@ -224,37 +271,12 @@ const MapEdition: React.FC = () => {
                 profilePopoverAnchor={profilePopoverAnchor}
             />
 
+            <Sidebar
+                isSidebarOpen={isSidebarOpen}
+                closeSidebar={() => toggleSidebarState(false)}
+                openCreateMapDialog={() => toggleCreateMapDialog(true)}
+            />
 
-
-            <Drawer variant="persistent" anchor={'left'}
-                    open={isSidebarOpen}
-                    className={classes.sidebar}
-                    classes={{
-                        paper: classes.sidebarPaper,
-                    }}
-                    onClose={onCloseSidebar(false)}>
-                <div className={classes.sidebarHeader}>
-                    <IconButton onClick={() => toggleSidebarState(false)}>
-                        <ChevronLeftIcon/>
-                    </IconButton>
-                </div>
-                <Divider/>
-                <Typography variant="h5" className={classes.sidebarTitle}>
-                    {formatMessage({id: 'cartography.maps.title'})}
-                    <IconButton className={classes.addMapButton} onClick={() => toggleCreateMapDialog(true)}>
-                        <Avatar>
-                            <AddIcon/>
-                        </Avatar>
-                    </IconButton>
-                </Typography>
-                <List>
-                    {['Voyage au Portugal', 'Bons plans sur Nantes', 'Spots Skate Bordeaux', 'Spot Landes'].map((text, index) => (
-                        <ListItem button key={text}>
-                            <ListItemText primary={text}/>
-                        </ListItem>
-                    ))}
-                </List>
-            </Drawer>
 
 
             <Dialog
