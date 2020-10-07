@@ -4,6 +4,10 @@ type Account = {
     password: string;
 }
 
+export const isAuthenticationSessionAvailable = (): boolean => {
+    return true;
+}
+
 export const login = (username: string, password: string) => {
 
 }

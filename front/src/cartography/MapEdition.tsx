@@ -1,6 +1,7 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/profile';
+import {isAuthenticationSessionAvailable} from '../identity/account';
 import {getMap, getMapList, Map, MapList} from './map';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
@@ -29,7 +30,7 @@ import {
     AppBar,
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
-import {Link} from "react-router-dom";
+import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const sidebarWidth = 500;
@@ -268,6 +269,9 @@ const CreateMapDialog: React.FC<{
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
+    const history = useHistory();
+
+    const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
@@ -299,6 +303,19 @@ const MapEdition: React.FC = () => {
         },
         []
     );
+
+    useEffect( () => {
+        const getAndSetAuthenticationSession = async (): Promise<void> => {
+            const isAvailable = await isAuthenticationSessionAvailable();
+            toggleAuthenticationSession(isAvailable);
+        }
+
+        getAndSetAuthenticationSession();
+    }, []);
+
+    if (false === isAuthenticationSession) {
+        history.push('/login');
+    }
 
     useEffect( () => {
         const getAndSetProfile = async (): Promise<void> => {
