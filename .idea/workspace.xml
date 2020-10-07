@@ -10,9 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Get Map">
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Get Map List">
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +68,7 @@
       <workItem from="1601897750013" duration="1283000" />
       <workItem from="1601983648219" duration="1957000" />
       <workItem from="1602000488350" duration="7627000" />
-      <workItem from="1602067647826" duration="3186000" />
+      <workItem from="1602067647826" duration="3680000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -267,7 +266,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602070210584</updated>
     </task>
-    <option name="localTasksCounter" value="29" />
+    <task id="LOCAL-00029" summary="Get Map List">
+      <created>1602071129439</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1602071129439</updated>
+    </task>
+    <task id="LOCAL-00030" summary="Get Map List">
+      <created>1602071136299</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1602071136299</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -316,7 +329,8 @@
     <MESSAGE value="Clean" />
     <MESSAGE value="Get profile" />
     <MESSAGE value="Get Map" />
-    <option name="LAST_COMMIT_MESSAGE" value="Get Map" />
+    <MESSAGE value="Get Map List" />
+    <option name="LAST_COMMIT_MESSAGE" value="Get Map List" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
@@ -335,6 +349,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601380353651" />
+    <state width="498" height="446" key="SwitcherDM" timestamp="1602071279777">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071279777" />
     <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601750219187">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -355,10 +373,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601827882189" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602069004132">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602071156023">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069004132" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071156023" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
