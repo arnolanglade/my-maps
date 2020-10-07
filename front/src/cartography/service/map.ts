@@ -34,18 +34,6 @@ export const getMapList = (): MapList[] => {
     ];
 }
 
-export const createNewMap = () => {
-
-}
-
-export const getMapsByUsername = () => {
-
-}
-
-export const addMarkerToMap = () => {
-
-}
-
-export const deleteMarkerFromMap = () => {
+export const createNewMap = (name: string) => {
 
 }

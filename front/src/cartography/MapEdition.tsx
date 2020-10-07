@@ -1,8 +1,8 @@
-import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react';
+import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
-import {getMap, getMapList, Map, MapList} from './service/map';
+import {getMap, getMapList, createNewMap, Map, MapList} from './service/map';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
@@ -32,6 +32,7 @@ import {
 import {makeStyles} from '@material-ui/core/styles';
 import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
+import Alert from "@material-ui/lab/Alert";
 
 const sidebarWidth = 500;
 
@@ -237,6 +238,17 @@ const CreateMapDialog: React.FC<{
     closeDialog: () => void,
 }> = ({isCreateMapDialogOpen, closeDialog}) => {
     const {formatMessage} = useIntl();
+    const [name, setName] = useState<string>('');
+    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
+
+    const createMap = async () => {
+        try {
+            await createNewMap(name);
+            closeDialog()
+        } catch (e) {
+            setSubmissionFormFailed(true);
+        }
+    };
 
     return (
         <Dialog
@@ -247,19 +259,25 @@ const CreateMapDialog: React.FC<{
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
             <DialogContent>
+                {
+                    submissionFormFailed &&
+                    <Alert severity="error">{formatMessage({id: 'identity.loginError'})}</Alert>
+                }
                 <TextField
                     autoFocus
                     margin="dense"
                     id="name"
                     label={formatMessage({id: 'name'})}
                     fullWidth
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
+                    value={name}
                 />
             </DialogContent>
             <DialogActions>
                 <Button onClick={closeDialog} color="primary">
                     {formatMessage({id: 'cancel'})}
                 </Button>
-                <Button onClick={closeDialog} color="primary">
+                <Button onClick={createMap} color="primary">
                     {formatMessage({id: 'create'})}
                 </Button>
             </DialogActions>
