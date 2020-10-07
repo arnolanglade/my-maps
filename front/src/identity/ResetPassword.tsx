@@ -2,7 +2,7 @@ import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
 import {makeStyles} from '@material-ui/core/styles';
 import {useHistory} from "react-router-dom";
-import {resetPassword} from "./account";
+import {resetPassword} from "./service/account";
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
