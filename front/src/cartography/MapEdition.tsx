@@ -1,7 +1,7 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/profile';
-import {getMap, Map} from './map';
+import {getMap, getMapList, Map, MapList} from './map';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
@@ -177,6 +177,20 @@ const Sidebar: React.FC<{
 }> = ({isSidebarOpen, closeSidebar, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const [maps, setMaps] = useState<MapList[]>();
+
+    useEffect( () => {
+        const getAndSetMapList = async (): Promise<void> => {
+            const maps = await getMapList();
+            setMaps(maps);
+        }
+
+        getAndSetMapList();
+    }, []);
+
+    if (!maps) {
+        return null;
+    }
 
     const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -207,9 +221,9 @@ const Sidebar: React.FC<{
                 </IconButton>
             </Typography>
             <List>
-                {['Voyage au Portugal', 'Bons plans sur Nantes', 'Spots Skate Bordeaux', 'Spot Landes'].map((text, index) => (
-                    <ListItem button key={text}>
-                        <ListItemText primary={text}/>
+                {maps.map((map, index) => (
+                    <ListItem button key={map.url}>
+                        <ListItemText primary={map.name}/>
                     </ListItem>
                 ))}
             </List>
