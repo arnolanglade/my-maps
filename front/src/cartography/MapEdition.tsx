@@ -1,6 +1,7 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/profile';
+import {getMap, Map} from './map';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
@@ -94,10 +95,10 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const TopBar: React.FC<{
-    mapName: string,
+    title: string,
     openSidebar: () => void,
     openProfile: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({mapName, openSidebar, openProfile}) => {
+}> = ({title, openSidebar, openProfile}) => {
     const classes = useStyles();
 
     return (
@@ -112,7 +113,7 @@ const TopBar: React.FC<{
                     <MenuIcon/>
                 </IconButton>
                 <Typography variant="h6" noWrap className={classes.menuTitle}>
-                    {mapName}
+                    {title}
                 </Typography>
                 <IconButton onClick={openProfile}>
                     <AccountCircleIcon fontSize={"large"} className={classes.profileButton}/>
@@ -254,6 +255,7 @@ const CreateMapDialog: React.FC<{
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const [profile, setProfile] = useState<Profile>();
+    const [map, setMap] = useState<Map>();
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
@@ -293,10 +295,19 @@ const MapEdition: React.FC = () => {
         getAndSetProfile();
     }, []);
 
+    useEffect( () => {
+        const getAndSetMap = async (): Promise<void> => {
+            const map = await getMap();
+            setMap(map);
+        }
+
+        getAndSetMap();
+    }, []);
+
     return (
         <div>
             <TopBar
-                mapName="Bons plans sur Nantes"
+                title={map ? map.name : '' }
                 openSidebar={() => toggleSidebarState(true)}
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
