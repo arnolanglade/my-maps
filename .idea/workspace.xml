@@ -10,10 +10,14 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Clean">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/account.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account.ts" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="check if user is authenticated">
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/Login.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +75,7 @@
       <workItem from="1601983648219" duration="1957000" />
       <workItem from="1602000488350" duration="7627000" />
       <workItem from="1602067647826" duration="4383000" />
-      <workItem from="1602072338383" duration="940000" />
+      <workItem from="1602072338383" duration="2146000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -290,7 +294,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602071333431</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="check if user is authenticated">
+      <created>1602087031295</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1602087031295</updated>
+    </task>
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -340,7 +351,8 @@
     <MESSAGE value="Get Map" />
     <MESSAGE value="Get Map List" />
     <MESSAGE value="Clean" />
-    <option name="LAST_COMMIT_MESSAGE" value="Clean" />
+    <MESSAGE value="check if user is authenticated" />
+    <option name="LAST_COMMIT_MESSAGE" value="check if user is authenticated" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
@@ -383,10 +395,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071772316" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602071156023">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602087624585">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071156023" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602087624585" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

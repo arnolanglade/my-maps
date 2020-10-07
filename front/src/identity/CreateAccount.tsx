@@ -11,6 +11,7 @@ import Paper from '@material-ui/core/Paper';
 import Grid from '@material-ui/core/Grid';
 import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
 import Typography from '@material-ui/core/Typography';
+import Alert from "@material-ui/lab/Alert";
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -51,14 +52,14 @@ const CreateAccount: React.FC = () => {
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [email, setEmail] = useState<string>('');
-    const [errorMessage, setErrorMessage] = useState<string>('');
+    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
 
     const onSubmit = async () => {
         try {
-            createNewAccount(username, password, email);
+            await createNewAccount(username, password, email);
             history.push(`/login`);
         } catch (e) {
-            setErrorMessage(formatMessage({id: 'identity.loginError'}));
+            setSubmissionFormFailed(true);
         }
     };
 
@@ -79,6 +80,10 @@ const CreateAccount: React.FC = () => {
                         noValidate
                         onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
                     >
+                        {
+                            submissionFormFailed &&
+                            <Alert severity="error">{formatMessage({id: 'identity.formSubmissionError'})}</Alert>
+                        }
                         <TextField
                             variant="outlined"
                             margin="normal"

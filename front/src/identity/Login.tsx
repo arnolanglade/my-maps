@@ -12,6 +12,7 @@ import Grid from '@material-ui/core/Grid';
 import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
 import Typography from '@material-ui/core/Typography';
 import {Link} from "react-router-dom";
+import Alert from "@material-ui/lab/Alert";
 
 const useStyles = makeStyles((theme) => ({
     root: {
@@ -51,14 +52,14 @@ const Login: React.FC = () => {
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [errorMessage, setErrorMessage] = useState<string>('');
+    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
 
     const onSubmit = async () => {
         try {
-            login(username, password);
+            await login(username, password);
             history.push(`/maps`);
         } catch (e) {
-            setErrorMessage(formatMessage({id: 'identity.loginError'}));
+            setSubmissionFormFailed(true);
         }
     };
 
@@ -79,6 +80,10 @@ const Login: React.FC = () => {
                         noValidate
                         onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
                     >
+                        {
+                            submissionFormFailed &&
+                            <Alert severity="error">{formatMessage({id: 'identity.loginError'})}</Alert>
+                        }
                         <TextField
                             variant="outlined"
                             margin="normal"
