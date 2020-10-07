@@ -10,9 +10,14 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Move services">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create map form">
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/service/map.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +39,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/identity/layout" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/application/notification" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="npm" />
@@ -43,11 +48,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/application/notification" />
       <recent name="$PROJECT_DIR$/front/src/identity/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/cartography" />
       <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
-      <recent name="$PROJECT_DIR$/front/src/application/internationalization" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/cartography/service" />
@@ -72,7 +77,7 @@
       <workItem from="1601983648219" duration="1957000" />
       <workItem from="1602000488350" duration="7627000" />
       <workItem from="1602067647826" duration="4383000" />
-      <workItem from="1602072338383" duration="3957000" />
+      <workItem from="1602072338383" duration="7000000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -347,7 +352,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602089314102</updated>
     </task>
-    <option name="localTasksCounter" value="40" />
+    <task id="LOCAL-00040" summary="Create map form">
+      <created>1602090033374</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1602090033374</updated>
+    </task>
+    <option name="localTasksCounter" value="41" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -376,7 +388,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Carthography view" />
     <MESSAGE value="Add router" />
     <MESSAGE value="Add intl" />
     <MESSAGE value="Login page" />
@@ -401,7 +412,8 @@
     <MESSAGE value="Display error message" />
     <MESSAGE value="Identity page layout" />
     <MESSAGE value="Move services" />
-    <option name="LAST_COMMIT_MESSAGE" value="Move services" />
+    <MESSAGE value="Create map form" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create map form" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
@@ -444,10 +456,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071772316" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602087624585">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602096527850">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602087624585" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602096527850" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

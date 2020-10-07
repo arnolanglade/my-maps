@@ -14,6 +14,8 @@
   "identity.noAccountYet": "Vous n'avez pas de compte ? Crées-en un",
   "identity.loginError": "Votre e-mail ou votre mot de passe semble être incorrect. Veuillez réessayer.",
   "identity.formSubmissionError": "Une erreur est survenue. Veuillez réessayer.",
+  "identity.accountHaveBeenCreated": "Votre compte a été créé. Vous pouvez vous connecter.",
   "cartography.maps.title": "Vos Cartes",
-  "cartography.createNewMap": "Créer une nouvelle carte"
+  "cartography.createNewMap": "Créer une nouvelle carte",
+  "cartography.mapHaveBeenCreated": "Votre carte a été créée."
 }

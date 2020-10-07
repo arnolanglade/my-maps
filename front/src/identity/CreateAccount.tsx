@@ -1,4 +1,5 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
+import {toast} from 'react-toastify';
 import {makeStyles} from '@material-ui/core/styles';
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
@@ -32,6 +33,7 @@ const CreateAccount: React.FC = () => {
         try {
             await createNewAccount(username, password, email);
             history.push(`/login`);
+            toast.success(formatMessage({id: 'identity.accountHaveBeenCreated'}));
         } catch (e) {
             setSubmissionFormFailed(true);
         }

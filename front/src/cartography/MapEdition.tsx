@@ -1,4 +1,5 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
+import {toast, ToastContainer} from 'react-toastify';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
@@ -181,7 +182,7 @@ const Sidebar: React.FC<{
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<MapList[]>();
 
-    useEffect( () => {
+    useEffect(() => {
         const getAndSetMapList = async (): Promise<void> => {
             const maps = await getMapList();
             setMaps(maps);
@@ -244,7 +245,8 @@ const CreateMapDialog: React.FC<{
     const createMap = async () => {
         try {
             await createNewMap(name);
-            closeDialog()
+            closeDialog();
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             setSubmissionFormFailed(true);
         }
@@ -322,7 +324,7 @@ const MapEdition: React.FC = () => {
         []
     );
 
-    useEffect( () => {
+    useEffect(() => {
         const getAndSetAuthenticationSession = async (): Promise<void> => {
             const isAvailable = await isAuthenticationSessionAvailable();
             toggleAuthenticationSession(isAvailable);
@@ -335,7 +337,7 @@ const MapEdition: React.FC = () => {
         history.push('/login');
     }
 
-    useEffect( () => {
+    useEffect(() => {
         const getAndSetProfile = async (): Promise<void> => {
             const profile = await getProfile();
             setProfile(profile);
@@ -344,7 +346,7 @@ const MapEdition: React.FC = () => {
         getAndSetProfile();
     }, []);
 
-    useEffect( () => {
+    useEffect(() => {
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap();
             setMap(map);
@@ -356,7 +358,7 @@ const MapEdition: React.FC = () => {
     return (
         <div>
             <TopBar
-                title={map ? map.name : '' }
+                title={map ? map.name : ''}
                 openSidebar={() => toggleSidebarState(true)}
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
@@ -396,6 +398,11 @@ const MapEdition: React.FC = () => {
                         position="top-left"
                     />
                 </ReactMapGL>
+
+                <ToastContainer
+                    position="bottom-right"
+                    pauseOnFocusLoss
+                />
             </div>
         </div>
     );

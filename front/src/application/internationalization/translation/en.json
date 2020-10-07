@@ -14,6 +14,8 @@
   "identity.noAccountYet": "Don't have an account? Sign Up",
   "identity.loginError": "Your e-mail or password seems to be wrong. Please, try again.",
   "identity.formSubmissionError": "An error occurred, please try again.",
+  "identity.accountHaveBeenCreated": "Your account has been created. You are now able to login.",
   "cartography.maps.title": "Your maps",
-  "cartography.createNewMap": "Create new map"
+  "cartography.createNewMap": "Create new map",
+  "cartography.mapHaveBeenCreated": "Your map has been created."
 }
