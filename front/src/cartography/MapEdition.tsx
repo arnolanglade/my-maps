@@ -1,5 +1,6 @@
-import React, {useState, useRef, useCallback, MouseEvent} from 'react';
+import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react';
 import {useIntl} from 'react-intl';
+import {getProfile, Profile} from '../identity/profile';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
@@ -122,13 +123,17 @@ const TopBar: React.FC<{
 };
 
 const ProfilePopover: React.FC<{
-    user: { username: string, email: string }
+    profile?: Profile
     isProfilePopoverOpen: boolean,
     profilePopoverAnchor: HTMLButtonElement | null,
     closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({user, isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
+}> = ({profile, isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+
+    if (!profile) {
+        return null;
+    }
 
     return (
         <Popover
@@ -146,8 +151,8 @@ const ProfilePopover: React.FC<{
         >
             <div className={classes.profilePopover}>
                 <AccountCircleIcon fontSize={"large"} color={"primary"}/>
-                <Typography variant={"h5"}>{user.username}</Typography>
-                {user.email}
+                <Typography variant={"h5"}>{profile.username}</Typography>
+                {profile.email}
                 <Link to={'/login'}>
                     <Button
                         variant="contained"
@@ -248,6 +253,7 @@ const CreateMapDialog: React.FC<{
 
 const MapEdition: React.FC = () => {
     const classes = useStyles();
+    const [profile, setProfile] = useState<Profile>();
     const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
@@ -278,6 +284,15 @@ const MapEdition: React.FC = () => {
         []
     );
 
+    useEffect( () => {
+        const getAndSetProfile = async (): Promise<void> => {
+            const profile = await getProfile();
+            setProfile(profile);
+        }
+
+        getAndSetProfile();
+    }, []);
+
     return (
         <div>
             <TopBar
@@ -287,7 +302,7 @@ const MapEdition: React.FC = () => {
             />
 
             <ProfilePopover
-                user={{username: 'arn0', email: 'al@gmail.com'}}
+                profile={profile}
                 isProfilePopoverOpen={isProfilePopoverOpen}
                 closeProfilePopover={() => setProfilePopoverAnchor(null)}
                 profilePopoverAnchor={profilePopoverAnchor}

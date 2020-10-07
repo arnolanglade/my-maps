@@ -12,6 +12,8 @@
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Clean">
       <change afterPath="$PROJECT_DIR$/front/src/cartography/map.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/identity/profile.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -42,15 +44,15 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front" />
+    </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/cartography" />
       <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
       <recent name="$PROJECT_DIR$/front/src/application/internationalization" />
       <recent name="$PROJECT_DIR$/front/src/carthography" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/front" />
     </key>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
@@ -68,7 +70,8 @@
       <workItem from="1601378323189" duration="2029000" />
       <workItem from="1601897750013" duration="1283000" />
       <workItem from="1601983648219" duration="1957000" />
-      <workItem from="1602000488350" duration="6646000" />
+      <workItem from="1602000488350" duration="7627000" />
+      <workItem from="1602067647826" duration="1907000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -238,11 +241,28 @@
       <option name="project" value="LOCAL" />
       <updated>1602010351642</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="Clean">
+      <created>1602010420715</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1602010420715</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.History.Properties">
+    <option name="COLUMN_ORDER">
+      <list>
+        <option value="0" />
+        <option value="2" />
+        <option value="3" />
+        <option value="1" />
+      </list>
+    </option>
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
@@ -278,6 +298,10 @@
     <option name="LAST_COMMIT_MESSAGE" value="Clean" />
   </component>
   <component name="WindowStateProjectService">
+    <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -310,10 +334,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601827882189" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1601830383415">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602069004132">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601830383415" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069004132" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
