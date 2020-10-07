@@ -2,7 +2,7 @@ import React, {useState, useRef, useCallback, useEffect, MouseEvent} from 'react
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
-import {getMap, getMapList, Map, MapList} from './map';
+import {getMap, getMapList, Map, MapList} from './service/map';
 import ReactMapGL from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
