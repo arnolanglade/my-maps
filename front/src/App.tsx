@@ -5,6 +5,7 @@ import Test from './application/internationalization';
 import MapEdition from './cartography/MapEdition';
 import CreateAccount from './identity/CreateAccount';
 import Login from './identity/Login';
+import AskForResetPassword from './identity/AskForResetPassword';
 import ResetPassword from './identity/ResetPassword';
 
 function App() {
@@ -14,10 +15,11 @@ function App() {
         <Test>
             <Router history={history}>
                 <Switch>
-                    <Route exact path="/maps" component={MapEdition}/>
                     <Route exact path="/login" component={Login}/>
+                    <Route exact path="/maps" component={MapEdition}/>
                     <Route exact path="/accounts/create" component={CreateAccount}/>
-                    <Route exact path="/accounts/reset-password" component={ResetPassword}/>
+                    <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>
+                    <Route exact path="/accounts/ask-for-reset-password" component={AskForResetPassword}/>
                     <Route exact path="/" render={() => <Redirect to="/login"/>}/>
                 </Switch>
             </Router>

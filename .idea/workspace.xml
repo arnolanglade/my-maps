@@ -10,14 +10,15 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create map form">
-      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Notification system">
+      <change afterPath="$PROJECT_DIR$/front/src/identity/AskForResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/Login.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/service/account.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/service/account.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,18 +40,19 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/application/notification" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/toto.sh" />
+    <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="project.propVCSSupport.Mappings" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/application/notification" />
       <recent name="$PROJECT_DIR$/front/src/identity/layout" />
-      <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/cartography" />
       <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
     </key>
@@ -59,6 +61,32 @@
       <recent name="$PROJECT_DIR$/front/src/identity/service" />
       <recent name="$PROJECT_DIR$/front" />
     </key>
+  </component>
+  <component name="RunManager" selected="Shell Script.test">
+    <configuration name="All Tests" type="JavaScriptTestRunnerJest" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <node-options value="" />
+      <jest-package value="$PROJECT_DIR$/front/node_modules/react-scripts" />
+      <working-dir value="$PROJECT_DIR$" />
+      <envs />
+      <scope-kind value="ALL" />
+      <method v="2" />
+    </configuration>
+    <configuration name="test" type="ShConfigurationType">
+      <option name="INDEPENDENT_SCRIPT_PATH" value="true" />
+      <option name="SCRIPT_PATH" value="$PROJECT_DIR$/toto.sh" />
+      <option name="SCRIPT_OPTIONS" value="" />
+      <option name="INDEPENDENT_SCRIPT_WORKING_DIRECTORY" value="true" />
+      <option name="SCRIPT_WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="INDEPENDENT_INTERPRETER_PATH" value="true" />
+      <option name="INTERPRETER_PATH" value="/usr/bin/zsh" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Jest.All Tests" />
+      <item itemvalue="Shell Script.test" />
+    </list>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="SvnConfiguration">
@@ -77,7 +105,10 @@
       <workItem from="1601983648219" duration="1957000" />
       <workItem from="1602000488350" duration="7627000" />
       <workItem from="1602067647826" duration="4383000" />
-      <workItem from="1602072338383" duration="7000000" />
+      <workItem from="1602072338383" duration="9707000" />
+      <workItem from="1602172890906" duration="1035000" />
+      <workItem from="1602174641747" duration="1814000" />
+      <workItem from="1602176700888" duration="312000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -359,7 +390,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602090033374</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="Notification system">
+      <created>1602096975122</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1602096975122</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -388,7 +426,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add router" />
     <MESSAGE value="Add intl" />
     <MESSAGE value="Login page" />
     <MESSAGE value="Identity pages" />
@@ -413,24 +450,30 @@
     <MESSAGE value="Identity page layout" />
     <MESSAGE value="Move services" />
     <MESSAGE value="Create map form" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create map form" />
+    <MESSAGE value="Notification system" />
+    <option name="LAST_COMMIT_MESSAGE" value="Notification system" />
   </component>
   <component name="WindowStateProjectService">
+    <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602176335369" />
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1601746411603">
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1602175917865">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601746411603" />
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602175917865" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1601829491909">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829491909" />
-    <state x="2369" y="174" key="SettingsEditor" timestamp="1601380353651">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="449" y="197" key="SettingsEditor" timestamp="1602174625280">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601380353651" />
     <state width="498" height="446" key="SwitcherDM" timestamp="1602071279777">
       <screen x="1920" y="0" width="1920" height="1080" />
@@ -456,10 +499,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071772316" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602096527850">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602157915065">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602096527850" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602157915065" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

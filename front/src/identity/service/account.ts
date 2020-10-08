@@ -19,3 +19,11 @@ export const createNewAccount = (username: string, password: string, email: stri
 export const resetPassword = (password: string) => {
 
 }
+
+export const askForResetPassword = (token: string) => {
+
+}
+
+export const isRenewalPasswordRequestValid = (token: string): boolean => {
+    return true;
+}

@@ -87,7 +87,7 @@ const Login: React.FC = () => {
                 </Button>
                 <Grid container>
                     <Grid item xs>
-                        <Link to={'/accounts/reset-password'}>
+                        <Link to={'/accounts/ask-for-reset-password'}>
                             {formatMessage({id: 'identity.forgotPassword'})}
                         </Link>
                     </Grid>
