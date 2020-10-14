@@ -1,5 +1,5 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
-import {toast, ToastContainer} from 'react-toastify';
+import {toast} from 'react-toastify';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
@@ -403,11 +403,6 @@ const MapEdition: React.FC = () => {
                         position="top-left"
                     />
                 </ReactMapGL>
-
-                <ToastContainer
-                    position="bottom-right"
-                    pauseOnFocusLoss
-                />
             </div>
         </div>
     );

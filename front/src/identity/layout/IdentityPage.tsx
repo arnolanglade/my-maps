@@ -1,6 +1,5 @@
 import React, {ReactNode} from 'react';
 import {makeStyles} from '@material-ui/core/styles';
-import {ToastContainer } from 'react-toastify';
 import Avatar from '@material-ui/core/Avatar';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import Paper from '@material-ui/core/Paper';
@@ -56,10 +55,6 @@ const IdentityPage: React.FC<{
                     </div>
                 </Grid>
             </Grid>
-            <ToastContainer
-                position="bottom-right"
-                pauseOnFocusLoss
-            />
         </>
     );
 }

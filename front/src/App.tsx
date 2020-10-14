@@ -7,6 +7,7 @@ import CreateAccount from './identity/CreateAccount';
 import Login from './identity/Login';
 import AskForResetPassword from './identity/AskForResetPassword';
 import ResetPassword from './identity/ResetPassword';
+import {ToastContainer} from "react-toastify";
 
 function App() {
     const history = createBrowserHistory();
@@ -23,6 +24,10 @@ function App() {
                     <Route exact path="/" render={() => <Redirect to="/login"/>}/>
                 </Switch>
             </Router>
+            <ToastContainer
+                position="bottom-right"
+                pauseOnFocusLoss
+            />
         </Test>
     );
 }
