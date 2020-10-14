@@ -66,21 +66,25 @@ const useStyles = makeStyles((theme) => ({
         flexGrow: 1,
     },
     sidebar: {
-        width: sidebarWidth,
         flexShrink: 0,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: sidebarWidth,
+        },
     },
     sidebarTitle: {
-        padding: theme.spacing(2),
-        margin: 0,
-        position: 'relative'
-    },
-    addMapButton: {
-        position: 'absolute',
-        right: 0,
-        top: 0,
+        padding: theme.spacing(1),
+        width: '100%'
     },
     sidebarPaper: {
-        width: sidebarWidth,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: sidebarWidth,
+        },
     },
     sidebarHeader: {
         display: 'flex',
@@ -210,19 +214,20 @@ const Sidebar: React.FC<{
                 }}
                 onClose={onCloseSidebar(false)}>
             <div className={classes.sidebarHeader}>
+                <Typography variant="h5" className={classes.sidebarTitle}>
+                    {formatMessage({id: 'cartography.maps.title'})}
+                    <IconButton onClick={openCreateMapDialog}>
+                        <Avatar>
+                            <AddIcon/>
+                        </Avatar>
+                    </IconButton>
+                </Typography>
                 <IconButton onClick={closeSidebar}>
                     <ChevronLeftIcon/>
                 </IconButton>
             </div>
             <Divider/>
-            <Typography variant="h5" className={classes.sidebarTitle}>
-                {formatMessage({id: 'cartography.maps.title'})}
-                <IconButton className={classes.addMapButton} onClick={openCreateMapDialog}>
-                    <Avatar>
-                        <AddIcon/>
-                    </Avatar>
-                </IconButton>
-            </Typography>
+
             <List>
                 {maps.map((map, index) => (
                     <ListItem button key={map.url}>
