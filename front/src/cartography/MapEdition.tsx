@@ -103,7 +103,18 @@ const useStyles = makeStyles((theme) => ({
         position: 'absolute',
         right: 10,
         bottom: 30
-    }
+    },
+    geocoderContainer: {
+        position: 'absolute',
+        left: 10,
+        top: 90,
+        [theme.breakpoints.down('sm')]: {
+            width: 'calc(100% - 20px)',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: '90%',
+        },
+    },
 }));
 
 const TopBar: React.FC<{
@@ -309,7 +320,8 @@ const MapEdition: React.FC = () => {
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
-    const mapElementReference = useRef<ReactMapGL>(null);
+    const mapReference = useRef<ReactMapGL>(null);
+    const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [viewport, setViewport] = useState({
         latitude: 37.7577,
         longitude: -122.4376,
@@ -392,8 +404,13 @@ const MapEdition: React.FC = () => {
             />
 
             <div className={classes.mapContainer}>
+
+                <div
+                    ref={geocoderContainerReference}
+                    className={classes.geocoderContainer}
+                />
                 <ReactMapGL
-                    ref={mapElementReference}
+                    ref={mapReference}
                     width="100%"
                     height="100%"
                     {...viewport}
@@ -402,10 +419,10 @@ const MapEdition: React.FC = () => {
                     onViewportChange={handleViewportChange}
                 >
                     <Geocoder
-                        mapRef={mapElementReference}
+                        containerRef={geocoderContainerReference}
+                        mapRef={mapReference}
                         onViewportChange={handleGeocoderViewportChange}
                         mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                        position="top-left"
                     />
 
                     <div className={classes.navigationControl}>
