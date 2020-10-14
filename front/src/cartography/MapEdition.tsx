@@ -4,7 +4,7 @@ import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
 import {getMap, getMapList, createNewMap, Map, MapList} from './service/map';
-import ReactMapGL from 'react-map-gl';
+import ReactMapGL, {NavigationControl} from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -98,6 +98,11 @@ const useStyles = makeStyles((theme) => ({
         width: '100%',
         height: 'calc(100vh - 80px)',
         paddingTop: 80,
+    },
+    navigationControl: {
+        position: 'absolute',
+        right: 10,
+        bottom: 30
     }
 }));
 
@@ -402,6 +407,10 @@ const MapEdition: React.FC = () => {
                         mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                         position="top-left"
                     />
+
+                    <div className={classes.navigationControl}>
+                        <NavigationControl />
+                    </div>
                 </ReactMapGL>
             </div>
         </div>
