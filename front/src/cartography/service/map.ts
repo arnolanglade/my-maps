@@ -1,16 +1,50 @@
+export type Marker = {
+    id: string,
+    icon: string,
+    latitude: number,
+    longitude: number,
+    place: {
+        name: string
+        description: string
+    },
+};
+
 export type Map = {
     name: string,
+    markers: Marker[]
 };
 
 export const getMap = (): Map => {
     return {
-        name : 'Bons plans sur Nantes',
+        name : 'Edimbourg',
+        markers: [
+            {
+                id: '1',
+                icon: 'park',
+                latitude: 55.94684,
+                longitude: -3.19286,
+                place: {
+                    name: 'GREYFRIARS KIRKYARD',
+                    description: 'C\'est un restaurant cool',
+                },
+            },
+            {
+                id: '2',
+                icon: 'restaurant',
+                latitude: 55.9505080,
+                longitude: -3.1843266,
+                place: {
+                    name: 'THE WORLD\'S END',
+                    description: 'C\'est un restaurant cool',
+                },
+            },
+        ]
     }
 }
 
 export type MapList = {
     name: string,
-    url: string
+    url: string // url or id ?
 }
 
 export const getMapList = (): MapList[] => {

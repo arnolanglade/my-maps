@@ -3,8 +3,8 @@ import {toast} from 'react-toastify';
 import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
-import {getMap, getMapList, createNewMap, Map, MapList} from './service/map';
-import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl} from 'react-map-gl';
+import {getMap, getMapList, createNewMap, Map, Marker, MapList} from './service/map';
+import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl, Marker as MapMarker} from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -34,7 +34,7 @@ import {makeStyles} from '@material-ui/core/styles';
 import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import Alert from "@material-ui/lab/Alert";
-import zIndex from "@material-ui/core/styles/zIndex";
+import icons from './marker.svg';
 
 const sidebarWidth = 500;
 
@@ -123,6 +123,12 @@ const useStyles = makeStyles((theme) => ({
         [theme.breakpoints.up('sm')]: {
             width: '90%',
         },
+    },
+    marker: {
+        cursor: 'pointer',
+        width: 25,
+        stroke: 'none',
+        fill: theme.palette.info.main,
     },
 }));
 
@@ -318,14 +324,14 @@ const CreateMapDialog: React.FC<{
 };
 
 
-const Mapbox: React.FC = () => {
+const Mapbox: React.FC<{markers?: Marker[]}> = ({markers}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [viewport, setViewport] = useState({
-        latitude: 37.7577,
-        longitude: -122.4376,
+        latitude: 55.953252,
+        longitude: -3.188267,
         zoom: 8
     });
 
@@ -369,11 +375,11 @@ const Mapbox: React.FC = () => {
                     containerRef={geocoderContainerReference}
                     placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
-                        const maki = item.properties.maki || 'marker';
+                        const icon = item.properties.maki || 'marker';
                         return (
                             `<div class='geocoder-dropdown-item'>
                                     <img class='geocoder-dropdown-icon'
-                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${maki}-15.svg'>
+                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
                                     <span class='geocoder-dropdown-text'>
                                     <strong>${item.text}</strong>
                                     </span>
@@ -387,6 +393,23 @@ const Mapbox: React.FC = () => {
                     onViewportChange={handleGeocoderViewportChange}
                     mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 />
+
+                {
+                    markers?.map((marker) => {
+                        return (
+                            <MapMarker key={marker.id}
+                                    longitude={marker.longitude}
+                                    latitude={marker.latitude}
+                            >
+                                <svg
+                                    className={classes.marker}
+                                >
+                                    <use xlinkHref={`${icons}#${marker.icon}-15`}/>
+                                </svg>
+                            </MapMarker>
+                        );
+                    })
+                }
 
                 <div className={classes.control}>
                     <GeolocateControl
@@ -476,7 +499,7 @@ const MapEdition: React.FC = () => {
                 closeDialog={() => toggleCreateMapDialog(false)}
             />
 
-            <Mapbox />
+            <Mapbox markers={map?.markers}/>
         </div>
     );
 }

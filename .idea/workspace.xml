@@ -10,9 +10,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Geocode localization">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Geocode config">
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/marker.svg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/service/map.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +36,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/toto.sh" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -43,17 +45,17 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/front/src/identity" />
-      <recent name="$PROJECT_DIR$/front/src/application/notification" />
-      <recent name="$PROJECT_DIR$/front/src/identity/layout" />
-      <recent name="$PROJECT_DIR$/front/src/cartography" />
-      <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/cartography/service" />
       <recent name="$PROJECT_DIR$/front/src/identity/service" />
       <recent name="$PROJECT_DIR$/front" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/cartography" />
+      <recent name="$PROJECT_DIR$/front/src/identity" />
+      <recent name="$PROJECT_DIR$/front/src/application/notification" />
+      <recent name="$PROJECT_DIR$/front/src/identity/layout" />
+      <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -103,14 +105,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="7646000" />
-    </task>
-    <task id="LOCAL-00006" summary="Login page">
-      <created>1601750987568</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1601750987568</updated>
+      <workItem from="1602691078804" duration="12902000" />
     </task>
     <task id="LOCAL-00007" summary="Login page">
       <created>1601759475126</created>
@@ -448,7 +443,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602783426338</updated>
     </task>
-    <option name="localTasksCounter" value="55" />
+    <task id="LOCAL-00055" summary="Geocode config">
+      <created>1602783959005</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1602783959005</updated>
+    </task>
+    <option name="localTasksCounter" value="56" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -477,7 +479,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add header" />
     <MESSAGE value="App bar component" />
     <MESSAGE value="Profile popover component" />
     <MESSAGE value="Sidebar component" />
@@ -502,7 +503,8 @@
     <MESSAGE value="CS" />
     <MESSAGE value="Mapbox component" />
     <MESSAGE value="Geocode localization" />
-    <option name="LAST_COMMIT_MESSAGE" value="Geocode localization" />
+    <MESSAGE value="Geocode config" />
+    <option name="LAST_COMMIT_MESSAGE" value="Geocode config" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -526,10 +528,10 @@
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601380353651" />
-    <state width="498" height="446" key="SwitcherDM" timestamp="1602071279777">
+    <state width="498" height="446" key="SwitcherDM" timestamp="1602785948371">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602071279777" />
+    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
     <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601750219187">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -550,10 +552,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602675493247" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602783190565">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602784307771">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602783190565" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602784307771" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
