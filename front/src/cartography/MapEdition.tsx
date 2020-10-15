@@ -431,7 +431,7 @@ const MapEdition: React.FC = () => {
                     <Geocoder
                         containerRef={geocoderContainerReference}
                         placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
-                        render={(item: { properties: { maki: string }, text: string , place_name: string }) => {
+                        render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
                             const maki = item.properties.maki || 'marker';
                             return (
                                 `<div class='geocoder-dropdown-item'>
@@ -449,28 +449,28 @@ const MapEdition: React.FC = () => {
                         mapRef={mapReference}
                         onViewportChange={handleGeocoderViewportChange}
                         mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                    />
+
+                    <div className={classes.control}>
+                        <GeolocateControl
+                            positionOptions={{enableHighAccuracy: true}}
+                            trackUserLocation={true}
                         />
 
-                            <div className={classes.control}>
-                                <GeolocateControl
-                                    positionOptions={{enableHighAccuracy: true}}
-                                    trackUserLocation={true}
-                                />
+                        <NavigationControl className={classes.navigationControl}/>
+                    </div>
 
-                                <NavigationControl className={classes.navigationControl}/>
-                            </div>
+                    <div className={classes.scaleControl}>
+                        <ScaleControl
+                            maxWidth={100}
+                            unit="metric"
+                        />
+                    </div>
+                </ReactMapGL>
+            </div>
+        </div>
+    );
+}
 
-                            <div className={classes.scaleControl}>
-                                <ScaleControl
-                                    maxWidth={100}
-                                    unit="metric"
-                                />
-                            </div>
-                        </ReactMapGL>
-                        </div>
-                        </div>
-                        );
-                        }
-
-                        export default MapEdition;
+export default MapEdition;
 
