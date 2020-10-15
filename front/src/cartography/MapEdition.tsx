@@ -320,7 +320,7 @@ const CreateMapDialog: React.FC<{
 
 const Mapbox: React.FC = () => {
     const classes = useStyles();
-    const {formatMessage} = useIntl();
+    const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [viewport, setViewport] = useState({
@@ -364,6 +364,7 @@ const Mapbox: React.FC = () => {
                 onViewportChange={handleViewportChange}
             >
                 <Geocoder
+                    language={locale}
                     containerRef={geocoderContainerReference}
                     placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {

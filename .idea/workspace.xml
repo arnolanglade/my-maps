@@ -10,7 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="CS">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Mapbox component">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -102,14 +103,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="6205000" />
-    </task>
-    <task id="LOCAL-00004" summary="Add router">
-      <created>1601746943282</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1601746943282</updated>
+      <workItem from="1602691078804" duration="6984000" />
     </task>
     <task id="LOCAL-00005" summary="Add intl">
       <created>1601750227497</created>
@@ -447,7 +441,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602782189261</updated>
     </task>
-    <option name="localTasksCounter" value="53" />
+    <task id="LOCAL-00053" summary="Mapbox component">
+      <created>1602782521736</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1602782521736</updated>
+    </task>
+    <option name="localTasksCounter" value="54" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -476,7 +477,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add amp" />
     <MESSAGE value="Add geocoder" />
     <MESSAGE value="Add header" />
     <MESSAGE value="App bar component" />
@@ -501,7 +501,8 @@
     <MESSAGE value="Add icon to place (geocoder)" />
     <MESSAGE value="Geocoder place holder" />
     <MESSAGE value="CS" />
-    <option name="LAST_COMMIT_MESSAGE" value="CS" />
+    <MESSAGE value="Mapbox component" />
+    <option name="LAST_COMMIT_MESSAGE" value="Mapbox component" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
