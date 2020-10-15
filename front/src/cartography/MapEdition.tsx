@@ -34,6 +34,7 @@ import {makeStyles} from '@material-ui/core/styles';
 import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import Alert from "@material-ui/lab/Alert";
+import zIndex from "@material-ui/core/styles/zIndex";
 
 const sidebarWidth = 500;
 
@@ -428,31 +429,46 @@ const MapEdition: React.FC = () => {
                 >
                     <Geocoder
                         containerRef={geocoderContainerReference}
+                        render={(item: { properties: { maki: string }, text: string , place_name: string }) => {
+                            var maki = item.properties.maki || 'marker';
+                            return (
+                                `<div class='geocoder-dropdown-item'>
+                                    <img class='geocoder-dropdown-icon'
+                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${maki}-15.svg'>
+                                    <span class='geocoder-dropdown-text'>
+                                    <strong>${item.text}</strong>
+                                    </span>
+                                </div>
+                                <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                                    ${item.place_name}
+                                </div>`
+                            );
+                        }}
                         mapRef={mapReference}
                         onViewportChange={handleGeocoderViewportChange}
                         mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                    />
-
-                    <div className={classes.control}>
-                        <GeolocateControl
-                            positionOptions={{enableHighAccuracy: true}}
-                            trackUserLocation={true}
                         />
 
-                        <NavigationControl className={classes.navigationControl}/>
-                    </div>
+                            <div className={classes.control}>
+                                <GeolocateControl
+                                    positionOptions={{enableHighAccuracy: true}}
+                                    trackUserLocation={true}
+                                />
 
-                    <div className={classes.scaleControl}>
-                        <ScaleControl
-                            maxWidth={100}
-                            unit="metric"
-                        />
-                    </div>
-                </ReactMapGL>
-            </div>
-        </div>
-    );
-}
+                                <NavigationControl className={classes.navigationControl}/>
+                            </div>
 
-export default MapEdition;
+                            <div className={classes.scaleControl}>
+                                <ScaleControl
+                                    maxWidth={100}
+                                    unit="metric"
+                                />
+                            </div>
+                        </ReactMapGL>
+                        </div>
+                        </div>
+                        );
+                        }
+
+                        export default MapEdition;
 
