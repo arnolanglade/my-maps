@@ -364,6 +364,7 @@ const Mapbox: React.FC = () => {
                 onViewportChange={handleViewportChange}
             >
                 <Geocoder
+                    trackProximity={true}
                     language={locale}
                     containerRef={geocoderContainerReference}
                     placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}

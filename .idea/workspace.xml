@@ -10,7 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Mapbox component">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Geocode localization">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
@@ -103,14 +103,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="6984000" />
-    </task>
-    <task id="LOCAL-00005" summary="Add intl">
-      <created>1601750227497</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1601750227497</updated>
+      <workItem from="1602691078804" duration="7646000" />
     </task>
     <task id="LOCAL-00006" summary="Login page">
       <created>1601750987568</created>
@@ -448,7 +441,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602782521736</updated>
     </task>
-    <option name="localTasksCounter" value="54" />
+    <task id="LOCAL-00054" summary="Geocode localization">
+      <created>1602783426338</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1602783426338</updated>
+    </task>
+    <option name="localTasksCounter" value="55" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -477,7 +477,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add geocoder" />
     <MESSAGE value="Add header" />
     <MESSAGE value="App bar component" />
     <MESSAGE value="Profile popover component" />
@@ -502,7 +501,8 @@
     <MESSAGE value="Geocoder place holder" />
     <MESSAGE value="CS" />
     <MESSAGE value="Mapbox component" />
-    <option name="LAST_COMMIT_MESSAGE" value="Mapbox component" />
+    <MESSAGE value="Geocode localization" />
+    <option name="LAST_COMMIT_MESSAGE" value="Geocode localization" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -550,10 +550,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602675493247" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602781997143">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602783190565">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602781997143" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602783190565" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
