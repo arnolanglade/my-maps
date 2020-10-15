@@ -4,7 +4,7 @@ import {useIntl} from 'react-intl';
 import {getProfile, Profile} from '../identity/service/profile';
 import {isAuthenticationSessionAvailable} from '../identity/service/account';
 import {getMap, getMapList, createNewMap, Map, MapList} from './service/map';
-import ReactMapGL, {NavigationControl} from 'react-map-gl';
+import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl} from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
@@ -99,10 +99,18 @@ const useStyles = makeStyles((theme) => ({
         height: 'calc(100vh - 80px)',
         paddingTop: 80,
     },
-    navigationControl: {
+    control: {
         position: 'absolute',
         right: 10,
         bottom: 30
+    },
+    navigationControl: {
+        marginTop: 10,
+    },
+    scaleControl: {
+        position: 'absolute',
+        left: 100,
+        bottom: 10
     },
     geocoderContainer: {
         position: 'absolute',
@@ -425,8 +433,20 @@ const MapEdition: React.FC = () => {
                         mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                     />
 
-                    <div className={classes.navigationControl}>
-                        <NavigationControl />
+                    <div className={classes.control}>
+                        <GeolocateControl
+                            positionOptions={{enableHighAccuracy: true}}
+                            trackUserLocation={true}
+                        />
+
+                        <NavigationControl className={classes.navigationControl}/>
+                    </div>
+
+                    <div className={classes.scaleControl}>
+                        <ScaleControl
+                            maxWidth={100}
+                            unit="metric"
+                        />
                     </div>
                 </ReactMapGL>
             </div>

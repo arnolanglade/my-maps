@@ -10,7 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add navigation controls">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Improve geocoder">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -102,6 +103,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
+      <workItem from="1602691078804" duration="901000" />
     </task>
     <task id="LOCAL-00001" summary="Carthography view">
       <created>1601742421894</created>
@@ -411,7 +413,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602675922013</updated>
     </task>
-    <option name="localTasksCounter" value="45" />
+    <task id="LOCAL-00045" summary="Improve geocoder">
+      <created>1602676917016</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1602676917016</updated>
+    </task>
+    <option name="localTasksCounter" value="46" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -440,7 +449,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add email" />
     <MESSAGE value="Rework routing" />
     <MESSAGE value="Login form" />
     <MESSAGE value="Other identity forms" />
@@ -465,7 +473,8 @@
     <MESSAGE value="Side style" />
     <MESSAGE value="Move ToastContainer" />
     <MESSAGE value="Add navigation controls" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add navigation controls" />
+    <MESSAGE value="Improve geocoder" />
+    <option name="LAST_COMMIT_MESSAGE" value="Improve geocoder" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
