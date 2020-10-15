@@ -320,6 +320,7 @@ const CreateMapDialog: React.FC<{
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const history = useHistory();
+    const {formatMessage} = useIntl();
 
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
@@ -429,8 +430,9 @@ const MapEdition: React.FC = () => {
                 >
                     <Geocoder
                         containerRef={geocoderContainerReference}
+                        placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
                         render={(item: { properties: { maki: string }, text: string , place_name: string }) => {
-                            var maki = item.properties.maki || 'marker';
+                            const maki = item.properties.maki || 'marker';
                             return (
                                 `<div class='geocoder-dropdown-item'>
                                     <img class='geocoder-dropdown-icon'

@@ -17,5 +17,6 @@
   "identity.newPasswordHasBeenAsked": "You’ll receive a link to change a new password.",
   "cartography.maps.title": "Your maps",
   "cartography.createNewMap": "Create new map",
-  "cartography.mapHaveBeenCreated": "Your map has been created."
+  "cartography.mapHaveBeenCreated": "Your map has been created.",
+  "cartography.geocoderPlaceholder": "Find a place"
 }

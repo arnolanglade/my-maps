@@ -11,6 +11,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add icon to place (geocoder)">
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -102,14 +104,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="4701000" />
-    </task>
-    <task id="LOCAL-00001" summary="Carthography view">
-      <created>1601742421894</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1601742421894</updated>
+      <workItem from="1602691078804" duration="5948000" />
     </task>
     <task id="LOCAL-00002" summary="Carthography view">
       <created>1601742537959</created>
@@ -440,7 +435,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602780558221</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="Add icon to place (geocoder)">
+      <created>1602780905680</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1602780905680</updated>
+    </task>
+    <task id="LOCAL-00050" summary="Add icon to place (geocoder)">
+      <created>1602781940401</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1602781940402</updated>
+    </task>
+    <option name="localTasksCounter" value="51" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
