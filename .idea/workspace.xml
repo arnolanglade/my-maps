@@ -10,9 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add icon to place (geocoder)">
-      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="CS">
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -104,21 +102,7 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="5948000" />
-    </task>
-    <task id="LOCAL-00002" summary="Carthography view">
-      <created>1601742537959</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1601742537959</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Carthography view">
-      <created>1601744998458</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1601744998458</updated>
+      <workItem from="1602691078804" duration="6205000" />
     </task>
     <task id="LOCAL-00004" summary="Add router">
       <created>1601746943282</created>
@@ -449,7 +433,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602781940402</updated>
     </task>
-    <option name="localTasksCounter" value="51" />
+    <task id="LOCAL-00051" summary="Geocoder place holder">
+      <created>1602782155994</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1602782155994</updated>
+    </task>
+    <task id="LOCAL-00052" summary="CS">
+      <created>1602782189261</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1602782189261</updated>
+    </task>
+    <option name="localTasksCounter" value="53" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -478,8 +476,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Other identity forms" />
-    <MESSAGE value="Create map dialog" />
     <MESSAGE value="Add amp" />
     <MESSAGE value="Add geocoder" />
     <MESSAGE value="Add header" />
@@ -503,7 +499,9 @@
     <MESSAGE value="Improve geocoder" />
     <MESSAGE value="Add map controls" />
     <MESSAGE value="Add icon to place (geocoder)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add icon to place (geocoder)" />
+    <MESSAGE value="Geocoder place holder" />
+    <MESSAGE value="CS" />
+    <option name="LAST_COMMIT_MESSAGE" value="CS" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -551,10 +549,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602675493247" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602157915065">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602781997143">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602157915065" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602781997143" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

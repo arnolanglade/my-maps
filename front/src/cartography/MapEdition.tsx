@@ -317,19 +317,10 @@ const CreateMapDialog: React.FC<{
     );
 };
 
-const MapEdition: React.FC = () => {
+
+const Mapbox: React.FC = () => {
     const classes = useStyles();
-    const history = useHistory();
     const {formatMessage} = useIntl();
-
-    const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
-    const [profile, setProfile] = useState<Profile>();
-    const [map, setMap] = useState<Map>();
-    const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
-    const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
-    const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
-    const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
-
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [viewport, setViewport] = useState({
@@ -355,6 +346,76 @@ const MapEdition: React.FC = () => {
         },
         []
     );
+
+    return (
+        <div className={classes.mapContainer}>
+
+            <div
+                ref={geocoderContainerReference}
+                className={classes.geocoderContainer}
+            />
+            <ReactMapGL
+                ref={mapReference}
+                width="100%"
+                height="100%"
+                {...viewport}
+                mapStyle="mapbox://styles/mapbox/streets-v9"
+                mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                onViewportChange={handleViewportChange}
+            >
+                <Geocoder
+                    containerRef={geocoderContainerReference}
+                    placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
+                    render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
+                        const maki = item.properties.maki || 'marker';
+                        return (
+                            `<div class='geocoder-dropdown-item'>
+                                    <img class='geocoder-dropdown-icon'
+                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${maki}-15.svg'>
+                                    <span class='geocoder-dropdown-text'>
+                                    <strong>${item.text}</strong>
+                                    </span>
+                                </div>
+                                <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                                    ${item.place_name}
+                                </div>`
+                        );
+                    }}
+                    mapRef={mapReference}
+                    onViewportChange={handleGeocoderViewportChange}
+                    mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                />
+
+                <div className={classes.control}>
+                    <GeolocateControl
+                        positionOptions={{enableHighAccuracy: true}}
+                        trackUserLocation={true}
+                    />
+
+                    <NavigationControl className={classes.navigationControl}/>
+                </div>
+
+                <div className={classes.scaleControl}>
+                    <ScaleControl
+                        maxWidth={100}
+                        unit="metric"
+                    />
+                </div>
+            </ReactMapGL>
+        </div>
+    );
+};
+
+const MapEdition: React.FC = () => {
+    const history = useHistory();
+
+    const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
+    const [profile, setProfile] = useState<Profile>();
+    const [map, setMap] = useState<Map>();
+    const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
+    const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
+    const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
+    const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
     useEffect(() => {
         const getAndSetAuthenticationSession = async (): Promise<void> => {
@@ -413,61 +474,7 @@ const MapEdition: React.FC = () => {
                 closeDialog={() => toggleCreateMapDialog(false)}
             />
 
-            <div className={classes.mapContainer}>
-
-                <div
-                    ref={geocoderContainerReference}
-                    className={classes.geocoderContainer}
-                />
-                <ReactMapGL
-                    ref={mapReference}
-                    width="100%"
-                    height="100%"
-                    {...viewport}
-                    mapStyle="mapbox://styles/mapbox/streets-v9"
-                    mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                    onViewportChange={handleViewportChange}
-                >
-                    <Geocoder
-                        containerRef={geocoderContainerReference}
-                        placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
-                        render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
-                            const maki = item.properties.maki || 'marker';
-                            return (
-                                `<div class='geocoder-dropdown-item'>
-                                    <img class='geocoder-dropdown-icon'
-                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${maki}-15.svg'>
-                                    <span class='geocoder-dropdown-text'>
-                                    <strong>${item.text}</strong>
-                                    </span>
-                                </div>
-                                <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                                    ${item.place_name}
-                                </div>`
-                            );
-                        }}
-                        mapRef={mapReference}
-                        onViewportChange={handleGeocoderViewportChange}
-                        mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                    />
-
-                    <div className={classes.control}>
-                        <GeolocateControl
-                            positionOptions={{enableHighAccuracy: true}}
-                            trackUserLocation={true}
-                        />
-
-                        <NavigationControl className={classes.navigationControl}/>
-                    </div>
-
-                    <div className={classes.scaleControl}>
-                        <ScaleControl
-                            maxWidth={100}
-                            unit="metric"
-                        />
-                    </div>
-                </ReactMapGL>
-            </div>
+            <Mapbox />
         </div>
     );
 }
