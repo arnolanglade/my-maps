@@ -1,40 +1,27 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
-import {toast} from 'react-toastify';
 import {useIntl} from 'react-intl';
 import {getProfile, ProfileService} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account/account-service';
-import {getMap, getMapList, createNewMap, MapService, Marker, MapList} from '../map-service';
+import {getMap, MapService, Marker} from '../map-service';
 import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl, Marker as MapMarker} from 'react-map-gl';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import AddIcon from '@material-ui/icons/Add';
 import Geocoder from 'react-map-gl-geocoder'
 import {
-    Button,
     IconButton,
-    Popover,
     Typography,
     Divider,
     Drawer,
-    List,
-    ListItem,
-    ListItemText,
     Avatar,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    TextField,
-    Dialog,
-    Toolbar,
-    AppBar,
 } from '@material-ui/core';
 import {makeStyles} from '@material-ui/core/styles';
 import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import Alert from "@material-ui/lab/Alert";
 import icons from './marker.svg';
 import MapAppBar from "./layout/MapAppBar";
 import ProfilePopover from "./layout/ProfilePopover";
 import MapListDrawer from "./layout/MapListDrawer";
+import CreateMapDialog from "./layout/CreateMapDialog";
 
 const drawerWidth = 500;
 
@@ -127,58 +114,7 @@ const useStyles = makeStyles((theme) => ({
 
 
 
-const CreateMapDialog: React.FC<{
-    isCreateMapDialogOpen: boolean,
-    closeDialog: () => void,
-}> = ({isCreateMapDialogOpen, closeDialog}) => {
-    const {formatMessage} = useIntl();
-    const [name, setName] = useState<string>('');
-    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
 
-    const createMap = async () => {
-        try {
-            await createNewMap(name);
-            closeDialog();
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
-        } catch (e) {
-            setSubmissionFormFailed(true);
-        }
-    };
-
-    return (
-        <Dialog
-            open={isCreateMapDialogOpen}
-            fullWidth={true}
-            onClose={closeDialog}
-            aria-labelledby="form-dialog-title"
-        >
-            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
-            <DialogContent>
-                {
-                    submissionFormFailed &&
-                    <Alert severity="error">{formatMessage({id: 'identity.loginError'})}</Alert>
-                }
-                <TextField
-                    autoFocus
-                    margin="dense"
-                    id="name"
-                    label={formatMessage({id: 'name'})}
-                    fullWidth
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-                    value={name}
-                />
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={closeDialog} color="primary">
-                    {formatMessage({id: 'cancel'})}
-                </Button>
-                <Button onClick={createMap} color="primary">
-                    {formatMessage({id: 'create'})}
-                </Button>
-            </DialogActions>
-        </Dialog>
-    );
-};
 
 
 const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
