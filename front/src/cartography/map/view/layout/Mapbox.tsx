@@ -1,4 +1,9 @@
 import React, {useCallback, useRef, useState} from "react";
+import {useIntl} from "react-intl";
+import {makeStyles} from "@material-ui/core/styles";
+import {Marker} from "../../map-service";
+import ReactMapGL, {GeolocateControl, Marker as MapMarker, NavigationControl, ScaleControl} from "react-map-gl";
+import Geocoder from "react-map-gl-geocoder";
 import {
     Avatar,
     Divider,
@@ -6,14 +11,9 @@ import {
     IconButton,
     Typography,
 } from "@material-ui/core";
-import {useIntl} from "react-intl";
-import {Marker} from "../../map-service";
-import ReactMapGL, {GeolocateControl, Marker as MapMarker, NavigationControl, ScaleControl} from "react-map-gl";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import AddIcon from "@material-ui/icons/Add";
-import Geocoder from "react-map-gl-geocoder";
-import icons from "../marker.svg";
-import {makeStyles} from "@material-ui/core/styles";
+import icons from "./marker.svg";
 
 const drawerWidth = 500;
 
