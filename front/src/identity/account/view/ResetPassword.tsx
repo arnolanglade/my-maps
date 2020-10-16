@@ -2,7 +2,7 @@ import React, {ChangeEvent, FormEvent, useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
 import {makeStyles} from '@material-ui/core/styles';
 import {useHistory, useParams} from "react-router-dom";
-import {isRenewalPasswordRequestValid, resetPassword} from "../service/account-service";
+import {isRenewalPasswordRequestValid, resetPassword} from "../account-service";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import Alert from '@material-ui/lab/Alert';
