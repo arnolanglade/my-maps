@@ -10,8 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create &quot;module&quot; contract">
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapAppBar.tsx" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create MapAppBar">
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/ProfilePopover.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -107,14 +107,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="6915000" />
-    </task>
-    <task id="LOCAL-00016" summary="Add amp">
-      <created>1601829701780</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1601829701780</updated>
+      <workItem from="1602863545734" duration="7300000" />
     </task>
     <task id="LOCAL-00017" summary="Add geocoder">
       <created>1601984213625</created>
@@ -452,7 +445,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602887009436</updated>
     </task>
-    <option name="localTasksCounter" value="65" />
+    <task id="LOCAL-00065" summary="Create MapAppBar">
+      <created>1602887406186</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1602887406186</updated>
+    </task>
+    <option name="localTasksCounter" value="66" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -481,7 +481,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Get Map List" />
     <MESSAGE value="Clean" />
     <MESSAGE value="check if user is authenticated" />
     <MESSAGE value="Display error message" />
@@ -506,7 +505,8 @@
     <MESSAGE value="REname code" />
     <MESSAGE value="Move code" />
     <MESSAGE value="Create &quot;module&quot; contract" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create &quot;module&quot; contract" />
+    <MESSAGE value="Create MapAppBar" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create MapAppBar" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
