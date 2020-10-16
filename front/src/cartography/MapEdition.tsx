@@ -80,6 +80,7 @@ const useStyles = makeStyles((theme) => ({
         width: '100%'
     },
     sidebarPaper: {
+        marginTop: 80,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
         },
@@ -112,6 +113,12 @@ const useStyles = makeStyles((theme) => ({
         position: 'absolute',
         left: 100,
         bottom: 10
+    },
+    markerDescription: {
+        padding: theme.spacing(1),
+    },
+    markerAction: {
+        textAlign: 'left',
     },
     geocoderContainer: {
         position: 'absolute',
@@ -324,9 +331,11 @@ const CreateMapDialog: React.FC<{
 };
 
 
-const Mapbox: React.FC<{markers?: Marker[]}> = ({markers}) => {
+const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
+    const [displayedMarker, displayMarker] = useState<Marker | null>(null);
+    const isMarkerDrawerOpen = Boolean(displayedMarker);
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [viewport, setViewport] = useState({
@@ -353,8 +362,42 @@ const Mapbox: React.FC<{markers?: Marker[]}> = ({markers}) => {
         []
     );
 
+    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
+        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+            return;
+        }
+    };
+
     return (
         <div className={classes.mapContainer}>
+            <Drawer variant="persistent" anchor={'left'}
+                    open={isMarkerDrawerOpen}
+                    className={classes.sidebar}
+                    classes={{
+                        paper: classes.sidebarPaper,
+                    }}
+                    onClose={onCloseSidebar(false)}>
+                <div className={classes.sidebarHeader}>
+                    <Typography variant="h5" className={classes.sidebarTitle}>
+                        {displayedMarker?.place.name}
+                    </Typography>
+                    <IconButton onClick={() => displayMarker(null)}>
+                        <ChevronLeftIcon/>
+                    </IconButton>
+                </div>
+                <Divider/>
+                <div className={classes.markerAction}>
+                    <IconButton>
+                        <Avatar>
+                            <AddIcon/>
+                        </Avatar>
+                    </IconButton>
+                </div>
+                <Divider/>
+                <div className={classes.markerDescription}>
+                    {displayedMarker?.place.description}
+                </div>
+            </Drawer>
 
             <div
                 ref={geocoderContainerReference}
@@ -397,11 +440,13 @@ const Mapbox: React.FC<{markers?: Marker[]}> = ({markers}) => {
                 {
                     markers?.map((marker) => {
                         return (
-                            <MapMarker key={marker.id}
-                                    longitude={marker.longitude}
-                                    latitude={marker.latitude}
+                            <MapMarker
+                                key={marker.id}
+                                longitude={marker.longitude}
+                                latitude={marker.latitude}
                             >
                                 <svg
+                                    onClick={() => displayMarker(marker)}
                                     className={classes.marker}
                                 >
                                     <use xlinkHref={`${icons}#${marker.icon}-15`}/>

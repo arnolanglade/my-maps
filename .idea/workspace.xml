@@ -10,11 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Geocode config">
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/marker.svg" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add markers">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/service/map.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,14 +103,8 @@
       <workItem from="1602172890906" duration="1035000" />
       <workItem from="1602174641747" duration="1814000" />
       <workItem from="1602176700888" duration="312000" />
-      <workItem from="1602691078804" duration="12902000" />
-    </task>
-    <task id="LOCAL-00007" summary="Login page">
-      <created>1601759475126</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1601759475126</updated>
+      <workItem from="1602691078804" duration="14017000" />
+      <workItem from="1602847301562" duration="2307000" />
     </task>
     <task id="LOCAL-00008" summary="Login page">
       <created>1601759615002</created>
@@ -450,7 +442,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602783959005</updated>
     </task>
-    <option name="localTasksCounter" value="56" />
+    <task id="LOCAL-00056" summary="Add markers">
+      <created>1602798072846</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1602798072846</updated>
+    </task>
+    <option name="localTasksCounter" value="57" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -479,7 +478,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="App bar component" />
     <MESSAGE value="Profile popover component" />
     <MESSAGE value="Sidebar component" />
     <MESSAGE value="CreateMapDialog component" />
@@ -504,7 +502,8 @@
     <MESSAGE value="Mapbox component" />
     <MESSAGE value="Geocode localization" />
     <MESSAGE value="Geocode config" />
-    <option name="LAST_COMMIT_MESSAGE" value="Geocode config" />
+    <MESSAGE value="Add markers" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add markers" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
