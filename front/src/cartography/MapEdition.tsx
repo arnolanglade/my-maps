@@ -36,7 +36,7 @@ import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import Alert from "@material-ui/lab/Alert";
 import icons from './marker.svg';
 
-const sidebarWidth = 500;
+const drawerWidth = 500;
 
 const useStyles = makeStyles((theme) => ({
     profilePopover: {
@@ -66,29 +66,29 @@ const useStyles = makeStyles((theme) => ({
     menuTitle: {
         flexGrow: 1,
     },
-    sidebar: {
+    drawer: {
         flexShrink: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
         },
         [theme.breakpoints.up('sm')]: {
-            width: sidebarWidth,
+            width: drawerWidth,
         },
     },
-    sidebarTitle: {
+    drawerTitle: {
         padding: theme.spacing(1),
         width: '100%'
     },
-    sidebarPaper: {
+    drawerPaper: {
         marginTop: 80,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
         },
         [theme.breakpoints.up('sm')]: {
-            width: sidebarWidth,
+            width: drawerWidth,
         },
     },
-    sidebarHeader: {
+    drawerHeader: {
         display: 'flex',
         alignItems: 'center',
         padding: theme.spacing(0, 1),
@@ -139,11 +139,11 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const TopBar: React.FC<{
+const MapAppBar: React.FC<{
     title: string,
-    openSidebar: () => void,
+    openDrawer: () => void,
     openProfile: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({title, openSidebar, openProfile}) => {
+}> = ({title, openDrawer, openProfile}) => {
     const classes = useStyles();
 
     return (
@@ -152,7 +152,7 @@ const TopBar: React.FC<{
                 <IconButton
                     color="inherit"
                     aria-label="open drawer"
-                    onClick={openSidebar}
+                    onClick={openDrawer}
                     edge="start"
                 >
                     <MenuIcon/>
@@ -215,11 +215,11 @@ const ProfilePopover: React.FC<{
     );
 };
 
-const Sidebar: React.FC<{
-    isSidebarOpen: boolean,
-    closeSidebar: () => void,
+const MapListDrawer: React.FC<{
+    isDrawerOpen: boolean,
+    closeDrawer: () => void,
     openCreateMapDialog: () => void
-}> = ({isSidebarOpen, closeSidebar, openCreateMapDialog}) => {
+}> = ({isDrawerOpen, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<MapList[]>();
@@ -237,7 +237,7 @@ const Sidebar: React.FC<{
         return null;
     }
 
-    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
+    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
         }
@@ -245,14 +245,14 @@ const Sidebar: React.FC<{
 
     return (
         <Drawer variant="persistent" anchor={'left'}
-                open={isSidebarOpen}
-                className={classes.sidebar}
+                open={isDrawerOpen}
+                className={classes.drawer}
                 classes={{
-                    paper: classes.sidebarPaper,
+                    paper: classes.drawerPaper,
                 }}
-                onClose={onCloseSidebar(false)}>
-            <div className={classes.sidebarHeader}>
-                <Typography variant="h5" className={classes.sidebarTitle}>
+                onClose={onCloseDrawer(false)}>
+            <div className={classes.drawerHeader}>
+                <Typography variant="h5" className={classes.drawerTitle}>
                     {formatMessage({id: 'cartography.maps.title'})}
                     <IconButton onClick={openCreateMapDialog}>
                         <Avatar>
@@ -260,7 +260,7 @@ const Sidebar: React.FC<{
                         </Avatar>
                     </IconButton>
                 </Typography>
-                <IconButton onClick={closeSidebar}>
+                <IconButton onClick={closeDrawer}>
                     <ChevronLeftIcon/>
                 </IconButton>
             </div>
@@ -362,7 +362,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
         []
     );
 
-    const onCloseSidebar = (open: boolean) => (event: { key: string, type: string }) => {
+    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
         }
@@ -372,13 +372,13 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
         <div className={classes.mapContainer}>
             <Drawer variant="persistent" anchor={'left'}
                     open={isMarkerDrawerOpen}
-                    className={classes.sidebar}
+                    className={classes.drawer}
                     classes={{
-                        paper: classes.sidebarPaper,
+                        paper: classes.drawerPaper,
                     }}
-                    onClose={onCloseSidebar(false)}>
-                <div className={classes.sidebarHeader}>
-                    <Typography variant="h5" className={classes.sidebarTitle}>
+                    onClose={onCloseDrawer(false)}>
+                <div className={classes.drawerHeader}>
+                    <Typography variant="h5" className={classes.drawerTitle}>
                         {displayedMarker?.place.name}
                     </Typography>
                     <IconButton onClick={() => displayMarker(null)}>
@@ -482,7 +482,7 @@ const MapEdition: React.FC = () => {
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
-    const [isSidebarOpen, toggleSidebarState] = useState<boolean>(false);
+    const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
@@ -520,9 +520,9 @@ const MapEdition: React.FC = () => {
 
     return (
         <div>
-            <TopBar
+            <MapAppBar
                 title={map ? map.name : ''}
-                openSidebar={() => toggleSidebarState(true)}
+                openDrawer={() => toggleDrawerState(true)}
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
@@ -533,9 +533,9 @@ const MapEdition: React.FC = () => {
                 profilePopoverAnchor={profilePopoverAnchor}
             />
 
-            <Sidebar
-                isSidebarOpen={isSidebarOpen}
-                closeSidebar={() => toggleSidebarState(false)}
+            <MapListDrawer
+                isDrawerOpen={isDrawerOpen}
+                closeDrawer={() => toggleDrawerState(false)}
                 openCreateMapDialog={() => toggleCreateMapDialog(true)}
             />
 

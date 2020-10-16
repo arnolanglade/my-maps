@@ -10,8 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Add markers">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Rename things">
       <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -105,20 +104,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-    </task>
-    <task id="LOCAL-00008" summary="Login page">
-      <created>1601759615002</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1601759615002</updated>
-    </task>
-    <task id="LOCAL-00009" summary="Identity pages">
-      <created>1601803139974</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1601803139974</updated>
+      <workItem from="1602863545734" duration="328000" />
     </task>
     <task id="LOCAL-00010" summary="Identity pages">
       <created>1601803164496</created>
@@ -449,7 +435,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602798072846</updated>
     </task>
-    <option name="localTasksCounter" value="57" />
+    <task id="LOCAL-00057" summary="Add marker drawer">
+      <created>1602863610799</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1602863610800</updated>
+    </task>
+    <task id="LOCAL-00058" summary="Rename things">
+      <created>1602863825572</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1602863825572</updated>
+    </task>
+    <option name="localTasksCounter" value="59" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -478,8 +478,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Profile popover component" />
-    <MESSAGE value="Sidebar component" />
     <MESSAGE value="CreateMapDialog component" />
     <MESSAGE value="Get profile" />
     <MESSAGE value="Get Map" />
@@ -503,7 +501,9 @@
     <MESSAGE value="Geocode localization" />
     <MESSAGE value="Geocode config" />
     <MESSAGE value="Add markers" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add markers" />
+    <MESSAGE value="Add marker drawer" />
+    <MESSAGE value="Rename things" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rename things" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -539,10 +539,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="1976" y="122" width="1234" height="881" maximized="true" key="dock-window-1" timestamp="1601803624916">
+    <state x="2443" y="112" width="921" height="879" maximized="true" key="dock-window-1" timestamp="1602863889251">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="1976" y="122" width="1234" height="881" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601803624916" />
+    <state x="2443" y="112" width="921" height="879" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602863889251" />
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
