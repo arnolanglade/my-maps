@@ -1,5 +1,5 @@
 import React, {MouseEvent} from "react";
-import { Button, Popover, Typography} from "@material-ui/core";
+import {Button, Popover, Typography} from "@material-ui/core";
 import AccountCircleIcon from "@material-ui/icons/AccountCircle";
 import {makeStyles} from "@material-ui/core/styles";
 import {ProfileService} from "../../../profile";
@@ -67,6 +67,5 @@ const ProfilePopover: React.FC<{
         </Popover>
     );
 };
-
 
 export default ProfilePopover;
