@@ -10,16 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Move code">
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/profile/index.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/front/src/identity/account/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create &quot;module&quot; contract">
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapAppBar.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/account/account-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/account-service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,7 +34,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography/profile" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -51,11 +44,11 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography" />
-      <recent name="$PROJECT_DIR$/front/src/identity" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
@@ -114,14 +107,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="6236000" />
-    </task>
-    <task id="LOCAL-00015" summary="Create map dialog">
-      <created>1601812170415</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1601812170415</updated>
+      <workItem from="1602863545734" duration="6915000" />
     </task>
     <task id="LOCAL-00016" summary="Add amp">
       <created>1601829701780</created>
@@ -459,7 +445,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602880054348</updated>
     </task>
-    <option name="localTasksCounter" value="64" />
+    <task id="LOCAL-00064" summary="Create &quot;module&quot; contract">
+      <created>1602887009436</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1602887009436</updated>
+    </task>
+    <option name="localTasksCounter" value="65" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -488,7 +481,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Get Map" />
     <MESSAGE value="Get Map List" />
     <MESSAGE value="Clean" />
     <MESSAGE value="check if user is authenticated" />
@@ -513,7 +505,8 @@
     <MESSAGE value="Rename things" />
     <MESSAGE value="REname code" />
     <MESSAGE value="Move code" />
-    <option name="LAST_COMMIT_MESSAGE" value="Move code" />
+    <MESSAGE value="Create &quot;module&quot; contract" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create &quot;module&quot; contract" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -524,9 +517,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1602175917865">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1602887068363">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602175917865" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1601829491909">
       <screen x="1920" y="0" width="1920" height="1080" />
@@ -537,9 +531,10 @@
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602878043462" />
-    <state width="498" height="446" key="SwitcherDM" timestamp="1602785948371">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state width="498" height="435" key="SwitcherDM" timestamp="1602887369243">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
     <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
     <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601750219187">
       <screen x="1920" y="0" width="1920" height="1080" />

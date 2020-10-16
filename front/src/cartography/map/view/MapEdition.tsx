@@ -9,7 +9,6 @@ import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ExitToAppIcon from '@material-ui/icons/ExitToApp';
 import AddIcon from '@material-ui/icons/Add';
-import MenuIcon from '@material-ui/icons/Menu';
 import Geocoder from 'react-map-gl-geocoder'
 import {
     Button,
@@ -35,6 +34,7 @@ import {Link, useHistory} from "react-router-dom";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import Alert from "@material-ui/lab/Alert";
 import icons from './marker.svg';
+import MapAppBar from "./layout/MapAppBar";
 
 const drawerWidth = 500;
 
@@ -44,9 +44,6 @@ const useStyles = makeStyles((theme) => ({
         width: 250,
         height: 156,
         textAlign: 'center'
-    },
-    profileButton: {
-        color: '#FFFFFF'
     },
     profilePopoverLogoutButton: {
         top: 30,
@@ -58,13 +55,6 @@ const useStyles = makeStyles((theme) => ({
         top: 10,
         right: 10,
         zIndex: 1000
-    },
-    menu: {
-        flexGrow: 1,
-        padding: theme.spacing(1)
-    },
-    menuTitle: {
-        flexGrow: 1,
     },
     drawer: {
         flexShrink: 0,
@@ -139,34 +129,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MapAppBar: React.FC<{
-    title: string,
-    openDrawer: () => void,
-    openProfile: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({title, openDrawer, openProfile}) => {
-    const classes = useStyles();
 
-    return (
-        <AppBar>
-            <Toolbar className={classes.menu}>
-                <IconButton
-                    color="inherit"
-                    aria-label="open drawer"
-                    onClick={openDrawer}
-                    edge="start"
-                >
-                    <MenuIcon/>
-                </IconButton>
-                <Typography variant="h6" noWrap className={classes.menuTitle}>
-                    {title}
-                </Typography>
-                <IconButton onClick={openProfile}>
-                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton}/>
-                </IconButton>
-            </Toolbar>
-        </AppBar>
-    );
-};
 
 const ProfilePopover: React.FC<{
     profile?: ProfileService
