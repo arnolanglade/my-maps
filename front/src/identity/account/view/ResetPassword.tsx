@@ -37,7 +37,7 @@ const ResetPassword: React.FC = () => {
         }
 
         checkIfRequestIsValid();
-    }, []);
+    }, [history, params.token]);
 
     const onSubmit = async () => {
         try {

@@ -18,3 +18,7 @@ dependencies: front/node_modules
 
 .PHONY: app-dev
 app-dev: up dependencies
+
+.PHONY: fix-cs-front
+fix-cs-front: front/node_modules
+	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src --fix

@@ -119,7 +119,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                 ...geocoderDefaultOverrides
             });
         },
-        []
+        [handleViewportChange]
     );
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {

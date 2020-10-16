@@ -10,8 +10,12 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Improve import">
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/CreateMapDialog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/CreateMapDialog.tsx" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Make prop optional">
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,11 +54,11 @@
       <recent name="$PROJECT_DIR$/front/src/cartography" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map" />
-      <recent name="$PROJECT_DIR$/front/src/identity/account/view" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -106,28 +110,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="9085000" />
-    </task>
-    <task id="LOCAL-00025" summary="Clean">
-      <created>1602010420715</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1602010420715</updated>
-    </task>
-    <task id="LOCAL-00026" summary="Get profile">
-      <created>1602069566292</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1602069566292</updated>
-    </task>
-    <task id="LOCAL-00027" summary="Get Map">
-      <created>1602070155896</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1602070155896</updated>
+      <workItem from="1602863545734" duration="9806000" />
     </task>
     <task id="LOCAL-00028" summary="Get Map">
       <created>1602070210584</created>
@@ -451,7 +434,28 @@
       <option name="project" value="LOCAL" />
       <updated>1602889526844</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="Improve import">
+      <created>1602889559832</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1602889559832</updated>
+    </task>
+    <task id="LOCAL-00075" summary="Improve import">
+      <created>1602889717457</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1602889717457</updated>
+    </task>
+    <task id="LOCAL-00076" summary="Make prop optional">
+      <created>1602889864966</created>
+      <option name="number" value="00076" />
+      <option name="presentableId" value="LOCAL-00076" />
+      <option name="project" value="LOCAL" />
+      <updated>1602889864966</updated>
+    </task>
+    <option name="localTasksCounter" value="77" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -480,7 +484,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Create map form" />
     <MESSAGE value="Notification system" />
     <MESSAGE value="Side style" />
     <MESSAGE value="Move ToastContainer" />
@@ -505,7 +508,8 @@
     <MESSAGE value="Create CreateMapDialog" />
     <MESSAGE value="Create Mapbox" />
     <MESSAGE value="Improve import" />
-    <option name="LAST_COMMIT_MESSAGE" value="Improve import" />
+    <MESSAGE value="Make prop optional" />
+    <option name="LAST_COMMIT_MESSAGE" value="Make prop optional" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -552,15 +556,15 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="650" y="270" width="620" height="566" key="find.popup" timestamp="1602889078366">
-      <screen x="0" y="27" width="1920" height="1053" />
-    </state>
-    <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602881859782" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602885107311">
+    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602889603595">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602885107311" />
+    <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
+    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602889603595" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602890224543">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602890224543" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

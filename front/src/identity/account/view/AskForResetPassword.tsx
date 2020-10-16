@@ -1,4 +1,4 @@
-import React, {ChangeEvent, FormEvent, useEffect, useState} from 'react';
+import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
 import {makeStyles} from '@material-ui/core/styles';
