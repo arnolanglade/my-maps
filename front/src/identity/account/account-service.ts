@@ -1,9 +1,3 @@
-type AccountService = {
-    username: string;
-    email: string;
-    password: string;
-}
-
 export const isAuthenticationSessionAvailable = (): boolean => {
     return true;
 }

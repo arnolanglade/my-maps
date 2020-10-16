@@ -11,8 +11,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Move code">
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/service/map-service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/profile/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/front/src/identity/account/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/account-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/account-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +41,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography/profile" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -44,18 +51,18 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
+      <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography" />
       <recent name="$PROJECT_DIR$/front/src/identity" />
-      <recent name="$PROJECT_DIR$/front/src/application/notification" />
-      <recent name="$PROJECT_DIR$/front/src/identity/layout" />
-      <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
       <recent name="$PROJECT_DIR$/front/src/identity/account/view" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/service" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map/view" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map/service" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -107,21 +114,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="2462000" />
-    </task>
-    <task id="LOCAL-00013" summary="Login form">
-      <created>1601807978695</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1601807978695</updated>
-    </task>
-    <task id="LOCAL-00014" summary="Other identity forms">
-      <created>1601808718771</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1601808718771</updated>
+      <workItem from="1602863545734" duration="6236000" />
     </task>
     <task id="LOCAL-00015" summary="Create map dialog">
       <created>1601812170415</created>
@@ -452,7 +445,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602878436937</updated>
     </task>
-    <option name="localTasksCounter" value="62" />
+    <task id="LOCAL-00062" summary="REname code">
+      <created>1602879910841</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1602879910841</updated>
+    </task>
+    <task id="LOCAL-00063" summary="Move code">
+      <created>1602880054348</created>
+      <option name="number" value="00063" />
+      <option name="presentableId" value="LOCAL-00063" />
+      <option name="project" value="LOCAL" />
+      <updated>1602880054348</updated>
+    </task>
+    <option name="localTasksCounter" value="64" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -481,7 +488,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Get profile" />
     <MESSAGE value="Get Map" />
     <MESSAGE value="Get Map List" />
     <MESSAGE value="Clean" />
@@ -505,6 +511,7 @@
     <MESSAGE value="Add markers" />
     <MESSAGE value="Add marker drawer" />
     <MESSAGE value="Rename things" />
+    <MESSAGE value="REname code" />
     <MESSAGE value="Move code" />
     <option name="LAST_COMMIT_MESSAGE" value="Move code" />
   </component>
@@ -550,14 +557,14 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602675493247">
+    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602881859782">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602675493247" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602784307771">
+    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602881859782" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602885107311">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602784307771" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602885107311" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
