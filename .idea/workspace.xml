@@ -10,8 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create MapListDrawer">
-      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/CreateMapDialog.tsx" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Create CreateMapDialog">
+      <change afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -107,14 +107,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="8249000" />
-    </task>
-    <task id="LOCAL-00019" summary="Add header">
-      <created>1602006416150</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1602006416150</updated>
+      <workItem from="1602863545734" duration="8748000" />
     </task>
     <task id="LOCAL-00020" summary="App bar component">
       <created>1602007847442</created>
@@ -452,7 +445,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602888339789</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="Create CreateMapDialog">
+      <created>1602888726467</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1602888726467</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -481,7 +481,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Display error message" />
     <MESSAGE value="Identity page layout" />
     <MESSAGE value="Move services" />
     <MESSAGE value="Create map form" />
@@ -506,7 +505,8 @@
     <MESSAGE value="Create MapAppBar" />
     <MESSAGE value="Create ProfilePopover" />
     <MESSAGE value="Create MapListDrawer" />
-    <option name="LAST_COMMIT_MESSAGE" value="Create MapListDrawer" />
+    <MESSAGE value="Create CreateMapDialog" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create CreateMapDialog" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -522,9 +522,10 @@
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602175917865" />
-    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1601829491909">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="752" y="243" width="405" height="633" key="RollbackChangesDialog" timestamp="1602889178273">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state x="752" y="243" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889178273" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829491909" />
     <state x="2369" y="174" key="SettingsEditor" timestamp="1602878043462">
       <screen x="1920" y="0" width="1920" height="1080" />
@@ -552,9 +553,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602881859782">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="650" y="270" width="620" height="566" key="find.popup" timestamp="1602889078366">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602881859782" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602885107311">
       <screen x="1920" y="0" width="1920" height="1080" />
