@@ -4,7 +4,7 @@ import {getProfile, ProfileService} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
 import {getMap, MapService} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
-import ProfilePopover from "./layout/ProfilePopover";
+import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import Mapbox from "./layout/Mapbox";
