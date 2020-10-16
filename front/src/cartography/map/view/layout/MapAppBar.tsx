@@ -18,7 +18,7 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapAppBar: React.FC<{
-    title: string,
+    title?: string,
     openDrawer: () => void,
     openProfile: (event: MouseEvent<HTMLButtonElement>) => void
 }> = ({title, openDrawer, openProfile}) => {

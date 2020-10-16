@@ -54,7 +54,7 @@ const MapEdition: React.FC = () => {
     return (
         <div>
             <MapAppBar
-                title={map ? map.name : ''}
+                title={map?.name}
                 openDrawer={() => toggleDrawerState(true)}
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
