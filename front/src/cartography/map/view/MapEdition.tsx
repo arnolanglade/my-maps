@@ -1,33 +1,17 @@
-import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
-import {useIntl} from 'react-intl';
+import React, {useState, useEffect} from 'react';
+import {useHistory} from "react-router-dom";
 import {getProfile, ProfileService} from '../../profile';
-import {isAuthenticationSessionAvailable} from '../../../identity/account/account-service';
-import {getMap, MapService, Marker} from '../map-service';
-import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl, Marker as MapMarker} from 'react-map-gl';
-import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
-import AddIcon from '@material-ui/icons/Add';
-import Geocoder from 'react-map-gl-geocoder'
-import {
-    IconButton,
-    Typography,
-    Divider,
-    Drawer,
-    Avatar,
-} from '@material-ui/core';
-import {makeStyles} from '@material-ui/core/styles';
-import {Link, useHistory} from "react-router-dom";
-import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import icons from './marker.svg';
+import {isAuthenticationSessionAvailable} from '../../../identity/account';
+import {getMap, MapService} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import ProfilePopover from "./layout/ProfilePopover";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import Mapbox from "./layout/Mapbox";
-
+import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const MapEdition: React.FC = () => {
     const history = useHistory();
-
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<ProfileService>();
     const [map, setMap] = useState<MapService>();
