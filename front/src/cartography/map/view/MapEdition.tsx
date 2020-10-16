@@ -1,9 +1,9 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from 'react-intl';
-import {getProfile, Profile} from '../../profile/service/profile';
-import {isAuthenticationSessionAvailable} from '../../../identity/account/service/account';
-import {getMap, getMapList, createNewMap, Map, Marker, MapList} from '../service/map';
+import {getProfile, ProfileService} from '../../profile/service/profile-service';
+import {isAuthenticationSessionAvailable} from '../../../identity/account/service/account-service';
+import {getMap, getMapList, createNewMap, MapService, Marker, MapList} from '../service/map-service';
 import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl, Marker as MapMarker} from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
@@ -169,7 +169,7 @@ const MapAppBar: React.FC<{
 };
 
 const ProfilePopover: React.FC<{
-    profile?: Profile
+    profile?: ProfileService
     isProfilePopoverOpen: boolean,
     profilePopoverAnchor: HTMLButtonElement | null,
     closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
@@ -480,8 +480,8 @@ const MapEdition: React.FC = () => {
     const history = useHistory();
 
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
-    const [profile, setProfile] = useState<Profile>();
-    const [map, setMap] = useState<Map>();
+    const [profile, setProfile] = useState<ProfileService>();
+    const [map, setMap] = useState<MapService>();
     const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);

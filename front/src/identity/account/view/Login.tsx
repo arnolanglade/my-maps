@@ -2,7 +2,7 @@ import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
 import {useHistory} from 'react-router-dom';
 import {makeStyles} from '@material-ui/core/styles';
-import {login} from '../service/account';
+import {login} from '../service/account-service';
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import Grid from '@material-ui/core/Grid';

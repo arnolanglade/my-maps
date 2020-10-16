@@ -9,12 +9,12 @@ export type Marker = {
     },
 };
 
-export type Map = {
+export type MapService = {
     name: string,
     markers: Marker[]
 };
 
-export const getMap = (): Map => {
+export const getMap = (): MapService => {
     return {
         name : 'Edimbourg',
         markers: [

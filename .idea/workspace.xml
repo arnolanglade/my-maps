@@ -10,18 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Rename things">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/marker.svg" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/marker.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/service/map.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/AskForResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/AskForResetPassword.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/CreateAccount.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/Login.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/layout/IdentityPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/service/profile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/profile/service/profile.ts" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Move code">
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/service/map-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,11 +51,11 @@
       <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/identity/account/view" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/service" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/service" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -116,14 +107,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="1772000" />
-    </task>
-    <task id="LOCAL-00012" summary="Rework routing">
-      <created>1601803640644</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1601803640644</updated>
+      <workItem from="1602863545734" duration="2462000" />
     </task>
     <task id="LOCAL-00013" summary="Login form">
       <created>1601807978695</created>
@@ -461,7 +445,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602864001002</updated>
     </task>
-    <option name="localTasksCounter" value="61" />
+    <task id="LOCAL-00061" summary="Move code">
+      <created>1602878436937</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1602878436937</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -490,7 +481,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="CreateMapDialog component" />
     <MESSAGE value="Get profile" />
     <MESSAGE value="Get Map" />
     <MESSAGE value="Get Map List" />
@@ -515,7 +505,8 @@
     <MESSAGE value="Add markers" />
     <MESSAGE value="Add marker drawer" />
     <MESSAGE value="Rename things" />
-    <option name="LAST_COMMIT_MESSAGE" value="Rename things" />
+    <MESSAGE value="Move code" />
+    <option name="LAST_COMMIT_MESSAGE" value="Move code" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">

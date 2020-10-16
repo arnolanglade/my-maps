@@ -1,4 +1,4 @@
-type Account = {
+type AccountService = {
     username: string;
     email: string;
     password: string;
