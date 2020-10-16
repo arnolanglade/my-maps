@@ -1,23 +1,17 @@
-import React, {MouseEvent, useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
+import {useIntl} from "react-intl";
+import {makeStyles} from "@material-ui/core/styles";
+import {getMapList, MapList} from "../../map-service";
 import {
     Avatar,
-    Button,
     Divider,
     Drawer,
     IconButton,
     List,
     ListItem,
     ListItemText,
-    Popover,
     Typography
 } from "@material-ui/core";
-import AccountCircleIcon from "@material-ui/icons/AccountCircle";
-import {makeStyles} from "@material-ui/core/styles";
-import {ProfileService} from "../../../profile";
-import {useIntl} from "react-intl";
-import {Link} from "react-router-dom";
-import ExitToAppIcon from "@material-ui/icons/ExitToApp";
-import {getMapList, MapList} from "../../map-service";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 
