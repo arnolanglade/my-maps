@@ -34,16 +34,11 @@ import Alert from "@material-ui/lab/Alert";
 import icons from './marker.svg';
 import MapAppBar from "./layout/MapAppBar";
 import ProfilePopover from "./layout/ProfilePopover";
+import MapListDrawer from "./layout/MapListDrawer";
 
 const drawerWidth = 500;
 
 const useStyles = makeStyles((theme) => ({
-    openProfileButton: {
-        position: 'absolute',
-        top: 10,
-        right: 10,
-        zIndex: 1000
-    },
     drawer: {
         flexShrink: 0,
         [theme.breakpoints.down('sm')]: {
@@ -73,6 +68,16 @@ const useStyles = makeStyles((theme) => ({
         // necessary for content to be below app bar
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
+    },
+
+
+
+
+    openProfileButton: {
+        position: 'absolute',
+        top: 10,
+        right: 10,
+        zIndex: 1000
     },
     mapContainer: {
         width: '100%',
@@ -120,67 +125,7 @@ const useStyles = makeStyles((theme) => ({
 
 
 
-const MapListDrawer: React.FC<{
-    isDrawerOpen: boolean,
-    closeDrawer: () => void,
-    openCreateMapDialog: () => void
-}> = ({isDrawerOpen, closeDrawer, openCreateMapDialog}) => {
-    const classes = useStyles();
-    const {formatMessage} = useIntl();
-    const [maps, setMaps] = useState<MapList[]>();
 
-    useEffect(() => {
-        const getAndSetMapList = async (): Promise<void> => {
-            const maps = await getMapList();
-            setMaps(maps);
-        }
-
-        getAndSetMapList();
-    }, []);
-
-    if (!maps) {
-        return null;
-    }
-
-    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-    };
-
-    return (
-        <Drawer variant="persistent" anchor={'left'}
-                open={isDrawerOpen}
-                className={classes.drawer}
-                classes={{
-                    paper: classes.drawerPaper,
-                }}
-                onClose={onCloseDrawer(false)}>
-            <div className={classes.drawerHeader}>
-                <Typography variant="h5" className={classes.drawerTitle}>
-                    {formatMessage({id: 'cartography.maps.title'})}
-                    <IconButton onClick={openCreateMapDialog}>
-                        <Avatar>
-                            <AddIcon/>
-                        </Avatar>
-                    </IconButton>
-                </Typography>
-                <IconButton onClick={closeDrawer}>
-                    <ChevronLeftIcon/>
-                </IconButton>
-            </div>
-            <Divider/>
-
-            <List>
-                {maps.map((map, index) => (
-                    <ListItem button key={map.url}>
-                        <ListItemText primary={map.name}/>
-                    </ListItem>
-                ))}
-            </List>
-        </Drawer>
-    );
-};
 
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
