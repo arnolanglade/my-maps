@@ -1,4 +1,7 @@
 import React, {ChangeEvent, useState} from "react";
+import {useIntl} from "react-intl";
+import {toast} from "react-toastify";
+import {createNewMap} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -7,9 +10,6 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
-import {useIntl} from "react-intl";
-import {createNewMap} from "../../map-service";
-import {toast} from "react-toastify";
 import Alert from "@material-ui/lab/Alert";
 
 const CreateMapDialog: React.FC<{
