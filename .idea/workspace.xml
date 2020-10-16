@@ -11,7 +11,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Rename things">
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/marker.svg" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/marker.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/service/map.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/service/map.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/AskForResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/AskForResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/CreateAccount.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/Login.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/layout/IdentityPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/layout/IdentityPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/service/profile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/profile/service/profile.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,17 +52,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/front/src/cartography/service" />
-      <recent name="$PROJECT_DIR$/front/src/identity/service" />
-      <recent name="$PROJECT_DIR$/front" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/cartography" />
       <recent name="$PROJECT_DIR$/front/src/identity" />
       <recent name="$PROJECT_DIR$/front/src/application/notification" />
       <recent name="$PROJECT_DIR$/front/src/identity/layout" />
       <recent name="$PROJECT_DIR$/front/src/application/internationalization/translation" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/front/src/identity/account/view" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/profile/service" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map/view" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map/service" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -104,21 +116,7 @@
       <workItem from="1602176700888" duration="312000" />
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
-      <workItem from="1602863545734" duration="328000" />
-    </task>
-    <task id="LOCAL-00010" summary="Identity pages">
-      <created>1601803164496</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1601803164496</updated>
-    </task>
-    <task id="LOCAL-00011" summary="Add email">
-      <created>1601803272927</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1601803272927</updated>
+      <workItem from="1602863545734" duration="1772000" />
     </task>
     <task id="LOCAL-00012" summary="Rework routing">
       <created>1601803640644</created>
@@ -449,7 +447,21 @@
       <option name="project" value="LOCAL" />
       <updated>1602863825572</updated>
     </task>
-    <option name="localTasksCounter" value="59" />
+    <task id="LOCAL-00059" summary="Rename things">
+      <created>1602863897304</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1602863897304</updated>
+    </task>
+    <task id="LOCAL-00060" summary="Rename things">
+      <created>1602864001002</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1602864001002</updated>
+    </task>
+    <option name="localTasksCounter" value="61" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -522,11 +534,11 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829491909" />
-    <state x="449" y="197" key="SettingsEditor" timestamp="1602174625280">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="2369" y="174" key="SettingsEditor" timestamp="1602878043462">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
-    <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601380353651" />
+    <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602878043462" />
     <state width="498" height="446" key="SwitcherDM" timestamp="1602785948371">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>

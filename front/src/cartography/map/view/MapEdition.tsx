@@ -1,9 +1,9 @@
 import React, {useState, useRef, useCallback, useEffect, MouseEvent, ChangeEvent} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from 'react-intl';
-import {getProfile, Profile} from '../identity/service/profile';
-import {isAuthenticationSessionAvailable} from '../identity/service/account';
-import {getMap, getMapList, createNewMap, Map, Marker, MapList} from './service/map';
+import {getProfile, Profile} from '../../profile/service/profile';
+import {isAuthenticationSessionAvailable} from '../../../identity/account/service/account';
+import {getMap, getMapList, createNewMap, Map, Marker, MapList} from '../service/map';
 import ReactMapGL, {NavigationControl, ScaleControl, GeolocateControl, Marker as MapMarker} from 'react-map-gl';
 import AccountCircleIcon from '@material-ui/icons/AccountCircle';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';

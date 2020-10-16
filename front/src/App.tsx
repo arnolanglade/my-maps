@@ -2,11 +2,11 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import {createBrowserHistory} from 'history';
 import Test from './application/internationalization';
-import MapEdition from './cartography/MapEdition';
-import CreateAccount from './identity/CreateAccount';
-import Login from './identity/Login';
-import AskForResetPassword from './identity/AskForResetPassword';
-import ResetPassword from './identity/ResetPassword';
+import MapEdition from './cartography/map/view/MapEdition';
+import CreateAccount from './identity/account/view/CreateAccount';
+import Login from './identity/account/view/Login';
+import AskForResetPassword from './identity/account/view/AskForResetPassword';
+import ResetPassword from './identity/account/view/ResetPassword';
 import {ToastContainer} from "react-toastify";
 
 function App() {

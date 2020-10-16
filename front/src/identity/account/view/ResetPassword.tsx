@@ -1,12 +1,11 @@
-import React, {ChangeEvent, FormEvent, useState} from 'react';
-import {toast} from 'react-toastify';
-import {makeStyles} from '@material-ui/core/styles';
+import React, {ChangeEvent, FormEvent, useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {useHistory} from "react-router-dom";
-import {createNewAccount} from "./service/account";
+import {makeStyles} from '@material-ui/core/styles';
+import {useHistory, useParams} from "react-router-dom";
+import {isRenewalPasswordRequestValid, resetPassword} from "../service/account";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
-import Alert from "@material-ui/lab/Alert";
+import Alert from '@material-ui/lab/Alert';
 import IdentityPage from "./layout/IdentityPage";
 
 const useStyles = makeStyles((theme) => ({
@@ -19,21 +18,31 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const CreateAccount: React.FC = () => {
+const ResetPassword: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
+    const params = useParams<{ token: string }>();
 
-    const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [email, setEmail] = useState<string>('');
+    const [passwordConfirmed, setPasswordConfirmed] = useState<string>('');
     const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
+
+    useEffect(() => {
+        const checkIfRequestIsValid = async (): Promise<void> => {
+            const isValid = await isRenewalPasswordRequestValid(params.token);
+            if (!isValid) {
+                history.push(`/maps`);
+            }
+        }
+
+        checkIfRequestIsValid();
+    }, []);
 
     const onSubmit = async () => {
         try {
-            await createNewAccount(username, password, email);
+            await resetPassword(password);
             history.push(`/login`);
-            toast.success(formatMessage({id: 'identity.accountHaveBeenCreated'}));
         } catch (e) {
             setSubmissionFormFailed(true);
         }
@@ -50,32 +59,6 @@ const CreateAccount: React.FC = () => {
                     submissionFormFailed &&
                     <Alert severity="error">{formatMessage({id: 'identity.formSubmissionError'})}</Alert>
                 }
-                <TextField
-                    variant="outlined"
-                    margin="normal"
-                    required
-                    fullWidth
-                    id="username"
-                    label={formatMessage({id: 'username'})}
-                    name="username"
-                    autoComplete="username"
-                    autoFocus
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
-                    value={username}
-                />
-                <TextField
-                    variant="outlined"
-                    margin="normal"
-                    required
-                    fullWidth
-                    id="email"
-                    label={formatMessage({id: 'email'})}
-                    name="email"
-                    autoComplete="email"
-                    autoFocus
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                    value={email}
-                />
                 <TextField
                     variant="outlined"
                     margin="normal"
@@ -99,6 +82,8 @@ const CreateAccount: React.FC = () => {
                     type="password"
                     id="password-confirm"
                     autoComplete="current-password"
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirmed(e.target.value)}
+                    value={passwordConfirmed}
                 />
                 <Button
                     type="submit"
@@ -108,12 +93,13 @@ const CreateAccount: React.FC = () => {
                     className={classes.submit}
                     onClick={onSubmit}
                 >
-                    {formatMessage({id: 'identity.createAccount'})}
+                    {formatMessage({id: 'identity.resetPassword'})}
                 </Button>
+
             </form>
         </IdentityPage>
     );
 }
 
-export default CreateAccount;
+export default ResetPassword;
 
