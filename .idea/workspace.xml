@@ -11,11 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Make prop optional">
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/map-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/map-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapListDrawer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapListDrawer.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/identity/account/view/ResetPassword.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/front/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,6 +112,7 @@
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
+      <workItem from="1602925851655" duration="3100000" />
     </task>
     <task id="LOCAL-00028" summary="Get Map">
       <created>1602070210584</created>
@@ -556,11 +558,11 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602889603595">
+    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602929485693">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602889603595" />
+    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602929485693" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602890224543">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>

@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {useHistory} from "react-router-dom";
+import {useHistory, useParams} from "react-router-dom";
 import {getProfile, ProfileService} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
 import {getMap, MapService} from '../map-service';
@@ -12,6 +12,7 @@ import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const MapEdition: React.FC = () => {
     const history = useHistory();
+    const {mapId} = useParams<{mapId: string}>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<ProfileService>();
     const [map, setMap] = useState<MapService>();
@@ -44,12 +45,12 @@ const MapEdition: React.FC = () => {
 
     useEffect(() => {
         const getAndSetMap = async (): Promise<void> => {
-            const map = await getMap();
+            const map = await getMap(mapId);
             setMap(map);
         }
 
         getAndSetMap();
-    }, []);
+    }, [mapId]);
 
     return (
         <div>

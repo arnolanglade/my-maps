@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
+import {Link} from "react-router-dom";
 import {getMapList, MapList} from "../../map-service";
 import {
     Avatar,
@@ -103,8 +104,10 @@ const MapListDrawer: React.FC<{
 
             <List>
                 {maps.map((map, index) => (
-                    <ListItem button key={map.url}>
-                        <ListItemText primary={map.name}/>
+                    <ListItem button key={map.id}>
+                        <Link to={`/maps/${map.id}`}>
+                            <ListItemText primary={map.name}/>
+                        </Link>
                     </ListItem>
                 ))}
             </List>

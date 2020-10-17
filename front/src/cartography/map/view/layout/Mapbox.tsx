@@ -101,7 +101,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
     const [viewport, setViewport] = useState({
         latitude: 55.953252,
         longitude: -3.188267,
-        zoom: 8
+        zoom: 10
     });
 
     const handleViewportChange = useCallback(

@@ -13,8 +13,9 @@ function App() {
         <IntlProvider>
             <Router history={history}>
                 <Switch>
-                    <Route exact path="/login" component={Login}/>
                     <Route exact path="/maps" component={MapEdition}/>
+                    <Route exact path="/maps/:mapId" component={MapEdition}/>
+                    <Route exact path="/login" component={Login}/>
                     <Route exact path="/accounts/create" component={CreateAccount}/>
                     <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>
                     <Route exact path="/accounts/ask-for-reset-password" component={AskForResetPassword}/>
