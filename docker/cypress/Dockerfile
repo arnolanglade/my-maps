@@ -1,4 +1,4 @@
-FROM cypress/included:4.8.0
+FROM cypress/included:5.4.0
 
 RUN apt-get update && \
     apt-get --yes install apt-transport-https \
@@ -17,3 +17,5 @@ RUN apt-get update && \
 
 RUN curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
     chmod +x /usr/local/bin/docker-compose
+
+RUN yarn add typescript

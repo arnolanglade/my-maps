@@ -30,3 +30,7 @@ lint-front: front/node_modules
 .PHONY: unit-front
 unit-front: front/node_modules
 	docker-compose run -e CI=true --rm node yarn react-scripts test
+
+.PHONY: critical-use-case
+critical-use-case: front/node_modules
+	docker-compose run cypress
