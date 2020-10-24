@@ -10,13 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Make prop optional">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/map-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/map-service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapListDrawer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapListDrawer.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Split docker compose">
+      <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,6 +21,13 @@
   </component>
   <component name="ComposerSettings">
     <execution />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -38,7 +41,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/critical-use-cases" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -47,19 +50,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
-      <recent name="$PROJECT_DIR$/front/src/identity/account" />
-      <recent name="$PROJECT_DIR$/front/src/cartography" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/critical-use-cases" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/critical-use-cases/features" />
+      <recent name="$PROJECT_DIR$/docker/cypress" />
+      <recent name="$PROJECT_DIR$/docker/web" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -112,42 +115,8 @@
       <workItem from="1602691078804" duration="14017000" />
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
-      <workItem from="1602925851655" duration="3100000" />
-    </task>
-    <task id="LOCAL-00028" summary="Get Map">
-      <created>1602070210584</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1602070210584</updated>
-    </task>
-    <task id="LOCAL-00029" summary="Get Map List">
-      <created>1602071129439</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1602071129439</updated>
-    </task>
-    <task id="LOCAL-00030" summary="Get Map List">
-      <created>1602071136299</created>
-      <option name="number" value="00030" />
-      <option name="presentableId" value="LOCAL-00030" />
-      <option name="project" value="LOCAL" />
-      <updated>1602071136299</updated>
-    </task>
-    <task id="LOCAL-00031" summary="Clean">
-      <created>1602071333431</created>
-      <option name="number" value="00031" />
-      <option name="presentableId" value="LOCAL-00031" />
-      <option name="project" value="LOCAL" />
-      <updated>1602071333431</updated>
-    </task>
-    <task id="LOCAL-00032" summary="check if user is authenticated">
-      <created>1602087031295</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1602087031295</updated>
+      <workItem from="1602925851655" duration="6777000" />
+      <workItem from="1603562416369" duration="12530000" />
     </task>
     <task id="LOCAL-00033" summary="Display error message">
       <created>1602088225453</created>
@@ -457,7 +426,42 @@
       <option name="project" value="LOCAL" />
       <updated>1602889864966</updated>
     </task>
-    <option name="localTasksCounter" value="77" />
+    <task id="LOCAL-00077" summary="Map routing">
+      <created>1602930632165</created>
+      <option name="number" value="00077" />
+      <option name="presentableId" value="LOCAL-00077" />
+      <option name="project" value="LOCAL" />
+      <updated>1602930632166</updated>
+    </task>
+    <task id="LOCAL-00078" summary="#19 Set up front test">
+      <created>1603564235868</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1603564235868</updated>
+    </task>
+    <task id="LOCAL-00079" summary="#19 Build docker image">
+      <created>1603575019301</created>
+      <option name="number" value="00079" />
+      <option name="presentableId" value="LOCAL-00079" />
+      <option name="project" value="LOCAL" />
+      <updated>1603575019302</updated>
+    </task>
+    <task id="LOCAL-00080" summary="#19 End to end tests">
+      <created>1603577763290</created>
+      <option name="number" value="00080" />
+      <option name="presentableId" value="LOCAL-00080" />
+      <option name="project" value="LOCAL" />
+      <updated>1603577763290</updated>
+    </task>
+    <task id="LOCAL-00081" summary="#19 Split docker compose">
+      <created>1603579253954</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1603579253954</updated>
+    </task>
+    <option name="localTasksCounter" value="82" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -486,11 +490,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Notification system" />
-    <MESSAGE value="Side style" />
-    <MESSAGE value="Move ToastContainer" />
-    <MESSAGE value="Add navigation controls" />
-    <MESSAGE value="Improve geocoder" />
     <MESSAGE value="Add map controls" />
     <MESSAGE value="Add icon to place (geocoder)" />
     <MESSAGE value="Geocoder place holder" />
@@ -511,22 +510,31 @@
     <MESSAGE value="Create Mapbox" />
     <MESSAGE value="Improve import" />
     <MESSAGE value="Make prop optional" />
-    <option name="LAST_COMMIT_MESSAGE" value="Make prop optional" />
+    <MESSAGE value="Map routing" />
+    <MESSAGE value="#19 Set up front test" />
+    <MESSAGE value="#19 Build docker image" />
+    <MESSAGE value="#19 End to end tests" />
+    <MESSAGE value="#19 Split docker compose" />
+    <option name="LAST_COMMIT_MESSAGE" value="#19 Split docker compose" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602176335369" />
+    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1603578352205">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603578352205" />
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1602887068363">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603579191418">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602175917865" />
+    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
     <state x="752" y="243" width="405" height="633" key="RollbackChangesDialog" timestamp="1602889178273">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
@@ -542,31 +550,35 @@
     </state>
     <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
     <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601750219187">
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603574985555">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601750219187" />
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603574985555" />
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1601747425670">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="2443" y="112" width="921" height="879" maximized="true" key="dock-window-1" timestamp="1602863889251">
+    <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1" timestamp="1603094010128">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2443" y="112" width="921" height="879" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602863889251" />
+    <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603094010128" />
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602929485693">
+    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1603565737788">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602929485693" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1602890224543">
+    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603565737788" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1603562735867">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602890224543" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603562735867" />
+    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603576333299">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603576333299" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,21 +1,11 @@
 version: '3.4'
 
 services:
-    node:
-        image: 'node:lts'
-        user: '${CURRENT_USER_IDS:-1000:1000}'
-        tty: true
-        environment:
-            YARN_CACHE_FOLDER: '/home/node/.yarn'
+    web:
+        build:
+            context: '.'
+            dockerfile: './docker/web/Dockerfile'
+            target: 'prod'
+        image: 'my-map/web:latest'
         ports:
-            - '${NODE_PORT:-3001}:3000'
-        volumes:
-            - './front/:/srv/my-map'
-            - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
-        working_dir: '/srv/my-map'
-        command: 'yarn start'
-        networks:
-            - 'dev'
-
-networks:
-    dev:
+            - "${WEB_PORT-8080}:80"
