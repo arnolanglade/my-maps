@@ -14,3 +14,12 @@ services:
             - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
         working_dir: '/srv/my-map'
         command: 'yarn react-scripts start'
+
+    web:
+        build:
+            context: '.'
+            dockerfile: './docker/web/Dockerfile'
+            target: 'prod'
+        image: 'my-map:latest'
+        ports:
+            - "${WEB_PORT-8080}:80"

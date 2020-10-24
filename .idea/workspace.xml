@@ -10,13 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="Map routing">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Set up front test">
+      <change afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/web/nginx.conf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/front/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/App.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/front/src/setupTests.ts" beforeDir="false" afterPath="$PROJECT_DIR$/front/src/setupTests.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,7 +42,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/docker/web" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -54,19 +51,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
-      <recent name="$PROJECT_DIR$/front/src/identity/account" />
-      <recent name="$PROJECT_DIR$/front/src/cartography" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docker/web" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
+      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
+      <recent name="$PROJECT_DIR$/front/src/identity/account" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -120,14 +117,7 @@
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
-      <workItem from="1603562416369" duration="1797000" />
-    </task>
-    <task id="LOCAL-00029" summary="Get Map List">
-      <created>1602071129439</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1602071129439</updated>
+      <workItem from="1603562416369" duration="7285000" />
     </task>
     <task id="LOCAL-00030" summary="Get Map List">
       <created>1602071136299</created>
@@ -465,7 +455,14 @@
       <option name="project" value="LOCAL" />
       <updated>1602930632166</updated>
     </task>
-    <option name="localTasksCounter" value="78" />
+    <task id="LOCAL-00078" summary="#19 Set up front test">
+      <created>1603564235868</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1603564235868</updated>
+    </task>
+    <option name="localTasksCounter" value="79" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -494,7 +491,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Side style" />
     <MESSAGE value="Move ToastContainer" />
     <MESSAGE value="Add navigation controls" />
     <MESSAGE value="Improve geocoder" />
@@ -519,7 +515,8 @@
     <MESSAGE value="Improve import" />
     <MESSAGE value="Make prop optional" />
     <MESSAGE value="Map routing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Map routing" />
+    <MESSAGE value="#19 Set up front test" />
+    <option name="LAST_COMMIT_MESSAGE" value="#19 Set up front test" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -550,10 +547,10 @@
     </state>
     <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
     <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1601750219187">
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603574985555">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2020" y="98" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601750219187" />
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603574985555" />
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1601747425670">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -566,11 +563,11 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup" timestamp="1602929485693">
+    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1603565737788">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602929485693" />
+    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603565737788" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1603562735867">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
