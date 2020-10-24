@@ -1,6 +1,6 @@
 {
   "name": "my-map",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "dependencies": {
     "@mapbox/mapbox-gl-geocoder": "^4.7.0",
@@ -26,12 +26,6 @@
     "react-toastify": "^6.0.9",
     "typescript": "~3.8",
     "viewport-mercator-project": "^7.0.1"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": "react-app"

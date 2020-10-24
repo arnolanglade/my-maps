@@ -13,9 +13,4 @@ services:
             - './front/:/srv/my-map'
             - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
         working_dir: '/srv/my-map'
-        command: 'yarn start'
-        networks:
-            - 'dev'
-
-networks:
-    dev:
+        command: 'yarn react-scripts start'

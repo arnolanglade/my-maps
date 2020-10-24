@@ -22,3 +22,11 @@ app-dev: up dependencies
 .PHONY: fix-cs-front
 fix-cs-front: front/node_modules
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
+
+.PHONY: lint-front
+lint-front: front/node_modules
+	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src
+
+.PHONY: unit-front
+unit-front: front/node_modules
+	docker-compose run -e CI=true --rm node yarn react-scripts test
