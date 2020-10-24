@@ -20,11 +20,7 @@ services:
             context: '.'
             dockerfile: './docker/cypress/Dockerfile'
         image: 'my-map/web:cypress'
-        #!! keep the working dir as "my-map" for docker-compose (it uses the current directory to name containers)
-        working_dir: '/${WORKING_DIR:-my-map}'
         command: "--browser chrome"
         volumes:
-            - './critical-use-cases:/${WORKING_DIR:-my-map}'
-            - './docker-compose.yaml:/${WORKING_DIR:-my-map}/docker-compose.yaml'
-            - './docker-compose.override.yaml:/${WORKING_DIR:-my-map}/docker-compose.override.yaml'
+            - './critical-use-cases:/my-map'
             - '/var/run/docker.sock:/var/run/docker.sock'

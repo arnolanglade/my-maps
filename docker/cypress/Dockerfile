@@ -19,3 +19,8 @@ RUN curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-c
     chmod +x /usr/local/bin/docker-compose
 
 RUN yarn add typescript
+
+WORKDIR my-map
+
+COPY ./docker-compose.yaml .
+COPY ./docker-compose.override.yaml .

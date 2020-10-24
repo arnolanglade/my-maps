@@ -10,11 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 End to end tests">
-      <change afterPath="$PROJECT_DIR$/critical-use-cases/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Split docker compose">
+      <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -119,14 +116,7 @@
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
-      <workItem from="1603562416369" duration="11533000" />
-    </task>
-    <task id="LOCAL-00032" summary="check if user is authenticated">
-      <created>1602087031295</created>
-      <option name="number" value="00032" />
-      <option name="presentableId" value="LOCAL-00032" />
-      <option name="project" value="LOCAL" />
-      <updated>1602087031295</updated>
+      <workItem from="1603562416369" duration="12530000" />
     </task>
     <task id="LOCAL-00033" summary="Display error message">
       <created>1602088225453</created>
@@ -464,7 +454,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603577763290</updated>
     </task>
-    <option name="localTasksCounter" value="81" />
+    <task id="LOCAL-00081" summary="#19 Split docker compose">
+      <created>1603579253954</created>
+      <option name="number" value="00081" />
+      <option name="presentableId" value="LOCAL-00081" />
+      <option name="project" value="LOCAL" />
+      <updated>1603579253954</updated>
+    </task>
+    <option name="localTasksCounter" value="82" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -493,7 +490,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Improve geocoder" />
     <MESSAGE value="Add map controls" />
     <MESSAGE value="Add icon to place (geocoder)" />
     <MESSAGE value="Geocoder place holder" />
@@ -518,7 +514,8 @@
     <MESSAGE value="#19 Set up front test" />
     <MESSAGE value="#19 Build docker image" />
     <MESSAGE value="#19 End to end tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="#19 End to end tests" />
+    <MESSAGE value="#19 Split docker compose" />
+    <option name="LAST_COMMIT_MESSAGE" value="#19 Split docker compose" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
