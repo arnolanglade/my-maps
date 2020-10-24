@@ -15,11 +15,23 @@ services:
         working_dir: '/srv/my-map'
         command: 'yarn react-scripts start'
 
+    cypress:
+        build:
+            context: '.'
+            dockerfile: './docker/cypress/Dockerfile'
+        image: 'my-map/web:cypress'
+        #!! keep the working dir as "my-map" for docker-compose (it uses the current directory to name containers)
+        working_dir: '/${WORKING_DIR:-my-map}'
+        command: "--browser chrome"
+        volumes:
+            - './critical-use-cases:/${WORKING_DIR:-my-map}'
+            - './docker-compose.yaml:/${WORKING_DIR:-my-map}/docker-compose.yaml'
+            - '/var/run/docker.sock:/var/run/docker.sock'
     web:
         build:
             context: '.'
             dockerfile: './docker/web/Dockerfile'
             target: 'prod'
-        image: 'my-map:latest'
+        image: 'my-map/web:latest'
         ports:
             - "${WEB_PORT-8080}:80"

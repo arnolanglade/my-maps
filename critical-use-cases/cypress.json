@@ -1,0 +1,9 @@
+{
+    "fixturesFolder":false,
+    "integrationFolder": "features",
+    "screenshotsFolder": "var/screenshots",
+    "videosFolder": "var/videos",
+    "baseUrl": "http://web",
+    "viewportWidth": 1440,
+    "viewportHeight": 940
+}
