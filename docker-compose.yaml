@@ -9,3 +9,20 @@ services:
         image: 'my-map/web:latest'
         ports:
             - "${WEB_PORT-8080}:80"
+        depends_on:
+            - 'fpm'
+    fpm:
+        build:
+            context: '.'
+            dockerfile: './docker/php/Dockerfile'
+            target: 'prod'
+        image: 'my-map/php:prod'
+        working_dir: '/srv/my-map'
+        command: 'php-fpm -F'
+        environment:
+            DEV_UID: '${DEV_UID:-1000}'
+            DEV_GID: '${DEV_GID:-1000}'
+            APP_ENV: '${APP_ENV:-prod}'
+            APP_DEBUG: '${APP_DEBUG:-0}'
+            APP_SECRET: ThisIsSymfonyAppSecretForDockerCompose
+            XDEBUG_ENABLED: '${XDEBUG:-0}'

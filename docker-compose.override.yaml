@@ -24,3 +24,21 @@ services:
         volumes:
             - './critical-use-cases:/my-map'
             - '/var/run/docker.sock:/var/run/docker.sock'
+
+    fpm:
+        build:
+            context: '.'
+            dockerfile: './docker/php/Dockerfile'
+            target: 'dev'
+            args:
+                DEV_UID: 1000
+                DEV_GID: 1000
+        image: 'my-map/php:dev'
+        environment:
+            APP_ENV: '${APP_ENV:-dev}'
+            APP_DEBUG: '${APP_DEBUG:-1}'
+            XDEBUG_CONFIG: 'remote_host=172.17.0.1'
+            PHP_IDE_CONFIG: 'serverName=my-map'
+            COMPOSER_HOME: '/home/.composer'
+        volumes:
+            - './back/:/srv/my-map'

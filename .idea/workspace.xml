@@ -10,9 +10,36 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Split docker compose">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Improve cypress docker image">
+      <change afterPath="$PROJECT_DIR$/back/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/bin/console" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/bundles.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/packages/cache.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/packages/framework.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/packages/prod/routing.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/packages/routing.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/packages/test/framework.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/preload.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/routes.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/routes/dev/framework.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/services.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/public/index.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/src/Controller/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/src/Kernel.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/docker-php-entrypoint" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/fpm.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/my-map.ini" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/sury_org_php.gpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/php/xdebug.ini" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker/web/fastcgi_pass.conf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/nginx.conf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,7 +68,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/critical-use-cases" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/docker/php" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -51,18 +78,18 @@
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docker/php" />
+      <recent name="$PROJECT_DIR$/docker/web" />
       <recent name="$PROJECT_DIR$/critical-use-cases" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/critical-use-cases/features" />
-      <recent name="$PROJECT_DIR$/docker/cypress" />
-      <recent name="$PROJECT_DIR$/docker/web" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -116,14 +143,7 @@
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
-      <workItem from="1603562416369" duration="12530000" />
-    </task>
-    <task id="LOCAL-00033" summary="Display error message">
-      <created>1602088225453</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1602088225453</updated>
+      <workItem from="1603562416369" duration="18711000" />
     </task>
     <task id="LOCAL-00034" summary="Move services">
       <created>1602088349741</created>
@@ -461,7 +481,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603579253954</updated>
     </task>
-    <option name="localTasksCounter" value="82" />
+    <task id="LOCAL-00082" summary="#19 Improve cypress docker image">
+      <created>1603580304792</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1603580304792</updated>
+    </task>
+    <option name="localTasksCounter" value="83" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -490,7 +517,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add map controls" />
     <MESSAGE value="Add icon to place (geocoder)" />
     <MESSAGE value="Geocoder place holder" />
     <MESSAGE value="CS" />
@@ -515,17 +541,18 @@
     <MESSAGE value="#19 Build docker image" />
     <MESSAGE value="#19 End to end tests" />
     <MESSAGE value="#19 Split docker compose" />
-    <option name="LAST_COMMIT_MESSAGE" value="#19 Split docker compose" />
+    <MESSAGE value="#19 Improve cypress docker image" />
+    <option name="LAST_COMMIT_MESSAGE" value="#19 Improve cypress docker image" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602176335369" />
-    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1603578352205">
+    <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1603619761184">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603578352205" />
+    <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603619761184" />
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -566,19 +593,19 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1603565737788">
+    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1603616635165">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603565737788" />
+    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1603562735867">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603562735867" />
-    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603576333299">
+    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603618433249">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603576333299" />
+    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
