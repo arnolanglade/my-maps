@@ -13,7 +13,6 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/console" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/dependency-injection" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/deprecation-contracts" />
-      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/dotenv" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/error-handler" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/event-dispatcher" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/event-dispatcher-contracts" />

@@ -105,8 +105,7 @@ RUN php -d 'memory_limit=3G' /usr/local/bin/composer install \
     --no-ansi \
     --no-dev \
     --prefer-dist \
-    --optimize-autoloader && \
-    /usr/local/bin/composer dump-env prod
+    --optimize-autoloader
 
 #
 # Image used for production
@@ -124,8 +123,6 @@ COPY --from=builder --chown=www-data:www-data /srv/my-map/public public
 COPY --from=builder --chown=www-data:www-data /srv/my-map/src src
 COPY --from=builder --chown=www-data:www-data /srv/my-map/vendor vendor
 COPY --from=builder --chown=www-data:www-data /srv/my-map/templates templates
-COPY --from=builder --chown=www-data:www-data /srv/my-map/.env.local.php .
-COPY --from=builder --chown=www-data:www-data /srv/my-map/.env .
 
 USER www-data
 # Prepare the application
