@@ -35,6 +35,10 @@ unit-front: front/node_modules
 unit-back: back/vendor
 	docker-compose run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
+.PHONY: use-case
+use-case: back/vendor
+	docker-compose run --rm fpm vendor/bin/behat --config config/tests/behat.yaml
+
 .PHONY: critical-use-case
 critical-use-case: front/node_modules
 	docker-compose run cypress

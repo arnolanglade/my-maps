@@ -2,8 +2,16 @@
 <module type="WEB_MODULE" version="4">
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/behat/behat" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/behat/gherkin" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/behat/transliterator" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/composer" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/doctrine/instantiator" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/friends-of-behat/symfony-extension" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-code" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-eventmanager" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-zendframework-bridge" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/ocramius/proxy-manager" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-common" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/type-resolver" />
@@ -40,12 +48,16 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-php73" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-php80" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/process" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/proxy-manager-bridge" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/routing" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/service-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/string" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/translation" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/translation-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/var-dumper" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/var-exporter" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/yaml" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/webimpress/safe-writer" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/webmozart/assert" />
     </content>
     <orderEntry type="inheritedJdk" />

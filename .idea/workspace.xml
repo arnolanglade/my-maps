@@ -10,15 +10,16 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Remove dot env">
-      <change afterPath="$PROJECT_DIR$/back/.phpspec/class.tpl" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/.phpspec/named_constructor_create_object.tpl" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/.phpspec/specification.tpl" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/tests/phpspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/my-map.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/my-map.iml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install phpspec">
+      <change afterPath="$PROJECT_DIR$/back/config/services_test.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/tests/behat.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/features/demo.feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/tests/Behat/DemoContext.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/bundles.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -87,6 +88,18 @@
       <path value="$PROJECT_DIR$/back/vendor/phpspec/phpspec" />
       <path value="$PROJECT_DIR$/back/vendor/phpspec/php-diff" />
       <path value="$PROJECT_DIR$/back/vendor/phpspec/prophecy" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/behat" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/gherkin" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/transliterator" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-eventmanager" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-code" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-zendframework-bridge" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/proxy-manager-bridge" />
+      <path value="$PROJECT_DIR$/back/vendor/webimpress/safe-writer" />
+      <path value="$PROJECT_DIR$/back/vendor/ocramius/proxy-manager" />
+      <path value="$PROJECT_DIR$/back/vendor/friends-of-behat/symfony-extension" />
     </include_path>
   </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
@@ -115,11 +128,11 @@
       <recent name="$PROJECT_DIR$/docker/web" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/config/tests" />
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -174,14 +187,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="5273000" />
-    </task>
-    <task id="LOCAL-00036" summary="Identity page layout">
-      <created>1602089134167</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089134167</updated>
+      <workItem from="1603728896180" duration="6456000" />
     </task>
     <task id="LOCAL-00037" summary="Identity page layout">
       <created>1602089156028</created>
@@ -519,7 +525,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603744280939</updated>
     </task>
-    <option name="localTasksCounter" value="85" />
+    <task id="LOCAL-00085" summary="#18 Install phpspec">
+      <created>1603744940670</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1603744940670</updated>
+    </task>
+    <option name="localTasksCounter" value="86" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -548,7 +561,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="CS" />
     <MESSAGE value="Mapbox component" />
     <MESSAGE value="Geocode localization" />
     <MESSAGE value="Geocode config" />
@@ -573,7 +585,8 @@
     <MESSAGE value="#19 Improve cypress docker image" />
     <MESSAGE value="#19 set up web server" />
     <MESSAGE value="#18 Remove dot env" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Remove dot env" />
+    <MESSAGE value="#18 Install phpspec" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Install phpspec" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -625,23 +638,23 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1603743722101">
+    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1603745655428">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
-    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603743722101" />
+    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603745655428" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1603744660764">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603744660764" />
-    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603744818974">
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603745739645">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
-    <state x="685" y="469" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603744818974" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603745739645" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

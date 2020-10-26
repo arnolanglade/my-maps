@@ -11,6 +11,8 @@
         "symfony/yaml": "5.1.*"
     },
     "require-dev": {
+        "behat/behat": "^3.7",
+        "friends-of-behat/symfony-extension": "^2.1",
         "phpspec/phpspec": "^6.2"
     },
     "config": {
