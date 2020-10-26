@@ -34,6 +34,7 @@ unit-front: front/node_modules
 .PHONY: lint-back
 lint-back: back/vendor
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+	docker-compose run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-back
 unit-back: back/vendor
@@ -41,7 +42,7 @@ unit-back: back/vendor
 
 .PHONY: use-case
 use-case: back/vendor
-	docker-compose run --rm fpm vendor/bin/behat --config config/tests/behat.yaml
+	docker-compose run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml
 
 .PHONY: critical-use-case
 critical-use-case: front/node_modules

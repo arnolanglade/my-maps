@@ -10,10 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install behat">
-      <change afterPath="$PROJECT_DIR$/back/config/tests/php-cs-fixer.php" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install thecodingmachine/safe">
+      <change afterPath="$PROJECT_DIR$/back/config/tests/phpstan.neon" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
@@ -102,6 +101,9 @@
       <path value="$PROJECT_DIR$/back/vendor/doctrine/annotations" />
       <path value="$PROJECT_DIR$/back/vendor/doctrine/lexer" />
       <path value="$PROJECT_DIR$/back/vendor/php-cs-fixer/diff" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/safe" />
+      <path value="$PROJECT_DIR$/back/vendor/phpstan/phpstan" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/phpstan-safe-rule" />
     </include_path>
   </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
@@ -189,21 +191,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="7130000" />
-    </task>
-    <task id="LOCAL-00038" summary="Identity page layout">
-      <created>1602089245907</created>
-      <option name="number" value="00038" />
-      <option name="presentableId" value="LOCAL-00038" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089245907</updated>
-    </task>
-    <task id="LOCAL-00039" summary="Move services">
-      <created>1602089314102</created>
-      <option name="number" value="00039" />
-      <option name="presentableId" value="LOCAL-00039" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089314102</updated>
+      <workItem from="1603728896180" duration="7728000" />
     </task>
     <task id="LOCAL-00040" summary="Create map form">
       <created>1602090033374</created>
@@ -534,7 +522,21 @@
       <option name="project" value="LOCAL" />
       <updated>1603746120714</updated>
     </task>
-    <option name="localTasksCounter" value="87" />
+    <task id="LOCAL-00087" summary="#18 Install php cs fixer">
+      <created>1603746796923</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746796923</updated>
+    </task>
+    <task id="LOCAL-00088" summary="#18 Install thecodingmachine/safe">
+      <created>1603746895464</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746895464</updated>
+    </task>
+    <option name="localTasksCounter" value="89" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,8 +565,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Geocode localization" />
-    <MESSAGE value="Geocode config" />
     <MESSAGE value="Add markers" />
     <MESSAGE value="Add marker drawer" />
     <MESSAGE value="Rename things" />
@@ -588,7 +588,9 @@
     <MESSAGE value="#18 Remove dot env" />
     <MESSAGE value="#18 Install phpspec" />
     <MESSAGE value="#18 Install behat" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Install behat" />
+    <MESSAGE value="#18 Install php cs fixer" />
+    <MESSAGE value="#18 Install thecodingmachine/safe" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Install thecodingmachine/safe" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -652,11 +654,11 @@
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603744660764" />
-    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603745739645">
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603747353907">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
-    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603745739645" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603747353907" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
