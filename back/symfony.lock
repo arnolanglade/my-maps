@@ -271,6 +271,9 @@
     "symfony/yaml": {
         "version": "v5.1.7"
     },
+    "thecodingmachine/safe": {
+        "version": "v1.3.2"
+    },
     "webimpress/safe-writer": {
         "version": "2.1.0"
     },
