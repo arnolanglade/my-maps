@@ -3,10 +3,21 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/composer" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/doctrine/instantiator" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-common" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/type-resolver" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpspec/php-diff" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpspec/phpspec" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpspec/prophecy" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/psr/cache" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/psr/container" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/psr/event-dispatcher" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/psr/log" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/sebastian/comparator" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/sebastian/diff" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/sebastian/exporter" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/sebastian/recursion-context" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/cache" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/cache-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/config" />
@@ -28,12 +39,14 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-mbstring" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-php73" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-php80" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/process" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/routing" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/service-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/string" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/var-dumper" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/var-exporter" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/yaml" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/webmozart/assert" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

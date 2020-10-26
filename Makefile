@@ -31,6 +31,10 @@ lint-front: front/node_modules
 unit-front: front/node_modules
 	docker-compose run -e CI=true --rm node yarn react-scripts test
 
+.PHONY: unit-back
+unit-back: back/vendor
+	docker-compose run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
+
 .PHONY: critical-use-case
 critical-use-case: front/node_modules
 	docker-compose run cypress

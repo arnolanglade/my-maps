@@ -10,16 +10,16 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 set up web server">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Remove dot env">
+      <change afterPath="$PROJECT_DIR$/back/.phpspec/class.tpl" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/.phpspec/named_constructor_create_object.tpl" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/.phpspec/specification.tpl" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/back/config/tests/phpspec.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/my-map.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/my-map.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.env" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/bin/console" beforeDir="false" afterPath="$PROJECT_DIR$/back/bin/console" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/public/index.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,6 +74,19 @@
       <path value="$PROJECT_DIR$/back/vendor/symfony/config" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php80" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/service-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/process" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/type-resolver" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/back/vendor/webmozart/assert" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/phpspec" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/php-diff" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/prophecy" />
     </include_path>
   </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
@@ -85,7 +98,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/docker" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/back/config/tests" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -94,19 +107,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
+      <recent name="$PROJECT_DIR$/docker" />
+      <recent name="$PROJECT_DIR$/docker/php" />
+      <recent name="$PROJECT_DIR$/docker/web" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/identity/account" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/docker" />
-      <recent name="$PROJECT_DIR$/docker/php" />
-      <recent name="$PROJECT_DIR$/docker/web" />
-      <recent name="$PROJECT_DIR$/critical-use-cases" />
-      <recent name="$PROJECT_DIR$" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -161,14 +174,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="4544000" />
-    </task>
-    <task id="LOCAL-00035" summary="Move services">
-      <created>1602088539031</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1602088539031</updated>
+      <workItem from="1603728896180" duration="5273000" />
     </task>
     <task id="LOCAL-00036" summary="Identity page layout">
       <created>1602089134167</created>
@@ -506,7 +512,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603743467150</updated>
     </task>
-    <option name="localTasksCounter" value="84" />
+    <task id="LOCAL-00084" summary="#18 Remove dot env">
+      <created>1603744280939</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1603744280939</updated>
+    </task>
+    <option name="localTasksCounter" value="85" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -535,7 +548,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Geocoder place holder" />
     <MESSAGE value="CS" />
     <MESSAGE value="Mapbox component" />
     <MESSAGE value="Geocode localization" />
@@ -560,7 +572,8 @@
     <MESSAGE value="#19 Split docker compose" />
     <MESSAGE value="#19 Improve cypress docker image" />
     <MESSAGE value="#19 set up web server" />
-    <option name="LAST_COMMIT_MESSAGE" value="#19 set up web server" />
+    <MESSAGE value="#18 Remove dot env" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Remove dot env" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -618,15 +631,17 @@
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
     <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603743722101" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1603664655456">
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1603744660764">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
-    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603618433249">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603744660764" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603744818974">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
+    <state x="685" y="469" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603744818974" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
