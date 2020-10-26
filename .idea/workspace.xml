@@ -10,12 +10,13 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install thecodingmachine/safe">
-      <change afterPath="$PROJECT_DIR$/back/config/tests/phpstan.neon" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install phpstan">
+      <change beforePath="$PROJECT_DIR$/back/bin/console" beforeDir="false" afterPath="$PROJECT_DIR$/back/bin/console" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/tests/behat.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/public/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/src/Controller/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/src/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -115,7 +116,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/back/config/tests" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/back/src/Infrastructure/Application" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -132,11 +133,11 @@
       <recent name="$PROJECT_DIR$/docker/web" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
       <recent name="$PROJECT_DIR$/back/config/tests" />
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-      <recent name="$PROJECT_DIR$/front/src/identity/account" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -191,14 +192,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="7728000" />
-    </task>
-    <task id="LOCAL-00040" summary="Create map form">
-      <created>1602090033374</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1602090033374</updated>
+      <workItem from="1603728896180" duration="8849000" />
     </task>
     <task id="LOCAL-00041" summary="Notification system">
       <created>1602096975122</created>
@@ -536,7 +530,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603746895464</updated>
     </task>
-    <option name="localTasksCounter" value="89" />
+    <task id="LOCAL-00089" summary="#18 Install phpstan">
+      <created>1603747397190</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1603747397190</updated>
+    </task>
+    <option name="localTasksCounter" value="90" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -565,7 +566,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add markers" />
     <MESSAGE value="Add marker drawer" />
     <MESSAGE value="Rename things" />
     <MESSAGE value="REname code" />
@@ -590,7 +590,8 @@
     <MESSAGE value="#18 Install behat" />
     <MESSAGE value="#18 Install php cs fixer" />
     <MESSAGE value="#18 Install thecodingmachine/safe" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Install thecodingmachine/safe" />
+    <MESSAGE value="#18 Install phpstan" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Install phpstan" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -601,15 +602,20 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603619761184" />
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1603747725777">
+      <screen x="0" y="27" width="1920" height="1053" />
+    </state>
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1603747725777" />
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603579191418">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603747724490">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
+    <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053@0.27.1920.1053" timestamp="1603747724490" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1603655888350">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>

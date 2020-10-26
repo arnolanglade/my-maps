@@ -7,5 +7,5 @@ default:
     extensions:
         FriendsOfBehat\SymfonyExtension:
             kernel:
-                class: 'App\Kernel'
+                class: 'MyMaps\Infrastructure\Application\Kernel'
                 environment: 'test'
