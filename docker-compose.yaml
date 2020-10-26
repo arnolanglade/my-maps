@@ -11,6 +11,7 @@ services:
             - "${WEB_PORT-8080}:80"
         depends_on:
             - 'fpm'
+
     fpm:
         build:
             context: '.'
@@ -24,5 +25,5 @@ services:
             DEV_GID: '${DEV_GID:-1000}'
             APP_ENV: '${APP_ENV:-prod}'
             APP_DEBUG: '${APP_DEBUG:-0}'
-            APP_SECRET: ThisIsSymfonyAppSecretForDockerCompose
-            XDEBUG_ENABLED: '${XDEBUG:-0}'
+            APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
+            XDEBUG: '${XDEBUG:-0}'

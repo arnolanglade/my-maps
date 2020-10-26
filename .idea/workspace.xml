@@ -11,34 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Improve cypress docker image">
-      <change afterPath="$PROJECT_DIR$/back/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/bin/console" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/bundles.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/packages/cache.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/packages/framework.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/packages/prod/routing.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/packages/routing.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/packages/test/framework.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/preload.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/routes.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/routes/dev/framework.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/services.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/src/Controller/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/src/Kernel.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/docker-php-entrypoint" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/fpm.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/my-map.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/sury_org_php.gpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/php/xdebug.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker/web/fastcgi_pass.conf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/my-map.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/my-map.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/fastcgi_pass.conf" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/web/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/nginx.conf" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,6 +25,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="ComposerSettings">
+    <pharConfigPath>$PROJECT_DIR$/back/composer.json</pharConfigPath>
     <execution />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -59,6 +38,43 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="PhpWorkspaceProjectConfiguration">
+    <include_path>
+      <path value="$PROJECT_DIR$/back/vendor/composer" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/dotenv" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/string" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/dependency-injection" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/event-dispatcher" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/cache" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php73" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-client-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-grapheme" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/framework-bundle" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/error-handler" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/yaml" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/filesystem" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-exporter" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/flex" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/config" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/service-contracts" />
+    </include_path>
+  </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -68,7 +84,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/docker/php" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/docker" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -85,11 +101,11 @@
       <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docker" />
       <recent name="$PROJECT_DIR$/docker/php" />
       <recent name="$PROJECT_DIR$/docker/web" />
       <recent name="$PROJECT_DIR$/critical-use-cases" />
       <recent name="$PROJECT_DIR$" />
-      <recent name="$PROJECT_DIR$/critical-use-cases/features" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -144,6 +160,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
+      <workItem from="1603728896180" duration="3794000" />
     </task>
     <task id="LOCAL-00034" summary="Move services">
       <created>1602088349741</created>
@@ -562,33 +579,34 @@
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
-    <state x="752" y="243" width="405" height="633" key="RollbackChangesDialog" timestamp="1602889178273">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1603655888350">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="752" y="243" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889178273" />
-    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829491909" />
+    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888350" />
     <state x="2369" y="174" key="SettingsEditor" timestamp="1602878043462">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602878043462" />
-    <state width="498" height="435" key="SwitcherDM" timestamp="1602887369243">
-      <screen x="0" y="27" width="1920" height="1053" />
-    </state>
-    <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
-    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
-    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603574985555">
+    <state width="498" height="446" key="SwitcherDM" timestamp="1603625838392">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603574985555" />
+    <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
+    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603625838392" />
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603655888719">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888719" />
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1601747425670">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1" timestamp="1603094010128">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1" timestamp="1603730556886">
+      <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603094010128" />
+    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1603730556886" />
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -598,10 +616,11 @@
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1603562735867">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1603664655456">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603562735867" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603618433249">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>

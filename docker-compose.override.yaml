@@ -30,9 +30,6 @@ services:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
-            args:
-                DEV_UID: 1000
-                DEV_GID: 1000
         image: 'my-map/php:dev'
         environment:
             APP_ENV: '${APP_ENV:-dev}'
