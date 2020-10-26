@@ -6,12 +6,16 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/behat/gherkin" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/behat/transliterator" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/composer" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/doctrine/annotations" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/doctrine/instantiator" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/doctrine/lexer" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/friends-of-behat/symfony-extension" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/friendsofphp/php-cs-fixer" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-code" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-eventmanager" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/laminas/laminas-zendframework-bridge" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/ocramius/proxy-manager" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/php-cs-fixer/diff" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-common" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/phpdocumentor/type-resolver" />
@@ -42,6 +46,7 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/http-client-contracts" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/http-foundation" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/http-kernel" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/options-resolver" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-intl-grapheme" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-intl-normalizer" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/polyfill-mbstring" />
@@ -51,6 +56,7 @@
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/proxy-manager-bridge" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/routing" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/service-contracts" />
+      <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/stopwatch" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/string" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/translation" />
       <excludeFolder url="file://$MODULE_DIR$/back/vendor/symfony/translation-contracts" />

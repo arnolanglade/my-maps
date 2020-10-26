@@ -10,16 +10,12 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install phpspec">
-      <change afterPath="$PROJECT_DIR$/back/config/services_test.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/config/tests/behat.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/features/demo.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/back/tests/Behat/DemoContext.php" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install behat">
+      <change afterPath="$PROJECT_DIR$/back/config/tests/php-cs-fixer.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/back/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/bundles.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -100,6 +96,12 @@
       <path value="$PROJECT_DIR$/back/vendor/webimpress/safe-writer" />
       <path value="$PROJECT_DIR$/back/vendor/ocramius/proxy-manager" />
       <path value="$PROJECT_DIR$/back/vendor/friends-of-behat/symfony-extension" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/options-resolver" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/stopwatch" />
+      <path value="$PROJECT_DIR$/back/vendor/friendsofphp/php-cs-fixer" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/annotations" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/back/vendor/php-cs-fixer/diff" />
     </include_path>
   </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
@@ -187,14 +189,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="6456000" />
-    </task>
-    <task id="LOCAL-00037" summary="Identity page layout">
-      <created>1602089156028</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089156028</updated>
+      <workItem from="1603728896180" duration="7130000" />
     </task>
     <task id="LOCAL-00038" summary="Identity page layout">
       <created>1602089245907</created>
@@ -532,7 +527,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603744940670</updated>
     </task>
-    <option name="localTasksCounter" value="86" />
+    <task id="LOCAL-00086" summary="#18 Install behat">
+      <created>1603746120714</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746120714</updated>
+    </task>
+    <option name="localTasksCounter" value="87" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -561,7 +563,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Mapbox component" />
     <MESSAGE value="Geocode localization" />
     <MESSAGE value="Geocode config" />
     <MESSAGE value="Add markers" />
@@ -586,7 +587,8 @@
     <MESSAGE value="#19 set up web server" />
     <MESSAGE value="#18 Remove dot env" />
     <MESSAGE value="#18 Install phpspec" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Install phpspec" />
+    <MESSAGE value="#18 Install behat" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Install behat" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">

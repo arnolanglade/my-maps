@@ -31,6 +31,10 @@ lint-front: front/node_modules
 unit-front: front/node_modules
 	docker-compose run -e CI=true --rm node yarn react-scripts test
 
+.PHONY: lint-back
+lint-back: back/vendor
+	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+
 .PHONY: unit-back
 unit-back: back/vendor
 	docker-compose run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
