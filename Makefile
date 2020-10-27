@@ -19,6 +19,8 @@ dependencies: front/node_modules
 .PHONY: app-dev
 app-dev: up dependencies
 
+### Front
+
 .PHONY: fix-cs-front
 fix-cs-front: front/node_modules
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
@@ -26,6 +28,12 @@ fix-cs-front: front/node_modules
 .PHONY: lint-front
 lint-front: front/node_modules
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src
+
+### Back
+
+.PHONY: cache
+cache: back/vendor
+	docker-compose run --rm fpm bin/console cache:clear
 
 .PHONY: unit-front
 unit-front: front/node_modules
