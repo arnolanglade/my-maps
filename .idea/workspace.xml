@@ -10,9 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 php version">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 remove script">
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -188,14 +187,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="11143000" />
-    </task>
-    <task id="LOCAL-00043" summary="Move ToastContainer">
-      <created>1602675601168</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1602675601168</updated>
+      <workItem from="1603728896180" duration="12392000" />
     </task>
     <task id="LOCAL-00044" summary="Add navigation controls">
       <created>1602675922013</created>
@@ -533,7 +525,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603813219930</updated>
     </task>
-    <option name="localTasksCounter" value="92" />
+    <task id="LOCAL-00092" summary="#18 remove script">
+      <created>1603813553241</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1603813553241</updated>
+    </task>
+    <option name="localTasksCounter" value="93" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -562,7 +561,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="REname code" />
     <MESSAGE value="Move code" />
     <MESSAGE value="Create &quot;module&quot; contract" />
     <MESSAGE value="Create MapAppBar" />
@@ -587,7 +585,8 @@
     <MESSAGE value="#18 Install phpstan" />
     <MESSAGE value="#18 autoloading" />
     <MESSAGE value="#18 php version" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 php version" />
+    <MESSAGE value="#18 remove script" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 remove script" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">

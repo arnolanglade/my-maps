@@ -1,23 +1,14 @@
-front/yarn.lock: front/package.json
-	docker-compose run --rm node yarn install
-
-front/node_modules: front/yarn.lock
-	docker-compose run --rm node yarn install --frozen-lockfile
-	docker-compose run --rm node yarn check --integrity
-
-.PHONY: up
-up:
-	docker-compose up -d
-
-.PHONY: down
-down:
-	docker-compose down -v
-
 .PHONY: dependencies
-dependencies: front/node_modules
+dependencies: front/node_modules back/vendor
 
 .PHONY: app-dev
 app-dev: up dependencies
+	docker-compose up -d
+	$(MAKE) dependencies
+
+.PHONY: down
+down:
+	docker-compose down -v --remove-orphan
 
 ### Front
 
@@ -25,19 +16,36 @@ app-dev: up dependencies
 fix-cs-front: front/node_modules
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
+front/yarn.lock: front/package.json
+	docker-compose run --rm node yarn install
+
+front/node_modules: front/yarn.lock
+	docker-compose run --rm node yarn install --frozen-lockfile
+	docker-compose run --rm node yarn check --integrity
+
 .PHONY: lint-front
 lint-front: front/node_modules
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src
 
+.PHONY: unit-front
+unit-front: front/node_modules
+	docker-compose run -e CI=true --rm node yarn react-scripts test
+
 ### Back
+
+.PHONY: fix-cs-back
+fix-cs-back: back/vendor
+	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
+
+back/composer.lock: back/composer.json
+	docker-compose run --rm fpm /usr/local/bin/composer update
+
+back/vendor: back/composer.lock
+	docker-compose run --rm fpm /usr/local/bin/composer install
 
 .PHONY: cache
 cache: back/vendor
 	docker-compose run --rm fpm bin/console cache:clear
-
-.PHONY: unit-front
-unit-front: front/node_modules
-	docker-compose run -e CI=true --rm node yarn react-scripts test
 
 .PHONY: lint-back
 lint-back: back/vendor
