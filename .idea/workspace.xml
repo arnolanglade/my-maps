@@ -10,13 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Install phpstan">
-      <change beforePath="$PROJECT_DIR$/back/bin/console" beforeDir="false" afterPath="$PROJECT_DIR$/back/bin/console" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 autoloading">
       <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/tests/behat.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/public/index.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/src/Controller/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/src/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +116,7 @@
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="reference.webide.settings.project.settings.php" />
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
@@ -192,14 +187,7 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="8849000" />
-    </task>
-    <task id="LOCAL-00041" summary="Notification system">
-      <created>1602096975122</created>
-      <option name="number" value="00041" />
-      <option name="presentableId" value="LOCAL-00041" />
-      <option name="project" value="LOCAL" />
-      <updated>1602096975122</updated>
+      <workItem from="1603728896180" duration="10822000" />
     </task>
     <task id="LOCAL-00042" summary="Side style">
       <created>1602675323630</created>
@@ -537,7 +525,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603747397190</updated>
     </task>
-    <option name="localTasksCounter" value="90" />
+    <task id="LOCAL-00090" summary="#18 autoloading">
+      <created>1603748514875</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1603748514875</updated>
+    </task>
+    <option name="localTasksCounter" value="91" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -566,7 +561,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add marker drawer" />
     <MESSAGE value="Rename things" />
     <MESSAGE value="REname code" />
     <MESSAGE value="Move code" />
@@ -591,7 +585,8 @@
     <MESSAGE value="#18 Install php cs fixer" />
     <MESSAGE value="#18 Install thecodingmachine/safe" />
     <MESSAGE value="#18 Install phpstan" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Install phpstan" />
+    <MESSAGE value="#18 autoloading" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 autoloading" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -621,11 +616,12 @@
     </state>
     <state x="752" y="243" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889178273" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888350" />
-    <state x="2369" y="174" key="SettingsEditor" timestamp="1602878043462">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="449" y="197" key="SettingsEditor" timestamp="1603813208669">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602878043462" />
+    <state x="449" y="197" key="SettingsEditor/0.27.1920.1053@0.27.1920.1053" timestamp="1603813208669" />
     <state width="498" height="446" key="SwitcherDM" timestamp="1603625838392">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
