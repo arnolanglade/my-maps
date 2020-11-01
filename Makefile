@@ -78,4 +78,4 @@ back-tests: unit-back use-case
 
 .PHONY: critical-use-case
 critical-use-case:
-	docker-compose -f docker-compose.dev.yaml run --entrypoint="cypress run --browser chrome" --rm cypress
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml run --entrypoint="cypress run --browser chrome" --rm cypress
