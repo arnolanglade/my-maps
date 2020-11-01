@@ -10,17 +10,25 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Clean">
-      <change beforePath="$PROJECT_DIR$/back/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/services_test.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/back/config/tests/behat.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/tests/Behat/DemoContext.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/tests/UseCase/DemoContext.php" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 Namespace">
+      <change beforePath="$PROJECT_DIR$/.idea/my-map.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/my-map.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/back/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ComposerSettings">
+  <component name="ComposerSettings" doNotAsk="true">
     <pharConfigPath>$PROJECT_DIR$/back/composer.json</pharConfigPath>
     <execution />
   </component>
@@ -36,72 +44,72 @@
   </component>
   <component name="PhpWorkspaceProjectConfiguration">
     <include_path>
-      <path value="$PROJECT_DIR$/back/vendor/composer" />
-      <path value="$PROJECT_DIR$/back/vendor/psr/log" />
-      <path value="$PROJECT_DIR$/back/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-client-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php73" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/string" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/dependency-injection" />
       <path value="$PROJECT_DIR$/back/vendor/psr/event-dispatcher" />
       <path value="$PROJECT_DIR$/back/vendor/psr/cache" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php73" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/http-client-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-grapheme" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/cache" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/routing" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-mbstring" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/framework-bundle" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/http-foundation" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-normalizer" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/error-handler" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/yaml" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/filesystem" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/var-dumper" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/cache-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/finder" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/http-kernel" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/console" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/var-exporter" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/deprecation-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/flex" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/config" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/back/vendor/composer" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/safe" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/service-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/process" />
-      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-common" />
-      <path value="$PROJECT_DIR$/back/vendor/sebastian/comparator" />
-      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/type-resolver" />
-      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/config" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-exporter" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/flex" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/yaml" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/error-handler" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/framework-bundle" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/filesystem" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-grapheme" />
       <path value="$PROJECT_DIR$/back/vendor/sebastian/exporter" />
-      <path value="$PROJECT_DIR$/back/vendor/sebastian/recursion-context" />
       <path value="$PROJECT_DIR$/back/vendor/sebastian/diff" />
-      <path value="$PROJECT_DIR$/back/vendor/webmozart/assert" />
-      <path value="$PROJECT_DIR$/back/vendor/doctrine/instantiator" />
-      <path value="$PROJECT_DIR$/back/vendor/phpspec/phpspec" />
-      <path value="$PROJECT_DIR$/back/vendor/phpspec/php-diff" />
-      <path value="$PROJECT_DIR$/back/vendor/phpspec/prophecy" />
-      <path value="$PROJECT_DIR$/back/vendor/behat/behat" />
-      <path value="$PROJECT_DIR$/back/vendor/behat/gherkin" />
-      <path value="$PROJECT_DIR$/back/vendor/behat/transliterator" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/translation" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/translation-contracts" />
-      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-eventmanager" />
-      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-code" />
+      <path value="$PROJECT_DIR$/back/vendor/friendsofphp/php-cs-fixer" />
       <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-zendframework-bridge" />
-      <path value="$PROJECT_DIR$/back/vendor/symfony/proxy-manager-bridge" />
-      <path value="$PROJECT_DIR$/back/vendor/webimpress/safe-writer" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-code" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-eventmanager" />
+      <path value="$PROJECT_DIR$/back/vendor/webmozart/assert" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/phpstan-safe-rule" />
+      <path value="$PROJECT_DIR$/back/vendor/phpstan/phpstan" />
       <path value="$PROJECT_DIR$/back/vendor/ocramius/proxy-manager" />
       <path value="$PROJECT_DIR$/back/vendor/friends-of-behat/symfony-extension" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/phpspec" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/prophecy" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/php-diff" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation-contracts" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/options-resolver" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/proxy-manager-bridge" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/process" />
       <path value="$PROJECT_DIR$/back/vendor/symfony/stopwatch" />
-      <path value="$PROJECT_DIR$/back/vendor/friendsofphp/php-cs-fixer" />
-      <path value="$PROJECT_DIR$/back/vendor/doctrine/annotations" />
-      <path value="$PROJECT_DIR$/back/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/back/vendor/webimpress/safe-writer" />
       <path value="$PROJECT_DIR$/back/vendor/php-cs-fixer/diff" />
-      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/safe" />
-      <path value="$PROJECT_DIR$/back/vendor/phpstan/phpstan" />
-      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/phpstan-safe-rule" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/transliterator" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/behat" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/gherkin" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/annotations" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/type-resolver" />
     </include_path>
   </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
@@ -189,14 +197,9 @@
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
       <workItem from="1603562416369" duration="18711000" />
-      <workItem from="1603728896180" duration="13113000" />
-    </task>
-    <task id="LOCAL-00046" summary="Add map controls">
-      <created>1602777375361</created>
-      <option name="number" value="00046" />
-      <option name="presentableId" value="LOCAL-00046" />
-      <option name="project" value="LOCAL" />
-      <updated>1602777375361</updated>
+      <workItem from="1603728896180" duration="14350000" />
+      <workItem from="1603878099365" duration="9000" />
+      <workItem from="1604157507632" duration="20042000" />
     </task>
     <task id="LOCAL-00047" summary="Add icon to place (geocoder)">
       <created>1602779648617</created>
@@ -534,7 +537,14 @@
       <option name="project" value="LOCAL" />
       <updated>1603814978362</updated>
     </task>
-    <option name="localTasksCounter" value="95" />
+    <task id="LOCAL-00095" summary="#18 Namespace">
+      <created>1603815513098</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1603815513098</updated>
+    </task>
+    <option name="localTasksCounter" value="96" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,7 +573,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Create MapAppBar" />
     <MESSAGE value="Create ProfilePopover" />
     <MESSAGE value="Create MapListDrawer" />
     <MESSAGE value="Create CreateMapDialog" />
@@ -588,7 +597,8 @@
     <MESSAGE value="#18 remove script" />
     <MESSAGE value="#18 Remove makefile" />
     <MESSAGE value="#18 Clean" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 Clean" />
+    <MESSAGE value="#18 Namespace" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 Namespace" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -646,23 +656,23 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1603745655428">
+    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1604185627075">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
-    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603745655428" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1603744660764">
+    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604185627075" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604223686672">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1603744660764" />
-    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603747353907">
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604223686672" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604163255187">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
-    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1603747353907" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604163255187" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

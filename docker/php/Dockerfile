@@ -86,20 +86,18 @@ VOLUME /srv/my-map
 #
 FROM dev AS builder
 
-USER www-data
-
-WORKDIR /srv/my-map/
-
-COPY bin bin
-COPY config config
-COPY public public
-COPY src src
-COPY templates templates
-COPY composer.json .env ./
-
 ENV APP_ENV=prod
 
-RUN php -d 'memory_limit=3G' /usr/local/bin/composer install \
+WORKDIR /srv/my-map
+
+COPY back/bin bin
+COPY back/config config
+COPY back/public public
+COPY back/src src
+COPY back/composer.json .
+COPY back/composer.lock .
+
+RUN composer install \
     --no-scripts \
     --no-interaction \
     --no-ansi \
@@ -113,16 +111,17 @@ RUN php -d 'memory_limit=3G' /usr/local/bin/composer install \
 FROM base AS prod
 
 ENV APP_ENV=prod \
-    PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0
+    PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0 \
+    APP_DEBUG=0
 
 WORKDIR /srv/my-map/
+
 # Copy the application with its dependencies
 COPY --from=builder --chown=www-data:www-data /srv/my-map/bin bin
 COPY --from=builder --chown=www-data:www-data /srv/my-map/config config
 COPY --from=builder --chown=www-data:www-data /srv/my-map/public public
 COPY --from=builder --chown=www-data:www-data /srv/my-map/src src
 COPY --from=builder --chown=www-data:www-data /srv/my-map/vendor vendor
-COPY --from=builder --chown=www-data:www-data /srv/my-map/templates templates
 
 USER www-data
 # Prepare the application

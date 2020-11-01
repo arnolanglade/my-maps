@@ -23,4 +23,4 @@ RUN yarn add typescript
 WORKDIR my-map
 
 COPY ./docker-compose.yaml .
-COPY ./docker-compose.override.yaml .
+COPY ./docker-compose.dev.yaml .
