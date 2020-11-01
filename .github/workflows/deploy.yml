@@ -1,15 +1,14 @@
 name: Deploy master branch
 
 on:
-    push:
-        branches:
-            - master
+    pull_request:
+        types: [closed]
 
 jobs:
     deploy:
         name: Deploy master branch
         runs-on: ubuntu-latest
-
+        if: github.event.pull_request.merged == true
         steps:
             - name: Checkout code
               uses: actions/checkout@v2
