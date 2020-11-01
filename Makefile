@@ -50,10 +50,10 @@ front-tests: lint-front unit-front
 fix-cs-back: api/vendor
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
-back/composer.lock: api/vendor
+api/composer.lock: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
 
-back/vendor: api/vendor
+api/vendor: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
 
 .PHONY: cache
