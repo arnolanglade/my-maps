@@ -1,6 +1,6 @@
 .PHONY: app-dev
 app-dev:
-	#docker-compose -f docker-compose.dev.yaml build
+	docker-compose -f docker-compose.dev.yaml build
 	docker-compose -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
 
@@ -14,30 +14,30 @@ down:
 	docker-compose down -v --remove-orphan
 
 .PHONY: dependencies
-dependencies: front/node_modules api
+dependencies: web api
 
-### Front
+### Web
 
 .PHONY: fix-cs-front
-fix-cs-front: front/node_modules
+fix-cs-front: web
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
-front/yarn.lock: front/package.json
+web/yarn.lock: web
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install
 
-front/node_modules: front/yarn.lock
+web/node_modules: web
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn check --integrity
 
 .PHONY: lint-front
-lint-front: front/node_modules
+lint-front: web
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
-unit-front: front/node_modules
+unit-front: web
 	docker-compose  -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
 
-### Back
+### Api
 
 .PHONY: fix-cs-back
 fix-cs-back: api
@@ -67,5 +67,5 @@ use-case: api
 	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml
 
 .PHONY: critical-use-case
-critical-use-case: front/node_modules
+critical-use-case: web
 	docker-compose -f docker-compose.dev.yaml run --entrypoint="cypress run --browser chrome" --rm cypress

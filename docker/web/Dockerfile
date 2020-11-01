@@ -5,7 +5,7 @@ FROM node:lts as builder
 
 WORKDIR /srv/my-map
 
-COPY ./front .
+COPY ./web .
 RUN yarn install --frozen-lockfile && yarn react-scripts build
 
 #

@@ -10,40 +10,51 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 avoid running cypress everytime">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 rename back to api">
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/api/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.phpspec/class.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/class.tpl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.phpspec/named_constructor_create_object.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/named_constructor_create_object.tpl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/.phpspec/specification.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/specification.tpl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/bin/console" beforeDir="false" afterPath="$PROJECT_DIR$/api/bin/console" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/bundles.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/cache.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/framework.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/prod/routing.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/prod/routing.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/routing.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/routing.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/test/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/test/framework.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/packages/translation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/translation.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/preload.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/preload.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/routes.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/routes/dev/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/routes/dev/framework.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services_test.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/php-cs-fixer.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/php-cs-fixer.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/phpspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/phpspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/config/tests/phpstan.neon" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/phpstan.neon" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/features/demo.feature" beforeDir="false" afterPath="$PROJECT_DIR$/api/features/demo.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/public/index.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/back/tests/UseCase/DemoContext.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/UseCase/DemoContext.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/web/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/favicon.ico" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/favicon.ico" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/logo192.png" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/logo192.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/logo512.png" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/logo512.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/manifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/public/robots.txt" beforeDir="false" afterPath="$PROJECT_DIR$/web/public/robots.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/App.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/internationalization/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/internationalization/translation/fr.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/application/map/geocoder.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/map/geocoder.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/map-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/map-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/MapEdition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/MapEdition.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/CreateMapDialog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/layout/CreateMapDialog.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapAppBar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/layout/MapAppBar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/MapListDrawer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/layout/MapListDrawer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/Mapbox.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/layout/Mapbox.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/map/view/layout/marker.svg" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/map/view/layout/marker.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/profile/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/profile/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/profile/profile-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/profile/profile-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/cartography/profile/view/layout/ProfilePopover.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/cartography/profile/view/layout/ProfilePopover.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/account-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/account-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/AskForResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/AskForResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/CreateAccount.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/Login.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/Login.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/identity/account/view/layout/IdentityPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/layout/IdentityPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/logo.svg" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/logo.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/react-app-env.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/react-app-env.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/serviceWorker.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/serviceWorker.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/src/setupTests.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/setupTests.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/front/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/web/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -221,14 +232,7 @@
       <workItem from="1603562416369" duration="18711000" />
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
-      <workItem from="1604157507632" duration="21459000" />
-    </task>
-    <task id="LOCAL-00050" summary="Add icon to place (geocoder)">
-      <created>1602781940401</created>
-      <option name="number" value="00050" />
-      <option name="presentableId" value="LOCAL-00050" />
-      <option name="project" value="LOCAL" />
-      <updated>1602781940402</updated>
+      <workItem from="1604157507632" duration="23385000" />
     </task>
     <task id="LOCAL-00051" summary="Geocoder place holder">
       <created>1602782155994</created>
@@ -566,7 +570,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604228509457</updated>
     </task>
-    <option name="localTasksCounter" value="99" />
+    <task id="LOCAL-00099" summary="#18 rename back to api">
+      <created>1604229268659</created>
+      <option name="number" value="00099" />
+      <option name="presentableId" value="LOCAL-00099" />
+      <option name="project" value="LOCAL" />
+      <updated>1604229268659</updated>
+    </task>
+    <option name="localTasksCounter" value="100" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -595,7 +606,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Create CreateMapDialog" />
     <MESSAGE value="Create Mapbox" />
     <MESSAGE value="Improve import" />
     <MESSAGE value="Make prop optional" />
@@ -620,7 +630,8 @@
     <MESSAGE value="#18 Namespace" />
     <MESSAGE value="#18 prod and dev setup" />
     <MESSAGE value="#18 avoid running cypress everytime" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 avoid running cypress everytime" />
+    <MESSAGE value="#18 rename back to api" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 rename back to api" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -678,12 +689,12 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1604228923243">
+    <state x="650" y="270" width="722" height="580" key="find.popup" timestamp="1604229982987">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
-    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228923243" />
+    <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604229982987" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604228707270">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
@@ -700,7 +711,7 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/front/src/application/internationalization/index.tsx</url>
+          <url>file://$PROJECT_DIR$/web/src/application/internationalization/index.tsx</url>
           <line>13</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>
