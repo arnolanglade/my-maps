@@ -7,8 +7,12 @@ app-dev:
 app-prod:
 	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
 
-.PHONY: down
-down:
+.PHONY: down-prod
+down-prod:
+	docker-compose down -v --remove-orphan
+
+.PHONY: down-dev
+down-dev:
 	docker-compose down -v --remove-orphan
 
 .PHONY: dependencies

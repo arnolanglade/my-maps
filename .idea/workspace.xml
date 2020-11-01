@@ -10,8 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 image name">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 do not build image all times">
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -189,14 +191,7 @@
       <workItem from="1603562416369" duration="18711000" />
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
-      <workItem from="1604157507632" duration="24938000" />
-    </task>
-    <task id="LOCAL-00053" summary="Mapbox component">
-      <created>1602782521736</created>
-      <option name="number" value="00053" />
-      <option name="presentableId" value="LOCAL-00053" />
-      <option name="project" value="LOCAL" />
-      <updated>1602782521736</updated>
+      <workItem from="1604157507632" duration="25296000" />
     </task>
     <task id="LOCAL-00054" summary="Geocode localization">
       <created>1602783426338</created>
@@ -534,7 +529,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604231591242</updated>
     </task>
-    <option name="localTasksCounter" value="102" />
+    <task id="LOCAL-00102" summary="#18 do not build image all times">
+      <created>1604236488597</created>
+      <option name="number" value="00102" />
+      <option name="presentableId" value="LOCAL-00102" />
+      <option name="project" value="LOCAL" />
+      <updated>1604236488597</updated>
+    </task>
+    <option name="localTasksCounter" value="103" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,7 +565,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Make prop optional" />
     <MESSAGE value="Map routing" />
     <MESSAGE value="#19 Set up front test" />
     <MESSAGE value="#19 Build docker image" />
@@ -588,7 +589,8 @@
     <MESSAGE value="#18 rename back to api" />
     <MESSAGE value="#18 rename front to web" />
     <MESSAGE value="#18 image name" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 image name" />
+    <MESSAGE value="#18 do not build image all times" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 do not build image all times" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
