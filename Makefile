@@ -19,24 +19,26 @@ down-dev:
 dependencies: web api
 
 ### Web
+~/.cache/yarn:
+	mkdir -p ~/.cache/yarn
 
 .PHONY: fix-cs-front
-fix-cs-front: web
+fix-cs-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
-web/yarn.lock: web
+web/yarn.lock: web/package.json ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install
 
-web/node_modules: web
+web/node_modules: web/yarn.lock ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn check --integrity
 
 .PHONY: lint-front
-lint-front: web/node_modules
+lint-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
-unit-front: web/node_modules
+unit-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
 
 .PHONY: front-tests
