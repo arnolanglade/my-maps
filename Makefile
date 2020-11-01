@@ -7,6 +7,10 @@ app-dev: ~/.cache/yarn
 app-prod:
 	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
 
+.PHONY: deploy
+deploy:
+	DOCKER_HOST=ssh://root@vps784960.ovh.net COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
+
 .PHONY: down-prod
 down-prod:
 	docker-compose down -v --remove-orphan
