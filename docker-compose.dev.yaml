@@ -20,10 +20,21 @@ services:
             context: '.'
             dockerfile: './docker/cypress/Dockerfile'
         image: 'my-map/web:cypress'
-        command: "--browser chrome"
+        command: ["true"]
+        entrypoint: ["/bin/sh", "-c"]
         volumes:
             - './critical-use-cases:/my-map'
             - '/var/run/docker.sock:/var/run/docker.sock'
+
+    web:
+        image: 'nginx:1.17'
+        ports:
+            - "${WEB_PORT-80}:80"
+        volumes:
+            - './docker/web/nginx.conf:/etc/nginx/nginx.conf'
+            - './back/public:/srv/my-map/public'
+        depends_on:
+            - 'fpm'
 
     fpm:
         build:
@@ -31,9 +42,11 @@ services:
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
         image: 'my-map/php:dev'
+        command: 'php-fpm -F'
         environment:
             APP_ENV: '${APP_ENV:-dev}'
             APP_DEBUG: '${APP_DEBUG:-1}'
+            APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
             XDEBUG_CONFIG: 'remote_host=172.17.0.1'
             PHP_IDE_CONFIG: 'serverName=my-map'
             COMPOSER_HOME: '/home/.composer'
