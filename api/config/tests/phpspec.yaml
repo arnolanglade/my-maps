@@ -1,0 +1,6 @@
+suites:
+    MyMaps:
+        namespace: MyMaps
+        psr4_prefix: MyMaps
+        spec_path: tests
+        spec_prefix: Specification

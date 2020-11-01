@@ -1,0 +1,11 @@
+default:
+    suites:
+        default:
+            contexts:
+                - MyMaps\Tests\UseCase\DemoContext
+
+    extensions:
+        FriendsOfBehat\SymfonyExtension:
+            kernel:
+                class: 'MyMaps\Infrastructure\Application\Kernel'
+                environment: 'test'

@@ -10,16 +10,23 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#19 Split docker compose">
-      <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.override.yaml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 new back url">
+      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/php/my-map.ini" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/my-maps.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/nginx.conf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="ComposerSettings">
+  <component name="ComposerSettings" doNotAsk="true">
+    <pharConfigPath>$PROJECT_DIR$/back/composer.json</pharConfigPath>
     <execution />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -32,6 +39,76 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="PhpWorkspaceProjectConfiguration">
+    <include_path>
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-client-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php73" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/string" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/dependency-injection" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/event-dispatcher" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/cache" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/back/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/back/vendor/composer" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/safe" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/service-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/config" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-exporter" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/flex" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/yaml" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/error-handler" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/framework-bundle" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/filesystem" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/cache" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/polyfill-intl-grapheme" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/back/vendor/friendsofphp/php-cs-fixer" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-zendframework-bridge" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-code" />
+      <path value="$PROJECT_DIR$/back/vendor/laminas/laminas-eventmanager" />
+      <path value="$PROJECT_DIR$/back/vendor/webmozart/assert" />
+      <path value="$PROJECT_DIR$/back/vendor/thecodingmachine/phpstan-safe-rule" />
+      <path value="$PROJECT_DIR$/back/vendor/phpstan/phpstan" />
+      <path value="$PROJECT_DIR$/back/vendor/ocramius/proxy-manager" />
+      <path value="$PROJECT_DIR$/back/vendor/friends-of-behat/symfony-extension" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/phpspec" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/prophecy" />
+      <path value="$PROJECT_DIR$/back/vendor/phpspec/php-diff" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation-contracts" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/options-resolver" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/proxy-manager-bridge" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/translation" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/process" />
+      <path value="$PROJECT_DIR$/back/vendor/symfony/stopwatch" />
+      <path value="$PROJECT_DIR$/back/vendor/webimpress/safe-writer" />
+      <path value="$PROJECT_DIR$/back/vendor/php-cs-fixer/diff" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/transliterator" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/behat" />
+      <path value="$PROJECT_DIR$/back/vendor/behat/gherkin" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/back/vendor/doctrine/annotations" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/back/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/back/vendor/phpdocumentor/type-resolver" />
+    </include_path>
+  </component>
   <component name="ProjectId" id="1iBMnu6BLIXh98qAyuivs2lVlIX" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -41,28 +118,28 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/critical-use-cases" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/back/tests/UseCase" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="reference.webide.settings.project.settings.php" />
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
+      <recent name="$PROJECT_DIR$/docker" />
+      <recent name="$PROJECT_DIR$/docker/php" />
+      <recent name="$PROJECT_DIR$/docker/web" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-      <recent name="$PROJECT_DIR$/front/src/identity/account" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/profile" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/critical-use-cases" />
-      <recent name="$PROJECT_DIR$" />
-      <recent name="$PROJECT_DIR$/critical-use-cases/features" />
-      <recent name="$PROJECT_DIR$/docker/cypress" />
-      <recent name="$PROJECT_DIR$/docker/web" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -116,168 +193,10 @@
       <workItem from="1602847301562" duration="2307000" />
       <workItem from="1602863545734" duration="9806000" />
       <workItem from="1602925851655" duration="6777000" />
-      <workItem from="1603562416369" duration="12530000" />
-    </task>
-    <task id="LOCAL-00033" summary="Display error message">
-      <created>1602088225453</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1602088225453</updated>
-    </task>
-    <task id="LOCAL-00034" summary="Move services">
-      <created>1602088349741</created>
-      <option name="number" value="00034" />
-      <option name="presentableId" value="LOCAL-00034" />
-      <option name="project" value="LOCAL" />
-      <updated>1602088349741</updated>
-    </task>
-    <task id="LOCAL-00035" summary="Move services">
-      <created>1602088539031</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1602088539031</updated>
-    </task>
-    <task id="LOCAL-00036" summary="Identity page layout">
-      <created>1602089134167</created>
-      <option name="number" value="00036" />
-      <option name="presentableId" value="LOCAL-00036" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089134167</updated>
-    </task>
-    <task id="LOCAL-00037" summary="Identity page layout">
-      <created>1602089156028</created>
-      <option name="number" value="00037" />
-      <option name="presentableId" value="LOCAL-00037" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089156028</updated>
-    </task>
-    <task id="LOCAL-00038" summary="Identity page layout">
-      <created>1602089245907</created>
-      <option name="number" value="00038" />
-      <option name="presentableId" value="LOCAL-00038" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089245907</updated>
-    </task>
-    <task id="LOCAL-00039" summary="Move services">
-      <created>1602089314102</created>
-      <option name="number" value="00039" />
-      <option name="presentableId" value="LOCAL-00039" />
-      <option name="project" value="LOCAL" />
-      <updated>1602089314102</updated>
-    </task>
-    <task id="LOCAL-00040" summary="Create map form">
-      <created>1602090033374</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1602090033374</updated>
-    </task>
-    <task id="LOCAL-00041" summary="Notification system">
-      <created>1602096975122</created>
-      <option name="number" value="00041" />
-      <option name="presentableId" value="LOCAL-00041" />
-      <option name="project" value="LOCAL" />
-      <updated>1602096975122</updated>
-    </task>
-    <task id="LOCAL-00042" summary="Side style">
-      <created>1602675323630</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1602675323630</updated>
-    </task>
-    <task id="LOCAL-00043" summary="Move ToastContainer">
-      <created>1602675601168</created>
-      <option name="number" value="00043" />
-      <option name="presentableId" value="LOCAL-00043" />
-      <option name="project" value="LOCAL" />
-      <updated>1602675601168</updated>
-    </task>
-    <task id="LOCAL-00044" summary="Add navigation controls">
-      <created>1602675922013</created>
-      <option name="number" value="00044" />
-      <option name="presentableId" value="LOCAL-00044" />
-      <option name="project" value="LOCAL" />
-      <updated>1602675922013</updated>
-    </task>
-    <task id="LOCAL-00045" summary="Improve geocoder">
-      <created>1602676917016</created>
-      <option name="number" value="00045" />
-      <option name="presentableId" value="LOCAL-00045" />
-      <option name="project" value="LOCAL" />
-      <updated>1602676917016</updated>
-    </task>
-    <task id="LOCAL-00046" summary="Add map controls">
-      <created>1602777375361</created>
-      <option name="number" value="00046" />
-      <option name="presentableId" value="LOCAL-00046" />
-      <option name="project" value="LOCAL" />
-      <updated>1602777375361</updated>
-    </task>
-    <task id="LOCAL-00047" summary="Add icon to place (geocoder)">
-      <created>1602779648617</created>
-      <option name="number" value="00047" />
-      <option name="presentableId" value="LOCAL-00047" />
-      <option name="project" value="LOCAL" />
-      <updated>1602779648617</updated>
-    </task>
-    <task id="LOCAL-00048" summary="Add icon to place (geocoder)">
-      <created>1602780558221</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1602780558221</updated>
-    </task>
-    <task id="LOCAL-00049" summary="Add icon to place (geocoder)">
-      <created>1602780905680</created>
-      <option name="number" value="00049" />
-      <option name="presentableId" value="LOCAL-00049" />
-      <option name="project" value="LOCAL" />
-      <updated>1602780905680</updated>
-    </task>
-    <task id="LOCAL-00050" summary="Add icon to place (geocoder)">
-      <created>1602781940401</created>
-      <option name="number" value="00050" />
-      <option name="presentableId" value="LOCAL-00050" />
-      <option name="project" value="LOCAL" />
-      <updated>1602781940402</updated>
-    </task>
-    <task id="LOCAL-00051" summary="Geocoder place holder">
-      <created>1602782155994</created>
-      <option name="number" value="00051" />
-      <option name="presentableId" value="LOCAL-00051" />
-      <option name="project" value="LOCAL" />
-      <updated>1602782155994</updated>
-    </task>
-    <task id="LOCAL-00052" summary="CS">
-      <created>1602782189261</created>
-      <option name="number" value="00052" />
-      <option name="presentableId" value="LOCAL-00052" />
-      <option name="project" value="LOCAL" />
-      <updated>1602782189261</updated>
-    </task>
-    <task id="LOCAL-00053" summary="Mapbox component">
-      <created>1602782521736</created>
-      <option name="number" value="00053" />
-      <option name="presentableId" value="LOCAL-00053" />
-      <option name="project" value="LOCAL" />
-      <updated>1602782521736</updated>
-    </task>
-    <task id="LOCAL-00054" summary="Geocode localization">
-      <created>1602783426338</created>
-      <option name="number" value="00054" />
-      <option name="presentableId" value="LOCAL-00054" />
-      <option name="project" value="LOCAL" />
-      <updated>1602783426338</updated>
-    </task>
-    <task id="LOCAL-00055" summary="Geocode config">
-      <created>1602783959005</created>
-      <option name="number" value="00055" />
-      <option name="presentableId" value="LOCAL-00055" />
-      <option name="project" value="LOCAL" />
-      <updated>1602783959005</updated>
+      <workItem from="1603562416369" duration="18711000" />
+      <workItem from="1603728896180" duration="14350000" />
+      <workItem from="1603878099365" duration="9000" />
+      <workItem from="1604157507632" duration="27212000" />
     </task>
     <task id="LOCAL-00056" summary="Add markers">
       <created>1602798072846</created>
@@ -461,7 +380,168 @@
       <option name="project" value="LOCAL" />
       <updated>1603579253954</updated>
     </task>
-    <option name="localTasksCounter" value="82" />
+    <task id="LOCAL-00082" summary="#19 Improve cypress docker image">
+      <created>1603580304792</created>
+      <option name="number" value="00082" />
+      <option name="presentableId" value="LOCAL-00082" />
+      <option name="project" value="LOCAL" />
+      <updated>1603580304792</updated>
+    </task>
+    <task id="LOCAL-00083" summary="#19 set up web server">
+      <created>1603743467149</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1603743467150</updated>
+    </task>
+    <task id="LOCAL-00084" summary="#18 Remove dot env">
+      <created>1603744280939</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1603744280939</updated>
+    </task>
+    <task id="LOCAL-00085" summary="#18 Install phpspec">
+      <created>1603744940670</created>
+      <option name="number" value="00085" />
+      <option name="presentableId" value="LOCAL-00085" />
+      <option name="project" value="LOCAL" />
+      <updated>1603744940670</updated>
+    </task>
+    <task id="LOCAL-00086" summary="#18 Install behat">
+      <created>1603746120714</created>
+      <option name="number" value="00086" />
+      <option name="presentableId" value="LOCAL-00086" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746120714</updated>
+    </task>
+    <task id="LOCAL-00087" summary="#18 Install php cs fixer">
+      <created>1603746796923</created>
+      <option name="number" value="00087" />
+      <option name="presentableId" value="LOCAL-00087" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746796923</updated>
+    </task>
+    <task id="LOCAL-00088" summary="#18 Install thecodingmachine/safe">
+      <created>1603746895464</created>
+      <option name="number" value="00088" />
+      <option name="presentableId" value="LOCAL-00088" />
+      <option name="project" value="LOCAL" />
+      <updated>1603746895464</updated>
+    </task>
+    <task id="LOCAL-00089" summary="#18 Install phpstan">
+      <created>1603747397190</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1603747397190</updated>
+    </task>
+    <task id="LOCAL-00090" summary="#18 autoloading">
+      <created>1603748514875</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1603748514875</updated>
+    </task>
+    <task id="LOCAL-00091" summary="#18 php version">
+      <created>1603813219930</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1603813219930</updated>
+    </task>
+    <task id="LOCAL-00092" summary="#18 remove script">
+      <created>1603813553241</created>
+      <option name="number" value="00092" />
+      <option name="presentableId" value="LOCAL-00092" />
+      <option name="project" value="LOCAL" />
+      <updated>1603813553241</updated>
+    </task>
+    <task id="LOCAL-00093" summary="#18 Remove makefile">
+      <created>1603814792082</created>
+      <option name="number" value="00093" />
+      <option name="presentableId" value="LOCAL-00093" />
+      <option name="project" value="LOCAL" />
+      <updated>1603814792082</updated>
+    </task>
+    <task id="LOCAL-00094" summary="#18 Clean">
+      <created>1603814978362</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1603814978362</updated>
+    </task>
+    <task id="LOCAL-00095" summary="#18 Namespace">
+      <created>1603815513098</created>
+      <option name="number" value="00095" />
+      <option name="presentableId" value="LOCAL-00095" />
+      <option name="project" value="LOCAL" />
+      <updated>1603815513098</updated>
+    </task>
+    <task id="LOCAL-00096" summary="#18 prod and dev setup">
+      <created>1604227876013</created>
+      <option name="number" value="00096" />
+      <option name="presentableId" value="LOCAL-00096" />
+      <option name="project" value="LOCAL" />
+      <updated>1604227876014</updated>
+    </task>
+    <task id="LOCAL-00097" summary="#18 avoid running cypress everytime">
+      <created>1604228499184</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1604228499184</updated>
+    </task>
+    <task id="LOCAL-00098" summary="#18 avoid running cypress everytime">
+      <created>1604228509457</created>
+      <option name="number" value="00098" />
+      <option name="presentableId" value="LOCAL-00098" />
+      <option name="project" value="LOCAL" />
+      <updated>1604228509457</updated>
+    </task>
+    <task id="LOCAL-00099" summary="#18 rename back to api">
+      <created>1604229268659</created>
+      <option name="number" value="00099" />
+      <option name="presentableId" value="LOCAL-00099" />
+      <option name="project" value="LOCAL" />
+      <updated>1604229268659</updated>
+    </task>
+    <task id="LOCAL-00100" summary="#18 rename front to web">
+      <created>1604231189226</created>
+      <option name="number" value="00100" />
+      <option name="presentableId" value="LOCAL-00100" />
+      <option name="project" value="LOCAL" />
+      <updated>1604231189226</updated>
+    </task>
+    <task id="LOCAL-00101" summary="#18 image name">
+      <created>1604231591241</created>
+      <option name="number" value="00101" />
+      <option name="presentableId" value="LOCAL-00101" />
+      <option name="project" value="LOCAL" />
+      <updated>1604231591242</updated>
+    </task>
+    <task id="LOCAL-00102" summary="#18 do not build image all times">
+      <created>1604236488597</created>
+      <option name="number" value="00102" />
+      <option name="presentableId" value="LOCAL-00102" />
+      <option name="project" value="LOCAL" />
+      <updated>1604236488597</updated>
+    </task>
+    <task id="LOCAL-00103" summary="#18 dc version">
+      <created>1604236839543</created>
+      <option name="number" value="00103" />
+      <option name="presentableId" value="LOCAL-00103" />
+      <option name="project" value="LOCAL" />
+      <updated>1604236839543</updated>
+    </task>
+    <task id="LOCAL-00104" summary="#18 new back url">
+      <created>1604237106945</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1604237106945</updated>
+    </task>
+    <option name="localTasksCounter" value="105" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -490,101 +570,112 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add map controls" />
-    <MESSAGE value="Add icon to place (geocoder)" />
-    <MESSAGE value="Geocoder place holder" />
-    <MESSAGE value="CS" />
-    <MESSAGE value="Mapbox component" />
-    <MESSAGE value="Geocode localization" />
-    <MESSAGE value="Geocode config" />
-    <MESSAGE value="Add markers" />
-    <MESSAGE value="Add marker drawer" />
-    <MESSAGE value="Rename things" />
-    <MESSAGE value="REname code" />
-    <MESSAGE value="Move code" />
-    <MESSAGE value="Create &quot;module&quot; contract" />
-    <MESSAGE value="Create MapAppBar" />
-    <MESSAGE value="Create ProfilePopover" />
-    <MESSAGE value="Create MapListDrawer" />
-    <MESSAGE value="Create CreateMapDialog" />
-    <MESSAGE value="Create Mapbox" />
-    <MESSAGE value="Improve import" />
-    <MESSAGE value="Make prop optional" />
-    <MESSAGE value="Map routing" />
-    <MESSAGE value="#19 Set up front test" />
     <MESSAGE value="#19 Build docker image" />
     <MESSAGE value="#19 End to end tests" />
     <MESSAGE value="#19 Split docker compose" />
-    <option name="LAST_COMMIT_MESSAGE" value="#19 Split docker compose" />
+    <MESSAGE value="#19 Improve cypress docker image" />
+    <MESSAGE value="#19 set up web server" />
+    <MESSAGE value="#18 Remove dot env" />
+    <MESSAGE value="#18 Install phpspec" />
+    <MESSAGE value="#18 Install behat" />
+    <MESSAGE value="#18 Install php cs fixer" />
+    <MESSAGE value="#18 Install thecodingmachine/safe" />
+    <MESSAGE value="#18 Install phpstan" />
+    <MESSAGE value="#18 autoloading" />
+    <MESSAGE value="#18 php version" />
+    <MESSAGE value="#18 remove script" />
+    <MESSAGE value="#18 Remove makefile" />
+    <MESSAGE value="#18 Clean" />
+    <MESSAGE value="#18 Namespace" />
+    <MESSAGE value="#18 prod and dev setup" />
+    <MESSAGE value="#18 avoid running cypress everytime" />
+    <MESSAGE value="#18 rename back to api" />
+    <MESSAGE value="#18 rename front to web" />
+    <MESSAGE value="#18 image name" />
+    <MESSAGE value="#18 do not build image all times" />
+    <MESSAGE value="#18 dc version" />
+    <MESSAGE value="#18 new back url" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 new back url" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602176335369" />
-    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1603578352205">
+    <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1603619761184">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2563" y="341" width="623" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603578352205" />
+    <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603619761184" />
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1603815278942">
+      <screen x="0" y="27" width="1920" height="1053" />
+    </state>
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1603815278942" />
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603579191418">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603815277828">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
-    <state x="752" y="243" width="405" height="633" key="RollbackChangesDialog" timestamp="1602889178273">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053@0.27.1920.1053" timestamp="1603815277828" />
+    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1603655888350">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="752" y="243" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889178273" />
-    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829491909" />
-    <state x="2369" y="174" key="SettingsEditor" timestamp="1602878043462">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888350" />
+    <state x="449" y="197" key="SettingsEditor" timestamp="1603813208669">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="449" y="197" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602174625280" />
     <state x="2369" y="174" key="SettingsEditor/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602878043462" />
-    <state width="498" height="435" key="SwitcherDM" timestamp="1602887369243">
-      <screen x="0" y="27" width="1920" height="1053" />
-    </state>
-    <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
-    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602785948371" />
-    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603574985555">
+    <state x="449" y="197" key="SettingsEditor/0.27.1920.1053@0.27.1920.1053" timestamp="1603813208669" />
+    <state width="498" height="446" key="SwitcherDM" timestamp="1603625838392">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603574985555" />
+    <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
+    <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603625838392" />
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603655888719">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888719" />
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1601747425670">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1" timestamp="1603094010128">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1" timestamp="1603730556886">
+      <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603094010128" />
+    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1603730556886" />
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1603565737788">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="650" y="270" width="722" height="580" key="find.popup" timestamp="1604237711445">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603565737788" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1603562735867">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
+    <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604237711445" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604228707270">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603562735867" />
-    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1603576333299">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228707270" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604163255187">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603576333299" />
+    <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603618433249" />
+    <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604163255187" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/front/src/application/internationalization/index.tsx</url>
+          <url>file://$PROJECT_DIR$/web/src/application/internationalization/index.tsx</url>
           <line>13</line>
           <option name="timeStamp" value="1" />
         </line-breakpoint>

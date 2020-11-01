@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+    web:
+        image: 'nginx:1.17'
+        ports:
+            - "${WEB_PORT-80}:80"
+        volumes:
+            - './docker/web/nginx.conf:/etc/nginx/nginx.conf'
+            - './api/public:/srv/my-maps/public'
+        depends_on:
+            - 'fpm'
+
+    fpm:
+        build:
+            context: '.'
+            dockerfile: './docker/php/Dockerfile'
+            target: 'dev'
+        image: 'my-maps/php:dev'
+        command: 'php-fpm -F'
+        environment:
+            APP_ENV: '${APP_ENV:-dev}'
+            APP_DEBUG: '${APP_DEBUG:-1}'
+            APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
+            XDEBUG_CONFIG: 'remote_host=172.17.0.1'
+            PHP_IDE_CONFIG: 'serverName=my-maps'
+            COMPOSER_HOME: '/home/.composer'
+        volumes:
+            - './api/:/srv/my-maps'
+
+    node:
+        image: 'node:lts'
+        user: '${CURRENT_USER_IDS:-1000:1000}'
+        tty: true
+        environment:
+            YARN_CACHE_FOLDER: '/home/node/.yarn'
+        ports:
+            - '${NODE_PORT:-3001}:3000'
+        volumes:
+            - './web/:/srv/my-maps'
+            - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
+        working_dir: '/srv/my-maps'
+        command: 'yarn react-scripts start'
+
+    cypress:
+        build:
+            context: '.'
+            dockerfile: './docker/cypress/Dockerfile'
+        image: 'my-maps/cypress:dev'
+        command: ["true"]
+        entrypoint: ["/bin/sh", "-c"]
+        volumes:
+            - './critical-use-cases:/my-maps'
+            - '/var/run/docker.sock:/var/run/docker.sock'
