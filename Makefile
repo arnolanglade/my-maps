@@ -1,5 +1,5 @@
 .PHONY: app-dev
-app-dev:
+app-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
 
@@ -16,27 +16,29 @@ down-dev:
 	docker-compose down -v --remove-orphan
 
 .PHONY: dependencies
-dependencies: web api
+dependencies: web/node_modules api/vendor
 
 ### Web
+~/.cache/yarn:
+	mkdir -p ~/.cache/yarn
 
 .PHONY: fix-cs-front
-fix-cs-front: web
+fix-cs-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
-web/yarn.lock: web
+web/yarn.lock: web/package.json ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install
 
-web/node_modules: web
+web/node_modules: web/yarn.lock ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn check --integrity
 
 .PHONY: lint-front
-lint-front: web/node_modules
+lint-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
-unit-front: web/node_modules
+unit-front: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
 
 .PHONY: front-tests
@@ -48,10 +50,10 @@ front-tests: lint-front unit-front
 fix-cs-back: api/vendor
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
-back/composer.lock: api/vendor
+api/composer.lock: api/composer.json
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
 
-back/vendor: api/vendor
+api/vendor: api/composer.lock
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
 
 .PHONY: cache
@@ -76,4 +78,4 @@ back-tests: unit-back use-case
 
 .PHONY: critical-use-case
 critical-use-case:
-	docker-compose -f docker-compose.dev.yaml run --entrypoint="cypress run --browser chrome" --rm cypress
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml run --entrypoint="cypress run --browser chrome" --rm cypress

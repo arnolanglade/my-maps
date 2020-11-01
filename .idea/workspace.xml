@@ -10,8 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#20 Integration workflow">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/pr.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pr.yml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#20 end to end setup">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +112,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/back/tests/UseCase" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -120,19 +121,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
+      <recent name="$PROJECT_DIR$/docker" />
+      <recent name="$PROJECT_DIR$/docker/php" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
       <recent name="$PROJECT_DIR$/back/config/tests" />
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/back/config/tests" />
-      <recent name="$PROJECT_DIR$/back" />
-      <recent name="$PROJECT_DIR$/docker" />
-      <recent name="$PROJECT_DIR$/docker/php" />
-      <recent name="$PROJECT_DIR$/docker/web" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -190,146 +191,7 @@
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
       <workItem from="1604157507632" duration="27212000" />
-    </task>
-    <task id="LOCAL-00057" summary="Add marker drawer">
-      <created>1602863610799</created>
-      <option name="number" value="00057" />
-      <option name="presentableId" value="LOCAL-00057" />
-      <option name="project" value="LOCAL" />
-      <updated>1602863610800</updated>
-    </task>
-    <task id="LOCAL-00058" summary="Rename things">
-      <created>1602863825572</created>
-      <option name="number" value="00058" />
-      <option name="presentableId" value="LOCAL-00058" />
-      <option name="project" value="LOCAL" />
-      <updated>1602863825572</updated>
-    </task>
-    <task id="LOCAL-00059" summary="Rename things">
-      <created>1602863897304</created>
-      <option name="number" value="00059" />
-      <option name="presentableId" value="LOCAL-00059" />
-      <option name="project" value="LOCAL" />
-      <updated>1602863897304</updated>
-    </task>
-    <task id="LOCAL-00060" summary="Rename things">
-      <created>1602864001002</created>
-      <option name="number" value="00060" />
-      <option name="presentableId" value="LOCAL-00060" />
-      <option name="project" value="LOCAL" />
-      <updated>1602864001002</updated>
-    </task>
-    <task id="LOCAL-00061" summary="Move code">
-      <created>1602878436937</created>
-      <option name="number" value="00061" />
-      <option name="presentableId" value="LOCAL-00061" />
-      <option name="project" value="LOCAL" />
-      <updated>1602878436937</updated>
-    </task>
-    <task id="LOCAL-00062" summary="REname code">
-      <created>1602879910841</created>
-      <option name="number" value="00062" />
-      <option name="presentableId" value="LOCAL-00062" />
-      <option name="project" value="LOCAL" />
-      <updated>1602879910841</updated>
-    </task>
-    <task id="LOCAL-00063" summary="Move code">
-      <created>1602880054348</created>
-      <option name="number" value="00063" />
-      <option name="presentableId" value="LOCAL-00063" />
-      <option name="project" value="LOCAL" />
-      <updated>1602880054348</updated>
-    </task>
-    <task id="LOCAL-00064" summary="Create &quot;module&quot; contract">
-      <created>1602887009436</created>
-      <option name="number" value="00064" />
-      <option name="presentableId" value="LOCAL-00064" />
-      <option name="project" value="LOCAL" />
-      <updated>1602887009436</updated>
-    </task>
-    <task id="LOCAL-00065" summary="Create MapAppBar">
-      <created>1602887406186</created>
-      <option name="number" value="00065" />
-      <option name="presentableId" value="LOCAL-00065" />
-      <option name="project" value="LOCAL" />
-      <updated>1602887406186</updated>
-    </task>
-    <task id="LOCAL-00066" summary="Create ProfilePopover">
-      <created>1602887786683</created>
-      <option name="number" value="00066" />
-      <option name="presentableId" value="LOCAL-00066" />
-      <option name="project" value="LOCAL" />
-      <updated>1602887786683</updated>
-    </task>
-    <task id="LOCAL-00067" summary="Create MapListDrawer">
-      <created>1602888339789</created>
-      <option name="number" value="00067" />
-      <option name="presentableId" value="LOCAL-00067" />
-      <option name="project" value="LOCAL" />
-      <updated>1602888339789</updated>
-    </task>
-    <task id="LOCAL-00068" summary="Create CreateMapDialog">
-      <created>1602888726467</created>
-      <option name="number" value="00068" />
-      <option name="presentableId" value="LOCAL-00068" />
-      <option name="project" value="LOCAL" />
-      <updated>1602888726467</updated>
-    </task>
-    <task id="LOCAL-00069" summary="Create Mapbox">
-      <created>1602889236345</created>
-      <option name="number" value="00069" />
-      <option name="presentableId" value="LOCAL-00069" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889236345</updated>
-    </task>
-    <task id="LOCAL-00070" summary="Improve import">
-      <created>1602889395736</created>
-      <option name="number" value="00070" />
-      <option name="presentableId" value="LOCAL-00070" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889395736</updated>
-    </task>
-    <task id="LOCAL-00071" summary="Improve import">
-      <created>1602889413752</created>
-      <option name="number" value="00071" />
-      <option name="presentableId" value="LOCAL-00071" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889413752</updated>
-    </task>
-    <task id="LOCAL-00072" summary="Improve import">
-      <created>1602889465075</created>
-      <option name="number" value="00072" />
-      <option name="presentableId" value="LOCAL-00072" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889465075</updated>
-    </task>
-    <task id="LOCAL-00073" summary="Improve import">
-      <created>1602889526844</created>
-      <option name="number" value="00073" />
-      <option name="presentableId" value="LOCAL-00073" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889526844</updated>
-    </task>
-    <task id="LOCAL-00074" summary="Improve import">
-      <created>1602889559832</created>
-      <option name="number" value="00074" />
-      <option name="presentableId" value="LOCAL-00074" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889559832</updated>
-    </task>
-    <task id="LOCAL-00075" summary="Improve import">
-      <created>1602889717457</created>
-      <option name="number" value="00075" />
-      <option name="presentableId" value="LOCAL-00075" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889717457</updated>
-    </task>
-    <task id="LOCAL-00076" summary="Make prop optional">
-      <created>1602889864966</created>
-      <option name="number" value="00076" />
-      <option name="presentableId" value="LOCAL-00076" />
-      <option name="project" value="LOCAL" />
-      <updated>1602889864966</updated>
+      <workItem from="1604254284575" duration="7471000" />
     </task>
     <task id="LOCAL-00077" summary="Map routing">
       <created>1602930632165</created>
@@ -534,7 +396,147 @@
       <option name="project" value="LOCAL" />
       <updated>1604241714094</updated>
     </task>
-    <option name="localTasksCounter" value="106" />
+    <task id="LOCAL-00106" summary="#20 Integration workflow">
+      <created>1604241993880</created>
+      <option name="number" value="00106" />
+      <option name="presentableId" value="LOCAL-00106" />
+      <option name="project" value="LOCAL" />
+      <updated>1604241993880</updated>
+    </task>
+    <task id="LOCAL-00107" summary="#20 create ~/.cache/yarn">
+      <created>1604243532512</created>
+      <option name="number" value="00107" />
+      <option name="presentableId" value="LOCAL-00107" />
+      <option name="project" value="LOCAL" />
+      <updated>1604243532512</updated>
+    </task>
+    <task id="LOCAL-00108" summary="#20 create ~/.cache/yarn">
+      <created>1604243644644</created>
+      <option name="number" value="00108" />
+      <option name="presentableId" value="LOCAL-00108" />
+      <option name="project" value="LOCAL" />
+      <updated>1604243644644</updated>
+    </task>
+    <task id="LOCAL-00109" summary="#20 create ~/.cache/yarn">
+      <created>1604243814101</created>
+      <option name="number" value="00109" />
+      <option name="presentableId" value="LOCAL-00109" />
+      <option name="project" value="LOCAL" />
+      <updated>1604243814101</updated>
+    </task>
+    <task id="LOCAL-00110" summary="#20 create ~/.cache/yarn">
+      <created>1604244403642</created>
+      <option name="number" value="00110" />
+      <option name="presentableId" value="LOCAL-00110" />
+      <option name="project" value="LOCAL" />
+      <updated>1604244403643</updated>
+    </task>
+    <task id="LOCAL-00111" summary="#20 create ~/.cache/yarn">
+      <created>1604244792349</created>
+      <option name="number" value="00111" />
+      <option name="presentableId" value="LOCAL-00111" />
+      <option name="project" value="LOCAL" />
+      <updated>1604244792349</updated>
+    </task>
+    <task id="LOCAL-00112" summary="#20 fix make file">
+      <created>1604245303016</created>
+      <option name="number" value="00112" />
+      <option name="presentableId" value="LOCAL-00112" />
+      <option name="project" value="LOCAL" />
+      <updated>1604245303016</updated>
+    </task>
+    <task id="LOCAL-00113" summary="#20 build app">
+      <created>1604246728757</created>
+      <option name="number" value="00113" />
+      <option name="presentableId" value="LOCAL-00113" />
+      <option name="project" value="LOCAL" />
+      <updated>1604246728758</updated>
+    </task>
+    <task id="LOCAL-00114" summary="#20 build app">
+      <created>1604247651974</created>
+      <option name="number" value="00114" />
+      <option name="presentableId" value="LOCAL-00114" />
+      <option name="project" value="LOCAL" />
+      <updated>1604247651974</updated>
+    </task>
+    <task id="LOCAL-00115" summary="#20 build app">
+      <created>1604248732036</created>
+      <option name="number" value="00115" />
+      <option name="presentableId" value="LOCAL-00115" />
+      <option name="project" value="LOCAL" />
+      <updated>1604248732036</updated>
+    </task>
+    <task id="LOCAL-00116" summary="#20 build app">
+      <created>1604249832469</created>
+      <option name="number" value="00116" />
+      <option name="presentableId" value="LOCAL-00116" />
+      <option name="project" value="LOCAL" />
+      <updated>1604249832469</updated>
+    </task>
+    <task id="LOCAL-00117" summary="#20 build app">
+      <created>1604250788775</created>
+      <option name="number" value="00117" />
+      <option name="presentableId" value="LOCAL-00117" />
+      <option name="project" value="LOCAL" />
+      <updated>1604250788776</updated>
+    </task>
+    <task id="LOCAL-00118" summary="#20 build app">
+      <created>1604251106211</created>
+      <option name="number" value="00118" />
+      <option name="presentableId" value="LOCAL-00118" />
+      <option name="project" value="LOCAL" />
+      <updated>1604251106211</updated>
+    </task>
+    <task id="LOCAL-00119" summary="#20 build app">
+      <created>1604255170753</created>
+      <option name="number" value="00119" />
+      <option name="presentableId" value="LOCAL-00119" />
+      <option name="project" value="LOCAL" />
+      <updated>1604255170753</updated>
+    </task>
+    <task id="LOCAL-00120" summary="#20 build app">
+      <created>1604256734189</created>
+      <option name="number" value="00120" />
+      <option name="presentableId" value="LOCAL-00120" />
+      <option name="project" value="LOCAL" />
+      <updated>1604256734189</updated>
+    </task>
+    <task id="LOCAL-00121" summary="#20 build app">
+      <created>1604257288777</created>
+      <option name="number" value="00121" />
+      <option name="presentableId" value="LOCAL-00121" />
+      <option name="project" value="LOCAL" />
+      <updated>1604257288777</updated>
+    </task>
+    <task id="LOCAL-00122" summary="#20 build app">
+      <created>1604257836529</created>
+      <option name="number" value="00122" />
+      <option name="presentableId" value="LOCAL-00122" />
+      <option name="project" value="LOCAL" />
+      <updated>1604257836529</updated>
+    </task>
+    <task id="LOCAL-00123" summary="#20 build app">
+      <created>1604258384546</created>
+      <option name="number" value="00123" />
+      <option name="presentableId" value="LOCAL-00123" />
+      <option name="project" value="LOCAL" />
+      <updated>1604258384546</updated>
+    </task>
+    <task id="LOCAL-00124" summary="#20 build app">
+      <created>1604258734778</created>
+      <option name="number" value="00124" />
+      <option name="presentableId" value="LOCAL-00124" />
+      <option name="project" value="LOCAL" />
+      <updated>1604258734778</updated>
+    </task>
+    <task id="LOCAL-00125" summary="#20 end to end setup">
+      <created>1604260751534</created>
+      <option name="number" value="00125" />
+      <option name="presentableId" value="LOCAL-00125" />
+      <option name="project" value="LOCAL" />
+      <updated>1604260751534</updated>
+    </task>
+    <option name="localTasksCounter" value="126" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,10 +565,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#19 End to end tests" />
-    <MESSAGE value="#19 Split docker compose" />
-    <MESSAGE value="#19 Improve cypress docker image" />
-    <MESSAGE value="#19 set up web server" />
     <MESSAGE value="#18 Remove dot env" />
     <MESSAGE value="#18 Install phpspec" />
     <MESSAGE value="#18 Install behat" />
@@ -588,7 +586,11 @@
     <MESSAGE value="#18 dc version" />
     <MESSAGE value="#18 new back url" />
     <MESSAGE value="#20 Integration workflow" />
-    <option name="LAST_COMMIT_MESSAGE" value="#20 Integration workflow" />
+    <MESSAGE value="#20 create ~/.cache/yarn" />
+    <MESSAGE value="#20 fix make file" />
+    <MESSAGE value="#20 build app" />
+    <MESSAGE value="#20 end to end setup" />
+    <option name="LAST_COMMIT_MESSAGE" value="#20 end to end setup" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -603,11 +605,11 @@
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1603815278942" />
-    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog" timestamp="1604241985170">
+    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog" timestamp="1604255153486">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
-    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604241985170" />
+    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604255153486" />
     <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603815277828">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
@@ -653,12 +655,12 @@
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
     <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604237711445" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604228707270">
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604242585305">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228707270" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604242585305" />
     <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604163255187">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>

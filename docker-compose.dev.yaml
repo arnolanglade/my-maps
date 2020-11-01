@@ -17,6 +17,7 @@ services:
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
         image: 'my-maps/php:dev'
+        working_dir: '/srv/my-maps'
         command: 'php-fpm -F'
         environment:
             APP_ENV: '${APP_ENV:-dev}'
@@ -41,14 +42,3 @@ services:
             - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
         working_dir: '/srv/my-maps'
         command: 'yarn react-scripts start'
-
-    cypress:
-        build:
-            context: '.'
-            dockerfile: './docker/cypress/Dockerfile'
-        image: 'my-maps/cypress:dev'
-        command: ["true"]
-        entrypoint: ["/bin/sh", "-c"]
-        volumes:
-            - './critical-use-cases:/my-maps'
-            - '/var/run/docker.sock:/var/run/docker.sock'
