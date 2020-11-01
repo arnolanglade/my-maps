@@ -10,15 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 new back url">
-      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/cypress/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/cypress/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/php/my-map.ini" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/my-maps.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/web/nginx.conf" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/nginx.conf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/package.json" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#20 Integration workflow">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/pr.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pr.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,19 +120,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/back/config/tests" />
-      <recent name="$PROJECT_DIR$/back" />
-      <recent name="$PROJECT_DIR$/docker" />
-      <recent name="$PROJECT_DIR$/docker/php" />
-      <recent name="$PROJECT_DIR$/docker/web" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
       <recent name="$PROJECT_DIR$/back/config/tests" />
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
+      <recent name="$PROJECT_DIR$/docker" />
+      <recent name="$PROJECT_DIR$/docker/php" />
+      <recent name="$PROJECT_DIR$/docker/web" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -197,13 +190,6 @@
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
       <workItem from="1604157507632" duration="27212000" />
-    </task>
-    <task id="LOCAL-00056" summary="Add markers">
-      <created>1602798072846</created>
-      <option name="number" value="00056" />
-      <option name="presentableId" value="LOCAL-00056" />
-      <option name="project" value="LOCAL" />
-      <updated>1602798072846</updated>
     </task>
     <task id="LOCAL-00057" summary="Add marker drawer">
       <created>1602863610799</created>
@@ -541,7 +527,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604237106945</updated>
     </task>
-    <option name="localTasksCounter" value="105" />
+    <task id="LOCAL-00105" summary="#20 Integration workflow">
+      <created>1604241714094</created>
+      <option name="number" value="00105" />
+      <option name="presentableId" value="LOCAL-00105" />
+      <option name="project" value="LOCAL" />
+      <updated>1604241714094</updated>
+    </task>
+    <option name="localTasksCounter" value="106" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -570,7 +563,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#19 Build docker image" />
     <MESSAGE value="#19 End to end tests" />
     <MESSAGE value="#19 Split docker compose" />
     <MESSAGE value="#19 Improve cypress docker image" />
@@ -595,7 +587,8 @@
     <MESSAGE value="#18 do not build image all times" />
     <MESSAGE value="#18 dc version" />
     <MESSAGE value="#18 new back url" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 new back url" />
+    <MESSAGE value="#20 Integration workflow" />
+    <option name="LAST_COMMIT_MESSAGE" value="#20 Integration workflow" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -610,10 +603,11 @@
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1603815278942" />
-    <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog" timestamp="1602069555063">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog" timestamp="1604241985170">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
+    <state x="100" y="123" width="1720" height="860" key="DiffContextDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604241985170" />
     <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603815277828">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>

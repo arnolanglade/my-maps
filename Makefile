@@ -32,42 +32,48 @@ web/node_modules: web
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn check --integrity
 
 .PHONY: lint-front
-lint-front: web
+lint-front: web/node_modules
 	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
-unit-front: web
+unit-front: web/node_modules
 	docker-compose  -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
+
+.PHONY: front-tests
+front-tests: lint-front unit-front
 
 ### Api
 
 .PHONY: fix-cs-back
-fix-cs-back: api
+fix-cs-back: api/vendor
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
-back/composer.lock: api
+back/composer.lock: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
 
-back/vendor: api
+back/vendor: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
 
 .PHONY: cache
-cache: api
+cache: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm bin/console cache:clear
 
 .PHONY: lint-back
-lint-back: api
+lint-back: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-back
-unit-back: api
+unit-back: api/vendor
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: use-case
-use-case: api
+use-case: api/vendor
 	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml
 
+.PHONY: back-tests
+back-tests: unit-back use-case
+
 .PHONY: critical-use-case
-critical-use-case: web
+critical-use-case:
 	docker-compose -f docker-compose.dev.yaml run --entrypoint="cypress run --browser chrome" --rm cypress

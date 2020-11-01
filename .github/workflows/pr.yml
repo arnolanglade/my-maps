@@ -1,0 +1,21 @@
+name: PR approval workflow
+
+on: [workflow_dispatch]
+
+jobs:
+    pr-approval:
+        name: PR approval
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v2
+
+            - name: Front tests
+              run: make front-tests
+
+            - name: Back tests
+              run: make back-tests
+
+            - name: End to end tests
+              run: make critical-use-case
