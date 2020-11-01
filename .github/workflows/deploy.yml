@@ -18,7 +18,7 @@ jobs:
 
             - name: Deploy app
               run: |
-                  'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+                  which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
                   eval $(ssh-agent -s)
                   echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' | ssh-add -
                   mkdir -p ~/.ssh
