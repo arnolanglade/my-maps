@@ -3,7 +3,7 @@
 #
 FROM node:lts as builder
 
-WORKDIR /srv/my-map
+WORKDIR /srv/my-maps
 
 COPY ./web .
 RUN yarn install --frozen-lockfile && yarn react-scripts build
@@ -14,8 +14,8 @@ RUN yarn install --frozen-lockfile && yarn react-scripts build
 FROM nginx:1.17 as prod
 
 COPY docker/web/nginx.conf /etc/nginx/
-RUN rm -rf /usr/share/nginx/html/* && mkdir -p /srv/my-map/public
-COPY --from=builder /srv/my-map/build /usr/share/nginx/html
-COPY ./api/public/index.php /srv/my-map/public/index.php
+RUN rm -rf /usr/share/nginx/html/* && mkdir -p /srv/my-maps/public
+COPY --from=builder /srv/my-maps/build /usr/share/nginx/html
+COPY ./api/public/index.php /srv/my-maps/public/index.php
 
 CMD ["nginx", "-g", "daemon off;"]

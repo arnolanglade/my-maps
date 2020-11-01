@@ -6,7 +6,7 @@ services:
             context: '.'
             dockerfile: './docker/web/Dockerfile'
             target: 'prod'
-        image: 'my-map/web:latest'
+        image: 'my-maps/web:prod'
         ports:
             - "${WEB_PORT-80}:80"
         depends_on:
@@ -17,8 +17,8 @@ services:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
             target: 'prod'
-        image: 'my-map/php:prod'
-        working_dir: '/srv/my-map'
+        image: 'my-maps/php:prod'
+        working_dir: '/srv/my-maps'
         command: 'php-fpm -F'
         environment:
             DEV_UID: '${DEV_UID:-1000}'

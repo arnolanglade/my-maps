@@ -41,14 +41,14 @@ RUN echo 'APT::Install-Recommends "0" ; APT::Install-Suggests "0" ;' > /etc/apt/
     ln -s /usr/sbin/php-fpm7.4 /usr/local/sbin/php-fpm && \
     mkdir -p /run/php
 
-COPY docker/php/my-map.ini /etc/php/7.4/cli/conf.d/99-my-map.ini
-COPY docker/php/my-map.ini /etc/php/7.4/fpm/conf.d/99-my-map.ini
+COPY docker/php/my-maps.ini /etc/php/7.4/cli/conf.d/99-my-maps.ini
+COPY docker/php/my-maps.ini /etc/php/7.4/fpm/conf.d/99-my-maps.ini
 COPY docker/php/fpm.conf /etc/php/7.4/fpm/php-fpm.conf
 
 RUN usermod --uid ${DEV_UID} www-data && groupmod --gid ${DEV_GID} www-data && \
-    mkdir -p /srv/my-map/var && \
-    chown -R www-data:www-data /srv/my-map \
-    && usermod -d /srv/my-map www-data
+    mkdir -p /srv/my-maps/var && \
+    chown -R www-data:www-data /srv/my-maps \
+    && usermod -d /srv/my-maps www-data
 
 #
 # Image used for development
@@ -67,8 +67,8 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-COPY docker/php/xdebug.ini /etc/php/7.4/cli/conf.d/99-my-map-xdebug.ini
-COPY docker/php/xdebug.ini /etc/php/7.4/fpm/conf.d/99-my-map-xdebug.ini
+COPY docker/php/xdebug.ini /etc/php/7.4/cli/conf.d/99-my-maps-xdebug.ini
+COPY docker/php/xdebug.ini /etc/php/7.4/fpm/conf.d/99-my-maps-xdebug.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN chmod +x /usr/local/bin/composer
@@ -79,7 +79,7 @@ RUN chmod +x /usr/local/bin/docker-php-entrypoint
 
 ENTRYPOINT ["/usr/local/bin/docker-php-entrypoint"]
 
-VOLUME /srv/my-map
+VOLUME /srv/my-maps
 
 #
 # Intermediate image to install the app for production
@@ -88,7 +88,7 @@ FROM dev AS builder
 
 ENV APP_ENV=prod
 
-WORKDIR /srv/my-map
+WORKDIR /srv/my-maps
 
 COPY api/bin bin
 COPY api/config config
@@ -114,14 +114,14 @@ ENV APP_ENV=prod \
     PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0 \
     APP_DEBUG=0
 
-WORKDIR /srv/my-map/
+WORKDIR /srv/my-maps/
 
 # Copy the application with its dependencies
-COPY --from=builder --chown=www-data:www-data /srv/my-map/bin bin
-COPY --from=builder --chown=www-data:www-data /srv/my-map/config config
-COPY --from=builder --chown=www-data:www-data /srv/my-map/public public
-COPY --from=builder --chown=www-data:www-data /srv/my-map/src src
-COPY --from=builder --chown=www-data:www-data /srv/my-map/vendor vendor
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/bin bin
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/config config
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/public public
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/src src
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/vendor vendor
 
 USER www-data
 # Prepare the application
