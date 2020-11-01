@@ -10,9 +10,40 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 prod and dev setup">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 avoid running cypress everytime">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/api/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/.phpspec/class.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/class.tpl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/.phpspec/named_constructor_create_object.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/named_constructor_create_object.tpl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/.phpspec/specification.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/api/.phpspec/specification.tpl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/bin/console" beforeDir="false" afterPath="$PROJECT_DIR$/api/bin/console" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/bundles.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/cache.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/framework.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/prod/routing.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/prod/routing.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/routing.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/routing.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/test/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/test/framework.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/packages/translation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/translation.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/preload.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/preload.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/routes.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/routes/dev/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/routes/dev/framework.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services_test.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/tests/php-cs-fixer.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/php-cs-fixer.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/tests/phpspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/phpspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/config/tests/phpstan.neon" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/phpstan.neon" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/features/demo.feature" beforeDir="false" afterPath="$PROJECT_DIR$/api/features/demo.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/public/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/src/Infrastructure/Application/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/back/tests/UseCase/DemoContext.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/UseCase/DemoContext.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/web/Dockerfile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -190,21 +221,7 @@
       <workItem from="1603562416369" duration="18711000" />
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
-      <workItem from="1604157507632" duration="20686000" />
-    </task>
-    <task id="LOCAL-00048" summary="Add icon to place (geocoder)">
-      <created>1602780558221</created>
-      <option name="number" value="00048" />
-      <option name="presentableId" value="LOCAL-00048" />
-      <option name="project" value="LOCAL" />
-      <updated>1602780558221</updated>
-    </task>
-    <task id="LOCAL-00049" summary="Add icon to place (geocoder)">
-      <created>1602780905680</created>
-      <option name="number" value="00049" />
-      <option name="presentableId" value="LOCAL-00049" />
-      <option name="project" value="LOCAL" />
-      <updated>1602780905680</updated>
+      <workItem from="1604157507632" duration="21459000" />
     </task>
     <task id="LOCAL-00050" summary="Add icon to place (geocoder)">
       <created>1602781940401</created>
@@ -535,7 +552,21 @@
       <option name="project" value="LOCAL" />
       <updated>1604227876014</updated>
     </task>
-    <option name="localTasksCounter" value="97" />
+    <task id="LOCAL-00097" summary="#18 avoid running cypress everytime">
+      <created>1604228499184</created>
+      <option name="number" value="00097" />
+      <option name="presentableId" value="LOCAL-00097" />
+      <option name="project" value="LOCAL" />
+      <updated>1604228499184</updated>
+    </task>
+    <task id="LOCAL-00098" summary="#18 avoid running cypress everytime">
+      <created>1604228509457</created>
+      <option name="number" value="00098" />
+      <option name="presentableId" value="LOCAL-00098" />
+      <option name="project" value="LOCAL" />
+      <updated>1604228509457</updated>
+    </task>
+    <option name="localTasksCounter" value="99" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -564,7 +595,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Create MapListDrawer" />
     <MESSAGE value="Create CreateMapDialog" />
     <MESSAGE value="Create Mapbox" />
     <MESSAGE value="Improve import" />
@@ -589,7 +619,8 @@
     <MESSAGE value="#18 Clean" />
     <MESSAGE value="#18 Namespace" />
     <MESSAGE value="#18 prod and dev setup" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 prod and dev setup" />
+    <MESSAGE value="#18 avoid running cypress everytime" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 avoid running cypress everytime" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -647,18 +678,18 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
-    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1604185627075">
+    <state x="650" y="270" width="722" height="566" key="find.popup" timestamp="1604228923243">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603616635165" />
-    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604185627075" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604228231723">
+    <state x="650" y="270" width="722" height="566" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228923243" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604228707270">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603620889738" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228231723" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604228707270" />
     <state x="685" y="469" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604163255187">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>

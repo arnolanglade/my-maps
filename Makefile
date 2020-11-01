@@ -14,7 +14,7 @@ down:
 	docker-compose down -v --remove-orphan
 
 .PHONY: dependencies
-dependencies: front/node_modules back/vendor
+dependencies: front/node_modules api
 
 ### Front
 
@@ -40,30 +40,30 @@ unit-front: front/node_modules
 ### Back
 
 .PHONY: fix-cs-back
-fix-cs-back: back/vendor
+fix-cs-back: api
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
-back/composer.lock: back/composer.json
+back/composer.lock: api
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
 
-back/vendor: back/composer.lock
+back/vendor: api
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
 
 .PHONY: cache
-cache: back/vendor
+cache: api
 	docker-compose -f docker-compose.dev.yaml run --rm fpm bin/console cache:clear
 
 .PHONY: lint-back
-lint-back: back/vendor
+lint-back: api
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-back
-unit-back: back/vendor
+unit-back: api
 	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: use-case
-use-case: back/vendor
+use-case: api
 	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml
 
 .PHONY: critical-use-case

@@ -32,7 +32,7 @@ services:
             - "${WEB_PORT-80}:80"
         volumes:
             - './docker/web/nginx.conf:/etc/nginx/nginx.conf'
-            - './back/public:/srv/my-map/public'
+            - './api/public:/srv/my-map/public'
         depends_on:
             - 'fpm'
 
@@ -51,4 +51,4 @@ services:
             PHP_IDE_CONFIG: 'serverName=my-map'
             COMPOSER_HOME: '/home/.composer'
         volumes:
-            - './back/:/srv/my-map'
+            - './api/:/srv/my-map'

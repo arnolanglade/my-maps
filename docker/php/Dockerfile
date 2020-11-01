@@ -90,12 +90,12 @@ ENV APP_ENV=prod
 
 WORKDIR /srv/my-map
 
-COPY back/bin bin
-COPY back/config config
-COPY back/public public
-COPY back/src src
-COPY back/composer.json .
-COPY back/composer.lock .
+COPY api/bin bin
+COPY api/config config
+COPY api/public public
+COPY api/src src
+COPY api/composer.json .
+COPY api/composer.lock .
 
 RUN composer install \
     --no-scripts \
