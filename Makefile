@@ -68,4 +68,4 @@ use-case: back/vendor
 
 .PHONY: critical-use-case
 critical-use-case: front/node_modules
-	docker-compose -f docker-compose.dev.yaml run cypress
+	docker-compose -f docker-compose.dev.yaml run --entrypoint="cypress run --browser chrome" --rm cypress
