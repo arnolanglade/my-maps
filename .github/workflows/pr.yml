@@ -11,11 +11,18 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
-            - name: Front tests
-              run: CURRENT_USER_IDS=1001:116 make front-tests
+            - name: ls
+              run: make app-dev
 
-            - name: Back tests
-              run: make back-tests
+#            - name: depes
+#              run: CURRENT_USER_IDS=1001:116 make dependencies
+
+#            - name: Front tests
+#              run: CURRENT_USER_IDS=1001:116 make front-tests
+
+
+#            - name: Back tests
+#              run: make back-tests
 
             - name: End to end tests
               run: make critical-use-case

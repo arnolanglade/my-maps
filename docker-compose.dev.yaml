@@ -17,6 +17,7 @@ services:
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
         image: 'my-maps/php:dev'
+        working_dir: '/srv/my-maps'
         command: 'php-fpm -F'
         environment:
             APP_ENV: '${APP_ENV:-dev}'

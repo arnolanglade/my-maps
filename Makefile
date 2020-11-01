@@ -1,5 +1,5 @@
 .PHONY: app-dev
-app-dev:
+app-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
 
@@ -16,7 +16,7 @@ down-dev:
 	docker-compose down -v --remove-orphan
 
 .PHONY: dependencies
-dependencies: web api
+dependencies: web/node_modules api/vendor
 
 ### Web
 ~/.cache/yarn:
@@ -50,10 +50,10 @@ front-tests: lint-front unit-front
 fix-cs-back: api/vendor
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
-api/composer.lock: api/vendor
+api/composer.lock: api/composer.json
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
 
-api/vendor: api/vendor
+api/vendor: api/composer.lock
 	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
 
 .PHONY: cache
