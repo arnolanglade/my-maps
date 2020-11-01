@@ -1,13 +1,11 @@
 .PHONY: app-dev
 app-dev:
-	docker-compose -f docker-compose.dev.yaml build
 	docker-compose -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
 
 .PHONY: app-prod
 app-prod:
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build
-	docker-compose up -d
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
 
 .PHONY: down
 down:

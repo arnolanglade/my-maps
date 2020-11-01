@@ -10,8 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 rename front to web">
-      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#18 image name">
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -189,14 +189,7 @@
       <workItem from="1603562416369" duration="18711000" />
       <workItem from="1603728896180" duration="14350000" />
       <workItem from="1603878099365" duration="9000" />
-      <workItem from="1604157507632" duration="23797000" />
-    </task>
-    <task id="LOCAL-00052" summary="CS">
-      <created>1602782189261</created>
-      <option name="number" value="00052" />
-      <option name="presentableId" value="LOCAL-00052" />
-      <option name="project" value="LOCAL" />
-      <updated>1602782189261</updated>
+      <workItem from="1604157507632" duration="24938000" />
     </task>
     <task id="LOCAL-00053" summary="Mapbox component">
       <created>1602782521736</created>
@@ -534,7 +527,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604231189226</updated>
     </task>
-    <option name="localTasksCounter" value="101" />
+    <task id="LOCAL-00101" summary="#18 image name">
+      <created>1604231591241</created>
+      <option name="number" value="00101" />
+      <option name="presentableId" value="LOCAL-00101" />
+      <option name="project" value="LOCAL" />
+      <updated>1604231591242</updated>
+    </task>
+    <option name="localTasksCounter" value="102" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -563,7 +563,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Improve import" />
     <MESSAGE value="Make prop optional" />
     <MESSAGE value="Map routing" />
     <MESSAGE value="#19 Set up front test" />
@@ -588,7 +587,8 @@
     <MESSAGE value="#18 avoid running cypress everytime" />
     <MESSAGE value="#18 rename back to api" />
     <MESSAGE value="#18 rename front to web" />
-    <option name="LAST_COMMIT_MESSAGE" value="#18 rename front to web" />
+    <MESSAGE value="#18 image name" />
+    <option name="LAST_COMMIT_MESSAGE" value="#18 image name" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
