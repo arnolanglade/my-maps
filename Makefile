@@ -53,8 +53,8 @@ front-tests: lint-front unit-front
 
 ### Api
 
-.PHONY: fix-cs-back
-fix-cs-back: api/vendor
+.PHONY: fix-cs-api
+fix-cs-api: api/vendor
 	docker-compose run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 api/composer.lock: api/composer.json
@@ -67,21 +67,25 @@ api/vendor: api/composer.lock
 cache: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm bin/console cache:clear
 
-.PHONY: lint-back
-lint-back: api/vendor
+.PHONY: lint-api
+lint-api: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
-.PHONY: unit-back
-unit-back: api/vendor
+.PHONY: unit-api
+unit-api: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
+
+.PHONY: integration-api
+integration-api: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration
 
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
 
-.PHONY: back-tests
-back-tests: unit-back use-case
+.PHONY: api-tests
+api-tests: unit-api integration-api use-case
 
 .PHONY: critical-use-case
 critical-use-case:

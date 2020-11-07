@@ -1,0 +1,12 @@
+framework:
+    messenger:
+        default_bus: command.bus
+        buses:
+            command.bus:
+                middleware:
+                    - validation
+                    - dispatch_after_current_bus
+                    - MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware
+            query.bus: ~
+            event.bus:
+                default_middleware: allow_no_handlers

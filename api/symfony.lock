@@ -158,6 +158,9 @@
     "sebastian/recursion-context": {
         "version": "4.0.4"
     },
+    "symfony/amqp-messenger": {
+        "version": "v5.1.8"
+    },
     "symfony/cache": {
         "version": "v5.1.7"
     },
@@ -186,6 +189,9 @@
         "version": "v2.2.0"
     },
     "symfony/doctrine-bridge": {
+        "version": "v5.1.8"
+    },
+    "symfony/doctrine-messenger": {
         "version": "v5.1.8"
     },
     "symfony/error-handler": {
@@ -256,6 +262,18 @@
             "config/packages/mailer.yaml"
         ]
     },
+    "symfony/messenger": {
+        "version": "4.3",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "4.3",
+            "ref": "8a2675c061737658bed85102e9241c752620e575"
+        },
+        "files": [
+            "config/packages/messenger.yaml"
+        ]
+    },
     "symfony/mime": {
         "version": "v5.1.8"
     },
@@ -286,6 +304,9 @@
     "symfony/proxy-manager-bridge": {
         "version": "v5.1.7"
     },
+    "symfony/redis-messenger": {
+        "version": "v5.1.8"
+    },
     "symfony/routing": {
         "version": "5.1",
         "recipe": {
@@ -299,6 +320,9 @@
             "config/packages/routing.yaml",
             "config/routes.yaml"
         ]
+    },
+    "symfony/serializer": {
+        "version": "v5.1.8"
     },
     "symfony/service-contracts": {
         "version": "v2.2.0"
@@ -324,6 +348,19 @@
     },
     "symfony/translation-contracts": {
         "version": "v2.3.0"
+    },
+    "symfony/validator": {
+        "version": "4.3",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "4.3",
+            "ref": "d902da3e4952f18d3bf05aab29512eb61cabd869"
+        },
+        "files": [
+            "config/packages/test/validator.yaml",
+            "config/packages/validator.yaml"
+        ]
     },
     "symfony/var-dumper": {
         "version": "v5.1.7"

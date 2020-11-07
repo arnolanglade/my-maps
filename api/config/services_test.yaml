@@ -3,5 +3,34 @@ services:
         autowire: true
         autoconfigure: true
 
-    MyMaps\Tests\Behat\:
-        resource: '../tests/Behat/*'
+    MyMaps\Tests\:
+        resource: '../tests/'
+        exclude:
+            - '../tests/Specification/'
+            - '../tests/Integration/Application/Dummies'
+
+    ### Command bus
+    MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+
+    MyMaps\Tests\Integration\Application\MessageBus\QueryBusTest:
+        arguments:
+            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'
+
+    MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DatabaseTransactionHandler:
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+
+    MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DummyHandler:
+        arguments:
+            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+        autoconfigure: false
+
+    MyMaps\Tests\Integration\Application\MessageBus\Dummies\Event\DummySubscriber:
+        tags: [ { name: messenger.message_handler, bus: event.bus } ]
+        autoconfigure: false
+
+    MyMaps\Tests\Integration\Application\MessageBus\Dummies\Query\DummyHandler:
+        tags: [ { name: messenger.message_handler, bus: query.bus } ]
+        autoconfigure: false
