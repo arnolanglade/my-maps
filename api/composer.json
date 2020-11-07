@@ -19,10 +19,12 @@
     },
     "require-dev": {
         "behat/behat": "^3.7",
+        "coduo/php-matcher": "^5.0",
         "friends-of-behat/symfony-extension": "^2.1",
         "friendsofphp/php-cs-fixer": "^2.16",
         "phpspec/phpspec": "^6.2",
         "phpstan/phpstan": "^0.12.52",
+        "symfony/browser-kit": "5.1.*",
         "thecodingmachine/phpstan-safe-rule": "^1.0"
     },
     "config": {

@@ -11,6 +11,7 @@ default:
             contexts:
                 - MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest
                 - MyMaps\Tests\Integration\Application\MessageBus\QueryBusTest
+                - MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext
 
     extensions:
         FriendsOfBehat\SymfonyExtension:

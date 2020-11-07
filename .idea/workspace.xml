@@ -10,9 +10,21 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#31 Configure message bus">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/pr.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pr.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#31 Rename target">
+      <change afterPath="$PROJECT_DIR$/api/config/packages/test/validator.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/config/routes/test/exception_normalization.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Comparison.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/HttpClient.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/Message/InvalidCommand.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/Message/InvalidCommandHandler.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/SerializeErrorContext.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/serialize errors.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services_test.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,7 +134,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/tests/Integration/Application" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/tests" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -131,19 +143,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
-      <recent name="$PROJECT_DIR$/back/config/tests" />
-      <recent name="$PROJECT_DIR$/back" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
-      <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api/tests" />
+      <recent name="$PROJECT_DIR$/api/config" />
       <recent name="$PROJECT_DIR$/api/tests/Integration/Application" />
       <recent name="$PROJECT_DIR$/api/src/Infrastructure/Application" />
       <recent name="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
-      <recent name="$PROJECT_DIR$/api/src/Libraries" />
-      <recent name="$PROJECT_DIR$/.github/workflows" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api/config/routes/test" />
+      <recent name="$PROJECT_DIR$/api/config/routes" />
+      <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
+      <recent name="$PROJECT_DIR$/back/config/tests" />
+      <recent name="$PROJECT_DIR$/back" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -203,14 +215,7 @@
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
-      <workItem from="1604762543134" duration="1200000" />
-    </task>
-    <task id="LOCAL-00093" summary="#18 Remove makefile">
-      <created>1603814792082</created>
-      <option name="number" value="00093" />
-      <option name="presentableId" value="LOCAL-00093" />
-      <option name="project" value="LOCAL" />
-      <updated>1603814792082</updated>
+      <workItem from="1604762543134" duration="6017000" />
     </task>
     <task id="LOCAL-00094" summary="#18 Clean">
       <created>1603814978362</created>
@@ -548,7 +553,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604763359003</updated>
     </task>
-    <option name="localTasksCounter" value="142" />
+    <task id="LOCAL-00142" summary="#31 Rename target">
+      <created>1604763753282</created>
+      <option name="number" value="00142" />
+      <option name="presentableId" value="LOCAL-00142" />
+      <option name="project" value="LOCAL" />
+      <updated>1604763753282</updated>
+    </task>
+    <option name="localTasksCounter" value="143" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -577,7 +589,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 remove script" />
     <MESSAGE value="#18 Remove makefile" />
     <MESSAGE value="#18 Clean" />
     <MESSAGE value="#18 Namespace" />
@@ -602,7 +613,8 @@
     <MESSAGE value="#32 Refactor docker compose" />
     <MESSAGE value="#31 Install messenger" />
     <MESSAGE value="#31 Configure message bus" />
-    <option name="LAST_COMMIT_MESSAGE" value="#31 Configure message bus" />
+    <MESSAGE value="#31 Rename target" />
+    <option name="LAST_COMMIT_MESSAGE" value="#31 Rename target" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -626,72 +638,72 @@
     </state>
     <state x="2020" y="98" width="1720" height="882" key="DiffContextDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1602069555063" />
     <state x="100" y="123" width="1720" height="860" key="DiffContextDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604255153486" />
-    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1603815277828">
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl" timestamp="1604765011774">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
-    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053@0.27.1920.1053" timestamp="1603815277828" />
-    <state width="937" height="343" key="GridCell.Tab.0.bottom" timestamp="1604763201885">
+    <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053@0.27.1920.1053" timestamp="1604765011774" />
+    <state width="937" height="343" key="GridCell.Tab.0.bottom" timestamp="1604768534886">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.0.center" timestamp="1604763201885">
+    <state width="937" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
+    <state width="937" height="343" key="GridCell.Tab.0.center" timestamp="1604768534886">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.0.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.0.left" timestamp="1604763201885">
+    <state width="937" height="343" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
+    <state width="937" height="343" key="GridCell.Tab.0.left" timestamp="1604768534886">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.0.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.0.right" timestamp="1604763201885">
+    <state width="937" height="343" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
+    <state width="937" height="343" key="GridCell.Tab.0.right" timestamp="1604768534886">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.0.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.1.bottom" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
+    <state width="937" height="343" key="GridCell.Tab.1.bottom" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
-    <state width="937" height="343" key="GridCell.Tab.1.center" timestamp="1604763201885">
+    <state width="937" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.1.center" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.1.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.1.left" timestamp="1604763201885">
+    <state width="937" height="343" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.1.left" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.1.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201885" />
-    <state width="937" height="343" key="GridCell.Tab.1.right" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.1.right" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.1.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
-    <state width="937" height="343" key="GridCell.Tab.2.bottom" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.2.bottom" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
-    <state width="937" height="343" key="GridCell.Tab.2.center" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.2.center" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.2.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
-    <state width="937" height="343" key="GridCell.Tab.2.left" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.2.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.2.left" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.2.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
-    <state width="937" height="343" key="GridCell.Tab.2.right" timestamp="1604763201886">
+    <state width="937" height="343" key="GridCell.Tab.2.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="937" height="343" key="GridCell.Tab.2.right" timestamp="1604768534887">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state width="1874" height="343" key="GridCell.Tab.2.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604763201886" />
+    <state width="937" height="343" key="GridCell.Tab.2.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1603655888350">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -708,6 +720,10 @@
     </state>
     <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
     <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603625838392" />
+    <state width="960" height="527" key="XDebugger.FullValuePopup" timestamp="1604768497364">
+      <screen x="0" y="27" width="1920" height="1053" />
+    </state>
+    <state width="960" height="527" key="XDebugger.FullValuePopup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768497364" />
     <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603655888719">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -725,18 +741,18 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2748" y="114" width="745" height="728" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604751828242" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup" timestamp="1604754301461">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="650" y="270" width="722" height="580" key="find.popup" timestamp="1604764214313">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604754301461" />
-    <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604237711445" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604763370068">
+    <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604764214313" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604768159342">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762458922" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604763370068" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768159342" />
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604744927549">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -752,25 +768,16 @@
           <option name="timeStamp" value="1" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="php">
-          <url>file://$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php</url>
-          <line>22</line>
-          <option name="timeStamp" value="5" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="php">
-          <url>file://$PROJECT_DIR$/api/tests/Integration/Application/MessageBus/CommandBusTest.php</url>
-          <line>119</line>
-          <option name="timeStamp" value="7" />
+          <url>file://$PROJECT_DIR$/api/tests/Integration/Application/Exception/SerializeErrorContext.php</url>
+          <line>50</line>
+          <option name="timeStamp" value="14" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
       <configuration name="console">
-        <watch expression="&quot;$confDir/config/services.yaml&quot;" />
-        <watch expression="&quot;$confDir/services.yaml&quot;" />
-        <watch expression="&quot;$confDir/{services}_'.$this-&gt;environment.'.yaml&quot;" />
-      </configuration>
-      <configuration name="behat">
-        <watch expression="$this-&gt;connection-&gt;fetchColumn(&quot;SELECT count(id) FROM table_1&quot;)" />
+        <watch expression="&quot;$confDir/{packages}/*.yaml&quot;" />
+        <watch expression="&quot;$confDir/{packages}/'.$this-&gt;environment.'/*.yaml&quot;" />
       </configuration>
     </watches-manager>
   </component>

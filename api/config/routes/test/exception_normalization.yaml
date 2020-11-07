@@ -1,0 +1,6 @@
+test_validation_errors_serialization:
+    path: /test_validation_errors_serialization
+    defaults:
+        _controller: MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext
+        _format: json
+    methods: POST

@@ -9,6 +9,8 @@ services:
             - '../tests/Specification/'
             - '../tests/Integration/Application/Dummies'
 
+    Symfony\Bundle\FrameworkBundle\KernelBrowser: '@test.client'
+
     ### Command bus
     MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest:
         arguments:
@@ -34,3 +36,8 @@ services:
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Query\DummyHandler:
         tags: [ { name: messenger.message_handler, bus: query.bus } ]
         autoconfigure: false
+
+    # Exception
+    MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
