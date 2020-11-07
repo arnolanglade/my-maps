@@ -76,9 +76,13 @@ lint-back: api/vendor
 unit-back: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
+.PHONY: integration-back
+integration-back: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml -s integration
+
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml -s use-case
 
 .PHONY: back-tests
 back-tests: unit-back use-case

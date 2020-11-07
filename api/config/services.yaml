@@ -9,4 +9,15 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Domain/'
+            - '../src/Libraries/'
 
+    # Library
+    MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
+    MyMaps\Libraries\MessageBus\CommandBus: ~
+    MyMaps\Libraries\MessageBus\EventBus: ~
+    MyMaps\Libraries\MessageBus\QueryBus: ~
+
+    ### Application
+    MyMaps\Infrastructure\Application\Exception\NormalizeAnException:
+        decorates: 'serializer.normalizer.problem'
+        arguments: [ '@MyMaps\Infrastructure\Application\Exception\NormalizeAnException.inner' ]

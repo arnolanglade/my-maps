@@ -1,8 +1,16 @@
 default:
     suites:
-        default:
+        use-case:
+            paths:
+                features: '%paths.base%/../../features'
             contexts:
                 - MyMaps\Tests\UseCase\DemoContext
+        integration:
+            paths:
+                features: '%paths.base%/../../tests/Integration'
+            contexts:
+                - MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest
+                - MyMaps\Tests\Integration\Application\MessageBus\QueryBusTest
 
     extensions:
         FriendsOfBehat\SymfonyExtension:

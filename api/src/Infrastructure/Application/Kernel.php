@@ -13,25 +13,29 @@ class Kernel extends BaseKernel
 
     protected function configureContainer(ContainerConfigurator $container): void
     {
-        $container->import('../../../config/{packages}/*.yaml');
-        $container->import('../../../config/{packages}/'.$this->environment.'/*.yaml');
+        $confDir = $this->getProjectDir().'/config';
 
-        if (is_file(\dirname(__DIR__).'/config/services.yaml')) {
-            $container->import('../../../config/services.yaml');
-            $container->import('../../../config/{services}_'.$this->environment.'.yaml');
-        } elseif (is_file($path = \dirname(__DIR__).'/config/services.php')) {
+        $container->import("$confDir/{packages}/*.yaml");
+        $container->import("$confDir/{packages}/'.$this->environment.'/*.yaml");
+
+        if (is_file("$confDir/services.yaml")) {
+            $container->import("$confDir/services.yaml");
+            $container->import("$confDir/{services}_{$this->environment}.yaml");
+        } elseif (is_file($path = "$confDir/services.php")) {
             (require $path)($container->withPath($path), $this);
         }
     }
 
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
-        $routes->import('../../../config/{routes}/'.$this->environment.'/*.yaml');
-        $routes->import('../../../config/{routes}/*.yaml');
+        $confDir = $this->getProjectDir().'/config';
 
-        if (is_file(\dirname(__DIR__).'/config/routes.yaml')) {
-            $routes->import('../../../config/routes.yaml');
-        } elseif (is_file($path = \dirname(__DIR__).'/config/routes.php')) {
+        $routes->import("$confDir/{routes}/'.$this->environment.'/*.yaml");
+        $routes->import("$confDir/{routes}/*.yaml");
+
+        if (is_file("$confDir/routes.yaml")) {
+            $routes->import("$confDir/routes.yaml");
+        } elseif (is_file($path = "$confDir/routes.php")) {
             (require $path)($routes->withPath($path), $this);
         }
     }
