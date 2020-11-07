@@ -52,30 +52,30 @@ front-tests: lint-front unit-front
 
 .PHONY: fix-cs-back
 fix-cs-back: api/vendor
-	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
+	docker-compose run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 api/composer.lock: api/composer.json
-	docker-compose -f docker-compose.dev.yaml run --rm fpm composer update
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer update
 
 api/vendor: api/composer.lock
-	docker-compose -f docker-compose.dev.yaml run --rm fpm composer install
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer install
 
 .PHONY: cache
 cache: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm fpm bin/console cache:clear
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm bin/console cache:clear
 
 .PHONY: lint-back
 lint-back: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
-	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-back
 unit-back: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
+	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml
+	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml
 
 .PHONY: back-tests
 back-tests: unit-back use-case
