@@ -26,10 +26,10 @@ services:
             COMPOSER_HOME: '/home/.composer'
         volumes:
             - './api/:/srv/my-maps'
+            - '${COMPOSER_HOME:-~/.cache/composer}:/home/.composer'
 
     node:
         image: 'node:lts'
-        user: '${CURRENT_USER_IDS:-1000:1000}'
         tty: true
         environment:
             YARN_CACHE_FOLDER: '/home/node/.yarn'
@@ -37,7 +37,7 @@ services:
             - '${NODE_PORT:-3001}:3000'
         volumes:
             - './web/:/srv/my-maps'
-            - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
+            - '${YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
         working_dir: '/srv/my-maps'
         command: 'yarn react-scripts start'
 

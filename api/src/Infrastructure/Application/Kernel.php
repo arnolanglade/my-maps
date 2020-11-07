@@ -16,7 +16,7 @@ class Kernel extends BaseKernel
         $confDir = $this->getProjectDir().'/config';
 
         $container->import("$confDir/{packages}/*.yaml");
-        $container->import("$confDir/{packages}/'.$this->environment.'/*.yaml");
+        $container->import("$confDir/{packages}/{$this->environment}/*.yaml");
 
         if (is_file("$confDir/services.yaml")) {
             $container->import("$confDir/services.yaml");
@@ -30,7 +30,7 @@ class Kernel extends BaseKernel
     {
         $confDir = $this->getProjectDir().'/config';
 
-        $routes->import("$confDir/{routes}/'.$this->environment.'/*.yaml");
+        $routes->import("$confDir/{routes}/{$this->environment}/*.yaml");
         $routes->import("$confDir/{routes}/*.yaml");
 
         if (is_file("$confDir/routes.yaml")) {

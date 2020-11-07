@@ -12,7 +12,7 @@ jobs:
               uses: actions/checkout@v2
 
             - name: Front tests
-              run: CURRENT_USER_IDS=1001:116 make front-tests
+              run: make front-tests
 
             - name: Back tests
               run: make api-tests
