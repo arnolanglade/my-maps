@@ -20,6 +20,10 @@ services:
         working_dir: '/srv/my-maps'
         command: 'php-fpm -F'
         environment:
+            POSTGRES_HOST: '${POSTGRES_DB:-database}'
+            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
             APP_ENV: '${APP_ENV:-dev}'
             APP_DEBUG: '${APP_DEBUG:-1}'
             APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
@@ -28,6 +32,8 @@ services:
             COMPOSER_HOME: '/home/.composer'
         volumes:
             - './api/:/srv/my-maps'
+        depends_on:
+            - 'database'
 
     node:
         image: 'node:lts'
@@ -42,3 +48,18 @@ services:
             - '${HOST_YARN_CACHE_FOLDER:-~/.cache/yarn}:/home/node/.yarn'
         working_dir: '/srv/my-maps'
         command: 'yarn react-scripts start'
+
+    database:
+        image: 'postgres:11'
+        restart: 'unless-stopped'
+        environment:
+            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
+        ports:
+            - '5432:5432'
+        volumes:
+            - 'database-postgres:/var/lib/postgresql/data'
+
+volumes:
+    database-postgres:

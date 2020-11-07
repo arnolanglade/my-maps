@@ -23,7 +23,28 @@ services:
         environment:
             DEV_UID: '${DEV_UID:-1000}'
             DEV_GID: '${DEV_GID:-1000}'
+            POSTGRES_HOST: '${POSTGRES_DB:-database}'
+            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
             APP_ENV: '${APP_ENV:-prod}'
             APP_DEBUG: '${APP_DEBUG:-0}'
             APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
             XDEBUG: '${XDEBUG:-0}'
+        depends_on:
+            - 'database'
+
+    database:
+        image: 'postgres:11'
+        restart: 'unless-stopped'
+        environment:
+            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
+        ports:
+            - '5432:5432'
+        volumes:
+            - 'database-postgres:/var/lib/postgresql/data'
+
+volumes:
+    database-postgres:
