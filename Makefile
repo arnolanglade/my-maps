@@ -1,6 +1,6 @@
 .PHONY: app-dev
 app-dev: ~/.cache/yarn
-	docker-compose -f docker-compose.dev.yaml up -d
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
 
 .PHONY: app-prod
@@ -19,6 +19,9 @@ down-prod:
 down-dev:
 	docker-compose down -v --remove-orphan
 
+.PHONY: down
+down: down-prod down-dev
+
 .PHONY: dependencies
 dependencies: web/node_modules api/vendor
 
@@ -28,22 +31,22 @@ dependencies: web/node_modules api/vendor
 
 .PHONY: fix-cs-front
 fix-cs-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
 web/yarn.lock: web/package.json ~/.cache/yarn
-	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn install
 
 web/node_modules: web/yarn.lock ~/.cache/yarn
-	docker-compose  -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
-	docker-compose  -f docker-compose.dev.yaml run --rm node yarn check --integrity
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn check --integrity
 
 .PHONY: lint-front
 lint-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
 unit-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
 
 .PHONY: front-tests
 front-tests: lint-front unit-front
@@ -55,27 +58,27 @@ fix-cs-back: api/vendor
 	docker-compose run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 api/composer.lock: api/composer.json
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer update
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer update
 
 api/vendor: api/composer.lock
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer install
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer install
 
 .PHONY: cache
 cache: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm bin/console cache:clear
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm bin/console cache:clear
 
 .PHONY: lint-back
 lint-back: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-back
 unit-back: api/vendor
-	docker-compose -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml
 
 .PHONY: back-tests
 back-tests: unit-back use-case
