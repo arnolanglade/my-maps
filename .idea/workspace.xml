@@ -10,13 +10,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#21 Deployment workflow">
-      <change afterPath="$PROJECT_DIR$/api/config/packages/doctrine.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/config/packages/prod/doctrine.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#33 Setup database">
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/bundles.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
@@ -199,21 +196,7 @@
       <workItem from="1603878099365" duration="9000" />
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
-      <workItem from="1604744455123" duration="1375000" />
-    </task>
-    <task id="LOCAL-00084" summary="#18 Remove dot env">
-      <created>1603744280939</created>
-      <option name="number" value="00084" />
-      <option name="presentableId" value="LOCAL-00084" />
-      <option name="project" value="LOCAL" />
-      <updated>1603744280939</updated>
-    </task>
-    <task id="LOCAL-00085" summary="#18 Install phpspec">
-      <created>1603744940670</created>
-      <option name="number" value="00085" />
-      <option name="presentableId" value="LOCAL-00085" />
-      <option name="project" value="LOCAL" />
-      <updated>1603744940670</updated>
+      <workItem from="1604744455123" duration="2770000" />
     </task>
     <task id="LOCAL-00086" summary="#18 Install behat">
       <created>1603746120714</created>
@@ -544,7 +527,21 @@
       <option name="project" value="LOCAL" />
       <updated>1604267800118</updated>
     </task>
-    <option name="localTasksCounter" value="133" />
+    <task id="LOCAL-00133" summary="#33 Setup database">
+      <created>1604745924886</created>
+      <option name="number" value="00133" />
+      <option name="presentableId" value="LOCAL-00133" />
+      <option name="project" value="LOCAL" />
+      <updated>1604745924887</updated>
+    </task>
+    <task id="LOCAL-00134" summary="#33 Setup database">
+      <created>1604745981444</created>
+      <option name="number" value="00134" />
+      <option name="presentableId" value="LOCAL-00134" />
+      <option name="project" value="LOCAL" />
+      <updated>1604745981445</updated>
+    </task>
+    <option name="localTasksCounter" value="135" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -573,7 +570,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 Install phpspec" />
     <MESSAGE value="#18 Install behat" />
     <MESSAGE value="#18 Install php cs fixer" />
     <MESSAGE value="#18 Install thecodingmachine/safe" />
@@ -598,7 +594,8 @@
     <MESSAGE value="#20 build app" />
     <MESSAGE value="#20 end to end setup" />
     <MESSAGE value="#21 Deployment workflow" />
-    <option name="LAST_COMMIT_MESSAGE" value="#21 Deployment workflow" />
+    <MESSAGE value="#33 Setup database" />
+    <option name="LAST_COMMIT_MESSAGE" value="#33 Setup database" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -648,10 +645,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1" timestamp="1603730556886">
-      <screen x="0" y="27" width="3840" height="1053" />
+    <state x="2652" y="57" width="685" height="709" maximized="true" key="dock-window-1" timestamp="1604748299582">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2511" y="68" width="730" height="885" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603094010128" />
+    <state x="2652" y="57" width="685" height="709" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604748299582" />
     <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1603730556886" />
     <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
       <screen x="1920" y="0" width="1920" height="1080" />

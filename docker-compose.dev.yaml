@@ -24,6 +24,7 @@ services:
             POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
             POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
             POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
+            MAILER_DSN: '${MAILER_DSN:-smtp://mailhog:1025}'
             APP_ENV: '${APP_ENV:-dev}'
             APP_DEBUG: '${APP_DEBUG:-1}'
             APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
@@ -61,5 +62,9 @@ services:
         volumes:
             - 'database-postgres:/var/lib/postgresql/data'
 
+    mailer:
+        image: mailhog/mailhog
+        ports:
+            - "${MAILER_PORT-8025}:8025"
 volumes:
     database-postgres:
