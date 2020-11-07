@@ -31,22 +31,22 @@ dependencies: web/node_modules api/vendor
 
 .PHONY: fix-cs-front
 fix-cs-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" node yarn eslint --ext=jsx,ts,tsx src --fix
 
 web/yarn.lock: web/package.json ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn install
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" node yarn install
 
 web/node_modules: web/yarn.lock ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn install --frozen-lockfile
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn check --integrity
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" node yarn install --frozen-lockfile
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" node yarn check --integrity
 
 .PHONY: lint-front
 lint-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" node yarn eslint --ext=jsx,ts,tsx src
 
 .PHONY: unit-front
 unit-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm node yarn react-scripts test
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(UID):$(GID)" node yarn react-scripts test
 
 .PHONY: front-tests
 front-tests: lint-front unit-front
@@ -55,34 +55,34 @@ front-tests: lint-front unit-front
 
 .PHONY: fix-cs-api
 fix-cs-api: api/vendor
-	docker-compose run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
+	docker-compose run --rm --user "$(UID):$(GID)" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 api/composer.lock: api/composer.json
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer update
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm composer update
 
 api/vendor: api/composer.lock
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm composer install
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm composer install
 
 .PHONY: cache
 cache: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm bin/console cache:clear
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm bin/console cache:clear
 
 .PHONY: lint-api
 lint-api: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: unit-api
 unit-api: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "1000:1000" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: integration-api
 integration-api: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(UID):$(GID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration
 
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "1000:1000" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(UID):$(GID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
 
 .PHONY: api-tests
 api-tests: unit-api integration-api use-case

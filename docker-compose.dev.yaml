@@ -30,7 +30,6 @@ services:
 
     node:
         image: 'node:lts'
-        user: '${CURRENT_USER_IDS:-1000:1000}'
         tty: true
         environment:
             YARN_CACHE_FOLDER: '/home/node/.yarn'
