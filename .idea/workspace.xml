@@ -10,21 +10,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#31 Rename target">
-      <change afterPath="$PROJECT_DIR$/api/config/packages/test/validator.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/config/routes/test/exception_normalization.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/Comparison.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/HttpClient.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/Message/InvalidCommand.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/Message/InvalidCommandHandler.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/SerializeErrorContext.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/Integration/Application/Exception/serialize errors.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#30 Normalier error">
       <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services_test.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Application/Kernel.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -215,14 +203,7 @@
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
-      <workItem from="1604762543134" duration="6017000" />
-    </task>
-    <task id="LOCAL-00094" summary="#18 Clean">
-      <created>1603814978362</created>
-      <option name="number" value="00094" />
-      <option name="presentableId" value="LOCAL-00094" />
-      <option name="project" value="LOCAL" />
-      <updated>1603814978362</updated>
+      <workItem from="1604762543134" duration="6328000" />
     </task>
     <task id="LOCAL-00095" summary="#18 Namespace">
       <created>1603815513098</created>
@@ -560,7 +541,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604763753282</updated>
     </task>
-    <option name="localTasksCounter" value="143" />
+    <task id="LOCAL-00143" summary="#30 Normalier error">
+      <created>1604768581377</created>
+      <option name="number" value="00143" />
+      <option name="presentableId" value="LOCAL-00143" />
+      <option name="project" value="LOCAL" />
+      <updated>1604768581377</updated>
+    </task>
+    <option name="localTasksCounter" value="144" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -589,7 +577,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 Remove makefile" />
     <MESSAGE value="#18 Clean" />
     <MESSAGE value="#18 Namespace" />
     <MESSAGE value="#18 prod and dev setup" />
@@ -614,7 +601,8 @@
     <MESSAGE value="#31 Install messenger" />
     <MESSAGE value="#31 Configure message bus" />
     <MESSAGE value="#31 Rename target" />
-    <option name="LAST_COMMIT_MESSAGE" value="#31 Rename target" />
+    <MESSAGE value="#30 Normalier error" />
+    <option name="LAST_COMMIT_MESSAGE" value="#30 Normalier error" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -747,12 +735,12 @@
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604754301461" />
     <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604764214313" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604768159342">
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604768686114">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762458922" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768159342" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768686114" />
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604744927549">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
