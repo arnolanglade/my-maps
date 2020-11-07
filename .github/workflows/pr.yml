@@ -15,7 +15,7 @@ jobs:
               run: CURRENT_USER_IDS=1001:116 make front-tests
 
             - name: Back tests
-              run: make back-tests
+              run: make api-tests
 
             - name: End to end tests
               run: make critical-use-case

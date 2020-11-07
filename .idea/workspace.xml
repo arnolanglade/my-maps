@@ -11,15 +11,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#31 Configure message bus">
-      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/CommandBus.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/EventBus.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/MessageBus.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/Middleware/DatabaseTransactionMiddleware.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/QueryBus.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/packages/messenger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/packages/messenger.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/tests/Integration/Application/MessageBus/CommandBusTest.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/Integration/Application/MessageBus/CommandBusTest.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/tests/Integration/Application/MessageBus/Dummies/Command/DatabaseTransactionHandler.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/Integration/Application/MessageBus/Dummies/Command/DatabaseTransactionHandler.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/pr.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pr.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -210,14 +203,7 @@
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
-      <workItem from="1604762543134" duration="797000" />
-    </task>
-    <task id="LOCAL-00092" summary="#18 remove script">
-      <created>1603813553241</created>
-      <option name="number" value="00092" />
-      <option name="presentableId" value="LOCAL-00092" />
-      <option name="project" value="LOCAL" />
-      <updated>1603813553241</updated>
+      <workItem from="1604762543134" duration="1200000" />
     </task>
     <task id="LOCAL-00093" summary="#18 Remove makefile">
       <created>1603814792082</created>
@@ -555,7 +541,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604761541553</updated>
     </task>
-    <option name="localTasksCounter" value="141" />
+    <task id="LOCAL-00141" summary="#31 Configure message bus">
+      <created>1604763359003</created>
+      <option name="number" value="00141" />
+      <option name="presentableId" value="LOCAL-00141" />
+      <option name="project" value="LOCAL" />
+      <updated>1604763359003</updated>
+    </task>
+    <option name="localTasksCounter" value="142" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -738,12 +731,12 @@
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604754301461" />
     <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604237711445" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604763299256">
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604763370068">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762458922" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604763299256" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604763370068" />
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604744927549">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
