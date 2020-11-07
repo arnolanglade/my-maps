@@ -10,10 +10,16 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#32 Install symfony mailer">
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#32 Refactor docker compose">
+      <change afterPath="$PROJECT_DIR$/api/config/packages/messenger.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/CommandBus.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/EventBus.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/MessageBus.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/Middleware/DatabaseTransactionMiddleware.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/QueryBus.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -113,7 +119,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/.github/workflows" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -122,19 +128,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/.github/workflows" />
-      <recent name="$PROJECT_DIR$" />
-      <recent name="$PROJECT_DIR$/back/config/tests" />
-      <recent name="$PROJECT_DIR$/back" />
-      <recent name="$PROJECT_DIR$/docker" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
       <recent name="$PROJECT_DIR$/back/config/tests" />
       <recent name="$PROJECT_DIR$/back" />
       <recent name="$PROJECT_DIR$/front/src/cartography/profile/view/layout" />
       <recent name="$PROJECT_DIR$/front/src/cartography/map/view/layout" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
+      <recent name="$PROJECT_DIR$/api/src/Libraries" />
+      <recent name="$PROJECT_DIR$/.github/workflows" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/back/config/tests" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -193,14 +199,7 @@
       <workItem from="1603878099365" duration="9000" />
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
-      <workItem from="1604744455123" duration="3988000" />
-    </task>
-    <task id="LOCAL-00089" summary="#18 Install phpstan">
-      <created>1603747397190</created>
-      <option name="number" value="00089" />
-      <option name="presentableId" value="LOCAL-00089" />
-      <option name="project" value="LOCAL" />
-      <updated>1603747397190</updated>
+      <workItem from="1604744455123" duration="6298000" />
     </task>
     <task id="LOCAL-00090" summary="#18 autoloading">
       <created>1603748514875</created>
@@ -538,7 +537,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604748598235</updated>
     </task>
-    <option name="localTasksCounter" value="138" />
+    <task id="LOCAL-00138" summary="#32 Refactor docker compose">
+      <created>1604749551867</created>
+      <option name="number" value="00138" />
+      <option name="presentableId" value="LOCAL-00138" />
+      <option name="project" value="LOCAL" />
+      <updated>1604749551867</updated>
+    </task>
+    <option name="localTasksCounter" value="139" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -567,7 +573,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 Install phpstan" />
     <MESSAGE value="#18 autoloading" />
     <MESSAGE value="#18 php version" />
     <MESSAGE value="#18 remove script" />
@@ -592,7 +597,8 @@
     <MESSAGE value="#32 Run command with the right user" />
     <MESSAGE value="#32 Add mailhog service" />
     <MESSAGE value="#32 Install symfony mailer" />
-    <option name="LAST_COMMIT_MESSAGE" value="#32 Install symfony mailer" />
+    <MESSAGE value="#32 Refactor docker compose" />
+    <option name="LAST_COMMIT_MESSAGE" value="#32 Refactor docker compose" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="852" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1602176335369">
@@ -603,6 +609,10 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603619761184" />
+    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1604751533475">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604751533475" />
     <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1603815278942">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
@@ -647,10 +657,10 @@
     </state>
     <state x="2652" y="57" width="685" height="709" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604748299582" />
     <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1603730556886" />
-    <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2" timestamp="1601829333429">
+    <state x="2748" y="114" width="745" height="728" maximized="true" key="dock-window-2" timestamp="1604751828242">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2240" y="106" width="871" height="881" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601829333429" />
+    <state x="2748" y="114" width="745" height="728" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604751828242" />
     <state x="650" y="270" width="722" height="580" key="find.popup" timestamp="1604237711445">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
