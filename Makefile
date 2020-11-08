@@ -9,7 +9,7 @@ app-dev: ~/.cache/yarn
 
 .PHONY: app-prod
 app-prod:
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
 	docker-compose run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: deploy

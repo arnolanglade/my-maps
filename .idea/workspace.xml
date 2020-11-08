@@ -10,31 +10,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 create an account">
-      <change afterPath="$PROJECT_DIR$/api/config/packages/doctrine_migrations.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/Infrastructure/Application/Migrations/Version20201108121023.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/tests/PurgeStorageContext.php" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Make tests green">
       <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/bundles.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/features/identity/create an account.feature" beforeDir="false" afterPath="$PROJECT_DIR$/api/features/identity/create an account.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Account.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Account.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UnknownAccount.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UnknownAccount.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccount.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccount.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccountHandler.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccountHandler.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/BothPasswordShouldMatch.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/BothPasswordShouldMatch.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldBeUnique.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/UsernameShouldBeUnique.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldBeUniqueValidator.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/UsernameShouldBeUniqueValidator.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Username.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Username.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/Storage/PostgreSqlAccounts.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/Storage/PostgreSqlAccounts.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Libraries/MessageBus/MessageBus.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Libraries/MessageBus/MessageBus.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/AccountSpec.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/AccountSpec.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/tests/UseCase/Identity/CreateAnAccountContext.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/UseCase/Identity/CreateAnAccountContext.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/translations/validators.en.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/translations/validators.en.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -226,21 +203,7 @@
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
       <workItem from="1604762543134" duration="20646000" />
-      <workItem from="1604829426051" duration="10855000" />
-    </task>
-    <task id="LOCAL-00098" summary="#18 avoid running cypress everytime">
-      <created>1604228509457</created>
-      <option name="number" value="00098" />
-      <option name="presentableId" value="LOCAL-00098" />
-      <option name="project" value="LOCAL" />
-      <updated>1604228509457</updated>
-    </task>
-    <task id="LOCAL-00099" summary="#18 rename back to api">
-      <created>1604229268659</created>
-      <option name="number" value="00099" />
-      <option name="presentableId" value="LOCAL-00099" />
-      <option name="project" value="LOCAL" />
-      <updated>1604229268659</updated>
+      <workItem from="1604829426051" duration="12087000" />
     </task>
     <task id="LOCAL-00100" summary="#18 rename front to web">
       <created>1604231189226</created>
@@ -571,7 +534,21 @@
       <option name="project" value="LOCAL" />
       <updated>1604836597395</updated>
     </task>
-    <option name="localTasksCounter" value="147" />
+    <task id="LOCAL-00147" summary="#1 Make tests green">
+      <created>1604841894165</created>
+      <option name="number" value="00147" />
+      <option name="presentableId" value="LOCAL-00147" />
+      <option name="project" value="LOCAL" />
+      <updated>1604841894165</updated>
+    </task>
+    <task id="LOCAL-00148" summary="#1 Make tests green">
+      <created>1604841899235</created>
+      <option name="number" value="00148" />
+      <option name="presentableId" value="LOCAL-00148" />
+      <option name="project" value="LOCAL" />
+      <updated>1604841899235</updated>
+    </task>
+    <option name="localTasksCounter" value="149" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -600,7 +577,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 prod and dev setup" />
     <MESSAGE value="#18 avoid running cypress everytime" />
     <MESSAGE value="#18 rename back to api" />
     <MESSAGE value="#18 rename front to web" />
@@ -625,7 +601,8 @@
     <MESSAGE value="#30 Normalier error" />
     <MESSAGE value="#30 PRevent permission problem" />
     <MESSAGE value="#1 create an account" />
-    <option name="LAST_COMMIT_MESSAGE" value="#1 create an account" />
+    <MESSAGE value="#1 Make tests green" />
+    <option name="LAST_COMMIT_MESSAGE" value="#1 Make tests green" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -790,11 +767,11 @@
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
     <state x="2570" y="249" width="764" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604839213332" />
     <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1604841810616">
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1604841922930">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604841810616" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604841922930" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604789513624" />
     <state x="1246" y="258" width="1344" height="662" key="search.everywhere.popup/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406543" />
     <state x="2605" y="453" width="536" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604840268953">
