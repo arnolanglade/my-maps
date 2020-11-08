@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase;
 use MyMaps\Domain\Identity\Write\Account\Account;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 
-class CreateAnAccountHandler
+final class CreateAnAccountHandler
 {
     private Accounts $accounts;
 

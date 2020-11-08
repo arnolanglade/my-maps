@@ -28,7 +28,7 @@ class AccountIdSpec extends ObjectBehavior
         $this->equals(new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'))->shouldReturn(false);
     }
 
-    function it is printable()
+    function it turns itself into a string()
     {
         $this->__toString()->shouldReturn('03a368d5-85b2-46cf-a860-ab22101827d8');
     }

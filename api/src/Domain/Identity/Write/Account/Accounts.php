@@ -8,6 +8,7 @@ interface Accounts
 {
     /**
      * @throws \LogicException
+     * @throws UnknownAccount
      */
     public function getByUsername(Username $username): Account;
 

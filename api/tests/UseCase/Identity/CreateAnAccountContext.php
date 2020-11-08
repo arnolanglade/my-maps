@@ -14,9 +14,6 @@ use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class CreateAnAccountContext implements Context
 {
-    private const ID = 'df0a103f-69c1-4753-89e1-503af0a12894';
-    private const USERNAME = 'arn0';
-    private const PASSWORD = 'Password1';
     private MessageBus $commandBus;
     private Accounts $accounts;
     private MessageValidationContext $validator;
@@ -36,11 +33,11 @@ class CreateAnAccountContext implements Context
     {
         $this->commandBus->handle(
             new CreateAnAccount(
-                self::ID,
-                self::USERNAME,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                'arn0',
                 'al@gmail.com',
-                self::PASSWORD,
-                self::PASSWORD
+                'Password1',
+                'Password1'
             )
         );
     }
@@ -52,8 +49,8 @@ class CreateAnAccountContext implements Context
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
-                self::ID,
-                self::USERNAME,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                'arn0',
                 'laure@gmail.com',
                 'Password1',
                 'Wrongpassword1'
@@ -68,8 +65,8 @@ class CreateAnAccountContext implements Context
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
-                self::ID,
-                self::USERNAME,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                'arn0',
                 'wrongEmail',
                 'Password1',
                 'Password1'
@@ -84,7 +81,7 @@ class CreateAnAccountContext implements Context
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
-                self::ID,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
                 'di',
                 'wrongEmail',
                 'Password1',
@@ -100,8 +97,8 @@ class CreateAnAccountContext implements Context
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
-                self::ID,
-                self::USERNAME,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                'arn0',
                 'laure@gmail.com',
                 'password',
                 'password'
@@ -116,8 +113,8 @@ class CreateAnAccountContext implements Context
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
-                self::ID,
-                self::USERNAME,
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                'arn0',
                 'laure@gmail.com',
                 'Password1',
                 'Password1'
@@ -130,8 +127,8 @@ class CreateAnAccountContext implements Context
      */
     public function heHasAnAccountToAccessTheApplication(): void
     {
-        $account = $this->accounts->getByUsername(new Username(self::USERNAME));
-        $expectedAccount = Account::create(self::ID,self::USERNAME, 'al@gmail.com', self::PASSWORD);
+        $account = $this->accounts->getByUsername(new Username('arn0'));
+        $expectedAccount = Account::create('df0a103f-69c1-4753-89e1-503af0a12894','arn0', 'al@gmail.com', 'Password1');
 
         if (!$account->hasSameState($expectedAccount)) {
             throw new \Exception('The user can not create an account');

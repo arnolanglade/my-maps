@@ -41,7 +41,7 @@ class PasswordSpec extends ObjectBehavior
         $this->shouldThrow(\InvalidArgumentException::class)->during('fromString', ['PASSWORD1']);
     }
 
-    function it is printable()
+    function it turns itself into a string()
     {
         $this->__toString()->shouldReturn('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu');
     }

@@ -17,7 +17,7 @@ class UsernameSpec extends ObjectBehavior
         $this->shouldHaveType(Username::class);
     }
 
-    function it turns the username into a string()
+    function it turns itself into a string()
     {
         $this->__toString()->shouldReturn('arn0');
     }

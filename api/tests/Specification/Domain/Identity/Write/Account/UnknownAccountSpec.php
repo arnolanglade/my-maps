@@ -18,7 +18,7 @@ class UnknownAccountSpec extends ObjectBehavior
         $this->shouldHaveType(\Exception::class);
     }
 
-    function it build the exception from a username()
+    function it builds itself from a username()
     {
         $this::withId(new Username('username'))
             ->getMessage()

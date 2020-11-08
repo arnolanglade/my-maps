@@ -39,7 +39,7 @@ class AccountSpec extends ObjectBehavior
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-        ])->shouldHaveType(
+        ])->shouldBeLike(
             new Account(
                 new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
                 new Username('arn0'),

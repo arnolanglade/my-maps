@@ -22,7 +22,7 @@ class EmailSpec extends ObjectBehavior
         $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['arnaudgmail.com']);
     }
 
-    function it is printable()
+    function it turns itself into a string()
     {
         $this->__toString()->shouldReturn('al@gmail.com');
     }
