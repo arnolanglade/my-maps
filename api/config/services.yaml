@@ -29,3 +29,7 @@ services:
     MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        public: true

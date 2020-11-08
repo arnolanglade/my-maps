@@ -1,3 +1,6 @@
-#index:
-#    path: /
-#    controller: App\Controller\DefaultController::index
+create_an_account:
+    path: /accounts
+    defaults:
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount
+        _format: json
+    methods: POST
