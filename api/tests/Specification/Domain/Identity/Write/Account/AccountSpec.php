@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Identity\Write\Account;
 
 use MyMaps\Domain\Identity\Write\Account\Account;
+use MyMaps\Domain\Identity\Write\Account\AccountCreated;
 use MyMaps\Domain\Identity\Write\Account\AccountId;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
@@ -19,6 +20,8 @@ class AccountSpec extends ObjectBehavior
             new Email('al@gmail.com'),
             new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
         );
+
+        $this->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
     }
 
     function it is initializable()
@@ -28,25 +31,23 @@ class AccountSpec extends ObjectBehavior
 
     function it creates an account()
     {
-        $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1')
-            ->shouldHaveType(Account::class);
+        $account = $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1');
+
+        $account->shouldHaveType(Account::class);
+        $account->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
     }
 
     function it creates an account from state()
     {
-        $this::fromState([
+        $account = $this::fromState([
             'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-        ])->shouldBeLike(
-            new Account(
-                new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
-                new Username('arn0'),
-                new Email('al@gmail.com'),
-                new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
-            )
-        );
+        ]);
+
+        $account->shouldHaveType(Account::class);
+        $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()

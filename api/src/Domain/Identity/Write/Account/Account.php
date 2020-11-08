@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Write\Account;
 
+use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
+
 final class Account
 {
+    use PrivateMessageRecorderCapabilities;
+
     private AccountId $accountId;
     private Username $username;
     private Email $email;
@@ -21,6 +25,13 @@ final class Account
         $this->username = $username;
         $this->email = $email;
         $this->password = $password;
+
+        $this->recordEvent(new AccountCreated(
+            $accountId,
+            $username,
+            $email,
+            $password
+        ));
     }
 
     public static function create(string $accountId, string $username, string $email, string $password): self
@@ -31,11 +42,6 @@ final class Account
             new Email($email),
             Password::fromString($password)
         );
-    }
-
-    public function username(): Username
-    {
-        return $this->username;
     }
 
     /**
@@ -55,12 +61,21 @@ final class Account
             throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
         }
 
-        return new self(
+        $account = new self(
             new AccountId($state['accountId']),
             new Username($state['username']),
             new Email($state['email']),
             new Password($state['password'])
         );
+
+        $account->eraseRecordedEvents();
+
+        return $account;
+    }
+
+    public function username(): Username
+    {
+        return $this->username;
     }
 
     /**
