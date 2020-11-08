@@ -1,0 +1,29 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Identity\Write\Account;
+
+use MyMaps\Domain\Identity\Write\Account\Email;
+use PhpSpec\ObjectBehavior;
+
+class EmailSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith('al@gmail.com');
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Email::class);
+    }
+
+    function it should be build with a valid email()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['arnaudgmail.com']);
+    }
+
+    function it is printable()
+    {
+        $this->__toString()->shouldReturn('al@gmail.com');
+    }
+}

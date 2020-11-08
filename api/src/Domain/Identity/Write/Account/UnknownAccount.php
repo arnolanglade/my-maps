@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Identity\Write\Account;
+
+final class UnknownAccount extends \Exception
+{
+    public static function withId(Username $username, int $code = 0, \Exception $previous = null)
+    {
+        return new self(
+            "There is no account with the username '{$username}'",
+            $code,
+            $previous
+        );
+    }
+}

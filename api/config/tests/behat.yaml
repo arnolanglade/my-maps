@@ -4,7 +4,8 @@ default:
             paths:
                 features: '%paths.base%/../../features'
             contexts:
-                - MyMaps\Tests\UseCase\DemoContext
+                - MyMaps\Tests\UseCase\Identity\CreateAnAccountContext
+                - MyMaps\Tests\UseCase\MessageValidationContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'

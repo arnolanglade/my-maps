@@ -41,3 +41,8 @@ services:
     MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+
+    # Account
+    MyMaps\Tests\UseCase\Identity\CreateAnAccountContext:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'

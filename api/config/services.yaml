@@ -21,3 +21,7 @@ services:
     MyMaps\Infrastructure\Application\Exception\NormalizeAnException:
         decorates: 'serializer.normalizer.problem'
         arguments: [ '@MyMaps\Infrastructure\Application\Exception\NormalizeAnException.inner' ]
+
+    ### Account
+    MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
+    MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldBeUniqueValidator: ~

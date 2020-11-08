@@ -11,9 +11,38 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#30 PRevent permission problem">
-      <change beforePath="$PROJECT_DIR$/.github/workflows/pr.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/pr.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.dev.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dev.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/features/identity/create an account.feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Account.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/AccountId.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Accounts.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Email.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Password.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UnknownAccount.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccount.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccountHandler.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/BothPasswordShouldMatch.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldBeUnique.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldBeUniqueValidator.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldHaveValidFormat.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/PasswordShouldHaveValidFormat.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/UsernameShouldHaveValidFormat.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/Username.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/Storage/PostgreSqlAccounts.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/AccountIdSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/AccountSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/EmailSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/PasswordSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/UnknownAccountSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account/UsernameSpec.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/UseCase/Identity/CreateAnAccountContext.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/tests/UseCase/MessageValidationContext.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/translations/validators.en.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/config/services_test.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services_test.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/config/tests/behat.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/tests/behat.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/features/demo.feature" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/tests/UseCase/DemoContext.php" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -123,7 +152,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/tests" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -132,19 +161,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/api/tests" />
-      <recent name="$PROJECT_DIR$/api/config" />
-      <recent name="$PROJECT_DIR$/api/tests/Integration/Application" />
-      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Application" />
-      <recent name="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account" />
+      <recent name="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account" />
       <recent name="$PROJECT_DIR$/api/config/routes/test" />
       <recent name="$PROJECT_DIR$/api/config/routes" />
       <recent name="$PROJECT_DIR$/back/src/Infrastructure/Application" />
-      <recent name="$PROJECT_DIR$/back/config/tests" />
-      <recent name="$PROJECT_DIR$/back" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account" />
+      <recent name="$PROJECT_DIR$/api/translations" />
+      <recent name="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule" />
+      <recent name="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account" />
+      <recent name="$PROJECT_DIR$/api/tests/UseCase" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -204,14 +233,8 @@
       <workItem from="1604157507632" duration="27212000" />
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
-      <workItem from="1604762543134" duration="7547000" />
-    </task>
-    <task id="LOCAL-00096" summary="#18 prod and dev setup">
-      <created>1604227876013</created>
-      <option name="number" value="00096" />
-      <option name="presentableId" value="LOCAL-00096" />
-      <option name="project" value="LOCAL" />
-      <updated>1604227876014</updated>
+      <workItem from="1604762543134" duration="20646000" />
+      <workItem from="1604829426051" duration="5561000" />
     </task>
     <task id="LOCAL-00097" summary="#18 avoid running cypress everytime">
       <created>1604228499184</created>
@@ -549,7 +572,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604768901746</updated>
     </task>
-    <option name="localTasksCounter" value="145" />
+    <task id="LOCAL-00145" summary="#30 PRevent permission problem">
+      <created>1604776781000</created>
+      <option name="number" value="00145" />
+      <option name="presentableId" value="LOCAL-00145" />
+      <option name="project" value="LOCAL" />
+      <updated>1604776781000</updated>
+    </task>
+    <option name="localTasksCounter" value="146" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -614,14 +644,24 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2563" y="341" width="685" height="396" key="#com.intellij.fileTypes.FileTypeChooser/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603619761184" />
-    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1604751533475">
-      <screen x="1920" y="0" width="1920" height="1080" />
-    </state>
-    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604751533475" />
-    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1603815278942">
+    <state x="751" y="271" width="408" height="652" key="#com.intellij.ide.util.MemberChooser" timestamp="1604784614443">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1603815278942" />
+    <state x="751" y="271" width="408" height="652" key="#com.intellij.ide.util.MemberChooser/0.27.1920.1053@0.27.1920.1053" timestamp="1604784614443" />
+    <state x="2404" y="0" width="758" height="1080" key="#com.intellij.refactoring.rename.AutomaticRenamingDialog" timestamp="1604836521031">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2404" y="0" width="758" height="1080" key="#com.intellij.refactoring.rename.AutomaticRenamingDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836521031" />
+    <state x="484" y="27" width="942" height="1053" key="#com.intellij.refactoring.rename.AutomaticRenamingDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604787734542" />
+    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog" timestamp="1604830178235">
+      <screen x="1920" y="0" width="1920" height="1080" />
+    </state>
+    <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604830178235" />
+    <state x="693" y="317" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604780405910" />
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1604782169350">
+      <screen x="0" y="27" width="1920" height="1053" />
+    </state>
+    <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169350" />
     <state x="100" y="123" width="1720" height="860" key="DiffContextDialog" timestamp="1604255153486">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
@@ -633,66 +673,78 @@
     <state x="743" y="317" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887068363" />
     <state x="2663" y="297" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603579191418" />
     <state x="743" y="317" width="424" height="484" key="FileChooserDialogImpl/0.27.1920.1053@0.27.1920.1053" timestamp="1604765011774" />
-    <state width="937" height="343" key="GridCell.Tab.0.bottom" timestamp="1604768534886">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.0.bottom" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
-    <state width="937" height="343" key="GridCell.Tab.0.center" timestamp="1604768534886">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.0.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.0.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.0.bottom/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406686" />
+    <state width="1054" height="353" key="GridCell.Tab.0.center" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.0.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
-    <state width="937" height="343" key="GridCell.Tab.0.left" timestamp="1604768534886">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.0.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.0.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169392" />
+    <state width="412" height="343" key="GridCell.Tab.0.center/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406685" />
+    <state width="1054" height="353" key="GridCell.Tab.0.left" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.0.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
-    <state width="937" height="343" key="GridCell.Tab.0.right" timestamp="1604768534886">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.0.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.0.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169392" />
+    <state width="412" height="343" key="GridCell.Tab.0.left/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406684" />
+    <state width="1054" height="353" key="GridCell.Tab.0.right" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.0.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534886" />
-    <state width="937" height="343" key="GridCell.Tab.1.bottom" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.0.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.0.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.0.right/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406686" />
+    <state width="1054" height="353" key="GridCell.Tab.1.bottom" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.1.center" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.1.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.1.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.1.bottom/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406689" />
+    <state width="1054" height="353" key="GridCell.Tab.1.center" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.1.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.1.left" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.1.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.1.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.1.center/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406688" />
+    <state width="1054" height="353" key="GridCell.Tab.1.left" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.1.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.1.right" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.1.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.1.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.1.left/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406687" />
+    <state width="1054" height="353" key="GridCell.Tab.1.right" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.1.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.2.bottom" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.1.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.1.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.1.right/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406688" />
+    <state width="1054" height="353" key="GridCell.Tab.2.bottom" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.2.center" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.2.bottom/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.2.bottom/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169394" />
+    <state width="412" height="343" key="GridCell.Tab.2.bottom/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406690" />
+    <state width="1054" height="353" key="GridCell.Tab.2.center" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.2.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.2.left" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.2.center/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.2.center/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.2.center/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406689" />
+    <state width="1054" height="353" key="GridCell.Tab.2.left" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.2.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
-    <state width="937" height="343" key="GridCell.Tab.2.right" timestamp="1604768534887">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="1054" height="353" key="GridCell.Tab.2.left/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.2.left/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169393" />
+    <state width="412" height="343" key="GridCell.Tab.2.left/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406689" />
+    <state width="1054" height="353" key="GridCell.Tab.2.right" timestamp="1604836124039">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state width="1874" height="343" key="GridCell.Tab.2.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762460913" />
-    <state width="937" height="343" key="GridCell.Tab.2.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604768534887" />
+    <state width="1054" height="353" key="GridCell.Tab.2.right/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836124039" />
+    <state width="412" height="343" key="GridCell.Tab.2.right/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169394" />
+    <state width="412" height="343" key="GridCell.Tab.2.right/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406690" />
     <state x="2672" y="222" width="405" height="633" key="RollbackChangesDialog" timestamp="1603655888350">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -709,9 +761,10 @@
     </state>
     <state width="498" height="435" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602887369243" />
     <state width="498" height="446" key="SwitcherDM/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603625838392" />
-    <state width="960" height="527" key="XDebugger.FullValuePopup" timestamp="1604768497364">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state width="960" height="541" key="XDebugger.FullValuePopup" timestamp="1604836110524">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
+    <state width="960" height="541" key="XDebugger.FullValuePopup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836110524" />
     <state width="960" height="527" key="XDebugger.FullValuePopup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768497364" />
     <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603655888719">
       <screen x="1920" y="0" width="1920" height="1080" />
@@ -721,27 +774,37 @@
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1601747425670" />
-    <state x="2652" y="57" width="685" height="709" maximized="true" key="dock-window-1" timestamp="1604748299582">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="222" y="213" width="914" height="640" key="dock-window-1" timestamp="1604829406818">
+      <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="2652" y="57" width="685" height="709" maximized="true" key="dock-window-1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604748299582" />
-    <state x="658" y="27" width="1262" height="699" maximized="true" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1603730556886" />
-    <state x="2748" y="114" width="745" height="728" maximized="true" key="dock-window-2" timestamp="1604751828242">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="222" y="213" width="914" height="640" key="dock-window-1/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406818" />
+    <state x="0" y="153" width="914" height="640" key="dock-window-2" timestamp="1604829406818">
+      <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="2748" y="114" width="745" height="728" maximized="true" key="dock-window-2/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604751828242" />
-    <state x="650" y="270" width="722" height="580" key="find.popup" timestamp="1604764214313">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="0" y="153" width="914" height="640" key="dock-window-2/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406818" />
+    <state x="0" y="27" width="914" height="640" maximized="true" key="dock-window-3" timestamp="1604829406819">
+      <screen x="0" y="27" width="3840" height="1053" />
+    </state>
+    <state x="0" y="27" width="914" height="640" maximized="true" key="dock-window-3/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406819" />
+    <state x="220" y="27" width="914" height="640" maximized="true" key="dock-window-4" timestamp="1604829406819">
+      <screen x="0" y="27" width="3840" height="1053" />
+    </state>
+    <state x="220" y="27" width="914" height="640" maximized="true" key="dock-window-4/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406819" />
+    <state x="2570" y="249" width="733" height="580" key="find.popup" timestamp="1604836545954">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="675" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604754301461" />
-    <state x="650" y="270" width="722" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604764214313" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604776152885">
-      <screen x="0" y="27" width="1920" height="1053" />
+    <state x="2570" y="249" width="733" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836545954" />
+    <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1604836453406">
+      <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1603664655456" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604762458922" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604776152885" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836453406" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604789513624" />
+    <state x="1246" y="258" width="1344" height="662" key="search.everywhere.popup/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406543" />
     <state x="2605" y="453" width="540" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604744927549">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
@@ -760,6 +823,11 @@
           <url>file://$PROJECT_DIR$/api/tests/Integration/Application/Exception/SerializeErrorContext.php</url>
           <line>50</line>
           <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="php">
+          <url>file://$PROJECT_DIR$/api/vendor/symfony/validator/ContainerConstraintValidatorFactory.php</url>
+          <line>51</line>
+          <option name="timeStamp" value="16" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

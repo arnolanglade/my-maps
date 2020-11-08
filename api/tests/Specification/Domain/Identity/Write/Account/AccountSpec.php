@@ -1,0 +1,87 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Identity\Write\Account;
+
+use MyMaps\Domain\Identity\Write\Account\Account;
+use MyMaps\Domain\Identity\Write\Account\AccountId;
+use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\Password;
+use MyMaps\Domain\Identity\Write\Account\Username;
+use PhpSpec\ObjectBehavior;
+
+class AccountSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(
+            new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
+            new Username('arn0'),
+            new Email('al@gmail.com'),
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
+        );
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Account::class);
+    }
+
+    function it creates an account()
+    {
+        $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1')
+            ->shouldHaveType(Account::class);
+    }
+
+    function it creates an account from state()
+    {
+        $this::fromState([
+            'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+            'username' => 'arn0',
+            'email' => 'al@gmail.com',
+            'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
+        ])->shouldHaveType(
+            new Account(
+                new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
+                new Username('arn0'),
+                new Email('al@gmail.com'),
+                new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
+            )
+        );
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+        ]]);
+    }
+
+    function it has an username()
+    {
+        $this->username()->shouldBeLike(new Username('arn0'));
+    }
+
+    function it turns an account into an array()
+    {
+        $this->toState()->shouldReturn([
+            'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+            'username' => 'arn0',
+            'email' => 'al@gmail.com',
+            'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
+        ]);
+    }
+
+    function it turns an account into an array with the given keys()
+    {
+        $this->toState(['accountId', 'username'])->shouldReturn([
+            'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+            'username' => 'arn0',
+        ]);
+    }
+
+    function it checks if another account has the same state()
+    {
+        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1'))->shouldReturn(true);
+        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'laure@gmail.com', 'Password1'))->shouldReturn(false);
+    }
+}
