@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Write\Account\UseCase;
 
-use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\Account;
+use MyMaps\Domain\Identity\Write\Account\Accounts;
 
 class CreateAnAccountHandler
 {

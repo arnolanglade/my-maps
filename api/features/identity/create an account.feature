@@ -17,7 +17,7 @@ Feature: Authentication
 
   Scenario: Pepito cannot create an account if the given username is not valid.
     When Pepito wants to creates an account with a invalid username
-    Then Pepito gets the error "The usernma is too short, it should contains at least 3 characters"
+    Then Pepito gets the error "The username is too short, it should contains at least 3 characters"
 
   Scenario: Pepito cannot create an account if the given password is not valid.
     When Pepito wants to creates an account with a invalid password

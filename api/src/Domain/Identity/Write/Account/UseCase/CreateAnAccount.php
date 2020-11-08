@@ -13,12 +13,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class CreateAnAccount
 {
     public string $accountId;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldHaveValidFormat", "validate"}) */
-    public string $username;
     /**
-     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldHaveValidFormat", "validate"})
-     * @MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldBeUnique(groups={"Business"})
+     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldHaveValidFormat", "validate"})
+     * @MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
      */
+    public string $username;
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldHaveValidFormat", "validate"}) */
     public string $email;
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\PasswordShouldHaveValidFormat", "validate"}) */
     public string $password;

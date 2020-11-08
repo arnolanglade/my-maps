@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Identity\Account\Storage;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\ResultStatement;
+use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Identity\Write\Account\Account;
+use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\Username;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
 
 class PostgreSqlAccounts implements Accounts
 {
@@ -24,10 +24,10 @@ class PostgreSqlAccounts implements Accounts
     {
         $statement = $this->executeQuery(
             'SELECT "accountId", username, email, password FROM account WHERE username = :username',
-            ['email' => (string)$username]
+            ['username' => (string) $username]
         );
 
-        if (false === $account = $statement->fetchOne()) {
+        if (false === $account = $statement->fetchAssociative()) {
             throw UnknownAccount::withId($username);
         }
 
@@ -51,9 +51,13 @@ class PostgreSqlAccounts implements Accounts
         }
     }
 
-    private function executeQuery(string $sql, $data): ResultStatement
+    /**
+     * @param array<string, string> $data
+     */
+    private function executeQuery(string $sql, array $data): Result
     {
         try {
+            /* @phpstan-ignore-next-line */
             return $this->connection->executeQuery($sql, $data);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);

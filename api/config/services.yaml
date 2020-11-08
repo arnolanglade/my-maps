@@ -10,6 +10,7 @@ services:
         exclude:
             - '../src/Domain/'
             - '../src/Libraries/'
+            - '../src/Libraries/'
 
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
@@ -24,4 +25,7 @@ services:
 
     ### Account
     MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
-    MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccountHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+        autoconfigure: false

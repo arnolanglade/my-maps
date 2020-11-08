@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-final class EmailShouldBeUniqueValidator extends ConstraintValidator
+final class UsernameShouldBeUniqueValidator extends ConstraintValidator
 {
     private Accounts $accounts;
 
@@ -25,14 +25,14 @@ final class EmailShouldBeUniqueValidator extends ConstraintValidator
      */
     public function validate($username, Constraint $constraint): void
     {
-        if (!$constraint instanceof EmailShouldBeUnique) {
-            throw new UnexpectedTypeException($constraint, EmailShouldBeUnique::class);
+        if (!$constraint instanceof UsernameShouldBeUnique) {
+            throw new UnexpectedTypeException($constraint, UsernameShouldBeUnique::class);
         }
 
         try {
             $this->accounts->getByUsername(new Username($username));
 
-            $this->context->buildViolation('account.emailShouldBeUnique')
+            $this->context->buildViolation('account.usernameShouldBeUnique')
                 ->addViolation();
         } catch (UnknownAccount $exception) {
         }

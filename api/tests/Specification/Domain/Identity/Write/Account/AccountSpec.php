@@ -73,7 +73,7 @@ class AccountSpec extends ObjectBehavior
 
     function it turns an account into an array with the given keys()
     {
-        $this->toState(['accountId', 'username'])->shouldReturn([
+        $this->toState('accountId', 'username')->shouldReturn([
             'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
             'username' => 'arn0',
         ]);

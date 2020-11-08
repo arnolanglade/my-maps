@@ -38,19 +38,21 @@ final class Account
         return $this->username;
     }
 
-    public static function fromState(array $state)
+    /**
+     * @param array<string, string> $state
+     */
+    public static function fromState(array $state): self
     {
         $allowedKeys = ['accountId', 'username', 'email', 'password'];
-        \sort($allowedKeys);
+        \Safe\sort($allowedKeys);
 
         $availableKeys = \array_keys($state);
-        \sort($availableKeys);
+        \Safe\sort($availableKeys);
 
         if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(',', $allowedKeys);
-            throw new \InvalidArgumentException(
-                "The given state is invalid, allowed keys are {$allowedKeysAsString}"
-            );
+            $allowedKeysAsString = implode(', ', $allowedKeys);
+            $availableKeysAsString = implode(', ', $availableKeys);
+            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
         }
 
         return new self(
@@ -60,10 +62,11 @@ final class Account
             new Password($state['password'])
         );
     }
+
     /**
-     * @return array{accountId: string, email: string, password: string}
+     * @return array<string, string>
      */
-    public function toState($allowedKeys = []): array
+    public function toState(string ...$allowedKeys): array
     {
         $state = [
             'accountId' => (string) $this->accountId,
@@ -90,9 +93,11 @@ final class Account
         return md5(serialize([
                 'accountId' => (string) $this->accountId,
                 'email' => (string) $this->email,
+                'username' => (string) $this->username,
             ])) === md5(serialize([
             'accountId' => (string) $account->accountId,
             'email' => (string) $account->email,
+            'username' => (string) $this->username,
         ]));
     }
 }

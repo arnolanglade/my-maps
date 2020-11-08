@@ -131,9 +131,9 @@ class CreateAnAccountContext implements Context
     public function heHasAnAccountToAccessTheApplication(): void
     {
         $account = $this->accounts->getByUsername(new Username(self::USERNAME));
-        $expectedAccount = Account::create(self::ID,self::USERNAME, self::PASSWORD);
+        $expectedAccount = Account::create(self::ID,self::USERNAME, 'al@gmail.com', self::PASSWORD);
 
-        if ($account->hasSameState($expectedAccount)) {
+        if (!$account->hasSameState($expectedAccount)) {
             throw new \Exception('The user can not create an account');
         }
     }

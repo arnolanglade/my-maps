@@ -7,6 +7,6 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule;
 use Symfony\Component\Validator\Constraint;
 
 /** @Annotation */
-final class EmailShouldBeUnique extends Constraint
+final class UsernameShouldBeUnique extends Constraint
 {
 }

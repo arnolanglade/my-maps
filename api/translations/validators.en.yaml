@@ -1,5 +1,5 @@
 account.BothPasswordShouldMatch: 'The password does not match'
 account.emailShouldHaveValidFormat: 'The email is not valid'
 account.passwordShouldHaveValidFormat: 'The password must contain at least 8 characters an uppercase letter, lowercase letter and a number'
-account.emailShouldBeUnique: 'An account is already linked to this email'
-account.usernameShouldBeUnique: 'The usernma is too short, it should contains at least 3 characters'
+account.usernameShouldBeUnique: 'An account is already linked to this email'
+account.usernameShouldHaveValidFormat: 'The username is too short, it should contains at least 3 characters'

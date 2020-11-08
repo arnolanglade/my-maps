@@ -11,6 +11,8 @@ interface MessageBus
     /**
      * @param object|Envelope $message
      *
+     * @return mixed
+     *
      * @throws \Exception
      */
     public function handle($message);
