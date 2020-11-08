@@ -9,11 +9,11 @@ Feature: Authentication
 
   Scenario: Pepito cannot create an account if the given passwords does not match.
     When Pepito wants to creates an account with a valid email and two different passwords
-    Then Pepito gets the error "The password does not match"
+    Then Pepito gets the error "The both passwords does not match"
 
   Scenario: Pepito cannot create an account if the given email is not valid.
     When Pepito wants to creates an account with a invalid email
-    Then Pepito gets the error "The email is not valid"
+    Then Pepito gets the error "The email is not a valid email address, example: mary@mail.com"
 
   Scenario: Pepito cannot create an account if the given username is not valid.
     When Pepito wants to creates an account with a invalid username
@@ -26,4 +26,4 @@ Feature: Authentication
   Scenario: Pepito cannot create an account if she has already have an account
     Given Pepito has an account on shared Share Catalogs
     When Pepito wants to creates another account with the same email
-    Then Pepito gets the error "An account is already linked to this email"
+    Then Pepito gets the error "An account is already linked to this username"

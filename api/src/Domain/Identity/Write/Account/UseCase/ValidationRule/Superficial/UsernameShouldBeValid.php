@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule;
+namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial;
 
 use MyMaps\Domain\Identity\Write\Account\Username;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
-final class UsernameShouldHaveValidFormat
+final class UsernameShouldBeValid
 {
     public static function validate(string $username, ExecutionContextInterface $context): void
     {
         try {
             new Username($username);
         } catch (\InvalidArgumentException $e) {
-            $context->buildViolation('account.usernameShouldHaveValidFormat')
+            $context->buildViolation('account.usernameShouldBeValid')
                 ->addViolation();
         }
     }

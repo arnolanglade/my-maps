@@ -14,13 +14,13 @@ final class CreateAnAccount
 {
     public string $accountId;
     /**
-     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldHaveValidFormat", "validate"})
+     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\UsernameShouldBeValid", "validate"})
      * @MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
      */
     public string $username;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\EmailShouldHaveValidFormat", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     public string $email;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\PasswordShouldHaveValidFormat", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     public string $password;
     public string $secondPassword;
 
