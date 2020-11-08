@@ -29,8 +29,8 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @Given Pepito has an account on shared Share Catalogs
-     * @When Pepito wants to creates an account with a valid email and valid password
+     * @Given Pepito has already an account with the username pepito
+     * @When Pepito wants to creates an account with valid data
      */
     public function anUserWithoutAnAccountCreatesAnAccount(): void
     {
@@ -46,7 +46,7 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates an account with a valid email and two different passwords
+     * @When Pepito wants to creates an account with two different passwords
      */
     public function PepitoWantsToCreatesAnAccountWithAValidEmailAndTwoDifferentPasswords(): void
     {
@@ -110,7 +110,7 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates another account with the same email
+     * @When Pepito wants to creates another account with the same username
      */
     public function PepitoWantsToCreatesAnotherAccountWithTheSameEmail()
     {

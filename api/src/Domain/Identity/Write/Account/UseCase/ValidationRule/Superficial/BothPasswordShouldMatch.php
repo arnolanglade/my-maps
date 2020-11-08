@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule;
+namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial;
 
 use MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccount;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

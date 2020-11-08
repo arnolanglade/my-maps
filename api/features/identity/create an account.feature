@@ -3,13 +3,7 @@ Feature: Authentication
   As Pepito
   I need an account
 
-  Scenario: Pepito creates an account with valid credential
-    When Pepito wants to creates an account with a valid email and valid password
-    Then Pepito has an account to access the application
-
-  Scenario: Pepito cannot create an account if the given passwords does not match.
-    When Pepito wants to creates an account with a valid email and two different passwords
-    Then Pepito gets the error "The both passwords does not match"
+#Rule: Superficial validation
 
   Scenario: Pepito cannot create an account if the given email is not valid.
     When Pepito wants to creates an account with a invalid email
@@ -23,7 +17,21 @@ Feature: Authentication
     When Pepito wants to creates an account with a invalid password
     Then Pepito gets the error "The password must contain at least 8 characters an uppercase letter, lowercase letter and a number"
 
-  Scenario: Pepito cannot create an account if she has already have an account
-    Given Pepito has an account on shared Share Catalogs
-    When Pepito wants to creates another account with the same email
+  Scenario: Pepito cannot create an account if the given passwords does not match.
+    When Pepito wants to creates an account with two different passwords
+    Then Pepito gets the error "The both passwords does not match"
+
+
+#Rule: Pepito can create an account if he provides valid data
+
+  Scenario: Pepito creates an account with valid credential
+    When Pepito wants to creates an account with valid data
+    Then Pepito has an account to access the application
+
+
+#Rule: Pepito cannot create an account with an existing username
+
+  Scenario: Pepito cannot create an account if he already has an account
+    Given Pepito has already an account with the username pepito
+    When Pepito wants to creates another account with the same username
     Then Pepito gets the error "An account is already linked to this username"

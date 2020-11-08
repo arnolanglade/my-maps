@@ -8,7 +8,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"CreateAnAccount", "Business"})
- * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\BothPasswordShouldMatch", "validate"})
+ * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
  */
 final class CreateAnAccount
 {

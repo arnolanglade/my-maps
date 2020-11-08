@@ -10,13 +10,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Fix makefile">
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Rework validation message">
       <change beforePath="$PROJECT_DIR$/api/features/identity/create an account.feature" beforeDir="false" afterPath="$PROJECT_DIR$/api/features/identity/create an account.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccount.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/CreateAnAccount.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/EmailShouldHaveValidFormat.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/EmailShouldBeValid.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/PasswordShouldHaveValidFormat.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/PasswordShouldBeValid.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/UsernameShouldHaveValidFormat.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/UsernameShouldBeValid.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/translations/validators.en.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/translations/validators.en.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/BothPasswordShouldMatch.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/BothPasswordShouldMatch.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/tests/UseCase/Identity/CreateAnAccountContext.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/tests/UseCase/Identity/CreateAnAccountContext.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -208,21 +206,7 @@
       <workItem from="1604254284575" duration="14112000" />
       <workItem from="1604744455123" duration="15471000" />
       <workItem from="1604762543134" duration="20646000" />
-      <workItem from="1604829426051" duration="12781000" />
-    </task>
-    <task id="LOCAL-00101" summary="#18 image name">
-      <created>1604231591241</created>
-      <option name="number" value="00101" />
-      <option name="presentableId" value="LOCAL-00101" />
-      <option name="project" value="LOCAL" />
-      <updated>1604231591242</updated>
-    </task>
-    <task id="LOCAL-00102" summary="#18 do not build image all times">
-      <created>1604236488597</created>
-      <option name="number" value="00102" />
-      <option name="presentableId" value="LOCAL-00102" />
-      <option name="project" value="LOCAL" />
-      <updated>1604236488597</updated>
+      <workItem from="1604829426051" duration="13770000" />
     </task>
     <task id="LOCAL-00103" summary="#18 dc version">
       <created>1604236839543</created>
@@ -553,7 +537,21 @@
       <option name="project" value="LOCAL" />
       <updated>1604843354356</updated>
     </task>
-    <option name="localTasksCounter" value="150" />
+    <task id="LOCAL-00150" summary="#1 Rework validation message">
+      <created>1604844048407</created>
+      <option name="number" value="00150" />
+      <option name="presentableId" value="LOCAL-00150" />
+      <option name="project" value="LOCAL" />
+      <updated>1604844048407</updated>
+    </task>
+    <task id="LOCAL-00151" summary="#1 Rework validation message">
+      <created>1604844052857</created>
+      <option name="number" value="00151" />
+      <option name="presentableId" value="LOCAL-00151" />
+      <option name="project" value="LOCAL" />
+      <updated>1604844052857</updated>
+    </task>
+    <option name="localTasksCounter" value="152" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -582,7 +580,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 rename back to api" />
     <MESSAGE value="#18 rename front to web" />
     <MESSAGE value="#18 image name" />
     <MESSAGE value="#18 do not build image all times" />
@@ -607,7 +604,8 @@
     <MESSAGE value="#1 create an account" />
     <MESSAGE value="#1 Make tests green" />
     <MESSAGE value="#1 Fix makefile" />
-    <option name="LAST_COMMIT_MESSAGE" value="#1 Fix makefile" />
+    <MESSAGE value="#1 Rework validation message" />
+    <option name="LAST_COMMIT_MESSAGE" value="#1 Rework validation message" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -632,10 +630,10 @@
     </state>
     <state x="2613" y="297" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604839554191" />
     <state x="693" y="317" width="524" height="484" key="#com.jetbrains.php.actions.copyPaste.importReferences.PhpImportReferencesDialog/0.27.1920.1053@0.27.1920.1053" timestamp="1604780405910" />
-    <state x="2638" y="409" width="609" height="260" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1604843545580">
+    <state x="2638" y="409" width="609" height="260" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1" timestamp="1604844287295">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
-    <state x="2638" y="409" width="609" height="260" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604843545580" />
+    <state x="2638" y="409" width="609" height="260" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604844287295" />
     <state x="718" y="426" width="474" height="253" key="#com.jetbrains.php.refactoring.move.PhpMoveClassDialog#1/0.27.1920.1053@0.27.1920.1053" timestamp="1604782169350" />
     <state x="100" y="123" width="1720" height="860" key="DiffContextDialog" timestamp="1604255153486">
       <screen x="0" y="27" width="1920" height="1053" />
@@ -767,11 +765,11 @@
       <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="220" y="27" width="914" height="640" maximized="true" key="dock-window-4/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406819" />
-    <state x="2570" y="249" width="765" height="580" key="find.popup" timestamp="1604843811479">
+    <state x="2564" y="297" width="765" height="604" key="find.popup" timestamp="1604844767964">
       <screen x="1920" y="0" width="1920" height="1080" />
     </state>
     <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2570" y="249" width="765" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604843811479" />
+    <state x="2564" y="297" width="765" height="604" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604844767964" />
     <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup" timestamp="1604841922930">
       <screen x="1920" y="0" width="1920" height="1080" />
