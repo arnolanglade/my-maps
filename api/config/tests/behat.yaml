@@ -4,7 +4,9 @@ default:
             paths:
                 features: '%paths.base%/../../features'
             contexts:
-                - MyMaps\Tests\UseCase\DemoContext
+                - MyMaps\Tests\UseCase\Identity\CreateAnAccountContext
+                - MyMaps\Tests\UseCase\MessageValidationContext
+                - MyMaps\Tests\PurgeStorageContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'
@@ -12,6 +14,7 @@ default:
                 - MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest
                 - MyMaps\Tests\Integration\Application\MessageBus\QueryBusTest
                 - MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext
+                - MyMaps\Tests\PurgeStorageContext
 
     extensions:
         FriendsOfBehat\SymfonyExtension:

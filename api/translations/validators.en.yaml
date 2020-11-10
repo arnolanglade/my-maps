@@ -1,0 +1,5 @@
+account.usernameShouldBeUnique: 'An account is already linked to this username'
+account.BothPasswordShouldMatch: 'The both passwords does not match'
+account.emailShouldBeValid: 'The email is not a valid email address, example: mary@mail.com'
+account.passwordShouldBeValid: 'The password must contain at least 8 characters an uppercase letter, lowercase letter and a number'
+account.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'

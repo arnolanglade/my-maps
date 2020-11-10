@@ -1,0 +1,3 @@
+doctrine_migrations:
+    migrations_paths:
+        'MyMaps\Infrastructure\Application\Migrations': 'src/Infrastructure/Application/Migrations'

@@ -1,15 +1,21 @@
+UID=1000
+GID=1000
+
 .PHONY: app-dev
 app-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
 	$(MAKE) dependencies
+	$(MAKE) database
 
 .PHONY: app-prod
 app-prod:
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
+	docker-compose run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: deploy
 deploy:
 	DOCKER_HOST=ssh://root@vps784960.ovh.net COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
+	docker-compose run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: down-prod
 down-prod:
@@ -46,16 +52,21 @@ lint-front: web/node_modules ~/.cache/yarn
 
 .PHONY: unit-front
 unit-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(UID):$(GID)" node yarn react-scripts test
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(UID):$(GID)" node yarn react-scripts test --env=jest-environment-jsdom-sixteen
 
 .PHONY: front-tests
 front-tests: lint-front unit-front
 
 ### Api
+.PHONY: database
+database: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:database:drop --force --no-interaction
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:database:create --no-interaction
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: fix-cs-api
 fix-cs-api: api/vendor
-	docker-compose run --rm --user "$(UID):$(GID)" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 api/composer.lock: api/composer.json
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(UID):$(GID)" fpm composer update
@@ -85,7 +96,7 @@ use-case: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(UID):$(GID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
 
 .PHONY: api-tests
-api-tests: unit-api integration-api use-case
+api-tests: unit-api lint-api integration-api use-case
 
 .PHONY: critical-use-case
 critical-use-case:

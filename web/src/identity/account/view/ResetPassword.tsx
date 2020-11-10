@@ -77,10 +77,10 @@ const ResetPassword: React.FC = () => {
                     margin="normal"
                     required
                     fullWidth
-                    name="password-confirm"
-                    label={formatMessage({id: 'password-confirm'})}
+                    name="secondPassword"
+                    label={formatMessage({id: 'secondPassword'})}
                     type="password"
-                    id="password-confirm"
+                    id="secondPassword"
                     autoComplete="current-password"
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirmed(e.target.value)}
                     value={passwordConfirmed}

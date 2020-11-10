@@ -10,6 +10,7 @@ services:
         exclude:
             - '../src/Domain/'
             - '../src/Libraries/'
+            - '../src/Libraries/'
 
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
@@ -21,3 +22,14 @@ services:
     MyMaps\Infrastructure\Application\Exception\NormalizeAnException:
         decorates: 'serializer.normalizer.problem'
         arguments: [ '@MyMaps\Infrastructure\Application\Exception\NormalizeAnException.inner' ]
+
+    ### Account
+    MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
+    MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccountHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+        autoconfigure: false
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        tags: ['controller.service_arguments']
