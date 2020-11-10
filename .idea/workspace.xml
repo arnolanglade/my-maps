@@ -10,13 +10,26 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Account events">
-      <change afterPath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web/CreateAccount.php" afterDir="false" />
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Add treafik">
+      <change afterPath="$PROJECT_DIR$/web/src/application/HttpClient.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/web/src/identity/account/view/CreateAccount.test.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/routes.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/api/config/services.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/BothPasswordShouldMatch.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/BothPasswordShouldMatch.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/PasswordShouldBeValid.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial/PasswordShouldBeValid.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web/CreateAccount.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web/CreateAccount.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/application/internationalization/translation/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/internationalization/translation/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/application/internationalization/translation/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/application/internationalization/translation/fr.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/identity/account/account-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/account-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/identity/account/view/CreateAccount.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/CreateAccount.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/identity/account/view/ResetPassword.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/identity/account/view/ResetPassword.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/src/setupTests.ts" beforeDir="false" afterPath="$PROJECT_DIR$/web/src/setupTests.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/web/yarn.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +139,7 @@
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/web/src/identity/account/view" />
     <property name="nodejs.jest.jest_package" value="$PROJECT_DIR$/front/node_modules/react-scripts" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
@@ -135,19 +148,19 @@
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/web/src/identity/account/view" />
+      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web" />
+      <recent name="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
+      <recent name="$PROJECT_DIR$/api/tests" />
+      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account/UseCase/ValidationRule/Superficial" />
       <recent name="$PROJECT_DIR$/api/src/Domain/Identity/Write/Account" />
       <recent name="$PROJECT_DIR$/api/tests/Specification/Domain/Identity/Write/Account" />
       <recent name="$PROJECT_DIR$/api/config/routes/test" />
       <recent name="$PROJECT_DIR$/api/config/routes" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account/UserInterface/Web" />
-      <recent name="$PROJECT_DIR$/api/src/Libraries/MessageBus" />
-      <recent name="$PROJECT_DIR$/api/tests" />
-      <recent name="$PROJECT_DIR$/api/src/Infrastructure/Identity/Account" />
-      <recent name="$PROJECT_DIR$/api/translations" />
     </key>
   </component>
   <component name="RunManager" selected="Shell Script.test">
@@ -209,13 +222,9 @@
       <workItem from="1604744455123" duration="15471000" />
       <workItem from="1604762543134" duration="20646000" />
       <workItem from="1604829426051" duration="18346000" />
-    </task>
-    <task id="LOCAL-00106" summary="#20 Integration workflow">
-      <created>1604241993880</created>
-      <option name="number" value="00106" />
-      <option name="presentableId" value="LOCAL-00106" />
-      <option name="project" value="LOCAL" />
-      <updated>1604241993880</updated>
+      <workItem from="1604924106115" duration="17159000" />
+      <workItem from="1605008913095" duration="2358000" />
+      <workItem from="1605020337813" duration="13926000" />
     </task>
     <task id="LOCAL-00107" summary="#20 create ~/.cache/yarn">
       <created>1604243532512</created>
@@ -553,7 +562,14 @@
       <option name="project" value="LOCAL" />
       <updated>1604849980537</updated>
     </task>
-    <option name="localTasksCounter" value="155" />
+    <task id="LOCAL-00155" summary="#1 Add treafik">
+      <created>1604955304364</created>
+      <option name="number" value="00155" />
+      <option name="presentableId" value="LOCAL-00155" />
+      <option name="project" value="LOCAL" />
+      <updated>1604955304364</updated>
+    </task>
+    <option name="localTasksCounter" value="156" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -582,7 +598,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#18 dc version" />
     <MESSAGE value="#18 new back url" />
     <MESSAGE value="#20 Integration workflow" />
     <MESSAGE value="#20 create ~/.cache/yarn" />
@@ -607,7 +622,8 @@
     <MESSAGE value="#1 Rework gherkins" />
     <MESSAGE value="#1 Small fixes" />
     <MESSAGE value="#1 Account events" />
-    <option name="LAST_COMMIT_MESSAGE" value="#1 Account events" />
+    <MESSAGE value="#1 Add treafik" />
+    <option name="LAST_COMMIT_MESSAGE" value="#1 Add treafik" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -759,9 +775,10 @@
     </state>
     <state width="960" height="541" key="XDebugger.FullValuePopup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604836110524" />
     <state width="960" height="527" key="XDebugger.FullValuePopup/0.27.1920.1053@0.27.1920.1053" timestamp="1604768497364" />
-    <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1603655888719">
-      <screen x="1920" y="0" width="1920" height="1080" />
+    <state x="98" y="120" width="1720" height="860" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1605044811013">
+      <screen x="0" y="27" width="1920" height="1053" />
     </state>
+    <state x="98" y="120" width="1720" height="860" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1605044811013" />
     <state x="2018" y="95" width="1720" height="882" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1603655888719" />
     <state x="2661" y="454" width="427" height="170" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1601747425670">
       <screen x="1920" y="0" width="1920" height="1080" />
@@ -785,17 +802,17 @@
       <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="220" y="27" width="914" height="640" maximized="true" key="dock-window-4/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406819" />
-    <state x="2564" y="297" width="765" height="604" key="find.popup" timestamp="1604845473945">
-      <screen x="1920" y="0" width="1920" height="1080" />
-    </state>
-    <state x="650" y="270" width="620" height="566" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1602889078366" />
-    <state x="2564" y="297" width="765" height="604" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604845473945" />
-    <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1604850712845">
+    <state x="650" y="270" width="620" height="580" key="find.popup" timestamp="1605038875935">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>
-    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1604850712845" />
-    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604846006661" />
+    <state x="650" y="270" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1605038875935" />
+    <state x="2564" y="297" width="765" height="604" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604845473945" />
+    <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup" timestamp="1605043267695">
+      <screen x="0" y="27" width="1920" height="1053" />
+    </state>
+    <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1605043267695" />
+    <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604924361895" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604789513624" />
     <state x="1246" y="258" width="1344" height="662" key="search.everywhere.popup/0.27.3840.1053@0.27.3840.1053" timestamp="1604829406543" />
     <state x="2605" y="453" width="536" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1604840268953">

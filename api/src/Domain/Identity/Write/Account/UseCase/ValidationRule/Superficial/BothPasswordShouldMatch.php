@@ -16,6 +16,7 @@ final class BothPasswordShouldMatch
     {
         if ($account->password !== $account->secondPassword) {
             $context->buildViolation('account.BothPasswordShouldMatch')
+                ->atPath('secondPassword')
                 ->addViolation();
         }
     }

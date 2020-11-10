@@ -32,4 +32,4 @@ services:
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-        public: true
+        tags: ['controller.service_arguments']

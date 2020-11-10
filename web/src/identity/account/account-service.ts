@@ -1,3 +1,7 @@
+import HttpClient from "../../application/HttpClient";
+
+const httpClient: HttpClient = new HttpClient();
+
 export const isAuthenticationSessionAvailable = (): boolean => {
     return true;
 }
@@ -6,8 +10,13 @@ export const login = (username: string, password: string) => {
 
 }
 
-export const createNewAccount = (username: string, password: string, email: string) => {
-
+export const createNewAccount = async (username: string, password: string, secondPassword: string, email: string) => {
+    await httpClient.post(`/accounts`, {
+        username,
+        password,
+        secondPassword,
+        email,
+    });
 }
 
 export const resetPassword = (password: string) => {

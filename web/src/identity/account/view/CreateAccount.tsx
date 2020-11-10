@@ -6,7 +6,6 @@ import {useHistory} from "react-router-dom";
 import {createNewAccount} from "../account-service";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
-import Alert from "@material-ui/lab/Alert";
 import IdentityPage from "./layout/IdentityPage";
 
 const useStyles = makeStyles((theme) => ({
@@ -26,16 +25,22 @@ const CreateAccount: React.FC = () => {
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
+    const [passwordConfirm, setPasswordConfirm] = useState<string>('');
     const [email, setEmail] = useState<string>('');
-    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
+    const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
     const onSubmit = async () => {
         try {
-            await createNewAccount(username, password, email);
-            history.push(`/login`);
+            await createNewAccount(username, password, passwordConfirm, email);
             toast.success(formatMessage({id: 'identity.accountHaveBeenCreated'}));
+            history.push(`/login`);
         } catch (e) {
-            setSubmissionFormFailed(true);
+            const response = e.response;
+            if (400 === response.status) {
+                setFormErrors(response.data.errors);
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
         }
     };
 
@@ -46,11 +51,9 @@ const CreateAccount: React.FC = () => {
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
-                {
-                    submissionFormFailed &&
-                    <Alert severity="error">{formatMessage({id: 'identity.formSubmissionError'})}</Alert>
-                }
                 <TextField
+                    error={Boolean(formErrors?.username)}
+                    helperText={formErrors?.username}
                     variant="outlined"
                     margin="normal"
                     required
@@ -64,6 +67,8 @@ const CreateAccount: React.FC = () => {
                     value={username}
                 />
                 <TextField
+                    error={Boolean(formErrors?.email)}
+                    helperText={formErrors?.email}
                     variant="outlined"
                     margin="normal"
                     required
@@ -77,6 +82,8 @@ const CreateAccount: React.FC = () => {
                     value={email}
                 />
                 <TextField
+                    error={Boolean(formErrors?.password)}
+                    helperText={formErrors?.password}
                     variant="outlined"
                     margin="normal"
                     required
@@ -90,15 +97,18 @@ const CreateAccount: React.FC = () => {
                     value={password}
                 />
                 <TextField
+                    error={Boolean(formErrors?.secondPassword)}
+                    helperText={formErrors?.secondPassword}
                     variant="outlined"
                     margin="normal"
                     required
                     fullWidth
-                    name="password-confirm"
-                    label={formatMessage({id: 'password-confirm'})}
+                    name="secondPassword"
+                    label={formatMessage({id: 'secondPassword'})}
                     type="password"
-                    id="password-confirm"
-                    autoComplete="current-password"
+                    id="secondPassword"
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirm(e.target.value)}
+                    value={passwordConfirm}
                 />
                 <Button
                     type="submit"
@@ -108,7 +118,7 @@ const CreateAccount: React.FC = () => {
                     className={classes.submit}
                     onClick={onSubmit}
                 >
-                    {formatMessage({id: 'identity.createAccount'})}
+                    {formatMessage({id: 'identity.buttonCreateAccount'})}
                 </Button>
             </form>
         </IdentityPage>

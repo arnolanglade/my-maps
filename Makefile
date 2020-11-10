@@ -52,7 +52,7 @@ lint-front: web/node_modules ~/.cache/yarn
 
 .PHONY: unit-front
 unit-front: web/node_modules ~/.cache/yarn
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(UID):$(GID)" node yarn react-scripts test
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(UID):$(GID)" node yarn react-scripts test --env=jest-environment-jsdom-sixteen
 
 .PHONY: front-tests
 front-tests: lint-front unit-front

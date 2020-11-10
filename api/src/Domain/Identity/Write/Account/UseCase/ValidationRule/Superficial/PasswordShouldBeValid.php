@@ -15,7 +15,6 @@ final class PasswordShouldBeValid
             Password::fromString($password);
         } catch (\InvalidArgumentException $e) {
             $context->buildViolation('account.passwordShouldBeValid')
-                ->atPath('secondPassword')
                 ->addViolation();
         }
     }

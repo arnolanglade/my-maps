@@ -23,7 +23,7 @@ final class CreateAccount
         $this->commandBus = $commandBus;
     }
 
-    public function __invoke(string $catalogCode, string $tenantId, Request $request): Response
+    public function __invoke(Request $request): Response
     {
         /** @var CreateAnAccount $command */
         $command = $this->serializer->deserialize($request->getContent(), CreateAnAccount::class, 'json');
@@ -31,6 +31,6 @@ final class CreateAccount
 
         $this->commandBus->handle($command);
 
-        return new JsonResponse(new \stdClass(), Response::HTTP_CREATED);
+        return new JsonResponse(null, Response::HTTP_CREATED);
     }
 }
