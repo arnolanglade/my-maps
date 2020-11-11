@@ -39,8 +39,8 @@ dependencies: web/node_modules api/vendor
 ~/.cache/yarn:
 	mkdir -p ~/.cache/yarn
 
-.PHONY: fix-cs-front
-fix-cs-front: web/node_modules ~/.cache/yarn
+.PHONY: fix-cs-web
+fix-cs-web: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" node yarn eslint --ext=jsx,ts,tsx src --fix
 
 web/yarn.lock: web/package.json ~/.cache/yarn
@@ -50,16 +50,16 @@ web/node_modules: web/yarn.lock ~/.cache/yarn
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" node yarn install --frozen-lockfile
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" node yarn check --integrity
 
-.PHONY: lint-front
-lint-front: web/node_modules ~/.cache/yarn
+.PHONY: lint-web
+lint-web: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" node yarn eslint --ext=jsx,ts,tsx src
 
-.PHONY: unit-front
-unit-front: web/node_modules ~/.cache/yarn
+.PHONY: unit-web
+unit-web: web/node_modules ~/.cache/yarn
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run -e CI=true --rm --user "$(USER_ID):$(GROUP_ID)" node yarn react-scripts test --env=jest-environment-jsdom-sixteen
 
-.PHONY: front-tests
-front-tests: lint-front unit-front
+.PHONY: web-tests
+web-tests: lint-web unit-web
 
 ### Api
 .PHONY: database
