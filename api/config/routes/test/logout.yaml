@@ -1,0 +1,5 @@
+test_authentification:
+    path: /test_authentification
+    defaults:
+        _controller: MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext
+        _format: json

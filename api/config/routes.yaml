@@ -11,3 +11,6 @@ login:
         _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login
         _format: json
     methods: POST
+
+logout:
+    path: /logout

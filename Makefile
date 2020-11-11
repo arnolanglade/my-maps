@@ -102,11 +102,11 @@ unit-api: api/vendor
 
 .PHONY: integration-api
 integration-api: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration --append-snippets
 
 .PHONY: use-case
 use-case: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case --append-snippets
 
 .PHONY: api-tests
 api-tests: lint-api unit-api integration-api use-case

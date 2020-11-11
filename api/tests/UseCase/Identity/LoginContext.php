@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\UseCase\Identity;
 
+use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\MessageBus;
@@ -83,5 +84,41 @@ class LoginContext implements Context
     public function pepitoCanLogin()
     {
         Assert::eq($this->response->getStatusCode(), 401);
+    }
+
+    /**
+     * @Given Pepito is authenticated
+     */
+    public function pepitoIsAuthenticated()
+    {
+        $this->httpClient->authenticate('Petito', 'Password1');
+    }
+
+    /**
+     * @When Pepito logs out
+     */
+    public function pepitoLogsOut()
+    {
+        $this->httpClient->post(
+            'logout',
+            [],
+            []
+        );
+    }
+
+    /**
+     * @Then Pepito cannot access My Maps
+     */
+    public function pepitoCannotAccessMyMaps()
+    {
+        $response = $this->httpClient->post(
+            'test_authentification',
+            [],
+            []
+        );
+
+        if (Response::HTTP_UNAUTHORIZED !== $response->getStatusCode()) {
+            throw new \Exception('Pepito access the application');
+        }
     }
 }
