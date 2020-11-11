@@ -30,7 +30,7 @@ down-critical-use-case:
 	docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml down -v --remove-orphan
 
 .PHONY: down
-down: down-prod down-dev
+down: down-prod down-dev down-critical-use-case
 
 .PHONY: dependencies
 dependencies: web/node_modules api/vendor
