@@ -1,0 +1,26 @@
+security:
+    encoders:
+        Symfony\Component\Security\Core\User\User: 'auto'
+
+    providers:
+        default_provider:
+            id: MyMaps\Infrastructure\Application\Security\UserProvider
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            pattern: ^/
+            json_login:
+                check_path: login
+            logout:
+                path: logout
+                success_handler: MyMaps\Infrastructure\Application\Security\LogoutSuccessHandler
+            provider: default_provider
+            anonymous: ~
+
+    access_control:
+        - { path: /test_validation_errors_serialization, roles: [ 'IS_AUTHENTICATED_ANONYMOUSLY' ] }
+        - { path: ^/login, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
+        - { path: ^/account, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
+        - { path: ^/, roles: ['ROLE_USER'] }

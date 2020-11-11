@@ -1,4 +1,5 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
+import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
 import {useHistory} from 'react-router-dom';
 import {makeStyles} from '@material-ui/core/styles';
@@ -27,14 +28,13 @@ const Login: React.FC = () => {
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
 
     const onSubmit = async () => {
         try {
             await login(username, password);
             history.push(`/maps`);
         } catch (e) {
-            setSubmissionFormFailed(true);
+            toast.error(formatMessage({id: 'identity.loginError'}));
         }
     };
 
@@ -45,10 +45,6 @@ const Login: React.FC = () => {
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
-                {
-                    submissionFormFailed &&
-                    <Alert severity="error">{formatMessage({id: 'identity.loginError'})}</Alert>
-                }
                 <TextField
                     variant="outlined"
                     margin="normal"
@@ -83,7 +79,7 @@ const Login: React.FC = () => {
                     className={classes.submit}
                     onClick={onSubmit}
                 >
-                    {formatMessage({id: 'login'})}
+                    {formatMessage({id: 'identity.buttonLogin'})}
                 </Button>
                 <Grid container>
                     <Grid item xs>

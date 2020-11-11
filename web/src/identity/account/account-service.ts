@@ -6,11 +6,14 @@ export const isAuthenticationSessionAvailable = (): boolean => {
     return true;
 }
 
-export const login = (username: string, password: string) => {
-
+export const login = async (username: string, password: string): Promise<void> => {
+    await httpClient.post(`/login`, {
+        username,
+        password,
+    });
 }
 
-export const createNewAccount = async (username: string, password: string, secondPassword: string, email: string) => {
+export const createNewAccount = async (username: string, password: string, secondPassword: string, email: string): Promise<void> => {
     await httpClient.post(`/accounts`, {
         username,
         password,

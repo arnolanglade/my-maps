@@ -4,3 +4,10 @@ create_an_account:
         _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount
         _format: json
     methods: POST
+
+login:
+    path: /login
+    defaults:
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login
+        _format: json
+    methods: POST

@@ -33,3 +33,5 @@ services:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
+        tags: ['controller.service_arguments']
