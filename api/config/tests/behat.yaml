@@ -7,6 +7,7 @@ default:
                 - MyMaps\Tests\UseCase\Identity\CreateAnAccountContext
                 - MyMaps\Tests\UseCase\MessageValidationContext
                 - MyMaps\Tests\PurgeStorageContext
+                - MyMaps\Tests\UseCase\Identity\LoginContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'

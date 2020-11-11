@@ -35,10 +35,7 @@ final class SerializeErrorContext implements Context
     {
         $this->response = $this->httpClient->post(
             'test_validation_errors_serialization',
-            [
-                'tenantId' => 'tenant1',
-                'catalogCode' => 'shared-catalog-1',
-            ],
+            [],
             []
         );
     }

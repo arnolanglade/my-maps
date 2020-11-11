@@ -46,3 +46,6 @@ services:
     MyMaps\Tests\UseCase\Identity\CreateAnAccountContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+    MyMaps\Tests\UseCase\Identity\LoginContext:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'

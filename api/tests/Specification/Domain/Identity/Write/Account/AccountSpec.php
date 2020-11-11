@@ -9,6 +9,7 @@ use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use PhpSpec\ObjectBehavior;
+use Symfony\Component\Security\Core\User\User;
 
 class AccountSpec extends ObjectBehavior
 {
@@ -84,5 +85,14 @@ class AccountSpec extends ObjectBehavior
     {
         $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1'))->shouldReturn(true);
         $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'laure@gmail.com', 'Password1'))->shouldReturn(false);
+    }
+
+    function it turns an account into a symfony user()
+    {
+        $this->toUser()->shouldBeLike(new User(
+            'arn0',
+            '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
+            ['ROLE_USER']
+        ));
     }
 }

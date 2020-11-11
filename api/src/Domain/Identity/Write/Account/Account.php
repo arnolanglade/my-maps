@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Identity\Write\Account;
 
 use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
+use Symfony\Component\Security\Core\User\User;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 final class Account
 {
@@ -114,5 +116,10 @@ final class Account
             'email' => (string) $account->email,
             'username' => (string) $this->username,
         ]));
+    }
+
+    public function toUser(): UserInterface
+    {
+        return new User((string) $this->username, (string) $this->password, ['ROLE_USER']);
     }
 }
