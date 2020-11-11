@@ -94,6 +94,7 @@ COPY api/bin bin
 COPY api/config config
 COPY api/public public
 COPY api/src src
+COPY api/translations translations
 COPY api/composer.json .
 COPY api/composer.lock .
 
@@ -121,6 +122,7 @@ COPY --from=builder --chown=www-data:www-data /srv/my-maps/bin bin
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/config config
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/public public
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/src src
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/translations translations
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/vendor vendor
 
 USER www-data
