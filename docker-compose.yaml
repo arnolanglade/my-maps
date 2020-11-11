@@ -20,6 +20,9 @@ services:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
             target: 'prod'
+            args:
+                USER_ID: '${USER_ID:-1000}'
+                GROUP_ID: '${GROUP_ID:-1000}'
         image: 'my-maps/php:prod'
         working_dir: '/srv/my-maps'
         command: 'php-fpm -F'
@@ -43,8 +46,6 @@ services:
             POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
             POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
             POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
-        ports:
-            - '5432:5432'
         volumes:
             - 'database-postgres:/var/lib/postgresql/data'
 

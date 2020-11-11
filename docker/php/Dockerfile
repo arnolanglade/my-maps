@@ -3,8 +3,8 @@
 #
 FROM debian:buster-slim AS base
 
-ARG DEV_UID=1000
-ARG DEV_GID=1000
+ARG USER_ID=1000
+ARG GROUP_ID=1000
 
 ENV PHP_CONF_DATE_TIMEZONE=UTC \
     PHP_CONF_MAX_EXECUTION_TIME=60 \
@@ -45,7 +45,7 @@ COPY docker/php/my-maps.ini /etc/php/7.4/cli/conf.d/99-my-maps.ini
 COPY docker/php/my-maps.ini /etc/php/7.4/fpm/conf.d/99-my-maps.ini
 COPY docker/php/fpm.conf /etc/php/7.4/fpm/php-fpm.conf
 
-RUN usermod --uid ${DEV_UID} www-data && groupmod --gid ${DEV_GID} www-data && \
+RUN usermod --uid ${USER_ID} www-data && groupmod --gid ${GROUP_ID} www-data && \
     mkdir -p /srv/my-maps/var && \
     chown -R www-data:www-data /srv/my-maps \
     && usermod -d /srv/my-maps www-data
@@ -94,6 +94,7 @@ COPY api/bin bin
 COPY api/config config
 COPY api/public public
 COPY api/src src
+COPY api/translations translations
 COPY api/composer.json .
 COPY api/composer.lock .
 
@@ -121,6 +122,7 @@ COPY --from=builder --chown=www-data:www-data /srv/my-maps/bin bin
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/config config
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/public public
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/src src
+COPY --from=builder --chown=www-data:www-data /srv/my-maps/translations translations
 COPY --from=builder --chown=www-data:www-data /srv/my-maps/vendor vendor
 
 USER www-data
