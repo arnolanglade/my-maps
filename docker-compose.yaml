@@ -43,8 +43,6 @@ services:
             POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
             POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
             POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
-        ports:
-            - '5432:5432'
         volumes:
             - 'database-postgres:/var/lib/postgresql/data'
 

@@ -1,9 +1,10 @@
 {
     "fixturesFolder":false,
+    "pluginsFile": "cypress/plugins/tasks.js",
     "integrationFolder": "features",
     "screenshotsFolder": "var/screenshots",
     "videosFolder": "var/videos",
-    "baseUrl": "http://web",
+    "baseUrl": "http://reverse-proxy/",
     "viewportWidth": 1440,
     "viewportHeight": 940
 }

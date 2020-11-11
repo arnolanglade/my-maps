@@ -12,10 +12,10 @@ jobs:
               uses: actions/checkout@v2
 
             - name: Front tests
-              run: make front-tests
+              run: USER_ID=1001 GROUP_ID=116 make front-tests
 
             - name: Back tests
-              run: make api-tests
+              run: USER_ID=1001 GROUP_ID=116 make api-tests
 
             - name: End to end tests
-              run: make critical-use-case
+              run: USER_ID=1001 GROUP_ID=116 make critical-use-case

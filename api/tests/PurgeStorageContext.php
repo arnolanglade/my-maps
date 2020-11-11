@@ -6,14 +6,15 @@ namespace MyMaps\Tests;
 
 use Behat\Behat\Context\Context;
 use Doctrine\DBAL\Connection;
+use MyMaps\Infrastructure\Application\Database\Database;
 
 final class PurgeStorageContext implements Context
 {
-    private Connection $connection;
+    private Database $database;
 
-    public function __construct(Connection $connection)
+    public function __construct(Database $database)
     {
-        $this->connection = $connection;
+        $this->database = $database;
     }
 
     /**
@@ -21,13 +22,6 @@ final class PurgeStorageContext implements Context
      */
     public function clearData(): void
     {
-        $schemaManager = $this->connection->getSchemaManager();
-        $tables = $schemaManager->listTables();
-
-        foreach ($tables as $table) {
-            $this->connection->executeQuery(
-                "TRUNCATE TABLE \"{$table->getName()}\""
-            );
-        }
+        $this->database->truncateAllTables();
     }
 }
