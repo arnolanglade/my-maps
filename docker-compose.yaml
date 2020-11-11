@@ -20,6 +20,9 @@ services:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
             target: 'prod'
+            args:
+                USER_ID: '${USER_ID:-1000}'
+                GROUP_ID: '${GROUP_ID:-1000}'
         image: 'my-maps/php:prod'
         working_dir: '/srv/my-maps'
         command: 'php-fpm -F'

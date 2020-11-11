@@ -10,9 +10,7 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Fix down target">
-      <change beforePath="$PROJECT_DIR$/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/docker/php/Dockerfile" afterDir="false" />
-    </list>
+    <list default="true" id="760bbe46-da61-4954-a960-c222ed2580b8" name="Default Changelist" comment="#1 Test" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -208,98 +206,7 @@
       <workItem from="1605008913095" duration="2358000" />
       <workItem from="1605020337813" duration="13926000" />
       <workItem from="1605052380184" duration="1594000" />
-      <workItem from="1605055754838" duration="8878000" />
-    </task>
-    <task id="LOCAL-00117" summary="#20 build app">
-      <created>1604250788775</created>
-      <option name="number" value="00117" />
-      <option name="presentableId" value="LOCAL-00117" />
-      <option name="project" value="LOCAL" />
-      <updated>1604250788776</updated>
-    </task>
-    <task id="LOCAL-00118" summary="#20 build app">
-      <created>1604251106211</created>
-      <option name="number" value="00118" />
-      <option name="presentableId" value="LOCAL-00118" />
-      <option name="project" value="LOCAL" />
-      <updated>1604251106211</updated>
-    </task>
-    <task id="LOCAL-00119" summary="#20 build app">
-      <created>1604255170753</created>
-      <option name="number" value="00119" />
-      <option name="presentableId" value="LOCAL-00119" />
-      <option name="project" value="LOCAL" />
-      <updated>1604255170753</updated>
-    </task>
-    <task id="LOCAL-00120" summary="#20 build app">
-      <created>1604256734189</created>
-      <option name="number" value="00120" />
-      <option name="presentableId" value="LOCAL-00120" />
-      <option name="project" value="LOCAL" />
-      <updated>1604256734189</updated>
-    </task>
-    <task id="LOCAL-00121" summary="#20 build app">
-      <created>1604257288777</created>
-      <option name="number" value="00121" />
-      <option name="presentableId" value="LOCAL-00121" />
-      <option name="project" value="LOCAL" />
-      <updated>1604257288777</updated>
-    </task>
-    <task id="LOCAL-00122" summary="#20 build app">
-      <created>1604257836529</created>
-      <option name="number" value="00122" />
-      <option name="presentableId" value="LOCAL-00122" />
-      <option name="project" value="LOCAL" />
-      <updated>1604257836529</updated>
-    </task>
-    <task id="LOCAL-00123" summary="#20 build app">
-      <created>1604258384546</created>
-      <option name="number" value="00123" />
-      <option name="presentableId" value="LOCAL-00123" />
-      <option name="project" value="LOCAL" />
-      <updated>1604258384546</updated>
-    </task>
-    <task id="LOCAL-00124" summary="#20 build app">
-      <created>1604258734778</created>
-      <option name="number" value="00124" />
-      <option name="presentableId" value="LOCAL-00124" />
-      <option name="project" value="LOCAL" />
-      <updated>1604258734778</updated>
-    </task>
-    <task id="LOCAL-00125" summary="#20 end to end setup">
-      <created>1604260751534</created>
-      <option name="number" value="00125" />
-      <option name="presentableId" value="LOCAL-00125" />
-      <option name="project" value="LOCAL" />
-      <updated>1604260751534</updated>
-    </task>
-    <task id="LOCAL-00126" summary="#20 end to end setup">
-      <created>1604261847282</created>
-      <option name="number" value="00126" />
-      <option name="presentableId" value="LOCAL-00126" />
-      <option name="project" value="LOCAL" />
-      <updated>1604261847282</updated>
-    </task>
-    <task id="LOCAL-00127" summary="#21 Deployment workflow">
-      <created>1604263160356</created>
-      <option name="number" value="00127" />
-      <option name="presentableId" value="LOCAL-00127" />
-      <option name="project" value="LOCAL" />
-      <updated>1604263160356</updated>
-    </task>
-    <task id="LOCAL-00128" summary="#21 Deployment workflow">
-      <created>1604263358955</created>
-      <option name="number" value="00128" />
-      <option name="presentableId" value="LOCAL-00128" />
-      <option name="project" value="LOCAL" />
-      <updated>1604263358955</updated>
-    </task>
-    <task id="LOCAL-00129" summary="#21 Deployment workflow">
-      <created>1604266191001</created>
-      <option name="number" value="00129" />
-      <option name="presentableId" value="LOCAL-00129" />
-      <option name="project" value="LOCAL" />
-      <updated>1604266191001</updated>
+      <workItem from="1605055754838" duration="14362000" />
     </task>
     <task id="LOCAL-00130" summary="#21 Deployment workflow">
       <created>1604266278758</created>
@@ -553,7 +460,98 @@
       <option name="project" value="LOCAL" />
       <updated>1605098050367</updated>
     </task>
-    <option name="localTasksCounter" value="166" />
+    <task id="LOCAL-00166" summary="#1 Fix translations">
+      <created>1605098293257</created>
+      <option name="number" value="00166" />
+      <option name="presentableId" value="LOCAL-00166" />
+      <option name="project" value="LOCAL" />
+      <updated>1605098293257</updated>
+    </task>
+    <task id="LOCAL-00167" summary="#1 Test">
+      <created>1605099053008</created>
+      <option name="number" value="00167" />
+      <option name="presentableId" value="LOCAL-00167" />
+      <option name="project" value="LOCAL" />
+      <updated>1605099053009</updated>
+    </task>
+    <task id="LOCAL-00168" summary="#1 Test">
+      <created>1605099375810</created>
+      <option name="number" value="00168" />
+      <option name="presentableId" value="LOCAL-00168" />
+      <option name="project" value="LOCAL" />
+      <updated>1605099375810</updated>
+    </task>
+    <task id="LOCAL-00169" summary="#1 Test">
+      <created>1605099947230</created>
+      <option name="number" value="00169" />
+      <option name="presentableId" value="LOCAL-00169" />
+      <option name="project" value="LOCAL" />
+      <updated>1605099947230</updated>
+    </task>
+    <task id="LOCAL-00170" summary="#1 Test">
+      <created>1605100472824</created>
+      <option name="number" value="00170" />
+      <option name="presentableId" value="LOCAL-00170" />
+      <option name="project" value="LOCAL" />
+      <updated>1605100472824</updated>
+    </task>
+    <task id="LOCAL-00171" summary="#1 Test">
+      <created>1605100628523</created>
+      <option name="number" value="00171" />
+      <option name="presentableId" value="LOCAL-00171" />
+      <option name="project" value="LOCAL" />
+      <updated>1605100628523</updated>
+    </task>
+    <task id="LOCAL-00172" summary="#1 Test">
+      <created>1605100704843</created>
+      <option name="number" value="00172" />
+      <option name="presentableId" value="LOCAL-00172" />
+      <option name="project" value="LOCAL" />
+      <updated>1605100704843</updated>
+    </task>
+    <task id="LOCAL-00173" summary="#1 Test">
+      <created>1605100942232</created>
+      <option name="number" value="00173" />
+      <option name="presentableId" value="LOCAL-00173" />
+      <option name="project" value="LOCAL" />
+      <updated>1605100942232</updated>
+    </task>
+    <task id="LOCAL-00174" summary="#1 Test">
+      <created>1605101348560</created>
+      <option name="number" value="00174" />
+      <option name="presentableId" value="LOCAL-00174" />
+      <option name="project" value="LOCAL" />
+      <updated>1605101348560</updated>
+    </task>
+    <task id="LOCAL-00175" summary="#1 Test">
+      <created>1605101743178</created>
+      <option name="number" value="00175" />
+      <option name="presentableId" value="LOCAL-00175" />
+      <option name="project" value="LOCAL" />
+      <updated>1605101743178</updated>
+    </task>
+    <task id="LOCAL-00176" summary="#1 Test">
+      <created>1605102118700</created>
+      <option name="number" value="00176" />
+      <option name="presentableId" value="LOCAL-00176" />
+      <option name="project" value="LOCAL" />
+      <updated>1605102118700</updated>
+    </task>
+    <task id="LOCAL-00177" summary="#1 Test">
+      <created>1605103088298</created>
+      <option name="number" value="00177" />
+      <option name="presentableId" value="LOCAL-00177" />
+      <option name="project" value="LOCAL" />
+      <updated>1605103088298</updated>
+    </task>
+    <task id="LOCAL-00178" summary="#1 Test">
+      <created>1605103348062</created>
+      <option name="number" value="00178" />
+      <option name="presentableId" value="LOCAL-00178" />
+      <option name="project" value="LOCAL" />
+      <updated>1605103348062</updated>
+    </task>
+    <option name="localTasksCounter" value="179" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -582,10 +580,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="#20 fix make file" />
-    <MESSAGE value="#20 build app" />
-    <MESSAGE value="#20 end to end setup" />
-    <MESSAGE value="#21 Deployment workflow" />
     <MESSAGE value="#33 Setup database" />
     <MESSAGE value="#32 Run command with the right user" />
     <MESSAGE value="#32 Add mailhog service" />
@@ -607,7 +601,11 @@
     <MESSAGE value="#1 Add end to end test for account creation" />
     <MESSAGE value="#1 Rename target" />
     <MESSAGE value="#1 Fix down target" />
-    <option name="LAST_COMMIT_MESSAGE" value="#1 Fix down target" />
+    <MESSAGE value="#1 Fix translations" />
+    <MESSAGE value="#1 Fix Permission" />
+    <MESSAGE value="#1 Fix tests" />
+    <MESSAGE value="#1 Test" />
+    <option name="LAST_COMMIT_MESSAGE" value="#1 Test" />
   </component>
   <component name="WindowStateProjectService">
     <state x="2338" y="197" width="1084" height="878" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1604755489869">
@@ -794,13 +792,13 @@
     <state x="650" y="270" width="620" height="580" key="find.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1605038875935" />
     <state x="2564" y="297" width="765" height="604" key="find.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604845473945" />
     <state x="650" y="270" width="733" height="580" key="find.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1604784855576" />
-    <state x="2302" y="209" width="1344" height="662" key="search.everywhere.popup" timestamp="1605098118943">
+    <state x="2302" y="209" width="1344" height="662" key="search.everywhere.popup" timestamp="1605103294742">
       <screen x="0" y="27" width="3840" height="1053" />
     </state>
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@0.27.1920.1053" timestamp="1605043267695" />
     <state x="2543" y="237" width="672" height="678" key="search.everywhere.popup/0.27.1920.1053/1920.0.1920.1080@1920.0.1920.1080" timestamp="1604924361895" />
     <state x="623" y="258" width="672" height="662" key="search.everywhere.popup/0.27.1920.1053@0.27.1920.1053" timestamp="1605056232648" />
-    <state x="2302" y="209" width="1344" height="662" key="search.everywhere.popup/0.27.3840.1053@0.27.3840.1053" timestamp="1605098118943" />
+    <state x="2302" y="209" width="1344" height="662" key="search.everywhere.popup/0.27.3840.1053@0.27.3840.1053" timestamp="1605103294742" />
     <state x="685" y="469" width="536" height="172" key="vcs.readOnlyHandler.ReadOnlyStatusDialog" timestamp="1605053154333">
       <screen x="0" y="27" width="1920" height="1053" />
     </state>

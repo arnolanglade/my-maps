@@ -62,6 +62,9 @@ unit-web: web/node_modules ~/.cache/yarn
 web-tests: lint-web unit-web
 
 ### Api
+api/var:
+	mkdir -p api/var
+
 .PHONY: database
 database: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:database:drop --force --no-interaction
@@ -83,7 +86,7 @@ cache: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console cache:clear
 
 .PHONY: lint-api
-lint-api: api/vendor
+lint-api: api/vendor api/var
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
@@ -100,7 +103,7 @@ use-case: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm --user "$(USER_ID):$(GROUP_ID)" fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case
 
 .PHONY: api-tests
-api-tests: unit-api lint-api integration-api use-case
+api-tests: lint-api unit-api integration-api use-case
 
 INIT=1
 BUILD=1

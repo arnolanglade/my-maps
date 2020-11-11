@@ -44,7 +44,8 @@ final class TruncateTable extends Command
             $output->writeln('Tables truncated');
         } catch (\LogicException $e) {
             $output->writeln("Error occurred while truncated tables {$e->getMessage()}");
-            Command::SUCCESS;
+
+            return Command::FAILURE;
         }
 
         return Command::SUCCESS;

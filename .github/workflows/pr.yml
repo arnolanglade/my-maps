@@ -11,11 +11,13 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
-            - name: web tests
+            - name: Front tests
               run: USER_ID=1001 GROUP_ID=116 make web-tests
 
             - name: Back tests
-              run: USER_ID=1001 GROUP_ID=116 make api-tests
+              run: |
+                USER_ID=1001 GROUP_ID=116 make database
+                USER_ID=1001 GROUP_ID=116 make api-tests
 
             - name: End to end tests
               run: USER_ID=1001 GROUP_ID=116 make critical-use-case
