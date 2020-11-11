@@ -2,8 +2,8 @@ import React from 'react';
 import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
-import CreateAccount from "./CreateAccount";
 import {ToastContainer} from "react-toastify";
+import CreateAccount from "./CreateAccount";
 
 describe('Create an account', () => {
     test('when users create an account with valid data, they are redirected to the login page and a success message is displayed', async () => {
@@ -83,6 +83,7 @@ describe('Create an account', () => {
             screen.getByText('An error occurred, please try again.');
         });
     });
+
     test('when data submitted are invalid, users stay on the account creation page and form error are displayed', async () => {
         HttpMock.onPost().reply(function(config) {
             throw {

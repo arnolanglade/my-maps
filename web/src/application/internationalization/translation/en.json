@@ -10,6 +10,7 @@
   "email": "Email Address",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
+  "identity.buttonLogin": "Login",
   "identity.resetPassword": "Reset password",
   "identity.forgotPassword": "Forgot password?",
   "identity.noAccountYet": "Don't have an account? Sign Up",
