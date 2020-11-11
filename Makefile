@@ -7,6 +7,10 @@ app-dev: ~/.cache/yarn
 	$(MAKE) dependencies
 	$(MAKE) database
 
+.PHONY: build-prod
+build-prod:
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build
+
 .PHONY: app-prod
 app-prod:
 	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
@@ -67,9 +71,11 @@ api/var:
 
 .PHONY: database
 database: api/vendor
+	./docker/wait_docker_compose_services.sh
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:database:drop --force --no-interaction
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:database:create --no-interaction
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:migrations:migrate --no-interaction
+
 
 .PHONY: fix-cs-api
 fix-cs-api: api/vendor
@@ -105,15 +111,6 @@ use-case: api/vendor
 .PHONY: api-tests
 api-tests: lint-api unit-api integration-api use-case
 
-INIT=1
-BUILD=1
 .PHONY: critical-use-case
 critical-use-case:
-ifeq ($(BUILD),1)
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml build
-endif
-ifeq ($(INIT),1)
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml up -d
-	$(MAKE) database
-endif
-	docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml run --entrypoint="cypress run --browser chrome" --rm cypress
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml run --entrypoint="cypress run --browser chrome" --rm cypress

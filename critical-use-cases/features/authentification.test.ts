@@ -15,5 +15,13 @@ describe('Authentication ', () => {
     });
 
     cy.location('pathname').should('eq', `/login`);
+
+    cy.get('form').within(() => {
+      cy.get('#username').eq(0).type('arn0');
+      cy.get('#password').eq(0).type('Password1');
+      cy.contains('Login').click();
+    });
+
+    cy.location('pathname').should('eq', `/maps`);
   });
 });
