@@ -6,6 +6,10 @@ export const isAuthenticationSessionAvailable = (): boolean => {
     return true;
 }
 
+export const logout = async (): Promise<void> => {
+    await httpClient.post(`/logout`);
+}
+
 export const login = async (username: string, password: string): Promise<void> => {
     await httpClient.post(`/login`, {
         username,
