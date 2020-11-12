@@ -12,7 +12,7 @@ jobs:
               uses: actions/checkout@v2
 
             - name: Prepare the app for dev purposes
-              run: USER_ID=1001 GROUP_ID=116 make dependencies database
+              run: USER_ID=1001 GROUP_ID=116 make app-dev
 
             - name: Front tests
               run: USER_ID=1001 GROUP_ID=116 make web-tests

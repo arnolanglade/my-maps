@@ -71,7 +71,6 @@ api/var:
 
 .PHONY: database
 database: api/vendor
-	./docker/wait_docker_compose_services.sh
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:database:drop --force --no-interaction
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:database:create --no-interaction
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm --user "$(USER_ID):$(GROUP_ID)" fpm bin/console doctrine:migrations:migrate --no-interaction

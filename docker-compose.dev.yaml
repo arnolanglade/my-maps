@@ -11,8 +11,6 @@ services:
             - "traefik.http.routers.web.entrypoints=my-maps"
             - "traefik.http.routers.web.rule=PathPrefix(`/api`)"
             - "traefik.http.services.web.loadbalancer.server.port=80"
-        depends_on:
-            - 'fpm'
 
     fpm:
         build:
@@ -34,6 +32,7 @@ services:
     node:
         image: 'node:lts'
         tty: true
+        user: '${USER_ID:-1000}:${GROUP_ID:-1000}'
         environment:
             YARN_CACHE_FOLDER: '/home/node/.yarn'
         volumes:
