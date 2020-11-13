@@ -18,6 +18,7 @@ services:
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
         image: 'my-maps/php:dev'
+        user: '${USER_ID:-1000}:${GROUP_ID:-1000}'
         environment:
             MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
             APP_ENV: '${APP_ENV:-dev}'
