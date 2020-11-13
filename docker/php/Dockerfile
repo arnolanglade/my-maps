@@ -65,7 +65,8 @@ RUN apt-get update && \
     mkdir /etc/php/7.4/enable-xdebug && \
     ln -s /etc/php/7.4/mods-available/xdebug.ini /etc/php/7.4/enable-xdebug/xdebug.ini && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* \
+    mkdir /home/.composer
 
 COPY docker/php/xdebug.ini /etc/php/7.4/cli/conf.d/99-my-maps-xdebug.ini
 COPY docker/php/xdebug.ini /etc/php/7.4/fpm/conf.d/99-my-maps-xdebug.ini
