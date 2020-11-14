@@ -14,6 +14,12 @@ interface Accounts
 
     /**
      * @throws \LogicException
+     * @throws UnknownAccount
+     */
+    public function getByEmail(Email $email): Account;
+
+    /**
+     * @throws \LogicException
      */
     public function add(Account $account): void;
 }

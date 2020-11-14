@@ -8,6 +8,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Identity\Write\Account\Account;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
+use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\Username;
 
@@ -20,10 +21,24 @@ class PostgreSqlAccounts implements Accounts
         $this->connection = $connection;
     }
 
+    public function getByEmail(Email $email): Account
+    {
+        $statement = $this->executeQuery(
+            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE email = :email',
+            ['email' => (string) $email]
+        );
+
+        if (false === $account = $statement->fetchAssociative()) {
+            throw UnknownAccount::withEmail($email);
+        }
+
+        return Account::fromState($account);
+    }
+
     public function getByUsername(Username $username): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password FROM account WHERE username = :username',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE username = :username',
             ['username' => (string) $username]
         );
 
@@ -40,13 +55,13 @@ class PostgreSqlAccounts implements Accounts
             $this->getByUsername($account->username());
 
             $this->executeQuery(
-                'UPDATE account SET password = :password WHERE email = :email',
-                $account->toState('email', 'password')
+                'UPDATE account SET password = :password, "renewalPasswordToken" = :renewalPasswordToken WHERE email = :email',
+                $account->toState('email', 'password', 'renewalPasswordToken')
             );
         } catch (UnknownAccount $e) {
             $this->executeQuery(
-                'INSERT INTO account ("accountId", username, email, password) VALUES (:accountId, :username, :email, :password)',
-                $account->toState('accountId', 'username', 'email', 'password')
+                'INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken") VALUES (:accountId, :username, :email, :password, :renewalPasswordToken)',
+                $account->toState('accountId', 'username', 'email', 'password', 'renewalPasswordToken')
             );
         }
     }

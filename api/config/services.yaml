@@ -38,3 +38,7 @@ services:
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
         tags: ['controller.service_arguments']
+
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+        autoconfigure: false
