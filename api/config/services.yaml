@@ -25,13 +25,16 @@ services:
 
     ### Account
     MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
-    MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUniqueValidator: ~
-    MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccountHandler:
+    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
+
+    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
+
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
+
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
         tags: ['controller.service_arguments']

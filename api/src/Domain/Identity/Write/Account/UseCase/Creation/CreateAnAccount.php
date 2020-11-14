@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Identity\Write\Account\UseCase;
+namespace MyMaps\Domain\Identity\Write\Account\UseCase\Creation;
 
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"CreateAnAccount", "Business"})
- * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
+ * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
  */
 final class CreateAnAccount
 {
     public string $accountId;
     /**
-     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\UsernameShouldBeValid", "validate"})
-     * @MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
+     * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\UsernameShouldBeValid", "validate"})
+     * @MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
      */
     public string $username;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     public string $email;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     public string $password;
     public string $secondPassword;
 

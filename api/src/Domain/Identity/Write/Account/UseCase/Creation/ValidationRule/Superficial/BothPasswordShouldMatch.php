@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial;
+namespace MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial;
 
-use MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccount;
+use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class BothPasswordShouldMatch
