@@ -19,5 +19,3 @@ RUN curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-c
     chmod +x /usr/local/bin/docker-compose
 
 RUN yarn add typescript
-
-WORKDIR /my-maps

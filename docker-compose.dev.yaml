@@ -11,8 +11,6 @@ services:
             - "traefik.http.routers.web.entrypoints=my-maps"
             - "traefik.http.routers.web.rule=PathPrefix(`/api`)"
             - "traefik.http.services.web.loadbalancer.server.port=80"
-        depends_on:
-            - 'fpm'
 
     fpm:
         build:
@@ -20,6 +18,7 @@ services:
             dockerfile: './docker/php/Dockerfile'
             target: 'dev'
         image: 'my-maps/php:dev'
+        user: '${USER_ID:-1000}:${GROUP_ID:-1000}'
         environment:
             MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
             APP_ENV: '${APP_ENV:-dev}'
@@ -32,8 +31,10 @@ services:
             - '${COMPOSER_HOME:-~/.cache/composer}:/home/.composer'
 
     node:
+        container_name: 'my-maps-node'
         image: 'node:lts'
         tty: true
+        user: '${USER_ID:-1000}:${GROUP_ID:-1000}'
         environment:
             YARN_CACHE_FOLDER: '/home/node/.yarn'
         volumes:
@@ -48,6 +49,7 @@ services:
             - "traefik.http.services.node.loadbalancer.server.port=3000"
 
     mailer:
+        container_name: 'my-maps-mailer'
         image: mailhog/mailhog
         labels:
             - "traefik.enable=true"
@@ -56,6 +58,7 @@ services:
             - "traefik.http.services.mailer.loadbalancer.server.port=8025"
 
     adminer:
+        container_name: 'my-maps-adminer'
         image: adminer
         labels:
             - "traefik.enable=true"

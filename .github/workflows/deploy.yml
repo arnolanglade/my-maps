@@ -13,8 +13,11 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
+            - name: Prepare the app for prod purposes
+              run: USER_ID=1001 GROUP_ID=116 make app-prod
+
             - name: End to end tests
-              run: USER_ID=1001 GROUP_ID=116 make database critical-use-case
+              run: USER_ID=1001 GROUP_ID=116 make critical-use-case
 
             - name: Deploy app
               run: |

@@ -1,14 +1,12 @@
 import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
-import {createBrowserHistory} from 'history';
+import history from './application/history';
 import IntlProvider from './application/internationalization';
 import {MapEdition} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
 import {ToastContainer} from "react-toastify";
 
 function App() {
-    const history = createBrowserHistory();
-
     return (
         <IntlProvider>
             <Router history={history}>

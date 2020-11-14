@@ -1,7 +1,19 @@
 version: '3.8'
 
 services:
+    database:
+        container_name: 'my-maps-database'
+        image: 'postgres:11'
+        restart: 'unless-stopped'
+        environment:
+            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
+        volumes:
+            - 'database-postgres:/var/lib/postgresql/data'
+
     web:
+        container_name: 'my-maps-web'
         build:
             context: '.'
             dockerfile: './docker/web/Dockerfile'
@@ -16,6 +28,7 @@ services:
             - 'fpm'
 
     fpm:
+        container_name: 'my-maps-fpm'
         build:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
@@ -39,17 +52,8 @@ services:
         depends_on:
             - 'database'
 
-    database:
-        image: 'postgres:11'
-        restart: 'unless-stopped'
-        environment:
-            POSTGRES_DB: '${POSTGRES_DB:-my-maps}'
-            POSTGRES_USER: '${POSTGRES_USER:-my-maps}'
-            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
-        volumes:
-            - 'database-postgres:/var/lib/postgresql/data'
-
     reverse-proxy:
+        container_name: 'my-maps-reverse-proxy'
         image: "traefik:v2.2"
         depends_on:
             - 'web'

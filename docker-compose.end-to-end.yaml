@@ -2,18 +2,17 @@ version: '3.8'
 
 services:
     cypress:
+        container_name: 'my-maps-cypress'
         build:
             context: '.'
             dockerfile: './docker/cypress/Dockerfile'
         image: 'my-maps/cypress:dev'
-        command: ["true"]
-        entrypoint: ["/bin/sh", "-c"]
+        command: ['true']
+        entrypoint: ['/bin/sh', '-c']
+        working_dir: '/${WORKING_DIR:-my-maps}'
         volumes:
-            - './critical-use-cases:/my-maps'
-            - './docker-compose.yaml:/my-maps/docker-compose.yaml'
+            - './critical-use-cases:/${WORKING_DIR:-my-maps}'
+            - './docker-compose.yaml:/${WORKING_DIR:-my-maps}/docker-compose.yaml'
             - '/var/run/docker.sock:/var/run/docker.sock'
         depends_on:
             - 'reverse-proxy'
-            - 'web'
-            - 'fpm'
-            - 'database'

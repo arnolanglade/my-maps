@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {useHistory, useParams} from "react-router-dom";
-import {getProfile, ProfileService} from '../../profile';
+import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
 import {getMap, MapService} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
@@ -14,7 +14,7 @@ const MapEdition: React.FC = () => {
     const history = useHistory();
     const {mapId} = useParams<{mapId: string}>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
-    const [profile, setProfile] = useState<ProfileService>();
+    const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<MapService>();
     const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
