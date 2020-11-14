@@ -18,8 +18,8 @@ app-prod:
 
 .PHONY: deploy
 deploy:
-	DOCKER_HOST=ssh://root@vps784960.ovh.net COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
-	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
+	DOCKER_HOST=ssh://root@vps784960.ovh.net COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
+	DOCKER_HOST=ssh://root@vps784960.ovh.net docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: down-prod
 down-prod:
