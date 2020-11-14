@@ -8,6 +8,7 @@ default:
                 - MyMaps\Tests\UseCase\MessageValidationContext
                 - MyMaps\Tests\PurgeStorageContext
                 - MyMaps\Tests\UseCase\Identity\LoginContext
+                - MyMaps\Tests\UseCase\Identity\ResetPasswordContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'

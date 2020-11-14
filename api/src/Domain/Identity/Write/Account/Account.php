@@ -16,17 +16,20 @@ final class Account
     private Username $username;
     private Email $email;
     private Password $password;
+    private string $renewalPasswordToken = '';
 
     public function __construct(
         AccountId $accountId,
         Username $username,
         Email $email,
-        Password $password
+        Password $password,
+        string $renewalPasswordToken
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
         $this->email = $email;
         $this->password = $password;
+        $this->renewalPasswordToken = $renewalPasswordToken;
 
         $this->recordEvent(new AccountCreated(
             $accountId,
@@ -42,7 +45,8 @@ final class Account
             new AccountId($accountId),
             new Username($username),
             new Email($email),
-            Password::fromString($password)
+            Password::fromString($password),
+            ''
         );
     }
 
@@ -51,7 +55,7 @@ final class Account
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['accountId', 'username', 'email', 'password'];
+        $allowedKeys = ['accountId', 'username', 'email', 'password', 'renewalPasswordToken'];
         \Safe\sort($allowedKeys);
 
         $availableKeys = \array_keys($state);
@@ -67,7 +71,8 @@ final class Account
             new AccountId($state['accountId']),
             new Username($state['username']),
             new Email($state['email']),
-            new Password($state['password'])
+            new Password($state['password']),
+            $state['renewalPasswordToken']
         );
 
         $account->eraseRecordedEvents();
@@ -80,6 +85,16 @@ final class Account
         return $this->username;
     }
 
+    public function askForNewPassword(): void
+    {
+        $this->renewalPasswordToken = \uniqid();
+    }
+
+    public function hasRenewalPasswordToken(): bool
+    {
+        return '' == !$this->renewalPasswordToken;
+    }
+
     /**
      * @return array<string, string>
      */
@@ -90,6 +105,7 @@ final class Account
             'username' => (string) $this->username,
             'email' => (string) $this->email,
             'password' => (string) $this->password,
+            'renewalPasswordToken' => (string) $this->renewalPasswordToken,
         ];
 
         if ([] === $allowedKeys) {
