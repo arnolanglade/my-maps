@@ -5,6 +5,13 @@ create_an_account:
         _format: json
     methods: POST
 
+ask_for_new_password:
+    path: /accounts/ask-for-new-password
+    defaults:
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword
+        _format: json
+    methods: POST
+
 login:
     path: /login
     defaults:

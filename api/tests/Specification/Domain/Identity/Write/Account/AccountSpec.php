@@ -7,6 +7,7 @@ use MyMaps\Domain\Identity\Write\Account\AccountCreated;
 use MyMaps\Domain\Identity\Write\Account\AccountId;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use PhpSpec\ObjectBehavior;
 use Symfony\Component\Security\Core\User\User;
@@ -19,7 +20,8 @@ class AccountSpec extends ObjectBehavior
             new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
             new Username('arn0'),
             new Email('al@gmail.com'),
-            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu'),
+            RenewalPasswordToken::initialize()
         );
 
         $this->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -45,6 +47,7 @@ class AccountSpec extends ObjectBehavior
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
+            'renewalPasswordToken' => '4b3403665fea6',
         ]);
 
         $account->shouldHaveType(Account::class);
@@ -70,6 +73,7 @@ class AccountSpec extends ObjectBehavior
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
+            'renewalPasswordToken' => '',
         ]);
     }
 
@@ -79,6 +83,14 @@ class AccountSpec extends ObjectBehavior
             'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
             'username' => 'arn0',
         ]);
+    }
+
+    function it generates a renewal token if a user asks for a new password()
+    {
+        $this->isRenewalPasswordTokenGenerated()->shouldReturn(false);
+
+        $this->askForNewPassword()->shouldReturn(null);
+        $this->isRenewalPasswordTokenGenerated()->shouldReturn(true);
     }
 
     function it checks if another account has the same state()

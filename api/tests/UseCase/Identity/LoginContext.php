@@ -6,7 +6,7 @@ namespace MyMaps\Tests\UseCase\Identity;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Identity\Write\Account\UseCase\CreateAnAccount;
+use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use MyMaps\Tests\HttpClient;
 use Symfony\Component\HttpFoundation\Response;

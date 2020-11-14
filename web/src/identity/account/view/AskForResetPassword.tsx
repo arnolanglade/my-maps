@@ -6,7 +6,6 @@ import {useHistory} from "react-router-dom";
 import {askForResetPassword} from "../account-service";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
-import Alert from '@material-ui/lab/Alert';
 import IdentityPage from "./layout/IdentityPage";
 
 const useStyles = makeStyles((theme) => ({
@@ -25,29 +24,24 @@ const AskForResetPassword: React.FC = () => {
     const history = useHistory();
 
     const [email, setEmail] = useState<string>('');
-    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
 
     const onSubmit = async () => {
         try {
             await askForResetPassword(email);
             history.push(`/login`);
-            toast.success(formatMessage({id: 'identity.accountHaveBeenCreated'}));
+            toast.success(formatMessage({id: 'identity.passwordRenewalRequestHasBeenSent'}));
         } catch (e) {
-            setSubmissionFormFailed(true);
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
         }
     };
 
     return (
-        <IdentityPage title={formatMessage({id: 'identity.createAccount'})}>
+        <IdentityPage title={formatMessage({id: 'identity.askForResetPassword'})}>
             <form
                 className={classes.form}
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
-                {
-                    submissionFormFailed &&
-                    <Alert severity="error">{formatMessage({id: 'identity.formSubmissionError'})}</Alert>
-                }
                 <TextField
                     variant="outlined"
                     margin="normal"
@@ -69,7 +63,7 @@ const AskForResetPassword: React.FC = () => {
                     className={classes.submit}
                     onClick={onSubmit}
                 >
-                    {formatMessage({id: 'identity.resetPassword'})}
+                    {formatMessage({id: 'identity.buttonAskForNewPassword'})}
                 </Button>
 
             </form>
