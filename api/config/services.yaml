@@ -42,3 +42,8 @@ services:
     MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
+
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        tags: ['controller.service_arguments']

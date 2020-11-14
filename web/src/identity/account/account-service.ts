@@ -30,8 +30,8 @@ export const resetPassword = (password: string) => {
 
 }
 
-export const askForResetPassword = (token: string) => {
-
+export const askForResetPassword = async (email: string) => {
+    await httpClient.post(`/accounts/ask-for-new-password/${email}`);
 }
 
 export const isRenewalPasswordRequestValid = (token: string): boolean => {

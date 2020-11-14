@@ -93,7 +93,7 @@ const ResetPassword: React.FC = () => {
                     className={classes.submit}
                     onClick={onSubmit}
                 >
-                    {formatMessage({id: 'identity.resetPassword'})}
+                    {formatMessage({id: 'identity.buttonAskForNewPassword'})}
                 </Button>
 
             </form>
