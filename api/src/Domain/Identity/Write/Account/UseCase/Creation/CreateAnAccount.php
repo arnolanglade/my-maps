@@ -17,12 +17,12 @@ final class CreateAnAccount
      * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\UsernameShouldBeValid", "validate"})
      * @MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
      */
-    public string $username;
+    private string $username;
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
-    public string $email;
+    private string $email;
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
-    public string $password;
-    public string $secondPassword;
+    private string $password;
+    private string $secondPassword;
 
     public function __construct(
         string $accountId = '',

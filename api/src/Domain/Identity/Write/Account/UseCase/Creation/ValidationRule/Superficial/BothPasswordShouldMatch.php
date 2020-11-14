@@ -14,7 +14,7 @@ final class BothPasswordShouldMatch
      */
     public static function validate($account, ExecutionContextInterface $context): void
     {
-        if ($account->password !== $account->secondPassword) {
+        if ($account->password() !== $account->secondPassword()) {
             $context->buildViolation('account.BothPasswordShouldMatch')
                 ->atPath('secondPassword')
                 ->addViolation();

@@ -6,7 +6,6 @@ import {useHistory} from "react-router-dom";
 import {askForResetPassword} from "../account-service";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
-import Alert from '@material-ui/lab/Alert';
 import IdentityPage from "./layout/IdentityPage";
 
 const useStyles = makeStyles((theme) => ({
