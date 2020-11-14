@@ -16,14 +16,14 @@ final class Account
     private Username $username;
     private Email $email;
     private Password $password;
-    private string $renewalPasswordToken = '';
+    private RenewalPasswordToken $renewalPasswordToken;
 
     public function __construct(
         AccountId $accountId,
         Username $username,
         Email $email,
         Password $password,
-        string $renewalPasswordToken
+        RenewalPasswordToken $renewalPasswordToken
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
@@ -46,7 +46,7 @@ final class Account
             new Username($username),
             new Email($email),
             Password::fromString($password),
-            ''
+            RenewalPasswordToken::initialize()
         );
     }
 
@@ -72,7 +72,7 @@ final class Account
             new Username($state['username']),
             new Email($state['email']),
             new Password($state['password']),
-            $state['renewalPasswordToken']
+            new RenewalPasswordToken($state['renewalPasswordToken'])
         );
 
         $account->eraseRecordedEvents();
@@ -87,12 +87,12 @@ final class Account
 
     public function askForNewPassword(): void
     {
-        $this->renewalPasswordToken = \uniqid();
+        $this->renewalPasswordToken->generate();
     }
 
-    public function hasRenewalPasswordToken(): bool
+    public function isRenewalPasswordTokenGenerated(): bool
     {
-        return '' == !$this->renewalPasswordToken;
+        return $this->renewalPasswordToken->isGenerated();
     }
 
     /**

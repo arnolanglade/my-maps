@@ -57,7 +57,7 @@ class ResetPasswordContext implements Context
     {
         $account = $this->accounts->getByUsername(new Username('Pepito'));
 
-        if (!$account->hasRenewalPasswordToken()) {
+        if (!$account->isRenewalPasswordTokenGenerated()) {
             throw new \Exception('The account does not have a renewal token');
         }
     }
