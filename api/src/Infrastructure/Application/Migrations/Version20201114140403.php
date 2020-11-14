@@ -7,14 +7,11 @@ namespace MyMaps\Infrastructure\Application\Migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/**
- * Auto-generated Migration: Please modify to your needs!
- */
 final class Version20201114140403 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Add renewal token storage';
+        return 'Add renewal token field';
     }
 
     public function up(Schema $schema): void
