@@ -23,7 +23,7 @@ final class AskForNewPasswordHandler
             $account = $this->accounts->getByEmail(new Email($command->email()));
             $account->askForNewPassword();
             $this->accounts->add($account);
-        } catch (UnknownAccount | \InvalidArgumentException $e) {
+        } catch (UnknownAccount $e) {
         }
     }
 }
