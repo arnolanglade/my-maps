@@ -5,7 +5,12 @@ Feature: Reset password
 
 #Rule: The password renewal token is only generated if the given username matches an account
 
-  Scenario: Pepito resets his password
-    Given Pepito has an account with the email "pepito@gmail.com"
-    When Pepito wants to reset his password with the email "pepito@gmail.com"
+  Scenario: Pepito asks for a new password with his email
+    Given Pepito has an account
+    When Pepito wants to reset his password with his email
     Then A renewal password token is generated
+
+  Scenario: Pepito asks for a new password with a wrong email
+    Given Pepito has an account
+    When Pepito wants to reset his password with wrong email
+    Then A renewal password token is not generated

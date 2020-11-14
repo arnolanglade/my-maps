@@ -25,15 +25,15 @@ class ResetPasswordContext implements Context
 
 
     /**
-     * @Given Pepito has an account with the email :email
+     * @Given Pepito has an account
      */
-    public function pepitoHasAnAccountWithTheEmail($email)
+    public function pepitoHasAnAccountWithTheEmail()
     {
         $this->commandBus->handle(
             new CreateAnAccount(
                 'df0a103f-69c1-4753-89e1-503af0a12894',
                 'Pepito',
-                $email,
+                'pepito@gmail.com',
                 'Password1',
                 'Password1'
             )
@@ -41,12 +41,12 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @When Pepito wants to reset his password with the email :email
+     * @When Pepito wants to reset his password with his email
      */
-    public function pepitoWantsToResetHisPasswordWithTheEmail($email)
+    public function pepitoWantsToResetHisPasswordWithTheEmail()
     {
         $this->commandBus->handle(
-            new AskForNewPassword($email)
+            new AskForNewPassword('pepito@gmail.com')
         );
     }
 
@@ -59,6 +59,27 @@ class ResetPasswordContext implements Context
 
         if (!$account->isRenewalPasswordTokenGenerated()) {
             throw new \Exception('The account does not have a renewal token');
+        }
+    }
+
+    /**
+     * @When Pepito wants to reset his password with wrong email
+     */
+    public function pepitoWantsToResetHisPasswordWithWrongEmail()
+    {
+        $this->commandBus->handle(
+            new AskForNewPassword('wrongPepito@gmail.com')
+        );    }
+
+    /**
+     * @Then A renewal password token is not generated
+     */
+    public function aRenewalPasswordTokenIsNotGenerated()
+    {
+        $account = $this->accounts->getByUsername(new Username('Pepito'));
+
+        if ($account->isRenewalPasswordTokenGenerated()) {
+            throw new \Exception('The account have a renewal token');
         }
     }
 }
