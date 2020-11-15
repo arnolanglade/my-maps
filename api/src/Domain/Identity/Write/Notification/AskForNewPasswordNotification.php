@@ -27,8 +27,8 @@ final class AskForNewPasswordNotification implements Notification
         return (new TemplatedEmail())
             ->from('no-reply@my-maps.com')
             ->to(new Address((string) $this->recipient))
-            ->subject('identity.email.ashForNewPassword.subject')
-            ->htmlTemplate('emails/ashForNewPassword.html.twig')
+            ->subject('identity.email.askForNewPassword.subject')
+            ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
                 'url' => '????',
             ]);

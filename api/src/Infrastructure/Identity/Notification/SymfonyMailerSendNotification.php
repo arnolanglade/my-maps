@@ -8,14 +8,17 @@ use MyMaps\Domain\Identity\Write\Notification\Notification;
 use MyMaps\Domain\Identity\Write\Notification\SendNotification;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SymfonyMailerSendNotification implements SendNotification
 {
     private MailerInterface $mailer;
+    private TranslatorInterface $translator;
 
-    public function __construct(MailerInterface $mailer)
+    public function __construct(MailerInterface $mailer, TranslatorInterface $translator)
     {
         $this->mailer = $mailer;
+        $this->translator = $translator;
     }
 
     /**
@@ -24,7 +27,10 @@ class SymfonyMailerSendNotification implements SendNotification
     public function send(Notification $notification): void
     {
         try {
-            $this->mailer->send($notification->toEmail());
+            $email = $notification->toEmail();
+            // We need to translate the subject
+            $email->subject($this->translator->trans($email->getSubject()));
+            $this->mailer->send($email);
         } catch (TransportExceptionInterface $e) {
             throw new \RuntimeException("Cannot send email {$e->getMessage()}", 0, $e);
         }

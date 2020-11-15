@@ -36,8 +36,8 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
         $this->toEmail()->shouldBeLike((new TemplatedEmail())
             ->from('no-reply@my-maps.com')
             ->to(new Address('al@gmail.com'))
-            ->subject('identity.email.ashForNewPassword.subject')
-            ->htmlTemplate('emails/ashForNewPassword.html.twig')
+            ->subject('identity.email.askForNewPassword.subject')
+            ->htmlTemplate('emails/askForNewPassword.html.twig')
             ->context([
                 'url' => '????',
             ]));

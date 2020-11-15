@@ -10,6 +10,7 @@ services:
         exclude:
             - '../src/Domain/'
             - '../src/Libraries/'
+            - '../src/Infrastructure/Application/Fixture/'
 
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
