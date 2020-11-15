@@ -1,0 +1,5 @@
+identity.email.ashForNewPassword.subject: 'Reset you password'
+identity.email.ashForNewPassword.welcome: 'Hello'
+identity.email.ashForNewPassword.message: 'Everything is ready for you to setup a new password.'
+identity.email.ashForNewPassword.button: 'Reset my password'
+email.copyright: 'Copyright © 2020 Akeneo, All rights reserved.'

@@ -10,17 +10,24 @@ use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
+use MyMaps\Domain\Identity\Write\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\MessageBus;
 
 class ResetPasswordContext implements Context
 {
     private MessageBus $commandBus;
     private Accounts $accounts;
+    private SendNotification $sendNotification;
 
-    public function __construct(MessageBus $commandBus, Accounts $accounts)
-    {
+    public function __construct(
+        MessageBus $commandBus,
+        Accounts $accounts,
+        SendNotification $sendNotification
+    ) {
         $this->commandBus = $commandBus;
         $this->accounts = $accounts;
+        $this->sendNotification = $sendNotification;
     }
 
 
@@ -80,6 +87,16 @@ class ResetPasswordContext implements Context
 
         if ($account->isRenewalPasswordTokenGenerated()) {
             throw new \Exception('The account have a renewal token');
+        }
+    }
+
+    /**
+     * @Then A notification is sent to Pepito
+     */
+    public function aNotificationIsSentToPepito()
+    {
+        if (!$this->sendNotification->isSentTo(AskForNewPasswordNotification::class,'pepito@gmail.com')) {
+            throw new \Exception('The notification has not been sent');
         }
     }
 }

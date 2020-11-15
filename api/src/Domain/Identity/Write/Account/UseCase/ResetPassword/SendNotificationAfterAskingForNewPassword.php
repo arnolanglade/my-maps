@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
+
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordTokenGenerated;
+use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
+use MyMaps\Domain\Identity\Write\Notification\SendNotification;
+
+class SendNotificationAfterAskingForNewPassword
+{
+    private SendNotification $sendNotification;
+
+    public function __construct(SendNotification $sendNotification)
+    {
+        $this->sendNotification = $sendNotification;
+    }
+
+    public function __invoke(RenewalPasswordTokenGenerated $event): void
+    {
+        $this->sendNotification->send(new AskForNewPasswordNotification($event->email()));
+    }
+}
