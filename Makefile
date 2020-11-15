@@ -4,8 +4,7 @@ GROUP_ID?=1000
 .PHONY: app-dev
 app-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
-	$(MAKE) dependencies
-	$(MAKE) database
+	$(MAKE) dependencies db db-schema fixture
 
 .PHONY: build-prod
 build-prod:
@@ -72,11 +71,18 @@ web-tests: lint-web unit-web
 api/var:
 	mkdir -p api/var
 
-.PHONY: database
-database: api/vendor
+.PHONY: db
+db: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console doctrine:database:drop --force --no-interaction
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console doctrine:database:create --no-interaction
+
+.PHONY: db-schema
+db-schema: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
+
+.PHONY: fixture
+fixture: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console fixtures:load
 
 .PHONY: fix-cs-api
 fix-cs-api: api/vendor
