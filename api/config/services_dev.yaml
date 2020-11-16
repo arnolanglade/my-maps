@@ -1,0 +1,18 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    _instanceof:
+        MyMaps\Infrastructure\Application\Fixture\Fixture:
+            tags: ['data_fixtures']
+
+    ### Application
+    MyMaps\Infrastructure\Application\Fixture\Fixture\LoadAccounts: ~
+    MyMaps\Infrastructure\Application\Fixture\Command\LoadFixtures: ~
+
+    MyMaps\Infrastructure\Application\Fixture\Fixtures:
+        arguments:
+            - !tagged_iterator data_fixtures

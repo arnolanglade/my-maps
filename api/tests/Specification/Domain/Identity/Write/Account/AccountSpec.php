@@ -8,6 +8,7 @@ use MyMaps\Domain\Identity\Write\Account\AccountId;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use PhpSpec\ObjectBehavior;
 use Symfony\Component\Security\Core\User\User;
@@ -91,6 +92,8 @@ class AccountSpec extends ObjectBehavior
 
         $this->askForNewPassword()->shouldReturn(null);
         $this->isRenewalPasswordTokenGenerated()->shouldReturn(true);
+        $this->hasRecordedEvent(RenewalPasswordTokenGenerated::class)->shouldReturn(true);
+
     }
 
     function it checks if another account has the same state()

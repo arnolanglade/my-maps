@@ -10,7 +10,7 @@ services:
         exclude:
             - '../src/Domain/'
             - '../src/Libraries/'
-            - '../src/Libraries/'
+            - '../src/Infrastructure/Application/Fixture/'
 
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
@@ -25,6 +25,11 @@ services:
 
     ### Account
     MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
+
+    MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts:
+        arguments:
+            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
+
     MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
 
     MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccountHandler:
@@ -43,7 +48,14 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
+        tags: [ { name: messenger.message_handler, bus: event.bus } ]
+        autoconfigure: false
+
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
+
+    # Notification
+    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'

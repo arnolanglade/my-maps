@@ -88,6 +88,12 @@ final class Account
     public function askForNewPassword(): void
     {
         $this->renewalPasswordToken->generate();
+
+        $this->recordEvent(new RenewalPasswordTokenGenerated(
+            $this->accountId,
+            $this->username,
+            $this->email
+        ));
     }
 
     public function isRenewalPasswordTokenGenerated(): bool

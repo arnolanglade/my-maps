@@ -1,0 +1,5 @@
+identity.email.askForNewPassword.subject: 'Reset you password'
+identity.email.askForNewPassword.welcome: 'Hello'
+identity.email.askForNewPassword.message: 'Everything is ready for you to setup a new password.'
+identity.email.askForNewPassword.button: 'Reset my password'
+copyright: 'Copyright © My Maps, All rights reserved.'

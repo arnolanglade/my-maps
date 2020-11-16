@@ -26,4 +26,10 @@ class EmailSpec extends ObjectBehavior
     {
         $this->__toString()->shouldReturn('al@gmail.com');
     }
+
+    function it checks if an email equals another one()
+    {
+        $this->equals(new Email('al@gmail.com'))->shouldReturn(true);
+        $this->equals(new Email('other-al@gmail.com'))->shouldReturn(false);
+    }
 }

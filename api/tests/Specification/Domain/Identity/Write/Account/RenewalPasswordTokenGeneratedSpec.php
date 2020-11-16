@@ -1,0 +1,26 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Identity\Write\Account;
+
+use MyMaps\Domain\Identity\Write\Account\AccountId;
+use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordTokenGenerated;
+use MyMaps\Domain\Identity\Write\Account\Username;
+use PhpSpec\ObjectBehavior;
+
+class RenewalPasswordTokenGeneratedSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(
+            new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
+            new Username('arn0'),
+            new Email('al@gmail.com'),
+        );
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(RenewalPasswordTokenGenerated::class);
+    }
+}

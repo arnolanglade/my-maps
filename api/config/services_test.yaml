@@ -54,3 +54,6 @@ services:
     MyMaps\Tests\UseCase\Identity\LoginContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+
+    # Notification
+    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'

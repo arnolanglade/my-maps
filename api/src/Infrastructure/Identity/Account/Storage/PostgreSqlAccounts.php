@@ -11,14 +11,17 @@ use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Libraries\MessageBus\MessageBus;
 
 class PostgreSqlAccounts implements Accounts
 {
     private Connection $connection;
+    private MessageBus $eventBus;
 
-    public function __construct(Connection $connection)
+    public function __construct(Connection $connection, MessageBus $eventBus)
     {
         $this->connection = $connection;
+        $this->eventBus = $eventBus;
     }
 
     public function getByEmail(Email $email): Account
@@ -63,6 +66,10 @@ class PostgreSqlAccounts implements Accounts
                 'INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken") VALUES (:accountId, :username, :email, :password, :renewalPasswordToken)',
                 $account->toState('accountId', 'username', 'email', 'password', 'renewalPasswordToken')
             );
+        }
+
+        foreach ($account->recordedMessages() as $event) {
+            $this->eventBus->handle($event);
         }
     }
 

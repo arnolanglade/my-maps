@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Infrastructure\Application\Fixture\Fixture;
+
+use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Infrastructure\Application\Fixture\Fixture;
+use MyMaps\Libraries\MessageBus\CommandBus;
+
+final class LoadAccounts implements Fixture
+{
+    private CommandBus $commandBus;
+
+    public function __construct(CommandBus $commandBus)
+    {
+        $this->commandBus = $commandBus;
+    }
+
+    public function load(): void
+    {
+        $this->commandBus->handle(new CreateAnAccount(
+            'baee36e9-e06e-4eb2-80a4-67b6db80d36d',
+            'arn0',
+            'arnaud.langlade@gmail.com',
+            'Password1',
+            'Password1'
+        ));
+    }
+}
