@@ -5,16 +5,18 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Identity\Write\Notification;
 
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\Username;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
-use Symfony\Component\Mime\Address;
 
 final class AskForNewPasswordNotification implements Notification
 {
     private Email $recipient;
+    private Username $username;
 
-    public function __construct(Email $recipient)
+    public function __construct(Email $recipient, Username $username)
     {
         $this->recipient = $recipient;
+        $this->username = $username;
     }
 
     public function isSentTo(string $recipient): bool
@@ -25,12 +27,13 @@ final class AskForNewPasswordNotification implements Notification
     public function toEmail(): TemplatedEmail
     {
         return (new TemplatedEmail())
-            ->from('no-reply@my-maps.com')
-            ->to(new Address((string) $this->recipient))
+            ->from('arnaud.langlade@orange.fr')
+            ->to((string) $this->recipient)
             ->subject('identity.email.askForNewPassword.subject')
             ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
-                'url' => '????',
+                'changePasswordUrl' => 'change_password',
+                'username' => (string) $this->username,
             ]);
     }
 }

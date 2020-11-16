@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Identity\Write\Notification;
 
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Write\Notification\Notification;
 use PhpSpec\ObjectBehavior;
@@ -13,7 +14,7 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new Email('al@gmail.com'));
+        $this->beConstructedWith(new Email('al@gmail.com'), new Username('arn0'));
     }
 
     function it is initializable()
@@ -34,12 +35,13 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
     function it turns a notification into email()
     {
         $this->toEmail()->shouldBeLike((new TemplatedEmail())
-            ->from('no-reply@my-maps.com')
-            ->to(new Address('al@gmail.com'))
+            ->from('arnaud.langlade@orange.fr')
+            ->to('al@gmail.com')
             ->subject('identity.email.askForNewPassword.subject')
-            ->htmlTemplate('emails/askForNewPassword.html.twig')
+            ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
-                'url' => '????',
+                'changePasswordUrl' => 'change_password',
+                'username' => 'arn0',
             ]));
     }
 }

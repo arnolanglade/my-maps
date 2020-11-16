@@ -4,7 +4,7 @@ GROUP_ID?=1000
 .PHONY: app-dev
 app-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
-	$(MAKE) dependencies db db-schema fixture
+	$(MAKE) dependencies db db-schema fixtures
 
 .PHONY: build-prod
 build-prod:
@@ -80,8 +80,8 @@ db: api/vendor
 db-schema: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
-.PHONY: fixture
-fixture: api/vendor
+.PHONY: fixtures
+fixtures: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console fixtures:load
 
 .PHONY: fix-cs-api

@@ -28,8 +28,10 @@ class SymfonyMailerSendNotification implements SendNotification
     {
         try {
             $email = $notification->toEmail();
-            // We need to translate the subject
-            $email->subject($this->translator->trans($email->getSubject()));
+            if (null !== $subject = $email->getSubject()) {
+                // We need to translate the subject
+                $email->subject($this->translator->trans($subject));
+            }
             $this->mailer->send($email);
         } catch (TransportExceptionInterface $e) {
             throw new \RuntimeException("Cannot send email {$e->getMessage()}", 0, $e);

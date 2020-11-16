@@ -11,6 +11,7 @@ services:
 
     ### Application
     MyMaps\Infrastructure\Application\Fixture\Fixture\LoadAccounts: ~
+    MyMaps\Infrastructure\Application\Fixture\Command\LoadFixtures: ~
 
     MyMaps\Infrastructure\Application\Fixture\Fixtures:
         arguments:

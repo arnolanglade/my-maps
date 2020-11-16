@@ -12,6 +12,13 @@ ask_for_new_password:
         _format: json
     methods: POST
 
+change_password:
+    path: /accounts/change-password
+    defaults:
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ChangePassword
+        _format: json
+    methods: POST
+
 login:
     path: /login
     defaults:
