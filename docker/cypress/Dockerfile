@@ -1,4 +1,4 @@
-FROM cypress/included:5.4.0
+FROM cypress/included:5.6.0
 
 RUN apt-get update && \
     apt-get --yes install apt-transport-https \
