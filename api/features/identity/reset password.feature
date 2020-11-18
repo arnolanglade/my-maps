@@ -27,5 +27,5 @@ Feature: Reset password
 
   Scenario: Pepito cannot changes his password if his account do not have any renewal password token
     Given Pepito has an account without any renewal password token
-    When Pepito changes his password
+    When Pepito try to change his password
     Then Pepito gets the error "You cannot change your password, please ask for password renewal"

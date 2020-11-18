@@ -91,8 +91,15 @@ class ResetPasswordContext implements Context
      */
     public function pepitoChangesHisPassword()
     {
-        $this->validator->validateMessage(new ChangePassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
         $this->commandBus->handle(new ChangePassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+    }
+
+    /**
+     * @When Pepito try to change his password
+     */
+    public function pepitoTryToChangesHisPassword()
+    {
+        $this->validator->validateMessage(new ChangePassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
