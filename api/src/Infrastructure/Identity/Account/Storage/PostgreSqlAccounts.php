@@ -9,6 +9,7 @@ use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Identity\Write\Account\Account;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
@@ -39,11 +40,11 @@ class PostgreSqlAccounts implements Accounts
         return Account::fromState($account);
     }
 
-    public function getByToken(string $token): Account
+    public function getByToken(RenewalPasswordToken $token): Account
     {
         $statement = $this->executeQuery(
             'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
-            ['renewalPasswordToken' => $token]
+            ['renewalPasswordToken' => (string) $token]
         );
 
         if (false === $account = $statement->fetchAssociative()) {

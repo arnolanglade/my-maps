@@ -7,6 +7,7 @@ namespace MyMaps\Tests\UseCase\Identity;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
@@ -108,7 +109,7 @@ class ResetPasswordContext implements Context
      */
     public function aRenewalPasswordTokenIsGenerated()
     {
-        $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
+        $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
@@ -127,7 +128,7 @@ class ResetPasswordContext implements Context
     public function aRenewalPasswordTokenIsNotGenerated()
     {
         try {
-            $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
+            $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
 
             throw new \Exception();
         } catch (UnknownAccount $exception) {
@@ -150,7 +151,7 @@ class ResetPasswordContext implements Context
     public function pepitosAccountHasNotMoreARenewalPasswordToken()
     {
         try {
-            $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
+            $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
 
             throw new \Exception();
         } catch (UnknownAccount $exception) {

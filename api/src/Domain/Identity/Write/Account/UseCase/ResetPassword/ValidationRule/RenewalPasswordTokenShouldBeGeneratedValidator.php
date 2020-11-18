@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ValidationRule;
 
 use MyMaps\Domain\Identity\Write\Account\Accounts;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -29,7 +30,7 @@ final class RenewalPasswordTokenShouldBeGeneratedValidator extends ConstraintVal
         }
 
         try {
-            $this->accounts->getByToken($token);
+            $this->accounts->getByToken(new RenewalPasswordToken($token));
         } catch (UnknownAccount $exception) {
             $this->context->buildViolation('account.renewalTokenPasswordShouldBeGenerated')
                 ->addViolation();

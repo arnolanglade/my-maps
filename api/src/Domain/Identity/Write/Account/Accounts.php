@@ -22,7 +22,7 @@ interface Accounts
      * @throws \LogicException
      * @throws UnknownAccount
      */
-    public function getByToken(string $token): Account;
+    public function getByToken(RenewalPasswordToken $token): Account;
 
     /**
      * @throws \LogicException
