@@ -9,7 +9,7 @@ class RenewalPasswordTokenSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('4b3403665fea6');
+        $this->beConstructedWith('c3f2783b-607b-4a21-aed3-c92104ea0b83');
     }
 
     function it is initializable()
@@ -17,23 +17,8 @@ class RenewalPasswordTokenSpec extends ObjectBehavior
         $this->shouldHaveType(RenewalPasswordToken::class);
     }
 
-    function it initializes the token()
-    {
-        $this::initialize()->shouldBeLike(new RenewalPasswordToken(''));
-    }
-
-    function it generates a token()
-    {
-        $this->generate()->shouldReturn(null);
-    }
-
-    function it checks if the token is generated()
-    {
-        $this->isGenerated()->shouldReturn(true);
-    }
-
     function it turns itself into a string()
     {
-        $this->__toString()->shouldReturn('4b3403665fea6');
+        $this->__toString()->shouldReturn('c3f2783b-607b-4a21-aed3-c92104ea0b83');
     }
 }

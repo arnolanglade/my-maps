@@ -16,14 +16,14 @@ final class Account
     private Username $username;
     private Email $email;
     private Password $password;
-    private RenewalPasswordToken $renewalPasswordToken;
+    private ?RenewalPasswordToken $renewalPasswordToken = null;
 
     public function __construct(
         AccountId $accountId,
         Username $username,
         Email $email,
         Password $password,
-        RenewalPasswordToken $renewalPasswordToken
+        ?RenewalPasswordToken $renewalPasswordToken = null
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
@@ -45,13 +45,12 @@ final class Account
             new AccountId($accountId),
             new Username($username),
             new Email($email),
-            Password::fromString($password),
-            RenewalPasswordToken::initialize()
+            Password::fromString($password)
         );
     }
 
     /**
-     * @param array<string, string> $state
+     * @param array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null} $state
      */
     public static function fromState(array $state): self
     {
@@ -72,7 +71,7 @@ final class Account
             new Username($state['username']),
             new Email($state['email']),
             new Password($state['password']),
-            new RenewalPasswordToken($state['renewalPasswordToken'])
+            null === $state['renewalPasswordToken'] ? null : new RenewalPasswordToken($state['renewalPasswordToken'])
         );
 
         $account->eraseRecordedEvents();
@@ -85,9 +84,9 @@ final class Account
         return $this->username;
     }
 
-    public function askForNewPassword(): void
+    public function askForNewPassword(RenewalPasswordToken $renewalPasswordToken): void
     {
-        $this->renewalPasswordToken->generate();
+        $this->renewalPasswordToken = $renewalPasswordToken;
 
         $this->recordEvent(new RenewalPasswordTokenGenerated(
             $this->accountId,
@@ -98,11 +97,19 @@ final class Account
 
     public function isRenewalPasswordTokenGenerated(): bool
     {
-        return $this->renewalPasswordToken->isGenerated();
+        return null !== $this->renewalPasswordToken;
+    }
+
+    public function changePassword(string $password): void
+    {
+        $this->renewalPasswordToken = null;
+        $this->password = Password::fromString($password);
+
+        $this->recordEvent(new PasswordChanged());
     }
 
     /**
-     * @return array<string, string>
+     * @return array<string, string|null>
      */
     public function toState(string ...$allowedKeys): array
     {
@@ -111,7 +118,7 @@ final class Account
             'username' => (string) $this->username,
             'email' => (string) $this->email,
             'password' => (string) $this->password,
-            'renewalPasswordToken' => (string) $this->renewalPasswordToken,
+            'renewalPasswordToken' => null === $this->renewalPasswordToken ? null : (string) $this->renewalPasswordToken,
         ];
 
         if ([] === $allowedKeys) {

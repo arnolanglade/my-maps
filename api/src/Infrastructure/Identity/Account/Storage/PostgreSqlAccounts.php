@@ -35,6 +35,22 @@ class PostgreSqlAccounts implements Accounts
             throw UnknownAccount::withEmail($email);
         }
 
+        /* @phpstan-ignore-next-line */
+        return Account::fromState($account);
+    }
+
+    public function getByToken(string $token): Account
+    {
+        $statement = $this->executeQuery(
+            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
+            ['renewalPasswordToken' => $token]
+        );
+
+        if (false === $account = $statement->fetchAssociative()) {
+            throw new UnknownAccount('');
+        }
+
+        /* @phpstan-ignore-next-line */
         return Account::fromState($account);
     }
 
@@ -49,6 +65,7 @@ class PostgreSqlAccounts implements Accounts
             throw UnknownAccount::withId($username);
         }
 
+        /* @phpstan-ignore-next-line */
         return Account::fromState($account);
     }
 
@@ -74,7 +91,7 @@ class PostgreSqlAccounts implements Accounts
     }
 
     /**
-     * @param array<string, string> $data
+     * @param array<string, string|null> $data
      */
     private function executeQuery(string $sql, array $data): Result
     {

@@ -48,6 +48,10 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ChangePasswordHandler:
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+        autoconfigure: false
+
     MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false

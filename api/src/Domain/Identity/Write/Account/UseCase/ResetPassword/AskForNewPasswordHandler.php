@@ -6,6 +6,7 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 
 final class AskForNewPasswordHandler
@@ -21,7 +22,7 @@ final class AskForNewPasswordHandler
     {
         try {
             $account = $this->accounts->getByEmail(new Email($command->email()));
-            $account->askForNewPassword();
+            $account->askForNewPassword(new RenewalPasswordToken($command->renewalPasswordToken()));
             $this->accounts->add($account);
         } catch (UnknownAccount $e) {
         }
