@@ -12,10 +12,10 @@ ask_for_new_password:
         _format: json
     methods: POST
 
-change_password:
-    path: /accounts/change-password
+reset_password:
+    path: /accounts/reset-password/{token}
     defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ChangePassword
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword
         _format: json
     methods: POST
 

@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 
-final class ResetPasswordHandler
+final class ResetMyPasswordHandler
 {
     private Accounts $accounts;
 
@@ -16,7 +16,7 @@ final class ResetPasswordHandler
         $this->accounts = $accounts;
     }
 
-    public function __invoke(ResetPassword $command): void
+    public function __invoke(ResetMyPassword $command): void
     {
         $account = $this->accounts->getByToken(new RenewalPasswordToken($command->token()));
         $account->resetPassword($command->password());

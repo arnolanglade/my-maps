@@ -12,7 +12,7 @@ final class AskForNewPassword
     private string $email;
     public string $renewalPasswordToken;
 
-    public function __construct(string $email, string $renewalPasswordToken)
+    public function __construct(string $email, string $renewalPasswordToken = '')
     {
         $this->email = $email;
         $this->renewalPasswordToken = $renewalPasswordToken;

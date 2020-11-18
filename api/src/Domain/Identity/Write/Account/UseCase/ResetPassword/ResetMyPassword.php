@@ -7,10 +7,10 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * @Assert\GroupSequence({"ResetPassword", "Business"})
+ * @Assert\GroupSequence({"ResetMyPassword", "Business"})
  * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
  */
-final class ResetPassword
+final class ResetMyPassword
 {
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     private string $password;

@@ -91,7 +91,8 @@ final class Account
         $this->recordEvent(new RenewalPasswordTokenGenerated(
             $this->accountId,
             $this->username,
-            $this->email
+            $this->email,
+            $this->renewalPasswordToken
         ));
     }
 

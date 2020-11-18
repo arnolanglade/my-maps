@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Identity\Write\Notification;
 
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
@@ -12,11 +13,13 @@ final class AskForNewPasswordNotification implements Notification
 {
     private Email $recipient;
     private Username $username;
+    private RenewalPasswordToken $renewalPasswordToken;
 
-    public function __construct(Email $recipient, Username $username)
+    public function __construct(Email $recipient, Username $username, RenewalPasswordToken $renewalPasswordToken)
     {
         $this->recipient = $recipient;
         $this->username = $username;
+        $this->renewalPasswordToken = $renewalPasswordToken;
     }
 
     public function isSentTo(string $recipient): bool
@@ -32,7 +35,8 @@ final class AskForNewPasswordNotification implements Notification
             ->subject('identity.email.askForNewPassword.subject')
             ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
-                'changePasswordUrl' => 'change_password',
+                'token' => (string) $this->renewalPasswordToken,
+                'changePasswordUrl' => 'reset_password',
                 'username' => (string) $this->username,
             ]);
     }

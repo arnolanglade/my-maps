@@ -49,7 +49,7 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetPasswordHandler:
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
@@ -58,6 +58,11 @@ services:
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        tags: ['controller.service_arguments']
+
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
