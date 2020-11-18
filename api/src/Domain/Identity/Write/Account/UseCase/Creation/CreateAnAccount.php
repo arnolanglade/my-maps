@@ -18,7 +18,7 @@ final class CreateAnAccount
      * @MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUnique(groups={"Business"})
      */
     private string $username;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     private string $email;
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     private string $password;

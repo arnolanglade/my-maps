@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
 final class AskForNewPassword
 {
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     private string $email;
     public string $renewalPasswordToken;
 

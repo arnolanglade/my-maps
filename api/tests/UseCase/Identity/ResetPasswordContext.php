@@ -172,4 +172,32 @@ class ResetPasswordContext implements Context
             []
         );
     }
+
+    /**
+     * @When Pepito wants to ask for a new password with a invalid email
+     */
+    public function pepitoWantsToAskForANewPasswordWithAInvalidEmail()
+    {
+        $this->validator->validateMessage(
+            new AskForNewPassword('pepitogmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
+        );
+    }
+
+    /**        $this->commandBus->handle(
+            new AskForNewPassword('pepito@gmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
+        );
+     * @When Pepito wants to reset his password with an account with a invalid password
+     */
+    public function pepitoWantsToResetHisPasswordWithAnAccountWithAInvalidPassword()
+    {
+        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+    }
+
+    /**
+     * @When Pepito wants to reset his password with two different passwords
+     */
+    public function pepitoWantsToResetHisPasswordWithTwoDifferentPasswords()
+    {
+        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+    }
 }
