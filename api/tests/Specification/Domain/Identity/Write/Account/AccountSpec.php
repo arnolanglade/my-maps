@@ -22,8 +22,7 @@ class AccountSpec extends ObjectBehavior
             new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
             new Username('arn0'),
             new Email('al@gmail.com'),
-            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu'),
-            new RenewalPasswordToken('bfe583d7-9e2e-44d3-be2d-ed70f8c91d61')
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
         );
 
         $this->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -63,14 +62,18 @@ class AccountSpec extends ObjectBehavior
         ]]);
     }
 
-    function it changes password()
+    function it changes password if renewal password token is generated()
     {
         $this->askForNewPassword(new RenewalPasswordToken('c011063b-f183-4977-9d0f-e1bcd255d018'));
 
         $this->changePassword('newPassword1')->shouldReturn(null);
 
         $this->hasRecordedEvent(PasswordChanged::class)->shouldReturn(true);
-        $this->isRenewalPasswordTokenGenerated()->shouldReturn(false);
+    }
+
+    function it raise an error when the password is changed with renewal password token()
+    {
+        $this->shouldThrow(\Exception::class)->during('changePassword', ['newPassword1']);
     }
 
     function it has an username()
@@ -85,7 +88,7 @@ class AccountSpec extends ObjectBehavior
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-            'renewalPasswordToken' => 'bfe583d7-9e2e-44d3-be2d-ed70f8c91d61',
+            'renewalPasswordToken' => null,
         ]);
     }
 
@@ -100,7 +103,6 @@ class AccountSpec extends ObjectBehavior
     function it generates a renewal token if a user asks for a new password()
     {
         $this->askForNewPassword(new RenewalPasswordToken('74591f44-cff4-4539-99db-d4af02c30896'))->shouldReturn(null);
-        $this->isRenewalPasswordTokenGenerated()->shouldReturn(true);
         $this->hasRecordedEvent(RenewalPasswordTokenGenerated::class)->shouldReturn(true);
 
     }

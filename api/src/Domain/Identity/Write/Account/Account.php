@@ -95,13 +95,15 @@ final class Account
         ));
     }
 
-    public function isRenewalPasswordTokenGenerated(): bool
-    {
-        return null !== $this->renewalPasswordToken;
-    }
-
+    /**
+     * @throws \Exception
+     */
     public function changePassword(string $password): void
     {
+        if (null === $this->renewalPasswordToken) {
+            throw new \Exception('You need a renewal password token to reset your password');
+        }
+
         $this->renewalPasswordToken = null;
         $this->password = Password::fromString($password);
 

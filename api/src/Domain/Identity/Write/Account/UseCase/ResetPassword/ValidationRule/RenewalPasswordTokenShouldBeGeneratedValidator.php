@@ -6,7 +6,6 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ValidationR
 
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Write\Account\Username;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;

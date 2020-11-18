@@ -7,6 +7,7 @@ namespace MyMaps\Tests\UseCase\Identity;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
+use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ChangePassword;
@@ -107,11 +108,7 @@ class ResetPasswordContext implements Context
      */
     public function aRenewalPasswordTokenIsGenerated()
     {
-        $account = $this->accounts->getByUsername(new Username('Pepito'));
-
-        if (!$account->isRenewalPasswordTokenGenerated()) {
-            throw new \Exception('The account does not have a renewal token');
-        }
+        $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
     }
 
     /**
@@ -129,10 +126,11 @@ class ResetPasswordContext implements Context
      */
     public function aRenewalPasswordTokenIsNotGenerated()
     {
-        $account = $this->accounts->getByUsername(new Username('Pepito'));
+        try {
+            $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
 
-        if ($account->isRenewalPasswordTokenGenerated()) {
-            throw new \Exception('The account have a renewal token');
+            throw new \Exception();
+        } catch (UnknownAccount $exception) {
         }
     }
 
@@ -151,9 +149,11 @@ class ResetPasswordContext implements Context
      */
     public function pepitosAccountHasNotMoreARenewalPasswordToken()
     {
-        $account = $this->accounts->getByUsername(new Username('Pepito'));
-        if ($account->isRenewalPasswordTokenGenerated()) {
-            throw new \Exception('The account still have a renewal password account');
+        try {
+            $this->accounts->getByToken('c3f2783b-607b-4a21-aed3-c92104ea0b83');
+
+            throw new \Exception();
+        } catch (UnknownAccount $exception) {
         }
     }
 
