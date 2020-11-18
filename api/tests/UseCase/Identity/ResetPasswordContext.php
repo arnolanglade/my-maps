@@ -12,10 +12,8 @@ use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetPassword;
-use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Write\Notification\SendNotification;
-use MyMaps\Infrastructure\Application\Exception\InvalidFormException;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\MessageValidationContext;
@@ -93,7 +91,7 @@ class ResetPasswordContext implements Context
      */
     public function pepitoChangesHisPassword()
     {
-        $this->commandBus->handle(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->commandBus->handle(new ResetPassword('newPassword1', 'newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
@@ -101,7 +99,7 @@ class ResetPasswordContext implements Context
      */
     public function pepitoTryToChangesHisPassword()
     {
-        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->validator->validateMessage(new ResetPassword('newPassword1', 'newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
@@ -183,14 +181,12 @@ class ResetPasswordContext implements Context
         );
     }
 
-    /**        $this->commandBus->handle(
-            new AskForNewPassword('pepito@gmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
-        );
+    /**
      * @When Pepito wants to reset his password with an account with a invalid password
      */
     public function pepitoWantsToResetHisPasswordWithAnAccountWithAInvalidPassword()
     {
-        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->validator->validateMessage(new ResetPassword('newpassword1', 'newpassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
@@ -198,6 +194,6 @@ class ResetPasswordContext implements Context
      */
     public function pepitoWantsToResetHisPasswordWithTwoDifferentPasswords()
     {
-        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->validator->validateMessage(new ResetPassword('newPassword1', 'notheNewPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 }

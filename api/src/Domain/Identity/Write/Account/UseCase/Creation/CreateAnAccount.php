@@ -8,7 +8,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"CreateAnAccount", "Business"})
- * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
+ * @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
  */
 final class CreateAnAccount
 {
@@ -20,7 +20,7 @@ final class CreateAnAccount
     private string $username;
     /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     private string $email;
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Identity\Write\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     private string $password;
     private string $secondPassword;
 
