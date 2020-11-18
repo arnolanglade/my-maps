@@ -10,7 +10,7 @@ use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
-use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ChangePassword;
+use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetPassword;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Write\Notification\SendNotification;
@@ -88,19 +88,19 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @When Pepito changes his password
+     * @When Pepito resets his password
      */
     public function pepitoChangesHisPassword()
     {
-        $this->commandBus->handle(new ChangePassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->commandBus->handle(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
-     * @When Pepito try to change his password
+     * @When Pepito try to reset his password
      */
     public function pepitoTryToChangesHisPassword()
     {
-        $this->validator->validateMessage(new ChangePassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->validator->validateMessage(new ResetPassword('newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**

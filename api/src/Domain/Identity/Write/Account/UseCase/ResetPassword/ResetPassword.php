@@ -7,9 +7,9 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * @Assert\GroupSequence({"ChangePassword", "Business"})
+ * @Assert\GroupSequence({"ResetPassword", "Business"})
  */
-final class ChangePassword
+final class ResetPassword
 {
     private string $password;
     /**

@@ -49,7 +49,7 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ChangePasswordHandler:
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 

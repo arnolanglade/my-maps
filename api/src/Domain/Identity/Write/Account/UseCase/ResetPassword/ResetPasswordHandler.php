@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword;
 
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 
-final class ChangePasswordHandler
+final class ResetPasswordHandler
 {
     private Accounts $accounts;
 
@@ -15,10 +15,10 @@ final class ChangePasswordHandler
         $this->accounts = $accounts;
     }
 
-    public function __invoke(ChangePassword $command): void
+    public function __invoke(ResetPassword $command): void
     {
         $account = $this->accounts->getByToken($command->token());
-        $account->changePassword($command->password());
+        $account->resetPassword($command->password());
         $this->accounts->add($account);
     }
 }

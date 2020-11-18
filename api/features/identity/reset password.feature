@@ -19,13 +19,13 @@ Feature: Reset password
 
 #Rule: Pepito can only reset his password if his account has a password renewal token
 
-  Scenario: Pepito changes his password after asking for a new password
+  Scenario: Pepito resets his password after asking for a new password
     Given Pepito has an account with renewal password token
-    When Pepito changes his password
+    When Pepito resets his password
     Then Pepito's account has not more a renewal password token
     Then Pepito can log in with his new password
 
-  Scenario: Pepito cannot changes his password if his account do not have any renewal password token
+  Scenario: Pepito cannot reset his password if his account do not have any renewal password token
     Given Pepito has an account without any renewal password token
-    When Pepito try to change his password
-    Then Pepito gets the error "You cannot change your password, please ask for password renewal"
+    When Pepito try to reset his password
+    Then Pepito gets the error "You cannot reset your password, please ask for password renewal"

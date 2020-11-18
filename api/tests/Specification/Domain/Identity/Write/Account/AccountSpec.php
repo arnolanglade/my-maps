@@ -62,18 +62,18 @@ class AccountSpec extends ObjectBehavior
         ]]);
     }
 
-    function it changes password if renewal password token is generated()
+    function it resets password if renewal password token is generated()
     {
         $this->askForNewPassword(new RenewalPasswordToken('c011063b-f183-4977-9d0f-e1bcd255d018'));
 
-        $this->changePassword('newPassword1')->shouldReturn(null);
+        $this->resetPassword('newPassword1')->shouldReturn(null);
 
         $this->hasRecordedEvent(PasswordChanged::class)->shouldReturn(true);
     }
 
-    function it raise an error when the password is changed with renewal password token()
+    function it raise an error when the password is reset with renewal password token()
     {
-        $this->shouldThrow(\Exception::class)->during('changePassword', ['newPassword1']);
+        $this->shouldThrow(\Exception::class)->during('resetPassword', ['newPassword1']);
     }
 
     function it has an username()

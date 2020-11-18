@@ -98,7 +98,7 @@ final class Account
     /**
      * @throws \Exception
      */
-    public function changePassword(string $password): void
+    public function resetPassword(string $password): void
     {
         if (null === $this->renewalPasswordToken) {
             throw new \Exception('You need a renewal password token to reset your password');
