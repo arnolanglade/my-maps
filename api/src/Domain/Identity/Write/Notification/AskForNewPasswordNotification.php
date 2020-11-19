@@ -36,7 +36,7 @@ final class AskForNewPasswordNotification implements Notification
             ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
                 'token' => (string) $this->renewalPasswordToken,
-                'changePasswordUrl' => 'reset_password',
+                'resetPasswordUrl' => 'reset_password',
                 'username' => (string) $this->username,
             ]);
     }

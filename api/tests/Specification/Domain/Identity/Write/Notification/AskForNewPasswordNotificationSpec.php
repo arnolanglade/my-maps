@@ -46,7 +46,7 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
             ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
                 'token' => '6b3918ae-2f15-4310-a6cb-99a0bcc63f85',
-                'changePasswordUrl' => 'reset_password',
+                'resetPasswordUrl' => 'reset_password',
                 'username' => 'arn0',
             ]));
     }
