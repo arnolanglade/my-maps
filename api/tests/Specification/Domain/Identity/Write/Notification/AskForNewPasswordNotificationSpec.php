@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Identity\Write\Notification;
 
 use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Write\Notification\Notification;
@@ -14,7 +15,11 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new Email('al@gmail.com'), new Username('arn0'));
+        $this->beConstructedWith(
+            new Email('al@gmail.com'),
+            new Username('arn0'),
+            new RenewalPasswordToken('6b3918ae-2f15-4310-a6cb-99a0bcc63f85'),
+        );
     }
 
     function it is initializable()
@@ -40,7 +45,8 @@ class AskForNewPasswordNotificationSpec extends ObjectBehavior
             ->subject('identity.email.askForNewPassword.subject')
             ->htmlTemplate('askForNewPassword.html.twig')
             ->context([
-                'changePasswordUrl' => 'change_password',
+                'token' => '6b3918ae-2f15-4310-a6cb-99a0bcc63f85',
+                'resetPasswordUrl' => 'reset_password',
                 'username' => 'arn0',
             ]));
     }

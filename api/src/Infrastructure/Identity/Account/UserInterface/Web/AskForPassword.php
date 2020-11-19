@@ -6,6 +6,7 @@ namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
 use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Libraries\MessageBus\MessageBus;
+use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +27,7 @@ final class AskForPassword
     {
         /** @var AskForNewPassword $command */
         $command = $this->serializer->deserialize($request->getContent(), AskForNewPassword::class, 'json');
+        $command->renewalPasswordToken = Uuid::uuid4()->toString();
 
         $this->commandBus->handle($command);
 

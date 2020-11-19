@@ -19,6 +19,6 @@ class SendNotificationAfterAskingForNewPassword
 
     public function __invoke(RenewalPasswordTokenGenerated $event): void
     {
-        $this->sendNotification->send(new AskForNewPasswordNotification($event->email(), $event->username()));
+        $this->sendNotification->send(new AskForNewPasswordNotification($event->email(), $event->username(), $event->renewalPasswordToken()));
     }
 }

@@ -7,6 +7,7 @@ use MyMaps\Domain\Identity\Write\Account\AccountCreated;
 use MyMaps\Domain\Identity\Write\Account\AccountId;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
+use MyMaps\Domain\Identity\Write\Account\PasswordReset;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Write\Account\Username;
@@ -21,8 +22,7 @@ class AccountSpec extends ObjectBehavior
             new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
             new Username('arn0'),
             new Email('al@gmail.com'),
-            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu'),
-            RenewalPasswordToken::initialize()
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
         );
 
         $this->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -62,6 +62,20 @@ class AccountSpec extends ObjectBehavior
         ]]);
     }
 
+    function it resets password if renewal password token is generated()
+    {
+        $this->askForNewPassword(new RenewalPasswordToken('c011063b-f183-4977-9d0f-e1bcd255d018'));
+
+        $this->resetPassword('newPassword1')->shouldReturn(null);
+
+        $this->hasRecordedEvent(PasswordReset::class)->shouldReturn(true);
+    }
+
+    function it raise an error when the password is reset with renewal password token()
+    {
+        $this->shouldThrow(\Exception::class)->during('resetPassword', ['newPassword1']);
+    }
+
     function it has an username()
     {
         $this->username()->shouldBeLike(new Username('arn0'));
@@ -74,7 +88,7 @@ class AccountSpec extends ObjectBehavior
             'username' => 'arn0',
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-            'renewalPasswordToken' => '',
+            'renewalPasswordToken' => null,
         ]);
     }
 
@@ -88,10 +102,7 @@ class AccountSpec extends ObjectBehavior
 
     function it generates a renewal token if a user asks for a new password()
     {
-        $this->isRenewalPasswordTokenGenerated()->shouldReturn(false);
-
-        $this->askForNewPassword()->shouldReturn(null);
-        $this->isRenewalPasswordTokenGenerated()->shouldReturn(true);
+        $this->askForNewPassword(new RenewalPasswordToken('74591f44-cff4-4539-99db-d4af02c30896'))->shouldReturn(null);
         $this->hasRecordedEvent(RenewalPasswordTokenGenerated::class)->shouldReturn(true);
 
     }

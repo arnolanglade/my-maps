@@ -20,6 +20,12 @@ interface Accounts
 
     /**
      * @throws \LogicException
+     * @throws UnknownAccount
+     */
+    public function getByToken(RenewalPasswordToken $token): Account;
+
+    /**
+     * @throws \LogicException
      */
     public function add(Account $account): void;
 }

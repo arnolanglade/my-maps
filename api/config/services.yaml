@@ -31,6 +31,7 @@ services:
             $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
     MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
 
     MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
@@ -48,11 +49,20 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
+    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+        autoconfigure: false
+
     MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        tags: ['controller.service_arguments']
+
+    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']

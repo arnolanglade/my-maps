@@ -13,21 +13,6 @@ final class RenewalPasswordToken
         $this->token = $token;
     }
 
-    public static function initialize(): self
-    {
-        return new self('');
-    }
-
-    public function generate(): void
-    {
-        $this->token = \uniqid();
-    }
-
-    public function isGenerated(): bool
-    {
-        return '' !== $this->token;
-    }
-
     public function __toString(): string
     {
         return $this->token;

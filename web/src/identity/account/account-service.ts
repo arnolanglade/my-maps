@@ -26,8 +26,12 @@ export const createNewAccount = async (username: string, password: string, secon
     });
 }
 
-export const resetPassword = (password: string) => {
-
+export const resetPassword = async (password: string, secondPassword: string, token: string) => {
+    await httpClient.post(`/accounts/reset-password`, {
+        password,
+        secondPassword,
+        token,
+    });
 }
 
 export const askForResetPassword = async (email: string) => {
@@ -36,6 +40,3 @@ export const askForResetPassword = async (email: string) => {
     });
 }
 
-export const isRenewalPasswordRequestValid = (token: string): boolean => {
-    return true;
-}

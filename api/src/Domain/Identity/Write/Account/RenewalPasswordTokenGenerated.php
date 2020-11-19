@@ -9,15 +9,18 @@ final class RenewalPasswordTokenGenerated
     private AccountId $accountId;
     private Username $username;
     private Email $email;
+    private RenewalPasswordToken $renewalPasswordToken;
 
     public function __construct(
         AccountId $accountId,
         Username $username,
-        Email $email
+        Email $email,
+        RenewalPasswordToken $renewalPasswordToken
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
         $this->email = $email;
+        $this->renewalPasswordToken = $renewalPasswordToken;
     }
 
     public function accountId(): AccountId
@@ -33,5 +36,10 @@ final class RenewalPasswordTokenGenerated
     public function email(): Email
     {
         return $this->email;
+    }
+
+    public function renewalPasswordToken(): RenewalPasswordToken
+    {
+        return $this->renewalPasswordToken;
     }
 }
