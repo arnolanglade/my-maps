@@ -150,7 +150,7 @@ class CreateAnAccountContext implements Context
      */
     public function aNotificationToWelcomeHimIsSentToPepito()
     {
-        if (!$this->sendNotification->isSentTo(AccountCreatedNotification::class,'pepito@gmail.com')) {
+        if (!$this->sendNotification->isSentTo(AccountCreatedNotification::class,'al@gmail.com')) {
             throw new \Exception('The notification has not been sent');
         }
     }
