@@ -106,9 +106,10 @@ final class Account
         }
 
         $this->renewalPasswordToken = null;
+        $oldPassword = $this->password;
         $this->password = Password::fromString($password);
 
-        $this->recordEvent(new PasswordChanged());
+        $this->recordEvent(new PasswordReset($this->accountId, $this->username, $this->password, $oldPassword));
     }
 
     /**

@@ -7,7 +7,7 @@ use MyMaps\Domain\Identity\Write\Account\AccountCreated;
 use MyMaps\Domain\Identity\Write\Account\AccountId;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Password;
-use MyMaps\Domain\Identity\Write\Account\PasswordChanged;
+use MyMaps\Domain\Identity\Write\Account\PasswordReset;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Write\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Write\Account\Username;
@@ -68,7 +68,7 @@ class AccountSpec extends ObjectBehavior
 
         $this->resetPassword('newPassword1')->shouldReturn(null);
 
-        $this->hasRecordedEvent(PasswordChanged::class)->shouldReturn(true);
+        $this->hasRecordedEvent(PasswordReset::class)->shouldReturn(true);
     }
 
     function it raise an error when the password is reset with renewal password token()
