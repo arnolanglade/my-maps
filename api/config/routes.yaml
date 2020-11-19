@@ -13,7 +13,7 @@ ask_for_new_password:
     methods: POST
 
 reset_password:
-    path: /accounts/reset-password/{token}
+    path: /accounts/reset-password
     defaults:
         _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword
         _format: json
