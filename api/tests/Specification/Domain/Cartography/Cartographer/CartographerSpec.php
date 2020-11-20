@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Cartographer;
 
 use MyMaps\Domain\Cartography\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Cartographer\CartographerRegistered;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use PhpSpec\ObjectBehavior;
@@ -12,6 +13,8 @@ class CartographerSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(new Username('Pepito'), new Email('pepito@gmail.com'));
+
+        $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
     }
 
     function it is initializable()
@@ -23,5 +26,30 @@ class CartographerSpec extends ObjectBehavior
     {
         $this::register('Pepito', 'pepito@gmail.com')
             ->shouldBeLike(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')));
+    }
+
+    function it turns an cartographer into an array()
+    {
+        $this->toState()->shouldReturn([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+    }
+
+    function it creates an cartographer from state()
+    {
+        $account = $this::fromState([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+
+        $account->hasSameState(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')))->shouldReturn(true);
+        $account->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it checks if another account has the same state()
+    {
+        $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com'))->shouldReturn(true);
+        $this->hasSameState(Cartographer::register('Pepi', 'pepito@gmail.com'))->shouldReturn(false);
     }
 }
