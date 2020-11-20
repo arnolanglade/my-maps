@@ -23,9 +23,9 @@ final class Cartographer
         $this->recordEvent(new CartographerRegistered($username, $email));
     }
 
-    public static function register(string $username, string $email)
+    public static function register(string $username, string $email): self
     {
-        return new Cartographer(new Username($username), new Email($email));
+        return new self(new Username($username), new Email($email));
     }
 
     /**

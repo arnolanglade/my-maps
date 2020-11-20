@@ -16,6 +16,6 @@ Feature: Register a cartographer
 
 #Rule: A cartographer is automatically registered after an account creation
 
-  Scenario: Pepito creates an account with valid credential
+  Scenario: Register a new cartographer
     Given Petito has created an account
     Then Pepito is registered as cartographer
