@@ -4,6 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Map;
 
 use MyMaps\Domain\Cartography\Map\Map;
 use MyMaps\Domain\Cartography\Map\MapCreated;
+use MyMaps\Domain\Identity\Write\Account\Account;
 use PhpSpec\ObjectBehavior;
 
 class MapSpec extends ObjectBehavior
@@ -24,6 +25,32 @@ class MapSpec extends ObjectBehavior
 
         $account->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
         $account->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
+    }
+
+    function it creates an account from state()
+    {
+        $account = $this::fromState([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'name' => 'Bons plans sur Nantes',
+        ]);
+
+        $account->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'));
+        $account->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+        ]]);
+    }
+
+    function it turns an account into an array()
+    {
+        $this->toState()->shouldReturn([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'name' => 'Bons plans sur Nantes',
+        ]);
     }
 
     function it checks if another account has the same state()
