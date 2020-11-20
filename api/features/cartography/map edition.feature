@@ -14,4 +14,4 @@ Feature: Map edition
   Scenario: Pepito creates a map
     Given Pepito has an account
     When Pepito wants to create a map "Bons plan sur Nantes"
-    Then Pepito can edit the map "Bons plan sur Nantes"
+    Then The map is created

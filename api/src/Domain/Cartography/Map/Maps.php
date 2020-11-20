@@ -10,10 +10,10 @@ interface Maps
      * @throws \LogicException
      * @throws UnknownMap
      */
-    public function get( $mapName);
+    public function get($mapMapId): Map;
 
     /**
      * @throws \LogicException
      */
-    public function add( $map): void;
+    public function add(Map $map): void;
 }

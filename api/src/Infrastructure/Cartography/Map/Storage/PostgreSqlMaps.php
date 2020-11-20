@@ -6,7 +6,11 @@ namespace MyMaps\Infrastructure\Cartography\Map\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
+use MyMaps\Domain\Cartography\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Cartographer\UnknownCartographer;
+use MyMaps\Domain\Cartography\Map\Map;
 use MyMaps\Domain\Cartography\Map\Maps;
+use MyMaps\Domain\Cartography\Map\UnknownMap;
 use MyMaps\Libraries\MessageBus\MessageBus;
 
 class PostgreSqlMaps implements Maps
@@ -20,14 +24,40 @@ class PostgreSqlMaps implements Maps
         $this->eventBus = $eventBus;
     }
 
-    public function get($mapName)
+    public function get($mapId): Map
     {
-        throw new \LogicException();
+        $statement = $this->executeQuery(
+            'SELECT "mapId", name FROM map WHERE "mapId" = :mapId',
+            ['mapId' => (string) $mapId]
+        );
+
+        if (false === $map = $statement->fetchAssociative()) {
+            throw UnknownMap::withId($mapId);
+        }
+
+        /* @phpstan-ignore-next-line */
+        return Map::fromState($map);
     }
 
-    public function add($map): void
+    public function add(Map $map): void
     {
-        throw new \LogicException();
+        try {
+            $this->get($map->id());
+
+            $this->executeQuery(
+                'UPDATE map SET name = :name, WHERE mapId = :mapId',
+                $map->toState()
+            );
+        } catch (UnknownMap $e) {
+            $this->executeQuery(
+                'INSERT INTO map ("mapId", name) VALUES (:mapId, :name)',
+                $map->toState()
+            );
+        }
+
+        foreach ($map->recordedMessages() as $event) {
+            $this->eventBus->handle($event);
+        }
     }
 
     /**

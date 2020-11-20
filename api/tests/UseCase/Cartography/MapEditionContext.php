@@ -32,7 +32,7 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName()
     {
-        $this->validator->validateMessage(new CreateMap(''));
+        $this->validator->validateMessage(new CreateMap('e9a01a8a-9d40-476e-a946-06b159cd484a', ''));
     }
 
     /**
@@ -40,14 +40,14 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMap($mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName));
+        $this->commandBus->handle(new CreateMap('e9a01a8a-9d40-476e-a946-06b159cd484a', $mapName));
     }
 
     /**
-     * @Then Pepito can edit the map :mapName
+     * @Then The map is created
      */
-    public function pepitoCanEditTheMap($mapName)
+    public function pepitoCanEditTheMap()
     {
-        $this->maps->get($mapName);
+        $this->maps->get('e9a01a8a-9d40-476e-a946-06b159cd484a');
     }
 }
