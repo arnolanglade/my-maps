@@ -21,7 +21,7 @@ class UnknownAccountSpec extends ObjectBehavior
 
     function it builds itself from a username()
     {
-        $this::withId(new Username('username'))
+        $this::withUsername(new Username('username'))
             ->getMessage()
             ->shouldReturn("There is no account with the username 'username'");
     }
