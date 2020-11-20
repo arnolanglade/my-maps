@@ -4,23 +4,26 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Cartographer\UseCase;
 
+use MyMaps\Domain\Cartography\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Cartographer\Cartographers;
 use MyMaps\Domain\Identity\Write\Account\AccountCreated;
-use MyMaps\Libraries\MessageBus\MessageBus;
 
 class RegisterCartographerAfterAccountCreation
 {
-    private MessageBus $commandBus;
+    private Cartographers $cartographers;
 
-    public function __construct(MessageBus $commandBus)
+    public function __construct(Cartographers $cartographers)
     {
-        $this->commandBus = $commandBus;
+        $this->cartographers = $cartographers;
     }
 
     public function __invoke(AccountCreated $event): void
     {
-        $this->commandBus->handle(new RegisterCartographer(
+        $cartographer = Cartographer::register(
             (string) $event->username(),
             (string) $event->email()
-        ));
+        );
+
+        $this->cartographers->add($cartographer);
     }
 }
