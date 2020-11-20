@@ -29,6 +29,29 @@ final class Cartographer
     }
 
     /**
+     * @param array{username: string, email: string} $state
+     */
+    public static function fromState(array $state): self
+    {
+        $allowedKeys = ['username', 'email'];
+        \Safe\sort($allowedKeys);
+
+        $availableKeys = \array_keys($state);
+        \Safe\sort($availableKeys);
+
+        if ($availableKeys !== $allowedKeys) {
+            $allowedKeysAsString = implode(', ', $allowedKeys);
+            $availableKeysAsString = implode(', ', $availableKeys);
+            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
+        }
+
+        $cartographer = new self(new Username($state['username']), new Email($state['email']));
+        $cartographer->eraseRecordedEvents();
+
+        return $cartographer;
+    }
+
+    /**
      * @return array{username: string, email: string}
      */
     public function toState(): array
@@ -37,17 +60,6 @@ final class Cartographer
             'username' => (string) $this->username,
             'email' => (string) $this->email,
         ];
-    }
-
-    /**
-     * @param array{username: string, email: string} $state
-     */
-    public static function fromState(array $state)
-    {
-        $cartographer = new self(new Username($state['username']), new Email($state['email']));
-        $cartographer->eraseRecordedEvents();
-
-        return $cartographer;
     }
 
     public function hasSameState(Cartographer $cartographer): bool

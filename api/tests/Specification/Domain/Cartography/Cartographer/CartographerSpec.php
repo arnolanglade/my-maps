@@ -47,6 +47,11 @@ class CartographerSpec extends ObjectBehavior
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[]]);
+    }
+
     function it checks if another account has the same state()
     {
         $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com'))->shouldReturn(true);
