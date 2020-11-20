@@ -8,7 +8,7 @@ use MyMaps\Domain\Identity\Write\Account\Username;
 
 final class UnknownCartographer extends \Exception
 {
-    public static function withUsername($username, int $code = 0, \Exception $previous = null): self
+    public static function withUsername(Username $username, int $code = 0, \Exception $previous = null): self
     {
         return new self(
             "There is no cartographer with the username '{$username}'",

@@ -20,7 +20,7 @@ class UnknownCartographerSpec extends ObjectBehavior
 
     function it builds itself from a username()
     {
-        $this::withUsername('username')
+        $this::withUsername(new Username('username'))
             ->getMessage()
             ->shouldReturn("There is no cartographer with the username 'username'");
     }
