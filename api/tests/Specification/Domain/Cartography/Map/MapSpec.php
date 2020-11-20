@@ -45,6 +45,11 @@ class MapSpec extends ObjectBehavior
         ]]);
     }
 
+    function it has a id()
+    {
+        $this->id()->shouldReturn('e9a01a8a-9d40-476e-a946-06b159cd484a');
+    }
+
     function it turns an account into an array()
     {
         $this->toState()->shouldReturn([

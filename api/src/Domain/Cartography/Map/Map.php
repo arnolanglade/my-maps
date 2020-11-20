@@ -49,6 +49,11 @@ final class Map
         return $map;
     }
 
+    public function id(): string
+    {
+        return $this->mapId;
+    }
+
     /**
      * @param array{mapId: string, name: string} $state
      */
