@@ -73,3 +73,10 @@ services:
 
     # Notification
     MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
+
+    # Cartographer
+    MyMaps\Domain\Cartography\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
+
+    MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer:
+        arguments:
+            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
