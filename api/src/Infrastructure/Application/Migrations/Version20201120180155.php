@@ -9,12 +9,12 @@ use Doctrine\Migrations\AbstractMigration;
 
 final class Version20201120180155 extends AbstractMigration
 {
-    public function getDescription() : string
+    public function getDescription(): string
     {
         return 'Create the cartographer table';
     }
 
-    public function up(Schema $schema) : void
+    public function up(Schema $schema): void
     {
         $sql = <<<SQL
             CREATE TABLE cartographer (
@@ -26,7 +26,7 @@ final class Version20201120180155 extends AbstractMigration
         $this->addSql($sql);
     }
 
-    public function down(Schema $schema) : void
+    public function down(Schema $schema): void
     {
         $this->throwIrreversibleMigrationException();
     }

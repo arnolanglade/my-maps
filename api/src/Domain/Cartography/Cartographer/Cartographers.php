@@ -12,7 +12,7 @@ interface Cartographers
      * @throws \LogicException
      * @throws UnknownCartographer
      */
-    public function get(Username $username);
+    public function get(Username $username): Cartographer;
 
     /**
      * @throws \LogicException

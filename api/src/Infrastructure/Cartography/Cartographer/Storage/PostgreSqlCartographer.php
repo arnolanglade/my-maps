@@ -9,14 +9,8 @@ use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Cartographer\UnknownCartographer;
-use MyMaps\Domain\Identity\Write\Account\Account;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\Email;
-use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
-use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
-use Symfony\Component\Security\Core\User\User;
 
 class PostgreSqlCartographer implements Cartographers
 {
@@ -29,7 +23,7 @@ class PostgreSqlCartographer implements Cartographers
         $this->eventBus = $eventBus;
     }
 
-    public function get(Username $username)
+    public function get(Username $username): Cartographer
     {
         $statement = $this->executeQuery(
             'SELECT username, email FROM cartographer WHERE username = :username',
@@ -40,6 +34,7 @@ class PostgreSqlCartographer implements Cartographers
             throw UnknownCartographer::withUsername($username);
         }
 
+        /* @phpstan-ignore-next-line */
         return Cartographer::fromState($cartographer);
     }
 
