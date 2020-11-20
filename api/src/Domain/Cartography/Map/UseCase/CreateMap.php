@@ -11,15 +11,22 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class CreateMap
 {
-    public string $mapName;
+    private string $mapId;
+    private string $name;
 
-    public function __construct(string $mapName)
+    public function __construct(string $mapId, string $name)
     {
-        $this->mapName = $mapName;
+        $this->name = $name;
+        $this->mapId = $mapId;
     }
 
-    public function mapName(): string
+    public function mapId(): string
     {
-        return $this->mapName;
+        return $this->mapId;
+    }
+
+    public function mane(): string
+    {
+        return $this->name;
     }
 }
