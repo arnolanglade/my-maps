@@ -63,7 +63,7 @@ class PostgreSqlAccounts implements Accounts
         );
 
         if (false === $account = $statement->fetchAssociative()) {
-            throw UnknownAccount::withId($username);
+            throw UnknownAccount::withUsername($username);
         }
 
         /* @phpstan-ignore-next-line */

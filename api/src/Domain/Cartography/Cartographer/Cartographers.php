@@ -4,7 +4,18 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Cartographer;
 
+use MyMaps\Domain\Identity\Write\Account\Username;
+
 interface Cartographers
 {
-    public function get(string $username);
+    /**
+     * @throws \LogicException
+     * @throws UnknownCartographer
+     */
+    public function get(Username $username);
+
+    /**
+     * @throws \LogicException
+     */
+    public function add(Cartographer $cartographer): void;
 }
