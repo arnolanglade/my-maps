@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\UseCase\Identity;
 
+use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Write\Account\Account;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Account\Accounts;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Write\Notification\AccountCreatedNotification;
+use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
+use MyMaps\Domain\Identity\Write\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 
@@ -17,12 +21,18 @@ class CreateAnAccountContext implements Context
     private MessageBus $commandBus;
     private Accounts $accounts;
     private MessageValidationContext $validator;
+    private SendNotification $sendNotification;
 
-    public function __construct(MessageBus $commandBus, Accounts $accounts, MessageValidationContext $validator)
-    {
+    public function __construct(
+        MessageBus $commandBus,
+        Accounts $accounts,
+        MessageValidationContext $validator,
+        SendNotification $sendNotification
+    ) {
         $this->commandBus = $commandBus;
         $this->accounts = $accounts;
         $this->validator = $validator;
+        $this->sendNotification = $sendNotification;
     }
 
     /**
@@ -132,6 +142,16 @@ class CreateAnAccountContext implements Context
 
         if (!$account->hasSameState($expectedAccount)) {
             throw new \Exception('The user can not create an account');
+        }
+    }
+
+    /**
+     * @Then A notification to welcome him is sent to Pepito
+     */
+    public function aNotificationToWelcomeHimIsSentToPepito()
+    {
+        if (!$this->sendNotification->isSentTo(AccountCreatedNotification::class,'al@gmail.com')) {
+            throw new \Exception('The notification has not been sent');
         }
     }
 }

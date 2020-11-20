@@ -16,3 +16,13 @@ services:
             - '/var/run/docker.sock:/var/run/docker.sock'
         depends_on:
             - 'reverse-proxy'
+            - 'mailer'
+
+    mailer:
+        container_name: 'my-maps-mailer'
+        image: mailhog/mailhog
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.mailer.entrypoints=my-maps"
+            - "traefik.http.routers.mailer.rule=Host(`mailer.localhost`)"
+            - "traefik.http.services.mailer.loadbalancer.server.port=8025"

@@ -1,33 +1,40 @@
 USER_ID?=1000
 GROUP_ID?=1000
 
-.PHONY: app-dev
-app-dev: ~/.cache/yarn
+### DEV
+.PHONY: up-dev
+up-dev: ~/.cache/yarn
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d
-	$(MAKE) dependencies db db-schema fixtures
 
-.PHONY: build-prod
-build-prod:
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build
-
-.PHONY: app-prod
-app-prod:
-	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
-	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
-
-.PHONY: deploy
-deploy:
-	DOCKER_HOST=ssh://root@vps784960.ovh.net COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d --build
-	DOCKER_HOST=ssh://root@vps784960.ovh.net docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
-
-.PHONY: down-prod
-down-prod:
-	docker-compose down -v --remove-orphan
+.PHONY: app-dev
+app-dev: up-dev dependencies db db-schema fixtures
 
 .PHONY: down-dev
 down-dev:
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml down -v --remove-orphan
 
+### PROD
+.PHONY: prod-images
+prod-images:
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose build web fpm
+
+.PHONY: up-prod
+up-prod:
+	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
+
+.PHONY: app-prod
+app-prod: prod-images up-prod
+	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
+
+.PHONY: down-prod
+down-prod:
+	docker-compose down -v --remove-orphan
+
+.PHONY: deploy
+deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
+deploy: app-prod
+
+### END TO END
 .PHONY: down-critical-use-case
 down-critical-use-case:
 	docker-compose -f docker-compose.yaml -f docker-compose.end-to-end.yaml down -v --remove-orphan
@@ -35,16 +42,13 @@ down-critical-use-case:
 .PHONY: down
 down: down-prod down-dev down-critical-use-case
 
+### DEPS
 .PHONY: dependencies
 dependencies: web/node_modules api/vendor
 
-### Web
+### WEB
 ~/.cache/yarn:
 	mkdir -p ~/.cache/yarn
-
-.PHONY: fix-cs-web
-fix-cs-web: web/node_modules
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
 web/yarn.lock: web/package.json
 	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn install
@@ -55,7 +59,7 @@ web/node_modules: web/yarn.lock ~/.cache/yarn
 
 .PHONY: lint-web
 lint-web: web/node_modules
-	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src
+	docker-compose  -f docker-compose.yaml -f docker-compose.dev.yaml run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
 .PHONY: unit-web
 unit-web: web/node_modules
@@ -64,7 +68,7 @@ unit-web: web/node_modules
 .PHONY: web-tests
 web-tests: lint-web unit-web
 
-### Api
+### API
 ~/.cache/composer:
 	mkdir -p ~/.cache/composer
 
@@ -84,10 +88,6 @@ db-schema: api/vendor
 fixtures: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console fixtures:load
 
-.PHONY: fix-cs-api
-fix-cs-api: api/vendor
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
-
 api/composer.lock: api/composer.json
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm composer update
 
@@ -98,17 +98,35 @@ api/vendor: api/composer.lock ~/.cache/composer
 cache: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console cache:clear
 
-.PHONY: lint-api
-lint-api: api/vendor api/var
-	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php --diff --dry-run
+.PHONY: lint-yaml
+lint-yaml: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console lint:yaml config --parse-tags
+
+.PHONY: lint-container
+lint-container: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console lint:container
+
+.PHONY: lint-twig
+lint-twig: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm bin/console lint:twig emails
+
+.PHONY: cs
+cs: api/vendor
+	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
+
+.PHONY: phpstan
+phpstan: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
+
+.PHONY: lint-api
+lint-api: api/vendor api/var lint-yaml lint-container lint-twig cs phpstan
 
 .PHONY: unit-api
 unit-api: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
-.PHONY: integration-api
-integration-api: api/vendor
+.PHONY: integration
+integration: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration --append-snippets
 
 .PHONY: use-case
@@ -116,7 +134,7 @@ use-case: api/vendor
 	docker-compose -f docker-compose.yaml -f docker-compose.dev.yaml run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case --append-snippets
 
 .PHONY: api-tests
-api-tests: lint-api unit-api integration-api use-case
+api-tests: lint-api unit-api integration use-case
 
 .PHONY: critical-use-case
 critical-use-case:

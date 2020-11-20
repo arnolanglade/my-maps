@@ -27,6 +27,7 @@ Feature: Authentication
   Scenario: Pepito creates an account with valid credential
     When Pepito wants to creates an account with valid data
     Then Pepito has an account to access the application
+    And A notification to welcome him is sent to Pepito
 
 
 #Rule: Pepito cannot create an account with an existing username

@@ -15,7 +15,7 @@ Feature: Reset password
     Given Pepito has an account
     When Pepito wants to reset his password with his email
     Then A renewal password token is generated
-    And A notification is sent to Pepito
+    And notification with the reset password url is sent to Pepito
 
   Scenario: Pepito asks for a new password with a wrong email
     Given Pepito has an account

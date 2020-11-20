@@ -57,6 +57,10 @@ services:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
+    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
+        tags: [ { name: messenger.message_handler, bus: event.bus } ]
+        autoconfigure: false
+
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'

@@ -134,7 +134,7 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @Then A notification is sent to Pepito
+     * @Then notification with the reset password url is sent to Pepito
      */
     public function aNotificationIsSentToPepito()
     {
