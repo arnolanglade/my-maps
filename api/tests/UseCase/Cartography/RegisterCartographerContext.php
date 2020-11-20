@@ -81,6 +81,6 @@ class RegisterCartographerContext implements Context
      */
     public function pepitoIsRegisteredAsCartographer()
     {
-        $this->cartographers->get('Pepito');
+        $this->cartographers->get(new Username('Pepito'));
     }
 }

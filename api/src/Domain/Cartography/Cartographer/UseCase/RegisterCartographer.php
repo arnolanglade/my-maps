@@ -11,7 +11,9 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class RegisterCartographer
 {
+    /** @Assert\Callback({"MyMaps\Domain\Cartography\Cartographer\UseCase\ValidationRule\Superficial\UsernameShouldBeValid", "validate"}) */
     private string $username;
+    /** @Assert\Callback({"MyMaps\Domain\Cartography\Cartographer\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
     private string $email;
 
     public function __construct(
