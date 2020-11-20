@@ -9,6 +9,7 @@ default:
                 - MyMaps\Tests\PurgeStorageContext
                 - MyMaps\Tests\UseCase\Identity\LoginContext
                 - MyMaps\Tests\UseCase\Identity\ResetPasswordContext
+                - MyMaps\Tests\UseCase\Cartography\RegisterCartographerContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'

@@ -147,7 +147,7 @@ final class Account
             ])) === md5(serialize([
             'accountId' => (string) $account->accountId,
             'email' => (string) $account->email,
-            'username' => (string) $this->username,
+            'username' => (string) $account->username,
         ]));
     }
 
