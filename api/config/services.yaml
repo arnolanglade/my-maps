@@ -84,3 +84,14 @@ services:
     MyMaps\Domain\Cartography\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
+
+    # Map
+    MyMaps\Domain\Cartography\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps'
+
+    MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
+        arguments:
+            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
+
+    MyMaps\Domain\Cartography\Map\UseCase\CreateMapHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+        autoconfigure: false

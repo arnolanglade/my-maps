@@ -55,9 +55,15 @@ services:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
 
+    # Notification
+    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'
+
     # Cartographer
     MyMaps\Tests\UseCase\Cartography\RegisterCartographerContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-    # Notification
-    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'
+
+    # Map
+    MyMaps\Tests\UseCase\Cartography\MapEditionContext:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
