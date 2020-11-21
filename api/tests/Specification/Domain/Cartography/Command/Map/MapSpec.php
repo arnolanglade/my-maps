@@ -1,0 +1,75 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Command\Map;
+
+use MyMaps\Domain\Cartography\Command\Map\Map;
+use MyMaps\Domain\Cartography\Command\Map\MapCreated;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\MapName;
+use PhpSpec\ObjectBehavior;
+
+class MapSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new MapName('Bons plans sur Nantes')
+        );
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Map::class);
+    }
+
+    function it creates a map()
+    {
+        $account = $this::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes');
+
+        $account->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
+        $account->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
+    }
+
+    function it creates an account from state()
+    {
+        $account = $this::fromState([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'name' => 'Bons plans sur Nantes',
+        ]);
+
+        $account->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new MapName('Bons plans sur Nantes')
+            )
+        );
+        $account->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+        ]]);
+    }
+
+    function it has a id()
+    {
+        $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+    }
+
+    function it turns an account into an array()
+    {
+        $this->toState()->shouldReturn([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'name' => 'Bons plans sur Nantes',
+        ]);
+    }
+
+    function it checks if another account has the same state()
+    {
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes'))->shouldReturn(false);
+    }
+}

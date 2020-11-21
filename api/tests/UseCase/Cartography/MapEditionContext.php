@@ -6,11 +6,11 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Cartographer\Cartographer;
-use MyMaps\Domain\Cartography\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Map\MapId;
-use MyMaps\Domain\Cartography\Map\Maps;
-use MyMaps\Domain\Cartography\Map\UseCase\CreateMap;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetMyMaps;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Username;

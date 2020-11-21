@@ -6,9 +6,9 @@ namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Cartography\Cartographer\Cartographer;
-use MyMaps\Domain\Cartography\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Cartographer\UnknownCartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
 

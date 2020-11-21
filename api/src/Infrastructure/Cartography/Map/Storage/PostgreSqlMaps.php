@@ -6,10 +6,10 @@ namespace MyMaps\Infrastructure\Cartography\Map\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Cartography\Map\Map;
-use MyMaps\Domain\Cartography\Map\MapId;
-use MyMaps\Domain\Cartography\Map\Maps;
-use MyMaps\Domain\Cartography\Map\UnknownMap;
+use MyMaps\Domain\Cartography\Command\Map\Map;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
 use MyMaps\Libraries\MessageBus\MessageBus;
 
 class PostgreSqlMaps implements Maps

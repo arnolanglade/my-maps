@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Map\UseCase\CreateMap as Command;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap as Command;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
