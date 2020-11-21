@@ -6,21 +6,21 @@ namespace MyMaps\Domain\Cartography\Map;
 
 final class MapCreated
 {
-    private string $name;
-    private string $mapId;
+    private MapId $mapId;
+    private MapName $name;
 
-    public function __construct(string $mapId, string $name)
+    public function __construct(MapId $mapId, MapName $name)
     {
-        $this->name = $name;
         $this->mapId = $mapId;
+        $this->name = $name;
     }
 
-    public function mapId(): string
+    public function mapId(): MapId
     {
         return $this->mapId;
     }
 
-    public function mane(): string
+    public function mane(): MapName
     {
         return $this->name;
     }

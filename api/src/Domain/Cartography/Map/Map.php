@@ -10,10 +10,10 @@ final class Map
 {
     use PrivateMessageRecorderCapabilities;
 
-    private string $mapId;
-    private string $name;
+    private MapId $mapId;
+    private MapName $name;
 
-    public function __construct(string $mapId, string $name)
+    public function __construct(MapId $mapId, MapName $name)
     {
         $this->mapId = $mapId;
         $this->name = $name;
@@ -21,9 +21,9 @@ final class Map
         $this->recordEvent(new MapCreated($mapId, $name));
     }
 
-    public static function create(string $mapId, string $name)
+    public static function create(string $mapId, string $name): self
     {
-        return new self($mapId, $name);
+        return new self(new MapId($mapId), new MapName($name));
     }
 
     /**
@@ -43,19 +43,19 @@ final class Map
             throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
         }
 
-        $map = new self($state['mapId'], $state['name']);
+        $map = new self(new MapId($state['mapId']), new MapName($state['name']));
         $map->eraseRecordedEvents();
 
         return $map;
     }
 
-    public function id(): string
+    public function id(): MapId
     {
         return $this->mapId;
     }
 
     /**
-     * @param array{mapId: string, name: string} $state
+     * @return array{mapId: string, name: string}
      */
     public function toState(): array
     {

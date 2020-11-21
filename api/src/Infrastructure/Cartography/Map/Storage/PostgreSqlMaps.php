@@ -6,9 +6,8 @@ namespace MyMaps\Infrastructure\Cartography\Map\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Cartography\Cartographer\Cartographer;
-use MyMaps\Domain\Cartography\Cartographer\UnknownCartographer;
 use MyMaps\Domain\Cartography\Map\Map;
+use MyMaps\Domain\Cartography\Map\MapId;
 use MyMaps\Domain\Cartography\Map\Maps;
 use MyMaps\Domain\Cartography\Map\UnknownMap;
 use MyMaps\Libraries\MessageBus\MessageBus;
@@ -24,7 +23,7 @@ class PostgreSqlMaps implements Maps
         $this->eventBus = $eventBus;
     }
 
-    public function get($mapId): Map
+    public function get(MapId $mapId): Map
     {
         $statement = $this->executeQuery(
             'SELECT "mapId", name FROM map WHERE "mapId" = :mapId',

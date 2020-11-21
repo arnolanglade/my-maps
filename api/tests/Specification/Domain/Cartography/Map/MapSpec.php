@@ -4,14 +4,18 @@ namespace Specification\MyMaps\Domain\Cartography\Map;
 
 use MyMaps\Domain\Cartography\Map\Map;
 use MyMaps\Domain\Cartography\Map\MapCreated;
-use MyMaps\Domain\Identity\Write\Account\Account;
+use MyMaps\Domain\Cartography\Map\MapId;
+use MyMaps\Domain\Cartography\Map\MapName;
 use PhpSpec\ObjectBehavior;
 
 class MapSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes');
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new MapName('Bons plans sur Nantes')
+        );
     }
 
     function it is initializable()
@@ -34,7 +38,12 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
         ]);
 
-        $account->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'));
+        $account->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new MapName('Bons plans sur Nantes')
+            )
+        );
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
@@ -47,7 +56,7 @@ class MapSpec extends ObjectBehavior
 
     function it has a id()
     {
-        $this->id()->shouldReturn('e9a01a8a-9d40-476e-a946-06b159cd484a');
+        $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     function it turns an account into an array()

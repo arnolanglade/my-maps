@@ -6,6 +6,7 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use MyMaps\Domain\Cartography\Map\MapId;
 use MyMaps\Domain\Cartography\Map\Maps;
 use MyMaps\Domain\Cartography\Map\UseCase\CreateMap;
 use MyMaps\Libraries\MessageBus\MessageBus;
@@ -48,6 +49,6 @@ class MapEditionContext implements Context
      */
     public function pepitoCanEditTheMap()
     {
-        $this->maps->get('e9a01a8a-9d40-476e-a946-06b159cd484a');
+        $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 }

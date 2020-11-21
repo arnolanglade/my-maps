@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Map;
 
 final class UnknownMap extends \Exception
 {
-    public static function withId($mapId, int $code = 0, \Exception $previous = null): self
+    public static function withId(MapId $mapId, int $code = 0, \Exception $previous = null): self
     {
         return new self(
             "There is no map with the id '{$mapId}'",
@@ -14,5 +14,4 @@ final class UnknownMap extends \Exception
             $previous
         );
     }
-
 }
