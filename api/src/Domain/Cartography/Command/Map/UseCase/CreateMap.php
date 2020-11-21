@@ -13,12 +13,14 @@ final class CreateMap
 {
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
+    public string $cartographer;
     public string $mapId;
 
-    public function __construct(string $name, string $mapId = '')
+    public function __construct(string $name, string $cartographer, string $mapId = '')
     {
         $this->name = $name;
         $this->mapId = $mapId;
+        $this->cartographer = $cartographer;
     }
 
     public function mapId(): string
@@ -29,5 +31,10 @@ final class CreateMap
     public function mane(): string
     {
         return $this->name;
+    }
+
+    public function cartographer(): string
+    {
+        return $this->cartographer;
     }
 }

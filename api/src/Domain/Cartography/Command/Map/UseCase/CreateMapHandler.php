@@ -18,7 +18,7 @@ final class CreateMapHandler
 
     public function __invoke(CreateMap $command): void
     {
-        $map = Map::create($command->mapId(), $command->mane());
+        $map = Map::create($command->mapId(), $command->cartographer(), $command->mane());
 
         $this->maps->add($map);
     }

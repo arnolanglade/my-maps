@@ -2,11 +2,13 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use PhpSpec\ObjectBehavior;
+use Symfony\Component\Security\Core\User\User;
 
 class MapSpec extends ObjectBehavior
 {
@@ -14,6 +16,7 @@ class MapSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username('Pepito'),
             new MapName('Bons plans sur Nantes')
         );
     }
@@ -25,9 +28,15 @@ class MapSpec extends ObjectBehavior
 
     function it creates a map()
     {
-        $account = $this::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes');
+        $account = $this::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes');
 
-        $account->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
+        $account->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes')
+            )
+        )->shouldReturn(true);
         $account->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
     }
 
@@ -35,12 +44,14 @@ class MapSpec extends ObjectBehavior
     {
         $account = $this::fromState([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
         ]);
 
         $account->hasSameState(
             new Map(
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
                 new MapName('Bons plans sur Nantes')
             )
         );
@@ -63,13 +74,14 @@ class MapSpec extends ObjectBehavior
     {
         $this->toState()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
         ]);
     }
 
     function it checks if another account has the same state()
     {
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes'))->shouldReturn(false);
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes'))->shouldReturn(true);
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Nantes'))->shouldReturn(false);
     }
 }

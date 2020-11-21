@@ -6,7 +6,8 @@ namespace MyMaps\Domain\Cartography\Query\Map\UseCase;
 
 final class GetMyMapsHandler
 {
-    public function __invoke(GetMyMaps $query)
+    /* @phpstan-ignore-next-line */
+    public function __invoke(GetMyMaps $query): array
     {
         return [];
     }

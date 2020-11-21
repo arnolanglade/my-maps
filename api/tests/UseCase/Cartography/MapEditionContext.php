@@ -46,7 +46,7 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName()
     {
-        $this->validator->validateMessage(new CreateMap('', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->validator->validateMessage(new CreateMap('', 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     /**
@@ -54,7 +54,7 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMap($mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->commandBus->handle(new CreateMap($mapName, 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     /**
@@ -95,7 +95,7 @@ class MapEditionContext implements Context
      */
     public function arnaudHasCreatedAMap($username, $mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, Uuid::uuid4()->toString()));
+        $this->commandBus->handle(new CreateMap($mapName, $username, Uuid::uuid4()->toString()));
     }
 
     /**

@@ -26,7 +26,7 @@ class PostgreSqlMaps implements Maps
     public function get(MapId $mapId): Map
     {
         $statement = $this->executeQuery(
-            'SELECT "mapId", name FROM map WHERE "mapId" = :mapId',
+            'SELECT "mapId", cartographer, name FROM map WHERE "mapId" = :mapId',
             ['mapId' => (string) $mapId]
         );
 
@@ -49,7 +49,7 @@ class PostgreSqlMaps implements Maps
             );
         } catch (UnknownMap $e) {
             $this->executeQuery(
-                'INSERT INTO map ("mapId", name) VALUES (:mapId, :name)',
+                'INSERT INTO map ("mapId", cartographer, name) VALUES (:mapId, :cartographer, :name)',
                 $map->toState()
             );
         }

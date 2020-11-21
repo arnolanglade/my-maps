@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
 
 final class Map
@@ -12,26 +13,28 @@ final class Map
 
     private MapId $mapId;
     private MapName $name;
+    private Username $cartographer;
 
-    public function __construct(MapId $mapId, MapName $name)
+    public function __construct(MapId $mapId, Username $cartographer, MapName $name)
     {
         $this->mapId = $mapId;
+        $this->cartographer = $cartographer;
         $this->name = $name;
 
         $this->recordEvent(new MapCreated($mapId, $name));
     }
 
-    public static function create(string $mapId, string $name): self
+    public static function create(string $mapId, string $cartographer, string $name): self
     {
-        return new self(new MapId($mapId), new MapName($name));
+        return new self(new MapId($mapId), new Username($cartographer), new MapName($name));
     }
 
     /**
-     * @param array{mapId: string, name: string} $state
+     * @param array{mapId: string, cartographer: string, name: string} $state
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['mapId', 'name'];
+        $allowedKeys = ['mapId', 'cartographer', 'name'];
         \Safe\sort($allowedKeys);
 
         $availableKeys = \array_keys($state);
@@ -43,7 +46,7 @@ final class Map
             throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
         }
 
-        $map = new self(new MapId($state['mapId']), new MapName($state['name']));
+        $map = new self(new MapId($state['mapId']), new Username($state['cartographer']), new MapName($state['name']));
         $map->eraseRecordedEvents();
 
         return $map;
@@ -55,12 +58,13 @@ final class Map
     }
 
     /**
-     * @return array{mapId: string, name: string}
+     * @return array{mapId: string, cartographer: string, name: string}
      */
     public function toState(): array
     {
         return [
             'mapId' => (string) $this->mapId,
+            'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
         ];
     }
@@ -69,9 +73,11 @@ final class Map
     {
         return md5(serialize([
                 'mapId' => (string) $this->mapId,
+                'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
+                'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
             ]));
     }
