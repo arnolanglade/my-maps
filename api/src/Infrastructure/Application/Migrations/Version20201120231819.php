@@ -19,7 +19,7 @@ final class Version20201120231819 extends AbstractMigration
         $sql = <<<SQL
             CREATE TABLE map (
                 "mapId" uuid PRIMARY KEY,
-                name varchar(255) UNIQUE
+                name varchar(255)
             )
         SQL;
 
