@@ -6,3 +6,4 @@ account.usernameShouldBeValid: 'The username is too short, it should contains at
 account.renewalTokenPasswordShouldBeGenerated: 'You cannot reset your password, please ask for password renewal'
 cartographer.emailShouldBeValid: 'The email is not a valid email address, example: mary@mail.com'
 cartographer.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'
+map.nameShouldBeValid: 'The name of the map should not be empty'
