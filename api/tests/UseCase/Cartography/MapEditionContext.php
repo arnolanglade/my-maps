@@ -6,26 +6,39 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use MyMaps\Domain\Cartography\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Map\MapId;
 use MyMaps\Domain\Cartography\Map\Maps;
 use MyMaps\Domain\Cartography\Map\UseCase\CreateMap;
+use MyMaps\Domain\Cartography\Query\Map\UseCase\GetMyMaps;
+use MyMaps\Domain\Identity\Write\Account\Email;
+use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
+use Ramsey\Uuid\Uuid;
 
 class MapEditionContext implements Context
 {
     private MessageBus $commandBus;
+    private MessageBus $queryBus;
     private MessageValidationContext $validator;
     private Maps $maps;
+    private Cartographers $cartographers;
+    private $getMyMapResult;
 
     public function __construct(
         MessageBus $commandBus,
+        MessageBus $queryBus,
         MessageValidationContext $validator,
-        Maps $maps
+        Maps $maps,
+        Cartographers $cartographers
     ) {
         $this->commandBus = $commandBus;
+        $this->queryBus = $queryBus;
         $this->validator = $validator;
         $this->maps = $maps;
+        $this->cartographers = $cartographers;
     }
 
     /**
@@ -50,5 +63,60 @@ class MapEditionContext implements Context
     public function pepitoCanEditTheMap()
     {
         $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+    }
+
+    /**
+     * @Transform :cartographers
+     */
+    public function castCartographerListToArray(string $listOfCartographers)
+    {
+        if ('' === $listOfCartographers) {
+            return [];
+        }
+
+        return array_map('trim', explode(',', $listOfCartographers));
+    }
+
+    /**
+     * @Given the following cartographers :cartographers
+     */
+    public function theFollowingCartographers($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(new Cartographer(
+                new Username($cartographer),
+                new Email("$cartographer@gmail.com")
+            ));
+        }
+    }
+
+    /**
+     * @Given :username has created a map :mapName
+     */
+    public function arnaudHasCreatedAMap($username, $mapName)
+    {
+        $this->commandBus->handle(new CreateMap($mapName, Uuid::uuid4()->toString()));
+    }
+
+    /**
+     * @When :username gets his maps
+     */
+    public function pepitoGetsHisMaps($username)
+    {
+        $this->getMyMapResult = $this->queryBus->handle(new GetMyMaps($username));
+    }
+
+    /**
+     * @Then Pepito only gets the map :mapName
+     */
+    public function pepitoOnlyGetsTheMap($mapName)
+    {
+        foreach ($this->getMyMapResult as $map) {
+            if ($map->hasName($mapName)) {
+                return;
+            }
+        }
+
+        throw new \Exception("The map $mapName does not belong to result");
     }
 }

@@ -67,3 +67,4 @@ services:
     MyMaps\Tests\UseCase\Cartography\MapEditionContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'
