@@ -95,3 +95,8 @@ services:
     MyMaps\Domain\Cartography\Map\UseCase\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
+
+    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
+        arguments:
+            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
+        tags: [ 'controller.service_arguments' ]

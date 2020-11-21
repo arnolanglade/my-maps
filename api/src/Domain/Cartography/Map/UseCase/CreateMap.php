@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class CreateMap
 {
-    private string $mapId;
+    public string $mapId;
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
 

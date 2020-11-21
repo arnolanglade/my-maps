@@ -28,3 +28,10 @@ login:
 
 logout:
     path: /logout
+
+create_map:
+    path: /maps
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap
+        _format: json
+    methods: POST
