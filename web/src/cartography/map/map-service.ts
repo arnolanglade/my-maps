@@ -1,3 +1,7 @@
+import HttpClient from "../../application/HttpClient";
+
+const httpClient: HttpClient = new HttpClient();
+
 export type Marker = {
     id: string,
     icon: string,
@@ -111,6 +115,8 @@ export const getMapList = (): MapList[] => {
     ];
 }
 
-export const createNewMap = (name: string) => {
-
+export const createNewMap = async (name: string) => {
+    await httpClient.post(`/maps`, {
+        name,
+    });
 }

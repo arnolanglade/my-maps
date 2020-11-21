@@ -11,11 +11,11 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class CreateMap
 {
-    public string $mapId;
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
+    public string $mapId;
 
-    public function __construct(string $mapId, string $name)
+    public function __construct(string $name, string $mapId = '')
     {
         $this->name = $name;
         $this->mapId = $mapId;
