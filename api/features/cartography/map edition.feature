@@ -1,0 +1,17 @@
+Feature: Map edition
+  In order to remember a marker is located
+  As a user
+  I need to add marker on a map
+
+#Rule: Superficial validation
+
+  Scenario: Pepito cannot create a map if the given name is empty
+    When Pepito wants to create a map with an empty name
+    Then Pepito gets the error "The name of the map should not be empty"
+
+#Rule: The password renewal token is only generated if the given username matches an account
+
+  Scenario: Pepito creates a map
+    Given Pepito has an account
+    When Pepito wants to create a map "Bons plan sur Nantes"
+    Then The map is created

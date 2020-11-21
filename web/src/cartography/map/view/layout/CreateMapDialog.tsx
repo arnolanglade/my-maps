@@ -10,7 +10,6 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
-import Alert from "@material-ui/lab/Alert";
 
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
@@ -18,15 +17,21 @@ const CreateMapDialog: React.FC<{
 }> = ({isCreateMapDialogOpen, closeDialog}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
-    const [submissionFormFailed, setSubmissionFormFailed] = useState<boolean>(false);
+    const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
     const createMap = async () => {
         try {
             await createNewMap(name);
             closeDialog();
+            setName('');
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
-            setSubmissionFormFailed(true);
+            const response = e.response;
+            if (400 === response.status) {
+                setFormErrors(response.data.errors);
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
         }
     };
 
@@ -39,11 +44,9 @@ const CreateMapDialog: React.FC<{
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
             <DialogContent>
-                {
-                    submissionFormFailed &&
-                    <Alert severity="error">{formatMessage({id: 'identity.loginError'})}</Alert>
-                }
                 <TextField
+                    error={Boolean(formErrors?.name)}
+                    helperText={formErrors?.name}
                     autoFocus
                     margin="dense"
                     id="name"

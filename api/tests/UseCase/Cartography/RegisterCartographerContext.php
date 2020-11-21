@@ -7,7 +7,6 @@ namespace MyMaps\Tests\UseCase\Cartography;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Cartographer\UseCase\RegisterCartographer;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\MessageBus;
