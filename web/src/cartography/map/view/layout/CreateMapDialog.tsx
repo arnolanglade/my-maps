@@ -23,6 +23,7 @@ const CreateMapDialog: React.FC<{
         try {
             await createNewMap(name);
             closeDialog();
+            setName('');
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             const response = e.response;
