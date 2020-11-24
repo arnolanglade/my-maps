@@ -102,6 +102,11 @@ services:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: [ 'controller.service_arguments' ]
 
+    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
+        arguments:
+            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'
+        tags: [ 'controller.service_arguments' ]
+
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false

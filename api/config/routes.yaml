@@ -35,3 +35,10 @@ create_map:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap
         _format: json
     methods: POST
+
+map_list:
+    path: /maps
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList
+        _format: json
+    methods: GET
