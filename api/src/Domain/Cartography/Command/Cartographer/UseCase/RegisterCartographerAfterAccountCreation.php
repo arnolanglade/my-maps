@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Cartographer\UseCase;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Identity\Write\Account\AccountCreated;
+use MyMaps\Domain\Identity\Command\Account\AccountCreated;
 
 class RegisterCartographerAfterAccountCreation
 {

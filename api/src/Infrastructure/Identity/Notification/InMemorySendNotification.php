@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Identity\Notification;
 
-use MyMaps\Domain\Identity\Write\Notification\Notification;
-use MyMaps\Domain\Identity\Write\Notification\SendNotification;
+use MyMaps\Domain\Identity\Command\Notification\Notification;
+use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 
 class InMemorySendNotification implements SendNotification
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
-use MyMaps\Domain\Identity\Write\Account\Email;
-use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\Username;
 
 final class CartographerRegistered
 {

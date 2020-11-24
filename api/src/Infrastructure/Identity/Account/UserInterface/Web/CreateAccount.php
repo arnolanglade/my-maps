@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
-use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;

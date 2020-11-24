@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Application\Security;
 
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\Accounts;
+use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
+use MyMaps\Domain\Identity\Command\Account\Username;
 use Symfony\Component\Security\Core\Exception\UsernameNotFoundException;
 use Symfony\Component\Security\Core\User\User;
 use Symfony\Component\Security\Core\User\UserInterface;

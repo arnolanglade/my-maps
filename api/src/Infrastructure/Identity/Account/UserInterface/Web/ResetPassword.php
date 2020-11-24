@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
-use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPassword;
+use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

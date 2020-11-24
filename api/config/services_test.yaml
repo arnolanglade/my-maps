@@ -56,7 +56,7 @@ services:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
 
     # Notification
-    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'
+    MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'
 
     # Cartographer
     MyMaps\Tests\UseCase\Cartography\RegisterCartographerContext:

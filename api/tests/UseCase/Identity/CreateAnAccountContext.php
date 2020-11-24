@@ -6,13 +6,13 @@ namespace MyMaps\Tests\UseCase\Identity;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Identity\Write\Account\Account;
-use MyMaps\Domain\Identity\Write\Account\Username;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
-use MyMaps\Domain\Identity\Write\Notification\AccountCreatedNotification;
-use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
-use MyMaps\Domain\Identity\Write\Notification\SendNotification;
+use MyMaps\Domain\Identity\Command\Account\Account;
+use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\Accounts;
+use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\Notification\AccountCreatedNotification;
+use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
+use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\MessageBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 

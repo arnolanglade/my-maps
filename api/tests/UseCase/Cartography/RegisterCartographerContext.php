@@ -7,8 +7,8 @@ namespace MyMaps\Tests\UseCase\Cartography;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Identity\Write\Account\Username;
-use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\MessageBus;
 
 class RegisterCartographerContext implements Context

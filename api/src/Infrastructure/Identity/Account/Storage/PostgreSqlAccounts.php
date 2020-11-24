@@ -6,12 +6,12 @@ namespace MyMaps\Infrastructure\Identity\Account\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Identity\Write\Account\Account;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\Email;
-use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
-use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\Account;
+use MyMaps\Domain\Identity\Command\Account\Accounts;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
+use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
 
 class PostgreSqlAccounts implements Accounts

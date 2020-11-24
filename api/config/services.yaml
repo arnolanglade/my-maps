@@ -24,16 +24,16 @@ services:
         arguments: [ '@MyMaps\Infrastructure\Application\Exception\NormalizeAnException.inner' ]
 
     ### Account
-    MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
+    MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
     MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts:
         arguments:
             $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccountHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
@@ -45,19 +45,19 @@ services:
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
         tags: ['controller.service_arguments']
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
@@ -72,7 +72,7 @@ services:
         tags: ['controller.service_arguments']
 
     # Notification
-    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
+    MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
 
     # Cartographer
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'

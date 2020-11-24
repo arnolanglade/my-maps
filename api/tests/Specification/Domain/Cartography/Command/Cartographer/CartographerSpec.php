@@ -4,8 +4,8 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
-use MyMaps\Domain\Identity\Write\Account\Email;
-use MyMaps\Domain\Identity\Write\Account\Username;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\Username;
 use PhpSpec\ObjectBehavior;
 
 class CartographerSpec extends ObjectBehavior
