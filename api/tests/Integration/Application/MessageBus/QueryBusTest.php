@@ -11,7 +11,7 @@ use Behat\Behat\Context\Context;
 final class QueryBusTest implements Context
 {
     private MessageBus $queryBus;
-    private string $queryBusResult = '';
+    private array $queryBusResult = [];
 
     public function __construct(MessageBus $queryBus)
     {
@@ -23,7 +23,7 @@ final class QueryBusTest implements Context
      */
     public function submitTheCommand(): void
     {
-        $this->queryBusResult = $this->queryBus->handle(new DummyQuery());
+        $this->queryBusResult = $this->queryBus->handle(new DummyQuery())->normalize();
     }
 
     /**
@@ -31,7 +31,7 @@ final class QueryBusTest implements Context
      */
     public function queryBusGivesUsAResult(): void
     {
-        if ('a_result' !== $this->queryBusResult) {
+        if (['a_result'] !== $this->queryBusResult) {
             throw new \Exception("The query bus returned an unwanted result, a_result expected, {$this->queryBusResult} received");
         }
     }

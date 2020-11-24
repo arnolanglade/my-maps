@@ -11,7 +11,7 @@ interface MessageBus
     /**
      * @param object|Envelope $message
      *
-     * @return mixed
+     * @return ReadModel|void
      *
      * @throws \Exception
      */

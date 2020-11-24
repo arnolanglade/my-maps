@@ -87,6 +87,7 @@ services:
 
     # Map
     MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps'
+    MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlFindMapsByCartographer'
 
     MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
         arguments:
@@ -101,6 +102,6 @@ services:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: [ 'controller.service_arguments' ]
 
-    MyMaps\Domain\Cartography\Query\Map\UseCase\GetMyMapsHandler:
+    MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false

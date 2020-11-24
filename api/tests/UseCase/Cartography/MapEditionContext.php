@@ -11,10 +11,11 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
-use MyMaps\Domain\Cartography\Query\Map\UseCase\GetMyMaps;
+use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Identity\Write\Account\Email;
 use MyMaps\Domain\Identity\Write\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 
@@ -25,7 +26,7 @@ class MapEditionContext implements Context
     private MessageValidationContext $validator;
     private Maps $maps;
     private Cartographers $cartographers;
-    private $getMyMapResult;
+    private array $normalizedMaps;
 
     public function __construct(
         MessageBus $commandBus,
@@ -103,7 +104,7 @@ class MapEditionContext implements Context
      */
     public function pepitoGetsHisMaps($username)
     {
-        $this->getMyMapResult = $this->queryBus->handle(new GetMyMaps($username));
+        $this->normalizedMaps = $this->queryBus->handle(new GetCartographerMaps($username))->normalize();
     }
 
     /**
@@ -111,12 +112,24 @@ class MapEditionContext implements Context
      */
     public function pepitoOnlyGetsTheMap($mapName)
     {
-        foreach ($this->getMyMapResult as $map) {
-            if ($map->hasName($mapName)) {
+        foreach ($this->normalizedMaps as $map) {
+            if ($map['name'] === $mapName) {
                 return;
             }
         }
 
         throw new \Exception("The map $mapName does not belong to result");
+    }
+
+    /**
+     * @Then Pepito cannot see the map :mapName
+     */
+    public function pepitoCannotSeeTheMap($mapName)
+    {
+        foreach ($this->normalizedMaps as $map) {
+            if ($map['name'] === $mapName) {
+                throw new \Exception("The map $mapName must not belong to result");
+            }
+        }
     }
 }

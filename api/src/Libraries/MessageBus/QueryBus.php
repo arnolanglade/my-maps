@@ -19,7 +19,7 @@ final class QueryBus implements MessageBus
     /**
      * {@inheritdoc}
      */
-    public function handle($query)
+    public function handle($query): ReadModel
     {
         return $this->handleMessage($query);
     }
