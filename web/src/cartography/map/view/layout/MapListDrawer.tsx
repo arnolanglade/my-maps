@@ -41,6 +41,10 @@ const useStyles = makeStyles((theme) => ({
             width: drawerWidth,
         },
     },
+    mapLink: {
+        color: 'inherit',
+        textDecoration: 'inherit'
+    },
     drawerHeader: {
         display: 'flex',
         alignItems: 'center',
@@ -80,13 +84,15 @@ const MapListDrawer: React.FC<{
     };
 
     return (
-        <Drawer variant="persistent" anchor={'left'}
-                open={isDrawerOpen}
-                className={classes.drawer}
-                classes={{
-                    paper: classes.drawerPaper,
-                }}
-                onClose={onCloseDrawer(false)}>
+        <Drawer
+            variant="persistent" anchor={'left'}
+            open={isDrawerOpen}
+            className={classes.drawer}
+            classes={{
+                paper: classes.drawerPaper,
+            }}
+            onClose={onCloseDrawer(false)}
+        >
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
                     {formatMessage({id: 'cartography.maps.title'})}
@@ -100,12 +106,13 @@ const MapListDrawer: React.FC<{
                     <ChevronLeftIcon/>
                 </IconButton>
             </div>
+
             <Divider/>
 
             <List>
                 {maps.map((map, index) => (
-                    <ListItem button key={map.id}>
-                        <Link to={`/maps/${map.id}`}>
+                    <ListItem button key={map.mapId}>
+                        <Link to={`/maps/${map.mapId}`} className={classes.mapLink}>
                             <ListItemText primary={map.name}/>
                         </Link>
                     </ListItem>

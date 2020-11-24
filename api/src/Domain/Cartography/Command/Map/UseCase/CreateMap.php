@@ -16,7 +16,7 @@ final class CreateMap
     public string $cartographer;
     public string $mapId;
 
-    public function __construct(string $name, string $cartographer, string $mapId = '')
+    public function __construct(string $name, string $cartographer = '', string $mapId = '')
     {
         $this->name = $name;
         $this->mapId = $mapId;
