@@ -15,14 +15,15 @@ use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Libraries\MessageBus\MessageBus;
-use MyMaps\Libraries\MessageBus\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 
 class MapEditionContext implements Context
 {
     private MessageBus $commandBus;
-    private MessageBus $queryBus;
+    private QueryBus $queryBus;
     private MessageValidationContext $validator;
     private Maps $maps;
     private Cartographers $cartographers;
@@ -30,7 +31,7 @@ class MapEditionContext implements Context
 
     public function __construct(
         MessageBus $commandBus,
-        MessageBus $queryBus,
+        QueryBus $queryBus,
         MessageValidationContext $validator,
         Maps $maps,
         Cartographers $cartographers

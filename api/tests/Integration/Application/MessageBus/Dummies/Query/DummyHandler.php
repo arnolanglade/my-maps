@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\Integration\Application\MessageBus\Dummies\Query;
 
-use MyMaps\Libraries\MessageBus\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use Symfony\Component\Messenger\Handler\MessageHandlerInterface;
 
 final class DummyHandler implements MessageHandlerInterface

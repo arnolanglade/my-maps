@@ -3,7 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Query\Map;
 
 use MyMaps\Domain\Cartography\Query\Map\Map;
-use MyMaps\Libraries\MessageBus\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use PhpSpec\ObjectBehavior;
 
 class MapSpec extends ObjectBehavior

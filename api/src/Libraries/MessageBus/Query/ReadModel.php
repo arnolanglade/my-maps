@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Libraries\MessageBus;
+namespace MyMaps\Libraries\MessageBus\Query;
 
 interface ReadModel
 {

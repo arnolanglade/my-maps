@@ -7,8 +7,8 @@ namespace MyMaps\Infrastructure\Cartography\Map\Storage;
 use Doctrine\DBAL\Driver\Connection;
 use MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer;
 use MyMaps\Domain\Cartography\Query\Map\Map;
-use MyMaps\Libraries\MessageBus\ReadModel;
-use MyMaps\Libraries\MessageBus\SetOfReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
 class PostgreSqlFindMapsByCartographer implements FindMapsByCartographer
 {

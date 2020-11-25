@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map;
 
-use MyMaps\Libraries\MessageBus\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class Map implements ReadModel
 {

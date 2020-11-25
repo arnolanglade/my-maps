@@ -16,10 +16,6 @@ services:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
 
-    MyMaps\Tests\Integration\Application\MessageBus\QueryBusTest:
-        arguments:
-            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'
-
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DatabaseTransactionHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
@@ -67,4 +63,3 @@ services:
     MyMaps\Tests\UseCase\Cartography\MapEditionContext:
         arguments:
             $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'

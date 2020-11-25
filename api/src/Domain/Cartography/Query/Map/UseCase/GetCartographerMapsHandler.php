@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Query\Map\UseCase;
 
 use MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer;
-use MyMaps\Libraries\MessageBus\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class GetCartographerMapsHandler
 {

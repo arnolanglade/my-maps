@@ -16,7 +16,8 @@ services:
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
     MyMaps\Libraries\MessageBus\CommandBus: ~
     MyMaps\Libraries\MessageBus\EventBus: ~
-    MyMaps\Libraries\MessageBus\QueryBus: ~
+    MyMaps\Libraries\MessageBus\Query\MessengerQueryBus: ~
+    MyMaps\Libraries\MessageBus\Query\QueryBus: '@MyMaps\Libraries\MessageBus\Query\MessengerQueryBus'
 
     ### Application
     MyMaps\Infrastructure\Application\Exception\NormalizeAnException:
@@ -103,8 +104,6 @@ services:
         tags: [ 'controller.service_arguments' ]
 
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
-        arguments:
-            $queryBus: '@MyMaps\Libraries\MessageBus\QueryBus'
         tags: [ 'controller.service_arguments' ]
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:

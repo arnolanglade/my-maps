@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map\UseCase;
 
-final class GetCartographerMaps
+use MyMaps\Libraries\MessageBus\Query\Query;
+
+final class GetCartographerMaps implements Query
 {
     private string $username;
 

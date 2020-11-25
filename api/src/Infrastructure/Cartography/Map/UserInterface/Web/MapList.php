@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -13,11 +13,11 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class MapList
 {
-    private MessageBus $queryBus;
+    private QueryBus $queryBus;
     private TokenStorageInterface $tokenStorage;
 
     public function __construct(
-        MessageBus $queryBus,
+        QueryBus $queryBus,
         TokenStorageInterface $tokenStorage
     ) {
         $this->queryBus = $queryBus;

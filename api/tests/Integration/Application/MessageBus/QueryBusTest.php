@@ -5,15 +5,16 @@ declare(strict_types=1);
 namespace MyMaps\Tests\Integration\Application\MessageBus;
 
 use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\Integration\Application\MessageBus\Dummies\Query\DummyQuery;
 use Behat\Behat\Context\Context;
 
 final class QueryBusTest implements Context
 {
-    private MessageBus $queryBus;
+    private QueryBus $queryBus;
     private array $queryBusResult = [];
 
-    public function __construct(MessageBus $queryBus)
+    public function __construct(QueryBus $queryBus)
     {
         $this->queryBus = $queryBus;
     }

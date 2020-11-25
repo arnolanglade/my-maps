@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Libraries\MessageBus;
+namespace MyMaps\Libraries\MessageBus\Query;
 
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-final class QueryBus implements MessageBus
+final class MessengerQueryBus implements QueryBus
 {
     use HandleTrait { handle as private handleMessage; }
 
@@ -19,7 +19,7 @@ final class QueryBus implements MessageBus
     /**
      * {@inheritdoc}
      */
-    public function handle($query): ReadModel
+    public function handle(Query $query): ReadModel
     {
         return $this->handleMessage($query);
     }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Specification\MyMaps\Libraries\MessageBus;
+namespace Specification\MyMaps\Libraries\MessageBus\Query;
 
-use MyMaps\Libraries\MessageBus\ReadModel;
-use MyMaps\Libraries\MessageBus\SetOfReadModel;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use PhpSpec\ObjectBehavior;
 
 class SetOfReadModelSpec extends ObjectBehavior
@@ -24,7 +24,7 @@ class SetOfReadModelSpec extends ObjectBehavior
 
     function it is a read model()
     {
-        $this->shouldImplement(ReadModel::class);
+        $this->shouldImplement(\MyMaps\Libraries\MessageBus\Query\ReadModel::class);
     }
 
     function it normalizes an iterable result()
