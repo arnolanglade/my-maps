@@ -9,6 +9,11 @@ trait EventRecorderCapabilities
     /** @var Event[] */
     private array $recordedEvents = [];
 
+    private function recordEvent(Event $message): void
+    {
+        $this->recordedEvents[] = $message;
+    }
+
     /**
      * @return Event[]
      */
@@ -23,11 +28,6 @@ trait EventRecorderCapabilities
     public function eraseRecordedEvents(): void
     {
         $this->recordedEvents = [];
-    }
-
-    protected function recordEvent(Event $message): void
-    {
-        $this->recordedEvents[] = $message;
     }
 
     public function hasRecordedEvent(string $eventClassname): bool
