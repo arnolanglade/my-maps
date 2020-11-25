@@ -22,7 +22,12 @@ describe('Map List Drawer', () => {
                 "cartography.maps.title": "Your maps",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <MapListDrawer isDrawerOpen={true} closeDrawer={jest.fn()} openCreateMapDialog={jest.fn()}/>
+                    <MapListDrawer
+                        isDrawerOpen={true}
+                        refreshMapList={false}
+                        closeDrawer={jest.fn()}
+                        openCreateMapDialog={jest.fn()}
+                    />
                 </MemoryRouter>
             </IntlProvider>
         );
@@ -51,7 +56,12 @@ describe('Map List Drawer', () => {
                 "cartography.maps.title": "Your maps",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <MapListDrawer isDrawerOpen={true} closeDrawer={jest.fn()} openCreateMapDialog={jest.fn()}/>
+                    <MapListDrawer
+                        isDrawerOpen={true}
+                        refreshMapList={false}
+                        closeDrawer={jest.fn()}
+                        openCreateMapDialog={jest.fn()}
+                    />
                     <Route
                         path="*"
                         render={({history, location}) => {

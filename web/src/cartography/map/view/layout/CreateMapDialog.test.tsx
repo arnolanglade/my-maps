@@ -1,7 +1,6 @@
 import React from 'react';
 import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
-import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import CreateMapDialog from "./CreateMapDialog";
 
@@ -18,7 +17,11 @@ describe('Create a map', () => {
                 "create": "Create",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog isCreateMapDialogOpen={true} closeDialog={closeDialog}/>
+                <CreateMapDialog
+                    isCreateMapDialogOpen={true}
+                    refreshMapList={jest.fn()}
+                    closeDialog={closeDialog}
+                />
                 <ToastContainer
                     position="bottom-right"
                     pauseOnFocusLoss
@@ -46,7 +49,11 @@ describe('Create a map', () => {
                 "cancel": "Cancel",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
-                <CreateMapDialog isCreateMapDialogOpen={true} closeDialog={closeDialog}/>
+                <CreateMapDialog
+                    isCreateMapDialogOpen={true}
+                    refreshMapList={jest.fn()}
+                    closeDialog={closeDialog}
+                />
                 <ToastContainer
                     position="bottom-right"
                     pauseOnFocusLoss
@@ -84,7 +91,11 @@ describe('Create a map', () => {
                 "create": "Create",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog isCreateMapDialogOpen={true} closeDialog={closeDialog}/>
+                <CreateMapDialog
+                    isCreateMapDialogOpen={true}
+                    refreshMapList={jest.fn()}
+                    closeDialog={closeDialog}
+                />
                 <ToastContainer
                     position="bottom-right"
                     pauseOnFocusLoss

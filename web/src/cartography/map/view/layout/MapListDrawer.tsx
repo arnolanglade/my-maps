@@ -57,9 +57,10 @@ const useStyles = makeStyles((theme) => ({
 
 const MapListDrawer: React.FC<{
     isDrawerOpen: boolean,
+    refreshMapList: boolean,
     closeDrawer: () => void,
     openCreateMapDialog: () => void
-}> = ({isDrawerOpen, closeDrawer, openCreateMapDialog}) => {
+}> = ({isDrawerOpen, refreshMapList, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<MapList[]>();
@@ -71,11 +72,7 @@ const MapListDrawer: React.FC<{
         }
 
         getAndSetMapList();
-    }, []);
-
-    if (!maps) {
-        return null;
-    }
+    }, [isDrawerOpen, refreshMapList]);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -110,7 +107,7 @@ const MapListDrawer: React.FC<{
             <Divider/>
 
             <List>
-                {maps.map((map, index) => (
+                {maps?.map((map, index) => (
                     <ListItem button key={map.mapId}>
                         <Link to={`/maps/${map.mapId}`} className={classes.mapLink}>
                             <ListItemText primary={map.name}/>

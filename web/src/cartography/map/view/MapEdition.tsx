@@ -18,6 +18,7 @@ const MapEdition: React.FC = () => {
     const [map, setMap] = useState<MapService>();
     const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
+    const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
@@ -69,6 +70,7 @@ const MapEdition: React.FC = () => {
 
             <MapListDrawer
                 isDrawerOpen={isDrawerOpen}
+                refreshMapList={refreshMapList}
                 closeDrawer={() => toggleDrawerState(false)}
                 openCreateMapDialog={() => toggleCreateMapDialog(true)}
             />
@@ -76,6 +78,7 @@ const MapEdition: React.FC = () => {
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 closeDialog={() => toggleCreateMapDialog(false)}
+                refreshMapList={() => toggleRefreshMapList(!refreshMapList)}
             />
 
             <Mapbox markers={map?.markers}/>
