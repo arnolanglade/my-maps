@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Libraries\MessageBus;
+namespace MyMaps\Libraries\MessageBus\Command;
 
-trait PrivateMessageRecorderCapabilities
+trait EventRecorderCapabilities
 {
     /** @var object[] */
     private array $recordedEvents = [];

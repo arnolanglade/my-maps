@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
+use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 
 final class Map
 {
-    use PrivateMessageRecorderCapabilities;
+    use EventRecorderCapabilities;
 
     private MapId $mapId;
     private MapName $name;

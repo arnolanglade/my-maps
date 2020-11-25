@@ -6,11 +6,11 @@ namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\Username;
-use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
+use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 
 final class Cartographer
 {
-    use PrivateMessageRecorderCapabilities;
+    use EventRecorderCapabilities;
 
     private Username $username;
     private Email $email;

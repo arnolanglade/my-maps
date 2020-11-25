@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-use MyMaps\Libraries\MessageBus\PrivateMessageRecorderCapabilities;
+use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use Symfony\Component\Security\Core\User\User;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 final class Account
 {
-    use PrivateMessageRecorderCapabilities;
+    use EventRecorderCapabilities;
 
     private AccountId $accountId;
     private Username $username;
