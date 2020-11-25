@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account\UseCase\Creation;
 
+use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"CreateAnAccount", "Business"})
  * @Assert\Callback({"MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", "validate"})
  */
-final class CreateAnAccount
+final class CreateAnAccount implements Command
 {
     public string $accountId;
     /**

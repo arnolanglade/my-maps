@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\Integration\Application\MessageBus;
 
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DatabaseTransactionCommand;
 use MyMaps\Infrastructure\Application\Exception\InvalidFormException;
 use MyMaps\Tests\Integration\Application\MessageBus\Dummies\Event\DummySubscriber;
@@ -16,12 +16,12 @@ use Symfony\Component\Messenger\Exception\HandlerFailedException;
 final class CommandBusTest implements Context
 {
     private bool $validationFailed = false;
-    private MessageBus $commandBus;
+    private \MyMaps\Libraries\MessageBus\Command\CommandBus $commandBus;
     private DummySubscriber $dummySubscriber;
     private ?Connection $connection;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         DummySubscriber $dummySubscriber,
         Connection $connection = null
     ) {

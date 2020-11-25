@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap as Command;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,12 +16,12 @@ use Symfony\Component\Serializer\SerializerInterface;
 final class CreateMap
 {
     private SerializerInterface $serializer;
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private TokenStorageInterface $tokenStorage;
 
     public function __construct(
         SerializerInterface $serializer,
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         TokenStorageInterface $tokenStorage
     ) {
         $this->serializer = $serializer;

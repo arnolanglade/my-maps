@@ -6,13 +6,13 @@ namespace MyMaps\Infrastructure\Application\Fixture\Fixture;
 
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Infrastructure\Application\Fixture\Fixture;
-use MyMaps\Libraries\MessageBus\CommandBus;
+use MyMaps\Libraries\MessageBus\Command\MessengerCommandBus;
 
 final class LoadAccounts implements Fixture
 {
-    private CommandBus $commandBus;
+    private MessengerCommandBus $commandBus;
 
-    public function __construct(CommandBus $commandBus)
+    public function __construct(MessengerCommandBus $commandBus)
     {
         $this->commandBus = $commandBus;
     }

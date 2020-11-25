@@ -14,20 +14,20 @@ use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswo
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
 use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Command\Notification\SendNotification;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class ResetPasswordContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Accounts $accounts;
     private SendNotification $sendNotification;
     private HttpClient $httpClient;
     private MessageValidationContext $validator;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         Accounts $accounts,
         SendNotification $sendNotification,
         HttpClient $httpClient,

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,9 +15,9 @@ use Symfony\Component\Serializer\SerializerInterface;
 final class CreateAccount
 {
     private SerializerInterface $serializer;
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
 
-    public function __construct(SerializerInterface $serializer, MessageBus $commandBus)
+    public function __construct(SerializerInterface $serializer, CommandBus $commandBus)
     {
         $this->serializer = $serializer;
         $this->commandBus = $commandBus;

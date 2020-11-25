@@ -14,7 +14,7 @@ use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\Username;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
@@ -22,7 +22,7 @@ use Ramsey\Uuid\Uuid;
 
 class MapEditionContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private QueryBus $queryBus;
     private MessageValidationContext $validator;
     private Maps $maps;
@@ -30,7 +30,7 @@ class MapEditionContext implements Context
     private array $normalizedMaps;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         QueryBus $queryBus,
         MessageValidationContext $validator,
         Maps $maps,

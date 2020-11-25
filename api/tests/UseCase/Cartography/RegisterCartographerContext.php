@@ -9,15 +9,15 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 
 class RegisterCartographerContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Cartographers $cartographers;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         Cartographers $cartographers
     ) {
         $this->commandBus = $commandBus;

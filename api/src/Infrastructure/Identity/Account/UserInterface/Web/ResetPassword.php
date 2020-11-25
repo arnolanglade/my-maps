@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class ResetPassword
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private SerializerInterface $serializer;
 
-    public function __construct(MessageBus $commandBus, SerializerInterface $serializer)
+    public function __construct(CommandBus $commandBus, SerializerInterface $serializer)
     {
         $this->commandBus = $commandBus;
         $this->serializer = $serializer;

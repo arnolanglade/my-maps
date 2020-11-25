@@ -14,7 +14,8 @@ services:
 
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
-    MyMaps\Libraries\MessageBus\CommandBus: ~
+    MyMaps\Libraries\MessageBus\Command\MessengerCommandBus: ~
+    MyMaps\Libraries\MessageBus\Command\CommandBus: '@MyMaps\Libraries\MessageBus\Command\MessengerCommandBus'
     MyMaps\Libraries\MessageBus\Command\MessengerEventBus: ~
     MyMaps\Libraries\MessageBus\Command\EventBus: '@MyMaps\Libraries\MessageBus\Command\MessengerEventBus'
     MyMaps\Libraries\MessageBus\Query\MessengerQueryBus: ~
@@ -38,8 +39,6 @@ services:
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
@@ -62,13 +61,9 @@ services:
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     # Notification
@@ -94,8 +89,6 @@ services:
         autoconfigure: false
 
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: [ 'controller.service_arguments' ]
 
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:

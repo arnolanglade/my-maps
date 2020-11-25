@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
+use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"CreateMap", "Business"})
  */
-final class CreateMap
+final class CreateMap implements Command
 {
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;

@@ -7,7 +7,7 @@ namespace MyMaps\Tests\UseCase\Identity;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
@@ -15,10 +15,10 @@ use Webmozart\Assert\Assert;
 class LoginContext implements Context
 {
     private HttpClient $httpClient;
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Response $response;
 
-    public function __construct(HttpClient $httpClient, MessageBus $commandBus)
+    public function __construct(HttpClient $httpClient, CommandBus $commandBus)
     {
         $this->httpClient = $httpClient;
         $this->commandBus = $commandBus;

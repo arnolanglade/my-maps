@@ -13,18 +13,18 @@ use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Command\Notification\AccountCreatedNotification;
 use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Command\Notification\SendNotification;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class CreateAnAccountContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Accounts $accounts;
     private MessageValidationContext $validator;
     private SendNotification $sendNotification;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         Accounts $accounts,
         MessageValidationContext $validator,
         SendNotification $sendNotification

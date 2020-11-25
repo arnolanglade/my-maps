@@ -12,10 +12,6 @@ services:
     Symfony\Bundle\FrameworkBundle\KernelBrowser: '@test.client'
 
     ### Command bus
-    MyMaps\Tests\Integration\Application\MessageBus\CommandBusTest:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DatabaseTransactionHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
@@ -31,33 +27,6 @@ services:
         tags: [ { name: messenger.message_handler, bus: query.bus } ]
         autoconfigure: false
 
-    # Exception
-    MyMaps\Tests\Integration\Application\Exception\SerializeErrorContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
-    # Account
-    MyMaps\Tests\UseCase\Identity\CreateAnAccountContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
-    MyMaps\Tests\UseCase\Identity\ResetPasswordContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
-    MyMaps\Tests\UseCase\Identity\LoginContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
     # Notification
     MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'
 
-    # Cartographer
-    MyMaps\Tests\UseCase\Cartography\RegisterCartographerContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
-
-    # Map
-    MyMaps\Tests\UseCase\Cartography\MapEditionContext:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'

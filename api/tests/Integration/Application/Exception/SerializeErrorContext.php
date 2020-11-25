@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\Integration\Application\Exception;
 
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;
 use MyMaps\Tests\Integration\Application\Exception\Message\InvalidCommand;
 use MyMaps\Tests\HttpClient;
@@ -17,12 +17,12 @@ final class SerializeErrorContext implements Context
     use Comparison;
 
     private HttpClient $httpClient;
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Response $response;
 
     public function __construct(
         HttpClient $httpClient,
-        MessageBus $commandBus
+        CommandBus $commandBus
     ) {
         $this->httpClient = $httpClient;
         $this->commandBus = $commandBus;
