@@ -6,8 +6,9 @@ namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Libraries\MessageBus\Command\Event;
 
-final class CartographerRegistered
+final class CartographerRegistered implements Event
 {
     private Username $username;
     private Email $email;

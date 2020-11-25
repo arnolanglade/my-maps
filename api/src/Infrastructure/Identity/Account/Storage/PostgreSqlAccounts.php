@@ -12,14 +12,14 @@ use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\Username;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlAccounts implements Accounts
 {
     private Connection $connection;
-    private MessageBus $eventBus;
+    private EventBus $eventBus;
 
-    public function __construct(Connection $connection, MessageBus $eventBus)
+    public function __construct(Connection $connection, EventBus $eventBus)
     {
         $this->connection = $connection;
         $this->eventBus = $eventBus;

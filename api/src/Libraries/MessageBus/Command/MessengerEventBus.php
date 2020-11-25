@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Libraries\MessageBus;
+namespace MyMaps\Libraries\MessageBus\Command;
 
 use Symfony\Component\Messenger\MessageBusInterface;
 
-final class EventBus implements MessageBus
+final class MessengerEventBus implements EventBus
 {
     private MessageBusInterface $eventBus;
 
@@ -18,7 +18,7 @@ final class EventBus implements MessageBus
     /**
      * {@inheritdoc}
      */
-    public function handle($event): void
+    public function handle(Event $event): void
     {
         $this->eventBus->dispatch($event);
     }

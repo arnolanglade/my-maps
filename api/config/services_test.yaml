@@ -20,8 +20,6 @@ services:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DummyHandler:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 

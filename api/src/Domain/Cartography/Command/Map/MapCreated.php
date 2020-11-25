@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
-final class MapCreated
+use MyMaps\Libraries\MessageBus\Command\Event;
+
+final class MapCreated implements Event
 {
     private MapId $mapId;
     private MapName $name;

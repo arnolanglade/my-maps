@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-final class AccountCreated
+use MyMaps\Libraries\MessageBus\Command\Event;
+
+final class AccountCreated implements Event
 {
     private AccountId $accountId;
     private Username $username;

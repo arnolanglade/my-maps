@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-final class RenewalPasswordTokenGenerated
+use MyMaps\Libraries\MessageBus\Command\Event;
+
+final class RenewalPasswordTokenGenerated implements Event
 {
     private AccountId $accountId;
     private Username $username;

@@ -10,14 +10,14 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlMaps implements Maps
 {
     private Connection $connection;
-    private MessageBus $eventBus;
+    private EventBus $eventBus;
 
-    public function __construct(Connection $connection, MessageBus $eventBus)
+    public function __construct(Connection $connection, EventBus $eventBus)
     {
         $this->connection = $connection;
         $this->eventBus = $eventBus;

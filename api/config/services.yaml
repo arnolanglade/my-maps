@@ -15,7 +15,8 @@ services:
     # Library
     MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
     MyMaps\Libraries\MessageBus\CommandBus: ~
-    MyMaps\Libraries\MessageBus\EventBus: ~
+    MyMaps\Libraries\MessageBus\Command\MessengerEventBus: ~
+    MyMaps\Libraries\MessageBus\Command\EventBus: '@MyMaps\Libraries\MessageBus\Command\MessengerEventBus'
     MyMaps\Libraries\MessageBus\Query\MessengerQueryBus: ~
     MyMaps\Libraries\MessageBus\Query\QueryBus: '@MyMaps\Libraries\MessageBus\Query\MessengerQueryBus'
 
@@ -28,8 +29,6 @@ services:
     MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
     MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
@@ -79,8 +78,6 @@ services:
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
 
     MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
@@ -91,8 +88,6 @@ services:
     MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlFindMapsByCartographer'
 
     MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]

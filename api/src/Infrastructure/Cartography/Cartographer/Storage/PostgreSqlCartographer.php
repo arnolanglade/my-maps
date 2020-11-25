@@ -10,14 +10,14 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
 use MyMaps\Domain\Identity\Command\Account\Username;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlCartographer implements Cartographers
 {
     private Connection $connection;
-    private MessageBus $eventBus;
+    private EventBus $eventBus;
 
-    public function __construct(Connection $connection, MessageBus $eventBus)
+    public function __construct(Connection $connection, EventBus $eventBus)
     {
         $this->connection = $connection;
         $this->eventBus = $eventBus;

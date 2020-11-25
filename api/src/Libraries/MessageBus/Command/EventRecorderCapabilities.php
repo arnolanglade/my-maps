@@ -6,11 +6,11 @@ namespace MyMaps\Libraries\MessageBus\Command;
 
 trait EventRecorderCapabilities
 {
-    /** @var object[] */
+    /** @var Event[] */
     private array $recordedEvents = [];
 
     /**
-     * @return object[]
+     * @return Event[]
      */
     public function recordedMessages(): array
     {
@@ -25,7 +25,7 @@ trait EventRecorderCapabilities
         $this->recordedEvents = [];
     }
 
-    protected function recordEvent(object $message): void
+    protected function recordEvent(Event $message): void
     {
         $this->recordedEvents[] = $message;
     }
