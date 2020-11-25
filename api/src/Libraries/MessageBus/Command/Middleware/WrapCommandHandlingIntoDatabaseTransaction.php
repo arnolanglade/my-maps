@@ -1,6 +1,6 @@
 <?php
 
-namespace MyMaps\Libraries\MessageBus\Middleware;
+namespace MyMaps\Libraries\MessageBus\Command\Middleware;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Messenger\Envelope;
@@ -9,7 +9,7 @@ use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
 use Symfony\Component\Messenger\Middleware\StackInterface;
 use Symfony\Component\Messenger\Stamp\HandledStamp;
 
-class DatabaseTransactionMiddleware implements MiddlewareInterface
+class WrapCommandHandlingIntoDatabaseTransaction implements MiddlewareInterface
 {
     private Connection $connection;
 

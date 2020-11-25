@@ -1,5 +1,3 @@
-parameters:
-
 services:
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
@@ -13,7 +11,7 @@ services:
             - '../src/Infrastructure/Application/Fixture/'
 
     # Library
-    MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
+    MyMaps\Libraries\MessageBus\Command\Middleware\WrapCommandHandlingIntoDatabaseTransaction: ~
     MyMaps\Libraries\MessageBus\Command\MessengerCommandBus: ~
     MyMaps\Libraries\MessageBus\Command\CommandBus: '@MyMaps\Libraries\MessageBus\Command\MessengerCommandBus'
     MyMaps\Libraries\MessageBus\Command\MessengerEventBus: ~
