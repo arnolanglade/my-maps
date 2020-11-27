@@ -114,7 +114,7 @@ const MapEdition: React.FC = () => {
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 closeDialog={() => toggleCreateMapDialog(false)}
-                refreshMapList={() => toggleRefreshMapList(!refreshMapList)}
+                onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
             />
         </div>
     );

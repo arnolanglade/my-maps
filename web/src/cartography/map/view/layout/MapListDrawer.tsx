@@ -3,16 +3,7 @@ import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Link} from "react-router-dom";
 import {getMapList, MapList} from "../../map-service";
-import {
-    Avatar,
-    Divider,
-    Drawer,
-    IconButton,
-    List,
-    ListItem,
-    ListItemText,
-    Typography
-} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemText, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 
