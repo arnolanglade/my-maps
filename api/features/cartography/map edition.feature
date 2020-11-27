@@ -15,3 +15,13 @@ Feature: Map edition
     Given Pepito has an account
     When Pepito wants to create a map "Bons plan sur Nantes"
     Then The map is created
+
+#Rule: Cartographer only sees his maps
+
+  Scenario: Cartographer map list
+    Given the following cartographers "Pepito, Arnaud"
+    And Arnaud has created a map "Bon plan Bordeaux"
+    And Pepito has created a map "Bon plan Nantes"
+    When Pepito gets his maps
+    Then Pepito only gets the map "Bon plan Nantes"
+    And Pepito cannot see the map "Bon plan Bordeaux"

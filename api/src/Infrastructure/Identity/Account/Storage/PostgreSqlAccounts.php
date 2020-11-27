@@ -6,20 +6,20 @@ namespace MyMaps\Infrastructure\Identity\Account\Storage;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Identity\Write\Account\Account;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\Email;
-use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
-use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Write\Account\Username;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Domain\Identity\Command\Account\Account;
+use MyMaps\Domain\Identity\Command\Account\Accounts;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
+use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlAccounts implements Accounts
 {
     private Connection $connection;
-    private MessageBus $eventBus;
+    private EventBus $eventBus;
 
-    public function __construct(Connection $connection, MessageBus $eventBus)
+    public function __construct(Connection $connection, EventBus $eventBus)
     {
         $this->connection = $connection;
         $this->eventBus = $eventBus;

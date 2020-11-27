@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map;
+
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
+
+final class Map
+{
+    use EventRecorderCapabilities;
+
+    private MapId $mapId;
+    private MapName $name;
+    private Username $cartographer;
+
+    public function __construct(MapId $mapId, Username $cartographer, MapName $name)
+    {
+        $this->mapId = $mapId;
+        $this->cartographer = $cartographer;
+        $this->name = $name;
+
+        $this->recordEvent(new MapCreated($mapId, $name));
+    }
+
+    public static function create(string $mapId, string $cartographer, string $name): self
+    {
+        return new self(new MapId($mapId), new Username($cartographer), new MapName($name));
+    }
+
+    /**
+     * @param array{mapId: string, cartographer: string, name: string} $state
+     */
+    public static function fromState(array $state): self
+    {
+        $allowedKeys = ['mapId', 'cartographer', 'name'];
+        \Safe\sort($allowedKeys);
+
+        $availableKeys = \array_keys($state);
+        \Safe\sort($availableKeys);
+
+        if ($availableKeys !== $allowedKeys) {
+            $allowedKeysAsString = implode(', ', $allowedKeys);
+            $availableKeysAsString = implode(', ', $availableKeys);
+            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
+        }
+
+        $map = new self(new MapId($state['mapId']), new Username($state['cartographer']), new MapName($state['name']));
+        $map->eraseRecordedEvents();
+
+        return $map;
+    }
+
+    public function id(): MapId
+    {
+        return $this->mapId;
+    }
+
+    /**
+     * @return array{mapId: string, cartographer: string, name: string}
+     */
+    public function toState(): array
+    {
+        return [
+            'mapId' => (string) $this->mapId,
+            'cartographer' => (string) $this->cartographer,
+            'name' => (string) $this->name,
+        ];
+    }
+
+    public function hasSameState(Map $map): bool
+    {
+        return md5(serialize([
+                'mapId' => (string) $this->mapId,
+                'cartographer' => (string) $this->cartographer,
+                'name' => (string) $this->name,
+            ])) === md5(serialize([
+                'mapId' => (string) $map->mapId,
+                'cartographer' => (string) $map->cartographer,
+                'name' => (string) $map->name,
+            ]));
+    }
+}

@@ -6,7 +6,7 @@ framework:
                 middleware:
                     - validation
                     - dispatch_after_current_bus
-                    - MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware
+                    - MyMaps\Libraries\MessageBus\Command\Middleware\WrapCommandHandlingIntoDatabaseTransaction
             query.bus: ~
             event.bus:
                 default_middleware: allow_no_handlers

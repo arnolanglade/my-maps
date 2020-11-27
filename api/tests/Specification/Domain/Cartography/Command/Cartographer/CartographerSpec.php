@@ -1,0 +1,60 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
+
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\Username;
+use PhpSpec\ObjectBehavior;
+
+class CartographerSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(new Username('Pepito'), new Email('pepito@gmail.com'));
+
+        $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Cartographer::class);
+    }
+
+    function it register a cartographer()
+    {
+        $this::register('Pepito', 'pepito@gmail.com')
+            ->shouldBeLike(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')));
+    }
+
+    function it turns an cartographer into an array()
+    {
+        $this->toState()->shouldReturn([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+    }
+
+    function it creates an cartographer from state()
+    {
+        $account = $this::fromState([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+
+        $account->hasSameState(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')))->shouldReturn(true);
+        $account->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[]]);
+    }
+
+    function it checks if another account has the same state()
+    {
+        $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com'))->shouldReturn(true);
+        $this->hasSameState(Cartographer::register('Pepi', 'pepito@gmail.com'))->shouldReturn(false);
+    }
+}

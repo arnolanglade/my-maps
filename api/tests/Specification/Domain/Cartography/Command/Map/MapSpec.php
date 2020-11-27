@@ -1,0 +1,87 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Command\Map;
+
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Map;
+use MyMaps\Domain\Cartography\Command\Map\MapCreated;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\MapName;
+use PhpSpec\ObjectBehavior;
+use Symfony\Component\Security\Core\User\User;
+
+class MapSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username('Pepito'),
+            new MapName('Bons plans sur Nantes')
+        );
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Map::class);
+    }
+
+    function it creates a map()
+    {
+        $map = $this::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes');
+
+        $map->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes')
+            )
+        )->shouldReturn(true);
+        $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
+    }
+
+    function it creates a map from state()
+    {
+        $map = $this::fromState([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'cartographer' => 'Pepito',
+            'name' => 'Bons plans sur Nantes',
+        ]);
+
+        $map->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes')
+            )
+        );
+        $map->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+        ]]);
+    }
+
+    function it has a id()
+    {
+        $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+    }
+
+    function it turns an map into an array()
+    {
+        $this->toState()->shouldReturn([
+            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'cartographer' => 'Pepito',
+            'name' => 'Bons plans sur Nantes',
+        ]);
+    }
+
+    function it checks if another map has the same state()
+    {
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes'))->shouldReturn(true);
+        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Nantes'))->shouldReturn(false);
+    }
+}

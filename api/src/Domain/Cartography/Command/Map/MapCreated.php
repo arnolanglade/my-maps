@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map;
+
+use MyMaps\Libraries\MessageBus\Command\Event;
+
+final class MapCreated implements Event
+{
+    private MapId $mapId;
+    private MapName $name;
+
+    public function __construct(MapId $mapId, MapName $name)
+    {
+        $this->mapId = $mapId;
+        $this->name = $name;
+    }
+
+    public function mapId(): MapId
+    {
+        return $this->mapId;
+    }
+
+    public function mane(): MapName
+    {
+        return $this->name;
+    }
+}

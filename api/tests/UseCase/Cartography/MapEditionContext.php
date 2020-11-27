@@ -6,26 +6,41 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Map\MapId;
-use MyMaps\Domain\Cartography\Map\Maps;
-use MyMaps\Domain\Cartography\Map\UseCase\CreateMap;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
+use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
+use Ramsey\Uuid\Uuid;
 
 class MapEditionContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
+    private QueryBus $queryBus;
     private MessageValidationContext $validator;
     private Maps $maps;
+    private Cartographers $cartographers;
+    private array $normalizedMaps;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
+        QueryBus $queryBus,
         MessageValidationContext $validator,
-        Maps $maps
+        Maps $maps,
+        Cartographers $cartographers
     ) {
         $this->commandBus = $commandBus;
+        $this->queryBus = $queryBus;
         $this->validator = $validator;
         $this->maps = $maps;
+        $this->cartographers = $cartographers;
     }
 
     /**
@@ -33,7 +48,7 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName()
     {
-        $this->validator->validateMessage(new CreateMap('', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->validator->validateMessage(new CreateMap('', 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     /**
@@ -41,7 +56,7 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMap($mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->commandBus->handle(new CreateMap($mapName, 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     /**
@@ -50,5 +65,72 @@ class MapEditionContext implements Context
     public function pepitoCanEditTheMap()
     {
         $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+    }
+
+    /**
+     * @Transform :cartographers
+     */
+    public function castCartographerListToArray(string $listOfCartographers)
+    {
+        if ('' === $listOfCartographers) {
+            return [];
+        }
+
+        return array_map('trim', explode(',', $listOfCartographers));
+    }
+
+    /**
+     * @Given the following cartographers :cartographers
+     */
+    public function theFollowingCartographers($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(new Cartographer(
+                new Username($cartographer),
+                new Email("$cartographer@gmail.com")
+            ));
+        }
+    }
+
+    /**
+     * @Given :username has created a map :mapName
+     */
+    public function arnaudHasCreatedAMap($username, $mapName)
+    {
+        $this->commandBus->handle(new CreateMap($mapName, $username, Uuid::uuid4()->toString()));
+    }
+
+    /**
+     * @When :username gets his maps
+     */
+    public function pepitoGetsHisMaps($username)
+    {
+        $this->normalizedMaps = $this->queryBus->handle(new GetCartographerMaps($username))->normalize();
+    }
+
+    /**
+     * @Then Pepito only gets the map :mapName
+     */
+    public function pepitoOnlyGetsTheMap($mapName)
+    {
+        foreach ($this->normalizedMaps as $map) {
+            if ($map['name'] === $mapName) {
+                return;
+            }
+        }
+
+        throw new \Exception("The map $mapName does not belong to result");
+    }
+
+    /**
+     * @Then Pepito cannot see the map :mapName
+     */
+    public function pepitoCannotSeeTheMap($mapName)
+    {
+        foreach ($this->normalizedMaps as $map) {
+            if ($map['name'] === $mapName) {
+                throw new \Exception("The map $mapName must not belong to result");
+            }
+        }
     }
 }

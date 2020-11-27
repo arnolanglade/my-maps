@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command;
 
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Libraries\MessageBus\Command\EventBus;
 use MyMaps\Tests\Integration\Application\MessageBus\Dummies\Event\DummyEvent;
 use Symfony\Component\Messenger\Handler\MessageHandlerInterface;
 
 final class DummyHandler implements MessageHandlerInterface
 {
-    private MessageBus $eventBus;
+    private EventBus $eventBus;
 
-    public function __construct(MessageBus $eventBus)
+    public function __construct(EventBus $eventBus)
     {
         $this->eventBus = $eventBus;
     }

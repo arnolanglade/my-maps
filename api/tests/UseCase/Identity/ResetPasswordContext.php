@@ -6,28 +6,28 @@ namespace MyMaps\Tests\UseCase\Identity;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Identity\Write\Account\Accounts;
-use MyMaps\Domain\Identity\Write\Account\RenewalPasswordToken;
-use MyMaps\Domain\Identity\Write\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccount;
-use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPassword;
-use MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPassword;
-use MyMaps\Domain\Identity\Write\Notification\AskForNewPasswordNotification;
-use MyMaps\Domain\Identity\Write\Notification\SendNotification;
-use MyMaps\Libraries\MessageBus\MessageBus;
+use MyMaps\Domain\Identity\Command\Account\Accounts;
+use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
+use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPassword;
+use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
+use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
+use MyMaps\Domain\Identity\Command\Notification\SendNotification;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class ResetPasswordContext implements Context
 {
-    private MessageBus $commandBus;
+    private CommandBus $commandBus;
     private Accounts $accounts;
     private SendNotification $sendNotification;
     private HttpClient $httpClient;
     private MessageValidationContext $validator;
 
     public function __construct(
-        MessageBus $commandBus,
+        CommandBus $commandBus,
         Accounts $accounts,
         SendNotification $sendNotification,
         HttpClient $httpClient,

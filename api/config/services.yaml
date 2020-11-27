@@ -1,5 +1,3 @@
-parameters:
-
 services:
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
@@ -13,10 +11,13 @@ services:
             - '../src/Infrastructure/Application/Fixture/'
 
     # Library
-    MyMaps\Libraries\MessageBus\Middleware\DatabaseTransactionMiddleware: ~
-    MyMaps\Libraries\MessageBus\CommandBus: ~
-    MyMaps\Libraries\MessageBus\EventBus: ~
-    MyMaps\Libraries\MessageBus\QueryBus: ~
+    MyMaps\Libraries\MessageBus\Command\Middleware\WrapCommandHandlingIntoDatabaseTransaction: ~
+    MyMaps\Libraries\MessageBus\Command\MessengerCommandBus: ~
+    MyMaps\Libraries\MessageBus\Command\CommandBus: '@MyMaps\Libraries\MessageBus\Command\MessengerCommandBus'
+    MyMaps\Libraries\MessageBus\Command\MessengerEventBus: ~
+    MyMaps\Libraries\MessageBus\Command\EventBus: '@MyMaps\Libraries\MessageBus\Command\MessengerEventBus'
+    MyMaps\Libraries\MessageBus\Query\MessengerQueryBus: ~
+    MyMaps\Libraries\MessageBus\Query\QueryBus: '@MyMaps\Libraries\MessageBus\Query\MessengerQueryBus'
 
     ### Application
     MyMaps\Infrastructure\Application\Exception\NormalizeAnException:
@@ -24,79 +25,73 @@ services:
         arguments: [ '@MyMaps\Infrastructure\Application\Exception\NormalizeAnException.inner' ]
 
     ### Account
-    MyMaps\Domain\Identity\Write\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
+    MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
     MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\CreateAnAccountHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
         tags: ['controller.service_arguments']
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
+    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
-    MyMaps\Domain\Identity\Write\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
+    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: ['controller.service_arguments']
 
     # Notification
-    MyMaps\Domain\Identity\Write\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
+    MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
 
     # Cartographer
-    MyMaps\Domain\Cartography\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
+    MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
 
     MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
-    MyMaps\Domain\Cartography\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
+    MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
 
     # Map
-    MyMaps\Domain\Cartography\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps'
+    MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps'
+    MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlFindMapsByCartographer'
 
     MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
-        arguments:
-            $eventBus: '@MyMaps\Libraries\MessageBus\EventBus'
 
-    MyMaps\Domain\Cartography\Map\UseCase\CreateMapHandler:
+    MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
-        arguments:
-            $commandBus: '@MyMaps\Libraries\MessageBus\CommandBus'
         tags: [ 'controller.service_arguments' ]
+
+    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
+        tags: [ 'controller.service_arguments' ]
+
+    MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
