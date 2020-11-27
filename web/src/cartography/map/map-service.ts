@@ -28,14 +28,14 @@ export type Marker = {
     },
 };
 
-export type MapService = {
+export type Map = {
     id: string,
     name: string,
     markers: Marker[]
 };
 
-export const getMap = (mapId: string): MapService => {
-    const maps: {[key:string]: MapService} = {
+export const getMap = (mapId: string): Map => {
+    const maps: {[key:string]: Map} = {
         'ca5c4290-3223-4fd7-b884-a5094721a969': {
             id: 'ca5c4290-3223-4fd7-b884-a5094721a969',
             name: 'Edimbourg',

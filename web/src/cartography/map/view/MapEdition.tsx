@@ -3,7 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
-import {getMap, MapService} from '../map-service';
+import {getMap, Map} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
@@ -31,7 +31,7 @@ const MapEdition: React.FC = () => {
     const {mapId} = useParams<{ mapId: string }>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
-    const [map, setMap] = useState<MapService>();
+    const [map, setMap] = useState<Map>();
     const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
