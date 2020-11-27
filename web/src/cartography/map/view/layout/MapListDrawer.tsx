@@ -33,7 +33,7 @@ const useStyles = makeStyles((theme) => ({
         width: '100%'
     },
     drawerPaper: {
-        marginTop: 80,
+        marginTop: 75,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
         },

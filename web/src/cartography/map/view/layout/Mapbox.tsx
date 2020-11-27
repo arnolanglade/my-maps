@@ -27,7 +27,9 @@ const useStyles = makeStyles((theme) => ({
         width: '100%'
     },
     drawerPaper: {
-        marginTop: 80,
+        height: 'calc(100vh - 75px)',
+        position: 'absolute',
+        bottom: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
         },
@@ -51,11 +53,6 @@ const useStyles = makeStyles((theme) => ({
     drawerCategory: {
         margin: theme.spacing(0.5, 0.5),
     },
-    mapContainer: {
-        width: '100%',
-        height: 'calc(100vh - 80px)',
-        paddingTop: 80,
-    },
     control: {
         position: 'absolute',
         right: 10,
@@ -78,7 +75,7 @@ const useStyles = makeStyles((theme) => ({
     geocoderContainer: {
         position: 'absolute',
         left: 10,
-        top: 90,
+        top: 10,
         [theme.breakpoints.down('sm')]: {
             width: 'calc(100% - 20px)',
         },
@@ -135,7 +132,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
     };
 
     return (
-        <div className={classes.mapContainer}>
+        <>
             <Drawer
                 variant="persistent"
                 anchor={'left'}
@@ -278,7 +275,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                     />
                 </div>
             </ReactMapGL>
-        </div>
+        </>
     );
 };
 

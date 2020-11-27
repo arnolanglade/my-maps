@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
@@ -10,9 +11,19 @@ import CreateMapDialog from "./layout/CreateMapDialog";
 import Mapbox from "./layout/Mapbox";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
+const useStyles = makeStyles((theme) => ({
+    mapContainer: {
+        width: '100%',
+        height: 'calc(100vh - 75px)',
+        position: 'absolute',
+        bottom: 0,
+    },
+}));
+
 const MapEdition: React.FC = () => {
+    const classes = useStyles();
     const history = useHistory();
-    const {mapId} = useParams<{mapId: string}>()
+    const {mapId} = useParams<{ mapId: string }>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<MapService>();
@@ -68,20 +79,21 @@ const MapEdition: React.FC = () => {
                 profilePopoverAnchor={profilePopoverAnchor}
             />
 
-            <MapListDrawer
-                isDrawerOpen={isDrawerOpen}
-                refreshMapList={refreshMapList}
-                closeDrawer={() => toggleDrawerState(false)}
-                openCreateMapDialog={() => toggleCreateMapDialog(true)}
-            />
+            <div className={classes.mapContainer}>
+                <MapListDrawer
+                    isDrawerOpen={isDrawerOpen}
+                    refreshMapList={refreshMapList}
+                    closeDrawer={() => toggleDrawerState(false)}
+                    openCreateMapDialog={() => toggleCreateMapDialog(true)}
+                />
 
+                <Mapbox markers={map?.markers}/>
+            </div>
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 closeDialog={() => toggleCreateMapDialog(false)}
                 refreshMapList={() => toggleRefreshMapList(!refreshMapList)}
             />
-
-            <Mapbox markers={map?.markers}/>
         </div>
     );
 }

@@ -11,14 +11,12 @@ import {toast} from "react-toastify";
 
 const useStyles = makeStyles((theme) => ({
     profilePopoverLogoutButton: {
-        top: 30,
-        width: 250,
+        marginTop: 30,
         textAlign: 'center'
     },
     profilePopover: {
         padding: theme.spacing(2),
         width: 250,
-        height: 156,
         textAlign: 'center'
     },
 }));
