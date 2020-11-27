@@ -2,7 +2,7 @@ import React, {useCallback, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
-import ReactMapGL, {GeolocateControl, Marker as MapMarker, NavigationControl, ScaleControl} from "react-map-gl";
+import ReactMapGL, {GeolocateControl, Marker as MapboxMarker, NavigationControl, ScaleControl} from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
 import {
     Avatar,
@@ -233,15 +233,15 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                         const icon = item.properties.maki || 'marker';
                         return (
                             `<div class='geocoder-dropdown-item'>
-                                    <img class='geocoder-dropdown-icon'
-                                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
-                                    <span class='geocoder-dropdown-text'>
+                                <img class='geocoder-dropdown-icon'
+                                     src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
+                                <span class='geocoder-dropdown-text'>
                                     <strong>${item.text}</strong>
-                                    </span>
-                                </div>
-                                <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                                    ${item.place_name}
-                                </div>`
+                                </span>
+                            </div>
+                            <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                                ${item.place_name}
+                            </div>`
                         );
                     }}
                     mapRef={mapReference}
@@ -252,36 +252,18 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                 {
                     searchResult &&
                     <MapMarker
-                        key={searchResult.id}
-                        longitude={searchResult.longitude}
-                        latitude={searchResult.latitude}
-                        offsetTop={-26}
-                        offsetLeft={-13}
-                    >
-                        <svg
-                            onClick={() => toggleMarkerDrawer(searchResult)}
-                            className={classes.marker}
-                        >
-                            <use xlinkHref={`${icons}#${searchResult.icon}-15`}/>
-                        </svg>
-                    </MapMarker>
+                        marker={searchResult}
+                        toggleMarkerDrawer={() => toggleMarkerDrawer(searchResult)}
+                    />
                 }
 
                 {
                     markers?.map((marker) => {
                         return (
                             <MapMarker
-                                key={marker.id}
-                                longitude={marker.longitude}
-                                latitude={marker.latitude}
-                            >
-                                <svg
-                                    onClick={() => toggleMarkerDrawer(marker)}
-                                    className={classes.marker}
-                                >
-                                    <use xlinkHref={`${icons}#${marker.icon}-15`}/>
-                                </svg>
-                            </MapMarker>
+                                marker={marker}
+                                toggleMarkerDrawer={() => toggleMarkerDrawer(searchResult)}
+                            />
                         );
                     })
                 }
@@ -303,6 +285,28 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                 </div>
             </ReactMapGL>
         </div>
+    );
+};
+
+const MapMarker: React.FC<{
+    marker: Marker,
+    toggleMarkerDrawer: (marker: Marker) => void,
+}> = ({marker, toggleMarkerDrawer}) => {
+    const classes = useStyles();
+
+    return (
+        <MapboxMarker
+            key={marker.id}
+            longitude={marker.longitude}
+            latitude={marker.latitude}
+        >
+            <svg
+                onClick={() => toggleMarkerDrawer(marker)}
+                className={classes.marker}
+            >
+                <use xlinkHref={`${icons}#${marker.icon}-15`}/>
+            </svg>
+        </MapboxMarker>
     );
 };
 
