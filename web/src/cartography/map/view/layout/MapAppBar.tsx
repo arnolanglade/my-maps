@@ -6,11 +6,11 @@ import {makeStyles} from "@material-ui/core/styles";
 
 const useStyles = makeStyles((theme) => ({
     profileButton: {
-        color: '#FFFFFF'
+        color: '#FFFFFF',
+        padding: 0
     },
     menu: {
         flexGrow: 1,
-        padding: theme.spacing(1)
     },
     menuTitle: {
         flexGrow: 1,
@@ -19,9 +19,9 @@ const useStyles = makeStyles((theme) => ({
 
 const MapAppBar: React.FC<{
     title?: string,
-    openDrawer: () => void,
-    openProfile: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({title, openDrawer, openProfile}) => {
+    openMapListDrawer: () => void,
+    openProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
+}> = ({title, openMapListDrawer, openProfilePopover}) => {
     const classes = useStyles();
 
     return (
@@ -30,7 +30,7 @@ const MapAppBar: React.FC<{
                 <IconButton
                     color="inherit"
                     aria-label="open drawer"
-                    onClick={openDrawer}
+                    onClick={openMapListDrawer}
                     edge="start"
                 >
                     <MenuIcon/>
@@ -38,8 +38,8 @@ const MapAppBar: React.FC<{
                 <Typography variant="h6" noWrap className={classes.menuTitle}>
                     {title}
                 </Typography>
-                <IconButton onClick={openProfile}>
-                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton}/>
+                <IconButton onClick={openProfilePopover} className={classes.profileButton}>
+                    <AccountCircleIcon fontSize={"large"} />
                 </IconButton>
             </Toolbar>
         </AppBar>

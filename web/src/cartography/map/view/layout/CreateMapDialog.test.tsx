@@ -19,7 +19,7 @@ describe('Create a map', () => {
             }}>
                 <CreateMapDialog
                     isCreateMapDialogOpen={true}
-                    refreshMapList={jest.fn()}
+                    onSuccessMapCreation={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer
@@ -51,7 +51,7 @@ describe('Create a map', () => {
             }}>
                 <CreateMapDialog
                     isCreateMapDialogOpen={true}
-                    refreshMapList={jest.fn()}
+                    onSuccessMapCreation={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer
@@ -93,7 +93,7 @@ describe('Create a map', () => {
             }}>
                 <CreateMapDialog
                     isCreateMapDialogOpen={true}
-                    refreshMapList={jest.fn()}
+                    onSuccessMapCreation={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer

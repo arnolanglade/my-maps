@@ -3,16 +3,7 @@ import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Link} from "react-router-dom";
 import {getMapList, MapList} from "../../map-service";
-import {
-    Avatar,
-    Divider,
-    Drawer,
-    IconButton,
-    List,
-    ListItem,
-    ListItemText,
-    Typography
-} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemText, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 
@@ -33,12 +24,15 @@ const useStyles = makeStyles((theme) => ({
         width: '100%'
     },
     drawerPaper: {
-        marginTop: 80,
+        position: 'absolute',
+        bottom: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
+            height: 'calc(100vh - 56px)',
         },
         [theme.breakpoints.up('sm')]: {
             width: drawerWidth,
+            height: 'calc(100vh - 64px)',
         },
     },
     mapLink: {

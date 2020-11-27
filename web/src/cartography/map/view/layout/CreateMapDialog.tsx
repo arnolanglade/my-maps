@@ -14,8 +14,8 @@ import {
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
     closeDialog: () => void,
-    refreshMapList: () => void,
-}> = ({isCreateMapDialogOpen, closeDialog, refreshMapList}) => {
+    onSuccessMapCreation: () => void,
+}> = ({isCreateMapDialogOpen, closeDialog, onSuccessMapCreation}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
@@ -24,7 +24,7 @@ const CreateMapDialog: React.FC<{
         try {
             await createNewMap(name);
             closeDialog();
-            refreshMapList();
+            onSuccessMapCreation();
             setName('');
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
