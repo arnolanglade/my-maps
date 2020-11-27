@@ -14,9 +14,14 @@ import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 const useStyles = makeStyles((theme) => ({
     mapContainer: {
         width: '100%',
-        height: 'calc(100vh - 75px)',
         position: 'absolute',
         bottom: 0,
+        [theme.breakpoints.down('sm')]: {
+            height: 'calc(100vh - 56px)',
+        },
+        [theme.breakpoints.up('sm')]: {
+            height: 'calc(100vh - 64px)',
+        },
     },
 }));
 

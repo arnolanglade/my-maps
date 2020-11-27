@@ -6,11 +6,11 @@ import {makeStyles} from "@material-ui/core/styles";
 
 const useStyles = makeStyles((theme) => ({
     profileButton: {
-        color: '#FFFFFF'
+        color: '#FFFFFF',
+        padding: 0
     },
     menu: {
         flexGrow: 1,
-        padding: theme.spacing(1)
     },
     menuTitle: {
         flexGrow: 1,
@@ -38,8 +38,8 @@ const MapAppBar: React.FC<{
                 <Typography variant="h6" noWrap className={classes.menuTitle}>
                     {title}
                 </Typography>
-                <IconButton onClick={openProfile}>
-                    <AccountCircleIcon fontSize={"large"} className={classes.profileButton}/>
+                <IconButton onClick={openProfile} className={classes.profileButton}>
+                    <AccountCircleIcon fontSize={"large"} />
                 </IconButton>
             </Toolbar>
         </AppBar>

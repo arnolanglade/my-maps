@@ -33,12 +33,15 @@ const useStyles = makeStyles((theme) => ({
         width: '100%'
     },
     drawerPaper: {
-        marginTop: 75,
+        position: 'absolute',
+        bottom: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
+            height: 'calc(100vh - 56px)',
         },
         [theme.breakpoints.up('sm')]: {
             width: drawerWidth,
+            height: 'calc(100vh - 64px)',
         },
     },
     mapLink: {
