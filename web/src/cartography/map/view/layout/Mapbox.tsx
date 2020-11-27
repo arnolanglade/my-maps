@@ -4,13 +4,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
 import ReactMapGL, {GeolocateControl, Marker as MapboxMarker, NavigationControl, ScaleControl} from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
-import {
-    Avatar,
-    Divider,
-    Drawer,
-    IconButton,
-    Typography,
-} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
 import Chip from '@material-ui/core/Chip';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import AddIcon from "@material-ui/icons/Add";
@@ -160,7 +154,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                         {displayedMarkerInDrawer?.place.name}
                     </Typography>
                     <IconButton onClick={() => toggleMarkerDrawer(null)}>
-                        <ChevronLeftIcon />
+                        <ChevronLeftIcon/>
                     </IconButton>
                 </div>
                 <Divider/>
@@ -194,6 +188,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                 ref={geocoderContainerReference}
                 className={classes.geocoderContainer}
             />
+
             <ReactMapGL
                 ref={mapReference}
                 width="100%"
