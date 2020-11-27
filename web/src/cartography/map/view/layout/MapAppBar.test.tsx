@@ -7,8 +7,8 @@ describe('Map App Bar', () => {
         render(
             <MapAppBar
                 title="Map title"
-                openDrawer={jest.fn()}
-                openProfile={jest.fn()}
+                openMapListDrawer={jest.fn()}
+                openProfilePopover={jest.fn()}
             />
         );
 

@@ -75,11 +75,11 @@ const MapEdition: React.FC = () => {
         <div>
             <MapAppBar
                 title={map?.name}
-                openDrawer={() => {
+                openMapListDrawer={() => {
                     openMapListDrawer(!isMapListDrawerOpen);
                     openMarkerDrawer(undefined);
                 }}
-                openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
+                openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
             <ProfilePopover

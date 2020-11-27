@@ -19,9 +19,9 @@ const useStyles = makeStyles((theme) => ({
 
 const MapAppBar: React.FC<{
     title?: string,
-    openDrawer: () => void,
-    openProfile: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({title, openDrawer, openProfile}) => {
+    openMapListDrawer: () => void,
+    openProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
+}> = ({title, openMapListDrawer, openProfilePopover}) => {
     const classes = useStyles();
 
     return (
@@ -30,7 +30,7 @@ const MapAppBar: React.FC<{
                 <IconButton
                     color="inherit"
                     aria-label="open drawer"
-                    onClick={openDrawer}
+                    onClick={openMapListDrawer}
                     edge="start"
                 >
                     <MenuIcon/>
@@ -38,7 +38,7 @@ const MapAppBar: React.FC<{
                 <Typography variant="h6" noWrap className={classes.menuTitle}>
                     {title}
                 </Typography>
-                <IconButton onClick={openProfile} className={classes.profileButton}>
+                <IconButton onClick={openProfilePopover} className={classes.profileButton}>
                     <AccountCircleIcon fontSize={"large"} />
                 </IconButton>
             </Toolbar>
