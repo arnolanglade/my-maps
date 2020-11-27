@@ -1,0 +1,125 @@
+import React from "react";
+import {makeStyles} from "@material-ui/core/styles";
+import {Marker} from "../../map-service";
+import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
+import AddIcon from "@material-ui/icons/Add";
+import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
+import icons from "./marker.svg";
+import Chip from "@material-ui/core/Chip";
+
+const drawerWidth = 500;
+
+const useStyles = makeStyles((theme) => ({
+    drawer: {
+        flexShrink: 0,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: drawerWidth,
+        },
+    },
+    drawerTitle: {
+        padding: theme.spacing(1),
+        width: '100%'
+    },
+    drawerPaper: {
+        position: 'absolute',
+        bottom: 0,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+            height: 'calc(100vh - 56px)',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: drawerWidth,
+            height: 'calc(100vh - 64px)',
+        },
+    },
+    markerAction: {
+        textAlign: 'left',
+    },
+    drawerHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        padding: theme.spacing(0, 1),
+        // necessary for content to be below app bar
+        ...theme.mixins.toolbar,
+        justifyContent: 'flex-end',
+    },
+    markerDescription: {
+        padding: theme.spacing(1),
+    },
+    drawerCategory: {
+        margin: theme.spacing(0.5, 0.5),
+    },
+    drawerHeaderIcon: {
+        width: 20,
+        height: 20,
+        stroke: 'none',
+    },
+}));
+
+const MarkerDrawer: React.FC<{
+    marker?: Marker,
+    closeDrawer: () => void,
+}> = ({marker, closeDrawer}) => {
+    const classes = useStyles();
+
+    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
+        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+            return;
+        }
+    };
+
+    return (
+        <Drawer
+            variant="persistent"
+            anchor={'left'}
+            open={Boolean(marker)}
+            className={classes.drawer}
+            classes={{
+                paper: classes.drawerPaper,
+            }}
+            onClose={onCloseDrawer(false)}
+        >
+            <div className={classes.drawerHeader}>
+                <Typography variant="h5" className={classes.drawerTitle}>
+                    <svg className={classes.drawerHeaderIcon}>
+                        <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
+                    </svg>
+                    {marker?.place.name}
+                </Typography>
+                <IconButton onClick={closeDrawer}>
+                    <ChevronLeftIcon/>
+                </IconButton>
+            </div>
+            <Divider/>
+            <div className={classes.markerAction}>
+                <IconButton>
+                    <Avatar>
+                        <AddIcon/>
+                    </Avatar>
+                </IconButton>
+            </div>
+            <Divider/>
+            <div className={classes.markerDescription}>
+                {
+                    marker?.place.categories?.map(
+                        category => {
+                            return <Chip
+                                className={classes.drawerCategory}
+                                label={category}
+                                variant="outlined"
+                            />
+                        }
+                    )
+                }
+                <p>
+                    {marker?.place.address}
+                </p>
+            </div>
+        </Drawer>
+    );
+};
+
+export default MarkerDrawer;

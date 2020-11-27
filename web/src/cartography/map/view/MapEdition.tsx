@@ -3,12 +3,13 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
-import {getMap, Map} from '../map-service';
+import {getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import Mapbox from "./layout/Mapbox";
+import MarkerDrawer from "./layout/MarkerDrawer";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const useStyles = makeStyles((theme) => ({
@@ -32,7 +33,8 @@ const MapEdition: React.FC = () => {
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
-    const [isDrawerOpen, toggleDrawerState] = useState<boolean>(false);
+    const [marker, openMarkerDrawer] = useState<Marker>();
+    const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
@@ -73,7 +75,10 @@ const MapEdition: React.FC = () => {
         <div>
             <MapAppBar
                 title={map?.name}
-                openDrawer={() => toggleDrawerState(true)}
+                openDrawer={() => {
+                    openMapListDrawer(!isMapListDrawerOpen);
+                    openMarkerDrawer(undefined);
+                }}
                 openProfile={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
@@ -86,14 +91,26 @@ const MapEdition: React.FC = () => {
 
             <div className={classes.mapContainer}>
                 <MapListDrawer
-                    isDrawerOpen={isDrawerOpen}
+                    isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
-                    closeDrawer={() => toggleDrawerState(false)}
+                    closeDrawer={() => openMapListDrawer(false)}
                     openCreateMapDialog={() => toggleCreateMapDialog(true)}
                 />
 
-                <Mapbox markers={map?.markers}/>
+                <MarkerDrawer
+                    marker={marker}
+                    closeDrawer={() => openMarkerDrawer(undefined)}
+                />
+
+                <Mapbox
+                    markers={map?.markers}
+                    openMarkerDrawer={(marker: Marker) => {
+                        openMapListDrawer(false)
+                        openMarkerDrawer(marker);
+                    }}
+                />
             </div>
+
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 closeDialog={() => toggleCreateMapDialog(false)}

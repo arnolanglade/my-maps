@@ -4,56 +4,9 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
 import ReactMapGL, {GeolocateControl, Marker as MapboxMarker, NavigationControl, ScaleControl} from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
-import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
-import Chip from '@material-ui/core/Chip';
-import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import AddIcon from "@material-ui/icons/Add";
 import icons from "./marker.svg";
 
-const drawerWidth = 500;
-
 const useStyles = makeStyles((theme) => ({
-    drawer: {
-        flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerTitle: {
-        padding: theme.spacing(1),
-        width: '100%'
-    },
-    drawerPaper: {
-        position: 'absolute',
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            height: 'calc(100vh - 56px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-            height: 'calc(100vh - 64px)',
-        },
-    },
-    drawerHeader: {
-        display: 'flex',
-        alignItems: 'center',
-        padding: theme.spacing(0, 1),
-        // necessary for content to be below app bar
-        ...theme.mixins.toolbar,
-        justifyContent: 'flex-end',
-    },
-    drawerHeaderIcon: {
-        width: 20,
-        height: 20,
-        stroke: 'none',
-    },
-    drawerCategory: {
-        margin: theme.spacing(0.5, 0.5),
-    },
     control: {
         position: 'absolute',
         right: 10,
@@ -66,12 +19,6 @@ const useStyles = makeStyles((theme) => ({
         position: 'absolute',
         left: 100,
         bottom: 10
-    },
-    markerDescription: {
-        padding: theme.spacing(1),
-    },
-    markerAction: {
-        textAlign: 'left',
     },
     geocoderContainer: {
         position: 'absolute',
@@ -93,14 +40,15 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
+const Mapbox: React.FC<{
+    markers?: Marker[],
+    openMarkerDrawer: (marker: Marker) => void,
+}> = ({markers, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
-    const [displayedMarkerInDrawer, toggleMarkerDrawer] = useState<Marker | null>(null);
-    const isMarkerDrawerOpen = Boolean(displayedMarkerInDrawer);
-    const [searchResult, displaySearchResultOnMap] = useState<Marker | null>(null);
+    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapViewport, setMapViewport] = useState({
         latitude: 55.953252,
@@ -126,62 +74,8 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
         [handleViewportChange]
     );
 
-    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-    };
-
     return (
         <>
-            <Drawer
-                variant="persistent"
-                anchor={'left'}
-                open={isMarkerDrawerOpen}
-                className={classes.drawer}
-                classes={{
-                    paper: classes.drawerPaper,
-                }}
-                onClose={onCloseDrawer(false)}
-            >
-                <div className={classes.drawerHeader}>
-                    <Typography variant="h5" className={classes.drawerTitle}>
-                        <svg className={classes.drawerHeaderIcon}>
-                            <use xlinkHref={`${icons}#${displayedMarkerInDrawer?.icon}-15`}/>
-                        </svg>
-                        {displayedMarkerInDrawer?.place.name}
-                    </Typography>
-                    <IconButton onClick={() => toggleMarkerDrawer(null)}>
-                        <ChevronLeftIcon/>
-                    </IconButton>
-                </div>
-                <Divider/>
-                <div className={classes.markerAction}>
-                    <IconButton>
-                        <Avatar>
-                            <AddIcon/>
-                        </Avatar>
-                    </IconButton>
-                </div>
-                <Divider/>
-                <div className={classes.markerDescription}>
-                    {
-                        displayedMarkerInDrawer?.place.categories?.map(
-                            category => {
-                                return <Chip
-                                    className={classes.drawerCategory}
-                                    label={category}
-                                    variant="outlined"
-                                />
-                            }
-                        )
-                    }
-                    <p>
-                        {displayedMarkerInDrawer?.place.address}
-                    </p>
-                </div>
-            </Drawer>
-
             <div
                 ref={geocoderContainerReference}
                 className={classes.geocoderContainer}
@@ -218,7 +112,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                         };
 
                         setSearchQuery('');
-                        toggleMarkerDrawer(marker);
+                        openMarkerDrawer(marker);
                         displaySearchResultOnMap(marker);
                     }}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
@@ -245,7 +139,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        toggleMarkerDrawer={() => toggleMarkerDrawer(searchResult)}
+                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
                     />
                 }
 
@@ -254,7 +148,7 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                         return (
                             <MapMarker
                                 marker={marker}
-                                toggleMarkerDrawer={() => toggleMarkerDrawer(searchResult)}
+                                toggleMarkerDrawer={() => openMarkerDrawer(marker)}
                             />
                         );
                     })
