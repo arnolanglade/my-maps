@@ -2,6 +2,20 @@ import HttpClient from "../../application/HttpClient";
 
 const httpClient: HttpClient = new HttpClient();
 
+export type SearchResult = {
+    center: number[],
+    id: string,
+    place_type: string,
+    text: string,
+    place_name: string,
+    properties: {
+        address?: string,
+        category?: string,
+        maki?: string
+        wikidata?: string
+    }
+}
+
 export type Marker = {
     id: string,
     icon: string,
@@ -9,7 +23,8 @@ export type Marker = {
     longitude: number,
     place: {
         name: string
-        description: string
+        address: string
+        categories?: string[]
     },
 };
 
@@ -32,7 +47,7 @@ export const getMap = (mapId: string): MapService => {
                     longitude: -3.19286,
                     place: {
                         name: 'GREYFRIARS KIRKYARD',
-                        description: 'C\'est un restaurant cool',
+                        address: 'C\'est un restaurant cool',
                     },
                 },
                 {
@@ -42,7 +57,7 @@ export const getMap = (mapId: string): MapService => {
                     longitude: -3.1843266,
                     place: {
                         name: 'THE WORLD\'S END',
-                        description: 'C\'est un restaurant cool',
+                        address: 'C\'est un restaurant cool',
                     },
                 },
             ]
@@ -58,7 +73,7 @@ export const getMap = (mapId: string): MapService => {
                     longitude: -3.1843266,
                     place: {
                         name: 'THE WORLD\'S END',
-                        description: 'C\'est un restaurant cool',
+                        address: 'C\'est un restaurant cool',
                     },
                 },
             ]
@@ -74,7 +89,7 @@ export const getMap = (mapId: string): MapService => {
                     longitude: -3.19286,
                     place: {
                         name: 'GREYFRIARS KIRKYARD',
-                        description: 'C\'est un restaurant cool',
+                        address: 'C\'est un restaurant cool',
                     },
                 },
             ]
