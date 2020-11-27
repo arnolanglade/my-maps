@@ -211,7 +211,6 @@ const Mapbox: React.FC<{ markers?: Marker[] }> = ({markers}) => {
                     placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
                     marker={false}
                     onResult={(event: { result: SearchResult }) => {
-                        console.error(event)
                         const searchResult = event.result;
                         const marker = {
                             id: searchResult.id,
