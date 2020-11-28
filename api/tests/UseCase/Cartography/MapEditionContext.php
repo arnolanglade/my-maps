@@ -8,15 +8,18 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Identity\Command\Account\Email;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
-use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 
@@ -28,6 +31,7 @@ class MapEditionContext implements Context
     private Maps $maps;
     private Cartographers $cartographers;
     private array $normalizedMaps;
+    private array $createdMaps;
 
     public function __construct(
         CommandBus $commandBus,
@@ -97,7 +101,15 @@ class MapEditionContext implements Context
      */
     public function arnaudHasCreatedAMap($username, $mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, $username, Uuid::uuid4()->toString()));
+        $this->createdMaps[$mapName] = Uuid::uuid4()->toString();
+
+        $this->commandBus->handle(
+            new CreateMap(
+                $mapName,
+                $username,
+                $this->createdMaps[$mapName]
+            )
+        );
     }
 
     /**
@@ -131,6 +143,42 @@ class MapEditionContext implements Context
             if ($map['name'] === $mapName) {
                 throw new \Exception("The map $mapName must not belong to result");
             }
+        }
+    }
+
+    /**
+     * @When :username adds a marker :placeName on the map :mapName
+     */
+    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName)
+    {
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                $username,
+                $this->createdMaps[$mapName],
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523
+            )
+        );
+    }
+
+    /**
+     * @Then the marker :placeName has been added to :mapName
+     */
+    public function theMarkerHasBeenAddedTo($placeName, $mapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Pepito'),
+            new MapName($mapName),
+            new Marker('poi.543252345', 'icon', 34.42523532, 54.45234523)
+        );
+
+        if ($map->hasSameState($expectedMap)) {
+            throw new \Exception('The marker has not been added to the map');
         }
     }
 }

@@ -7,6 +7,7 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
+use MyMaps\Domain\Cartography\Command\Map\Marker;
 use PhpSpec\ObjectBehavior;
 use Symfony\Component\Security\Core\User\User;
 
@@ -17,7 +18,8 @@ class MapSpec extends ObjectBehavior
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
-            new MapName('Bons plans sur Nantes')
+            new MapName('Bons plans sur Nantes'),
+            new Marker()
         );
     }
 

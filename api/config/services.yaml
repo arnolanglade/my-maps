@@ -86,6 +86,10 @@ services:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMapHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+        autoconfigure: false
+
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
         tags: [ 'controller.service_arguments' ]
 

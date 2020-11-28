@@ -15,7 +15,7 @@ final class Map
     private MapName $name;
     private Username $cartographer;
 
-    public function __construct(MapId $mapId, Username $cartographer, MapName $name)
+    public function __construct(MapId $mapId, Username $cartographer, MapName $name, Marker ...$markers)
     {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;

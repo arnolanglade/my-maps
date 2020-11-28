@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
+
+use MyMaps\Libraries\MessageBus\Command\Command;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * @Assert\GroupSequence({"AddMarkerToMap", "Business"})
+ */
+final class AddMarkerToMap implements Command
+{
+    private string $username;
+    private string $mapId;
+    private string $markerId;
+    private string $icon;
+    private float $latitude;
+    private float $longitude;
+
+    public function __construct(
+        string $username,
+        string $mapId,
+        string $markerId,
+        string $icon,
+        float $latitude,
+        float $longitude
+    ) {
+        $this->username = $username;
+        $this->mapId = $mapId;
+        $this->markerId = $markerId;
+        $this->icon = $icon;
+        $this->latitude = $latitude;
+        $this->longitude = $longitude;
+    }
+
+    public function username(): string
+    {
+        return $this->username;
+    }
+
+    public function mapId(): string
+    {
+        return $this->mapId;
+    }
+
+    public function icon(): string
+    {
+        return $this->icon;
+    }
+
+    public function markerId(): string
+    {
+        return $this->markerId;
+    }
+
+    public function latitude(): float
+    {
+        return $this->latitude;
+    }
+
+    public function longitude(): float
+    {
+        return $this->longitude;
+    }
+}
