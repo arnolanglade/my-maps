@@ -14,12 +14,18 @@ final class Map
     private MapId $mapId;
     private MapName $name;
     private Username $cartographer;
+    /** @var Marker[] */
+    private array $markers;
 
+    /**
+     * @param Marker ...$markers
+     */
     public function __construct(MapId $mapId, Username $cartographer, MapName $name, Marker ...$markers)
     {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
         $this->name = $name;
+        $this->markers = $markers;
 
         $this->recordEvent(new MapCreated($mapId, $name));
     }
@@ -57,6 +63,17 @@ final class Map
         return $this->mapId;
     }
 
+    public function addMarker(
+        string $markerId,
+        string $icon,
+        float $latitude,
+        float $longitude
+    ): void {
+        $this->markers[] = new Marker($markerId, $icon, $latitude, $longitude);
+
+        $this->recordEvent(new MarkerAddedToMap($markerId, $icon, $latitude, $longitude));
+    }
+
     /**
      * @return array{mapId: string, cartographer: string, name: string}
      */
@@ -75,10 +92,12 @@ final class Map
                 'mapId' => (string) $this->mapId,
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
+                'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
+                'markers' => serialize($map->markers),
             ]));
     }
 }

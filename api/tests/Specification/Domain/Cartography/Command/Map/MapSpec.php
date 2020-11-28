@@ -8,8 +8,8 @@ use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use PhpSpec\ObjectBehavior;
-use Symfony\Component\Security\Core\User\User;
 
 class MapSpec extends ObjectBehavior
 {
@@ -19,7 +19,7 @@ class MapSpec extends ObjectBehavior
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
             new MapName('Bons plans sur Nantes'),
-            new Marker()
+            new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322)
         );
     }
 
@@ -60,6 +60,28 @@ class MapSpec extends ObjectBehavior
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
+    function it adds marker a the map()
+    {
+        $this->addMarker(
+            'poi.21344567',
+            'marker',
+            23.252353245,
+            43.5432563457
+        )->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322),
+                new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457)
+            )
+        )->shouldReturn(true);
+
+        $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
+    }
+
     function it raises an error if the given state do not has expected keys()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
@@ -83,7 +105,22 @@ class MapSpec extends ObjectBehavior
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes'))->shouldReturn(true);
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Nantes'))->shouldReturn(false);
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322),
+            )
+        )->shouldReturn(true);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457)
+            )
+        )->shouldReturn(false);
     }
 }
