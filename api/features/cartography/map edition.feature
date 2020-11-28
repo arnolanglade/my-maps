@@ -29,7 +29,7 @@ Feature: Map edition
 #Rule: Cartographer can add markers on his maps
 
   Scenario: Add a marker on a map
-    Given Pepito has an account
+    Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Nantes"
     When Pepito adds a marker "Bubar" on the map "Bon plan Nantes"
     Then the marker "Bubar" has been added to "Bon plan Nantes"

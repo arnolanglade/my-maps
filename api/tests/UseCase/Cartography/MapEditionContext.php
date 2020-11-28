@@ -8,6 +8,8 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
@@ -16,8 +18,6 @@ use MyMaps\Domain\Cartography\Command\Map\Marker;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
-use MyMaps\Domain\Identity\Command\Account\Email;
-use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
@@ -85,6 +85,7 @@ class MapEditionContext implements Context
 
     /**
      * @Given the following cartographers :cartographers
+     * @Given the following cartographer :cartographers
      */
     public function theFollowingCartographers($cartographers)
     {
@@ -172,7 +173,7 @@ class MapEditionContext implements Context
 
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
-            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Pepito'),
+            new Username('Pepito'),
             new MapName($mapName),
             new Marker('poi.543252345', 'icon', 34.42523532, 54.45234523)
         );
