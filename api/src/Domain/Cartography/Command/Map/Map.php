@@ -40,7 +40,7 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['mapId', 'cartographer', 'name'];
+        $allowedKeys = ['mapId', 'cartographer', 'name', 'markers'];
         \Safe\sort($allowedKeys);
 
         $availableKeys = \array_keys($state);
@@ -52,7 +52,15 @@ final class Map
             throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
         }
 
-        $map = new self(new MapId($state['mapId']), new Username($state['cartographer']), new MapName($state['name']));
+        $map = new self(
+            new MapId($state['mapId']),
+            new Username($state['cartographer']),
+            new MapName($state['name']),
+            ...\array_map(
+                fn (array $marker) => Marker::fromState($marker),
+                \Safe\json_decode($state['markers'], true)
+            )
+        );
         $map->eraseRecordedEvents();
 
         return $map;
@@ -83,6 +91,7 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
+            'markers' => \array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)
         ];
     }
 
