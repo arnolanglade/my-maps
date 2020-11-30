@@ -32,6 +32,14 @@ class MarkerSpec extends ObjectBehavior
         ])->shouldBeLike(new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457));
     }
 
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+            'field' => 'value',
+        ]]);
+    }
+
     function it turns a marker into an array()
     {
         $this->toArray()->shouldReturn([
