@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\Superficial;
 
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

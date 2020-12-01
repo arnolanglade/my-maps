@@ -82,7 +82,7 @@ services:
 
     MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMapHandler:
+    MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
