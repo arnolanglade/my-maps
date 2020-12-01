@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\Map;
+namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;

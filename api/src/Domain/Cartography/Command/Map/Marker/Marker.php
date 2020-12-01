@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map;
+namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Libraries\State;
 
 final class Marker
