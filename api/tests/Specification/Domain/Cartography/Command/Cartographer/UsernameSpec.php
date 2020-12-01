@@ -26,4 +26,10 @@ class UsernameSpec extends ObjectBehavior
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['di']);
     }
+
+    function it checks if an username equals another one()
+    {
+        $this->equals(new Username('Pepito'))->shouldReturn(true);
+        $this->equals(new Username('Pepita'))->shouldReturn(false);
+    }
 }

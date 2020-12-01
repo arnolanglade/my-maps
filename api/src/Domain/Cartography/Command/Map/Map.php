@@ -65,6 +65,11 @@ final class Map
         return $this->mapId;
     }
 
+    public function isOwnedBy(Username $cartographer): bool
+    {
+        return $this->cartographer->equals($cartographer);
+    }
+
     public function addMarker(
         string $markerId,
         string $icon,

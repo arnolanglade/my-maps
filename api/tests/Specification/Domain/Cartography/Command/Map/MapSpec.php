@@ -96,6 +96,12 @@ class MapSpec extends ObjectBehavior
         $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
+    function it checks if a cartographer owns the map()
+    {
+        $this->isOwnedBy(new Username('Pepito'))->shouldReturn(true);
+        $this->isOwnedBy(new Username('Pepita'))->shouldReturn(false);
+    }
+
     function it turns an map into an array()
     {
         $this->toState()->shouldReturn([
