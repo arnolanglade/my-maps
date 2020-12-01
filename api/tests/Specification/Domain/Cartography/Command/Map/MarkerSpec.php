@@ -4,6 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -11,7 +12,7 @@ class MarkerSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
-            'poi.21344567',
+            new MarkerId('poi.21344567'),
             'marker',
             new Location(23.252353245, 43.5432563457)
         );
@@ -31,7 +32,7 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 43.5432563457,
         ])->shouldBeLike(
             new Marker(
-                'poi.21344567',
+                new MarkerId('poi.21344567'),
                 'marker',
                 new Location(23.252353245, 43.5432563457)
             )
