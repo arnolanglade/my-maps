@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Libraries\State;
+
 final class Marker
 {
     private string $markerId;
@@ -26,20 +28,8 @@ final class Marker
 
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['markerId', 'icon', 'latitude', 'longitude'];
-        $availableKeys = \array_filter(
-            \array_keys($state),
-            fn(string $key) => \in_array($key, $allowedKeys)
-        );
-
-        if (\count($allowedKeys) !== \count($availableKeys)) {
-            $implode = fn (array $keys) => implode(', ', $keys);
-            throw new \InvalidArgumentException(
-                "The given state is invalid, allowed keys are {$implode($allowedKeys)}, given {$implode($availableKeys)}"
-            );
-        }
-
-        return new self($state['markerId'], $state['icon'], $state['latitude'], $state['longitude']);
+        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude']))
+            ->toObject(fn (array $state) => new self($state['markerId'], $state['icon'], $state['latitude'], $state['longitude']));
     }
 
     public function toArray()
