@@ -126,4 +126,9 @@ class MapSpec extends ObjectBehavior
             )
         )->shouldReturn(false);
     }
+
+    function it turns a map into a string()
+    {
+        $this->__toString()->shouldReturn('Bons plans sur Nantes');
+    }
 }
