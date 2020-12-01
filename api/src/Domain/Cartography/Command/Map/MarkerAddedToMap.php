@@ -4,44 +4,39 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class MarkerAddedToMap implements Event
 {
-    private string $markerId;
-    private string $icon;
-    private float $latitude;
-    private float $longitude;
+    private MarkerId $markerId;
+    private Icon $icon;
+    private Location $location;
 
     public function __construct(
-        string $markerId,
-        string $icon,
-        float $latitude,
-        float $longitude
+        MarkerId $markerId,
+        Icon $icon,
+        Location $location
     ) {
         $this->markerId = $markerId;
         $this->icon = $icon;
-        $this->latitude = $latitude;
-        $this->longitude = $longitude;
+        $this->location = $location;
     }
 
-    public function markerId(): string
+    public function markerId(): MarkerId
     {
         return $this->markerId;
     }
 
-    public function icon(): string
+    public function icon(): Icon
     {
         return $this->icon;
     }
 
-    public function latitude(): float
+    public function location(): Location
     {
-        return $this->latitude;
-    }
-
-    public function longitude(): float
-    {
-        return $this->longitude;
+        return $this->location;
     }
 }

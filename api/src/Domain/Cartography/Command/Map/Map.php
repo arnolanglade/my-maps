@@ -85,7 +85,13 @@ final class Map
             new Location($latitude, $longitude)
         );
 
-        $this->recordEvent(new MarkerAddedToMap($markerId, $icon, $latitude, $longitude));
+        $this->recordEvent(
+            new MarkerAddedToMap(
+                new MarkerId($markerId),
+                new Icon($icon),
+                new Location($latitude, $longitude)
+            )
+        );
     }
 
     public function hasMarker(MarkerId $markerId): bool
