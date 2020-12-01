@@ -56,4 +56,10 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 43.5432563457,
         ]);
     }
+
+    function it checks a marker equals another()
+    {
+        $this->equals(new MarkerId('poi.21344567'))->shouldReturn(true);
+        $this->equals(new MarkerId('poi.564321354'))->shouldReturn(false);
+    }
 }

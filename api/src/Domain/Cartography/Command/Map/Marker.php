@@ -49,4 +49,9 @@ final class Marker
             'icon' => $this->icon,
         ] + $this->location->toArray();
     }
+
+    public function equals(MarkerId $markerId): bool
+    {
+        return $this->markerId->equals($markerId);
+    }
 }

@@ -15,6 +15,8 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
@@ -175,7 +177,7 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
-            new Marker('poi.543252345', 'icon', 34.42523532, 54.45234523)
+            new Marker(new MarkerId('poi.543252345'), 'icon', new Location(34.42523532, 54.45234523))
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -230,6 +232,65 @@ class MapEditionContext implements Context
                 'icon',
                 314.42523532,
                 354.45234523
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker with an existing identifier
+     */
+    public function pepitoWantsToAddMarkerWithAnExistingIdentifier()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                'Pepito',
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                314.42523532,
+                354.45234523
+            )
+        );
+    }
+
+    /**
+     * @Given a map with a marker identified by :markerId
+     */
+    public function aMapWithAMarkerIdentifiedBy(string $markerId)
+    {
+        $this->commandBus->handle(
+            new CreateMap(
+                'Map name',
+                'Pepito',
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                'Pepito',
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $markerId,
+                'icon',
+                34.42523532,
+                54.45234523
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker identified by :markerId
+     */
+    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerId)
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                'Pepito',
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $markerId,
+                'icon',
+                14.42523532,
+                54.45234523
             )
         );
     }

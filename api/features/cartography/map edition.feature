@@ -36,6 +36,11 @@ Feature: Map edition
     When Pepito wants to add marker with an invalid location
     Then Pepito gets the error "The marker location is invalid"
 
+  Scenario: Pepito cannot add marker if the marker have been already added to the map
+    Given a map with a marker identified by "poi.123456876"
+    When Pepito wants to add marker identified by "poi.123456876"
+    Then Pepito gets the error "The marker have been already added to the map"
+
 #Rule: Cartographer can add markers on *his* maps
 
   Scenario: A cartographer adds a marker on his map

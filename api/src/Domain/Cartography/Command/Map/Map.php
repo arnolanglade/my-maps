@@ -83,6 +83,16 @@ final class Map
         $this->recordEvent(new MarkerAddedToMap($markerId, $icon, $latitude, $longitude));
     }
 
+    public function hasMarker(MarkerId $markerId): bool
+    {
+        $foundMarker = \array_filter(
+            $this->markers,
+            fn (Marker $marker) => $marker->equals($markerId)
+        );
+
+        return 1 === \count($foundMarker);
+    }
+
     /**
      * @return array{mapId: string, cartographer: string, name: string}
      */

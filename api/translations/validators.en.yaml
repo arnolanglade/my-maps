@@ -10,3 +10,4 @@ map.nameShouldBeValid: 'The name of the map should not be empty'
 map.onlyMapOwnerCanAddMarkerOnMap: "You're not allowed to add marker on '%mapName%'"
 map.unknownMap: "The map does not exist"
 map.markerLocationShouldBeValid: "The marker location is invalid"
+map.markerIsAlreadyAddedToMap: "The marker have been already added to the map"

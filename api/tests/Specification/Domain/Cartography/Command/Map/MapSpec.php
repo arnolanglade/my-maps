@@ -104,6 +104,12 @@ class MapSpec extends ObjectBehavior
         $this->isOwnedBy(new Username('Pepita'))->shouldReturn(false);
     }
 
+    function it checks if marker has been added to the map()
+    {
+        $this->hasMarker(new MarkerId('poi.76574675'))->shouldReturn(true);
+        $this->hasMarker(new MarkerId('poi.5468713546'))->shouldReturn(false);
+    }
+
     function it turns an map into an array()
     {
         $this->toState()->shouldReturn([
