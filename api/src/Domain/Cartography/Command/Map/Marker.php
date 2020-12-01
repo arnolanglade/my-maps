@@ -18,20 +18,25 @@ final class Marker
         string $icon,
         float $latitude,
         float $longitude
-    )
-    {
+    ) {
         $this->markerId = $markerId;
         $this->icon = $icon;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
     }
 
+    /**
+     * @param array{markerId: string, icon: string, latitude: float, longitude: float} $state
+     */
     public static function fromState(array $state): self
     {
         return (new State($state, ['markerId', 'icon', 'latitude', 'longitude']))
             ->toObject(fn (array $state) => new self($state['markerId'], $state['icon'], $state['latitude'], $state['longitude']));
     }
 
+    /**
+     * @return array{markerId: string, icon: string, latitude: float, longitude: float}
+     */
     public function toArray()
     {
         return [

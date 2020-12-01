@@ -48,7 +48,8 @@ final class Map
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     ...\array_map(
-                        fn (array $marker) => Marker::fromState($marker),
+                        /* @phpstan-ignore-next-line */
+                        fn (array $marker): Marker => Marker::fromState($marker),
                         \Safe\json_decode($state['markers'], true)
                     )
                 );

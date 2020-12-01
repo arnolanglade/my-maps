@@ -6,13 +6,13 @@ namespace MyMaps\Libraries;
 
 final class State
 {
-    /** @var array<string, string> */
+    /** @var array<string, mixed> */
     private array $state;
     /** @var string[] */
     private array $allowedKeys;
 
     /**
-     * @param array<string, string> $state
+     * @param array<string, mixed> $state
      * @param string[] $allowedKeys
      */
     public function __construct(array $state, array $allowedKeys)
@@ -21,6 +21,9 @@ final class State
         $this->allowedKeys = $allowedKeys;
     }
 
+    /**
+     * @return mixed
+     */
     public function toObject(\Closure $buildBuild)
     {
         $availableKeys = \array_filter(
