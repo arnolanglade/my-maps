@@ -178,7 +178,7 @@ class MapEditionContext implements Context
             new Marker('poi.543252345', 'icon', 34.42523532, 54.45234523)
         );
 
-        if ($map->hasSameState($expectedMap)) {
+        if (!$map->hasSameState($expectedMap)) {
             throw new \Exception('The marker has not been added to the map');
         }
     }

@@ -85,7 +85,7 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
-            'markers' => \array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)
+            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers))
         ];
     }
 

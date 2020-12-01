@@ -37,6 +37,7 @@ final class State
                 "The given state is invalid, allowed keys are {$implode($this->allowedKeys)}, given {$implode($availableKeys)}"
             );
         }
+
         return $buildBuild($this->state);
     }
 }

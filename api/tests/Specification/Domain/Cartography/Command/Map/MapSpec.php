@@ -102,14 +102,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
-            'markers' => [
-                [
-                    'markerId' => 'poi.76574675',
-                    'icon' => 'marker',
-                    'latitude' => 12.2679890987,
-                    'longitude' => 87.213124322,
-                ]
-            ]
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322}]',
         ]);
     }
 
