@@ -26,6 +26,9 @@ final class Location
         $this->latitude = $latitude;
     }
 
+    /**
+     * @return array{latitude: float, longitude: float}
+     */
     public function toArray(): array
     {
         return [

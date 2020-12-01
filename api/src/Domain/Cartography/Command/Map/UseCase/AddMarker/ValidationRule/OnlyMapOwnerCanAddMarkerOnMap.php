@@ -9,7 +9,7 @@ use Symfony\Component\Validator\Constraint;
 /** @Annotation */
 final class OnlyMapOwnerCanAddMarkerOnMap extends Constraint
 {
-    public function getTargets()
+    public function getTargets(): string
     {
         return self::CLASS_CONSTRAINT;
     }

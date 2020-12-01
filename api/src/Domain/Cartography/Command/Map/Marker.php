@@ -43,7 +43,7 @@ final class Marker
     /**
      * @return array{markerId: string, icon: string, latitude: float, longitude: float}
      */
-    public function toArray()
+    public function toArray(): array
     {
         return [
             'markerId' => (string) $this->markerId,
