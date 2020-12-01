@@ -14,6 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class AddMarkerToMap implements Command
 {
     private string $username;
+    /** @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExist() */
     private string $mapId;
     private string $markerId;
     private string $icon;

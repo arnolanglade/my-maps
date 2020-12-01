@@ -199,4 +199,21 @@ class MapEditionContext implements Context
             )
         );
     }
+
+    /**
+     * @When Pepito wants to add marker on unknown map
+     */
+    public function pepitoWantsToAddMarkerOnUnknownMap()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                'Pepito',
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523
+            )
+        );
+    }
 }

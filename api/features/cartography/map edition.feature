@@ -3,7 +3,7 @@ Feature: Map edition
   As a user
   I need to add marker on a map
 
-#Rule: Superficial validation
+#Rule: Map creation - Superficial validation
 
   Scenario: Pepito cannot create a map if the given name is empty
     When Pepito wants to create a map with an empty name
@@ -25,6 +25,12 @@ Feature: Map edition
     When Pepito gets his maps
     Then Pepito only gets the map "Bon plan Nantes"
     And Pepito cannot see the map "Bon plan Bordeaux"
+
+#Rule: Add marker - Superficial validation
+
+  Scenario: Pepito cannot add marker on unknown map
+    When Pepito wants to add marker on unknown map
+    Then Pepito gets the error "The map does not exist"
 
 #Rule: Cartographer can add markers on *his* maps
 
