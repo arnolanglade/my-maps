@@ -26,10 +26,17 @@ Feature: Map edition
     Then Pepito only gets the map "Bon plan Nantes"
     And Pepito cannot see the map "Bon plan Bordeaux"
 
-#Rule: Cartographer can add markers on his maps
+#Rule: Cartographer can add markers on *his* maps
 
-  Scenario: Add a marker on a map
+  Scenario: A cartographer adds a marker on his map
     Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Nantes"
     When Pepito adds a marker "Bubar" on the map "Bon plan Nantes"
     Then the marker "Bubar" has been added to "Bon plan Nantes"
+
+  Scenario: A cartographer can't add a marker on someone else's map
+    Given the following cartographer "Pepito, Arnaud"
+    And Pepito has created a map "Bon plan Nantes"
+    And Arnaud has created a map "Bon plan Bordeaux"
+    When Pepito tries to add a marker on "Bon plan Bordeaux" map
+    Then Pepito gets the error "You're not allowed to add marker on 'Bon plan Bordeaux'"

@@ -182,4 +182,21 @@ class MapEditionContext implements Context
             throw new \Exception('The marker has not been added to the map');
         }
     }
+
+    /**
+     * @When :username tries to add a marker on :mapName map
+     */
+    public function pepitoAddsAMarkerOnArnaudsMap($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                $username,
+                $this->createdMaps[$mapName],
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523
+            )
+        );
+    }
 }
