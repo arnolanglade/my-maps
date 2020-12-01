@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -76,7 +77,7 @@ final class Map
         float $latitude,
         float $longitude
     ): void {
-        $this->markers[] = new Marker($markerId, $icon, $latitude, $longitude);
+        $this->markers[] = new Marker($markerId, $icon, new Location($latitude, $longitude));
 
         $this->recordEvent(new MarkerAddedToMap($markerId, $icon, $latitude, $longitude));
     }

@@ -4,25 +4,23 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Libraries\State;
 
 final class Marker
 {
     private string $markerId;
     private string $icon;
-    private float $latitude;
-    private float $longitude;
+    private Location $location;
 
     public function __construct(
         string $markerId,
         string $icon,
-        float $latitude,
-        float $longitude
+        Location $location
     ) {
         $this->markerId = $markerId;
         $this->icon = $icon;
-        $this->latitude = $latitude;
-        $this->longitude = $longitude;
+        $this->location = $location;
     }
 
     /**
@@ -31,7 +29,13 @@ final class Marker
     public static function fromState(array $state): self
     {
         return (new State($state, ['markerId', 'icon', 'latitude', 'longitude']))
-            ->toObject(fn (array $state) => new self($state['markerId'], $state['icon'], $state['latitude'], $state['longitude']));
+            ->toObject(function (array $state) {
+                return new self(
+                    $state['markerId'],
+                    $state['icon'],
+                    new Location($state['latitude'], $state['longitude'])
+                );
+            });
     }
 
     /**
@@ -42,8 +46,6 @@ final class Marker
         return [
             'markerId' => $this->markerId,
             'icon' => $this->icon,
-            'latitude' => $this->latitude,
-            'longitude' => $this->longitude,
-        ];
+        ] + $this->location->toArray();
     }
 }

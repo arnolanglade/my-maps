@@ -8,6 +8,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use PhpSpec\ObjectBehavior;
 
@@ -19,7 +20,7 @@ class MapSpec extends ObjectBehavior
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
             new MapName('Bons plans sur Nantes'),
-            new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322)
+            new Marker('poi.76574675', 'marker', new Location(12.2679890987, 87.213124322))
         );
     }
 
@@ -56,7 +57,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322)
+                new Marker('poi.76574675', 'marker', new Location(12.2679890987, 87.213124322))
             )
         );
         $map->areRecordedEventsEmpties()->shouldReturn(true);
@@ -76,8 +77,8 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322),
-                new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457)
+                new Marker('poi.76574675', 'marker', new Location(12.2679890987, 87.213124322)),
+                new Marker('poi.21344567', 'marker', new Location(23.252353245, 43.5432563457))
             )
         )->shouldReturn(true);
 
@@ -119,7 +120,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Marker('poi.76574675', 'marker', 12.2679890987, 87.213124322),
+                new Marker('poi.76574675', 'marker', new Location(12.2679890987, 87.213124322)),
             )
         )->shouldReturn(true);
 
@@ -128,7 +129,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457)
+                new Marker('poi.21344567', 'marker', new Location(23.252353245, 43.5432563457))
             )
         )->shouldReturn(false);
     }

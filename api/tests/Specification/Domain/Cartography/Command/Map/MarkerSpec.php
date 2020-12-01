@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -12,8 +13,7 @@ class MarkerSpec extends ObjectBehavior
         $this->beConstructedWith(
             'poi.21344567',
             'marker',
-            23.252353245,
-            43.5432563457
+            new Location(23.252353245, 43.5432563457)
         );
     }
 
@@ -29,7 +29,13 @@ class MarkerSpec extends ObjectBehavior
             'icon' => 'marker',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
-        ])->shouldBeLike(new Marker('poi.21344567', 'marker', 23.252353245, 43.5432563457));
+        ])->shouldBeLike(
+            new Marker(
+                'poi.21344567',
+                'marker',
+                new Location(23.252353245, 43.5432563457)
+            )
+        );
     }
 
     function it raises an error if the given state do not has expected keys()
