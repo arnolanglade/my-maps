@@ -10,6 +10,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * @Assert\GroupSequence({"AddMarkerToMap", "Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\OnlyMapOwnerCanAddMarkerOnMap(groups={"Business"})
+ * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
  */
 final class AddMarkerToMap implements Command
 {

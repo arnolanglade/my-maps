@@ -32,6 +32,10 @@ Feature: Map edition
     When Pepito wants to add marker on unknown map
     Then Pepito gets the error "The map does not exist"
 
+  Scenario: Pepito cannot add marker with an invalid location
+    When Pepito wants to add marker with an invalid location
+    Then Pepito gets the error "The marker location is invalid"
+
 #Rule: Cartographer can add markers on *his* maps
 
   Scenario: A cartographer adds a marker on his map

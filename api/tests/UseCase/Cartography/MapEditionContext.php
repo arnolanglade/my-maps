@@ -216,4 +216,21 @@ class MapEditionContext implements Context
             )
         );
     }
+
+    /**
+     * @When Pepito wants to add marker with an invalid location
+     */
+    public function pepitoWantsToAddMarkerWithAnInvalidLocation()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                'Pepito',
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                314.42523532,
+                354.45234523
+            )
+        );
+    }
 }

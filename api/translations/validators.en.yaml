@@ -9,3 +9,4 @@ cartographer.usernameShouldBeValid: 'The username is too short, it should contai
 map.nameShouldBeValid: 'The name of the map should not be empty'
 map.onlyMapOwnerCanAddMarkerOnMap: "You're not allowed to add marker on '%mapName%'"
 map.unknownMap: "The map does not exist"
+map.markerLocationShouldBeValid: "The marker location is invalid"
