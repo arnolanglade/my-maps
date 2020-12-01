@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
+use MyMaps\Libraries\State;
 
 final class Cartographer
 {
@@ -31,22 +32,13 @@ final class Cartographer
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['username', 'email'];
-        \Safe\sort($allowedKeys);
+        return (new State($state, ['username', 'email']))
+            ->toObject(function (array $state) {
+                $cartographer = new self(new Username($state['username']), new Email($state['email']));
+                $cartographer->eraseRecordedEvents();
 
-        $availableKeys = \array_keys($state);
-        \Safe\sort($availableKeys);
-
-        if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(', ', $allowedKeys);
-            $availableKeysAsString = implode(', ', $availableKeys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
-        }
-
-        $cartographer = new self(new Username($state['username']), new Email($state['email']));
-        $cartographer->eraseRecordedEvents();
-
-        return $cartographer;
+                return $cartographer;
+            });
     }
 
     /**

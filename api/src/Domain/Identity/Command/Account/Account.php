@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Identity\Command\Account;
 
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
+use MyMaps\Libraries\State;
 use Symfony\Component\Security\Core\User\User;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -54,29 +55,20 @@ final class Account
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['accountId', 'username', 'email', 'password', 'renewalPasswordToken'];
-        \Safe\sort($allowedKeys);
+        return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken']))
+            ->toObject(function (array $state) {
+                $account = new self(
+                    new AccountId($state['accountId']),
+                    new Username($state['username']),
+                    new Email($state['email']),
+                    new Password($state['password']),
+                    null === $state['renewalPasswordToken'] ? null : new RenewalPasswordToken($state['renewalPasswordToken'])
+                );
 
-        $availableKeys = \array_keys($state);
-        \Safe\sort($availableKeys);
+                $account->eraseRecordedEvents();
 
-        if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(', ', $allowedKeys);
-            $availableKeysAsString = implode(', ', $availableKeys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
-        }
-
-        $account = new self(
-            new AccountId($state['accountId']),
-            new Username($state['username']),
-            new Email($state['email']),
-            new Password($state['password']),
-            null === $state['renewalPasswordToken'] ? null : new RenewalPasswordToken($state['renewalPasswordToken'])
-        );
-
-        $account->eraseRecordedEvents();
-
-        return $account;
+                return $account;
+            });
     }
 
     public function username(): Username

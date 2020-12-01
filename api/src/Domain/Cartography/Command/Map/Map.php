@@ -6,6 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
+use MyMaps\Libraries\State;
 
 final class Map
 {
@@ -40,30 +41,22 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['mapId', 'cartographer', 'name', 'markers'];
-        \Safe\sort($allowedKeys);
+        return (new State($state, ['mapId', 'cartographer', 'name', 'markers']))
+            ->toObject(function (array $state) {
+                $map = new self(
+                    new MapId($state['mapId']),
+                    new Username($state['cartographer']),
+                    new MapName($state['name']),
+                    ...\array_map(
+                        fn (array $marker) => Marker::fromState($marker),
+                        \Safe\json_decode($state['markers'], true)
+                    )
+                );
 
-        $availableKeys = \array_keys($state);
-        \Safe\sort($availableKeys);
+                $map->eraseRecordedEvents();
 
-        if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(', ', $allowedKeys);
-            $availableKeysAsString = implode(', ', $availableKeys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
-        }
-
-        $map = new self(
-            new MapId($state['mapId']),
-            new Username($state['cartographer']),
-            new MapName($state['name']),
-            ...\array_map(
-                fn (array $marker) => Marker::fromState($marker),
-                \Safe\json_decode($state['markers'], true)
-            )
-        );
-        $map->eraseRecordedEvents();
-
-        return $map;
+                return $map;
+            });
     }
 
     public function id(): MapId
