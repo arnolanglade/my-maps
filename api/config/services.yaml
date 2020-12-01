@@ -86,7 +86,7 @@ services:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMapHandler:
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
@@ -99,3 +99,5 @@ services:
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
+
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\OnlyMapOwnerCanAddMarkerOnMapValidator: ~

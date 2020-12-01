@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"AddMarkerToMap", "Business"})
+ * @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\OnlyMapOwnerCanAddMarkerOnMap(groups={"Business"})
  */
 final class AddMarkerToMap implements Command
 {
