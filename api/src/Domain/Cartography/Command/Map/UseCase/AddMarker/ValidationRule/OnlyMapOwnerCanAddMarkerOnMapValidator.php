@@ -36,7 +36,7 @@ final class OnlyMapOwnerCanAddMarkerOnMapValidator extends ConstraintValidator
         try {
             $map = $this->maps->get(new MapId($command->mapId()));
 
-            if (!$map->isOwnedBy(new Username($command->username()))) {
+            if (!$map->isOwnedBy(new Username($command->cartographer()))) {
                 $this->context->buildViolation('map.onlyMapOwnerCanAddMarkerOnMap', ['%mapName%' => (string) $map])
                     ->addViolation();
             }

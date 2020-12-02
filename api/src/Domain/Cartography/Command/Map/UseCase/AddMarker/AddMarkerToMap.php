@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class AddMarkerToMap implements Command
 {
-    private string $username;
+    public string $cartographer;
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExist() */
     private string $mapId;
     private string $markerId;
@@ -31,7 +31,7 @@ final class AddMarkerToMap implements Command
      * @param string[] $placeCategories
      */
     public function __construct(
-        string $username,
+        string $cartographer,
         string $mapId,
         string $markerId,
         string $icon,
@@ -41,7 +41,7 @@ final class AddMarkerToMap implements Command
         string $placeAddress,
         array $placeCategories
     ) {
-        $this->username = $username;
+        $this->cartographer = $cartographer;
         $this->mapId = $mapId;
         $this->markerId = $markerId;
         $this->icon = $icon;
@@ -52,9 +52,9 @@ final class AddMarkerToMap implements Command
         $this->placeCategories = $placeCategories;
     }
 
-    public function username(): string
+    public function cartographer(): string
     {
-        return $this->username;
+        return $this->cartographer;
     }
 
     public function mapId(): string
