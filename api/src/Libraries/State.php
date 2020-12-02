@@ -13,7 +13,7 @@ final class State
 
     /**
      * @param array<string, mixed> $state
-     * @param string[] $allowedKeys
+     * @param string[]             $allowedKeys
      */
     public function __construct(array $state, array $allowedKeys)
     {
@@ -28,14 +28,12 @@ final class State
     {
         $availableKeys = \array_filter(
             \array_keys($this->state),
-            fn(string $key) => \in_array($key, $this->allowedKeys)
+            fn (string $key) => \in_array($key, $this->allowedKeys)
         );
 
         if (\count($this->allowedKeys) !== \count($availableKeys)) {
             $implode = fn (array $keys) => \implode(', ', $keys);
-            throw new \InvalidArgumentException(
-                "The given state is invalid, allowed keys are {$implode($this->allowedKeys)}, given {$implode($availableKeys)}"
-            );
+            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$implode($this->allowedKeys)}, given {$implode($availableKeys)}");
         }
 
         return $buildBuild($this->state);

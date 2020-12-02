@@ -14,9 +14,11 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
@@ -161,7 +163,10 @@ class MapEditionContext implements Context
                 'poi.543252345',
                 'icon',
                 34.42523532,
-                54.45234523
+                54.45234523,
+                $placeName,
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -177,7 +182,12 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
-            new Marker(new MarkerId('poi.543252345'), 'icon', new Location(34.42523532, 54.45234523))
+            new Marker(
+                new MarkerId('poi.543252345'),
+                new Icon('icon'),
+                new Location(34.42523532, 54.45234523),
+                new Place($placeName, '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+            )
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -197,7 +207,10 @@ class MapEditionContext implements Context
                 'poi.543252345',
                 'icon',
                 34.42523532,
-                54.45234523
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -214,7 +227,10 @@ class MapEditionContext implements Context
                 'poi.543252345',
                 'icon',
                 34.42523532,
-                54.45234523
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -231,7 +247,10 @@ class MapEditionContext implements Context
                 'poi.543252345',
                 'icon',
                 314.42523532,
-                354.45234523
+                354.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -248,7 +267,10 @@ class MapEditionContext implements Context
                 'poi.543252345',
                 'icon',
                 314.42523532,
-                354.45234523
+                354.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -273,7 +295,10 @@ class MapEditionContext implements Context
                 $markerId,
                 'icon',
                 34.42523532,
-                54.45234523
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }
@@ -290,7 +315,10 @@ class MapEditionContext implements Context
                 $markerId,
                 'icon',
                 14.42523532,
-                54.45234523
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar']
             )
         );
     }

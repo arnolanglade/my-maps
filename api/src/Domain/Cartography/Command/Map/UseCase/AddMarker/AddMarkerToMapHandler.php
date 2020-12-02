@@ -23,7 +23,10 @@ final class AddMarkerToMapHandler
             $command->markerId(),
             $command->icon(),
             $command->latitude(),
-            $command->longitude()
+            $command->longitude(),
+            $command->placeName(),
+            $command->placeAddress(),
+            $command->placeCategories()
         );
 
         $this->maps->add($map);

@@ -22,14 +22,24 @@ final class AddMarkerToMap implements Command
     private string $icon;
     private float $latitude;
     private float $longitude;
+    private string $placeName;
+    private string $placeAddress;
+    /** @var string[] */
+    private array $placeCategories;
 
+    /**
+     * @param string[] $placeCategories
+     */
     public function __construct(
         string $username,
         string $mapId,
         string $markerId,
         string $icon,
         float $latitude,
-        float $longitude
+        float $longitude,
+        string $placeName,
+        string $placeAddress,
+        array $placeCategories
     ) {
         $this->username = $username;
         $this->mapId = $mapId;
@@ -37,6 +47,9 @@ final class AddMarkerToMap implements Command
         $this->icon = $icon;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
+        $this->placeName = $placeName;
+        $this->placeAddress = $placeAddress;
+        $this->placeCategories = $placeCategories;
     }
 
     public function username(): string
@@ -67,5 +80,23 @@ final class AddMarkerToMap implements Command
     public function longitude(): float
     {
         return $this->longitude;
+    }
+
+    public function placeName(): string
+    {
+        return $this->placeName;
+    }
+
+    public function placeAddress(): string
+    {
+        return $this->placeAddress;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function placeCategories(): array
+    {
+        return $this->placeCategories;
     }
 }

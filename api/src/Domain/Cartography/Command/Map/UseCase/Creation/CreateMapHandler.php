@@ -6,7 +6,6 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Creation;
 
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 
 final class CreateMapHandler
 {

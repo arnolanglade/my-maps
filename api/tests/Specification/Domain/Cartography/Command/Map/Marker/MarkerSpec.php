@@ -6,6 +6,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -15,7 +16,8 @@ class MarkerSpec extends ObjectBehavior
         $this->beConstructedWith(
             new MarkerId('poi.21344567'),
             new Icon('marker'),
-            new Location(23.252353245, 43.5432563457)
+            new Location(23.252353245, 43.5432563457),
+            new Place('place name', 'place address', ['cat1', 'cat2'])
         );
     }
 
@@ -31,11 +33,15 @@ class MarkerSpec extends ObjectBehavior
             'icon' => 'marker',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
+            'name' => 'place name',
+            'address' => 'place address',
+            'categories' => ['cat1', 'cat2'],
         ])->shouldBeLike(
             new Marker(
                 new MarkerId('poi.21344567'),
                 new Icon('marker'),
-                new Location(23.252353245, 43.5432563457)
+                new Location(23.252353245, 43.5432563457),
+                new Place('place name', 'place address', ['cat1', 'cat2'])
             )
         );
     }
@@ -55,6 +61,9 @@ class MarkerSpec extends ObjectBehavior
             'icon' => 'marker',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
+            'name' => 'place name',
+            'address' => 'place address',
+            'categories' => ['cat1', 'cat2'],
         ]);
     }
 

@@ -11,6 +11,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use PhpSpec\ObjectBehavior;
 
@@ -25,7 +26,8 @@ class MapSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('poi.76574675'),
                 new Icon('marker'),
-                new Location(12.2679890987, 87.213124322)
+                new Location(12.2679890987, 87.213124322),
+                new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
             )
         );
     }
@@ -55,7 +57,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
-            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322}]'
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]'
         ]);
 
         $map->hasSameState(
@@ -66,7 +68,8 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
-                    new Location(12.2679890987, 87.213124322)
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 )
             )
         );
@@ -79,7 +82,10 @@ class MapSpec extends ObjectBehavior
             'poi.21344567',
             'marker',
             23.252353245,
-            43.5432563457
+            43.5432563457,
+            'Bubar',
+            '5 Rue Louis Blanc, 44200 Nantes',
+            ['bar']
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -90,12 +96,14 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
-                    new Location(12.2679890987, 87.213124322)
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 ),
                 new Marker(
                     new MarkerId('poi.21344567'),
                     new Icon('marker'),
-                    new Location(23.252353245, 43.5432563457)
+                    new Location(23.252353245, 43.5432563457),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 )
             )
         )->shouldReturn(true);
@@ -133,7 +141,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
-            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322}]',
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322,"name":"Bubar","address":"5 Rue Louis Blanc, 44200 Nantes","categories":["bar"]}]',
         ]);
     }
 
@@ -147,7 +155,8 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
-                    new Location(12.2679890987, 87.213124322)
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 ),
             )
         )->shouldReturn(true);
@@ -160,7 +169,8 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('poi.21344567'),
                     new Icon('marker'),
-                    new Location(23.252353245, 43.5432563457)
+                    new Location(23.252353245, 43.5432563457),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 )
             )
         )->shouldReturn(false);

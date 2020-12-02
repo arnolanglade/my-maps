@@ -9,6 +9,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -74,16 +75,23 @@ final class Map
         return $this->cartographer->equals($cartographer);
     }
 
+    /**
+     * @param string[] $placeCategories
+     */
     public function addMarker(
         string $markerId,
         string $icon,
         float $latitude,
-        float $longitude
+        float $longitude,
+        string $placeName,
+        string $placeAddress,
+        array $placeCategories
     ): void {
         $this->markers[] = new Marker(
             new MarkerId($markerId),
             new Icon($icon),
-            new Location($latitude, $longitude)
+            new Location($latitude, $longitude),
+            new Place($placeName, $placeAddress, $placeCategories)
         );
 
         $this->recordEvent(
@@ -114,7 +122,7 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
-            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers))
+            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)),
         ];
     }
 
