@@ -31,7 +31,6 @@ final class AddMarkerToMap implements Command
      * @param string[] $placeCategories
      */
     public function __construct(
-        string $cartographer,
         string $mapId,
         string $markerId,
         string $icon,
@@ -39,7 +38,8 @@ final class AddMarkerToMap implements Command
         float $longitude,
         string $placeName,
         string $placeAddress,
-        array $placeCategories
+        array $placeCategories,
+        string $cartographer = ''
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;

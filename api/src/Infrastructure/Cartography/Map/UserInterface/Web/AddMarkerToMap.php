@@ -6,7 +6,6 @@ namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap as Command;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
-use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
