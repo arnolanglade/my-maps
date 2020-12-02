@@ -7,8 +7,13 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use PhpSpec\ObjectBehavior;
-use Symfony\Component\Security\Core\User\User;
 
 class MapSpec extends ObjectBehavior
 {
@@ -17,7 +22,13 @@ class MapSpec extends ObjectBehavior
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
-            new MapName('Bons plans sur Nantes')
+            new MapName('Bons plans sur Nantes'),
+            new Marker(
+                new MarkerId('poi.76574675'),
+                new Icon('marker'),
+                new Location(12.2679890987, 87.213124322),
+                new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+            )
         );
     }
 
@@ -46,16 +57,58 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]'
         ]);
 
         $map->hasSameState(
             new Map(
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
-                new MapName('Bons plans sur Nantes')
+                new MapName('Bons plans sur Nantes'),
+                new Marker(
+                    new MarkerId('poi.76574675'),
+                    new Icon('marker'),
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                )
             )
         );
         $map->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
+    function it adds marker a the map()
+    {
+        $this->addMarker(
+            'poi.21344567',
+            'marker',
+            23.252353245,
+            43.5432563457,
+            'Bubar',
+            '5 Rue Louis Blanc, 44200 Nantes',
+            ['bar']
+        )->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker(
+                    new MarkerId('poi.76574675'),
+                    new Icon('marker'),
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                ),
+                new Marker(
+                    new MarkerId('poi.21344567'),
+                    new Icon('marker'),
+                    new Location(23.252353245, 43.5432563457),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                )
+            )
+        )->shouldReturn(true);
+
+        $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()
@@ -70,18 +123,61 @@ class MapSpec extends ObjectBehavior
         $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
+    function it checks if a cartographer owns the map()
+    {
+        $this->isOwnedBy(new Username('Pepito'))->shouldReturn(true);
+        $this->isOwnedBy(new Username('Pepita'))->shouldReturn(false);
+    }
+
+    function it checks if marker has been added to the map()
+    {
+        $this->hasMarker(new MarkerId('poi.76574675'))->shouldReturn(true);
+        $this->hasMarker(new MarkerId('poi.5468713546'))->shouldReturn(false);
+    }
+
     function it turns an map into an array()
     {
         $this->toState()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322,"name":"Bubar","address":"5 Rue Louis Blanc, 44200 Nantes","categories":["bar"]}]',
         ]);
     }
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes'))->shouldReturn(true);
-        $this->hasSameState(Map::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Nantes'))->shouldReturn(false);
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker(
+                    new MarkerId('poi.76574675'),
+                    new Icon('marker'),
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                ),
+            )
+        )->shouldReturn(true);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker(
+                    new MarkerId('poi.21344567'),
+                    new Icon('marker'),
+                    new Location(23.252353245, 43.5432563457),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                )
+            )
+        )->shouldReturn(false);
+    }
+
+    function it turns a map into a string()
+    {
+        $this->__toString()->shouldReturn('Bons plans sur Nantes');
     }
 }

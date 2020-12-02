@@ -7,3 +7,7 @@ account.renewalTokenPasswordShouldBeGenerated: 'You cannot reset your password, 
 cartographer.emailShouldBeValid: 'The email is not a valid email address, example: mary@mail.com'
 cartographer.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'
 map.nameShouldBeValid: 'The name of the map should not be empty'
+map.onlyMapOwnerCanAddMarkerOnMap: "You're not allowed to add marker on '%mapName%'"
+map.unknownMap: "The map does not exist"
+map.markerLocationShouldBeValid: "The marker location is invalid"
+map.markerIsAlreadyAddedToMap: "The marker have been already added to the map"

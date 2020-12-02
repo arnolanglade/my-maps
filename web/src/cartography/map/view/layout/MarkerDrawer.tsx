@@ -1,6 +1,6 @@
-import React from "react";
+import React, {useState} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker} from "../../map-service";
+import {Marker, addMarkerToMap, Map} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -61,15 +61,21 @@ const useStyles = makeStyles((theme) => ({
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
+    mapId?: string,
     closeDrawer: () => void,
-}> = ({marker, closeDrawer}) => {
+}> = ({marker, mapId, closeDrawer}) => {
     const classes = useStyles();
+    const [isMarkerAdded, setIsMarkerAdded] = useState<boolean>(false);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
         }
     };
+
+    if (!marker) {
+        return null;
+    }
 
     return (
         <Drawer
@@ -87,26 +93,38 @@ const MarkerDrawer: React.FC<{
                     <svg className={classes.drawerHeaderIcon}>
                         <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
                     </svg>
-                    {marker?.place.name}
+                    {marker?.placeName}
                 </Typography>
                 <IconButton onClick={closeDrawer}>
                     <ChevronLeftIcon/>
                 </IconButton>
             </div>
             <Divider/>
-            <div className={classes.markerAction}>
-                <IconButton>
-                    <Avatar>
-                        <AddIcon/>
-                    </Avatar>
-                </IconButton>
-            </div>
-            <Divider/>
+            {
+                mapId &&
+                <>
+                    <div className={classes.markerAction}>
+                        {
+                            !isMarkerAdded &&
+                            <IconButton onClick={() => {
+                                addMarkerToMap(mapId, marker);
+                                setIsMarkerAdded(true);
+                            }}>
+                                <Avatar>
+                                    <AddIcon/>
+                                </Avatar>
+                            </IconButton>
+                        }
+                    </div>
+                    <Divider/>
+                </>
+            }
             <div className={classes.markerDescription}>
                 {
-                    marker?.place.categories?.map(
+                    marker?.placeCategories?.map(
                         category => {
                             return <Chip
+                                key={category}
                                 className={classes.drawerCategory}
                                 label={category}
                                 variant="outlined"
@@ -115,7 +133,7 @@ const MarkerDrawer: React.FC<{
                     )
                 }
                 <p>
-                    {marker?.place.address}
+                    {marker?.placeAddress}
                 </p>
             </div>
         </Drawer>

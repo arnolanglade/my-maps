@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Marker Drawer it displays the marker details 1`] = `
+exports[`Marker Drawer it displays action button if a map has been selected 1`] = `
 <body>
   <div>
     <div

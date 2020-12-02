@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map\Marker;
+
+final class Place
+{
+    private string $name;
+    private string $address;
+    /** @var string[] */
+    private array $categories;
+
+    /**
+     * @param string[] $categories
+     */
+    public function __construct(string $name, string $address, array $categories)
+    {
+        $this->name = $name;
+        $this->address = $address;
+        $this->categories = $categories;
+    }
+
+    /**
+     * @return array{name: string, address: string, categories: string[]}
+     */
+    public function toArray(): array
+    {
+        return [
+            'name' => $this->name,
+            'address' => $this->address,
+            'categories' => $this->categories,
+        ];
+    }
+}

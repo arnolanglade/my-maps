@@ -17,15 +17,13 @@ export type SearchResult = {
 }
 
 export type Marker = {
-    id: string,
+    markerId: string,
     icon: string,
     latitude: number,
     longitude: number,
-    place: {
-        name: string
-        address: string
-        categories?: string[]
-    },
+    placeName: string
+    placeAddress: string
+    placeCategories?: string[]
 };
 
 export type Map = {
@@ -34,6 +32,11 @@ export type Map = {
     markers: Marker[]
 };
 
+export type MapList = {
+    mapId: string,
+    name: string,
+}
+
 export const getMap = (mapId: string): Map => {
     const maps: {[key:string]: Map} = {
         'ca5c4290-3223-4fd7-b884-a5094721a969': {
@@ -41,24 +44,20 @@ export const getMap = (mapId: string): Map => {
             name: 'Edimbourg',
             markers: [
                 {
-                    id: '1',
+                    markerId: '1',
                     icon: 'park',
                     latitude: 55.94684,
                     longitude: -3.19286,
-                    place: {
-                        name: 'GREYFRIARS KIRKYARD',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'GREYFRIARS KIRKYARD',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
                 {
-                    id: '2',
+                    markerId: '2',
                     icon: 'restaurant',
                     latitude: 55.9505080,
                     longitude: -3.1843266,
-                    place: {
-                        name: 'THE WORLD\'S END',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'THE WORLD\'S END',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },
@@ -67,14 +66,12 @@ export const getMap = (mapId: string): Map => {
             name: 'Bons plans sur Nantes',
             markers: [
                 {
-                    id: '2',
+                    markerId: '2',
                     icon: 'restaurant',
                     latitude: 55.9505080,
                     longitude: -3.1843266,
-                    place: {
-                        name: 'THE WORLD\'S END',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'THE WORLD\'S END',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },
@@ -83,14 +80,12 @@ export const getMap = (mapId: string): Map => {
             name: 'Spots Skate Bordeaux',
             markers: [
                 {
-                    id: '1',
+                    markerId: '1',
                     icon: 'park',
                     latitude: 55.94684,
                     longitude: -3.19286,
-                    place: {
-                        name: 'GREYFRIARS KIRKYARD',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'GREYFRIARS KIRKYARD',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },
@@ -104,11 +99,6 @@ export const getMap = (mapId: string): Map => {
     return maps[mapId];
 }
 
-export type MapList = {
-    mapId: string,
-    name: string,
-}
-
 export const getMapList = async (): Promise<MapList[]> => {
     const response = await httpClient.get(`/maps`);
 
@@ -118,5 +108,12 @@ export const getMapList = async (): Promise<MapList[]> => {
 export const createNewMap = async (name: string) => {
     await httpClient.post(`/maps`, {
         name,
+    });
+}
+
+export const addMarkerToMap = async (mapId: string, marker: Marker) => {
+    await httpClient.post(`/maps/add-markers`, {
+        mapId,
+        ...marker,
     });
 }

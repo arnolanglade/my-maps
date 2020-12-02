@@ -36,6 +36,13 @@ create_map:
         _format: json
     methods: POST
 
+add_marker_to_map:
+    path: /maps/add-markers
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\AddMarkerToMap
+        _format: json
+    methods: POST
+
 map_list:
     path: /maps
     defaults:

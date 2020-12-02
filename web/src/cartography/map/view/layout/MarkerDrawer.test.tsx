@@ -3,20 +3,19 @@ import {render, waitFor} from '@testing-library/react';
 import MarkerDrawer from "./MarkerDrawer";
 
 describe('Marker Drawer', () => {
-    test('it displays the marker details', async () => {
+    test('it displays action button if a map has been selected', async () => {
         const { baseElement } = render(
             <MarkerDrawer
                 marker={{
-                    id: 'poi.432565463563',
+                    markerId: 'poi.432565463563',
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    place: {
-                        name: 'Place name',
-                        address: 'Place address',
-                        categories: ['bar']
-                    },
+                    placeName: 'Place name',
+                    placeAddress: 'Place address',
+                    placeCategories: ['bar']
                 }}
+                mapId={'mapId'}
                 closeDrawer={jest.fn()}
             />
         );

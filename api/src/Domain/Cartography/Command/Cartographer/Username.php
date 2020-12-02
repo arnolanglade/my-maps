@@ -17,6 +17,11 @@ final class Username
         $this->username = $username;
     }
 
+    public function equals(Username $username): bool
+    {
+        return $username->username === $this->username;
+    }
+
     public function __toString(): string
     {
         return $this->username;

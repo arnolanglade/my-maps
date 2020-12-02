@@ -100,15 +100,13 @@ const Mapbox: React.FC<{
                     onResult={(event: { result: SearchResult }) => {
                         const searchResult = event.result;
                         const marker = {
-                            id: searchResult.id,
+                            markerId: searchResult.id,
                             latitude: searchResult.center[1],
                             longitude: searchResult.center[0],
                             icon: searchResult.properties.maki ?? 'marker',
-                            place: {
-                                name: searchResult.text,
-                                address: searchResult.place_name,
-                                categories: searchResult.properties.category?.split(','),
-                            }
+                            placeName: searchResult.text,
+                            placeAddress: searchResult.place_name,
+                            placeCategories: searchResult.properties.category?.split(','),
                         };
 
                         setSearchQuery('');
@@ -182,7 +180,7 @@ const MapMarker: React.FC<{
 
     return (
         <MapboxMarker
-            key={marker.id}
+            key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
         >

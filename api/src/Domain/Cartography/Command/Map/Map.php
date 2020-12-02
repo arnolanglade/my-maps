@@ -5,7 +5,13 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
+use MyMaps\Libraries\State;
 
 final class Map
 {
@@ -14,12 +20,18 @@ final class Map
     private MapId $mapId;
     private MapName $name;
     private Username $cartographer;
+    /** @var Marker[] */
+    private array $markers;
 
-    public function __construct(MapId $mapId, Username $cartographer, MapName $name)
+    /**
+     * @param Marker ...$markers
+     */
+    public function __construct(MapId $mapId, Username $cartographer, MapName $name, Marker ...$markers)
     {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
         $this->name = $name;
+        $this->markers = $markers;
 
         $this->recordEvent(new MapCreated($mapId, $name));
     }
@@ -34,27 +46,71 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        $allowedKeys = ['mapId', 'cartographer', 'name'];
-        \Safe\sort($allowedKeys);
+        return (new State($state, ['mapId', 'cartographer', 'name', 'markers']))
+            ->toObject(function (array $state) {
+                $map = new self(
+                    new MapId($state['mapId']),
+                    new Username($state['cartographer']),
+                    new MapName($state['name']),
+                    ...\array_map(
+                        /* @phpstan-ignore-next-line */
+                        fn (array $marker): Marker => Marker::fromState($marker),
+                        \Safe\json_decode($state['markers'], true)
+                    )
+                );
 
-        $availableKeys = \array_keys($state);
-        \Safe\sort($availableKeys);
+                $map->eraseRecordedEvents();
 
-        if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(', ', $allowedKeys);
-            $availableKeysAsString = implode(', ', $availableKeys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
-        }
-
-        $map = new self(new MapId($state['mapId']), new Username($state['cartographer']), new MapName($state['name']));
-        $map->eraseRecordedEvents();
-
-        return $map;
+                return $map;
+            });
     }
 
     public function id(): MapId
     {
         return $this->mapId;
+    }
+
+    public function isOwnedBy(Username $cartographer): bool
+    {
+        return $this->cartographer->equals($cartographer);
+    }
+
+    /**
+     * @param string[] $placeCategories
+     */
+    public function addMarker(
+        string $markerId,
+        string $icon,
+        float $latitude,
+        float $longitude,
+        string $placeName,
+        string $placeAddress,
+        array $placeCategories
+    ): void {
+        $this->markers[] = new Marker(
+            new MarkerId($markerId),
+            new Icon($icon),
+            new Location($latitude, $longitude),
+            new Place($placeName, $placeAddress, $placeCategories)
+        );
+
+        $this->recordEvent(
+            new MarkerAddedToMap(
+                new MarkerId($markerId),
+                new Icon($icon),
+                new Location($latitude, $longitude)
+            )
+        );
+    }
+
+    public function hasMarker(MarkerId $markerId): bool
+    {
+        $foundMarker = \array_filter(
+            $this->markers,
+            fn (Marker $marker) => $marker->equals($markerId)
+        );
+
+        return 1 === \count($foundMarker);
     }
 
     /**
@@ -66,6 +122,7 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
+            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)),
         ];
     }
 
@@ -75,10 +132,17 @@ final class Map
                 'mapId' => (string) $this->mapId,
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
+                'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
+                'markers' => serialize($map->markers),
             ]));
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->name;
     }
 }

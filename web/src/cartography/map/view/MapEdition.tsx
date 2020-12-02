@@ -99,6 +99,7 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={marker}
+                    mapId={mapId}
                     closeDrawer={() => openMarkerDrawer(undefined)}
                 />
 

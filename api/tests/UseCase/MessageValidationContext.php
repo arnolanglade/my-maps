@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Tests\UseCase;
 
 use Behat\Behat\Context\Context;
+use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -16,6 +17,7 @@ class MessageValidationContext implements Context
     public function __construct(ValidatorInterface $validator)
     {
         $this->validator = $validator;
+        $this->violations = new ConstraintViolationList();
     }
 
     public function validateMessage($message): void

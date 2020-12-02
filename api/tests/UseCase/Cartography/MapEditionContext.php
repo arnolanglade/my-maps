@@ -8,15 +8,22 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
-use MyMaps\Domain\Identity\Command\Account\Email;
-use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
-use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 
@@ -28,6 +35,7 @@ class MapEditionContext implements Context
     private Maps $maps;
     private Cartographers $cartographers;
     private array $normalizedMaps;
+    private array $createdMaps;
 
     public function __construct(
         CommandBus $commandBus,
@@ -81,6 +89,7 @@ class MapEditionContext implements Context
 
     /**
      * @Given the following cartographers :cartographers
+     * @Given the following cartographer :cartographers
      */
     public function theFollowingCartographers($cartographers)
     {
@@ -97,7 +106,15 @@ class MapEditionContext implements Context
      */
     public function arnaudHasCreatedAMap($username, $mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, $username, Uuid::uuid4()->toString()));
+        $this->createdMaps[$mapName] = Uuid::uuid4()->toString();
+
+        $this->commandBus->handle(
+            new CreateMap(
+                $mapName,
+                $username,
+                $this->createdMaps[$mapName]
+            )
+        );
     }
 
     /**
@@ -132,5 +149,178 @@ class MapEditionContext implements Context
                 throw new \Exception("The map $mapName must not belong to result");
             }
         }
+    }
+
+    /**
+     * @When :username adds a marker :placeName on the map :mapName
+     */
+    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName)
+    {
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                $this->createdMaps[$mapName],
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523,
+                $placeName,
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @Then the marker :placeName has been added to :mapName
+     */
+    public function theMarkerHasBeenAddedTo($placeName, $mapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new Username('Pepito'),
+            new MapName($mapName),
+            new Marker(
+                new MarkerId('poi.543252345'),
+                new Icon('icon'),
+                new Location(34.42523532, 54.45234523),
+                new Place($placeName, '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+            )
+        );
+
+        if (!$map->hasSameState($expectedMap)) {
+            throw new \Exception('The marker has not been added to the map');
+        }
+    }
+
+    /**
+     * @When :username tries to add a marker on :mapName map
+     */
+    public function pepitoAddsAMarkerOnArnaudsMap($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+
+                $this->createdMaps[$mapName],
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker on unknown map
+     */
+    public function pepitoWantsToAddMarkerOnUnknownMap()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                34.42523532,
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                'Pepito'
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker with an invalid location
+     */
+    public function pepitoWantsToAddMarkerWithAnInvalidLocation()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                314.42523532,
+                354.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                'Pepito'
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker with an existing identifier
+     */
+    public function pepitoWantsToAddMarkerWithAnExistingIdentifier()
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                '7eed6671-c866-438a-a705-09445d759646',
+                'poi.543252345',
+                'icon',
+                314.42523532,
+                354.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                'Pepito'
+            )
+        );
+    }
+
+    /**
+     * @Given a map with a marker identified by :markerId
+     */
+    public function aMapWithAMarkerIdentifiedBy(string $markerId)
+    {
+        $this->commandBus->handle(
+            new CreateMap(
+                'Map name',
+                'Pepito',
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $markerId,
+                'icon',
+                34.42523532,
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                'Pepito'
+            )
+        );
+    }
+
+    /**
+     * @When Pepito wants to add marker identified by :markerId
+     */
+    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerId)
+    {
+        $this->validator->validateMessage(
+            new AddMarkerToMap(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $markerId,
+                'icon',
+                14.42523532,
+                54.45234523,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['bar'],
+                'Pepito'
+            )
+        );
     }
 }
