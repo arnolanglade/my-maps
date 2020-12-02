@@ -117,6 +117,7 @@ const MarkerDrawer: React.FC<{
                     marker?.placeCategories?.map(
                         category => {
                             return <Chip
+                                key={category}
                                 className={classes.drawerCategory}
                                 label={category}
                                 variant="outlined"
