@@ -21,11 +21,9 @@ export type Marker = {
     icon: string,
     latitude: number,
     longitude: number,
-    place: {
-        name: string
-        address: string
-        categories?: string[]
-    },
+    placeName: string
+    placeAddress: string
+    placeCategories?: string[]
 };
 
 export type Map = {
@@ -45,20 +43,16 @@ export const getMap = (mapId: string): Map => {
                     icon: 'park',
                     latitude: 55.94684,
                     longitude: -3.19286,
-                    place: {
-                        name: 'GREYFRIARS KIRKYARD',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'GREYFRIARS KIRKYARD',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
                 {
                     id: '2',
                     icon: 'restaurant',
                     latitude: 55.9505080,
                     longitude: -3.1843266,
-                    place: {
-                        name: 'THE WORLD\'S END',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'THE WORLD\'S END',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },
@@ -71,10 +65,8 @@ export const getMap = (mapId: string): Map => {
                     icon: 'restaurant',
                     latitude: 55.9505080,
                     longitude: -3.1843266,
-                    place: {
-                        name: 'THE WORLD\'S END',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'THE WORLD\'S END',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },
@@ -87,10 +79,8 @@ export const getMap = (mapId: string): Map => {
                     icon: 'park',
                     latitude: 55.94684,
                     longitude: -3.19286,
-                    place: {
-                        name: 'GREYFRIARS KIRKYARD',
-                        address: 'C\'est un restaurant cool',
-                    },
+                    placeName: 'GREYFRIARS KIRKYARD',
+                    placeAddress: 'C\'est un restaurant cool',
                 },
             ]
         },

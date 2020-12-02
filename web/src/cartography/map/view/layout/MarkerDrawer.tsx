@@ -87,7 +87,7 @@ const MarkerDrawer: React.FC<{
                     <svg className={classes.drawerHeaderIcon}>
                         <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
                     </svg>
-                    {marker?.place.name}
+                    {marker?.placeName}
                 </Typography>
                 <IconButton onClick={closeDrawer}>
                     <ChevronLeftIcon/>
@@ -104,7 +104,7 @@ const MarkerDrawer: React.FC<{
             <Divider/>
             <div className={classes.markerDescription}>
                 {
-                    marker?.place.categories?.map(
+                    marker?.placeCategories?.map(
                         category => {
                             return <Chip
                                 className={classes.drawerCategory}
@@ -115,7 +115,7 @@ const MarkerDrawer: React.FC<{
                     )
                 }
                 <p>
-                    {marker?.place.address}
+                    {marker?.placeAddress}
                 </p>
             </div>
         </Drawer>

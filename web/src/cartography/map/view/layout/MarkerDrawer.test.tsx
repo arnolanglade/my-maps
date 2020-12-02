@@ -11,11 +11,9 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    place: {
-                        name: 'Place name',
-                        address: 'Place address',
-                        categories: ['bar']
-                    },
+                    placeName: 'Place name',
+                    placeAddress: 'Place address',
+                    placeCategories: ['bar']
                 }}
                 closeDrawer={jest.fn()}
             />
