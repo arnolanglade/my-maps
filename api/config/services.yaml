@@ -103,6 +103,10 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
+    MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
+
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\OnlyMapOwnerCanAddMarkerOnMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerShouldNotBeAddedToMapValidator: ~

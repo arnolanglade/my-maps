@@ -22,6 +22,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
+use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
@@ -36,6 +37,7 @@ class MapEditionContext implements Context
     private Cartographers $cartographers;
     private array $normalizedMaps;
     private array $createdMaps;
+    private array $normalizedMap;
 
     public function __construct(
         CommandBus $commandBus,
@@ -322,5 +324,23 @@ class MapEditionContext implements Context
                 'Pepito'
             )
         );
+    }
+
+    /**
+     * @When Pepito opens the map :mapName
+     */
+    public function pepitoOpensTheMap($mapName)
+    {
+        $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName]))->normalize();
+    }
+
+    /**
+     * @Then Pepito gets the map :mapName
+     */
+    public function pepitoGetsTheMap($mapName)
+    {
+        if ($this->normalizedMap['name'] !== $mapName) {
+            throw new \Exception("The map $mapName must not belong to result");
+        }
     }
 }

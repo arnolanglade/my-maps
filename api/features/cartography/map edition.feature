@@ -26,6 +26,12 @@ Feature: Map edition
     Then Pepito only gets the map "Bon plan Nantes"
     And Pepito cannot see the map "Bon plan Bordeaux"
 
+  Scenario: Cartographer open his maps
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bon plan Nantes"
+    When Pepito opens the map "Bon plan Nantes"
+    Then Pepito gets the map "Bon plan Nantes"
+
 #Rule: Add marker - Superficial validation
 
   Scenario: Pepito cannot add marker on unknown map
