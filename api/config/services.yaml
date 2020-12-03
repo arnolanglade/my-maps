@@ -77,10 +77,8 @@ services:
         autoconfigure: false
 
     # Map
-    MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps'
-    MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer: '@MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlFindMapsByCartographer'
-
-    MyMaps\Infrastructure\Cartography\Map\Storage\PostgreSqlMaps:
+    MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'
+    MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]

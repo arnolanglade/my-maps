@@ -6,10 +6,10 @@ namespace MyMaps\Domain\Cartography\Query\Map;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface FindMapsByCartographer
+interface Maps
 {
     /**
      * @throws \LogicException
      */
-    public function __invoke(string $cartographer): ReadModel;
+    public function findByCartographer(string $cartographer): ReadModel;
 }

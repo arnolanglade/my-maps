@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Map\Storage;
+namespace MyMaps\Infrastructure\Cartography\Map\Storage\Query;
 
 use Doctrine\DBAL\Driver\Connection;
-use MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer;
+use MyMaps\Domain\Cartography\Query\Map\Maps;
 use MyMaps\Domain\Cartography\Query\Map\Map;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-class PostgreSqlFindMapsByCartographer implements FindMapsByCartographer
+class PostgreSqlMaps implements Maps
 {
     private Connection $connection;
 
@@ -19,7 +19,7 @@ class PostgreSqlFindMapsByCartographer implements FindMapsByCartographer
         $this->connection = $connection;
     }
 
-    public function __invoke(string $cartographer): ReadModel
+    public function findByCartographer(string $cartographer): ReadModel
     {
         $result = $this->executeQuery(
             'SELECT "mapId", name FROM map WHERE cartographer = :cartographer',
