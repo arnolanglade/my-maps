@@ -12,7 +12,8 @@ class MapSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             'e9a01a8a-9d40-476e-a946-06b159cd484a',
-            'Bons plans sur Nantes'
+            'Bons plans sur Nantes',
+            []
         );
     }
 
@@ -31,12 +32,14 @@ class MapSpec extends ObjectBehavior
         $map = $this::fromState([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
+            'markers' => '[]',
         ]);
 
         $map->hasSameState(
             new Map(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                'Bons plans sur Nantes'
+                'Bons plans sur Nantes',
+                []
             )
         );
     }
@@ -50,8 +53,10 @@ class MapSpec extends ObjectBehavior
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes'))->shouldReturn(true);
-        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes'))->shouldReturn(false);
+        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes', []))
+            ->shouldReturn(true);
+        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes', []))
+            ->shouldReturn(false);
     }
 
     function it turns a map into an normalized array()
@@ -59,6 +64,7 @@ class MapSpec extends ObjectBehavior
         $this->normalize()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
+            'markers' => [],
         ]);
     }
 }

@@ -5,51 +5,60 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Query\Map;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\State;
 
 final class Map implements ReadModel
 {
     private string $mapId;
     private string $name;
+    /** @var array<int, array<string, string>> */
+    private array $markers;
 
-    public function __construct(string $mapId, string $name)
+    /**
+     * @param array<int, array<string, string>> $markers
+     */
+    public function __construct(string $mapId, string $name, array $markers)
     {
         $this->mapId = $mapId;
         $this->name = $name;
+        $this->markers = $markers;
     }
 
     /**
-     * @param array{mapId: string, name: string} $state
+     * @param array{mapId: string, name: string, markers: string} $state
      */
     public static function fromState($state): self
     {
-        $allowedKeys = ['mapId', 'name'];
-        \Safe\sort($allowedKeys);
+        return (new State($state, ['mapId', 'name', 'markers']))
+            ->toObject(function (array $state) {
+                try {
+                    $markers = \Safe\json_decode($state['markers']);
+                } catch (\Throwable $e) {
+                    $markers = [];
+                }
 
-        $availableKeys = \array_keys($state);
-        \Safe\sort($availableKeys);
-
-        if ($availableKeys !== $allowedKeys) {
-            $allowedKeysAsString = implode(', ', $allowedKeys);
-            $availableKeysAsString = implode(', ', $availableKeys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$allowedKeysAsString}, given {$availableKeysAsString}");
-        }
-
-        return new self($state['mapId'], $state['name']);
-    }
-
-    public function hasSameState(Map $map): bool
-    {
-        return md5(serialize($this)) === md5(serialize($map));
+                return new self(
+                    $state['mapId'],
+                    $state['name'],
+                    $markers
+                );
+            });
     }
 
     /**
-     * @return array{mapId: string, name: string}
+     * @return array{mapId: string, name: string, markers: array<int, array<string, string>>}
      */
     public function normalize(): array
     {
         return [
             'mapId' => $this->mapId,
             'name' => $this->name,
+            'markers' => $this->markers,
         ];
+    }
+
+    public function hasSameState(Map $map): bool
+    {
+        return md5(serialize($this)) === md5(serialize($map));
     }
 }

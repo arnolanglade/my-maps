@@ -11,5 +11,10 @@ interface Maps
     /**
      * @throws \LogicException
      */
+    public function get(string $mapId): ReadModel;
+
+    /**
+     * @throws \LogicException
+     */
     public function findByCartographer(string $cartographer): ReadModel;
 }
