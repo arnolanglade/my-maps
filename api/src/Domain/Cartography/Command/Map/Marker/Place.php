@@ -27,9 +27,9 @@ final class Place
     public function toArray(): array
     {
         return [
-            'name' => $this->name,
-            'address' => $this->address,
-            'categories' => $this->categories,
+            'placeName' => $this->name,
+            'placeAddress' => $this->address,
+            'placeCategories' => $this->categories,
         ];
     }
 }

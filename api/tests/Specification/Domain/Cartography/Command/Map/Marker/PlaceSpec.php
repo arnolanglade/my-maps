@@ -20,9 +20,9 @@ class PlaceSpec extends ObjectBehavior
     function it turns a place into an array()
     {
         $this->toArray()->shouldReturn([
-            'name' => 'place name',
-            'address' => 'place address',
-            'categories' => ['cat1', 'cat2'],
+            'placeName' => 'place name',
+            'placeAddress' => 'place address',
+            'placeCategories' => ['cat1', 'cat2'],
         ]);
     }
 }
