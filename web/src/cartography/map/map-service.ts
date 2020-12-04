@@ -27,79 +27,18 @@ export type Marker = {
 };
 
 export type Map = {
-    id: string,
+    mapId: string,
     name: string,
     markers: Marker[]
 };
 
-export type MapList = {
-    mapId: string,
-    name: string,
+export const getMap = async (mapId: string): Promise<Map> => {
+    const response = await httpClient.get(`/maps/${mapId}`);
+
+    return response.data;
 }
 
-export const getMap = (mapId: string): Map => {
-    const maps: {[key:string]: Map} = {
-        'ca5c4290-3223-4fd7-b884-a5094721a969': {
-            id: 'ca5c4290-3223-4fd7-b884-a5094721a969',
-            name: 'Edimbourg',
-            markers: [
-                {
-                    markerId: '1',
-                    icon: 'park',
-                    latitude: 55.94684,
-                    longitude: -3.19286,
-                    placeName: 'GREYFRIARS KIRKYARD',
-                    placeAddress: 'C\'est un restaurant cool',
-                },
-                {
-                    markerId: '2',
-                    icon: 'restaurant',
-                    latitude: 55.9505080,
-                    longitude: -3.1843266,
-                    placeName: 'THE WORLD\'S END',
-                    placeAddress: 'C\'est un restaurant cool',
-                },
-            ]
-        },
-        '4b6de399-9c23-4bb8-8021-cc1596b0ffd7': {
-            id: '4b6de399-9c23-4bb8-8021-cc1596b0ffd7',
-            name: 'Bons plans sur Nantes',
-            markers: [
-                {
-                    markerId: '2',
-                    icon: 'restaurant',
-                    latitude: 55.9505080,
-                    longitude: -3.1843266,
-                    placeName: 'THE WORLD\'S END',
-                    placeAddress: 'C\'est un restaurant cool',
-                },
-            ]
-        },
-        'c1d544b2-631a-4c92-970b-83ba06f1ab07': {
-            id: 'c1d544b2-631a-4c92-970b-83ba06f1ab07',
-            name: 'Spots Skate Bordeaux',
-            markers: [
-                {
-                    markerId: '1',
-                    icon: 'park',
-                    latitude: 55.94684,
-                    longitude: -3.19286,
-                    placeName: 'GREYFRIARS KIRKYARD',
-                    placeAddress: 'C\'est un restaurant cool',
-                },
-            ]
-        },
-        '70b62213-1c2c-4ef7-86e3-03a5cb4d1a28': {
-            id: '70b62213-1c2c-4ef7-86e3-03a5cb4d1a28',
-            name: 'Spot Landes',
-            markers: []
-        },
-    };
-
-    return maps[mapId];
-}
-
-export const getMapList = async (): Promise<MapList[]> => {
+export const getMapList = async (): Promise<Map[]> => {
     const response = await httpClient.get(`/maps`);
 
     return response.data;
