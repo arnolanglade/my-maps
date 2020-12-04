@@ -63,6 +63,8 @@ const MapEdition: React.FC = () => {
     }, []);
 
     useEffect(() => {
+        if (!mapId) return;
+
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
             setMap(map);

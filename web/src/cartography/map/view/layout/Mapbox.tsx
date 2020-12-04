@@ -145,6 +145,7 @@ const Mapbox: React.FC<{
                     markers?.map((marker) => {
                         return (
                             <MapMarker
+                                key={marker.markerId}
                                 marker={marker}
                                 toggleMarkerDrawer={() => openMarkerDrawer(marker)}
                             />

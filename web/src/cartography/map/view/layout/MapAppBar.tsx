@@ -28,6 +28,7 @@ const MapAppBar: React.FC<{
         <AppBar>
             <Toolbar className={classes.menu}>
                 <IconButton
+                    data-testid="openMapListDrawer"
                     color="inherit"
                     aria-label="open drawer"
                     onClick={openMapListDrawer}
@@ -38,7 +39,11 @@ const MapAppBar: React.FC<{
                 <Typography variant="h6" noWrap className={classes.menuTitle}>
                     {title}
                 </Typography>
-                <IconButton onClick={openProfilePopover} className={classes.profileButton}>
+                <IconButton
+                    data-testid="openProfilePopover"
+                    onClick={openProfilePopover}
+                    className={classes.profileButton}
+                >
                     <AccountCircleIcon fontSize={"large"} />
                 </IconButton>
             </Toolbar>

@@ -104,7 +104,7 @@ const MapListDrawer: React.FC<{
                 {maps?.map((map, index) => (
                     <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
                         <ListItem button>
-                                <ListItemText primary={map.name}/>
+                            <ListItemText primary={map.name}/>
                         </ListItem>
                     </Link>
                 ))}
