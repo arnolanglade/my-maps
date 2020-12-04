@@ -97,6 +97,9 @@ services:
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
         tags: [ 'controller.service_arguments' ]
 
+    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap:
+        tags: [ 'controller.service_arguments' ]
+
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false

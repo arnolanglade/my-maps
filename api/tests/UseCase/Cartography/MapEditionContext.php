@@ -327,11 +327,12 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito opens the map :mapName
+     * @When :username opens the map :mapName
      */
-    public function pepitoOpensTheMap($mapName)
+    public function pepitoOpensTheMap($username, $mapName)
     {
-        $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName]))->normalize();
+        $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName], $username))
+            ->normalize();
     }
 
     /**
