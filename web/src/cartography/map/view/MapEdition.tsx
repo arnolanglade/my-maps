@@ -1,6 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
+import {useIntl} from "react-intl";
+import {toast} from "react-toastify";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
 import {addMarkerToMap, getMap, Map, Marker} from '../map-service';
@@ -29,6 +31,7 @@ const useStyles = makeStyles((theme) => ({
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const history = useHistory();
+    const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
@@ -74,6 +77,18 @@ const MapEdition: React.FC = () => {
         getAndSetMap();
     }, [mapId]);
 
+    const addMarker = async (marker: Marker) => {
+        if (!map) return;
+        try {
+            const newMap = await addMarkerToMap(map, marker);
+            displaySearchResultOnMap(undefined);
+            setMap(newMap);
+            toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+        }
+    }
+
     return (
         <div>
             <MapAppBar
@@ -103,13 +118,7 @@ const MapEdition: React.FC = () => {
                 <MarkerDrawer
                     marker={marker}
                     mapId={mapId}
-                    addMarkerToMap={(marker) => {
-                        addMarkerToMap(mapId, marker);
-                        displaySearchResultOnMap(undefined);
-                        marker.addedToMap = true;
-                        map?.markers.push(marker);
-                        setMap(map);
-                    }}
+                    addMarkerToMap={addMarker}
                     closeDrawer={() => openMarkerDrawer(undefined)}
                 />
 

@@ -22,7 +22,7 @@ final class Place
     }
 
     /**
-     * @return array{name: string, address: string, categories: string[]}
+     * @return array{placeName: string, placeAddress: string, placeCategories: string[]}
      */
     public function toArray(): array
     {
