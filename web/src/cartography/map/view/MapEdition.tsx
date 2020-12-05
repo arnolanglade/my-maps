@@ -1,9 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
+import {useIntl} from "react-intl";
+import {toast} from "react-toastify";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
-import {getMap, Map, Marker} from '../map-service';
+import {addMarkerToMap, getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
@@ -29,11 +31,13 @@ const useStyles = makeStyles((theme) => ({
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const history = useHistory();
+    const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [isAuthenticationSession, toggleAuthenticationSession] = useState<boolean>();
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
     const [marker, openMarkerDrawer] = useState<Marker>();
+    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
@@ -63,6 +67,8 @@ const MapEdition: React.FC = () => {
     }, []);
 
     useEffect(() => {
+        if (!mapId) return;
+
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
             setMap(map);
@@ -70,6 +76,18 @@ const MapEdition: React.FC = () => {
 
         getAndSetMap();
     }, [mapId]);
+
+    const addMarker = async (marker: Marker) => {
+        if (!map) return;
+        try {
+            const newMap = await addMarkerToMap(map, marker);
+            displaySearchResultOnMap(undefined);
+            setMap(newMap);
+            toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+        }
+    }
 
     return (
         <div>
@@ -100,14 +118,17 @@ const MapEdition: React.FC = () => {
                 <MarkerDrawer
                     marker={marker}
                     mapId={mapId}
+                    addMarkerToMap={addMarker}
                     closeDrawer={() => openMarkerDrawer(undefined)}
                 />
 
                 <Mapbox
                     markers={map?.markers}
-                    openMarkerDrawer={(marker: Marker) => {
+                    searchResult={searchResult}
+                    searchResultSelected={(marker: Marker) => {
                         openMapListDrawer(false)
                         openMarkerDrawer(marker);
+                        displaySearchResultOnMap(marker);
                     }}
                 />
             </div>

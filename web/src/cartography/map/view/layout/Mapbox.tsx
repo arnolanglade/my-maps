@@ -42,13 +42,13 @@ const useStyles = makeStyles((theme) => ({
 
 const Mapbox: React.FC<{
     markers?: Marker[],
-    openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, openMarkerDrawer}) => {
+    searchResult?: Marker,
+    searchResultSelected: (marker: Marker) => void,
+}> = ({markers, searchResult, searchResultSelected}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
-    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapViewport, setMapViewport] = useState({
         latitude: 55.953252,
@@ -107,11 +107,11 @@ const Mapbox: React.FC<{
                             placeName: searchResult.text,
                             placeAddress: searchResult.place_name,
                             placeCategories: searchResult.properties.category?.split(','),
+                            addedToMap: false
                         };
 
                         setSearchQuery('');
-                        openMarkerDrawer(marker);
-                        displaySearchResultOnMap(marker);
+                        searchResultSelected(marker);
                     }}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
                         const icon = item.properties.maki || 'marker';
@@ -137,7 +137,7 @@ const Mapbox: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
+                        toggleMarkerDrawer={() => searchResult && searchResultSelected(searchResult)}
                     />
                 }
 
@@ -145,8 +145,9 @@ const Mapbox: React.FC<{
                     markers?.map((marker) => {
                         return (
                             <MapMarker
+                                key={marker.markerId}
                                 marker={marker}
-                                toggleMarkerDrawer={() => openMarkerDrawer(marker)}
+                                toggleMarkerDrawer={() => searchResultSelected(marker)}
                             />
                         );
                     })

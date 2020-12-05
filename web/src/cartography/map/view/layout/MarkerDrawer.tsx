@@ -1,8 +1,9 @@
 import React, {useState} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker, addMarkerToMap, Map} from "../../map-service";
+import {Marker} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
+import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import icons from "./marker.svg";
 import Chip from "@material-ui/core/Chip";
@@ -62,10 +63,10 @@ const useStyles = makeStyles((theme) => ({
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     mapId?: string,
+    addMarkerToMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, closeDrawer}) => {
+}> = ({marker, mapId, addMarkerToMap, closeDrawer}) => {
     const classes = useStyles();
-    const [isMarkerAdded, setIsMarkerAdded] = useState<boolean>(false);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -105,13 +106,18 @@ const MarkerDrawer: React.FC<{
                 <>
                     <div className={classes.markerAction}>
                         {
-                            !isMarkerAdded &&
+                            !marker.addedToMap ?
                             <IconButton onClick={() => {
-                                addMarkerToMap(mapId, marker);
-                                setIsMarkerAdded(true);
+                                addMarkerToMap(marker);
                             }}>
                                 <Avatar>
                                     <AddIcon/>
+                                </Avatar>
+                            </IconButton>
+                            :
+                            <IconButton onClick={() => {}}>
+                                <Avatar>
+                                    <DeleteIcon/>
                                 </Avatar>
                             </IconButton>
                         }

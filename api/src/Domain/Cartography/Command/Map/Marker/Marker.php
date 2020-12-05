@@ -26,17 +26,17 @@ final class Marker
     }
 
     /**
-     * @param array{markerId: string, icon: string, latitude: float, longitude: float} $state
+     * @param array{markerId: string, icon: string, latitude: float, longitude: float, placeName: string, placeAddress: string, placeCategories: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude', 'name', 'address', 'categories']))
+        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude', 'placeName', 'placeAddress', 'placeCategories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
                     new Icon($state['icon']),
                     new Location($state['latitude'], $state['longitude']),
-                    new Place($state['name'], $state['address'], $state['categories'])
+                    new Place($state['placeName'], $state['placeAddress'], $state['placeCategories'])
                 );
             });
     }
@@ -49,6 +49,7 @@ final class Marker
         $marker = [
             'markerId' => (string) $this->markerId,
             'icon' => (string) $this->icon,
+            'addedToMap' => true,
         ];
 
         return $marker + $this->location->toArray() + $this->place->toArray();

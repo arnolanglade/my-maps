@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Link} from "react-router-dom";
-import {getMapList, MapList} from "../../map-service";
+import {getMapList, Map} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemText, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -57,7 +57,7 @@ const MapListDrawer: React.FC<{
 }> = ({isDrawerOpen, refreshMapList, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [maps, setMaps] = useState<MapList[]>();
+    const [maps, setMaps] = useState<Map[]>();
 
     useEffect(() => {
         const getAndSetMapList = async (): Promise<void> => {
@@ -104,7 +104,7 @@ const MapListDrawer: React.FC<{
                 {maps?.map((map, index) => (
                     <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
                         <ListItem button>
-                                <ListItemText primary={map.name}/>
+                            <ListItemText primary={map.name}/>
                         </ListItem>
                     </Link>
                 ))}

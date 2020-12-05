@@ -26,14 +26,14 @@ final class State
      */
     public function toObject(\Closure $buildBuild)
     {
-        $availableKeys = \array_filter(
+        $foundKeys = \array_filter(
             \array_keys($this->state),
             fn (string $key) => \in_array($key, $this->allowedKeys)
         );
 
-        if (\count($this->allowedKeys) !== \count($availableKeys)) {
+        if (\count($this->allowedKeys) !== \count($foundKeys)) {
             $implode = fn (array $keys) => \implode(', ', $keys);
-            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$implode($this->allowedKeys)}, given {$implode($availableKeys)}");
+            throw new \InvalidArgumentException("The given state is invalid, allowed keys are {$implode($this->allowedKeys)}, given {$implode($foundKeys)}");
         }
 
         return $buildBuild($this->state);

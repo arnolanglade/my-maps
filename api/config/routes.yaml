@@ -49,3 +49,10 @@ map_list:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList
         _format: json
     methods: GET
+
+open_list:
+    path: /maps/{mapId}
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap
+        _format: json
+    methods: GET
