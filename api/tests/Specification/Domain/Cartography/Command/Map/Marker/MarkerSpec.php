@@ -33,9 +33,9 @@ class MarkerSpec extends ObjectBehavior
             'icon' => 'marker',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
-            'name' => 'place name',
-            'address' => 'place address',
-            'categories' => ['cat1', 'cat2'],
+            'placeName' => 'place name',
+            'placeAddress' => 'place address',
+            'placeCategories' => ['cat1', 'cat2'],
         ])->shouldBeLike(
             new Marker(
                 new MarkerId('poi.21344567'),
