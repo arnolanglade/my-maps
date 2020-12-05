@@ -43,8 +43,8 @@ const useStyles = makeStyles((theme) => ({
 const Mapbox: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
-    openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, openMarkerDrawer}) => {
+    searchResultSelected: (marker: Marker) => void,
+}> = ({markers, searchResult, searchResultSelected}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -110,7 +110,7 @@ const Mapbox: React.FC<{
                         };
 
                         setSearchQuery('');
-                        openMarkerDrawer(marker);
+                        searchResultSelected(marker);
                     }}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
                         const icon = item.properties.maki || 'marker';
@@ -136,7 +136,7 @@ const Mapbox: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
+                        toggleMarkerDrawer={() => searchResult && searchResultSelected(searchResult)}
                     />
                 }
 
@@ -146,7 +146,7 @@ const Mapbox: React.FC<{
                             <MapMarker
                                 key={marker.markerId}
                                 marker={marker}
-                                toggleMarkerDrawer={() => openMarkerDrawer(marker)}
+                                toggleMarkerDrawer={() => searchResultSelected(marker)}
                             />
                         );
                     })

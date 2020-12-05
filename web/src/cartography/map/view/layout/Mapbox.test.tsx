@@ -10,7 +10,7 @@ describe('Mapbox', () => {
                 "cartography.geocoderPlaceholder": "Find a place"
             }}>
                 <Mapbox
-                    openMarkerDrawer={jest.fn()}
+                    searchResultSelected={jest.fn()}
                     markers={[
                     {
                         markerId: '1',

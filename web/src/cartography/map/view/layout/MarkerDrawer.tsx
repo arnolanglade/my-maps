@@ -105,17 +105,13 @@ const MarkerDrawer: React.FC<{
                 mapId &&
                 <>
                     <div className={classes.markerAction}>
-                        {
-                            !isMarkerAdded &&
                             <IconButton onClick={() => {
                                 addMarkerToMap(marker);
-                                setIsMarkerAdded(true);
                             }}>
                                 <Avatar>
                                     <AddIcon/>
                                 </Avatar>
                             </IconButton>
-                        }
                     </div>
                     <Divider/>
                 </>
