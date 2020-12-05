@@ -21,6 +21,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
@@ -40,6 +41,7 @@ class MapEditionContext implements Context
     private array $normalizedMaps;
     private array $createdMaps;
     private $normalizedMap;
+    private array $addedMarker;
 
     public function __construct(
         CommandBus $commandBus,
@@ -47,7 +49,8 @@ class MapEditionContext implements Context
         MessageValidationContext $validator,
         Maps $maps,
         Cartographers $cartographers
-    ) {
+    )
+    {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;
@@ -107,8 +110,9 @@ class MapEditionContext implements Context
 
     /**
      * @Given :username has created a map :mapName
+     * @Given :username has created a map :mapName with a marker :placeName
      */
-    public function arnaudHasCreatedAMap($username, $mapName)
+    public function arnaudHasCreatedAMap($username, $mapName, $placeName = null)
     {
         $this->createdMaps[$mapName] = Uuid::uuid4()->toString();
 
@@ -119,6 +123,24 @@ class MapEditionContext implements Context
                 $this->createdMaps[$mapName]
             )
         );
+
+        if (null !== $placeName) {
+            $this->addedMarker[$placeName] = 'poi.543252345';
+
+            $this->commandBus->handle(
+                new AddMarkerToMap(
+                    $this->createdMaps[$mapName],
+                    $this->addedMarker[$placeName],
+                    'icon',
+                    34.42523532,
+                    54.45234523,
+                    $placeName,
+                    '5 Rue Louis Blanc, 44200 Nantes',
+                    ['bar'],
+                    $username
+                )
+            );
+        }
     }
 
     /**
@@ -361,5 +383,30 @@ class MapEditionContext implements Context
         if (false !== $this->normalizedMap) {
             throw new \Exception("$username can open the map but he/she should not");
         }
+    }
+
+    /**
+     * @Then the marker :placeName has been delete from :mapName
+     */
+    public function theMarkerHasBeenDeleteFrom($placeName, $mapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        if ($map->hasMarker(new MarkerId($this->addedMarker[$placeName]))) {
+            throw new \Exception("The maker $placeName has not been added");
+        }
+    }
+
+    /**
+     * @When :username deletes :placeName from :mapName
+     */
+    public function petitoDeletesFrom($username, $placeName, $mapName)
+    {
+        $this->commandBus->handle(
+            new DeleteMarkerFromMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$placeName],
+                $username
+            )
+        );
     }
 }
