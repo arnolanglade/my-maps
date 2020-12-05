@@ -10,8 +10,9 @@ interface Maps
 {
     /**
      * @throws \LogicException
+     * @throws UnknownMap
      */
-    public function get(string $mapId): ReadModel;
+    public function get(string $mapId, string $cartographer): ReadModel;
 
     /**
      * @throws \LogicException

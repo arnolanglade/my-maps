@@ -20,13 +20,13 @@ class PostgreSqlMaps implements Maps
         $this->connection = $connection;
     }
 
-    public function get(string $mapId): ReadModel
+    public function get(string $mapId, string $cartographer): ReadModel
     {
         try {
             /* @phpstan-ignore-next-line */
             $statement = $this->connection->executeQuery(
-                'SELECT "mapId", name, markers FROM map WHERE "mapId" = :mapId',
-                ['mapId' => (string) $mapId]
+                'SELECT "mapId", name, markers FROM map WHERE "mapId" = :mapId AND cartographer = :cartographer',
+                ['mapId' => $mapId, 'cartographer' => $cartographer]
             );
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);

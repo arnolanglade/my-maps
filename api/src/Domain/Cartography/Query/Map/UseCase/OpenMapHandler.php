@@ -18,6 +18,6 @@ final class OpenMapHandler
 
     public function __invoke(OpenMap $query): ReadModel
     {
-        return $this->maps->get($query->mapId());
+        return $this->maps->get($query->mapId(), $query->cartographer());
     }
 }

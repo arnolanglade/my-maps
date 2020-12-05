@@ -21,12 +21,14 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
+use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 
 class MapEditionContext implements Context
 {
@@ -37,7 +39,7 @@ class MapEditionContext implements Context
     private Cartographers $cartographers;
     private array $normalizedMaps;
     private array $createdMaps;
-    private array $normalizedMap;
+    private $normalizedMap;
 
     public function __construct(
         CommandBus $commandBus,
@@ -331,8 +333,14 @@ class MapEditionContext implements Context
      */
     public function pepitoOpensTheMap($username, $mapName)
     {
-        $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName], $username))
-            ->normalize();
+        try {
+            $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName], $username))
+                ->normalize();
+        } catch (HandlerFailedException $e) {
+            if ($e->getPrevious() instanceof UnknownMap) {
+                $this->normalizedMap = false;
+            }
+        }
     }
 
     /**
@@ -342,6 +350,16 @@ class MapEditionContext implements Context
     {
         if ($this->normalizedMap['name'] !== $mapName) {
             throw new \Exception("The map $mapName must not belong to result");
+        }
+    }
+
+    /**
+     * @Then :username cannot open the map :arg1
+     */
+    public function arnaudCannotOpenTheMap($username)
+    {
+        if (false !== $this->normalizedMap) {
+            throw new \Exception("$username can open the map but he/she should not");
         }
     }
 }

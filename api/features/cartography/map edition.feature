@@ -32,6 +32,12 @@ Feature: Map edition
     When Pepito opens the map "Bon plan Nantes"
     Then Pepito gets the map "Bon plan Nantes"
 
+  Scenario: Cartographer cannot open someone else's map
+    Given the following cartographers "Pepito, Arnaud"
+    And Pepito has created a map "Bon plan Nantes"
+    When Arnaud opens the map "Bon plan Nantes"
+    Then Arnaud cannot open the map "Bon plan Nantes"
+
 #Rule: Add marker - Superficial validation
 
   Scenario: Pepito cannot add marker on unknown map
