@@ -106,7 +106,8 @@ const MapEdition: React.FC = () => {
                     addMarkerToMap={(marker) => {
                         addMarkerToMap(mapId, marker);
                         displaySearchResultOnMap(undefined);
-                        map?.markers.push(marker)
+                        marker.addedToMap = true;
+                        map?.markers.push(marker);
                         setMap(map);
                     }}
                     closeDrawer={() => openMarkerDrawer(undefined)}

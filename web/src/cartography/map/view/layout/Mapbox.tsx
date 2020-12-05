@@ -107,6 +107,7 @@ const Mapbox: React.FC<{
                             placeName: searchResult.text,
                             placeAddress: searchResult.place_name,
                             placeCategories: searchResult.properties.category?.split(','),
+                            addedToMap: false
                         };
 
                         setSearchQuery('');

@@ -3,6 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Marker} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
+import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import icons from "./marker.svg";
 import Chip from "@material-ui/core/Chip";
@@ -66,7 +67,6 @@ const MarkerDrawer: React.FC<{
     closeDrawer: () => void,
 }> = ({marker, mapId, addMarkerToMap, closeDrawer}) => {
     const classes = useStyles();
-    const [isMarkerAdded, setIsMarkerAdded] = useState<boolean>(false);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -105,6 +105,8 @@ const MarkerDrawer: React.FC<{
                 mapId &&
                 <>
                     <div className={classes.markerAction}>
+                        {
+                            !marker.addedToMap ?
                             <IconButton onClick={() => {
                                 addMarkerToMap(marker);
                             }}>
@@ -112,6 +114,13 @@ const MarkerDrawer: React.FC<{
                                     <AddIcon/>
                                 </Avatar>
                             </IconButton>
+                            :
+                            <IconButton onClick={() => {}}>
+                                <Avatar>
+                                    <DeleteIcon/>
+                                </Avatar>
+                            </IconButton>
+                        }
                     </div>
                     <Divider/>
                 </>

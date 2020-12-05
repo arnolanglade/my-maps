@@ -59,6 +59,7 @@ class MarkerSpec extends ObjectBehavior
         $this->toArray()->shouldReturn([
             'markerId' => 'poi.21344567',
             'icon' => 'marker',
+            'addedToMap' => true,
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
             'placeName' => 'place name',

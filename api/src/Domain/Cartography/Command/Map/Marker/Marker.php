@@ -49,6 +49,7 @@ final class Marker
         $marker = [
             'markerId' => (string) $this->markerId,
             'icon' => (string) $this->icon,
+            'addedToMap' => true,
         ];
 
         return $marker + $this->location->toArray() + $this->place->toArray();
