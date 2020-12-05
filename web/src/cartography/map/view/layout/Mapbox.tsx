@@ -42,13 +42,13 @@ const useStyles = makeStyles((theme) => ({
 
 const Mapbox: React.FC<{
     markers?: Marker[],
+    searchResult?: Marker,
     openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, openMarkerDrawer}) => {
+}> = ({markers, searchResult, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
-    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapViewport, setMapViewport] = useState({
         latitude: 55.953252,
@@ -111,7 +111,6 @@ const Mapbox: React.FC<{
 
                         setSearchQuery('');
                         openMarkerDrawer(marker);
-                        displaySearchResultOnMap(marker);
                     }}
                     render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
                         const icon = item.properties.maki || 'marker';

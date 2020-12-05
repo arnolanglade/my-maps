@@ -3,7 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useHistory, useParams} from "react-router-dom";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
-import {getMap, Map, Marker} from '../map-service';
+import {addMarkerToMap, getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
@@ -34,6 +34,7 @@ const MapEdition: React.FC = () => {
     const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
     const [marker, openMarkerDrawer] = useState<Marker>();
+    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
@@ -102,14 +103,20 @@ const MapEdition: React.FC = () => {
                 <MarkerDrawer
                     marker={marker}
                     mapId={mapId}
+                    addMarkerToMap={(marker) => {
+                        addMarkerToMap(mapId, marker);
+                        displaySearchResultOnMap(undefined);
+                    }}
                     closeDrawer={() => openMarkerDrawer(undefined)}
                 />
 
                 <Mapbox
                     markers={map?.markers}
+                    searchResult={searchResult}
                     openMarkerDrawer={(marker: Marker) => {
                         openMapListDrawer(false)
                         openMarkerDrawer(marker);
+                        displaySearchResultOnMap(marker);
                     }}
                 />
             </div>

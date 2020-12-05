@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker, addMarkerToMap} from "../../map-service";
+import {Marker} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -62,8 +62,9 @@ const useStyles = makeStyles((theme) => ({
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     mapId?: string,
+    addMarkerToMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, closeDrawer}) => {
+}> = ({marker, mapId, addMarkerToMap, closeDrawer}) => {
     const classes = useStyles();
     const [isMarkerAdded, setIsMarkerAdded] = useState<boolean>(false);
 
@@ -107,7 +108,7 @@ const MarkerDrawer: React.FC<{
                         {
                             !isMarkerAdded &&
                             <IconButton onClick={() => {
-                                addMarkerToMap(mapId, marker);
+                                addMarkerToMap(marker);
                                 setIsMarkerAdded(true);
                             }}>
                                 <Avatar>
