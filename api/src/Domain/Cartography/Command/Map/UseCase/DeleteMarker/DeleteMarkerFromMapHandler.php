@@ -6,6 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 
 final class DeleteMarkerFromMapHandler
 {
@@ -20,9 +21,7 @@ final class DeleteMarkerFromMapHandler
     {
         $map = $this->maps->get(new MapId($command->mapId()));
 
-//        $map->deleteMarker(
-//            $command->markerId(),
-//        );
+        $map->deleteMarker(new MarkerId($command->markerId()));
 
         $this->maps->add($map);
     }
