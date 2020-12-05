@@ -103,6 +103,16 @@ final class Map
         );
     }
 
+    public function deleteMarker(MarkerId $markerId): void
+    {
+        $this->markers = \array_filter(
+            $this->markers,
+            fn (Marker $marker) => !$marker->equals($markerId)
+        );
+
+        $this->recordEvent(new MarkerDeletedFromMap($this->mapId, $markerId));
+    }
+
     public function hasMarker(MarkerId $markerId): bool
     {
         $foundMarker = \array_filter(
