@@ -3,7 +3,6 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {getProfile, Profile} from '../../profile';
 import {addMarkerToMap, deleteMarkerFromMap, getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
@@ -31,7 +30,6 @@ const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
-    const [profile, setProfile] = useState<Profile>();
     const [map, setMap] = useState<Map>();
     const [marker, openMarkerDrawer] =   useState<Marker>();
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
@@ -40,15 +38,6 @@ const MapEdition: React.FC = () => {
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
-
-    useEffect(() => {
-        const getAndSetProfile = async (): Promise<void> => {
-            const profile = await getProfile();
-            setProfile(profile);
-        }
-
-        getAndSetProfile();
-    }, []);
 
     useEffect(() => {
         if (!mapId) return;
@@ -97,7 +86,6 @@ const MapEdition: React.FC = () => {
             />
 
             <ProfilePopover
-                profile={profile}
                 isProfilePopoverOpen={isProfilePopoverOpen}
                 closeProfilePopover={() => setProfilePopoverAnchor(null)}
                 profilePopoverAnchor={profilePopoverAnchor}

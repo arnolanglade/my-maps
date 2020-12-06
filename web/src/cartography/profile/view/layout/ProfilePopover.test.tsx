@@ -16,7 +16,6 @@ describe('Profile Popover', () => {
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <ProfilePopover
-                        profile={{username: 'arn0', email: 'al@gmail.com'}}
                         isProfilePopoverOpen={true}
                         profilePopoverAnchor={ <button /> }
                         closeProfilePopover={jest.fn()}
@@ -50,7 +49,6 @@ describe('Profile Popover', () => {
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <ProfilePopover
-                        profile={{username: 'arn0', email: 'al@gmail.com'}}
                         isProfilePopoverOpen={true}
                         profilePopoverAnchor={ <button /> }
                         closeProfilePopover={jest.fn()}
