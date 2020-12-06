@@ -2,10 +2,6 @@ import HttpClient from "../../application/HttpClient";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const isAuthenticationSessionAvailable = (): boolean => {
-    return true;
-}
-
 export const logout = async (): Promise<void> => {
     await httpClient.post(`/logout`);
 }
