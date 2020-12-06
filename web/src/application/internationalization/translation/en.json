@@ -24,6 +24,7 @@
   "identity.newPasswordHasBeenAsked": "You’ll receive a link to change a new password.",
   "identity.accountHaveBeenCreated": "Your account has been created.",
   "identity.markerHasBeenAddedToMap": "The marker has been added.",
+  "identity.markerHasBeenDeletedFromMap": "The marker has been deleted.",
   "cartography.maps.title": "Your maps",
   "cartography.createNewMap": "Create new map",
   "cartography.mapHaveBeenCreated": "Your map has been created.",

@@ -13,6 +13,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
+use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
 use PhpSpec\ObjectBehavior;
 
 class MapSpec extends ObjectBehavior
@@ -109,6 +110,21 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
+    }
+
+    function it deletes marker from the map()
+    {
+        $this->deleteMarker(new MarkerId('poi.76574675'))->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+            )
+        )->shouldReturn(true);
+
+        $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()

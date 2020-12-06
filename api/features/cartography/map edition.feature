@@ -67,3 +67,11 @@ Feature: Map edition
     And Arnaud has created a map "Bon plan Bordeaux"
     When Pepito tries to add a marker on "Bon plan Bordeaux" map
     Then Pepito gets the error "You're not allowed to add marker on 'Bon plan Bordeaux'"
+
+#Rule: Cartographer can delete markers from his maps
+
+  Scenario: A cartographer adds a marker on his map
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bon plan Nantes" with a marker "Bubar"
+    When Petito deletes "Bubar" from "Bon plan Nantes"
+    Then the marker "Bubar" has been delete from "Bon plan Nantes"

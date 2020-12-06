@@ -64,8 +64,9 @@ const MarkerDrawer: React.FC<{
     marker?: Marker,
     mapId?: string,
     addMarkerToMap: (marker: Marker) => void,
+    deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, addMarkerToMap, closeDrawer}) => {
+}> = ({marker, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
@@ -117,7 +118,9 @@ const MarkerDrawer: React.FC<{
                             :
                             <IconButton onClick={() => {}}>
                                 <Avatar>
-                                    <DeleteIcon/>
+                                    <DeleteIcon onClick={() => {
+                                        deleteMarkerFromMap(marker);
+                                    }}/>
                                 </Avatar>
                             </IconButton>
                         }
