@@ -5,7 +5,7 @@ import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {addMarkerToMap, deleteMarkerFromMap, getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
-import {ProfilePopover} from "../../profile";
+import {ProfilePopover} from "../../cartographer";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import Mapbox from "./layout/Mapbox";
