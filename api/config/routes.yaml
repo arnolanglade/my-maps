@@ -56,3 +56,10 @@ open_list:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap
         _format: json
     methods: GET
+
+delete_marker_from_map:
+    path: /maps/{mapId}/markers/{markerId}
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap
+        _format: json
+    methods: DELETE

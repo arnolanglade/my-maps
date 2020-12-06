@@ -5,7 +5,7 @@ import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {getProfile, Profile} from '../../profile';
 import {isAuthenticationSessionAvailable} from '../../../identity/account';
-import {addMarkerToMap, getMap, Map, Marker} from '../map-service';
+import {addMarkerToMap, deleteMarkerFromMap, getMap, Map, Marker} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../profile";
 import MapListDrawer from "./layout/MapListDrawer";
@@ -89,6 +89,18 @@ const MapEdition: React.FC = () => {
         }
     }
 
+    const deleteMarker = async (marker: Marker) => {
+        if (!map) return;
+        try {
+            const newMap = await deleteMarkerFromMap(map, marker);
+            openMarkerDrawer(undefined);
+            setMap(newMap);
+            toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+        }
+    }
+
     return (
         <div>
             <MapAppBar
@@ -119,12 +131,16 @@ const MapEdition: React.FC = () => {
                     marker={marker}
                     mapId={mapId}
                     addMarkerToMap={addMarker}
+                    deleteMarkerFromMap={deleteMarker}
                     closeDrawer={() => openMarkerDrawer(undefined)}
                 />
 
                 <Mapbox
                     markers={map?.markers}
                     searchResult={searchResult}
+                    openMarkerDrawer={(marker: Marker) => {
+                        openMarkerDrawer(marker);
+                    }}
                     searchResultSelected={(marker: Marker) => {
                         openMapListDrawer(false)
                         openMarkerDrawer(marker);

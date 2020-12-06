@@ -98,6 +98,9 @@ services:
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\AddMarkerToMap:
         tags: [ 'controller.service_arguments' ]
 
+    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap:
+        tags: [ 'controller.service_arguments' ]
+
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
         tags: [ 'controller.service_arguments' ]
 

@@ -24,6 +24,7 @@
   "identity.accountHaveBeenCreated": "Votre compte a été créé. Vous pouvez vous connecter.",
   "identity.newPasswordHasBeenAsked": "Vous allez recevoir un couriel pour changer votre mot de passe.",
   "identity.markerHasBeenAddedToMap": "Le marker a été ajouté.",
+  "identity.markerHasBeenDeletedFromMap": "Le marker a été supprimé.",
   "cartography.maps.title": "Vos Cartes",
   "cartography.createNewMap": "Créer une nouvelle carte",
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",

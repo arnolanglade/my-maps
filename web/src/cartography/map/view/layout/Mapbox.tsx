@@ -44,7 +44,8 @@ const Mapbox: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     searchResultSelected: (marker: Marker) => void,
-}> = ({markers, searchResult, searchResultSelected}) => {
+    openMarkerDrawer: (marker: Marker) => void,
+}> = ({markers, searchResult, searchResultSelected, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -137,7 +138,7 @@ const Mapbox: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        toggleMarkerDrawer={() => searchResult && searchResultSelected(searchResult)}
+                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
                     />
                 }
 
@@ -147,7 +148,7 @@ const Mapbox: React.FC<{
                             <MapMarker
                                 key={marker.markerId}
                                 marker={marker}
-                                toggleMarkerDrawer={() => searchResultSelected(marker)}
+                                toggleMarkerDrawer={() => openMarkerDrawer  (marker)}
                             />
                         );
                     })

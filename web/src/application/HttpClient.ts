@@ -31,6 +31,22 @@ export default class HttpClient {
         }
     }
 
+    public async delete(
+        path: string = '/',
+        payload: object = {}
+    ): Promise<HTTPResponse<any>> {
+        try {
+            return await this.http.delete(path, payload);
+        } catch (e) {
+            const response = e.response;
+            if (401 === response.status) {
+                history.push(`/login`);
+            }
+
+            throw e;
+        }
+    }
+
     public async get(
         path: string = '/',
         payload: object = {}
