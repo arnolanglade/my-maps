@@ -23,6 +23,26 @@ class ProfileSpec extends ObjectBehavior
         $this->shouldImplement(ReadModel::class);
     }
 
+    function it creates a profile from state()
+    {
+        $map = $this::fromState([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+
+        $map->hasSameState(
+            new Profile('Pepito', 'pepito@gmail.com')
+        );
+    }
+
+    function it turns a profile into an normalized array()
+    {
+        $this->normalize()->shouldReturn([
+            'username' => 'Pepito',
+            'email' => 'pepito@gmail.com',
+        ]);
+    }
+
     function it checks if another profile has the same state()
     {
         $this->hasSameState(new Profile('Pepito', 'pepito@gmail.com'))

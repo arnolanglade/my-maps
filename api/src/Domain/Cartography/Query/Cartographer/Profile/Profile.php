@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\State;
 
 final class Profile implements ReadModel
 {
@@ -17,13 +18,27 @@ final class Profile implements ReadModel
         $this->email = $email;
     }
 
-    public function hasSameState(Profile $profile): bool
+    public static function fromState(array $state): self
     {
-        return md5(serialize($this)) === md5(serialize($profile));
+        return (new State($state, ['username', 'email']))
+            ->toObject(function (array $state) {
+                return new self(
+                    $state['username'],
+                    $state['email'],
+                );
+            });
     }
 
     public function normalize(): array
     {
-        return [];
+        return [
+            'username' => $this->username,
+            'email' => $this->email,
+        ];
+    }
+
+    public function hasSameState(Profile $profile): bool
+    {
+        return md5(serialize($this)) === md5(serialize($profile));
     }
 }
