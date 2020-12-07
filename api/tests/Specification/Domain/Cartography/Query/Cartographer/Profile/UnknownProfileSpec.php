@@ -21,6 +21,6 @@ class UnknownProfileSpec extends ObjectBehavior
     {
         $this::withUsername('Pepito')
             ->getMessage()
-            ->shouldReturn("There is no map with the username 'Pepito'");
+            ->shouldReturn("There is no profile with the username 'Pepito'");
     }
 }
