@@ -23,7 +23,7 @@ final class OpenProfile
         $this->tokenStorage = $tokenStorage;
     }
 
-    public function __invoke(string $mapId): Response
+    public function __invoke(): Response
     {
         $response = new \stdClass();
         if (null !== $this->tokenStorage->getToken()) {
