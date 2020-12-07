@@ -7,7 +7,12 @@ import ProfilePopover from "./ProfilePopover";
 
 describe('Profile Popover', () => {
     test('when a user logs out he is redirected to the login page', async () => {
-        HttpMock.onPost().reply(201);
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com'
+        });
+
+        HttpMock.onPost().reply(200);
 
         let testLocation;
         render(
@@ -39,6 +44,11 @@ describe('Profile Popover', () => {
     });
 
     test('if logout fails a message is displayed to the user and the user stays on the same page', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com'
+        });
+
         HttpMock.onPost().reply(500);
 
         let testLocation;
@@ -73,6 +83,32 @@ describe('Profile Popover', () => {
         await waitFor(() => {
             expect(testLocation.pathname).toBe("/maps");
             screen.getByText('An error occurred, please try again.');
+        });
+    });
+
+    test('it displays the profile information', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com'
+        });
+
+
+        let testLocation;
+        render(
+            <IntlProvider locale='en' messages={{
+                "logout": "Logout",
+            }}>
+                    <ProfilePopover
+                        isProfilePopoverOpen={true}
+                        profilePopoverAnchor={ <button /> }
+                        closeProfilePopover={jest.fn()}
+                    />
+            </IntlProvider>
+        );
+
+        await waitFor(() => {
+            screen.getByText('Pepito');
+            screen.getByText('pepito@gmail.com');
         });
     });
 });
