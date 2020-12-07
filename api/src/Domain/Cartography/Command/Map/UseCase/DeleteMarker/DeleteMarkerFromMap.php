@@ -20,7 +20,7 @@ final class DeleteMarkerFromMap implements Command
     public function __construct(
         string $mapId,
         string $markerId,
-        string $cartographer = ''
+        string $cartographer
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
