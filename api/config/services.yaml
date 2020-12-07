@@ -34,7 +34,6 @@ services:
 
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
         tags: ['controller.service_arguments']
@@ -44,19 +43,15 @@ services:
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
         tags: ['controller.service_arguments']
@@ -73,7 +68,6 @@ services:
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfileHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
@@ -88,15 +82,12 @@ services:
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
         tags: [ 'controller.service_arguments' ]
@@ -115,11 +106,9 @@ services:
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
