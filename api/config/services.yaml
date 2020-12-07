@@ -68,7 +68,7 @@ services:
     MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
 
     # Cartographer
-    MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
+    MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
     MyMaps\Domain\Cartography\Query\Profile\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
