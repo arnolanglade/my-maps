@@ -6,21 +6,31 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
+use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 class RegisterCartographerContext implements Context
 {
     private CommandBus $commandBus;
     private Cartographers $cartographers;
+    private QueryBus $queryBus;
+    private ReadModel $profile;
 
     public function __construct(
         CommandBus $commandBus,
+        QueryBus $queryBus,
         Cartographers $cartographers
     ) {
         $this->commandBus = $commandBus;
+        $this->queryBus = $queryBus;
         $this->cartographers = $cartographers;
     }
 
@@ -46,5 +56,34 @@ class RegisterCartographerContext implements Context
     public function pepitoIsRegisteredAsCartographer()
     {
         $this->cartographers->get(new Username('Pepito'));
+    }
+
+    /**
+     * @Given Petito is registered as cartographer
+     */
+    public function petitoIsRegisteredAsCartographer()
+    {
+        $this->cartographers->add(new Cartographer(
+            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Petito'),
+            new Email("pepito@gmail.com")
+        ));
+    }
+
+    /**
+     * @When Petito opens his profile
+     */
+    public function petitoOpensHisProfile()
+    {
+        $this->profile = $this->queryBus->handle(new OpenProfile('Pepito'));
+    }
+
+    /**
+     * @Then Pepito gets his profile information
+     */
+    public function pepitoGetsHisProfileInformation()
+    {
+        if (!$this->profile->hasSameState(new Profile('Pepito', 'pepito@gmail.com'))) {
+            throw new \Exception('Cartographer cannot get his profile');
+        }
     }
 }

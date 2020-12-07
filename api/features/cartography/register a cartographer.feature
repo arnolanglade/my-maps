@@ -8,3 +8,10 @@ Feature: Register a cartographer
   Scenario: Register a new cartographer
     Given Petito has created an account
     Then Pepito is registered as cartographer
+
+#Rule: Cartographer gets profile information
+
+  Scenario: Register a new cartographer
+    Given Petito is registered as cartographer
+    When Petito opens his profile
+    Then Pepito gets his profile information
