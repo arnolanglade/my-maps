@@ -18,6 +18,9 @@ final class Profile implements ReadModel
         $this->email = $email;
     }
 
+    /**
+     * @param array{username: string, email:string} $state
+     */
     public static function fromState(array $state): self
     {
         return (new State($state, ['username', 'email']))
@@ -29,6 +32,9 @@ final class Profile implements ReadModel
             });
     }
 
+    /**
+     * @return array{username: string, email:string}
+     */
     public function normalize(): array
     {
         return [
