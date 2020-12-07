@@ -17,15 +17,12 @@ services:
 
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Command\DummyHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
-        autoconfigure: false
 
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Event\DummySubscriber:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Tests\Integration\Application\MessageBus\Dummies\Query\DummyHandler:
         tags: [ { name: messenger.message_handler, bus: query.bus } ]
-        autoconfigure: false
 
     # Notification
     MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\InMemorySendNotification'

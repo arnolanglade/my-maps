@@ -20,23 +20,23 @@ Feature: Map edition
 
   Scenario: Cartographer map list
     Given the following cartographers "Pepito, Arnaud"
-    And Arnaud has created a map "Bon plan Bordeaux"
-    And Pepito has created a map "Bon plan Nantes"
+    And Arnaud has created a map "Bons plans Bordeaux"
+    And Pepito has created a map "Bons plans Nantes"
     When Pepito gets his maps
-    Then Pepito only gets the map "Bon plan Nantes"
-    And Pepito cannot see the map "Bon plan Bordeaux"
+    Then Pepito only gets the map "Bons plans Nantes"
+    And Pepito cannot see the map "Bons plans Bordeaux"
 
   Scenario: Cartographer open his maps
     Given the following cartographers "Pepito"
-    And Pepito has created a map "Bon plan Nantes"
-    When Pepito opens the map "Bon plan Nantes"
-    Then Pepito gets the map "Bon plan Nantes"
+    And Pepito has created a map "Bons plans Nantes"
+    When Pepito opens the map "Bons plans Nantes"
+    Then Pepito gets the map "Bons plans Nantes"
 
   Scenario: Cartographer cannot open someone else's map
     Given the following cartographers "Pepito, Arnaud"
-    And Pepito has created a map "Bon plan Nantes"
-    When Arnaud opens the map "Bon plan Nantes"
-    Then Arnaud cannot open the map "Bon plan Nantes"
+    And Pepito has created a map "Bons plans Nantes"
+    When Arnaud opens the map "Bons plans Nantes"
+    Then Arnaud cannot open the map "Bons plans Nantes"
 
 #Rule: Add marker - Superficial validation
 
@@ -57,21 +57,26 @@ Feature: Map edition
 
   Scenario: A cartographer adds a marker on his map
     Given the following cartographer "Pepito"
-    And Pepito has created a map "Bon plan Nantes"
-    When Pepito adds a marker "Bubar" on the map "Bon plan Nantes"
-    Then the marker "Bubar" has been added to "Bon plan Nantes"
+    And Pepito has created a map "Bons plans Nantes"
+    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes"
+    Then the marker "Bubar" has been added to "Bons plans Nantes"
 
   Scenario: A cartographer can't add a marker on someone else's map
     Given the following cartographer "Pepito, Arnaud"
-    And Pepito has created a map "Bon plan Nantes"
-    And Arnaud has created a map "Bon plan Bordeaux"
-    When Pepito tries to add a marker on "Bon plan Bordeaux" map
-    Then Pepito gets the error "You're not allowed to add marker on 'Bon plan Bordeaux'"
+    And Arnaud has created a map "Bons plans Bordeaux"
+    When Pepito tries to add a marker on "Bons plans Bordeaux" map
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
 #Rule: Cartographer can delete markers from his maps
 
   Scenario: A cartographer adds a marker on his map
     Given the following cartographer "Pepito"
-    And Pepito has created a map "Bon plan Nantes" with a marker "Bubar"
-    When Petito deletes "Bubar" from "Bon plan Nantes"
-    Then the marker "Bubar" has been delete from "Bon plan Nantes"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito deletes "Bubar" from "Bons plans Nantes"
+    Then the marker "Bubar" has been delete from "Bons plans Nantes"
+
+  Scenario: A cartographer cannot delete a marker from someone else's map
+    Given the following cartographer "Pepito, Arnaud"
+    And Arnaud has created a map "Bons plans Bordeaux" with a marker "Golden Apple"
+    When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"

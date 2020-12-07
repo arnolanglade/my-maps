@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-final class OnlyMapOwnerCanAddMarkerOnMapValidator extends ConstraintValidator
+final class OnlyMapOwnerCanEditMapValidator extends ConstraintValidator
 {
     private Maps $maps;
 
@@ -29,15 +29,15 @@ final class OnlyMapOwnerCanAddMarkerOnMapValidator extends ConstraintValidator
      */
     public function validate($command, Constraint $constraint): void
     {
-        if (!$constraint instanceof OnlyMapOwnerCanAddMarkerOnMap) {
-            throw new UnexpectedTypeException($constraint, OnlyMapOwnerCanAddMarkerOnMap::class);
+        if (!$constraint instanceof OnlyMapOwnerCanEditMap) {
+            throw new UnexpectedTypeException($constraint, OnlyMapOwnerCanEditMap::class);
         }
 
         try {
             $map = $this->maps->get(new MapId($command->mapId()));
 
             if (!$map->isOwnedBy(new Username($command->cartographer()))) {
-                $this->context->buildViolation('map.onlyMapOwnerCanAddMarkerOnMap', ['%mapName%' => (string) $map])
+                $this->context->buildViolation('map.onlyMapOwnerCanEditMap', ['%mapName%' => (string) $map])
                     ->addViolation();
             }
         } catch (UnknownMap $exception) {

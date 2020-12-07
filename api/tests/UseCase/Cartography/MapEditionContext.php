@@ -409,4 +409,18 @@ class MapEditionContext implements Context
             )
         );
     }
+
+    /**
+     * @When :username tries to delete :placeName from :mapName
+     */
+    public function pepitoTriesToDeleteFrom($username, $placeName, $mapName)
+    {
+        $this->validator->validateMessage(
+            new DeleteMarkerFromMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$placeName],
+                $username
+            )
+        );
+    }
 }

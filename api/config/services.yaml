@@ -3,6 +3,10 @@ services:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
+    _instanceof:
+        MyMaps\Infrastructure\Application\Controller:
+            tags: ['controller.service_arguments']
+
     MyMaps\:
         resource: '../src/'
         exclude:
@@ -27,42 +31,23 @@ services:
     ### Account
     MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
-    MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts:
-
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
 
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
-
-    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount:
-        tags: ['controller.service_arguments']
-
-    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login:
-        tags: ['controller.service_arguments']
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Identity\Command\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
-
-    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword:
-        tags: ['controller.service_arguments']
-
-    MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword:
-        tags: ['controller.service_arguments']
 
     # Notification
     MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
@@ -73,7 +58,6 @@ services:
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfileHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
@@ -88,39 +72,19 @@ services:
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
-        autoconfigure: false
-
-    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap:
-        tags: [ 'controller.service_arguments' ]
-
-    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\AddMarkerToMap:
-        tags: [ 'controller.service_arguments' ]
-
-    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap:
-        tags: [ 'controller.service_arguments' ]
-
-    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList:
-        tags: [ 'controller.service_arguments' ]
-
-    MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap:
-        tags: [ 'controller.service_arguments' ]
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
-        autoconfigure: false
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
-        autoconfigure: false
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\OnlyMapOwnerCanAddMarkerOnMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerShouldNotBeAddedToMapValidator: ~

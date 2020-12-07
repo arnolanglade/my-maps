@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap as Query;
+use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class OpenMap
+final class OpenMap implements Controller
 {
     private QueryBus $queryBus;
     private TokenStorageInterface $tokenStorage;

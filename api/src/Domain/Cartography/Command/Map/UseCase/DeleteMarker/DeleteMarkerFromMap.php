@@ -9,6 +9,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"DeleteMarkerFromMap", "Business"})
+ * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
  */
 final class DeleteMarkerFromMap implements Command
 {
@@ -19,7 +20,7 @@ final class DeleteMarkerFromMap implements Command
     public function __construct(
         string $mapId,
         string $markerId,
-        string $cartographer = ''
+        string $cartographer
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
