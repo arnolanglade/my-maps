@@ -8,15 +8,15 @@ use MyMaps\Libraries\MessageBus\Query\Query;
 
 final class OpenProfile implements Query
 {
-    private string $cartographer;
+    private string $username;
 
-    public function __construct(string $cartographer)
+    public function __construct(string $username)
     {
-        $this->cartographer = $cartographer;
+        $this->username = $username;
     }
 
-    public function cartographer(): string
+    public function username(): string
     {
-        return $this->cartographer;
+        return $this->username;
     }
 }

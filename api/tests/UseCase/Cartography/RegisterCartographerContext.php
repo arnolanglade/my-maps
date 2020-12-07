@@ -64,7 +64,7 @@ class RegisterCartographerContext implements Context
     public function petitoIsRegisteredAsCartographer()
     {
         $this->cartographers->add(new Cartographer(
-            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Petito'),
+            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Pepito'),
             new Email("pepito@gmail.com")
         ));
     }

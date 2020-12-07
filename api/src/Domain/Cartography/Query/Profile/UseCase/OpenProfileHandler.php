@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Profile\UseCase;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
-use MyMaps\Domain\Cartography\Query\Map\Maps;
+use MyMaps\Domain\Cartography\Query\Profile\Profiles;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class OpenProfileHandler
 {
-    private Maps $maps;
+    private Profiles $profiles;
 
-    public function __construct(Maps $maps)
+    public function __construct(Profiles $profiles)
     {
-        $this->maps = $maps;
+        $this->profiles = $profiles;
     }
 
     public function __invoke(OpenProfile $query): ReadModel
     {
-        return new Profile('', '');
+        return $this->profiles->get($query->username());
     }
 }
