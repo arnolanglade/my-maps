@@ -6,6 +6,11 @@ import IntlProvider from "../../../application/internationalization";
 
 describe('Map Edition', () => {
     test('it displays the map name', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com'
+        });
+
         HttpMock.onGet('/maps/ca5c4290-3223-4fd7-b884-a5094721a969').reply(200, {
             id: 'ca5c4290-3223-4fd7-b884-a5094721a969',
             name: 'Edimbourg',
@@ -32,6 +37,11 @@ describe('Map Edition', () => {
     });
 
     test('it opens the map list drawer', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com'
+        });
+
         HttpMock.onGet('/maps').reply(200, [
             {
                 mapId: 'id',

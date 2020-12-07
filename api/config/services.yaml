@@ -68,13 +68,19 @@ services:
     MyMaps\Domain\Identity\Command\Notification\SendNotification: '@MyMaps\Infrastructure\Identity\Notification\SymfonyMailerSendNotification'
 
     # Cartographer
-    MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer'
-
-    MyMaps\Infrastructure\Cartography\Cartographer\Storage\PostgreSqlCartographer:
+    MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
+    MyMaps\Domain\Cartography\Query\Profile\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
         autoconfigure: false
+
+    MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfileHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
+
+    MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile:
+        tags: [ 'controller.service_arguments' ]
 
     # Map
     MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'

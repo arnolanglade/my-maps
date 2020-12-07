@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker} from "../../map-service";
 import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";

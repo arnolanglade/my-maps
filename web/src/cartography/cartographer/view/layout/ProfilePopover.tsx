@@ -1,9 +1,9 @@
-import React, {MouseEvent} from "react";
+import React, {MouseEvent, useEffect, useState} from "react";
 import {Button, Popover, Typography} from "@material-ui/core";
 import AccountCircleIcon from "@material-ui/icons/AccountCircle";
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from 'react-router-dom';
-import {Profile} from "../../index";
+import {getProfile, Profile} from "../../index";
 import {useIntl} from "react-intl";
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import {logout} from "../../../../identity/account/account-service";
@@ -22,18 +22,23 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const ProfilePopover: React.FC<{
-    profile?: Profile
     isProfilePopoverOpen: boolean,
     profilePopoverAnchor: HTMLButtonElement | null,
     closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({profile, isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
+}> = ({isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
+    const [profile, setProfile] = useState<Profile>();
 
-    if (!profile) {
-        return null;
-    }
+    useEffect(() => {
+        const getAndSetProfile = async (): Promise<void> => {
+            const profile = await getProfile();
+            setProfile(profile);
+        }
+
+        getAndSetProfile();
+    }, []);
 
     const onSubmit = async () => {
         try {
@@ -60,8 +65,8 @@ const ProfilePopover: React.FC<{
         >
             <div className={classes.profilePopover}>
                 <AccountCircleIcon fontSize={"large"} color={"primary"}/>
-                <Typography variant={"h5"}>{profile.username}</Typography>
-                {profile.email}
+                <Typography variant={"h5"}>{profile?.username}</Typography>
+                {profile?.email}
                 <Button
                     variant="contained"
                     color="primary"

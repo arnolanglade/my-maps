@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage;
+namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;

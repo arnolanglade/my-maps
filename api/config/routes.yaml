@@ -1,3 +1,4 @@
+### Account
 create_an_account:
     path: /accounts
     defaults:
@@ -19,6 +20,7 @@ reset_password:
         _format: json
     methods: POST
 
+### Authentication
 login:
     path: /login
     defaults:
@@ -29,6 +31,7 @@ login:
 logout:
     path: /logout
 
+### Map
 create_map:
     path: /maps
     defaults:
@@ -63,3 +66,11 @@ delete_marker_from_map:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap
         _format: json
     methods: DELETE
+
+### Cartographer
+open_profile:
+    path: /cartographers
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile
+        _format: json
+    methods: GET
