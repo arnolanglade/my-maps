@@ -138,6 +138,7 @@ const Mapbox: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
+                        color="#f34b21"
                         toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
                     />
                 }
@@ -147,6 +148,7 @@ const Mapbox: React.FC<{
                         return (
                             <MapMarker
                                 key={marker.markerId}
+                                color="#2196f3"
                                 marker={marker}
                                 toggleMarkerDrawer={() => openMarkerDrawer  (marker)}
                             />
@@ -176,8 +178,9 @@ const Mapbox: React.FC<{
 
 const MapMarker: React.FC<{
     marker: Marker,
+    color: string,
     toggleMarkerDrawer: (marker: Marker) => void,
-}> = ({marker, toggleMarkerDrawer}) => {
+}> = ({marker, color, toggleMarkerDrawer}) => {
     const classes = useStyles();
 
     return (
@@ -189,6 +192,9 @@ const MapMarker: React.FC<{
             <svg
                 onClick={() => toggleMarkerDrawer(marker)}
                 className={classes.marker}
+                style={{
+                    fill: color,
+                }}
             >
                 <use xlinkHref={`${icons}#${marker.icon}-15`}/>
             </svg>
