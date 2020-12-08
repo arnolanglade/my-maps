@@ -52,9 +52,9 @@ const Mapbox: React.FC<{
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapViewport, setMapViewport] = useState({
-        latitude: 55.953252,
-        longitude: -3.188267,
-        zoom: 10
+        latitude: 46.2276,
+        longitude: 2.2137,
+        zoom: 5
     });
 
     const handleViewportChange = useCallback(
