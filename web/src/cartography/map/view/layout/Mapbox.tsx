@@ -24,11 +24,12 @@ const useStyles = makeStyles((theme) => ({
         position: 'absolute',
         left: 10,
         top: 10,
+        zIndex: 2000,
         [theme.breakpoints.down('sm')]: {
             width: 'calc(100% - 20px)',
         },
         [theme.breakpoints.up('sm')]: {
-            width: '90%',
+            width: 480,
         },
     },
     marker: {
