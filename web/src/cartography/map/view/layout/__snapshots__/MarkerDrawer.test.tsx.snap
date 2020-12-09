@@ -9,6 +9,9 @@ exports[`Marker Drawer it displays action button if a map has been selected 1`] 
       <div
         class="MuiPaper-root MuiDrawer-paper makeStyles-drawerPaper-3 MuiDrawer-paperAnchorLeft MuiDrawer-paperAnchorDockedLeft MuiPaper-elevation0"
       >
+        <hr
+          class="MuiDivider-root"
+        />
         <div
           class="makeStyles-drawerHeader-5"
         >

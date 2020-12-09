@@ -22,18 +22,20 @@ const useStyles = makeStyles((theme) => ({
     },
     drawerTitle: {
         padding: theme.spacing(1),
-        width: '100%'
+        width: '100%',
     },
     drawerPaper: {
         position: 'absolute',
         bottom: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',
-            height: 'calc(100vh - 56px)',
+            height: 'calc(100vh - 307px)',
+            top: 250,
         },
         [theme.breakpoints.up('sm')]: {
             width: drawerWidth,
-            height: 'calc(100vh - 64px)',
+            paddingTop: 55,
+            height: 'calc(100vh - 119px)',
         },
     },
     markerAction: {
@@ -90,6 +92,7 @@ const MarkerDrawer: React.FC<{
             }}
             onClose={onCloseDrawer(false)}
         >
+            <Divider/>
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
                     <svg className={classes.drawerHeaderIcon}>
