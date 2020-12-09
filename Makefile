@@ -35,7 +35,7 @@ down-prod:
 .PHONY: deploy
 deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
 deploy: app-prod
-	docker system prune
+	docker system prune -f
 
 ### END TO END
 .PHONY: down-critical-use-case
