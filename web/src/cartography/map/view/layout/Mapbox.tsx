@@ -142,10 +142,10 @@ const Mapbox: React.FC<{
                             markerId: searchResult.id,
                             latitude: searchResult.center[1],
                             longitude: searchResult.center[0],
-                            icon: searchResult.properties.maki ?? 'marker',
+                            icon: searchResult.properties.maki || 'marker',
                             placeName: searchResult.text,
                             placeAddress: searchResult.place_name,
-                            placeCategories: searchResult.properties.category?.split(','),
+                            placeCategories: searchResult.properties.category?.split(',') || [],
                             addedToMap: false
                         };
 
