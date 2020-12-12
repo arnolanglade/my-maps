@@ -42,6 +42,7 @@ const useStyles = makeStyles((theme) => ({
     },
     marker: {
         cursor: 'pointer',
+        backgroundColor: '#FF0000',
         width: 26,
         height: 26,
         stroke: 'none',
@@ -234,6 +235,8 @@ const MapMarker: React.FC<{
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
+            offsetLeft={-13}
+            offsetTop={-26}
         >
             <svg
                 onClick={() => toggleMarkerDrawer(marker)}
