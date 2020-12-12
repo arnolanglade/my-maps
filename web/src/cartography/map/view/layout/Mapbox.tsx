@@ -2,9 +2,18 @@ import React, {useCallback, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
-import ReactMapGL, {GeolocateControl, Marker as MapboxMarker, NavigationControl, ScaleControl} from "react-map-gl";
+import ReactMapGL, {
+    GeolocateControl, InteractiveMapProps,
+    Marker as MapboxMarker,
+    NavigationControl,
+    ScaleControl,
+    ViewState
+} from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
 import icons from "./marker.svg";
+import mapboxgl from 'mapbox-gl';
+import {WebMercatorViewport} from 'react-map-gl';
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -52,11 +61,38 @@ const Mapbox: React.FC<{
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [mapViewport, setMapViewport] = useState({
+    const [bounds, setBounds] = useState<boolean>(false);
+    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5
     });
+
+    if (markers && !bounds) {
+        const bounds = markers.reduce(function (bounds, marker) {
+            return bounds.extend([marker.longitude, marker.latitude]);
+        }, new mapboxgl.LngLatBounds([markers[0].longitude, markers[0].latitude], [markers[0].longitude, markers[0].latitude]));
+
+        const {longitude, latitude, zoom} = new WebMercatorViewport(mapViewport)
+            .fitBounds([[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]], {
+                padding: 100,
+            });
+
+        console.error(bounds.getCenter())
+        setBounds(true);
+        setMapViewport({
+            longitude, latitude, zoom
+        });
+    }
+
+
+    // const bounds = new mapboxgl.LngLatBounds();
+    // markers?.forEach((marker: Marker) => {
+    //     console.error(marker);
+    //     bounds.extend({ lng: marker.latitude, lat: marker.longitude });
+    // });
+    // const center = bounds.sw;
+    // console.error(center)
 
     const handleViewportChange = useCallback(
         (newViewport) => setMapViewport(newViewport),
@@ -66,6 +102,7 @@ const Mapbox: React.FC<{
     // if you are happy with Geocoder default settings, you can just use handleViewportChange directly
     const handleGeocoderViewportChange = useCallback(
         (newViewport) => {
+
             const geocoderDefaultOverrides = {transitionDuration: 1000};
 
             return handleViewportChange({
