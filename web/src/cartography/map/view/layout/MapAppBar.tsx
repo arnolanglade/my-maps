@@ -14,6 +14,7 @@ const useStyles = makeStyles((theme) => ({
     },
     menuTitle: {
         flexGrow: 1,
+        cursor: 'pointer',
     },
 }));
 
@@ -27,18 +28,25 @@ const MapAppBar: React.FC<{
     return (
         <AppBar>
             <Toolbar className={classes.menu}>
-                <IconButton
-                    data-testid="openMapListDrawer"
-                    color="inherit"
-                    aria-label="open drawer"
-                    onClick={openMapListDrawer}
-                    edge="start"
-                >
-                    <MenuIcon/>
-                </IconButton>
-                <Typography variant="h6" noWrap className={classes.menuTitle}>
-                    {title}
-                </Typography>
+                <>
+                    <IconButton
+                        data-testid="openMapListDrawer"
+                        color="inherit"
+                        aria-label="open drawer"
+                        onClick={openMapListDrawer}
+                        edge="start"
+                    >
+                        <MenuIcon/>
+                    </IconButton>
+                    <Typography
+                        variant="h6"
+                        noWrap
+                        onClick={openMapListDrawer}
+                        className={classes.menuTitle}
+                    >
+                        {title}
+                    </Typography>
+                </>
                 <IconButton
                     data-testid="openProfilePopover"
                     onClick={openProfilePopover}
