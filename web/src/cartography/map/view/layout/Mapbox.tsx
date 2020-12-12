@@ -42,7 +42,6 @@ const useStyles = makeStyles((theme) => ({
     },
     marker: {
         cursor: 'pointer',
-        backgroundColor: '#FF0000',
         width: 26,
         height: 26,
         stroke: 'none',
