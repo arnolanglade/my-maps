@@ -1,10 +1,18 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
-import ReactMapGL, {GeolocateControl, Marker as MapboxMarker, NavigationControl, ScaleControl} from "react-map-gl";
+import ReactMapGL, {
+    GeolocateControl,
+    Marker as MapboxMarker,
+    NavigationControl,
+    ScaleControl
+} from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
 import icons from "./marker.svg";
+import mapboxgl from 'mapbox-gl';
+import {WebMercatorViewport} from 'react-map-gl';
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -52,25 +60,62 @@ const Mapbox: React.FC<{
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [mapViewport, setMapViewport] = useState({
+    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5
     });
+
+    useEffect(() => {
+        if (!markers) return;
+
+        if (0 < markers.length) {
+            const firstMarker = markers[0];
+            const bounds = markers.reduce(
+                (bounds, marker) => bounds.extend([marker.longitude, marker.latitude]),
+                new mapboxgl.LngLatBounds(
+                [firstMarker.longitude, firstMarker.latitude],
+                [firstMarker.longitude, firstMarker.latitude]
+                )
+            );
+
+            let {longitude, latitude, zoom, pitch, bearing, altitude, width, height} = new WebMercatorViewport(mapViewport)
+                .fitBounds(
+                    [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
+                    {
+                        padding: 100,
+                    }
+                );
+
+            if (1 === markers.length) {
+                zoom = 10;
+            }
+
+            setMapViewport({
+                longitude, latitude, zoom, pitch, bearing, altitude, width, height
+            });
+        } else {
+            setMapViewport({
+                ...mapViewport,
+                ...{
+                    latitude: 46.2276,
+                    longitude: 2.2137,
+                    zoom: 5
+                }
+            });
+        }
+    }, [markers]);
 
     const handleViewportChange = useCallback(
         (newViewport) => setMapViewport(newViewport),
         []
     );
 
-    // if you are happy with Geocoder default settings, you can just use handleViewportChange directly
     const handleGeocoderViewportChange = useCallback(
         (newViewport) => {
-            const geocoderDefaultOverrides = {transitionDuration: 1000};
-
             return handleViewportChange({
                 ...newViewport,
-                ...geocoderDefaultOverrides
+                ...{transitionDuration: 1000}
             });
         },
         [handleViewportChange]
@@ -105,10 +150,10 @@ const Mapbox: React.FC<{
                             markerId: searchResult.id,
                             latitude: searchResult.center[1],
                             longitude: searchResult.center[0],
-                            icon: searchResult.properties.maki ?? 'marker',
+                            icon: searchResult.properties.maki || 'marker',
                             placeName: searchResult.text,
                             placeAddress: searchResult.place_name,
-                            placeCategories: searchResult.properties.category?.split(','),
+                            placeCategories: searchResult.properties.category?.split(',') || [],
                             addedToMap: false
                         };
 
@@ -189,6 +234,8 @@ const MapMarker: React.FC<{
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
+            offsetLeft={-13}
+            offsetTop={-26}
         >
             <svg
                 onClick={() => toggleMarkerDrawer(marker)}
