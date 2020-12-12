@@ -1,13 +1,12 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, SearchResult} from "../../map-service";
 import ReactMapGL, {
-    GeolocateControl, InteractiveMapProps,
+    GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
-    ScaleControl,
-    ViewState
+    ScaleControl
 } from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
 import icons from "./marker.svg";
@@ -61,53 +60,62 @@ const Mapbox: React.FC<{
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [bounds, setBounds] = useState<boolean>(false);
     const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5
     });
 
-    if (markers && !bounds) {
-        const bounds = markers.reduce(function (bounds, marker) {
-            return bounds.extend([marker.longitude, marker.latitude]);
-        }, new mapboxgl.LngLatBounds([markers[0].longitude, markers[0].latitude], [markers[0].longitude, markers[0].latitude]));
+    useEffect(() => {
+        if (!markers) return;
 
-        const {longitude, latitude, zoom} = new WebMercatorViewport(mapViewport)
-            .fitBounds([[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]], {
-                padding: 100,
+        if (0 < markers.length) {
+            const firstMarker = markers[0];
+            const bounds = markers.reduce(
+                (bounds, marker) => bounds.extend([marker.longitude, marker.latitude]),
+                new mapboxgl.LngLatBounds(
+                [firstMarker.longitude, firstMarker.latitude],
+                [firstMarker.longitude, firstMarker.latitude]
+                )
+            );
+
+            let {longitude, latitude, zoom, pitch, bearing, altitude, width, height} = new WebMercatorViewport(mapViewport)
+                .fitBounds(
+                    [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
+                    {
+                        padding: 100,
+                    }
+                );
+
+            if (1 === markers.length) {
+                zoom = 10;
+            }
+
+            setMapViewport({
+                longitude, latitude, zoom, pitch, bearing, altitude, width, height
             });
-
-        console.error(bounds.getCenter())
-        setBounds(true);
-        setMapViewport({
-            longitude, latitude, zoom
-        });
-    }
-
-
-    // const bounds = new mapboxgl.LngLatBounds();
-    // markers?.forEach((marker: Marker) => {
-    //     console.error(marker);
-    //     bounds.extend({ lng: marker.latitude, lat: marker.longitude });
-    // });
-    // const center = bounds.sw;
-    // console.error(center)
+        } else {
+            setMapViewport({
+                ...mapViewport,
+                ...{
+                    latitude: 46.2276,
+                    longitude: 2.2137,
+                    zoom: 5
+                }
+            });
+        }
+    }, [markers]);
 
     const handleViewportChange = useCallback(
         (newViewport) => setMapViewport(newViewport),
         []
     );
 
-    // if you are happy with Geocoder default settings, you can just use handleViewportChange directly
     const handleGeocoderViewportChange = useCallback(
         (newViewport) => {
-
-            const geocoderDefaultOverrides = {transitionDuration: 1000};
-
             return handleViewportChange({
                 ...newViewport,
-                ...geocoderDefaultOverrides
+                ...{transitionDuration: 1000}
             });
         },
         [handleViewportChange]
