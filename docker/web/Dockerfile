@@ -6,7 +6,7 @@ FROM node:lts as builder
 WORKDIR /srv/my-maps
 
 COPY ./web .
-RUN yarn install --frozen-lockfile && yarn react-scripts build
+RUN yarn install --network-timeout 600000 && yarn react-scripts build
 
 #
 # Image used for production
