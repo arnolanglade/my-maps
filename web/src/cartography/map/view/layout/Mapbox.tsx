@@ -104,7 +104,7 @@ const Mapbox: React.FC<{
                 }
             });
         }
-    }, [markers]);
+    }, [mapViewport, markers]);
 
     const handleViewportChange = useCallback(
         (newViewport) => setMapViewport(newViewport),
@@ -144,6 +144,7 @@ const Mapbox: React.FC<{
                     containerRef={geocoderContainerReference}
                     placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
                     marker={false}
+                    zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                     onResult={(event: { result: SearchResult }) => {
                         const searchResult = event.result;
                         const marker = {
