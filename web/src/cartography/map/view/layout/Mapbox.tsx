@@ -104,7 +104,7 @@ const Mapbox: React.FC<{
                 }
             });
         }
-    }, [mapViewport, markers]);
+    }, [markers]);
 
     const handleViewportChange = useCallback(
         (newViewport) => setMapViewport(newViewport),
