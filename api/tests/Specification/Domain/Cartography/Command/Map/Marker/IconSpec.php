@@ -17,6 +17,13 @@ class IconSpec extends ObjectBehavior
         $this->shouldHaveType(Icon::class);
     }
 
+    function it builds an icon from its name or categories()
+    {
+        $this::fromNameOrCategories('aerialway')->shouldBeLike(new Icon('aerialway'));
+        $this::fromNameOrCategories('marker', 'cat', 'aerialway')->shouldBeLike(new Icon('aerialway'));
+        $this::fromNameOrCategories('', 'cat', 'aerialway')->shouldBeLike(new Icon('aerialway'));
+    }
+
     function it turns icon into string()
     {
         $this->__toString()->shouldReturn('marker');

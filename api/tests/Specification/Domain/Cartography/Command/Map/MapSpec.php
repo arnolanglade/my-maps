@@ -77,7 +77,7 @@ class MapSpec extends ObjectBehavior
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
-    function it adds marker a the map()
+    function it adds marker to the map()
     {
         $this->addMarker(
             'poi.21344567',
@@ -102,7 +102,7 @@ class MapSpec extends ObjectBehavior
                 ),
                 new Marker(
                     new MarkerId('poi.21344567'),
-                    new Icon('marker'),
+                    new Icon('bar'),
                     new Location(23.252353245, 43.5432563457),
                     new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
                 )
