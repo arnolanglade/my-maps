@@ -13,6 +13,7 @@ import icons from "./marker.svg";
 import mapboxgl from 'mapbox-gl';
 import {WebMercatorViewport} from 'react-map-gl';
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
+import {extractIconFromSearchResult, createMarkerFromSearchResult} from "../../map-service";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -146,33 +147,23 @@ const Mapbox: React.FC<{
                     marker={false}
                     zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                     onResult={(event: { result: SearchResult }) => {
-                        const searchResult = event.result;
-                        const marker = {
-                            markerId: searchResult.id,
-                            latitude: searchResult.center[1],
-                            longitude: searchResult.center[0],
-                            icon: searchResult.properties.maki || 'marker',
-                            placeName: searchResult.text,
-                            placeAddress: searchResult.place_name,
-                            placeCategories: searchResult.properties.category?.split(',') || [],
-                            addedToMap: false
-                        };
+                        const marker = createMarkerFromSearchResult(event.result);
 
                         setSearchQuery('');
                         searchResultSelected(marker);
                     }}
-                    render={(item: { properties: { maki: string }, text: string, place_name: string }) => {
-                        const icon = item.properties.maki || 'marker';
+                    render={(searchResult: SearchResult) => {
+                        const icon = extractIconFromSearchResult(searchResult);
                         return (
                             `<div class='geocoder-dropdown-item'>
                                 <img class='geocoder-dropdown-icon'
                                      src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
                                 <span class='geocoder-dropdown-text'>
-                                    <strong>${item.text}</strong>
+                                    <strong>${searchResult.text}</strong>
                                 </span>
                             </div>
                             <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                                ${item.place_name}
+                                ${searchResult.place_name}
                             </div>`
                         );
                     }}
