@@ -87,18 +87,23 @@ final class Map
         string $placeAddress,
         array $placeCategories
     ): void {
+        $markerId = new MarkerId($markerId);
+        $icon = Icon::fromNameOrCategories($icon, ...$placeCategories);
+        $location = new Location($latitude, $longitude);
+        $place = new Place($placeName, $placeAddress, $placeCategories);
+
         $this->markers[] = new Marker(
-            new MarkerId($markerId),
-            new Icon($icon),
-            new Location($latitude, $longitude),
-            new Place($placeName, $placeAddress, $placeCategories)
+            $markerId,
+            $icon,
+            $location,
+            $place
         );
 
         $this->recordEvent(
             new MarkerAddedToMap(
-                new MarkerId($markerId),
-                new Icon($icon),
-                new Location($latitude, $longitude)
+                $markerId,
+                $icon,
+                $location,
             )
         );
     }
