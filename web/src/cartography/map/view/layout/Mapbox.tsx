@@ -105,6 +105,7 @@ const Mapbox: React.FC<{
                 }
             });
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [markers]);
 
     const handleViewportChange = useCallback(
