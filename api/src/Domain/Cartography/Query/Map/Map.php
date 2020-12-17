@@ -32,7 +32,7 @@ final class Map implements ReadModel
         return (new State($state, ['mapId', 'name', 'markers']))
             ->toObject(function (array $state) {
                 try {
-                    $markers = \Safe\json_decode($state['markers']);
+                    $markers = \Safe\json_decode($state['markers'], true);
                 } catch (\Throwable $e) {
                     $markers = [];
                 }
