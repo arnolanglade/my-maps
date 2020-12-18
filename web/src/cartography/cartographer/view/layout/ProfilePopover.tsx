@@ -1,4 +1,4 @@
-import React, {MouseEvent, useEffect, useState} from "react";
+import React, {MouseEvent, useEffect, useState, useContext} from "react";
 import {Button, Popover, Typography} from "@material-ui/core";
 import AccountCircleIcon from "@material-ui/icons/AccountCircle";
 import {makeStyles} from "@material-ui/core/styles";
@@ -8,10 +8,18 @@ import {useIntl} from "react-intl";
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import {logout} from "../../../../identity/account/account-service";
 import {toast} from "react-toastify";
+import {Context} from '../../../../application/internationalization';
+import Flag from 'react-world-flags'
 
 const useStyles = makeStyles((theme) => ({
     profilePopoverLogoutButton: {
         marginTop: 30,
+        textAlign: 'center'
+    },
+    profilePopoverLanguageButton: {
+        marginTop: 30,
+        marginLeft: 10,
+        marginRight: 10,
         textAlign: 'center'
     },
     profilePopover: {
@@ -30,6 +38,7 @@ const ProfilePopover: React.FC<{
     const {formatMessage} = useIntl();
     const history = useHistory();
     const [profile, setProfile] = useState<Profile>();
+    const context = useContext(Context);
 
     useEffect(() => {
         const getAndSetProfile = async (): Promise<void> => {
@@ -67,6 +76,24 @@ const ProfilePopover: React.FC<{
                 <AccountCircleIcon fontSize={"large"} color={"primary"}/>
                 <Typography variant={"h5"}>{profile?.username}</Typography>
                 {profile?.email}
+                <Button
+                    variant="contained"
+                    color={'en' === context.locale ? 'primary' : 'default'}
+                    className={classes.profilePopoverLanguageButton}
+                    onClick={() => context.selectLanguage('en')}
+                >
+                    <Flag code="gb" height="20" />
+                </Button>
+
+                <Button
+                    variant="contained"
+                    color={'fr' === context.locale ? 'primary' : 'default'}
+                    className={classes.profilePopoverLanguageButton}
+                    onClick={() => context.selectLanguage('fr')}
+                >
+                    <Flag code="fr" height="20" />
+                </Button>
+
                 <Button
                     variant="contained"
                     color="primary"
