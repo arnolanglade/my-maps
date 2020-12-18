@@ -22,7 +22,7 @@ describe('Profile Popover', () => {
                 <MemoryRouter initialEntries={["/maps"]}>
                     <ProfilePopover
                         isProfilePopoverOpen={true}
-                        profilePopoverAnchor={ <button /> }
+                        profilePopoverAnchor={<button/>}
                         closeProfilePopover={jest.fn()}
                     />
                     <Route
@@ -60,7 +60,7 @@ describe('Profile Popover', () => {
                 <MemoryRouter initialEntries={["/maps"]}>
                     <ProfilePopover
                         isProfilePopoverOpen={true}
-                        profilePopoverAnchor={ <button /> }
+                        profilePopoverAnchor={<button/>}
                         closeProfilePopover={jest.fn()}
                     />
                     <ToastContainer
@@ -92,17 +92,15 @@ describe('Profile Popover', () => {
             email: 'pepito@gmail.com'
         });
 
-
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                    <ProfilePopover
-                        isProfilePopoverOpen={true}
-                        profilePopoverAnchor={ <button /> }
-                        closeProfilePopover={jest.fn()}
-                    />
+                <ProfilePopover
+                    isProfilePopoverOpen={true}
+                    profilePopoverAnchor={<button/>}
+                    closeProfilePopover={jest.fn()}
+                />
             </IntlProvider>
         );
 
