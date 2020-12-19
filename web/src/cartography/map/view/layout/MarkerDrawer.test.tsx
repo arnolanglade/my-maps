@@ -6,7 +6,7 @@ describe('Marker Drawer', () => {
     test('it displays the place categories', async () => {
         const { baseElement } = render(
             <MarkerDrawer
-                marker={{
+                markerToDisplay={{
                     markerId: 'poi.432565463563',
                     icon: 'marker',
                     latitude: 23.43212,
@@ -25,10 +25,10 @@ describe('Marker Drawer', () => {
         screen.getByText('museum');
     });
 
-    test('it displays the place name if the marker is not added to the map', async () => {
+    test('it displays the place name if the marker is added to the map', async () => {
         const { baseElement } = render(
             <MarkerDrawer
-                marker={{
+                markerToDisplay={{
                     markerId: 'poi.432565463563',
                     icon: 'marker',
                     latitude: 23.43212,
@@ -36,7 +36,7 @@ describe('Marker Drawer', () => {
                     placeName: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
-                    addedToMap: false
+                    addedToMap: true
                 }}
                 mapId={'mapId'}
                 closeDrawer={jest.fn()}

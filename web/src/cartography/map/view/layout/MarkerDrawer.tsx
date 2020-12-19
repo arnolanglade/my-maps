@@ -59,14 +59,14 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MarkerDrawer: React.FC<{
-    markerToDisplay?: Marker,
+    marker?: Marker,
     mapId?: string,
     addMarkerToMap: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({markerToDisplay, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
-    const [marker, setMarker] = React.useState<Marker>();
+    const [markerName, setMarkerName] = React.useState<string>('');
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -75,10 +75,14 @@ const MarkerDrawer: React.FC<{
     };
 
     useEffect(() => {
-        if (markerToDisplay) {
-            setMarker(markerToDisplay)
-        }
-    }, [markerToDisplay]);
+        if (!marker) return;
+
+        setMarkerName(marker.placeName)
+    }, [marker]);
+
+    if (!marker) {
+        return null;
+    }
 
     return (
         <Drawer
@@ -101,17 +105,12 @@ const MarkerDrawer: React.FC<{
                     </Grid>
                     <Grid item xs={11}>
                         {
-                            marker?.addedToMap ?
-                            marker?.placeName :
+                            marker.addedToMap ?
+                            markerName :
                             <TextField
-                                value={marker?.placeName}
+                                value={markerName}
                                 fullWidth={true}
-                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                    if (marker) {
-                                        marker.placeName = event.target.value;
-                                        setMarker(marker);
-                                    }
-                                }}
+                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
                             />
                         }
                     </Grid>
@@ -126,11 +125,10 @@ const MarkerDrawer: React.FC<{
                 <>
                     <div className={classes.markerAction}>
                         {
-                            !marker?.addedToMap ?
+                            !marker.addedToMap ?
                             <IconButton onClick={() => {
-                                if (marker) {
-                                    addMarkerToMap(marker);
-                                }
+                                marker.placeName = markerName;
+                                addMarkerToMap(marker);
                             }}>
                                 <Avatar>
                                     <AddIcon/>
@@ -140,9 +138,7 @@ const MarkerDrawer: React.FC<{
                             <IconButton onClick={() => {}}>
                                 <Avatar>
                                     <DeleteIcon onClick={() => {
-                                        if (marker) {
-                                            deleteMarkerFromMap(marker);
-                                        }
+                                        deleteMarkerFromMap(marker);
                                     }}/>
                                 </Avatar>
                             </IconButton>
@@ -153,7 +149,7 @@ const MarkerDrawer: React.FC<{
             }
             <div className={classes.markerDescription}>
                 {
-                    marker?.placeCategories?.map(
+                    marker.placeCategories?.map(
                         category => {
                             return <Chip
                                 key={category}
@@ -165,7 +161,7 @@ const MarkerDrawer: React.FC<{
                     )
                 }
                 <p>
-                    {marker?.placeAddress}
+                    {marker.placeAddress}
                 </p>
             </div>
         </Drawer>
