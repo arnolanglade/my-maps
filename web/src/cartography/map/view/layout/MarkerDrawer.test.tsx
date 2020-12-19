@@ -1,9 +1,9 @@
 import React from 'react';
-import {render, waitFor} from '@testing-library/react';
+import {render, waitFor, screen} from '@testing-library/react';
 import MarkerDrawer from "./MarkerDrawer";
 
 describe('Marker Drawer', () => {
-    test('it displays action button if a map has been selected', async () => {
+    test('it displays the place categories', async () => {
         const { baseElement } = render(
             <MarkerDrawer
                 marker={{
@@ -13,15 +13,36 @@ describe('Marker Drawer', () => {
                     longitude: 43.45432,
                     placeName: 'Place name',
                     placeAddress: 'Place address',
-                    placeCategories: ['bar']
+                    placeCategories: ['bar', 'museum'],
+                    addedToMap: false
                 }}
                 mapId={'mapId'}
                 closeDrawer={jest.fn()}
             />
         );
 
-        await waitFor(() => {
-            expect(baseElement).toMatchSnapshot();
-        });
+        screen.getByText('bar', );
+        screen.getByText('museum');
+    });
+
+    test('it displays the place name if the marker is not added to the map', async () => {
+        const { baseElement } = render(
+            <MarkerDrawer
+                marker={{
+                    markerId: 'poi.432565463563',
+                    icon: 'marker',
+                    latitude: 23.43212,
+                    longitude: 43.45432,
+                    placeName: 'Place name',
+                    placeAddress: 'Place address',
+                    placeCategories: ['bar', 'museum'],
+                    addedToMap: false
+                }}
+                mapId={'mapId'}
+                closeDrawer={jest.fn()}
+            />
+        );
+
+        screen.getByText('Place name');
     });
 });

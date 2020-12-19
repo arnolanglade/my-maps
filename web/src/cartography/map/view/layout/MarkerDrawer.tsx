@@ -1,7 +1,7 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker} from "../../map-service";
-import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -19,10 +19,6 @@ const useStyles = makeStyles((theme) => ({
         [theme.breakpoints.up('sm')]: {
             width: drawerWidth,
         },
-    },
-    drawerTitle: {
-        padding: theme.spacing(1),
-        width: '100%',
     },
     drawerPaper: {
         position: 'absolute',
@@ -63,13 +59,14 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MarkerDrawer: React.FC<{
-    marker?: Marker,
+    markerToDisplay?: Marker,
     mapId?: string,
     addMarkerToMap: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({markerToDisplay, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
+    const [marker, setMarker] = React.useState<Marker>();
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -77,9 +74,11 @@ const MarkerDrawer: React.FC<{
         }
     };
 
-    if (!marker) {
-        return null;
-    }
+    useEffect(() => {
+        if (markerToDisplay) {
+            setMarker(markerToDisplay)
+        }
+    }, [markerToDisplay]);
 
     return (
         <Drawer
@@ -94,12 +93,29 @@ const MarkerDrawer: React.FC<{
         >
             <Divider/>
             <div className={classes.drawerHeader}>
-                <Typography variant="h5" className={classes.drawerTitle}>
-                    <svg className={classes.drawerHeaderIcon}>
-                        <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
-                    </svg>
-                    {marker?.placeName}
-                </Typography>
+                <Grid container alignItems="stretch">
+                    <Grid item xs={1}>
+                        <svg className={classes.drawerHeaderIcon}>
+                            <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
+                        </svg>
+                    </Grid>
+                    <Grid item xs={11}>
+                        {
+                            marker?.addedToMap ?
+                            marker?.placeName :
+                            <TextField
+                                value={marker?.placeName}
+                                fullWidth={true}
+                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                    if (marker) {
+                                        marker.placeName = event.target.value;
+                                        setMarker(marker);
+                                    }
+                                }}
+                            />
+                        }
+                    </Grid>
+                </Grid>
                 <IconButton onClick={closeDrawer}>
                     <ChevronLeftIcon/>
                 </IconButton>
@@ -110,9 +126,11 @@ const MarkerDrawer: React.FC<{
                 <>
                     <div className={classes.markerAction}>
                         {
-                            !marker.addedToMap ?
+                            !marker?.addedToMap ?
                             <IconButton onClick={() => {
-                                addMarkerToMap(marker);
+                                if (marker) {
+                                    addMarkerToMap(marker);
+                                }
                             }}>
                                 <Avatar>
                                     <AddIcon/>
@@ -122,7 +140,9 @@ const MarkerDrawer: React.FC<{
                             <IconButton onClick={() => {}}>
                                 <Avatar>
                                     <DeleteIcon onClick={() => {
-                                        deleteMarkerFromMap(marker);
+                                        if (marker) {
+                                            deleteMarkerFromMap(marker);
+                                        }
                                     }}/>
                                 </Avatar>
                             </IconButton>
