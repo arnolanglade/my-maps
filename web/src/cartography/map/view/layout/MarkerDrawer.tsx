@@ -56,6 +56,9 @@ const useStyles = makeStyles((theme) => ({
         height: 20,
         stroke: 'none',
     },
+    textAlignCenter: {
+        textAlign: 'center',
+    },
 }));
 
 const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
@@ -172,7 +175,7 @@ const MarkerDrawer: React.FC<{
             <Divider/>
             <div className={classes.markerName}>
                 <Grid container alignItems="stretch">
-                    <Grid item xs={1}>
+                    <Grid item xs={1} className={classes.textAlignCenter}>
                         <svg className={classes.markerIcon}>
                             <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
                         </svg>
