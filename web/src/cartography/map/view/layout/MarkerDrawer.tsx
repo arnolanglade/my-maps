@@ -58,6 +58,29 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+const MarkerCategories: React.FC<{
+    marker: Marker,
+}> = ({marker}) => {
+    const classes = useStyles();
+
+    return (
+        <>
+            {
+                marker.placeCategories?.map(
+                    category => {
+                        return <Chip
+                            key={category}
+                            className={classes.drawerCategory}
+                            label={category}
+                            variant="outlined"
+                        />
+                    }
+                )
+            }
+        </>
+    );
+};
+
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     displayMarkerAction: boolean,
@@ -106,12 +129,12 @@ const MarkerDrawer: React.FC<{
                     <Grid item xs={11}>
                         {
                             marker.addedToMap ?
-                            markerName :
-                            <TextField
-                                value={markerName}
-                                fullWidth={true}
-                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
-                            />
+                                markerName :
+                                <TextField
+                                    value={markerName}
+                                    fullWidth={true}
+                                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
+                                />
                         }
                     </Grid>
                 </Grid>
@@ -126,40 +149,30 @@ const MarkerDrawer: React.FC<{
                     <div className={classes.markerAction}>
                         {
                             !marker.addedToMap ?
-                            <IconButton onClick={() => {
-                                marker.placeName = markerName;
-                                addMarkerToMap(marker);
-                            }}>
-                                <Avatar>
-                                    <AddIcon/>
-                                </Avatar>
-                            </IconButton>
-                            :
-                            <IconButton onClick={() => {}}>
-                                <Avatar>
-                                    <DeleteIcon onClick={() => {
-                                        deleteMarkerFromMap(marker);
-                                    }}/>
-                                </Avatar>
-                            </IconButton>
+                                <IconButton onClick={() => {
+                                    marker.placeName = markerName;
+                                    addMarkerToMap(marker);
+                                }}>
+                                    <Avatar>
+                                        <AddIcon/>
+                                    </Avatar>
+                                </IconButton>
+                                :
+                                <IconButton onClick={() => {
+                                }}>
+                                    <Avatar>
+                                        <DeleteIcon onClick={() => {
+                                            deleteMarkerFromMap(marker);
+                                        }}/>
+                                    </Avatar>
+                                </IconButton>
                         }
                     </div>
                     <Divider/>
                 </>
             }
             <div className={classes.markerInformation}>
-                {
-                    marker.placeCategories?.map(
-                        category => {
-                            return <Chip
-                                key={category}
-                                className={classes.drawerCategory}
-                                label={category}
-                                variant="outlined"
-                            />
-                        }
-                    )
-                }
+                <MarkerCategories marker={marker} />
                 <p>
                     {marker.placeAddress}
                 </p>
