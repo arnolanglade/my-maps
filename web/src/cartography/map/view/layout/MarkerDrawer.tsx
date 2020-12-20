@@ -37,7 +37,7 @@ const useStyles = makeStyles((theme) => ({
     markerAction: {
         textAlign: 'left',
     },
-    drawerHeader: {
+    markerName: {
         display: 'flex',
         alignItems: 'center',
         padding: theme.spacing(0, 1),
@@ -48,10 +48,10 @@ const useStyles = makeStyles((theme) => ({
     markerInformation: {
         padding: theme.spacing(1),
     },
-    drawerCategory: {
+    markerCategory: {
         margin: theme.spacing(0.5, 0.5),
     },
-    drawerHeaderIcon: {
+    markerIcon: {
         width: 20,
         height: 20,
         stroke: 'none',
@@ -68,7 +68,7 @@ const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
                     category => {
                         return <Chip
                             key={category}
-                            className={classes.drawerCategory}
+                            className={classes.markerCategory}
                             label={category}
                             variant="outlined"
                         />
@@ -170,10 +170,10 @@ const MarkerDrawer: React.FC<{
             onClose={onCloseDrawer(false)}
         >
             <Divider/>
-            <div className={classes.drawerHeader}>
+            <div className={classes.markerName}>
                 <Grid container alignItems="stretch">
                     <Grid item xs={1}>
-                        <svg className={classes.drawerHeaderIcon}>
+                        <svg className={classes.markerIcon}>
                             <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
                         </svg>
                     </Grid>
