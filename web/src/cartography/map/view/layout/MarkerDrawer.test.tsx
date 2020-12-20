@@ -16,7 +16,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={true}
+                displayMarkerAction={false}
                 closeDrawer={jest.fn()}
             />
         );
@@ -38,7 +38,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: true
                 }}
-                displayMarkerAction={true}
+                displayMarkerAction={false}
                 closeDrawer={jest.fn()}
             />
         );
@@ -59,11 +59,32 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={true}
+                displayMarkerAction={false}
                 closeDrawer={jest.fn()}
             />
         );
 
         screen.getByLabelText('marker-name');
+    });
+
+    test('it displays marker actions', async () => {
+        render(
+            <MarkerDrawer
+                marker={{
+                    markerId: 'poi.432565463563',
+                    icon: 'marker',
+                    latitude: 23.43212,
+                    longitude: 43.45432,
+                    placeName: 'Place name',
+                    placeAddress: 'Place address',
+                    placeCategories: ['bar', 'museum'],
+                    addedToMap: false
+                }}
+                displayMarkerAction={true}
+                closeDrawer={jest.fn()}
+            />
+        );
+
+        screen.getByTestId('marker-action');
     });
 });

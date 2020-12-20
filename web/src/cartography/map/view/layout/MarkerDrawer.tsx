@@ -115,7 +115,7 @@ const MarkerAction: React.FC<{
 
     return (
         <>
-            <div className={classes.markerAction}>
+            <div className={classes.markerAction} data-testid="marker-action">
                 {
                     isMarkerAddedToMap ?
                         <IconButton onClick={deleteMarkerFromMap}>
