@@ -1,7 +1,7 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker} from "../../map-service";
-import {Avatar, Divider, Drawer, IconButton, Typography} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -20,10 +20,6 @@ const useStyles = makeStyles((theme) => ({
             width: drawerWidth,
         },
     },
-    drawerTitle: {
-        padding: theme.spacing(1),
-        width: '100%',
-    },
     drawerPaper: {
         position: 'absolute',
         bottom: 0,
@@ -41,7 +37,7 @@ const useStyles = makeStyles((theme) => ({
     markerAction: {
         textAlign: 'left',
     },
-    drawerHeader: {
+    markerName: {
         display: 'flex',
         alignItems: 'center',
         padding: theme.spacing(0, 1),
@@ -49,33 +45,118 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
-    markerDescription: {
+    markerInformation: {
         padding: theme.spacing(1),
     },
-    drawerCategory: {
+    markerCategory: {
         margin: theme.spacing(0.5, 0.5),
     },
-    drawerHeaderIcon: {
+    markerIcon: {
         width: 20,
         height: 20,
         stroke: 'none',
     },
+    textAlignCenter: {
+        textAlign: 'center',
+    },
 }));
+
+const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
+    const classes = useStyles();
+
+    return (
+        <>
+            {
+                marker.placeCategories?.map(
+                    category => {
+                        return <Chip
+                            key={category}
+                            className={classes.markerCategory}
+                            label={category}
+                            variant="outlined"
+                        />
+                    }
+                )
+            }
+        </>
+    );
+};
+
+const MarkerName: React.FC<{
+    marker: Marker,
+    markerName: string,
+    setMarkerName: (markerName: string) => void,
+}> = ({marker, markerName, setMarkerName}) => {
+    if (marker.addedToMap) {
+        return (<>{markerName}</>);
+    }
+
+    return (
+        <TextField
+            value={markerName}
+            aria-label="marker-name"
+            fullWidth={true}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
+        />
+    );
+};
+
+const MarkerAction: React.FC<{
+    displayMarkerAction: boolean,
+    isMarkerAddedToMap: boolean,
+    addMarkerToMap: () => void,
+    deleteMarkerFromMap: () => void,
+}> = ({displayMarkerAction, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
+    const classes = useStyles();
+
+    if (!displayMarkerAction) {
+        return null;
+    }
+
+    return (
+        <>
+            <div className={classes.markerAction} data-testid="marker-action">
+                {
+                    isMarkerAddedToMap ?
+                        <IconButton onClick={deleteMarkerFromMap} data-testid="delete-action">
+                            <Avatar>
+                                <DeleteIcon />
+                            </Avatar>
+                        </IconButton>
+                    :
+                        <IconButton onClick={addMarkerToMap} data-testid="add-action">
+                            <Avatar>
+                                <AddIcon/>
+                            </Avatar>
+                        </IconButton>
+                }
+            </div>
+            <Divider/>
+        </>
+    );
+};
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    mapId?: string,
+    displayMarkerAction: boolean,
     addMarkerToMap: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, displayMarkerAction, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
+    const [markerName, setMarkerName] = React.useState<string>('');
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
         }
     };
+
+    useEffect(() => {
+        if (!marker) return;
+
+        setMarkerName(marker.placeName)
+    }, [marker]);
 
     if (!marker) {
         return null;
@@ -93,59 +174,37 @@ const MarkerDrawer: React.FC<{
             onClose={onCloseDrawer(false)}
         >
             <Divider/>
-            <div className={classes.drawerHeader}>
-                <Typography variant="h5" className={classes.drawerTitle}>
-                    <svg className={classes.drawerHeaderIcon}>
-                        <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
-                    </svg>
-                    {marker?.placeName}
-                </Typography>
+            <div className={classes.markerName}>
+                <Grid container alignItems="stretch">
+                    <Grid item xs={1} className={classes.textAlignCenter}>
+                        <svg className={classes.markerIcon}>
+                            <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
+                        </svg>
+                    </Grid>
+                    <Grid item xs={11}>
+                        <MarkerName marker={marker} markerName={markerName} setMarkerName={setMarkerName} />
+                    </Grid>
+                </Grid>
                 <IconButton onClick={closeDrawer}>
                     <ChevronLeftIcon/>
                 </IconButton>
             </div>
             <Divider/>
-            {
-                mapId &&
-                <>
-                    <div className={classes.markerAction}>
-                        {
-                            !marker.addedToMap ?
-                            <IconButton onClick={() => {
-                                addMarkerToMap(marker);
-                            }}>
-                                <Avatar>
-                                    <AddIcon/>
-                                </Avatar>
-                            </IconButton>
-                            :
-                            <IconButton onClick={() => {}}>
-                                <Avatar>
-                                    <DeleteIcon onClick={() => {
-                                        deleteMarkerFromMap(marker);
-                                    }}/>
-                                </Avatar>
-                            </IconButton>
-                        }
-                    </div>
-                    <Divider/>
-                </>
-            }
-            <div className={classes.markerDescription}>
-                {
-                    marker?.placeCategories?.map(
-                        category => {
-                            return <Chip
-                                key={category}
-                                className={classes.drawerCategory}
-                                label={category}
-                                variant="outlined"
-                            />
-                        }
-                    )
-                }
+            <MarkerAction
+                displayMarkerAction={displayMarkerAction}
+                isMarkerAddedToMap={marker.addedToMap}
+                addMarkerToMap={() => {
+                    marker.placeName = markerName;
+                    addMarkerToMap(marker);
+                }}
+                deleteMarkerFromMap={() => {
+                    deleteMarkerFromMap(marker);
+                }}
+            />
+            <div className={classes.markerInformation}>
+                <MarkerCategories marker={marker}/>
                 <p>
-                    {marker?.placeAddress}
+                    {marker.placeAddress}
                 </p>
             </div>
         </Drawer>
