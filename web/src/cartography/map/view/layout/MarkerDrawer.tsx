@@ -58,9 +58,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MarkerCategories: React.FC<{
-    marker: Marker,
-}> = ({marker}) => {
+const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
     const classes = useStyles();
 
     return (
@@ -78,6 +76,24 @@ const MarkerCategories: React.FC<{
                 )
             }
         </>
+    );
+};
+
+const MarkerName: React.FC<{
+    marker: Marker,
+    markerName: string,
+    setMarkerName: (markerName: string) => void,
+}> = ({marker, markerName, setMarkerName}) => {
+    if (marker.addedToMap) {
+        return (<>{markerName}</>);
+    }
+
+    return (
+        <TextField
+            value={markerName}
+            fullWidth={true}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
+        />
     );
 };
 
@@ -127,15 +143,7 @@ const MarkerDrawer: React.FC<{
                         </svg>
                     </Grid>
                     <Grid item xs={11}>
-                        {
-                            marker.addedToMap ?
-                                markerName :
-                                <TextField
-                                    value={markerName}
-                                    fullWidth={true}
-                                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
-                                />
-                        }
+                        <MarkerName marker={marker} markerName={markerName} setMarkerName={setMarkerName} />
                     </Grid>
                 </Grid>
                 <IconButton onClick={closeDrawer}>
@@ -172,7 +180,7 @@ const MarkerDrawer: React.FC<{
                 </>
             }
             <div className={classes.markerInformation}>
-                <MarkerCategories marker={marker} />
+                <MarkerCategories marker={marker}/>
                 <p>
                     {marker.placeAddress}
                 </p>
