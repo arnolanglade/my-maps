@@ -45,7 +45,7 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
-    markerDescription: {
+    markerInformation: {
         padding: theme.spacing(1),
     },
     drawerCategory: {
@@ -147,7 +147,7 @@ const MarkerDrawer: React.FC<{
                     <Divider/>
                 </>
             }
-            <div className={classes.markerDescription}>
+            <div className={classes.markerInformation}>
                 {
                     marker.placeCategories?.map(
                         category => {
