@@ -88,7 +88,7 @@ describe('Marker Drawer', () => {
         screen.getByTestId('marker-action');
     });
 
-    test('it displays marker actions', async () => {
+    test('it displays add marker action if marker is not added to the map', async () => {
         render(
             <MarkerDrawer
                 marker={{
@@ -99,13 +99,13 @@ describe('Marker Drawer', () => {
                     placeName: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
-                    addedToMap: true
+                    addedToMap: false
                 }}
                 displayMarkerAction={true}
                 closeDrawer={jest.fn()}
             />
         );
 
-        screen.getByTestId('delete-action');
+        screen.getByTestId('add-action');
     });
 });

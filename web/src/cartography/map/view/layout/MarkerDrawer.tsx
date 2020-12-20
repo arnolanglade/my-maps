@@ -124,7 +124,7 @@ const MarkerAction: React.FC<{
                             </Avatar>
                         </IconButton>
                     :
-                        <IconButton onClick={addMarkerToMap}>
+                        <IconButton onClick={addMarkerToMap} data-testid="add-action">
                             <Avatar>
                                 <AddIcon/>
                             </Avatar>
