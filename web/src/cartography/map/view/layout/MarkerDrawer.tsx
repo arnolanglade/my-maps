@@ -60,11 +60,11 @@ const useStyles = makeStyles((theme) => ({
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    mapId?: string,
+    displayMarkerAction: boolean,
     addMarkerToMap: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, mapId, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, displayMarkerAction, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
     const [markerName, setMarkerName] = React.useState<string>('');
 
@@ -121,7 +121,7 @@ const MarkerDrawer: React.FC<{
             </div>
             <Divider/>
             {
-                mapId &&
+                displayMarkerAction &&
                 <>
                     <div className={classes.markerAction}>
                         {

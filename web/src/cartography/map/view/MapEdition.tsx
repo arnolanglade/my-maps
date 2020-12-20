@@ -101,7 +101,7 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={marker}
-                    mapId={mapId}
+                    displayMarkerAction={Boolean(mapId)}
                     addMarkerToMap={addMarker}
                     deleteMarkerFromMap={deleteMarker}
                     closeDrawer={() => openMarkerDrawer(undefined)}
