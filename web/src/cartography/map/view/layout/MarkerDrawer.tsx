@@ -97,6 +97,41 @@ const MarkerName: React.FC<{
     );
 };
 
+const MarkerAction: React.FC<{
+    displayMarkerAction: boolean,
+    isMarkerAddedToMap: boolean,
+    addMarkerToMap: () => void,
+    deleteMarkerFromMap: () => void,
+}> = ({displayMarkerAction, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
+    const classes = useStyles();
+
+    if (!displayMarkerAction) {
+        return null;
+    }
+
+    return (
+        <>
+            <div className={classes.markerAction}>
+                {
+                    isMarkerAddedToMap ?
+                        <IconButton onClick={deleteMarkerFromMap}>
+                            <Avatar>
+                                <DeleteIcon />
+                            </Avatar>
+                        </IconButton>
+                    :
+                        <IconButton onClick={addMarkerToMap}>
+                            <Avatar>
+                                <AddIcon/>
+                            </Avatar>
+                        </IconButton>
+                }
+            </div>
+            <Divider/>
+        </>
+    );
+};
+
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     displayMarkerAction: boolean,
@@ -151,34 +186,17 @@ const MarkerDrawer: React.FC<{
                 </IconButton>
             </div>
             <Divider/>
-            {
-                displayMarkerAction &&
-                <>
-                    <div className={classes.markerAction}>
-                        {
-                            !marker.addedToMap ?
-                                <IconButton onClick={() => {
-                                    marker.placeName = markerName;
-                                    addMarkerToMap(marker);
-                                }}>
-                                    <Avatar>
-                                        <AddIcon/>
-                                    </Avatar>
-                                </IconButton>
-                                :
-                                <IconButton onClick={() => {
-                                }}>
-                                    <Avatar>
-                                        <DeleteIcon onClick={() => {
-                                            deleteMarkerFromMap(marker);
-                                        }}/>
-                                    </Avatar>
-                                </IconButton>
-                        }
-                    </div>
-                    <Divider/>
-                </>
-            }
+            <MarkerAction
+                displayMarkerAction={displayMarkerAction}
+                isMarkerAddedToMap={marker.addedToMap}
+                addMarkerToMap={() => {
+                    marker.placeName = markerName;
+                    addMarkerToMap(marker);
+                }}
+                deleteMarkerFromMap={() => {
+                    deleteMarkerFromMap(marker);
+                }}
+            />
             <div className={classes.markerInformation}>
                 <MarkerCategories marker={marker}/>
                 <p>
