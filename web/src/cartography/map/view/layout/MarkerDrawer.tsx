@@ -94,6 +94,7 @@ const MarkerName: React.FC<{
     return (
         <TextField
             value={markerName}
+            aria-label="marker-name"
             fullWidth={true}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
         />
