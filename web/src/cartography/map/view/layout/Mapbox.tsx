@@ -53,9 +53,10 @@ const useStyles = makeStyles((theme) => ({
 const Mapbox: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
+    clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
     openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, searchResultSelected, openMarkerDrawer}) => {
+}> = ({markers, searchResult, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -153,6 +154,7 @@ const Mapbox: React.FC<{
                         setSearchQuery('');
                         searchResultSelected(marker);
                     }}
+                    onClear={clearSearchResult}
                     render={(searchResult: SearchResult) => {
                         const icon = extractIconFromSearchResult(searchResult);
                         return (

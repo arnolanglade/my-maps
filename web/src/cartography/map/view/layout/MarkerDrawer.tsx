@@ -84,10 +84,11 @@ const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
 
 const MarkerName: React.FC<{
     marker: Marker,
+    readOnly: boolean,
     markerName: string,
     setMarkerName: (markerName: string) => void,
-}> = ({marker, markerName, setMarkerName}) => {
-    if (marker.addedToMap) {
+}> = ({marker, readOnly, markerName, setMarkerName}) => {
+    if (marker.addedToMap || !readOnly) {
         return (<>{markerName}</>);
     }
 
@@ -102,14 +103,14 @@ const MarkerName: React.FC<{
 };
 
 const MarkerAction: React.FC<{
-    displayMarkerAction: boolean,
+    readOnly: boolean,
     isMarkerAddedToMap: boolean,
     addMarkerToMap: () => void,
     deleteMarkerFromMap: () => void,
-}> = ({displayMarkerAction, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
+}> = ({readOnly, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
     const classes = useStyles();
 
-    if (!displayMarkerAction) {
+    if (!readOnly) {
         return null;
     }
 
@@ -138,11 +139,11 @@ const MarkerAction: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    displayMarkerAction: boolean,
+    readOnly: boolean,
     addMarkerToMap: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, displayMarkerAction, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, readOnly, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
     const [markerName, setMarkerName] = React.useState<string>('');
 
@@ -182,7 +183,12 @@ const MarkerDrawer: React.FC<{
                         </svg>
                     </Grid>
                     <Grid item xs={11}>
-                        <MarkerName marker={marker} markerName={markerName} setMarkerName={setMarkerName} />
+                        <MarkerName
+                            marker={marker}
+                            readOnly={readOnly}
+                            markerName={markerName}
+                            setMarkerName={setMarkerName}
+                        />
                     </Grid>
                 </Grid>
                 <IconButton onClick={closeDrawer}>
@@ -191,7 +197,7 @@ const MarkerDrawer: React.FC<{
             </div>
             <Divider/>
             <MarkerAction
-                displayMarkerAction={displayMarkerAction}
+                readOnly={readOnly}
                 isMarkerAddedToMap={marker.addedToMap}
                 addMarkerToMap={() => {
                     marker.placeName = markerName;

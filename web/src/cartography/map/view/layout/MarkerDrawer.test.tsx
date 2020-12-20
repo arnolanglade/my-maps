@@ -16,7 +16,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={false}
+                readOnly={false}
                 closeDrawer={jest.fn()}
             />
         );
@@ -38,7 +38,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: true
                 }}
-                displayMarkerAction={false}
+                readOnly={false}
                 closeDrawer={jest.fn()}
             />
         );
@@ -59,7 +59,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={false}
+                readOnly={true}
                 closeDrawer={jest.fn()}
             />
         );
@@ -80,7 +80,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={true}
+                readOnly={true}
                 closeDrawer={jest.fn()}
             />
         );
@@ -101,7 +101,7 @@ describe('Marker Drawer', () => {
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
                 }}
-                displayMarkerAction={true}
+                readOnly={true}
                 closeDrawer={jest.fn()}
             />
         );
