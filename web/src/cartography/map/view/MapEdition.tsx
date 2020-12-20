@@ -101,7 +101,7 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={marker}
-                    displayMarkerAction={Boolean(mapId)}
+                    readOnly={Boolean(mapId)}
                     addMarkerToMap={addMarker}
                     deleteMarkerFromMap={deleteMarker}
                     closeDrawer={() => openMarkerDrawer(undefined)}
@@ -112,6 +112,10 @@ const MapEdition: React.FC = () => {
                     searchResult={searchResult}
                     openMarkerDrawer={(marker: Marker) => {
                         openMarkerDrawer(marker);
+                    }}
+                    clearSearchResult={() => {
+                        openMarkerDrawer(undefined);
+                        displaySearchResultOnMap(undefined)
                     }}
                     searchResultSelected={(marker: Marker) => {
                         openMapListDrawer(false)
