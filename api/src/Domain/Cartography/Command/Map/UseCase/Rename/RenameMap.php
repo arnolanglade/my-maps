@@ -15,6 +15,7 @@ final class RenameMap implements Command
 {
     public string $cartographer;
     private string $mapId;
+    /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $newMapName;
 
     public function __construct(

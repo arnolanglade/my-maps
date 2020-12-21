@@ -85,6 +85,13 @@ Feature: Map edition
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
+#Rule: Map creation - Superficial validation
+
+  Scenario: Pepito cannot rename a map if the given name is empty
+    And Pepito has created a map "Bon plan Bordeaux"
+    When Pepito tries to rename "Bon plan Bordeaux" with an empty name
+    Then Pepito gets the error "The name of the map should not be empty"
+
 #Rule: Cartographer can only rename his maps
 
   Scenario: A cartographer can renames his maps

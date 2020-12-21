@@ -12,7 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class CreateMap implements Command
 {
-    /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
+    /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
     public string $cartographer;
     public string $mapId;

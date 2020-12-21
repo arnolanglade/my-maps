@@ -470,4 +470,18 @@ class MapEditionContext implements Context
             )
         );
     }
+
+    /**
+     * @When :username tries to rename :mapName with an empty name
+     */
+    public function pepitoTriesToRenameAMapWithAnEmptyName($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                '',
+                $username
+            )
+        );
+    }
 }
