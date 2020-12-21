@@ -14,6 +14,7 @@ final class CreateMap implements Command
 {
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
+    /** @MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMap(groups={"Business"})  */
     public string $cartographer;
     public string $mapId;
 

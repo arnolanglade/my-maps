@@ -68,11 +68,31 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito wants to create a map :mapName
+     * @When :username wants to create a map :mapName
      */
-    public function pepitoWantsToCreateAMap($mapName)
+    public function pepitoWantsToCreateAMap($username, $mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->commandBus->handle(
+            new CreateMap(
+                $mapName,
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to create a map :mapName
+     */
+    public function pepitoTriesToCreateAMap($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new CreateMap(
+                $mapName,
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
     }
 
     /**
@@ -308,6 +328,11 @@ class MapEditionContext implements Context
      */
     public function aMapWithAMarkerIdentifiedBy(string $markerId)
     {
+        $this->cartographers->add(new Cartographer(
+            new Username('Pepito'),
+            new Email('Pepito@gmail.com')
+        ));
+
         $this->commandBus->handle(
             new CreateMap(
                 'Map name',

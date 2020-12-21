@@ -5,10 +5,6 @@ Feature: Map edition
 
 #Rule: Map creation - Superficial validation
 
-#  Scenario: Pepito cannot create a map if he is not registered as cartographer
-#    When Pepito wants to create a map with an empty name
-#    Then Pepito gets the error "The name of the map should not be empty"
-
   Scenario: Pepito cannot create a map if the given name is empty
     When Pepito wants to create a map with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
@@ -19,6 +15,10 @@ Feature: Map edition
     Given Pepito has an account
     When Pepito wants to create a map "Bons plan sur Nantes"
     Then The map is created
+
+  Scenario: People needs to be registered as cartographer to create a map
+    When Someone tries to create a map "Bons plan sur Nantes"
+    Then the error "You need to be registered to create a map" is raised
 
 #Rule: Cartographer only sees his maps
 
@@ -88,6 +88,7 @@ Feature: Map edition
 #Rule: Map creation - Superficial validation
 
   Scenario: Pepito cannot rename a map if the given name is empty
+    Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"
     When Pepito tries to rename "Bon plan Bordeaux" with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
