@@ -12,8 +12,7 @@ ENV PHP_CONF_DATE_TIMEZONE=UTC \
     PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0 \
     PHP_CONF_MAX_INPUT_VARS=1000 \
     PHP_CONF_UPLOAD_LIMIT=40M \
-    PHP_CONF_MAX_POST_SIZE=40M \
-    XDEBUG=0
+    PHP_CONF_MAX_POST_SIZE=40M
 
 COPY docker/php/sury_org_php.gpg /etc/apt/trusted.gpg.d/sury_org_php.gpg
 
@@ -61,9 +60,6 @@ RUN apt-get update && \
     apt-get --yes install git \
         unzip \
         php7.4-xdebug && \
-    phpdismod xdebug && \
-    mkdir /etc/php/7.4/enable-xdebug && \
-    ln -s /etc/php/7.4/mods-available/xdebug.ini /etc/php/7.4/enable-xdebug/xdebug.ini && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* \
     mkdir /home/.composer
@@ -73,12 +69,6 @@ COPY docker/php/xdebug.ini /etc/php/7.4/fpm/conf.d/99-my-maps-xdebug.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN chmod +x /usr/local/bin/composer
-
-# Make XDEBUG activable at container start
-COPY docker/php/docker-php-entrypoint /usr/local/bin/
-RUN chmod +x /usr/local/bin/docker-php-entrypoint
-
-ENTRYPOINT ["/usr/local/bin/docker-php-entrypoint"]
 
 VOLUME /srv/my-maps
 
