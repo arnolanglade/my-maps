@@ -5,6 +5,10 @@ Feature: Map edition
 
 #Rule: Map creation - Superficial validation
 
+#  Scenario: Pepito cannot create a map if he is not registered as cartographer
+#    When Pepito wants to create a map with an empty name
+#    Then Pepito gets the error "The name of the map should not be empty"
+
   Scenario: Pepito cannot create a map if the given name is empty
     When Pepito wants to create a map with an empty name
     Then Pepito gets the error "The name of the map should not be empty"

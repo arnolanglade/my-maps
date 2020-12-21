@@ -426,14 +426,15 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito renames :mapName to :newMapName
+     * @When :username renames :mapName to :newMapName
      */
-    public function pepitoRenamesTo($mapName, $newMapName)
+    public function pepitoRenamesTo($username, $mapName, $newMapName)
     {
         $this->commandBus->handle(
             new RenameMap(
                 $this->createdMaps[$mapName],
-                $newMapName
+                $newMapName,
+                $username
             )
         );
     }
@@ -457,14 +458,15 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito tries to rename :mapName
+     * @When :username tries to rename :mapName
      */
-    public function pepitoTriesToRename($mapName)
+    public function pepitoTriesToRename($username, $mapName)
     {
         $this->validator->validateMessage(
             new RenameMap(
                 $this->createdMaps[$mapName],
-                'New map name'
+                'New map name',
+                $username
             )
         );
     }
