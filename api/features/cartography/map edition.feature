@@ -85,7 +85,7 @@ Feature: Map edition
 
   Scenario: A cartographer can renames his maps
     Given the following cartographer "Pepito"
-    And Arnaud has created a map "Bon plan Bordeaux"
+    And Pepito has created a map "Bon plan Bordeaux"
     When Pepito renames "Bon plan Bordeaux" to "Bons plans Bordeaux"
     Then The map "Bon plan Bordeaux" has been renamed "Bons plans Bordeaux"
 
