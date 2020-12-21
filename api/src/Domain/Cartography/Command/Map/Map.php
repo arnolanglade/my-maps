@@ -75,6 +75,14 @@ final class Map
         return $this->cartographer->equals($cartographer);
     }
 
+    public function rename($newName): void
+    {
+        $oldName = $this->name;
+        $this->name = new MapName($newName);
+
+        $this->recordEvent(new MapRenamed($this->mapId, $oldName, $this->name));
+    }
+
     /**
      * @param string[] $placeCategories
      */

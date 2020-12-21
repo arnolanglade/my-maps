@@ -447,7 +447,7 @@ class MapEditionContext implements Context
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
-            new MapName($mapName)
+            new MapName($newMapName)
         );
 
         if (!$map->hasSameState($expectedMap)) {

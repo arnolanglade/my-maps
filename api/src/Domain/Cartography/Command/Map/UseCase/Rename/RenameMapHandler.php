@@ -19,6 +19,7 @@ final class RenameMapHandler
     public function __invoke(RenameMap $command): void
     {
         $map = $this->maps->get(new MapId($command->mapId()));
+        $map->rename($command->newMapName());
 
         $this->maps->add($map);
     }
