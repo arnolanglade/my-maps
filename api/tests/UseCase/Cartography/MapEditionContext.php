@@ -22,6 +22,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMap;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
@@ -420,6 +421,50 @@ class MapEditionContext implements Context
                 $this->createdMaps[$mapName],
                 $this->addedMarker[$placeName],
                 $username
+            )
+        );
+    }
+
+    /**
+     * @When Pepito renames :mapName to :newMapName
+     */
+    public function pepitoRenamesTo($mapName, $newMapName)
+    {
+        $this->commandBus->handle(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                $newMapName
+            )
+        );
+    }
+
+    /**
+     * @Then The map :mapName has been renamed :newMapName
+     */
+    public function theMapHasBeenRenamed($mapName, $newMapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new Username('Pepito'),
+            new MapName($mapName)
+        );
+
+        if (!$map->hasSameState($expectedMap)) {
+            throw new \Exception('The map has not been renamed');
+        }
+
+    }
+
+    /**
+     * @When Pepito tries to rename :mapName
+     */
+    public function pepitoTriesToRename($mapName)
+    {
+        $this->validator->validateMessage(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                'New map name'
             )
         );
     }

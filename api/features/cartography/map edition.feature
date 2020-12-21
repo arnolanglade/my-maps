@@ -80,3 +80,17 @@ Feature: Map edition
     And Arnaud has created a map "Bons plans Bordeaux" with a marker "Golden Apple"
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
+#Rule: Cartographer can only rename his maps
+
+  Scenario: A cartographer can renames his maps
+    Given the following cartographer "Pepito"
+    And Arnaud has created a map "Bon plan Bordeaux"
+    When Pepito renames "Bon plan Bordeaux" to "Bons plans Bordeaux"
+    Then The map "Bon plan Bordeaux" has been renamed "Bons plans Bordeaux"
+
+  Scenario: A cartographer cannot delete a marker from someone else's map
+    Given the following cartographer "Pepito, Arnaud"
+    And Arnaud has created a map "Bons plans Bordeaux"
+    When Pepito tries to rename "Bons plans Bordeaux"
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
