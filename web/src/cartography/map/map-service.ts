@@ -51,6 +51,13 @@ export const createNewMap = async (name: string) => {
     });
 }
 
+export const renameMap = async (mapId: string, name: string): Promise<void> => {
+    await httpClient.post(`/maps/rename-map`, {
+        mapId,
+        newMapName: name,
+    });
+}
+
 export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => {
     await httpClient.post(`/maps/add-markers`, {
         mapId: map.mapId,

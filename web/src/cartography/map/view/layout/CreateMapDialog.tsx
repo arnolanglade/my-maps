@@ -1,7 +1,7 @@
-import React, {ChangeEvent, useState} from "react";
+import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {createNewMap} from "../../map-service";
+import {createNewMap, renameMap, Map, getMap} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -12,21 +12,33 @@ import {
 } from "@material-ui/core";
 
 const CreateMapDialog: React.FC<{
+    map?: Map,
     isCreateMapDialogOpen: boolean,
     closeDialog: () => void,
     onSuccessMapCreation: () => void,
-}> = ({isCreateMapDialogOpen, closeDialog, onSuccessMapCreation}) => {
+}> = ({map, isCreateMapDialogOpen, closeDialog, onSuccessMapCreation}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
+    useEffect(() => {
+        if (map) {
+            setName(map.name);
+        }
+    }, [map]);
+
     const createMap = async () => {
         try {
-            await createNewMap(name);
+            if (map) {
+                await renameMap(map.mapId, name);
+                toast.success(formatMessage({id: 'cartography.mapHaveBeenRename'}));
+            } else {
+                await createNewMap(name);
+                toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
+            }
             closeDialog();
             onSuccessMapCreation();
             setName('');
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {

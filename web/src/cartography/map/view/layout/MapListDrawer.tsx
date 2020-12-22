@@ -3,9 +3,10 @@ import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Link} from "react-router-dom";
 import {getMapList, Map} from "../../map-service";
-import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemText, Typography} from "@material-ui/core";
+import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemIcon, ListItemText, Typography} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
+import EditIcon from '@material-ui/icons/Edit';
 
 const drawerWidth = 500;
 
@@ -103,11 +104,16 @@ const MapListDrawer: React.FC<{
 
             <List>
                 {maps?.map((map, index) => (
-                    <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
-                        <ListItem button>
-                            <ListItemText primary={map.name}/>
+
+                        <ListItem button key={map.mapId}>
+                            <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
+                                <ListItemText primary={map.name}/>
+                            </Link>
+                            <ListItemIcon onClick={openCreateMapDialog}>
+                                <EditIcon />
+                            </ListItemIcon>
                         </ListItem>
-                    </Link>
+
                 ))}
             </List>
         </Drawer>
