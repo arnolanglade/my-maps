@@ -26,18 +26,26 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+export const Context = React.createContext<{ displayMap: (map: Map) => void }>({
+    displayMap: (map: Map) => {},
+});
+
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
-    const [marker, openMarkerDrawer] =   useState<Marker>();
+    const [marker, openMarkerDrawer] = useState<Marker>();
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
+
+    const displayMap = (map: Map) => {
+        setMap(map);
+    }
 
     useEffect(() => {
         if (!mapId) return;
@@ -75,63 +83,65 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <div>
-            <MapAppBar
-                title={map?.name}
-                openMapListDrawer={() => {
-                    openMapListDrawer(!isMapListDrawerOpen);
-                    openMarkerDrawer(undefined);
-                }}
-                openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
-            />
-
-            <ProfilePopover
-                isProfilePopoverOpen={isProfilePopoverOpen}
-                closeProfilePopover={() => setProfilePopoverAnchor(null)}
-                profilePopoverAnchor={profilePopoverAnchor}
-            />
-
-            <div className={classes.mapContainer}>
-                <MapListDrawer
-                    isDrawerOpen={isMapListDrawerOpen}
-                    refreshMapList={refreshMapList}
-                    closeDrawer={() => openMapListDrawer(false)}
-                    openCreateMapDialog={() => toggleCreateMapDialog(true)}
-                />
-
-                <MarkerDrawer
-                    marker={marker}
-                    readOnly={Boolean(mapId)}
-                    addMarkerToMap={addMarker}
-                    deleteMarkerFromMap={deleteMarker}
-                    closeDrawer={() => openMarkerDrawer(undefined)}
-                />
-
-                <Mapbox
-                    markers={map?.markers}
-                    searchResult={searchResult}
-                    openMarkerDrawer={(marker: Marker) => {
-                        openMarkerDrawer(marker);
-                    }}
-                    clearSearchResult={() => {
+        <Context.Provider value={{displayMap: displayMap}}>
+            <div>
+                <MapAppBar
+                    title={map?.name}
+                    openMapListDrawer={() => {
+                        openMapListDrawer(!isMapListDrawerOpen);
                         openMarkerDrawer(undefined);
-                        displaySearchResultOnMap(undefined)
                     }}
-                    searchResultSelected={(marker: Marker) => {
-                        openMapListDrawer(false)
-                        openMarkerDrawer(marker);
-                        displaySearchResultOnMap(marker);
-                    }}
+                    openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
+                />
+
+                <ProfilePopover
+                    isProfilePopoverOpen={isProfilePopoverOpen}
+                    closeProfilePopover={() => setProfilePopoverAnchor(null)}
+                    profilePopoverAnchor={profilePopoverAnchor}
+                />
+
+                <div className={classes.mapContainer}>
+                    <MapListDrawer
+                        isDrawerOpen={isMapListDrawerOpen}
+                        refreshMapList={refreshMapList}
+                        closeDrawer={() => openMapListDrawer(false)}
+                        openCreateMapDialog={() => toggleCreateMapDialog(true)}
+                    />
+
+                    <MarkerDrawer
+                        marker={marker}
+                        readOnly={Boolean(mapId)}
+                        addMarkerToMap={addMarker}
+                        deleteMarkerFromMap={deleteMarker}
+                        closeDrawer={() => openMarkerDrawer(undefined)}
+                    />
+
+                    <Mapbox
+                        markers={map?.markers}
+                        searchResult={searchResult}
+                        openMarkerDrawer={(marker: Marker) => {
+                            openMarkerDrawer(marker);
+                        }}
+                        clearSearchResult={() => {
+                            openMarkerDrawer(undefined);
+                            displaySearchResultOnMap(undefined)
+                        }}
+                        searchResultSelected={(marker: Marker) => {
+                            openMapListDrawer(false)
+                            openMarkerDrawer(marker);
+                            displaySearchResultOnMap(marker);
+                        }}
+                    />
+                </div>
+
+                <CreateMapDialog
+                    map={map}
+                    isCreateMapDialogOpen={isCreateMapDialogOpen}
+                    closeDialog={() => toggleCreateMapDialog(false)}
+                    onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
                 />
             </div>
-
-            <CreateMapDialog
-                map={map}
-                isCreateMapDialogOpen={isCreateMapDialogOpen}
-                closeDialog={() => toggleCreateMapDialog(false)}
-                onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
-            />
-        </div>
+        </Context.Provider>
     );
 }
 
