@@ -148,7 +148,7 @@ const MapEdition: React.FC = () => {
                     map={mapToRename}
                     isRenameMapDialogOpen={Boolean(mapToRename)}
                     closeDialog={() => setMapToRename(undefined)}
-                    onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
+                    onSuccessMapRenaming={() => toggleRefreshMapList(!refreshMapList)}
                 />
             </div>
         </Context.Provider>

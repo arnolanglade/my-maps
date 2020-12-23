@@ -4,22 +4,26 @@ import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import RenameMapDialog from "./RenameMapDialog";
 
-describe('Create a map', () => {
-    test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
-        HttpMock.onPost().reply(201);
+describe('Rename a map', () => {
+    test('when users rename a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
+        HttpMock.onPost().reply(200);
 
         const closeDialog = jest.fn();
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.mapHaveBeenCreated": "Your map has been created.",
-                "cartography.createNewMap": "Create new map",
+                "cartography.mapHaveBeenRenamed": "Your map has been renamed.",
+                "cartography.renameMap": "Rename new map",
                 "name": "Name",
-                "create": "Create",
+                "rename": "Rename",
                 "cancel": "Cancel",
             }}>
                 <RenameMapDialog
-                    isCreateMapDialogOpen={true}
-                    onSuccessMapCreation={jest.fn()}
+                    map={{
+                        mapId: 'mapId',
+                        name: 'name',
+                    }}
+                    isRenameMapDialogOpen={true}
+                    onSuccessMapRenaming={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer
@@ -29,11 +33,11 @@ describe('Create a map', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Rename'));
 
         await waitFor(() => {
             expect(closeDialog).toHaveBeenCalled();
-            screen.getByText('Your map has been created.');
+            screen.getByText('Your map has been renamed.');
         });
     });
 
@@ -43,15 +47,19 @@ describe('Create a map', () => {
         const closeDialog = jest.fn();
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.createNewMap": "Create new map",
+                "cartography.renameMap": "Rename new map",
                 "name": "Name",
-                "create": "Create",
+                "rename": "Rename",
                 "cancel": "Cancel",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
                 <RenameMapDialog
-                    isCreateMapDialogOpen={true}
-                    onSuccessMapCreation={jest.fn()}
+                    map={{
+                        mapId: 'mapId',
+                        name: 'name',
+                    }}
+                    isRenameMapDialogOpen={true}
+                    onSuccessMapRenaming={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer
@@ -61,7 +69,7 @@ describe('Create a map', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Rename'));
 
         await waitFor(() => {
             expect(closeDialog).not.toHaveBeenCalled();
@@ -86,14 +94,18 @@ describe('Create a map', () => {
         const closeDialog = jest.fn();
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.createNewMap": "Create new map",
+                "cartography.renameMap": "Rename new map",
                 "name": "Name",
-                "create": "Create",
+                "rename": "Rename",
                 "cancel": "Cancel",
             }}>
                 <RenameMapDialog
-                    isCreateMapDialogOpen={true}
-                    onSuccessMapCreation={jest.fn()}
+                    map={{
+                        mapId: 'mapId',
+                        name: 'name',
+                    }}
+                    isRenameMapDialogOpen={true}
+                    onSuccessMapRenaming={jest.fn()}
                     closeDialog={closeDialog}
                 />
                 <ToastContainer
@@ -103,7 +115,7 @@ describe('Create a map', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Rename'));
 
         await waitFor(() => {
             expect(closeDialog).not.toHaveBeenCalled();

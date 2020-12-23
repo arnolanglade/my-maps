@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {createNewMap, renameMap, Map, getMap} from "../../map-service";
+import {renameMap, Map} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -16,8 +16,8 @@ const RenameMapDialog: React.FC<{
     map?: Map,
     isRenameMapDialogOpen: boolean,
     closeDialog: () => void,
-    onSuccessMapCreation: () => void,
-}> = ({map, isRenameMapDialogOpen, closeDialog, onSuccessMapCreation}) => {
+    onSuccessMapRenaming: () => void,
+}> = ({map, isRenameMapDialogOpen, closeDialog, onSuccessMapRenaming}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
@@ -36,7 +36,7 @@ const RenameMapDialog: React.FC<{
             await renameMap(map.mapId, name);
             context.refreshDisplayedMap(map)
             closeDialog();
-            onSuccessMapCreation();
+            onSuccessMapRenaming();
             setName('');
             toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
         } catch (e) {
@@ -56,7 +56,7 @@ const RenameMapDialog: React.FC<{
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
-            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.renameNewMap'})}</DialogTitle>
+            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.renameMap'})}</DialogTitle>
             <DialogContent>
                 <TextField
                     error={Boolean(formErrors?.name)}

@@ -28,5 +28,7 @@
   "cartography.maps.title": "Your maps",
   "cartography.createNewMap": "Create new map",
   "cartography.mapHaveBeenCreated": "Your map has been created.",
+  "cartography.renameMap": "Rename new map",
+  "cartography.mapHaveBeenRenamed": "Your map has been renamed.",
   "cartography.geocoderPlaceholder": "Find a place"
 }
