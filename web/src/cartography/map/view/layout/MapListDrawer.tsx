@@ -56,7 +56,8 @@ const MapListDrawer: React.FC<{
     refreshMapList: boolean,
     closeDrawer: () => void,
     openCreateMapDialog: () => void
-}> = ({isDrawerOpen, refreshMapList, closeDrawer, openCreateMapDialog}) => {
+    openRenameMapDialog: (map: Map) => void
+}> = ({isDrawerOpen, refreshMapList, closeDrawer, openCreateMapDialog, openRenameMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -108,7 +109,7 @@ const MapListDrawer: React.FC<{
                         <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
                             <ListItemText primary={map.name}/>
                         </Link>
-                        <ListItemIcon onClick={openCreateMapDialog}>
+                        <ListItemIcon onClick={() => openRenameMapDialog(map)}>
                             <EditIcon />
                         </ListItemIcon>
                     </ListItem>

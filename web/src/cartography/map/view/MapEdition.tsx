@@ -8,6 +8,7 @@ import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../cartographer";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
+import RenameMapDialog from "./layout/RenameMapDialog";
 import Mapbox from "./layout/Mapbox";
 import MarkerDrawer from "./layout/MarkerDrawer";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
@@ -26,7 +27,8 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-export const Context = React.createContext<{ displayMap: (map: Map) => void }>({
+export const Context = React.createContext<{ map?: Map, displayMap: (map: Map) => void }>({
+    map: undefined,
     displayMap: (map: Map) => {},
 });
 
@@ -39,12 +41,15 @@ const MapEdition: React.FC = () => {
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
+    const [mapToRename, setMapToRename] = useState<Map>();
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
     const displayMap = (map: Map) => {
-        setMap(map);
+        if (mapId === map.mapId) {
+            setMap(map);
+        }
     }
 
     useEffect(() => {
@@ -83,7 +88,7 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <Context.Provider value={{displayMap: displayMap}}>
+        <Context.Provider value={{map: map, displayMap: displayMap}}>
             <div>
                 <MapAppBar
                     title={map?.name}
@@ -106,6 +111,7 @@ const MapEdition: React.FC = () => {
                         refreshMapList={refreshMapList}
                         closeDrawer={() => openMapListDrawer(false)}
                         openCreateMapDialog={() => toggleCreateMapDialog(true)}
+                        openRenameMapDialog={(map: Map) => setMapToRename(map)}
                     />
 
                     <MarkerDrawer
@@ -135,9 +141,15 @@ const MapEdition: React.FC = () => {
                 </div>
 
                 <CreateMapDialog
-                    map={map}
                     isCreateMapDialogOpen={isCreateMapDialogOpen}
                     closeDialog={() => toggleCreateMapDialog(false)}
+                    onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
+                />
+
+                <RenameMapDialog
+                    map={mapToRename}
+                    isRenameMapDialogOpen={Boolean(mapToRename)}
+                    closeDialog={() => setMapToRename(undefined)}
                     onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
                 />
             </div>
