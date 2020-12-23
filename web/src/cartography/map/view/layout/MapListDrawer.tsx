@@ -1,9 +1,19 @@
 import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
-import {Link} from "react-router-dom";
+import {useHistory} from "react-router-dom";
 import {getMapList, Map} from "../../map-service";
-import {Avatar, Divider, Drawer, IconButton, List, ListItem, ListItemIcon, ListItemText, Typography} from "@material-ui/core";
+import {
+    Avatar,
+    Divider,
+    Drawer,
+    IconButton,
+    List,
+    ListItem,
+    ListItemSecondaryAction,
+    ListItemText,
+    Typography
+} from "@material-ui/core";
 import AddIcon from "@material-ui/icons/Add";
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import EditIcon from '@material-ui/icons/Edit';
@@ -37,10 +47,6 @@ const useStyles = makeStyles((theme) => ({
             height: 'calc(100vh - 64px)',
         },
     },
-    mapLink: {
-        color: 'inherit',
-        textDecoration: 'inherit'
-    },
     drawerHeader: {
         display: 'flex',
         alignItems: 'center',
@@ -61,6 +67,7 @@ const MapListDrawer: React.FC<{
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
+    const history = useHistory();
 
     useEffect(() => {
         const getAndSetMapList = async (): Promise<void> => {
@@ -105,15 +112,24 @@ const MapListDrawer: React.FC<{
 
             <List>
                 {maps?.map((map, index) => (
-                    <ListItem button key={map.mapId}>
-                        <Link onClick={closeDrawer} to={`/maps/${map.mapId}`} className={classes.mapLink} key={map.mapId}>
-                            <ListItemText primary={map.name}/>
-                        </Link>
-                        <ListItemIcon onClick={() => openRenameMapDialog(map)}>
-                            <EditIcon />
-                        </ListItemIcon>
+                    <ListItem
+                        button
+                        key={map.mapId}
+                        onClick={() => {
+                            closeDrawer();
+                            history.push(`/maps/${map.mapId}`);
+                        }}
+                    >
+                        <ListItemText
+                            primary={map.name}
+                            key={map.mapId}
+                        />
+                        <ListItemSecondaryAction onClick={() => openRenameMapDialog(map)}>
+                            <IconButton>
+                                <EditIcon/>
+                            </IconButton>
+                        </ListItemSecondaryAction>
                     </ListItem>
-
                 ))}
             </List>
         </Drawer>
