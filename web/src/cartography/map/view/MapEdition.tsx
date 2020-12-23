@@ -27,8 +27,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-export const Context = React.createContext<{ map?: Map, displayMap: (map: Map) => void }>({
-    map: undefined,
+export const Context = React.createContext<{displayMap: (map: Map) => void }>({
     displayMap: (map: Map) => {},
 });
 
@@ -88,7 +87,7 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <Context.Provider value={{map: map, displayMap: displayMap}}>
+        <Context.Provider value={{displayMap: displayMap}}>
             <div>
                 <MapAppBar
                     title={map?.name}
