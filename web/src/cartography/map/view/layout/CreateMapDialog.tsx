@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useContext, useState} from "react";
+import React, {ChangeEvent, useState} from "react";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {createNewMap} from "../../map-service";
