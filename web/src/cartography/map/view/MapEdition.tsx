@@ -43,7 +43,6 @@ const MapEdition: React.FC = () => {
     const [mapToRename, setMapToRename] = useState<Map>();
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
-    const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
     const refreshDisplayedMap = (map: Map) => {
         if (mapId === map.mapId) {
@@ -99,7 +98,7 @@ const MapEdition: React.FC = () => {
                 />
 
                 <ProfilePopover
-                    isProfilePopoverOpen={isProfilePopoverOpen}
+                    isProfilePopoverOpen={Boolean(profilePopoverAnchor)}
                     closeProfilePopover={() => setProfilePopoverAnchor(null)}
                     profilePopoverAnchor={profilePopoverAnchor}
                 />
