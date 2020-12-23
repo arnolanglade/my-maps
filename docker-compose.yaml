@@ -48,7 +48,7 @@ services:
             APP_ENV: '${APP_ENV:-prod}'
             APP_DEBUG: '${APP_DEBUG:-0}'
             APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
-            XDEBUG: '${XDEBUG:-0}'
+            XDEBUG_MODE: '${XDEBUG_MODE:-off}'
         depends_on:
             - 'database'
 

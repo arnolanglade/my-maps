@@ -39,6 +39,13 @@ create_map:
         _format: json
     methods: POST
 
+rename_map:
+    path: /maps/rename-map
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\RenameMap
+        _format: json
+    methods: POST
+
 add_marker_to_map:
     path: /maps/add-markers
     defaults:

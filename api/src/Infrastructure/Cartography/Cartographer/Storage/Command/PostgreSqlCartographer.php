@@ -9,7 +9,7 @@ use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
-use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlCartographer implements Cartographers

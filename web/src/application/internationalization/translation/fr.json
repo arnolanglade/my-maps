@@ -2,6 +2,7 @@
   "create": "Créer",
   "cancel": "Annuler",
   "name": "Nom",
+  "rename": "Renommer",
   "login": "Connexion",
   "logout": "Déconnexion",
   "username": "Identifiant",
@@ -28,5 +29,7 @@
   "cartography.maps.title": "Vos Cartes",
   "cartography.createNewMap": "Créer une nouvelle carte",
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",
+  "cartography.renameMap": "Renommer cette carte",
+  "cartography.mapHaveBeenRenamed": "Votre carte a été renommée.",
   "cartography.geocoderPlaceholder": "Chercher un lieu"
 }

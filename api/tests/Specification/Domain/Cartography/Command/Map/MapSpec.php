@@ -7,6 +7,7 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
+use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
@@ -125,6 +126,27 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
+    }
+
+    function it renames the map()
+    {
+        $this->rename('Bons plans sur Bordeaux')->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Bordeaux'),
+                new Marker(
+                    new MarkerId('poi.76574675'),
+                    new Icon('marker'),
+                    new Location(12.2679890987, 87.213124322),
+                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                )
+            )
+        )->shouldReturn(true);
+
+        $this->hasRecordedEvent(MapRenamed::class)->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()

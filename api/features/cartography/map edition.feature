@@ -16,6 +16,10 @@ Feature: Map edition
     When Pepito wants to create a map "Bons plan sur Nantes"
     Then The map is created
 
+  Scenario: People needs to be registered as cartographer to create a map
+    When Someone tries to create a map "Bons plan sur Nantes"
+    Then the error "You need to be registered to create a map" is raised
+
 #Rule: Cartographer only sees his maps
 
   Scenario: Cartographer map list
@@ -79,4 +83,26 @@ Feature: Map edition
     Given the following cartographer "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux" with a marker "Golden Apple"
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
+#Rule: Map creation - Superficial validation
+
+  Scenario: Pepito cannot rename a map if the given name is empty
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bon plan Bordeaux"
+    When Pepito tries to rename "Bon plan Bordeaux" with an empty name
+    Then Pepito gets the error "The name of the map should not be empty"
+
+#Rule: Cartographer can only rename his maps
+
+  Scenario: A cartographer can renames his maps
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bon plan Bordeaux"
+    When Pepito renames "Bon plan Bordeaux" to "Bons plans Bordeaux"
+    Then The map "Bon plan Bordeaux" has been renamed "Bons plans Bordeaux"
+
+  Scenario: A cartographer cannot delete a marker from someone else's map
+    Given the following cartographer "Pepito, Arnaud"
+    And Arnaud has created a map "Bons plans Bordeaux"
+    When Pepito tries to rename "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"

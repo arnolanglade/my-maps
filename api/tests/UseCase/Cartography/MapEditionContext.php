@@ -22,6 +22,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMap;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
@@ -67,11 +68,31 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito wants to create a map :mapName
+     * @When :username wants to create a map :mapName
      */
-    public function pepitoWantsToCreateAMap($mapName)
+    public function pepitoWantsToCreateAMap($username, $mapName)
     {
-        $this->commandBus->handle(new CreateMap($mapName, 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->commandBus->handle(
+            new CreateMap(
+                $mapName,
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to create a map :mapName
+     */
+    public function pepitoTriesToCreateAMap($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new CreateMap(
+                $mapName,
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
     }
 
     /**
@@ -307,6 +328,11 @@ class MapEditionContext implements Context
      */
     public function aMapWithAMarkerIdentifiedBy(string $markerId)
     {
+        $this->cartographers->add(new Cartographer(
+            new Username('Pepito'),
+            new Email('Pepito@gmail.com')
+        ));
+
         $this->commandBus->handle(
             new CreateMap(
                 'Map name',
@@ -419,6 +445,66 @@ class MapEditionContext implements Context
             new DeleteMarkerFromMap(
                 $this->createdMaps[$mapName],
                 $this->addedMarker[$placeName],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username renames :mapName to :newMapName
+     */
+    public function pepitoRenamesTo($username, $mapName, $newMapName)
+    {
+        $this->commandBus->handle(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                $newMapName,
+                $username
+            )
+        );
+    }
+
+    /**
+     * @Then The map :mapName has been renamed :newMapName
+     */
+    public function theMapHasBeenRenamed($mapName, $newMapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new Username('Pepito'),
+            new MapName($newMapName)
+        );
+
+        if (!$map->hasSameState($expectedMap)) {
+            throw new \Exception('The map has not been renamed');
+        }
+
+    }
+
+    /**
+     * @When :username tries to rename :mapName
+     */
+    public function pepitoTriesToRename($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                'New map name',
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to rename :mapName with an empty name
+     */
+    public function pepitoTriesToRenameAMapWithAnEmptyName($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new RenameMap(
+                $this->createdMaps[$mapName],
+                '',
                 $username
             )
         );

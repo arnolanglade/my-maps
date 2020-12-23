@@ -31,7 +31,7 @@ const useStyles = makeStyles((theme) => ({
 
 const ProfilePopover: React.FC<{
     isProfilePopoverOpen: boolean,
-    profilePopoverAnchor: HTMLButtonElement | null,
+    profilePopoverAnchor?: HTMLButtonElement,
     closeProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
 }> = ({isProfilePopoverOpen, profilePopoverAnchor, closeProfilePopover}) => {
     const classes = useStyles();
