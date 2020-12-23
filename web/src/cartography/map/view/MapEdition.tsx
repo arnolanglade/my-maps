@@ -27,8 +27,8 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-export const Context = React.createContext<{displayMap: (map: Map) => void }>({
-    displayMap: (map: Map) => {},
+export const Context = React.createContext<{refreshDisplayedMap: (map: Map) => void }>({
+    refreshDisplayedMap: (map: Map) => {},
 });
 
 const MapEdition: React.FC = () => {
@@ -45,7 +45,7 @@ const MapEdition: React.FC = () => {
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement | null>(null);
     const isProfilePopoverOpen = Boolean(profilePopoverAnchor);
 
-    const displayMap = (map: Map) => {
+    const refreshDisplayedMap = (map: Map) => {
         if (mapId === map.mapId) {
             setMap(map);
         }
@@ -87,7 +87,7 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <Context.Provider value={{displayMap: displayMap}}>
+        <Context.Provider value={{refreshDisplayedMap: refreshDisplayedMap}}>
             <div>
                 <MapAppBar
                     title={map?.name}
