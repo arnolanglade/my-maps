@@ -35,18 +35,18 @@ const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
-    const [map, setMap] = useState<Map>();
-    const [marker, openMarkerDrawer] = useState<Marker>();
+    const [mapToDisplay, displayMap] = useState<Map>();
+    const [mapToRename, setMapToRename] = useState<Map>();
+    const [markerToDisplay, displayMarker] = useState<Marker>();
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
-    const [isCreateMapDialogOpen, toggleCreateMapDialog] = useState<boolean>(false);
-    const [mapToRename, setMapToRename] = useState<Map>();
+    const [isCreateMapDialogOpen, openCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
 
     const refreshDisplayedMap = (map: Map) => {
         if (mapId === map.mapId) {
-            setMap(map);
+            displayMap(map);
         }
     }
 
@@ -55,18 +55,18 @@ const MapEdition: React.FC = () => {
 
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
-            setMap(map);
+            displayMap(map);
         }
 
         getAndSetMap();
     }, [mapId]);
 
     const addMarker = async (marker: Marker) => {
-        if (!map) return;
+        if (!mapToDisplay) return;
         try {
-            const newMap = await addMarkerToMap(map, marker);
+            const newMap = await addMarkerToMap(mapToDisplay, marker);
             displaySearchResultOnMap(undefined);
-            setMap(newMap);
+            displayMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -74,11 +74,11 @@ const MapEdition: React.FC = () => {
     }
 
     const deleteMarker = async (marker: Marker) => {
-        if (!map) return;
+        if (!mapToDisplay) return;
         try {
-            const newMap = await deleteMarkerFromMap(map, marker);
-            openMarkerDrawer(undefined);
-            setMap(newMap);
+            const newMap = await deleteMarkerFromMap(mapToDisplay, marker);
+            displayMarker(undefined);
+            displayMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -89,10 +89,10 @@ const MapEdition: React.FC = () => {
         <Context.Provider value={{refreshDisplayedMap: refreshDisplayedMap}}>
             <div>
                 <MapAppBar
-                    title={map?.name}
+                    title={mapToDisplay?.name}
                     openMapListDrawer={() => {
                         openMapListDrawer(!isMapListDrawerOpen);
-                        openMarkerDrawer(undefined);
+                        displayMarker(undefined);
                     }}
                     openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
                 />
@@ -108,31 +108,31 @@ const MapEdition: React.FC = () => {
                         isDrawerOpen={isMapListDrawerOpen}
                         refreshMapList={refreshMapList}
                         closeDrawer={() => openMapListDrawer(false)}
-                        openCreateMapDialog={() => toggleCreateMapDialog(true)}
+                        openCreateMapDialog={() => openCreateMapDialog(true)}
                         openRenameMapDialog={(map: Map) => setMapToRename(map)}
                     />
 
                     <MarkerDrawer
-                        marker={marker}
+                        marker={markerToDisplay}
                         readOnly={Boolean(mapId)}
                         addMarkerToMap={addMarker}
                         deleteMarkerFromMap={deleteMarker}
-                        closeDrawer={() => openMarkerDrawer(undefined)}
+                        closeDrawer={() => displayMarker(undefined)}
                     />
 
                     <Mapbox
-                        markers={map?.markers}
+                        markers={mapToDisplay?.markers}
                         searchResult={searchResult}
                         openMarkerDrawer={(marker: Marker) => {
-                            openMarkerDrawer(marker);
+                            displayMarker(marker);
                         }}
                         clearSearchResult={() => {
-                            openMarkerDrawer(undefined);
+                            displayMarker(undefined);
                             displaySearchResultOnMap(undefined)
                         }}
                         searchResultSelected={(marker: Marker) => {
                             openMapListDrawer(false)
-                            openMarkerDrawer(marker);
+                            displayMarker(marker);
                             displaySearchResultOnMap(marker);
                         }}
                     />
@@ -140,7 +140,7 @@ const MapEdition: React.FC = () => {
 
                 <CreateMapDialog
                     isCreateMapDialogOpen={isCreateMapDialogOpen}
-                    closeDialog={() => toggleCreateMapDialog(false)}
+                    closeDialog={() => openCreateMapDialog(false)}
                     onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
                 />
 
