@@ -36,7 +36,7 @@ const useStyles = makeStyles((theme) => ({
     },
     drawerPaper: {
         position: 'absolute',
-        zIndex: 3000,
+        zIndex: 1300,
         bottom: 0,
         [theme.breakpoints.down('sm')]: {
             width: '100%',

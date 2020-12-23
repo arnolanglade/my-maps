@@ -128,10 +128,10 @@ const MapEdition: React.FC = () => {
                         }}
                         clearSearchResult={() => {
                             displayMarker(undefined);
-                            displaySearchResultOnMap(undefined)
+                            displaySearchResultOnMap(undefined);
                         }}
                         searchResultSelected={(marker: Marker) => {
-                            openMapListDrawer(false)
+                            openMapListDrawer(false);
                             displayMarker(marker);
                             displaySearchResultOnMap(marker);
                         }}
