@@ -34,7 +34,7 @@ const RenameMapDialog: React.FC<{
             if (!map) return;
             map.name = name;
             await renameMap(map.mapId, name);
-            context.refreshDisplayedMap(map)
+            context.renameMap(map.mapId, name);
             closeDialog();
             onSuccessMapRenaming();
             setName('');
