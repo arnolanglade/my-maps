@@ -27,8 +27,8 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-export const Context = React.createContext<{refreshDisplayedMap: (map: Map) => void }>({
-    refreshDisplayedMap: (map: Map) => {},
+export const Context = React.createContext<{renameMap: (mapIdToRename: string, name: string) => void }>({
+    renameMap: (mapIdToRename: string, name: string) => {},
 });
 
 const MapEdition: React.FC = () => {
@@ -44,9 +44,10 @@ const MapEdition: React.FC = () => {
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
 
-    const refreshDisplayedMap = (map: Map) => {
-        if (mapId === map.mapId) {
-            displayMap(map);
+    const renameMap = (mapIdToRename: string, name: string) => {
+        if (mapId === mapIdToRename && mapToDisplay) {
+            mapToDisplay.name = name;
+            displayMap(mapToDisplay);
         }
     }
 
@@ -86,7 +87,7 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <Context.Provider value={{refreshDisplayedMap: refreshDisplayedMap}}>
+        <Context.Provider value={{renameMap: renameMap}}>
             <div>
                 <MapAppBar
                     title={mapToDisplay?.name}
