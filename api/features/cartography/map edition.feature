@@ -61,9 +61,16 @@ Feature: Map edition
 
   Scenario: A cartographer adds a marker on his map
     Given the following cartographer "Pepito"
+    And the following categories "bar, restaurant"
     And Pepito has created a map "Bons plans Nantes"
-    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes"
+    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes" with the category "bar"
     Then the marker "Bubar" has been added to "Bons plans Nantes"
+
+  Scenario: The maker categories are created if they don't exist yet
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes"
+    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes" with unknown categories "bar, pub"
+    Then the categories "bar, pub" is created
 
   Scenario: A cartographer can't add a marker on someone else's map
     Given the following cartographer "Pepito, Arnaud"
