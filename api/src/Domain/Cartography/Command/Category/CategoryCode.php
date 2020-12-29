@@ -10,6 +10,10 @@ final class CategoryCode
 
     public function __construct(string $code)
     {
+        if ('' === $code) {
+            throw new \InvalidArgumentException('The given code should not be empty');
+        }
+
         $this->code = $code;
     }
 
