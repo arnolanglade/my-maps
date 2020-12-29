@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -84,27 +86,31 @@ final class Map
     }
 
     /**
-     * @param string[] $placeCategories
+     * @param string[] $categories
      */
     public function addMarker(
         string $markerId,
         string $icon,
         float $latitude,
         float $longitude,
-        string $placeName,
-        string $placeAddress,
-        array $placeCategories
+        string $name,
+        string $address,
+        array $categories
     ): void {
         $markerId = new MarkerId($markerId);
-        $icon = Icon::fromNameOrCategories($icon, ...$placeCategories);
+        $icon = Icon::fromNameOrCategories($icon, ...$categories);
         $location = new Location($latitude, $longitude);
-        $place = new Place($placeName, $placeAddress, $placeCategories);
+        $name = new Name($name);
+        $address = new Address($address);
+        $categories = Categories::fromCodes(...$categories);
 
         $this->markers[] = new Marker(
             $markerId,
             $icon,
             $location,
-            $place
+            $name,
+            $address,
+            $categories
         );
 
         $this->recordEvent(

@@ -8,10 +8,13 @@ use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
@@ -29,7 +32,9 @@ class MapSpec extends ObjectBehavior
                 new MarkerId('poi.76574675'),
                 new Icon('marker'),
                 new Location(12.2679890987, 87.213124322),
-                new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                new Name('Bubar'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                Categories::fromCodes('bar')
             )
         );
     }
@@ -71,7 +76,9 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
                     new Location(12.2679890987, 87.213124322),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 )
             )
         );
@@ -99,13 +106,17 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
                     new Location(12.2679890987, 87.213124322),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 ),
                 new Marker(
                     new MarkerId('poi.21344567'),
                     new Icon('bar'),
                     new Location(23.252353245, 43.5432563457),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 )
             )
         )->shouldReturn(true);
@@ -141,7 +152,9 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
                     new Location(12.2679890987, 87.213124322),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 )
             )
         )->shouldReturn(true);
@@ -194,7 +207,9 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('poi.76574675'),
                     new Icon('marker'),
                     new Location(12.2679890987, 87.213124322),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 ),
             )
         )->shouldReturn(true);
@@ -208,7 +223,9 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('poi.21344567'),
                     new Icon('marker'),
                     new Location(23.252353245, 43.5432563457),
-                    new Place('Bubar', '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                    new Name('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    Categories::fromCodes('bar')
                 )
             )
         )->shouldReturn(false);
