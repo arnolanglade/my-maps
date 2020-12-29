@@ -19,6 +19,6 @@ class NameSpec extends ObjectBehavior
 
     function it turns marker name into a string()
     {
-        $this->__toString()->shouldReturn('place name');
+        $this->__toString()->shouldReturn('marker name');
     }
 }
