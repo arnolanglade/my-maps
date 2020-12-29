@@ -8,12 +8,12 @@ interface Categories
 {
     /**
      * @throws \LogicException
-     * @throws UnknownCartographer
+     * @throws UnknownCategory
      */
     public function get(CategoryCode $categoryCode): Category;
 
     /**
      * @throws \LogicException
      */
-    public function add(Category $category): void;
+    public function add(Category ...$category): void;
 }
