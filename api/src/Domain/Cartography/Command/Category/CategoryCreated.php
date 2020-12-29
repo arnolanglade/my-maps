@@ -8,10 +8,10 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class CategoryCreated implements Event
 {
-    private string $code;
+    private CategoryCode $code;
     private string $color;
 
-    public function __construct(string $code, string $color)
+    public function __construct(CategoryCode $code, string $color)
     {
         $this->code = $code;
         $this->color = $color;

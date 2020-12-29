@@ -11,10 +11,10 @@ final class Category
 {
     use EventRecorderCapabilities;
 
-    private string $code;
+    private CategoryCode $code;
     private string $color;
 
-    public function __construct(string $code, string $color)
+    public function __construct(CategoryCode $code, string $color)
     {
         $this->code = $code;
         $this->color = $color;
@@ -24,7 +24,7 @@ final class Category
 
     public static function create(string $code): self
     {
-        return new self($code, '#f34b21');
+        return new self(new CategoryCode($code), '#f34b21');
     }
 
     public static function fromState(array $state): self
@@ -32,7 +32,7 @@ final class Category
         return (new State($state, ['code', 'color']))
             ->toObject(function (array $state) {
                 $map = new self(
-                    $state['code'],
+                    new CategoryCode($state['code']),
                     $state['color'],
                 );
 
@@ -42,6 +42,10 @@ final class Category
             });
     }
 
+    public function code(): CategoryCode
+    {
+        return $this->code;
+    }
 
     /**
      * @return array{code: string, color: string}
@@ -49,7 +53,7 @@ final class Category
     public function toState(): array
     {
         return [
-            'code' => $this->code,
+            'code' => (string) $this->code,
             'color' => $this->color,
         ];
     }
