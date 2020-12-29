@@ -1,0 +1,25 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Command\Category;
+
+use MyMaps\Domain\Cartography\Command\Category\CategoryCreated;
+use MyMaps\Libraries\MessageBus\Command\Event;
+use PhpSpec\ObjectBehavior;
+
+class CategoryCreatedSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith('bar', '#f34b21');
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(CategoryCreated::class);
+    }
+
+    function it is event()
+    {
+        $this->shouldImplement(Event::class);
+    }
+}

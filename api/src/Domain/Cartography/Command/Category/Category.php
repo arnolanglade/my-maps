@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Category;
 
+use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
 final class Category
 {
+    use EventRecorderCapabilities;
+
     private string $code;
     private string $color;
 
@@ -15,6 +18,8 @@ final class Category
     {
         $this->code = $code;
         $this->color = $color;
+
+        $this->recordEvent(new CategoryCreated($code, $color));
     }
 
     public static function create(string $code): self
@@ -31,7 +36,7 @@ final class Category
                     $state['color'],
                 );
 
-//                $map->eraseRecordedEvents();
+                $map->eraseRecordedEvents();
 
                 return $map;
             });

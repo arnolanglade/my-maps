@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Category;
 
 use MyMaps\Domain\Cartography\Command\Category\Category;
+use MyMaps\Domain\Cartography\Command\Category\CategoryCreated;
 use PhpSpec\ObjectBehavior;
 
 class CategorySpec extends ObjectBehavior
@@ -21,6 +22,8 @@ class CategorySpec extends ObjectBehavior
     {
         $category = $this::create('bar');
         $category->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);
+        $category->hasRecordedEvent(CategoryCreated::class)->shouldReturn(true);
+
     }
 
     function it creates a category from state()
@@ -31,7 +34,7 @@ class CategorySpec extends ObjectBehavior
         ]);
 
         $map->hasSameState(new Category('bar', '#f34b21'));
-//        $map->areRecordedEventsEmpties()->shouldReturn(true);
+        $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
     function it turns an map into an array()
