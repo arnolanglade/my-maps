@@ -7,8 +7,25 @@ use PhpSpec\ObjectBehavior;
 
 class CategorySpec extends ObjectBehavior
 {
+    function let()
+    {
+        $this->beConstructedWith('bar', '#f34b21');
+    }
+
     function it is initializable()
     {
         $this->shouldHaveType(Category::class);
+    }
+
+    function it creates a category()
+    {
+        $category = $this::create('bar');
+        $category->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);
+    }
+
+    function it checks if another category has the same state()
+    {
+        $this->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);
+        $this->hasSameState(new Category('restaurant', '#f34bS1'))->shouldReturn(false);
     }
 }

@@ -6,4 +6,28 @@ namespace MyMaps\Domain\Cartography\Command\Category;
 
 final class Category
 {
+    private string $code;
+    private string $color;
+
+    public function __construct(string $code, string $color)
+    {
+        $this->code = $code;
+        $this->color = $color;
+    }
+
+    public static function create(string $code): self
+    {
+        return new self($code, '#f34b21');
+    }
+
+    public function hasSameState(Category $category): bool
+    {
+        return md5(serialize([
+                'code' => (string) $this->code,
+                'color' => (string) $this->color,
+            ])) === md5(serialize([
+                'code' => (string) $category->code,
+                'color' => (string) $category->color,
+            ]));
+    }
 }
