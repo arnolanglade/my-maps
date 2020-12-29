@@ -17,11 +17,12 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
@@ -246,7 +247,9 @@ class MapEditionContext implements Context
                 new MarkerId('poi.543252345'),
                 new Icon('icon'),
                 new Location(34.42523532, 54.45234523),
-                new Place($placeName, '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                new Name('Bubar'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                \MyMaps\Domain\Cartography\Command\Map\Marker\Categories::fromCodes('bar')
             )
         );
 
