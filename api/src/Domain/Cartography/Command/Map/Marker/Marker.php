@@ -11,7 +11,6 @@ final class Marker
     private MarkerId $markerId;
     private Icon $icon;
     private Location $location;
-    private Place $place;
     private Name $name;
     private Address $address;
     private Categories $categories;

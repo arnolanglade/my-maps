@@ -9,7 +9,7 @@ class NameSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('place name');
+        $this->beConstructedWith('marker name');
     }
 
     function it is initializable()
