@@ -22,7 +22,7 @@ class CategorySpec extends ObjectBehavior
 
     function it creates a category()
     {
-        $category = $this::create('bar');
+        $category = $this::fromCode('bar');
         $category->hasSameState(new Category(new CategoryCode('bar'), new Color('#f34b21')))->shouldReturn(true);
         $category->hasRecordedEvent(CategoryCreated::class)->shouldReturn(true);
 

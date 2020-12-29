@@ -19,7 +19,7 @@ final class CreateCategoriesHandler
     public function __invoke(CreateCategories $command): void
     {
         $categories = \array_map(
-            fn (string $categoryCode) => Category::create($categoryCode),
+            fn (string $categoryCode) => Category::fromCode($categoryCode),
             $command->categoryCodes()
         );
 

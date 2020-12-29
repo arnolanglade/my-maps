@@ -22,7 +22,7 @@ final class Category
         $this->recordEvent(new CategoryCreated($code, $color));
     }
 
-    public static function create(string $code): self
+    public static function fromCode(string $code): self
     {
         return new self(new CategoryCode($code), new Color('#f34b21'));
     }

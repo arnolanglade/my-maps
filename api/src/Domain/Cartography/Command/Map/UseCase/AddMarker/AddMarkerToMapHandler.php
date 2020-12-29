@@ -23,7 +23,7 @@ final class AddMarkerToMapHandler
     public function __invoke(AddMarkerToMap $command): void
     {
         foreach ($command->placeCategories() as $category) {
-            $category = Category::create($category);
+            $category = Category::fromCode($category);
             $this->categories->add($category);
         }
 
