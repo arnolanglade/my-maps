@@ -1,0 +1,26 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Command\Category;
+
+use MyMaps\Domain\Cartography\Command\Category\UnknownCategory;
+use PhpSpec\ObjectBehavior;
+
+class UnknownCategorySpec extends ObjectBehavior
+{
+    function it is initializable()
+    {
+        $this->shouldHaveType(UnknownCategory::class);
+    }
+
+    function it is an exception()
+    {
+        $this->shouldHaveType(\Exception::class);
+    }
+
+    function it builds itself from an map identifier()
+    {
+        $this::withCode('bar')
+            ->getMessage()
+            ->shouldReturn("There is no category with the code 'bar'");
+    }
+}
