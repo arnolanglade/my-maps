@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Category;
 
+use MyMaps\Libraries\State;
+
 final class Category
 {
     private string $code;
@@ -20,16 +22,21 @@ final class Category
         return new self($code, '#f34b21');
     }
 
-    public function hasSameState(Category $category): bool
+    public static function fromState(array $state): self
     {
-        return md5(serialize([
-                'code' => (string) $this->code,
-                'color' => (string) $this->color,
-            ])) === md5(serialize([
-                'code' => (string) $category->code,
-                'color' => (string) $category->color,
-            ]));
+        return (new State($state, ['code', 'color']))
+            ->toObject(function (array $state) {
+                $map = new self(
+                    $state['code'],
+                    $state['color'],
+                );
+
+//                $map->eraseRecordedEvents();
+
+                return $map;
+            });
     }
+
 
     /**
      * @return array{code: string, color: string}
@@ -40,5 +47,16 @@ final class Category
             'code' => $this->code,
             'color' => $this->color,
         ];
+    }
+
+    public function hasSameState(Category $category): bool
+    {
+        return md5(serialize([
+                'code' => (string) $this->code,
+                'color' => (string) $this->color,
+            ])) === md5(serialize([
+                'code' => (string) $category->code,
+                'color' => (string) $category->color,
+            ]));
     }
 }

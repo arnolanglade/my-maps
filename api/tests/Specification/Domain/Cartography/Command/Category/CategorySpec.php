@@ -23,6 +23,17 @@ class CategorySpec extends ObjectBehavior
         $category->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);
     }
 
+    function it creates a category from state()
+    {
+        $map = $this::fromState([
+            'code' => 'bar',
+            'color' => '#f34b21',
+        ]);
+
+        $map->hasSameState(new Category('bar', '#f34b21'));
+//        $map->areRecordedEventsEmpties()->shouldReturn(true);
+    }
+
     function it turns an map into an array()
     {
         $this->toState()->shouldReturn([
