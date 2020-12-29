@@ -2,6 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Category;
 
+use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Category\UnknownCategory;
 use PhpSpec\ObjectBehavior;
 
@@ -19,7 +20,7 @@ class UnknownCategorySpec extends ObjectBehavior
 
     function it builds itself from an map identifier()
     {
-        $this::withCode('bar')
+        $this::withCode(new CategoryCode('bar'))
             ->getMessage()
             ->shouldReturn("There is no category with the code 'bar'");
     }
