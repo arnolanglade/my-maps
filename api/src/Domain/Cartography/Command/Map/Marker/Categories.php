@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map\Marker;
+
+use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+
+final class Categories
+{
+    /** @var CategoryCode[] */
+    private array $categoryCodes;
+
+    public function __construct(CategoryCode ...$categoryCodes)
+    {
+        $this->categoryCodes = $categoryCodes;
+    }
+
+    public function fromCodes(string ...$categoryCodes): self
+    {
+        return new self(
+            ...\array_map(
+                fn(string $code) => new CategoryCode($code),
+                $categoryCodes
+            )
+        );
+    }
+
+    /**
+     * @return string[]
+     */
+    public function toArray(): array
+    {
+        return \array_map(
+            fn(CategoryCode $code) => (string) $code,
+            $this->categoryCodes
+        );
+    }
+}
