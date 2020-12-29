@@ -20,6 +20,7 @@ use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
@@ -249,7 +250,7 @@ class MapEditionContext implements Context
                 new Location(34.42523532, 54.45234523),
                 new Name('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                \MyMaps\Domain\Cartography\Command\Map\Marker\Categories::fromCodes('bar')
+                MarkerCategories::fromCodes('bar')
             )
         );
 

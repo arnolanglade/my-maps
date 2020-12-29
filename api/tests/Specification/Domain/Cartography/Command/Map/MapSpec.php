@@ -9,7 +9,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
@@ -34,7 +34,7 @@ class MapSpec extends ObjectBehavior
                 new Location(12.2679890987, 87.213124322),
                 new Name('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                Categories::fromCodes('bar')
+                MarkerCategories::fromCodes('bar')
             )
         );
     }
@@ -78,7 +78,7 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 )
             )
         );
@@ -108,7 +108,7 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 ),
                 new Marker(
                     new MarkerId('poi.21344567'),
@@ -116,7 +116,7 @@ class MapSpec extends ObjectBehavior
                     new Location(23.252353245, 43.5432563457),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 )
             )
         )->shouldReturn(true);
@@ -154,7 +154,7 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 )
             )
         )->shouldReturn(true);
@@ -209,7 +209,7 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 ),
             )
         )->shouldReturn(true);
@@ -225,7 +225,7 @@ class MapSpec extends ObjectBehavior
                     new Location(23.252353245, 43.5432563457),
                     new Name('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    Categories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar')
                 )
             )
         )->shouldReturn(false);

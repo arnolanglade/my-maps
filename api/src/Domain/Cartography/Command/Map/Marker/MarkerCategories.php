@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 
-final class Categories
+final class MarkerCategories
 {
     /** @var CategoryCode[] */
     private array $categoryCodes;

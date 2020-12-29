@@ -13,7 +13,7 @@ final class Marker
     private Location $location;
     private Name $name;
     private Address $address;
-    private Categories $categories;
+    private MarkerCategories $categories;
 
     public function __construct(
         MarkerId $markerId,
@@ -21,7 +21,7 @@ final class Marker
         Location $location,
         Name $name,
         Address $address,
-        Categories $categories
+        MarkerCategories $categories
     ) {
         $this->markerId = $markerId;
         $this->icon = $icon;
@@ -44,7 +44,7 @@ final class Marker
                     new Location($state['latitude'], $state['longitude']),
                     new Name($state['placeName']),
                     new Address($state['placeAddress']),
-                    Categories::fromCodes(...$state['placeCategories'])
+                    MarkerCategories::fromCodes(...$state['placeCategories'])
                 );
             });
     }

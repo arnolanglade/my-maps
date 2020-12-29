@@ -3,10 +3,10 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use PhpSpec\ObjectBehavior;
 
-class CategoriesSpec extends ObjectBehavior
+class MarkerCategoriesSpec extends ObjectBehavior
 {
     function let()
     {
@@ -15,12 +15,12 @@ class CategoriesSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Categories::class);
+        $this->shouldHaveType(MarkerCategories::class);
     }
 
     function it builds categories from category codes()
     {
-        $this::fromCodes('bar', 'pub')->shouldBeLike(new Categories(new CategoryCode('bar'), new CategoryCode('pub')));
+        $this::fromCodes('bar', 'pub')->shouldBeLike(new MarkerCategories(new CategoryCode('bar'), new CategoryCode('pub')));
     }
 
     function it turns categories into an array()

@@ -3,7 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
@@ -21,7 +21,7 @@ class MarkerSpec extends ObjectBehavior
             new Location(23.252353245, 43.5432563457),
             new Name('marker name'),
             new Address('marker address'),
-            Categories::fromCodes('cat1', 'cat2')
+            MarkerCategories::fromCodes('cat1', 'cat2')
         );
     }
 
@@ -47,7 +47,7 @@ class MarkerSpec extends ObjectBehavior
                 new Location(23.252353245, 43.5432563457),
                 new Name('marker name'),
                 new Address('marker address'),
-                Categories::fromCodes('cat1', 'cat2')
+                MarkerCategories::fromCodes('cat1', 'cat2')
             )
         );
     }

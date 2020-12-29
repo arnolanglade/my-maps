@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Categories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
@@ -102,7 +102,7 @@ final class Map
         $location = new Location($latitude, $longitude);
         $name = new Name($name);
         $address = new Address($address);
-        $categories = Categories::fromCodes(...$categories);
+        $categories = MarkerCategories::fromCodes(...$categories);
 
         $this->markers[] = new Marker(
             $markerId,
