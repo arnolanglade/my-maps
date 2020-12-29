@@ -16,7 +16,7 @@ final class Categories
         $this->categoryCodes = $categoryCodes;
     }
 
-    public function fromCodes(string ...$categoryCodes): self
+    public static function fromCodes(string ...$categoryCodes): self
     {
         return new self(
             ...\array_map(
