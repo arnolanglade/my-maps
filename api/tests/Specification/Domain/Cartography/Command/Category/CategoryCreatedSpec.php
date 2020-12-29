@@ -4,6 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Category;
 
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCreated;
+use MyMaps\Domain\Cartography\Command\Category\Color;
 use MyMaps\Libraries\MessageBus\Command\Event;
 use PhpSpec\ObjectBehavior;
 
@@ -11,7 +12,7 @@ class CategoryCreatedSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new CategoryCode('bar'), '#f34b21');
+        $this->beConstructedWith(new CategoryCode('bar'), new Color('#f34b21'));
     }
 
     function it is initializable()
