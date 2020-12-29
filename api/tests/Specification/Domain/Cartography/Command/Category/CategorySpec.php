@@ -23,6 +23,14 @@ class CategorySpec extends ObjectBehavior
         $category->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);
     }
 
+    function it turns an map into an array()
+    {
+        $this->toState()->shouldReturn([
+            'code' => 'bar',
+            'color' => '#f34b21',
+        ]);
+    }
+
     function it checks if another category has the same state()
     {
         $this->hasSameState(new Category('bar', '#f34b21'))->shouldReturn(true);

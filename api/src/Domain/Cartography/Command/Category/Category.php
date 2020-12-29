@@ -30,4 +30,15 @@ final class Category
                 'color' => (string) $category->color,
             ]));
     }
+
+    /**
+     * @return array{code: string, color: string}
+     */
+    public function toState(): array
+    {
+        return [
+            'code' => $this->code,
+            'color' => $this->color,
+        ];
+    }
 }
