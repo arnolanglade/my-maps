@@ -19,7 +19,7 @@ final class Version20201229105903 extends AbstractMigration
         $sql = <<<SQL
             CREATE TABLE category (
                 code varchar(100) PRIMARY KEY,
-                color varchar(6) UNIQUE
+                color varchar(7)
             )
         SQL;
 

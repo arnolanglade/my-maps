@@ -9,6 +9,7 @@ use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Category\UnknownCategory;
 use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlCategories implements Categories
@@ -24,40 +25,40 @@ class PostgreSqlCategories implements Categories
 
     public function get(CategoryCode $categoryCode): Category
     {
-        throw new \Exception();
-//        $statement = $this->executeQuery(
-//            'SELECT "mapId", cartographer, name, markers FROM map WHERE "mapId" = :mapId',
-//            ['mapId' => (string) $categoryCode]
-//        );
-//
-//        if (false === $map = $statement->fetchAssociative()) {
-//            throw UnknownMap::withId($categoryCode);
-//        }
-//
-//        /* @phpstan-ignore-next-line */
-//        return Map::fromState($map);
+        $statement = $this->executeQuery(
+            'SELECT code, color FROM category WHERE code = :code',
+            ['code' => (string) $categoryCode]
+        );
+
+        if (false === $category = $statement->fetchAssociative()) {
+            throw UnknownCategory::withCode($categoryCode);
+        }
+
+        /* @phpstan-ignore-next-line */
+        return Category::fromState($category);
     }
 
-    public function add(Category $category): void
+    public function add(Category ...$categories): void
     {
-        throw new \Exception();
-//        try {
-//            $this->get($category->id());
-//
-//            $this->executeQuery(
-//                'UPDATE map SET name = :name, markers = :markers WHERE "mapId" = :mapId',
-//                $category->toState()
-//            );
-//        } catch (UnknownMap $e) {
-//            $this->executeQuery(
-//                'INSERT INTO map ("mapId", cartographer, name, markers) VALUES (:mapId, :cartographer, :name, :markers)',
-//                $category->toState()
-//            );
-//        }
-//
-//        foreach ($category->recordedMessages() as $event) {
-//            $this->eventBus->handle($event);
-//        }
+        foreach ($categories as $category) {
+            try {
+                $this->get($category->code());
+
+                $this->executeQuery(
+                    'UPDATE category SET color = :color WHERE code = :code',
+                    $category->toState()
+                );
+            } catch (UnknownCategory $e) {
+                $this->executeQuery(
+                    'INSERT INTO category (code, color) VALUES (:code, :color)',
+                    $category->toState()
+                );
+            }
+
+            foreach ($category->recordedMessages() as $event) {
+                $this->eventBus->handle($event);
+            }
+        }
     }
 
     /**
