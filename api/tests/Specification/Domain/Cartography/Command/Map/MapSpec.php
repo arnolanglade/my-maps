@@ -64,7 +64,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
-            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322, "placeName": "Bubar", "placeAddress": "5 Rue Louis Blanc, 44200 Nantes", "placeCategories": ["bar"]}]',
+            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]',
         ]);
 
         $map->hasSameState(
@@ -201,7 +201,7 @@ class MapSpec extends ObjectBehavior
                     'longitude' => 87.213124322,
                     'name' => 'Bubar',
                     'address' => '5 Rue Louis Blanc, 44200 Nantes',
-                    'categories' => ['bar'],
+                    'categories' => "{bar}",
                 ],
             ],
         ]);
