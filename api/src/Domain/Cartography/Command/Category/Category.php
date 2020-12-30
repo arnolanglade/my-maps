@@ -27,6 +27,9 @@ final class Category
         return new self(new CategoryCode($code), new Color('#f34b21'));
     }
 
+    /**
+     * @param array{code: string, color: string} $state
+     */
     public static function fromState(array $state): self
     {
         return (new State($state, ['code', 'color']))

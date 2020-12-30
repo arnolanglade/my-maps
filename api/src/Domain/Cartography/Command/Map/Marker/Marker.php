@@ -50,7 +50,7 @@ final class Marker
     }
 
     /**
-     * @return array{markerId: string, icon: string, latitude: float, longitude: float}
+     * @return array{markerId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}
      */
     public function toArray(): array
     {

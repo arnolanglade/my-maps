@@ -82,7 +82,7 @@ class PostgreSqlMaps implements Maps
     }
 
     /**
-     * @param array<string, string|null> $data
+     * @param array<string, mixed> $data
      */
     private function executeQuery(string $sql, array $data): Result
     {

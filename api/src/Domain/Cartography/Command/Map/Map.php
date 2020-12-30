@@ -143,7 +143,7 @@ final class Map
     }
 
     /**
-     * @return array{mapId: string, cartographer: string, name: string}
+     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {
