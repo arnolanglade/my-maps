@@ -48,7 +48,7 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer', 'name', 'markers']))
+        return (new State($state, ['mapId', 'cartographer', 'name', ]))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
@@ -151,7 +151,10 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
-            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)),
+            'markers' => \array_map(
+                fn (Marker $marker) => $marker->toArray(),
+                $this->markers
+            ),
         ];
     }
 

@@ -68,9 +68,9 @@ class MarkerSpec extends ObjectBehavior
             'addedToMap' => true,
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
-            'placeName' => 'marker name',
-            'placeAddress' => 'marker address',
-            'placeCategories' => ['cat1', 'cat2'],
+            'name' => 'marker name',
+            'address' => 'marker address',
+            'categories' => ['cat1', 'cat2'],
         ]);
     }
 

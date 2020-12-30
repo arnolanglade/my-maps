@@ -32,19 +32,19 @@ final class Marker
     }
 
     /**
-     * @param array{markerId: string, icon: string, latitude: float, longitude: float, placeName: string, placeAddress: string, placeCategories: string} $state
+     * @param array{markerId: string, icon: string, latitude: float, longitude: float, name: string, address: string, categories: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude', 'placeName', 'placeAddress', 'placeCategories']))
+        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude', 'name', 'address', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
                     new Icon($state['icon']),
                     new Location($state['latitude'], $state['longitude']),
-                    new Name($state['placeName']),
-                    new Address($state['placeAddress']),
-                    MarkerCategories::fromCodes(...$state['placeCategories'])
+                    new Name($state['name']),
+                    new Address($state['address']),
+                    MarkerCategories::fromCodes(...$state['categories'])
                 );
             });
     }
@@ -61,9 +61,9 @@ final class Marker
         ];
 
         return $marker + $this->location->toArray() + [
-            'placeName' => (string) $this->name,
-            'placeAddress' => (string) $this->address,
-            'placeCategories' => $this->categories->toArray(),
+            'name' => (string) $this->name,
+            'address' => (string) $this->address,
+            'categories' => '{'.implode(',', $this->categories->toArray()).'}',
         ];
     }
 
