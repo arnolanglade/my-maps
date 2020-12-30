@@ -20,7 +20,7 @@ final class MarkerCategories
     {
         return new self(
             ...\array_map(
-                fn(string $code) => new CategoryCode($code),
+                fn (string $code) => new CategoryCode($code),
                 $categoryCodes
             )
         );
@@ -32,7 +32,7 @@ final class MarkerCategories
     public function toArray(): array
     {
         return \array_map(
-            fn(CategoryCode $code) => (string) $code,
+            fn (CategoryCode $code) => (string) $code,
             $this->categoryCodes
         );
     }

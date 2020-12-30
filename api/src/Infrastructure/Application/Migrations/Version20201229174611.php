@@ -9,12 +9,12 @@ use Doctrine\Migrations\AbstractMigration;
 
 final class Version20201229174611 extends AbstractMigration
 {
-    public function getDescription() : string
+    public function getDescription(): string
     {
         return 'Create the marker table';
     }
 
-    public function up(Schema $schema) : void
+    public function up(Schema $schema): void
     {
         $sql = <<<SQL
             CREATE TABLE marker (
@@ -35,7 +35,7 @@ final class Version20201229174611 extends AbstractMigration
         $this->addSql('ALTER TABLE map DROP markers');
     }
 
-    public function down(Schema $schema) : void
+    public function down(Schema $schema): void
     {
         $this->throwIrreversibleMigrationException();
     }
