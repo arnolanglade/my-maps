@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Application\Fixture\Command;
 
-use MyMaps\Infrastructure\Application\Database\Database;
 use MyMaps\Infrastructure\Application\Exception\InvalidFormException;
 use MyMaps\Infrastructure\Application\Fixture\Fixtures;
 use Symfony\Component\Console\Command\Command;

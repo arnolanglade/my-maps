@@ -6,9 +6,6 @@ namespace MyMaps\Infrastructure\Application\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use MyMaps\Domain\Cartography\Command\Map\Maps;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 final class Version20201229174611 extends AbstractMigration
 {
