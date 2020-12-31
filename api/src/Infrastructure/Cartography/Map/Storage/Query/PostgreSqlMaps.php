@@ -23,11 +23,20 @@ class PostgreSqlMaps implements Maps
     public function get(string $mapId, string $cartographer): ReadModel
     {
         try {
+            $sql = <<<SQL
+                SELECT 
+                    map."mapId", 
+                    cartographer, 
+                    map.name, 
+                    COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
+                FROM map
+                LEFT JOIN marker ON (map."mapId" = marker."mapId")
+                WHERE map."mapId" = :mapId
+                AND cartographer = :cartographer
+                GROUP BY map."mapId"
+            SQL;
             /* @phpstan-ignore-next-line */
-            $statement = $this->connection->executeQuery(
-                'SELECT "mapId", name, markers FROM map WHERE "mapId" = :mapId AND cartographer = :cartographer',
-                ['mapId' => $mapId, 'cartographer' => $cartographer]
-            );
+            $statement = $this->connection->executeQuery($sql, ['mapId' => $mapId, 'cartographer' => $cartographer]);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }
