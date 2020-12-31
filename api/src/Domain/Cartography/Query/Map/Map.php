@@ -37,6 +37,11 @@ final class Map implements ReadModel
                     $markers = [];
                 }
 
+                $markers = \array_map(
+                    fn(array $marker) => $marker + ['addedToMap' => true],
+                    $markers
+                );
+
                 return new self(
                     $state['mapId'],
                     $state['name'],
