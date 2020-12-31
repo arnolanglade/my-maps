@@ -82,9 +82,9 @@ describe('map service', () => {
             latitude: 34.5423,
             longitude: 23.4321,
             icon: 'bar',
-            placeName: 'text',
-            placeAddress: 'place_name',
-            placeCategories: ['cat1', 'bar'],
+            name: 'text',
+            address: 'place_name',
+            categories: ['cat1', 'bar'],
             addedToMap: false
         });
     });
