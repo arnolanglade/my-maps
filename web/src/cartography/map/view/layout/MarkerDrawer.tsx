@@ -67,7 +67,7 @@ const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
     return (
         <>
             {
-                marker.placeCategories?.map(
+                marker.categories?.map(
                     category => {
                         return <Chip
                             key={category}
