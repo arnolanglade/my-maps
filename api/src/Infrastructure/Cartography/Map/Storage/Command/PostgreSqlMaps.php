@@ -60,6 +60,7 @@ class PostgreSqlMaps implements Maps
 
         $this->executeQuery($sql, $state);
 
+        $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
         foreach ($state['markers'] as $marker) {
             $sql = <<<SQL
                 INSERT INTO marker ("markerId", "mapId", icon, latitude, longitude, name, address, categories) 
