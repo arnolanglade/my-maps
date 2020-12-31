@@ -22,7 +22,7 @@ final class Database
 
         foreach ($tables as $table) {
             $this->connection->executeQuery(
-                "TRUNCATE TABLE \"{$table->getName()}\""
+                "TRUNCATE TABLE \"{$table->getName()}\" CASCADE"
             );
         }
     }
