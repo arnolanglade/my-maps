@@ -200,7 +200,7 @@ const MarkerDrawer: React.FC<{
                 readOnly={readOnly}
                 isMarkerAddedToMap={marker.addedToMap}
                 addMarkerToMap={() => {
-                    marker.placeName = markerName;
+                    marker.name = markerName;
                     addMarkerToMap(marker);
                 }}
                 deleteMarkerFromMap={() => {

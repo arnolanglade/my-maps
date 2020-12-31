@@ -288,9 +288,9 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult) => {
         latitude: searchResult.center[1],
         longitude: searchResult.center[0],
         icon: extractIconFromSearchResult(searchResult),
-        placeName: searchResult.text,
-        placeAddress: searchResult.place_name,
-        placeCategories: extractCategoriesFromSearchResult(searchResult),
+        name: searchResult.text,
+        address: searchResult.place_name,
+        categories: extractCategoriesFromSearchResult(searchResult),
         addedToMap: false
     }
 }
