@@ -22,7 +22,7 @@ export type Marker = {
     latitude: number,
     longitude: number,
     name: string
-    placeAddress: string
+    address: string
     placeCategories?: string[],
     addedToMap: boolean,
 };

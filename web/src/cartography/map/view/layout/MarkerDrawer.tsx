@@ -210,7 +210,7 @@ const MarkerDrawer: React.FC<{
             <div className={classes.markerInformation}>
                 <MarkerCategories marker={marker}/>
                 <p>
-                    {marker.placeAddress}
+                    {marker.address}
                 </p>
             </div>
         </Drawer>
