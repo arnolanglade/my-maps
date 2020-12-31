@@ -11,7 +11,7 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    placeName: 'Place name',
+                    name: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
@@ -33,7 +33,7 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    placeName: 'Place name',
+                    name: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
                     addedToMap: true
@@ -54,7 +54,7 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    placeName: 'Place name',
+                    name: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
@@ -75,7 +75,7 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    placeName: 'Place name',
+                    name: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false
@@ -96,7 +96,7 @@ describe('Marker Drawer', () => {
                     icon: 'marker',
                     latitude: 23.43212,
                     longitude: 43.45432,
-                    placeName: 'Place name',
+                    name: 'Place name',
                     placeAddress: 'Place address',
                     placeCategories: ['bar', 'museum'],
                     addedToMap: false

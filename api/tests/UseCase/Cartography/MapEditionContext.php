@@ -234,7 +234,7 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then the marker :placeName has been added to :mapName
+     * @Then the marker :name has been added to :mapName
      */
     public function theMarkerHasBeenAddedTo($placeName, $mapName)
     {

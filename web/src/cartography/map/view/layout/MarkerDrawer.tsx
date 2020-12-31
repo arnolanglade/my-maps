@@ -156,7 +156,7 @@ const MarkerDrawer: React.FC<{
     useEffect(() => {
         if (!marker) return;
 
-        setMarkerName(marker.placeName)
+        setMarkerName(marker.name)
     }, [marker]);
 
     if (!marker) {

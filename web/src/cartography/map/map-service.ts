@@ -21,7 +21,7 @@ export type Marker = {
     icon: string,
     latitude: number,
     longitude: number,
-    placeName: string
+    name: string
     placeAddress: string
     placeCategories?: string[],
     addedToMap: boolean,
