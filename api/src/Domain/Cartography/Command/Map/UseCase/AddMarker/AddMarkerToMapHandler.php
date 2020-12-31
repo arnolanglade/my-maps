@@ -22,7 +22,7 @@ final class AddMarkerToMapHandler
 
     public function __invoke(AddMarkerToMap $command): void
     {
-        foreach ($command->placeCategories() as $category) {
+        foreach ($command->categories() as $category) {
             $category = Category::fromCode($category);
             $this->categories->add($category);
         }
@@ -33,9 +33,9 @@ final class AddMarkerToMapHandler
             $command->icon(),
             $command->latitude(),
             $command->longitude(),
-            $command->placeName(),
-            $command->placeAddress(),
-            $command->placeCategories()
+            $command->name(),
+            $command->address(),
+            $command->categories()
         );
 
         $this->maps->add($map);

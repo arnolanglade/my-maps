@@ -22,13 +22,13 @@ final class AddMarkerToMap implements Command
     private string $icon;
     private float $latitude;
     private float $longitude;
-    private string $placeName;
-    private string $placeAddress;
+    private string $name;
+    private string $address;
     /** @var string[] */
-    private array $placeCategories;
+    private array $categories;
 
     /**
-     * @param string[] $placeCategories
+     * @param string[] $categories
      */
     public function __construct(
         string $mapId,
@@ -36,9 +36,9 @@ final class AddMarkerToMap implements Command
         string $icon,
         float $latitude,
         float $longitude,
-        string $placeName,
-        string $placeAddress,
-        array $placeCategories,
+        string $name,
+        string $address,
+        array $categories,
         string $cartographer = ''
     ) {
         $this->cartographer = $cartographer;
@@ -47,9 +47,9 @@ final class AddMarkerToMap implements Command
         $this->icon = $icon;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
-        $this->placeName = $placeName;
-        $this->placeAddress = $placeAddress;
-        $this->placeCategories = $placeCategories;
+        $this->name = $name;
+        $this->address = $address;
+        $this->categories = $categories;
     }
 
     public function cartographer(): string
@@ -82,21 +82,21 @@ final class AddMarkerToMap implements Command
         return $this->longitude;
     }
 
-    public function placeName(): string
+    public function name(): string
     {
-        return $this->placeName;
+        return $this->name;
     }
 
-    public function placeAddress(): string
+    public function address(): string
     {
-        return $this->placeAddress;
+        return $this->address;
     }
 
     /**
      * @return string[]
      */
-    public function placeCategories(): array
+    public function categories(): array
     {
-        return $this->placeCategories;
+        return $this->categories;
     }
 }
