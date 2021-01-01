@@ -24,7 +24,7 @@ final class Category
 
     public static function fromCode(string $code): self
     {
-        return new self(new CategoryCode($code), new Color('#f34b21'));
+        return new self(new CategoryCode($code), new Color('#2196f3'));
     }
 
     /**
