@@ -84,6 +84,7 @@ describe('map service', () => {
             icon: 'bar',
             name: 'text',
             address: 'place_name',
+            color: '#f34b21',
             categories: ['cat1', 'bar'],
             addedToMap: false
         });

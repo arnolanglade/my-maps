@@ -23,6 +23,7 @@ export type Marker = {
     longitude: number,
     name: string
     address: string
+    color: string,
     categories?: string[],
     addedToMap: boolean,
 };
@@ -290,6 +291,7 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult) => {
         icon: extractIconFromSearchResult(searchResult),
         name: searchResult.text,
         address: searchResult.place_name,
+        color: '#f34b21',
         categories: extractCategoriesFromSearchResult(searchResult),
         addedToMap: false
     }
