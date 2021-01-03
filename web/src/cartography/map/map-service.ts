@@ -69,11 +69,9 @@ export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => 
 }
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
-    await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
+    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
 
-    map.markers = map.markers.filter((addedMarker: Marker) => addedMarker.markerId !== marker.markerId);
-
-    return map;
+    return response.data;
 }
 
 export const extractCategoriesFromSearchResult = (searchResult: SearchResult): string[] => {
