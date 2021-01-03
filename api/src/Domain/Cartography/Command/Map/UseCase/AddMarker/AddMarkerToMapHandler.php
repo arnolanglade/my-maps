@@ -6,6 +6,8 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker;
 
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
+use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Category\UnknownCategory;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 
@@ -22,9 +24,13 @@ final class AddMarkerToMapHandler
 
     public function __invoke(AddMarkerToMap $command): void
     {
-        foreach ($command->categories() as $category) {
-            $category = Category::fromCode($category);
-            $this->categories->add($category);
+        foreach ($command->categories() as $categoryCode) {
+            try {
+                $this->categories->get(new CategoryCode($categoryCode));
+            } catch (UnknownCategory $e) {
+                $category = Category::fromCode($categoryCode);
+                $this->categories->add($category);
+            }
         }
 
         $map = $this->maps->get(new MapId($command->mapId()));
