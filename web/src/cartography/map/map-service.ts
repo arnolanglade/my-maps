@@ -60,15 +60,12 @@ export const renameMap = async (mapId: string, name: string): Promise<void> => {
 }
 
 export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => {
-    await httpClient.post(`/maps/add-markers`, {
+    const response = await httpClient.post(`/maps/add-markers`, {
         mapId: map.mapId,
         ...marker,
     });
 
-    marker.addedToMap = true;
-    map.markers.push(marker)
-
-    return map;
+    return response.data;
 }
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
