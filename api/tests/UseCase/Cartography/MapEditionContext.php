@@ -11,8 +11,8 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
+use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Category\UseCase\Creation\CreateCategories;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
@@ -532,7 +532,12 @@ class MapEditionContext implements Context
      */
     public function theFollowingCategories($categories)
     {
-        $this->commandBus->handle(new CreateCategories($categories));
+        $categories = \array_map(
+            fn (string $categoryCode) => Category::fromCode($categoryCode),
+            $categories
+        );
+
+        $this->categories->add(...$categories);
     }
 
     /**

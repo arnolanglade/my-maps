@@ -95,6 +95,3 @@ services:
 
     ### Category
     MyMaps\Domain\Cartography\Command\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Command\PostgreSqlCategories'
-
-    MyMaps\Domain\Cartography\Command\Category\UseCase\Creation\CreateCategoriesHandler:
-        tags: [{ name: messenger.message_handler, bus: command.bus }]
