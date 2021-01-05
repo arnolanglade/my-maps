@@ -12,7 +12,7 @@ class CategoryCreatedSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new CategoryCode('bar'), new Color('#f34b21'));
+        $this->beConstructedWith(new CategoryCode('bar'));
     }
 
     function it is initializable()

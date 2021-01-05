@@ -12,31 +12,28 @@ final class Category
     use EventRecorderCapabilities;
 
     private CategoryCode $code;
-    private Color $color;
 
-    public function __construct(CategoryCode $code, Color $color)
+    public function __construct(CategoryCode $code)
     {
         $this->code = $code;
-        $this->color = $color;
 
-        $this->recordEvent(new CategoryCreated($code, $color));
+        $this->recordEvent(new CategoryCreated($code));
     }
 
     public static function fromCode(string $code): self
     {
-        return new self(new CategoryCode($code), new Color('#2196f3'));
+        return new self(new CategoryCode($code));
     }
 
     /**
-     * @param array{code: string, color: string} $state
+     * @param array{code: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['code', 'color']))
+        return (new State($state, ['code']))
             ->toObject(function (array $state) {
                 $map = new self(
-                    new CategoryCode($state['code']),
-                    new Color($state['color']),
+                    new CategoryCode($state['code'])
                 );
 
                 $map->eraseRecordedEvents();
@@ -51,13 +48,12 @@ final class Category
     }
 
     /**
-     * @return array{code: string, color: string}
+     * @return array{code: string}
      */
     public function toState(): array
     {
         return [
             'code' => (string) $this->code,
-            'color' => (string) $this->color,
         ];
     }
 
@@ -65,10 +61,8 @@ final class Category
     {
         return md5(serialize([
                 'code' => (string) $this->code,
-                'color' => (string) $this->color,
             ])) === md5(serialize([
                 'code' => (string) $category->code,
-                'color' => (string) $category->color,
             ]));
     }
 }

@@ -12,7 +12,7 @@ class CategorySpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new CategoryCode('bar'), new Color('#f34b21'));
+        $this->beConstructedWith(new CategoryCode('bar'));
     }
 
     function it is initializable()
@@ -23,7 +23,7 @@ class CategorySpec extends ObjectBehavior
     function it creates a category()
     {
         $category = $this::fromCode('bar');
-        $category->hasSameState(new Category(new CategoryCode('bar'), new Color('#2196f3')))->shouldReturn(true);
+        $category->hasSameState(new Category(new CategoryCode('bar')))->shouldReturn(true);
         $category->hasRecordedEvent(CategoryCreated::class)->shouldReturn(true);
 
     }
@@ -35,7 +35,7 @@ class CategorySpec extends ObjectBehavior
             'color' => '#f34b21',
         ]);
 
-        $map->hasSameState(new Category(new CategoryCode('bar'), new Color('#f34b21')));
+        $map->hasSameState(new Category(new CategoryCode('bar')));
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
@@ -48,13 +48,12 @@ class CategorySpec extends ObjectBehavior
     {
         $this->toState()->shouldReturn([
             'code' => 'bar',
-            'color' => '#f34b21',
         ]);
     }
 
     function it checks if another category has the same state()
     {
-        $this->hasSameState(new Category(new CategoryCode('bar'), new Color('#f34b21')))->shouldReturn(true);
-        $this->hasSameState(new Category(new CategoryCode('restaurant'), new Color('#f34231')))->shouldReturn(false);
+        $this->hasSameState(new Category(new CategoryCode('bar')))->shouldReturn(true);
+        $this->hasSameState(new Category(new CategoryCode('restaurant')))->shouldReturn(false);
     }
 }

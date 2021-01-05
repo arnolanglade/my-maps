@@ -26,7 +26,7 @@ class PostgreSqlCategories implements Categories
     public function get(CategoryCode $categoryCode): Category
     {
         $statement = $this->executeQuery(
-            'SELECT code, color FROM category WHERE code = :code',
+            'SELECT code FROM category WHERE code = :code',
             ['code' => (string) $categoryCode]
         );
 
@@ -41,19 +41,10 @@ class PostgreSqlCategories implements Categories
     public function add(Category ...$categories): void
     {
         foreach ($categories as $category) {
-            try {
-                $this->get($category->code());
-
-                $this->executeQuery(
-                    'UPDATE category SET color = :color WHERE code = :code',
-                    $category->toState()
-                );
-            } catch (UnknownCategory $e) {
-                $this->executeQuery(
-                    'INSERT INTO category (code, color) VALUES (:code, :color)',
-                    $category->toState()
-                );
-            }
+            $this->executeQuery(
+                'INSERT INTO category (code) VALUES (:code)',
+                $category->toState()
+            );
 
             foreach ($category->recordedMessages() as $event) {
                 $this->eventBus->handle($event);
