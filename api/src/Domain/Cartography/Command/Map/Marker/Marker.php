@@ -9,7 +9,6 @@ use MyMaps\Libraries\State;
 final class Marker
 {
     private MarkerId $markerId;
-    private Icon $icon;
     private Location $location;
     private Name $name;
     private Address $address;
@@ -17,14 +16,12 @@ final class Marker
 
     public function __construct(
         MarkerId $markerId,
-        Icon $icon,
         Location $location,
         Name $name,
         Address $address,
         MarkerCategories $categories
     ) {
         $this->markerId = $markerId;
-        $this->icon = $icon;
         $this->location = $location;
         $this->name = $name;
         $this->address = $address;
@@ -32,15 +29,14 @@ final class Marker
     }
 
     /**
-     * @param array{markerId: string, icon: string, latitude: float, longitude: float, name: string, address: string, categories: string} $state
+     * @param array{markerId: string, latitude: float, longitude: float, name: string, address: string, categories: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'icon', 'latitude', 'longitude', 'name', 'address', 'categories']))
+        return (new State($state, ['markerId', 'latitude', 'longitude', 'name', 'address', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
-                    new Icon($state['icon']),
                     new Location($state['latitude'], $state['longitude']),
                     new Name($state['name']),
                     new Address($state['address']),
@@ -50,13 +46,12 @@ final class Marker
     }
 
     /**
-     * @return array{markerId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}
+     * @return array{markerId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}
      */
     public function toArray(): array
     {
         $marker = [
             'markerId' => (string) $this->markerId,
-            'icon' => (string) $this->icon,
             'addedToMap' => true,
         ];
 

@@ -31,7 +31,6 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new AddMarkerToMap(
             $nantesMapId,
             'poi.841813657917',
-            'bar',
             47.206724,
             -1.554783,
             'Bubar',
@@ -43,7 +42,6 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new AddMarkerToMap(
             $nantesMapId,
             'poi.1125281439415',
-            'restaurant',
             47.212177,
             -1.561763,
             'Le Cambronne',
@@ -62,7 +60,6 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new AddMarkerToMap(
             $bordeauxMapId,
             'poi.764504247319',
-            'bar',
             44.854651,
             -0.569822,
             'The Golden Apple',

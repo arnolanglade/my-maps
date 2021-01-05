@@ -15,7 +15,6 @@ class MarkerAddedToMapSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             new MarkerId('poi.21344567'),
-            new Icon('marker'),
             new Location(23.252353245, 43.5432563457)
         );
     }

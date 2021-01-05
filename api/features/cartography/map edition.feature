@@ -30,7 +30,7 @@ Feature: Map edition
     Then Pepito only gets the map "Bons plans Nantes"
     And Pepito cannot see the map "Bons plans Bordeaux"
 
-  Scenario: Cartographer open his maps
+  Scenario: Cartographer opens his maps
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"

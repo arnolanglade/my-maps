@@ -19,7 +19,6 @@ final class AddMarkerToMap implements Command
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExist() */
     private string $mapId;
     private string $markerId;
-    private string $icon;
     private float $latitude;
     private float $longitude;
     private string $name;
@@ -33,7 +32,6 @@ final class AddMarkerToMap implements Command
     public function __construct(
         string $mapId,
         string $markerId,
-        string $icon,
         float $latitude,
         float $longitude,
         string $name,
@@ -44,7 +42,6 @@ final class AddMarkerToMap implements Command
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
         $this->markerId = $markerId;
-        $this->icon = $icon;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
         $this->name = $name;
@@ -60,11 +57,6 @@ final class AddMarkerToMap implements Command
     public function mapId(): string
     {
         return $this->mapId;
-    }
-
-    public function icon(): string
-    {
-        return $this->icon;
     }
 
     public function markerId(): string

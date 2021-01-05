@@ -147,7 +147,6 @@ class MapEditionContext implements Context
                 new AddMarkerToMap(
                     $this->createdMaps[$mapName],
                     $this->addedMarker[$placeName],
-                    'icon',
                     34.42523532,
                     54.45234523,
                     $placeName,
@@ -202,7 +201,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 $placeName,
@@ -222,7 +220,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 $placeName,
@@ -246,7 +243,6 @@ class MapEditionContext implements Context
             new MapName($mapName),
             new Marker(
                 new MarkerId('poi.543252345'),
-                new Icon('icon'),
                 new Location(34.42523532, 54.45234523),
                 new Name('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -269,7 +265,6 @@ class MapEditionContext implements Context
 
                 $this->createdMaps[$mapName],
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -289,7 +284,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -309,7 +303,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 314.42523532,
                 354.45234523,
                 'Bubar',
@@ -329,7 +322,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 314.42523532,
                 354.45234523,
                 'Bubar',
@@ -362,7 +354,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 $markerId,
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -382,7 +373,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 $markerId,
-                'icon',
                 14.42523532,
                 54.45234523,
                 'Bubar',

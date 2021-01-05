@@ -7,7 +7,6 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use PhpSpec\ObjectBehavior;
 
@@ -17,7 +16,6 @@ class MarkerSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             new MarkerId('poi.21344567'),
-            new Icon('marker'),
             new Location(23.252353245, 43.5432563457),
             new Name('marker name'),
             new Address('marker address'),
@@ -34,7 +32,6 @@ class MarkerSpec extends ObjectBehavior
     {
         $this::fromState([
             'markerId' => 'poi.21344567',
-            'icon' => 'marker',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
             'name' => 'marker name',
@@ -43,7 +40,6 @@ class MarkerSpec extends ObjectBehavior
         ])->shouldBeLike(
             new Marker(
                 new MarkerId('poi.21344567'),
-                new Icon('marker'),
                 new Location(23.252353245, 43.5432563457),
                 new Name('marker name'),
                 new Address('marker address'),
@@ -64,7 +60,6 @@ class MarkerSpec extends ObjectBehavior
     {
         $this->toArray()->shouldReturn([
             'markerId' => 'poi.21344567',
-            'icon' => 'marker',
             'addedToMap' => true,
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,

@@ -11,11 +11,11 @@ final class Map implements ReadModel
 {
     private string $mapId;
     private string $name;
-    /** @var array<int, array<string, string>> */
+    /** @var Marker[] */
     private array $markers;
 
     /**
-     * @param array<int, array<string, string>> $markers
+     * @param Marker[] $markers
      */
     public function __construct(string $mapId, string $name, array $markers)
     {
@@ -37,15 +37,14 @@ final class Map implements ReadModel
                     $markers = [];
                 }
 
-                $markers = \array_map(
-                    fn (array $marker) => $marker + ['addedToMap' => true],
-                    $markers
-                );
-
                 return new self(
                     $state['mapId'],
                     $state['name'],
-                    $markers
+                    \array_map(
+                        /* @phpstan-ignore-next-line */
+                        fn (array $marker): Marker => Marker::fromState($marker),
+                        $markers
+                    )
                 );
             });
     }
@@ -58,7 +57,10 @@ final class Map implements ReadModel
         return [
             'mapId' => $this->mapId,
             'name' => $this->name,
-            'markers' => $this->markers,
+            'markers' => \array_map(
+                fn (Marker $marker) => $marker->normalize(),
+                $this->markers
+            ),
         ];
     }
 

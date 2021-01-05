@@ -90,7 +90,6 @@ final class Map
      */
     public function addMarker(
         string $markerId,
-        string $icon,
         float $latitude,
         float $longitude,
         string $name,
@@ -98,7 +97,6 @@ final class Map
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
-        $icon = Icon::fromNameOrCategories($icon, ...$categories);
         $location = new Location($latitude, $longitude);
         $name = new Name($name);
         $address = new Address($address);
@@ -106,7 +104,6 @@ final class Map
 
         $this->markers[] = new Marker(
             $markerId,
-            $icon,
             $location,
             $name,
             $address,
@@ -116,7 +113,6 @@ final class Map
         $this->recordEvent(
             new MarkerAddedToMap(
                 $markerId,
-                $icon,
                 $location,
             )
         );
