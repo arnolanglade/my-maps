@@ -1,0 +1,102 @@
+<?php
+
+namespace Specification\MyMaps\Domain\Cartography\Query\Map;
+
+use MyMaps\Domain\Cartography\Query\Map\Marker;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use PhpSpec\ObjectBehavior;
+
+class MarkerSpec extends ObjectBehavior
+{
+    function let()
+    {
+        $this->beConstructedWith(
+            'poi.76574675',
+            12.2679890987,
+            87.213124322,
+            'Bubar',
+            '5 Rue Louis Blanc, 44200 Nantes',
+            ['alcohol', 'bar']
+        );
+    }
+
+    function it is a read model()
+    {
+        $this->shouldImplement(ReadModel::class);
+    }
+
+    function it is initializable()
+    {
+        $this->shouldHaveType(Marker::class);
+    }
+
+    function it creates a marker from state()
+    {
+        $marker = $this::fromState([
+            'markerId' => 'poi.76574675',
+            'latitude' => 12.2679890987,
+            'longitude' => 87.213124322,
+            'name' => 'Bubar',
+            'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'categories' => ['alcohol', 'bar'],
+        ]);
+
+        $marker->hasSameState(
+            new Marker(
+                'poi.76574675',
+                12.2679890987,
+                87.213124322,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['alcohol', 'bar']
+            )
+        );
+    }
+
+    function it raises an error if the given state do not has expected keys()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
+            'markerId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
+        ]]);
+    }
+
+    function it turns a marker into an normalized array()
+    {
+        $this->normalize()->shouldReturn([
+            'markerId' => 'poi.76574675',
+            'latitude' => 12.2679890987,
+            'longitude' => 87.213124322,
+            'name' => 'Bubar',
+            'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'categories' => ['alcohol', 'bar'],
+            'addedToMap' => true,
+            'icon' => 'bar',
+            'color' => '#D4930C',
+        ]);
+    }
+
+    function it checks if another marker has the same state()
+    {
+        $this->hasSameState(
+            new Marker(
+                'poi.76574675',
+                12.2679890987,
+                87.213124322,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                ['alcohol', 'bar']
+            )
+        )->shouldReturn(true);
+
+        $this->hasSameState(
+            new Marker(
+                'poi.45644675',
+                23.2679890987,
+                12.213124322,
+                'Bubar',
+                'Else where',
+                ['alcohol', 'beer']
+            )
+        )->shouldReturn(false);
+    }
+}

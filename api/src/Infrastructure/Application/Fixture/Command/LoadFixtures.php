@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Application\Fixture\Command;
 
-use MyMaps\Infrastructure\Application\Database\Database;
 use MyMaps\Infrastructure\Application\Exception\InvalidFormException;
 use MyMaps\Infrastructure\Application\Fixture\Fixtures;
 use Symfony\Component\Console\Command\Command;
@@ -15,14 +14,10 @@ final class LoadFixtures extends Command
 {
     protected static $defaultName = 'fixtures:load';
     private Fixtures $dataFixtures;
-    private Database $database;
 
-    public function __construct(
-        Fixtures $dataFixtures,
-        Database $database
-    ) {
+    public function __construct(Fixtures $dataFixtures)
+    {
         $this->dataFixtures = $dataFixtures;
-        $this->database = $database;
 
         parent::__construct();
     }
@@ -31,7 +26,6 @@ final class LoadFixtures extends Command
     {
         $returnedCode = Command::SUCCESS;
 
-        $this->database->truncateAllTables();
         $output->writeln('<info>Database and search engine purged!</info>');
 
         try {

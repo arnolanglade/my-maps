@@ -25,10 +25,19 @@ class PostgreSqlMaps implements Maps
 
     public function get(MapId $mapId): Map
     {
-        $statement = $this->executeQuery(
-            'SELECT "mapId", cartographer, name, markers FROM map WHERE "mapId" = :mapId',
-            ['mapId' => (string) $mapId]
-        );
+        $sql = <<<SQL
+            SELECT 
+                map."mapId", 
+                cartographer, 
+                map.name, 
+                COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
+            FROM map
+            LEFT JOIN marker ON (map."mapId" = marker."mapId")
+            WHERE map."mapId" = :mapId
+            GROUP BY map."mapId"
+        SQL;
+
+        $statement = $this->executeQuery($sql, ['mapId' => (string) $mapId]);
 
         if (false === $map = $statement->fetchAssociative()) {
             throw UnknownMap::withId($mapId);
@@ -40,18 +49,31 @@ class PostgreSqlMaps implements Maps
 
     public function add(Map $map): void
     {
-        try {
-            $this->get($map->id());
+        $state = $map->toState();
 
-            $this->executeQuery(
-                'UPDATE map SET name = :name, markers = :markers WHERE "mapId" = :mapId',
-                $map->toState()
-            );
-        } catch (UnknownMap $e) {
-            $this->executeQuery(
-                'INSERT INTO map ("mapId", cartographer, name, markers) VALUES (:mapId, :cartographer, :name, :markers)',
-                $map->toState()
-            );
+        $sql = <<<SQL
+            INSERT INTO map ("mapId", cartographer, name) 
+            VALUES (:mapId, :cartographer, :name)
+            ON CONFLICT ("mapId")
+            DO UPDATE SET name = :name;
+        SQL;
+
+        $this->executeQuery($sql, $state);
+
+        $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
+        foreach ($state['markers'] as $marker) {
+            $sql = <<<SQL
+                INSERT INTO marker ("markerId", "mapId", latitude, longitude, name, address, categories) 
+                VALUES (:markerId, :mapId, :latitude, :longitude, :name, :address, :categories)
+                ON CONFLICT ("markerId", "mapId")
+                DO UPDATE SET 
+                    latitude = :latitude,
+                    longitude = :longitude, 
+                    name = :name,
+                    address = :address,
+                    categories = :categories
+            SQL;
+            $this->executeQuery($sql, $marker + ['mapId' => (string) $map->id()]);
         }
 
         foreach ($map->recordedMessages() as $event) {
@@ -60,7 +82,7 @@ class PostgreSqlMaps implements Maps
     }
 
     /**
-     * @param array<string, string|null> $data
+     * @param array<string, mixed> $data
      */
     private function executeQuery(string $sql, array $data): Result
     {

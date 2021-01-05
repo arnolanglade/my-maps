@@ -19,37 +19,34 @@ final class AddMarkerToMap implements Command
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExist() */
     private string $mapId;
     private string $markerId;
-    private string $icon;
     private float $latitude;
     private float $longitude;
-    private string $placeName;
-    private string $placeAddress;
+    private string $name;
+    private string $address;
     /** @var string[] */
-    private array $placeCategories;
+    private array $categories;
 
     /**
-     * @param string[] $placeCategories
+     * @param string[] $categories
      */
     public function __construct(
         string $mapId,
         string $markerId,
-        string $icon,
         float $latitude,
         float $longitude,
-        string $placeName,
-        string $placeAddress,
-        array $placeCategories,
+        string $name,
+        string $address,
+        array $categories,
         string $cartographer = ''
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
         $this->markerId = $markerId;
-        $this->icon = $icon;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
-        $this->placeName = $placeName;
-        $this->placeAddress = $placeAddress;
-        $this->placeCategories = $placeCategories;
+        $this->name = $name;
+        $this->address = $address;
+        $this->categories = $categories;
     }
 
     public function cartographer(): string
@@ -60,11 +57,6 @@ final class AddMarkerToMap implements Command
     public function mapId(): string
     {
         return $this->mapId;
-    }
-
-    public function icon(): string
-    {
-        return $this->icon;
     }
 
     public function markerId(): string
@@ -82,21 +74,21 @@ final class AddMarkerToMap implements Command
         return $this->longitude;
     }
 
-    public function placeName(): string
+    public function name(): string
     {
-        return $this->placeName;
+        return $this->name;
     }
 
-    public function placeAddress(): string
+    public function address(): string
     {
-        return $this->placeAddress;
+        return $this->address;
     }
 
     /**
      * @return string[]
      */
-    public function placeCategories(): array
+    public function categories(): array
     {
-        return $this->placeCategories;
+        return $this->categories;
     }
 }

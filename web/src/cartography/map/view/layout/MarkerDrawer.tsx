@@ -67,7 +67,7 @@ const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
     return (
         <>
             {
-                marker.placeCategories?.map(
+                marker.categories?.map(
                     category => {
                         return <Chip
                             key={category}
@@ -156,7 +156,7 @@ const MarkerDrawer: React.FC<{
     useEffect(() => {
         if (!marker) return;
 
-        setMarkerName(marker.placeName)
+        setMarkerName(marker.name)
     }, [marker]);
 
     if (!marker) {
@@ -200,7 +200,7 @@ const MarkerDrawer: React.FC<{
                 readOnly={readOnly}
                 isMarkerAddedToMap={marker.addedToMap}
                 addMarkerToMap={() => {
-                    marker.placeName = markerName;
+                    marker.name = markerName;
                     addMarkerToMap(marker);
                 }}
                 deleteMarkerFromMap={() => {
@@ -210,7 +210,7 @@ const MarkerDrawer: React.FC<{
             <div className={classes.markerInformation}>
                 <MarkerCategories marker={marker}/>
                 <p>
-                    {marker.placeAddress}
+                    {marker.address}
                 </p>
             </div>
         </Drawer>

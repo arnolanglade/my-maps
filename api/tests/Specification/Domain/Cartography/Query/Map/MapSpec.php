@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Query\Map;
 
 use MyMaps\Domain\Cartography\Query\Map\Map;
+use MyMaps\Domain\Cartography\Query\Map\Marker;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use PhpSpec\ObjectBehavior;
 
@@ -13,7 +14,16 @@ class MapSpec extends ObjectBehavior
         $this->beConstructedWith(
             'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'Bons plans sur Nantes',
-            []
+            [
+                new Marker(
+                    'poi.76574675',
+                    12.2679890987,
+                    87.213124322,
+                    'Bubar',
+                    '5 Rue Louis Blanc, 44200 Nantes',
+                    ['alcohol', 'bar']
+                )
+            ]
         );
     }
 
@@ -32,7 +42,7 @@ class MapSpec extends ObjectBehavior
         $map = $this::fromState([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
-            'markers' => '[{"markerId":"poi.76574675","icon":"marker","latitude":12.2679890987,"longitude":87.213124322, "placeName": "Bubar", "placeAddress": "5 Rue Louis Blanc, 44200 Nantes", "placeCategories": ["bar"]}]',
+            'markers' => '[{"markerId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]',
         ]);
 
         $map->hasSameState(
@@ -40,18 +50,17 @@ class MapSpec extends ObjectBehavior
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Bons plans sur Nantes',
                 [
-                    [
-                        'markerId' => 'poi.76574675',
-                        'icon' => 'marker',
-                        'latitude' => 12.2679890987,
-                        'longitude' => 87.213124322,
-                        'placeName' => 'Bubar',
-                        'placeAddress' => '5 Rue Louis Blanc, 44200 Nantes',
-                        'placeCategories' => ['bar'],
-                    ],
+                    new Marker(
+                        'poi.76574675',
+                        12.2679890987,
+                        87.213124322,
+                        'Bubar',
+                        '5 Rue Louis Blanc, 44200 Nantes',
+                        ['bar']
+                    ),
                 ]
             )
-        );
+        )->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()
@@ -63,8 +72,22 @@ class MapSpec extends ObjectBehavior
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Bons plans sur Nantes', []))
-            ->shouldReturn(true);
+        $this->hasSameState(
+            new Map(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'Bons plans sur Nantes',
+                [
+                    new Marker(
+                        'poi.76574675',
+                        12.2679890987,
+                        87.213124322,
+                        'Bubar',
+                        '5 Rue Louis Blanc, 44200 Nantes',
+                        ['alcohol', 'bar']
+                    )
+                ]
+            )
+        )->shouldReturn(true);
         $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes', []))
             ->shouldReturn(false);
     }
@@ -74,7 +97,19 @@ class MapSpec extends ObjectBehavior
         $this->normalize()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
-            'markers' => [],
+            'markers' => [
+                [
+                    'markerId' => 'poi.76574675',
+                    'latitude' => 12.2679890987,
+                    'longitude' => 87.213124322,
+                    'name' => 'Bubar',
+                    'address' => '5 Rue Louis Blanc, 44200 Nantes',
+                    'categories' => ['alcohol', 'bar'],
+                    'addedToMap' => true,
+                    'icon' => 'bar',
+                    'color' => '#D4930C',
+                ],
+            ],
         ]);
     }
 }

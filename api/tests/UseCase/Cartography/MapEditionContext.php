@@ -10,15 +10,20 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Category\Categories;
+use MyMaps\Domain\Cartography\Command\Category\Category;
+use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
@@ -38,6 +43,7 @@ class MapEditionContext implements Context
     private QueryBus $queryBus;
     private MessageValidationContext $validator;
     private Maps $maps;
+    private Categories $categories;
     private Cartographers $cartographers;
     private array $normalizedMaps;
     private array $createdMaps;
@@ -49,14 +55,15 @@ class MapEditionContext implements Context
         QueryBus $queryBus,
         MessageValidationContext $validator,
         Maps $maps,
-        Cartographers $cartographers
-    )
-    {
+        Cartographers $cartographers,
+        Categories $categories
+    ) {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;
         $this->maps = $maps;
         $this->cartographers = $cartographers;
+        $this->categories = $categories;
     }
 
     /**
@@ -104,18 +111,6 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Transform :cartographers
-     */
-    public function castCartographerListToArray(string $listOfCartographers)
-    {
-        if ('' === $listOfCartographers) {
-            return [];
-        }
-
-        return array_map('trim', explode(',', $listOfCartographers));
-    }
-
-    /**
      * @Given the following cartographers :cartographers
      * @Given the following cartographer :cartographers
      */
@@ -152,7 +147,6 @@ class MapEditionContext implements Context
                 new AddMarkerToMap(
                     $this->createdMaps[$mapName],
                     $this->addedMarker[$placeName],
-                    'icon',
                     34.42523532,
                     54.45234523,
                     $placeName,
@@ -199,27 +193,45 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username adds a marker :placeName on the map :mapName
+     * @When :username adds a marker :placeName on the map :mapName with the category :categories
      */
-    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName)
+    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories)
     {
         $this->commandBus->handle(
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 $placeName,
                 '5 Rue Louis Blanc, 44200 Nantes',
-                ['bar'],
+                $categories,
                 $username
             )
         );
     }
 
     /**
-     * @Then the marker :placeName has been added to :mapName
+     * @When :username adds a marker :placeName on the map :mapName with unknown categories :categories
+     */
+    public function pepitoAddsAMarkerOnTheMapWithAnUnknownCategory($username, $placeName, $mapName, $categories)
+    {
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                $this->createdMaps[$mapName],
+                'poi.543252345',
+                34.42523532,
+                54.45234523,
+                $placeName,
+                '5 Rue Louis Blanc, 44200 Nantes',
+                $categories,
+                $username
+            )
+        );
+    }
+
+    /**
+     * @Then the marker :name has been added to :mapName
      */
     public function theMarkerHasBeenAddedTo($placeName, $mapName)
     {
@@ -231,9 +243,10 @@ class MapEditionContext implements Context
             new MapName($mapName),
             new Marker(
                 new MarkerId('poi.543252345'),
-                new Icon('icon'),
                 new Location(34.42523532, 54.45234523),
-                new Place($placeName, '5 Rue Louis Blanc, 44200 Nantes', ['bar'])
+                new Name('Bubar'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                MarkerCategories::fromCodes('bar')
             )
         );
 
@@ -252,7 +265,6 @@ class MapEditionContext implements Context
 
                 $this->createdMaps[$mapName],
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -272,7 +284,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -292,7 +303,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 314.42523532,
                 354.45234523,
                 'Bubar',
@@ -312,7 +322,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
                 'poi.543252345',
-                'icon',
                 314.42523532,
                 354.45234523,
                 'Bubar',
@@ -345,7 +354,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 $markerId,
-                'icon',
                 34.42523532,
                 54.45234523,
                 'Bubar',
@@ -365,7 +373,6 @@ class MapEditionContext implements Context
             new AddMarkerToMap(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 $markerId,
-                'icon',
                 14.42523532,
                 54.45234523,
                 'Bubar',
@@ -508,5 +515,51 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @Given the following categories :categories
+     */
+    public function theFollowingCategories($categories)
+    {
+        $categories = \array_map(
+            fn (string $categoryCode) => Category::fromCode($categoryCode),
+            $categories
+        );
+
+        $this->categories->add(...$categories);
+    }
+
+    /**
+     * @Then the category/categories :categories is created
+     */
+    public function theCategoryIsCreated($categories)
+    {
+        foreach ($categories as $code) {
+            $this->categories->get(new CategoryCode($code));
+        }
+    }
+
+    /**
+     * @Transform :cartographers
+     */
+    public function castCartographerListToArray(string $listOfCartographers)
+    {
+        if ('' === $listOfCartographers) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfCartographers));
+    }
+    /**
+     * @Transform :categories
+     */
+    public function castCartegoriesListToArray(string $listOfCategories)
+    {
+        if ('' === $listOfCategories) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfCategories));
     }
 }

@@ -92,3 +92,6 @@ services:
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerShouldNotBeAddedToMapValidator: ~
+
+    ### Category
+    MyMaps\Domain\Cartography\Command\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Command\PostgreSqlCategories'

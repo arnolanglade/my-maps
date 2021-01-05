@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -46,7 +47,7 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer', 'name', 'markers']))
+        return (new State($state, ['mapId', 'cartographer', 'name']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
@@ -84,33 +85,33 @@ final class Map
     }
 
     /**
-     * @param string[] $placeCategories
+     * @param string[] $categories
      */
     public function addMarker(
         string $markerId,
-        string $icon,
         float $latitude,
         float $longitude,
-        string $placeName,
-        string $placeAddress,
-        array $placeCategories
+        string $name,
+        string $address,
+        array $categories
     ): void {
         $markerId = new MarkerId($markerId);
-        $icon = Icon::fromNameOrCategories($icon, ...$placeCategories);
         $location = new Location($latitude, $longitude);
-        $place = new Place($placeName, $placeAddress, $placeCategories);
+        $name = new Name($name);
+        $address = new Address($address);
+        $categories = MarkerCategories::fromCodes(...$categories);
 
         $this->markers[] = new Marker(
             $markerId,
-            $icon,
             $location,
-            $place
+            $name,
+            $address,
+            $categories
         );
 
         $this->recordEvent(
             new MarkerAddedToMap(
                 $markerId,
-                $icon,
                 $location,
             )
         );
@@ -137,7 +138,7 @@ final class Map
     }
 
     /**
-     * @return array{mapId: string, cartographer: string, name: string}
+     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {
@@ -145,7 +146,10 @@ final class Map
             'mapId' => (string) $this->mapId,
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
-            'markers' => \Safe\json_encode(\array_map(fn (Marker $marker) => $marker->toArray(), $this->markers)),
+            'markers' => \array_map(
+                fn (Marker $marker) => $marker->toArray(),
+                $this->markers
+            ),
         ];
     }
 

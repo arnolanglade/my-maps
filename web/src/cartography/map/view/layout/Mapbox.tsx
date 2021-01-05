@@ -179,7 +179,7 @@ const Mapbox: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        color="#f34b21"
+                        color={searchResult.color}
                         toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
                     />
                 }
@@ -189,7 +189,7 @@ const Mapbox: React.FC<{
                         return (
                             <MapMarker
                                 key={marker.markerId}
-                                color="#2196f3"
+                                color={marker.color}
                                 marker={marker}
                                 toggleMarkerDrawer={() => openMarkerDrawer  (marker)}
                             />

@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
@@ -15,7 +15,6 @@ class MarkerAddedToMapSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             new MarkerId('poi.21344567'),
-            new Icon('marker'),
             new Location(23.252353245, 43.5432563457)
         );
     }

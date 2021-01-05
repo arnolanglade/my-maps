@@ -21,9 +21,10 @@ export type Marker = {
     icon: string,
     latitude: number,
     longitude: number,
-    placeName: string
-    placeAddress: string
-    placeCategories?: string[],
+    name: string
+    address: string
+    color: string,
+    categories?: string[],
     addedToMap: boolean,
 };
 
@@ -59,28 +60,35 @@ export const renameMap = async (mapId: string, name: string): Promise<void> => {
 }
 
 export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => {
-    await httpClient.post(`/maps/add-markers`, {
+    const response = await httpClient.post(`/maps/add-markers`, {
         mapId: map.mapId,
         ...marker,
     });
 
-    marker.addedToMap = true;
-    map.markers.push(marker)
-
-    return map;
+    return response.data;
 }
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
-    await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
+    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
 
-    map.markers = map.markers.filter((addedMarker: Marker) => addedMarker.markerId !== marker.markerId);
-
-    return map;
+    return response.data;
 }
 
 export const extractCategoriesFromSearchResult = (searchResult: SearchResult): string[] => {
-    return searchResult.properties.category?.split(',')
+    let categories = searchResult.properties.category?.split(',')
         .map(category => category.trim()) || [];
+
+    if (!searchResult.properties.maki) {
+        return categories
+    }
+
+    categories = categories.filter((category: string) => category !== searchResult.properties.maki)
+
+    if (!categories.includes(searchResult.properties.maki)) {
+        categories.unshift(searchResult.properties.maki);
+    }
+
+    return categories;
 }
 
 export const extractIconFromSearchResult = (searchResult: SearchResult): string => {
@@ -273,10 +281,6 @@ export const extractIconFromSearchResult = (searchResult: SearchResult): string 
         'zoo',
     ];
 
-    if (searchResult.properties.maki) {
-        return searchResult.properties.maki;
-    }
-
     return extractCategoriesFromSearchResult(searchResult)
         .filter((category) => iconSet.includes(category))
         .shift() || 'marker';
@@ -288,9 +292,10 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult) => {
         latitude: searchResult.center[1],
         longitude: searchResult.center[0],
         icon: extractIconFromSearchResult(searchResult),
-        placeName: searchResult.text,
-        placeAddress: searchResult.place_name,
-        placeCategories: extractCategoriesFromSearchResult(searchResult),
+        name: searchResult.text,
+        address: searchResult.place_name,
+        color: '#f34b21',
+        categories: extractCategoriesFromSearchResult(searchResult),
         addedToMap: false
     }
 }
