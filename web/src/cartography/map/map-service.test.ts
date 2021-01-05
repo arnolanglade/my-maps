@@ -29,6 +29,34 @@ describe('map service', () => {
         })).toEqual([]);
     });
 
+    test('it adds the maki icon to categories if it does not match the first category', async () => {
+        expect(extractCategoriesFromSearchResult({
+            center: [23.4321, 34.5423],
+            id: 'id',
+            place_type: 'place_type',
+            text: 'text',
+            place_name: 'place_name',
+            properties: {
+                category: 'bar, cat2, cat3',
+                maki: 'beer'
+            }
+        })).toEqual(['beer', 'bar', 'cat2', 'cat3']);
+    });
+
+    test('it moves the category to the beginning of the category list the maki icon that matches it', async () => {
+        expect(extractCategoriesFromSearchResult({
+            center: [23.4321, 34.5423],
+            id: 'id',
+            place_type: 'place_type',
+            text: 'text',
+            place_name: 'place_name',
+            properties: {
+                category: 'cat1, cat2, cat3, beer',
+                maki: 'beer'
+            }
+        })).toEqual(['beer', 'cat1', 'cat2', 'cat3']);
+    });
+
     test('it extract marker icon from search result', async () => {
         expect(extractIconFromSearchResult({
             center: [23.4321, 34.5423],
@@ -37,7 +65,8 @@ describe('map service', () => {
             text: 'text',
             place_name: 'place_name',
             properties: {
-                maki: 'bar'
+                maki: 'bar',
+                category: 'cat1,cat2,museum'
             }
         })).toEqual('bar');
     });
@@ -85,7 +114,7 @@ describe('map service', () => {
             name: 'text',
             address: 'place_name',
             color: '#f34b21',
-            categories: ['cat1', 'bar'],
+            categories: ['bar', 'cat1'],
             addedToMap: false
         });
     });

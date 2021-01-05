@@ -75,8 +75,20 @@ export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map
 }
 
 export const extractCategoriesFromSearchResult = (searchResult: SearchResult): string[] => {
-    return searchResult.properties.category?.split(',')
+    let categories = searchResult.properties.category?.split(',')
         .map(category => category.trim()) || [];
+
+    if (!searchResult.properties.maki) {
+        return categories
+    }
+
+    categories = categories.filter((category: string) => category !== searchResult.properties.maki)
+
+    if (!categories.includes(searchResult.properties.maki)) {
+        categories.unshift(searchResult.properties.maki);
+    }
+
+    return categories;
 }
 
 export const extractIconFromSearchResult = (searchResult: SearchResult): string => {
@@ -268,10 +280,6 @@ export const extractIconFromSearchResult = (searchResult: SearchResult): string 
         'windmill',
         'zoo',
     ];
-
-    if (searchResult.properties.maki) {
-        return searchResult.properties.maki;
-    }
 
     return extractCategoriesFromSearchResult(searchResult)
         .filter((category) => iconSet.includes(category))
