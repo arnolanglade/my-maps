@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 

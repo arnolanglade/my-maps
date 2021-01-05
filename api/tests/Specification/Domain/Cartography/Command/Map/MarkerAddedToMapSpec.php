@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker\Icon;
+use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;

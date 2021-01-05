@@ -2,15 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\Marker;
+namespace MyMaps\Domain\Cartography\Query\Map;
 
-/**
- * Todo: should be move to the read side.
- */
 final class Icon
 {
-    private const DEFAULT_MARKER_NAME = 'marker';
-
     private string $name;
     private string $color;
 
@@ -211,27 +206,6 @@ final class Icon
     }
 
     /**
-     * @deprecated
-     */
-    public static function fromNameOrCategories(string $name, string ...$categories): self
-    {
-        if (self::DEFAULT_MARKER_NAME === $name || empty($name)) {
-            $nameFromCategory = \current(
-                \array_filter(
-                    $categories,
-                    fn (string $category) => \in_array($category, self::$iconSet)
-                )
-            );
-
-            if (false !== $nameFromCategory) {
-                $name = $nameFromCategory;
-            }
-        }
-
-        return new self($name);
-    }
-
-    /**
      * @param string[] $categoryCodes
      */
     public static function fromCategoryCodes(array $categoryCodes): self
@@ -256,13 +230,5 @@ final class Icon
             'icon' => $this->name,
             'color' => $this->color,
         ];
-    }
-
-    /**
-     * @deprecated
-     */
-    public function __toString(): string
-    {
-        return $this->name;
     }
 }
