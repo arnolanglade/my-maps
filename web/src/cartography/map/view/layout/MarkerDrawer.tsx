@@ -1,6 +1,6 @@
 import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker} from "../../map-service";
+import {Marker, iconSet} from "../../map-service";
 import {useIntl} from "react-intl";
 import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -53,10 +53,15 @@ const useStyles = makeStyles((theme) => ({
     markerCategory: {
         margin: theme.spacing(0.5, 0.5),
     },
+    categoryOption: {
+        margin: theme.spacing(0, 1),
+    },
     markerIcon: {
         width: 20,
         height: 20,
         stroke: 'none',
+        marginLeft: 5,
+        marginRight: -5,
     },
     textAlignCenter: {
         textAlign: 'center',
@@ -80,6 +85,7 @@ const MarkerCategories: React.FC<{
                         category => {
                             return <Chip
                                 key={category}
+                                icon={<MarkerIcon icon={category} />}
                                 className={classes.markerCategory}
                                 label={category}
                                 variant="outlined"
@@ -96,9 +102,25 @@ const MarkerCategories: React.FC<{
             <Autocomplete
                 multiple
                 id="tags-standard"
-                options={['bar', 'restaurant', 'museum']}
+                options={['bar', 'restaurant', 'museum', 'prout']}
                 aria-label="marker-categories"
                 value={selectedCategories || []}
+                renderTags={(categories, getTagProps) =>
+                    categories.map((category, index) => (
+                        <Chip
+                            {...getTagProps({ index })}
+                            icon={<MarkerIcon icon={category} />}
+                            variant="outlined"
+                            key={category}
+                            label={category}
+                        />
+                    ))
+                }
+                renderOption={(category: string) => (
+                    <React.Fragment>
+                        <MarkerIcon icon={category} /> <span className={classes.categoryOption}>{category}</span>
+                    </React.Fragment>
+                )}
                 onChange={(event: any, newCategories: string[] | null) => {
                     if (null !== newCategories) {
                         selectedCategories?.concat(newCategories);
@@ -174,6 +196,22 @@ const MarkerAction: React.FC<{
     );
 };
 
+const MarkerIcon: React.FC<{
+    icon: string,
+}> = ({icon}) => {
+    const classes = useStyles();
+
+    if (!iconSet.includes(icon)) {
+        return null;
+    }
+
+    return (
+        <svg className={classes.markerIcon}>
+            <use xlinkHref={`${icons}#${icon}-15`}/>
+        </svg>
+    );
+};
+
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     readOnly: boolean,
@@ -219,9 +257,7 @@ const MarkerDrawer: React.FC<{
             <div className={classes.markerName}>
                 <Grid container alignItems="stretch">
                     <Grid item xs={1} className={classes.textAlignCenter}>
-                        <svg className={classes.markerIcon}>
-                            <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
-                        </svg>
+                        <MarkerIcon icon={marker?.icon} />
                     </Grid>
                     <Grid item xs={11}>
                         <MarkerName
