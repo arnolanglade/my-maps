@@ -31,5 +31,7 @@
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",
   "cartography.renameMap": "Renommer cette carte",
   "cartography.mapHaveBeenRenamed": "Votre carte a été renommée.",
-  "cartography.geocoderPlaceholder": "Chercher un lieu"
+  "cartography.geocoderPlaceholder": "Chercher un lieu",
+  "cartography.categories": "Catégories",
+  "cartography.addCategoriesToMarker": "Ajouter des catégories à votre marker"
 }

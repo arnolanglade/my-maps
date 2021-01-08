@@ -68,6 +68,11 @@ const MapEdition: React.FC = () => {
             const newMap = await addMarkerToMap(mapToDisplay, marker);
             displaySearchResultOnMap(undefined);
             displayMap(newMap);
+            displayMarker(
+                newMap.markers
+                    .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
+                    .shift()
+            );
             toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -115,7 +120,7 @@ const MapEdition: React.FC = () => {
 
                     <MarkerDrawer
                         marker={markerToDisplay}
-                        readOnly={Boolean(mapId)}
+                        readOnly={!Boolean(mapId)}
                         addMarkerToMap={addMarker}
                         deleteMarkerFromMap={deleteMarker}
                         closeDrawer={() => displayMarker(undefined)}

@@ -1,7 +1,9 @@
 import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker} from "../../map-service";
+import {useIntl} from "react-intl";
 import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
+import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
@@ -61,23 +63,58 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
+const MarkerCategories: React.FC<{
+    marker: Marker,
+    readOnly: boolean,
+    selectedCategories: string[] | undefined,
+    onCategoriesChange: (markerCategories: string[]) => void
+}> = ({marker, readOnly, selectedCategories, onCategoriesChange}) => {
     const classes = useStyles();
+    const {formatMessage} = useIntl();
+
+    if (marker.addedToMap || readOnly) {
+        return (
+            <>
+                {
+                    marker.categories?.map(
+                        category => {
+                            return <Chip
+                                key={category}
+                                className={classes.markerCategory}
+                                label={category}
+                                variant="outlined"
+                            />
+                        }
+                    )
+                }
+            </>
+        );
+    }
 
     return (
         <>
-            {
-                marker.categories?.map(
-                    category => {
-                        return <Chip
-                            key={category}
-                            className={classes.markerCategory}
-                            label={category}
-                            variant="outlined"
-                        />
+            <Autocomplete
+                multiple
+                id="tags-standard"
+                options={['bar', 'restaurant', 'museum']}
+                aria-label="marker-categories"
+                value={selectedCategories || []}
+                onChange={(event: any, newCategories: string[] | null) => {
+                    if (null !== newCategories) {
+                        selectedCategories?.concat(newCategories);
+                        onCategoriesChange(newCategories);
                     }
-                )
-            }
+                }}
+                defaultValue={marker.categories}
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        variant="standard"
+                        label={formatMessage({id: 'cartography.categories'})}
+                        placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
+                    />
+                )}
+            />
         </>
     );
 };
@@ -88,7 +125,7 @@ const MarkerName: React.FC<{
     markerName: string,
     setMarkerName: (markerName: string) => void,
 }> = ({marker, readOnly, markerName, setMarkerName}) => {
-    if (marker.addedToMap || !readOnly) {
+    if (marker.addedToMap || readOnly) {
         return (<>{markerName}</>);
     }
 
@@ -110,7 +147,7 @@ const MarkerAction: React.FC<{
 }> = ({readOnly, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
     const classes = useStyles();
 
-    if (!readOnly) {
+    if (readOnly) {
         return null;
     }
 
@@ -121,10 +158,10 @@ const MarkerAction: React.FC<{
                     isMarkerAddedToMap ?
                         <IconButton onClick={deleteMarkerFromMap} data-testid="delete-action">
                             <Avatar>
-                                <DeleteIcon />
+                                <DeleteIcon/>
                             </Avatar>
                         </IconButton>
-                    :
+                        :
                         <IconButton onClick={addMarkerToMap} data-testid="add-action">
                             <Avatar>
                                 <AddIcon/>
@@ -146,6 +183,8 @@ const MarkerDrawer: React.FC<{
 }> = ({marker, readOnly, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
     const [markerName, setMarkerName] = React.useState<string>('');
+    const [markerCategories, setMarkerCategories] = React.useState<string[]>();
+    const [isMarkerAddedToMap, setMarkerAddedToMap] = React.useState<boolean>(false);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -156,7 +195,9 @@ const MarkerDrawer: React.FC<{
     useEffect(() => {
         if (!marker) return;
 
-        setMarkerName(marker.name)
+        setMarkerAddedToMap(marker.addedToMap)
+        setMarkerName(marker.name);
+        setMarkerCategories(marker.categories);
     }, [marker]);
 
     if (!marker) {
@@ -198,8 +239,9 @@ const MarkerDrawer: React.FC<{
             <Divider/>
             <MarkerAction
                 readOnly={readOnly}
-                isMarkerAddedToMap={marker.addedToMap}
+                isMarkerAddedToMap={isMarkerAddedToMap}
                 addMarkerToMap={() => {
+                    marker.categories = markerCategories;
                     marker.name = markerName;
                     addMarkerToMap(marker);
                 }}
@@ -208,7 +250,12 @@ const MarkerDrawer: React.FC<{
                 }}
             />
             <div className={classes.markerInformation}>
-                <MarkerCategories marker={marker}/>
+                <MarkerCategories
+                    readOnly={readOnly}
+                    marker={marker}
+                    onCategoriesChange={setMarkerCategories}
+                    selectedCategories={markerCategories}
+                />
                 <p>
                     {marker.address}
                 </p>
