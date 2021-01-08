@@ -102,7 +102,7 @@ const MarkerCategories: React.FC<{
             <Autocomplete
                 multiple
                 id="tags-standard"
-                options={['bar', 'restaurant', 'museum', 'prout']}
+                options={iconSet}
                 aria-label="marker-categories"
                 value={selectedCategories || []}
                 renderTags={(categories, getTagProps) =>
