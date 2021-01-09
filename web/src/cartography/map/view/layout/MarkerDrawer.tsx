@@ -1,11 +1,13 @@
 import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker} from "../../map-service";
+import {Marker, iconSet} from "../../map-service";
+import {useIntl} from "react-intl";
 import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
+import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import icons from "./marker.svg";
+import MarkerIcon from "./MarkerIcon";
 import Chip from "@material-ui/core/Chip";
 
 const drawerWidth = 500;
@@ -51,33 +53,83 @@ const useStyles = makeStyles((theme) => ({
     markerCategory: {
         margin: theme.spacing(0.5, 0.5),
     },
-    markerIcon: {
-        width: 20,
-        height: 20,
-        stroke: 'none',
+    categoryOption: {
+        margin: theme.spacing(0, 1),
     },
     textAlignCenter: {
         textAlign: 'center',
     },
 }));
 
-const MarkerCategories: React.FC<{ marker: Marker }> = ({marker}) => {
+const MarkerCategories: React.FC<{
+    marker: Marker,
+    readOnly: boolean,
+    selectedCategories: string[] | undefined,
+    onCategoriesChange: (markerCategories: string[]) => void
+}> = ({marker, readOnly, selectedCategories, onCategoriesChange}) => {
     const classes = useStyles();
+    const {formatMessage} = useIntl();
+
+    if (marker.addedToMap || readOnly) {
+        return (
+            <>
+                {
+                    marker.categories?.map(
+                        category => {
+                            return <Chip
+                                key={category}
+                                icon={<MarkerIcon icon={category} />}
+                                className={classes.markerCategory}
+                                label={category}
+                                variant="outlined"
+                            />
+                        }
+                    )
+                }
+            </>
+        );
+    }
 
     return (
         <>
-            {
-                marker.categories?.map(
-                    category => {
-                        return <Chip
-                            key={category}
-                            className={classes.markerCategory}
-                            label={category}
+            <Autocomplete
+                multiple
+                id="tags-standard"
+                options={iconSet}
+                aria-label="marker-categories"
+                value={selectedCategories || []}
+                renderTags={(categories, getTagProps) =>
+                    categories.map((category, index) => (
+                        <Chip
+                            {...getTagProps({ index })}
+                            icon={<MarkerIcon icon={category} />}
                             variant="outlined"
+                            key={category}
+                            label={category}
                         />
+                    ))
+                }
+                renderOption={(category: string) => (
+                    <React.Fragment>
+                        <MarkerIcon icon={category} /> <span className={classes.categoryOption}>{category}</span>
+                    </React.Fragment>
+                )}
+                onChange={(event: any, newCategories: string[] | null) => {
+                    if (null !== newCategories) {
+                        selectedCategories?.concat(newCategories);
+                        onCategoriesChange(newCategories);
                     }
-                )
-            }
+                }}
+                defaultValue={marker.categories}
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        variant="standard"
+                        label={formatMessage({id: 'cartography.categories'})}
+                        placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
+                    />
+                )}
+            />
         </>
     );
 };
@@ -88,7 +140,7 @@ const MarkerName: React.FC<{
     markerName: string,
     setMarkerName: (markerName: string) => void,
 }> = ({marker, readOnly, markerName, setMarkerName}) => {
-    if (marker.addedToMap || !readOnly) {
+    if (marker.addedToMap || readOnly) {
         return (<>{markerName}</>);
     }
 
@@ -110,7 +162,7 @@ const MarkerAction: React.FC<{
 }> = ({readOnly, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
     const classes = useStyles();
 
-    if (!readOnly) {
+    if (readOnly) {
         return null;
     }
 
@@ -121,10 +173,10 @@ const MarkerAction: React.FC<{
                     isMarkerAddedToMap ?
                         <IconButton onClick={deleteMarkerFromMap} data-testid="delete-action">
                             <Avatar>
-                                <DeleteIcon />
+                                <DeleteIcon/>
                             </Avatar>
                         </IconButton>
-                    :
+                        :
                         <IconButton onClick={addMarkerToMap} data-testid="add-action">
                             <Avatar>
                                 <AddIcon/>
@@ -146,6 +198,8 @@ const MarkerDrawer: React.FC<{
 }> = ({marker, readOnly, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
     const [markerName, setMarkerName] = React.useState<string>('');
+    const [markerCategories, setMarkerCategories] = React.useState<string[]>();
+    const [isMarkerAddedToMap, setMarkerAddedToMap] = React.useState<boolean>(false);
 
     const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
         if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
@@ -156,7 +210,9 @@ const MarkerDrawer: React.FC<{
     useEffect(() => {
         if (!marker) return;
 
-        setMarkerName(marker.name)
+        setMarkerAddedToMap(marker.addedToMap)
+        setMarkerName(marker.name);
+        setMarkerCategories(marker.categories);
     }, [marker]);
 
     if (!marker) {
@@ -178,9 +234,7 @@ const MarkerDrawer: React.FC<{
             <div className={classes.markerName}>
                 <Grid container alignItems="stretch">
                     <Grid item xs={1} className={classes.textAlignCenter}>
-                        <svg className={classes.markerIcon}>
-                            <use xlinkHref={`${icons}#${marker?.icon}-15`}/>
-                        </svg>
+                        <MarkerIcon icon={marker?.icon} />
                     </Grid>
                     <Grid item xs={11}>
                         <MarkerName
@@ -198,8 +252,9 @@ const MarkerDrawer: React.FC<{
             <Divider/>
             <MarkerAction
                 readOnly={readOnly}
-                isMarkerAddedToMap={marker.addedToMap}
+                isMarkerAddedToMap={isMarkerAddedToMap}
                 addMarkerToMap={() => {
+                    marker.categories = markerCategories;
                     marker.name = markerName;
                     addMarkerToMap(marker);
                 }}
@@ -208,7 +263,12 @@ const MarkerDrawer: React.FC<{
                 }}
             />
             <div className={classes.markerInformation}>
-                <MarkerCategories marker={marker}/>
+                <MarkerCategories
+                    readOnly={readOnly}
+                    marker={marker}
+                    onCategoriesChange={setMarkerCategories}
+                    selectedCategories={markerCategories}
+                />
                 <p>
                     {marker.address}
                 </p>
