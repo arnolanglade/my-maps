@@ -7,7 +7,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import icons from "./marker.svg";
+import MarkerIcon from "./MarkerIcon";
 import Chip from "@material-ui/core/Chip";
 
 const drawerWidth = 500;
@@ -55,13 +55,6 @@ const useStyles = makeStyles((theme) => ({
     },
     categoryOption: {
         margin: theme.spacing(0, 1),
-    },
-    markerIcon: {
-        width: 20,
-        height: 20,
-        stroke: 'none',
-        marginLeft: 5,
-        marginRight: -5,
     },
     textAlignCenter: {
         textAlign: 'center',
@@ -193,22 +186,6 @@ const MarkerAction: React.FC<{
             </div>
             <Divider/>
         </>
-    );
-};
-
-const MarkerIcon: React.FC<{
-    icon: string,
-}> = ({icon}) => {
-    const classes = useStyles();
-
-    if (!iconSet.includes(icon)) {
-        return null;
-    }
-
-    return (
-        <svg className={classes.markerIcon}>
-            <use xlinkHref={`${icons}#${icon}-15`}/>
-        </svg>
     );
 };
 

@@ -1,7 +1,9 @@
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker, SearchResult} from "../../map-service";
+import mapboxgl from 'mapbox-gl';
+import {WebMercatorViewport} from 'react-map-gl';
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import ReactMapGL, {
     GeolocateControl,
     Marker as MapboxMarker,
@@ -9,11 +11,9 @@ import ReactMapGL, {
     ScaleControl
 } from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
-import icons from "./marker.svg";
-import mapboxgl from 'mapbox-gl';
-import {WebMercatorViewport} from 'react-map-gl';
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
+import {Marker, SearchResult} from "../../map-service";
 import {extractIconFromSearchResult, createMarkerFromSearchResult} from "../../map-service";
+import MarkerIcon from "./MarkerIcon";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -43,9 +43,6 @@ const useStyles = makeStyles((theme) => ({
     },
     marker: {
         cursor: 'pointer',
-        width: 26,
-        height: 26,
-        stroke: 'none',
         fill: theme.palette.info.main,
     },
 }));
@@ -223,24 +220,23 @@ const MapMarker: React.FC<{
     toggleMarkerDrawer: (marker: Marker) => void,
 }> = ({marker, color, toggleMarkerDrawer}) => {
     const classes = useStyles();
+    const iconSise = 24;
 
     return (
         <MapboxMarker
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
-            offsetLeft={-13}
-            offsetTop={-26}
+            offsetLeft={-iconSise/2}
+            offsetTop={-iconSise}
         >
-            <svg
-                onClick={() => toggleMarkerDrawer(marker)}
+            <MarkerIcon
+                icon={marker.icon}
+                color={color}
+                size={iconSise}
                 className={classes.marker}
-                style={{
-                    fill: color,
-                }}
-            >
-                <use xlinkHref={`${icons}#${marker.icon}-15`}/>
-            </svg>
+                onClick={() => toggleMarkerDrawer(marker)}
+            />
         </MapboxMarker>
     );
 };
