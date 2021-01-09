@@ -110,9 +110,10 @@ const MarkerCategories: React.FC<{
                     ))
                 }
                 renderOption={(category: string) => (
-                    <React.Fragment>
-                        <MarkerIcon icon={category} /> <span className={classes.categoryOption}>{category}</span>
-                    </React.Fragment>
+                    <>
+                        <MarkerIcon icon={category} />
+                        <span className={classes.categoryOption}>{category}</span>
+                    </>
                 )}
                 onChange={(event: any, newCategories: string[] | null) => {
                     if (null !== newCategories) {
