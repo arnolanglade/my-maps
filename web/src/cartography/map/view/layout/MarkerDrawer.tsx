@@ -98,6 +98,7 @@ const MarkerCategories: React.FC<{
                 options={iconSet}
                 aria-label="marker-categories"
                 value={selectedCategories || []}
+                freeSolo
                 renderTags={(categories, getTagProps) =>
                     categories.map((category, index) => (
                         <Chip
@@ -110,9 +111,10 @@ const MarkerCategories: React.FC<{
                     ))
                 }
                 renderOption={(category: string) => (
-                    <React.Fragment>
-                        <MarkerIcon icon={category} /> <span className={classes.categoryOption}>{category}</span>
-                    </React.Fragment>
+                    <>
+                        <MarkerIcon icon={category} />
+                        <span className={classes.categoryOption}>{category}</span>
+                    </>
                 )}
                 onChange={(event: any, newCategories: string[] | null) => {
                     if (null !== newCategories) {

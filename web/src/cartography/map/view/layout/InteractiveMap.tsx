@@ -1,8 +1,6 @@
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useCallback, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
-import mapboxgl from 'mapbox-gl';
-import {WebMercatorViewport} from 'react-map-gl';
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import ReactMapGL, {
     GeolocateControl,
@@ -47,68 +45,24 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const Mapbox: React.FC<{
+const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
+    mapViewport: WebMercatorViewportOptions,
+    onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
     openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
+}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
-        latitude: 46.2276,
-        longitude: 2.2137,
-        zoom: 5
-    });
-
-    useEffect(() => {
-        if (!markers) return;
-
-        if (0 < markers.length) {
-            const firstMarker = markers[0];
-            const bounds = markers.reduce(
-                (bounds, marker) => bounds.extend([marker.longitude, marker.latitude]),
-                new mapboxgl.LngLatBounds(
-                [firstMarker.longitude, firstMarker.latitude],
-                [firstMarker.longitude, firstMarker.latitude]
-                )
-            );
-
-            let {longitude, latitude, zoom, pitch, bearing, altitude, width, height} = new WebMercatorViewport(mapViewport)
-                .fitBounds(
-                    [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
-                    {
-                        padding: 100,
-                    }
-                );
-
-            if (1 === markers.length) {
-                zoom = 10;
-            }
-
-            setMapViewport({
-                longitude, latitude, zoom, pitch, bearing, altitude, width, height
-            });
-        } else {
-            setMapViewport({
-                ...mapViewport,
-                ...{
-                    latitude: 46.2276,
-                    longitude: 2.2137,
-                    zoom: 5
-                }
-            });
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [markers]);
 
     const handleViewportChange = useCallback(
-        (newViewport) => setMapViewport(newViewport),
-        []
+        (newMapViewport) => onViewportChange(newMapViewport),
+        [onViewportChange]
     );
 
     const handleGeocoderViewportChange = useCallback(
@@ -241,4 +195,4 @@ const MapMarker: React.FC<{
     );
 };
 
-export default Mapbox;
+export default InteractiveMap;

@@ -60,10 +60,11 @@ const useStyles = makeStyles((theme) => ({
 const MapListDrawer: React.FC<{
     isDrawerOpen: boolean,
     refreshMapList: boolean,
+    selectMap: () => void,
+    openCreateMapDialog: () => void,
+    openRenameMapDialog: (map: Map) => void,
     closeDrawer: () => void,
-    openCreateMapDialog: () => void
-    openRenameMapDialog: (map: Map) => void
-}> = ({isDrawerOpen, refreshMapList, closeDrawer, openCreateMapDialog, openRenameMapDialog}) => {
+}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openRenameMapDialog, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -116,6 +117,7 @@ const MapListDrawer: React.FC<{
                         button
                         key={map.mapId}
                         onClick={() => {
+                            selectMap()
                             closeDrawer();
                             history.push(`/maps/${map.mapId}`);
                         }}
