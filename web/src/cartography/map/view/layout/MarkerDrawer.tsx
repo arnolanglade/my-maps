@@ -7,8 +7,8 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import MarkerIcon from "./MarkerIcon";
 import Chip from "@material-ui/core/Chip";
+import MarkerIcon from "./MarkerIcon";
 
 const drawerWidth = 500;
 
@@ -61,24 +61,75 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MarkerCategories: React.FC<{
-    marker: Marker,
-    readOnly: boolean,
-    selectedCategories: string[] | undefined,
-    onCategoriesChange: (markerCategories: string[]) => void
-}> = ({marker, readOnly, selectedCategories, onCategoriesChange}) => {
+const MarkerTitle: React.FC<{
+    icon: string,
+    closeDrawer: () => void,
+}> = ({icon, children, closeDrawer}) => {
     const classes = useStyles();
-    const {formatMessage} = useIntl();
 
-    if (marker.addedToMap || readOnly) {
-        return (
-            <>
+    return (
+        <div className={classes.markerName}>
+            <Grid container alignItems="stretch">
+                <Grid item xs={1} className={classes.textAlignCenter}>
+                    <MarkerIcon icon={icon}/>
+                </Grid>
+                <Grid item xs={11}>
+                    {children}
+                </Grid>
+            </Grid>
+            <IconButton onClick={closeDrawer}>
+                <ChevronLeftIcon/>
+            </IconButton>
+        </div>
+    );
+};
+
+const MarkerDetail: React.FC<{
+    marker: Marker,
+    readOnly: boolean
+    deleteMarkerFromMap: (marker: Marker) => void,
+    closeDrawer: () => void,
+}> = ({marker, readOnly, deleteMarkerFromMap, closeDrawer}) => {
+    const classes = useStyles();
+
+    return (
+        <>
+            <MarkerTitle icon={marker.icon} closeDrawer={closeDrawer}>
+                {marker.name}
+            </MarkerTitle>
+            <Divider/>
+            {
+                !readOnly &&
+                <>
+                    <div className={classes.markerAction} data-testid="marker-action">
+                        <IconButton
+                            onClick={() => deleteMarkerFromMap(marker)}
+                            data-testid="delete-action"
+                        >
+                            <Avatar>
+                                <DeleteIcon/>
+                            </Avatar>
+                        </IconButton>
+                        <IconButton
+                            onClick={() => deleteMarkerFromMap(marker)}
+                            data-testid="delete-action"
+                        >
+                            <Avatar>
+                                <DeleteIcon/>
+                            </Avatar>
+                        </IconButton>
+                    </div>
+                    <Divider/>
+                </>
+            }
+
+            <div className={classes.markerInformation}>
                 {
                     marker.categories?.map(
                         category => {
                             return <Chip
                                 key={category}
-                                icon={<MarkerIcon icon={category} />}
+                                icon={<MarkerIcon icon={category}/>}
                                 className={classes.markerCategory}
                                 label={category}
                                 variant="outlined"
@@ -86,107 +137,98 @@ const MarkerCategories: React.FC<{
                         }
                     )
                 }
-            </>
-        );
-    }
-
-    return (
-        <>
-            <Autocomplete
-                multiple
-                id="tags-standard"
-                options={iconSet}
-                aria-label="marker-categories"
-                value={selectedCategories || []}
-                freeSolo
-                renderTags={(categories, getTagProps) =>
-                    categories.map((category, index) => (
-                        <Chip
-                            {...getTagProps({ index })}
-                            icon={<MarkerIcon icon={category} />}
-                            variant="outlined"
-                            key={category}
-                            label={category}
-                        />
-                    ))
-                }
-                renderOption={(category: string) => (
-                    <>
-                        <MarkerIcon icon={category} />
-                        <span className={classes.categoryOption}>{category}</span>
-                    </>
-                )}
-                onChange={(event: any, newCategories: string[] | null) => {
-                    if (null !== newCategories) {
-                        selectedCategories?.concat(newCategories);
-                        onCategoriesChange(newCategories);
-                    }
-                }}
-                defaultValue={marker.categories}
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        variant="standard"
-                        label={formatMessage({id: 'cartography.categories'})}
-                        placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
-                    />
-                )}
-            />
+                <p>
+                    {marker.address}
+                </p>
+            </div>
         </>
     );
 };
 
-const MarkerName: React.FC<{
+const MarkerEditionForm: React.FC<{
     marker: Marker,
-    readOnly: boolean,
-    markerName: string,
-    setMarkerName: (markerName: string) => void,
-}> = ({marker, readOnly, markerName, setMarkerName}) => {
-    if (marker.addedToMap || readOnly) {
-        return (<>{markerName}</>);
-    }
-
-    return (
-        <TextField
-            value={markerName}
-            aria-label="marker-name"
-            fullWidth={true}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
-        />
-    );
-};
-
-const MarkerAction: React.FC<{
-    readOnly: boolean,
-    isMarkerAddedToMap: boolean,
-    addMarkerToMap: () => void,
-    deleteMarkerFromMap: () => void,
-}> = ({readOnly, isMarkerAddedToMap, addMarkerToMap, deleteMarkerFromMap}) => {
+    addMarkerToMap: (marker: Marker) => void,
+    closeDrawer: () => void,
+}> = ({marker, addMarkerToMap, closeDrawer}) => {
     const classes = useStyles();
+    const {formatMessage} = useIntl();
+    const [markerName, setMarkerName] = React.useState<string>('');
+    const [markerCategories, setMarkerCategories] = React.useState<string[]>();
 
-    if (readOnly) {
-        return null;
-    }
+    useEffect(() => {
+        setMarkerName(marker.name);
+        setMarkerCategories(marker.categories);
+    }, [marker]);
 
     return (
         <>
+            <MarkerTitle icon={marker.icon} closeDrawer={closeDrawer}>
+                <TextField
+                    value={markerName}
+                    aria-label="marker-name"
+                    fullWidth={true}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
+                />
+            </MarkerTitle>
+            <Divider/>
             <div className={classes.markerAction} data-testid="marker-action">
-                {
-                    isMarkerAddedToMap ?
-                        <IconButton onClick={deleteMarkerFromMap} data-testid="delete-action">
-                            <Avatar>
-                                <DeleteIcon/>
-                            </Avatar>
-                        </IconButton>
-                        :
-                        <IconButton onClick={addMarkerToMap} data-testid="add-action">
-                            <Avatar>
-                                <AddIcon/>
-                            </Avatar>
-                        </IconButton>
-                }
+                <IconButton
+                    onClick={() => {
+                        marker.categories = markerCategories;
+                        marker.name = markerName;
+                        addMarkerToMap(marker);
+                    }}
+                    data-testid="add-action"
+                >
+                    <Avatar>
+                        <AddIcon/>
+                    </Avatar>
+                </IconButton>
             </div>
             <Divider/>
+            <div className={classes.markerInformation}>
+                <Autocomplete
+                    multiple
+                    freeSolo
+                    options={iconSet}
+                    aria-label="marker-categories"
+                    value={markerCategories || []}
+                    renderTags={(categories, getTagProps) =>
+                        categories.map((category, index) => (
+                            <Chip
+                                {...getTagProps({index})}
+                                icon={<MarkerIcon icon={category}/>}
+                                variant="outlined"
+                                key={category}
+                                label={category}
+                            />
+                        ))
+                    }
+                    renderOption={(category: string) => (
+                        <>
+                            <MarkerIcon icon={category}/>
+                            <span className={classes.categoryOption}>{category}</span>
+                        </>
+                    )}
+                    renderInput={(params) => (
+                        <TextField
+                            {...params}
+                            variant="standard"
+                            label={formatMessage({id: 'cartography.categories'})}
+                            placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
+                        />
+                    )}
+                    onChange={(event: any, newCategories: string[] | null) => {
+                        if (null !== newCategories) {
+                            markerCategories?.concat(newCategories);
+                            setMarkerCategories(newCategories);
+                        }
+                    }}
+                />
+                <p>
+                    {marker.address}
+                </p>
+            </div>
         </>
     );
 };
@@ -199,23 +241,6 @@ const MarkerDrawer: React.FC<{
     closeDrawer: () => void,
 }> = ({marker, readOnly, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
-    const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<string[]>();
-    const [isMarkerAddedToMap, setMarkerAddedToMap] = React.useState<boolean>(false);
-
-    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-    };
-
-    useEffect(() => {
-        if (!marker) return;
-
-        setMarkerAddedToMap(marker.addedToMap)
-        setMarkerName(marker.name);
-        setMarkerCategories(marker.categories);
-    }, [marker]);
 
     if (!marker) {
         return null;
@@ -230,51 +255,23 @@ const MarkerDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
-            onClose={onCloseDrawer(false)}
+            onClose={closeDrawer}
         >
-            <Divider/>
-            <div className={classes.markerName}>
-                <Grid container alignItems="stretch">
-                    <Grid item xs={1} className={classes.textAlignCenter}>
-                        <MarkerIcon icon={marker?.icon} />
-                    </Grid>
-                    <Grid item xs={11}>
-                        <MarkerName
-                            marker={marker}
-                            readOnly={readOnly}
-                            markerName={markerName}
-                            setMarkerName={setMarkerName}
-                        />
-                    </Grid>
-                </Grid>
-                <IconButton onClick={closeDrawer}>
-                    <ChevronLeftIcon/>
-                </IconButton>
-            </div>
-            <Divider/>
-            <MarkerAction
-                readOnly={readOnly}
-                isMarkerAddedToMap={isMarkerAddedToMap}
-                addMarkerToMap={() => {
-                    marker.categories = markerCategories;
-                    marker.name = markerName;
-                    addMarkerToMap(marker);
-                }}
-                deleteMarkerFromMap={() => {
-                    deleteMarkerFromMap(marker);
-                }}
-            />
-            <div className={classes.markerInformation}>
-                <MarkerCategories
-                    readOnly={readOnly}
-                    marker={marker}
-                    onCategoriesChange={setMarkerCategories}
-                    selectedCategories={markerCategories}
-                />
-                <p>
-                    {marker.address}
-                </p>
-            </div>
+            {
+                (marker.addedToMap || readOnly) ?
+                    <MarkerDetail
+                        marker={marker}
+                        readOnly={readOnly}
+                        deleteMarkerFromMap={deleteMarkerFromMap}
+                        closeDrawer={closeDrawer}
+                    />
+                    :
+                    <MarkerEditionForm
+                        marker={marker}
+                        addMarkerToMap={addMarkerToMap}
+                        closeDrawer={closeDrawer}
+                    />
+            }
         </Drawer>
     );
 };
