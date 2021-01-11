@@ -1,4 +1,7 @@
 import HttpClient from "../../application/HttpClient";
+import {LngLatBounds} from "mapbox-gl";
+import {WebMercatorViewport} from "react-map-gl";
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 
 const httpClient: HttpClient = new HttpClient();
 
@@ -288,4 +291,49 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult) => {
         categories: extractCategoriesFromSearchResult(searchResult),
         addedToMap: false
     }
+}
+
+export const refreshMapViewportFromMap = (
+    mapViewPort: WebMercatorViewportOptions,
+    map: Map
+) => {
+    const numberOfMarker = map.markers.length;
+    if (0 === numberOfMarker) {
+        return {
+            ...mapViewPort,
+            ...{
+                latitude: 46.2276,
+                longitude: 2.2137,
+                zoom: 5
+            }
+        }
+    }
+
+    const firstMarker = map.markers[0];
+    const bounds = map.markers.reduce(
+        (bounds: LngLatBounds, marker: Marker) => bounds.extend([marker.longitude, marker.latitude]),
+        new LngLatBounds(
+        [firstMarker.longitude, firstMarker.latitude],
+        [firstMarker.longitude, firstMarker.latitude]
+        )
+    );
+
+    const viewport = new WebMercatorViewport(mapViewPort)
+        .fitBounds(
+            [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
+            {
+                padding: 100,
+            }
+        );
+
+    return {
+        longitude: viewport.longitude,
+        latitude: viewport.latitude,
+        zoom: 1 === numberOfMarker ? 10 :viewport.zoom,
+        pitch: viewport.pitch,
+        bearing: viewport.bearing,
+        altitude: viewport.altitude,
+        width: viewport.width,
+        height: viewport.height,
+    };
 }

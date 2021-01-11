@@ -1,17 +1,25 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {addMarkerToMap, deleteMarkerFromMap, getMap, Map, Marker} from '../map-service';
+import {
+    addMarkerToMap,
+    refreshMapViewportFromMap,
+    deleteMarkerFromMap,
+    getMap,
+    Map,
+    Marker
+} from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../cartographer";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import RenameMapDialog from "./layout/RenameMapDialog";
-import Mapbox from "./layout/Mapbox";
+import InteractiveMap from "./layout/InteractiveMap";
 import MarkerDrawer from "./layout/MarkerDrawer";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 
 const useStyles = makeStyles((theme) => ({
     mapContainer: {
@@ -37,12 +45,18 @@ const MapEdition: React.FC = () => {
     const {mapId} = useParams<{ mapId: string }>()
     const [mapToDisplay, displayMap] = useState<Map>();
     const [mapToRename, setMapToRename] = useState<Map>();
-    const [markerToDisplay, displayMarker] = useState<Marker>();
+    const [markerToDisplay, openMarkerDrawer] = useState<Marker>();
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, openCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
+    const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
+    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
+        latitude: 46.2276,
+        longitude: 2.2137,
+        zoom: 5,
+    });
 
     const renameMap = (mapIdToRename: string, name: string) => {
         if (mapId === mapIdToRename && mapToDisplay) {
@@ -62,13 +76,27 @@ const MapEdition: React.FC = () => {
         getAndSetMap();
     }, [mapId]);
 
+    const refreshMapViewportFrom = useCallback((mapToDisplay) => {
+        if (mapToDisplay) {
+            setMapViewport(refreshMapViewportFromMap(mapViewport, mapToDisplay));
+            setMapViewportInitialized(true);
+        }
+    }, [mapViewport]);
+
+    useEffect(() => {
+        if (!isMapViewportInitialized) {
+            refreshMapViewportFrom(mapToDisplay);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [mapToDisplay, refreshMapViewportFrom]);
+
     const addMarker = async (marker: Marker) => {
         if (!mapToDisplay) return;
         try {
             const newMap = await addMarkerToMap(mapToDisplay, marker);
             displaySearchResultOnMap(undefined);
             displayMap(newMap);
-            displayMarker(
+            openMarkerDrawer(
                 newMap.markers
                     .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
                     .shift()
@@ -83,7 +111,7 @@ const MapEdition: React.FC = () => {
         if (!mapToDisplay) return;
         try {
             const newMap = await deleteMarkerFromMap(mapToDisplay, marker);
-            displayMarker(undefined);
+            openMarkerDrawer(undefined);
             displayMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
         } catch (e) {
@@ -98,7 +126,7 @@ const MapEdition: React.FC = () => {
                     title={mapToDisplay?.name}
                     openMapListDrawer={() => {
                         openMapListDrawer(!isMapListDrawerOpen);
-                        displayMarker(undefined);
+                        openMarkerDrawer(undefined);
                     }}
                     openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
                 />
@@ -113,9 +141,10 @@ const MapEdition: React.FC = () => {
                     <MapListDrawer
                         isDrawerOpen={isMapListDrawerOpen}
                         refreshMapList={refreshMapList}
-                        closeDrawer={() => openMapListDrawer(false)}
                         openCreateMapDialog={() => openCreateMapDialog(true)}
                         openRenameMapDialog={(map: Map) => setMapToRename(map)}
+                        selectMap={() => setMapViewportInitialized(false)}
+                        closeDrawer={() => openMapListDrawer(false)}
                     />
 
                     <MarkerDrawer
@@ -123,22 +152,24 @@ const MapEdition: React.FC = () => {
                         readOnly={!Boolean(mapId)}
                         addMarkerToMap={addMarker}
                         deleteMarkerFromMap={deleteMarker}
-                        closeDrawer={() => displayMarker(undefined)}
+                        closeDrawer={() => openMarkerDrawer(undefined)}
                     />
 
-                    <Mapbox
+                    <InteractiveMap
                         markers={mapToDisplay?.markers}
                         searchResult={searchResult}
+                        onViewportChange={setMapViewport}
+                        mapViewport={mapViewport}
                         openMarkerDrawer={(marker: Marker) => {
-                            displayMarker(marker);
+                            openMarkerDrawer(marker);
                         }}
                         clearSearchResult={() => {
-                            displayMarker(undefined);
+                            openMarkerDrawer(undefined);
                             displaySearchResultOnMap(undefined);
                         }}
                         searchResultSelected={(marker: Marker) => {
                             openMapListDrawer(false);
-                            displayMarker(marker);
+                            openMarkerDrawer(marker);
                             displaySearchResultOnMap(marker);
                         }}
                     />

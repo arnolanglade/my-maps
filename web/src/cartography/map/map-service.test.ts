@@ -2,6 +2,7 @@ import {
     extractIconFromSearchResult,
     extractCategoriesFromSearchResult,
     createMarkerFromSearchResult,
+    refreshMapViewportFromMap,
 } from "./map-service";
 
 describe('map service', () => {
@@ -15,7 +16,7 @@ describe('map service', () => {
             properties: {
                 category: 'cat1, cat2, cat3'
             }
-        })).toEqual(['cat1','cat2','cat3']);
+        })).toEqual(['cat1', 'cat2', 'cat3']);
     });
 
     test('it extracts categories from unset categories', async () => {
@@ -117,5 +118,93 @@ describe('map service', () => {
             categories: ['bar', 'cat1'],
             addedToMap: false
         });
+    });
+
+    test('it computes map viewport from a list of marker', async () => {
+        expect(
+            refreshMapViewportFromMap(
+                {height: 1024, width: 1024},
+                {
+                    mapId: 'mapId',
+                    name: 'name',
+                    markers: [
+                        {
+                            markerId: 'id',
+                            icon: 'bar',
+                            latitude: 47.206724,
+                            longitude: -1.554783,
+                            name: 'name',
+                            address: 'address',
+                            color: '#FFF',
+                            addedToMap: true,
+                        },
+                        {
+                            markerId: 'id',
+                            icon: 'bar',
+                            latitude: 47.1573855,
+                            longitude: -1.6048395,
+                            name: 'name',
+                            address: 'address',
+                            color: '#FFF',
+                            addedToMap: true,
+                        },
+                        {
+                            markerId: 'id',
+                            icon: 'bar',
+                            latitude: 47.212177,
+                            longitude: -1.561763,
+                            name: 'name',
+                            address: 'address',
+                            color: '#FFF',
+                            addedToMap: true,
+                        },
+                    ]
+                }
+            )
+        ).toEqual({
+            longitude: -1.5798112499995307,
+            latitude: 47.18478831914181,
+            zoom: 12.811092072967885,
+            pitch: 0,
+            bearing: 0,
+            altitude: 1.5,
+            width: 1024,
+            height: 1024,
+        });
+    });
+
+    test('The zoom level should be 10 is there is only one marker on the map', async () => {
+        const viewport = refreshMapViewportFromMap(
+            {height: 1024, width: 1024},
+            {
+                mapId: 'mapId',
+                name: 'name',
+                markers: [
+                    {
+                        markerId: 'id',
+                        icon: 'bar',
+                        latitude: 47.206724,
+                        longitude: -1.554783,
+                        name: 'name',
+                        address: 'address',
+                        color: '#FFF',
+                        addedToMap: true,
+                    },
+                ]
+            }
+        );
+
+        expect(viewport.zoom).toEqual(10);
+    });
+
+    test('The map is centered on France if there is no marker in it', async () => {
+        const viewport = refreshMapViewportFromMap(
+            {height: 1024, width: 1024},
+            {mapId: 'mapId', name: 'name', markers: []}
+        );
+
+        expect(viewport.latitude).toEqual(46.2276);
+        expect(viewport.longitude).toEqual(2.2137);
+        expect(viewport.zoom).toEqual(5);
     });
 });
