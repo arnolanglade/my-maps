@@ -98,6 +98,7 @@ const MarkerCategories: React.FC<{
                 options={iconSet}
                 aria-label="marker-categories"
                 value={selectedCategories || []}
+                freeSolo
                 renderTags={(categories, getTagProps) =>
                     categories.map((category, index) => (
                         <Chip
