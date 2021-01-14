@@ -2,18 +2,13 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Command\Category\Category;
-use MyMaps\Domain\Cartography\Command\Map\Map;
-use MyMaps\Domain\Cartography\Command\Map\MapId;
-use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
-use MyMaps\Domain\Cartography\Command\Map\MarkerEditedOnMap;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -21,7 +16,8 @@ class MarkerSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
-            new MarkerId('poi.21344567'),
+            new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+            new MapboxId('poi.21344567'),
             new Location(23.252353245, 43.5432563457),
             new Name('marker name'),
             new Address('marker address'),
@@ -37,7 +33,8 @@ class MarkerSpec extends ObjectBehavior
     function it builds a marker from state()
     {
         $this::fromState([
-            'markerId' => 'poi.21344567',
+            'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+            'mapboxId' => 'poi.21344567',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
             'name' => 'marker name',
@@ -45,7 +42,8 @@ class MarkerSpec extends ObjectBehavior
             'categories' => ['cat1', 'cat2'],
         ])->shouldBeLike(
             new Marker(
-                new MarkerId('poi.21344567'),
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.21344567'),
                 new Location(23.252353245, 43.5432563457),
                 new Name('marker name'),
                 new Address('marker address'),
@@ -71,7 +69,8 @@ class MarkerSpec extends ObjectBehavior
 
         $this->hasSameState(
             new Marker(
-                new MarkerId('poi.21344567'),
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.21344567'),
                 new Location(23.252353245, 43.5432563457),
                 new Name('Bubar'),
                 new Address('marker address'),
@@ -83,7 +82,8 @@ class MarkerSpec extends ObjectBehavior
     function it turns a marker into an array()
     {
         $this->toArray()->shouldReturn([
-            'markerId' => 'poi.21344567',
+            'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+            'mapboxId' => 'poi.21344567',
             'addedToMap' => true,
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
@@ -97,7 +97,8 @@ class MarkerSpec extends ObjectBehavior
     {
         $this->hasSameState(
             new Marker(
-                new MarkerId('poi.21344567'),
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.21344567'),
                 new Location(23.252353245, 43.5432563457),
                 new Name('marker name'),
                 new Address('marker address'),
@@ -107,7 +108,8 @@ class MarkerSpec extends ObjectBehavior
 
         $this->hasSameState(
             new Marker(
-                new MarkerId('poi.76574675'),
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.21344567'),
                 new Location(12.2679890987, 87.213124322),
                 new Name('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -118,7 +120,7 @@ class MarkerSpec extends ObjectBehavior
 
     function it checks a marker equals another()
     {
-        $this->equals(new MarkerId('poi.21344567'))->shouldReturn(true);
-        $this->equals(new MarkerId('poi.564321354'))->shouldReturn(false);
+        $this->equals(new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'))->shouldReturn(true);
+        $this->equals(new MarkerId('8500fb2d-5cfc-4f11-bfcc-228cb098dbd6'))->shouldReturn(false);
     }
 }
