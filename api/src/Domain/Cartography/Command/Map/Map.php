@@ -136,6 +136,10 @@ final class Map
             )
         );
 
+        if (false === $marker) {
+            throw new \InvalidArgumentException('The marker does not exist.');
+        }
+
         $marker->edit($name, $categories);
 
         $this->recordEvent(new MarkerEditedOnMap(

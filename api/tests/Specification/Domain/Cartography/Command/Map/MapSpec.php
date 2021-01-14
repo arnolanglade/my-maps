@@ -146,6 +146,15 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MarkerEditedOnMap::class)->shouldReturn(true);
     }
 
+    function it raises an error if an unknown marker is edited()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('editMarker', [
+            'poi.7657467533654365688673421',
+            'Bubar pub',
+            ['beer']
+        ]);
+    }
+
     function it deletes marker from the map()
     {
         $this->deleteMarker(new MarkerId('poi.76574675'))->shouldReturn(null);
