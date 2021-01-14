@@ -18,6 +18,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -537,6 +538,46 @@ class MapEditionContext implements Context
     {
         foreach ($categories as $code) {
             $this->categories->get(new CategoryCode($code));
+        }
+    }
+
+    /**
+     * @When :username edits the marker :markerName on the map :mapName with new properties
+     */
+    public function pepitoEditsTheMarkerOnTheMapWithNewProperties($username, $markerName, $mapName)
+    {
+        $this->commandBus->handle(
+            new EditMarkerOnMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @Then the marker :markerName on :mapName has been edited with those properties
+     */
+    public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new Username('Pepito'),
+            new MapName($mapName),
+            new Marker(
+                new MarkerId($this->addedMarker[$markerName]),
+                new Location(34.42523532, 54.45234523),
+                new Name('Bubar pub'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                MarkerCategories::fromCodes('beer')
+            )
+        );
+
+        if (!$map->hasSameState($expectedMap)) {
+            throw new \Exception('The marker has not been edited');
         }
     }
 

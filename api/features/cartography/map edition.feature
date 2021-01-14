@@ -9,7 +9,7 @@ Feature: Map edition
     When Pepito wants to create a map with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
-#Rule: The password renewal token is only generated if the given username matches an account
+#Rule: Only registered cartographers can create map
 
   Scenario: Pepito creates a map
     Given Pepito has an account
@@ -77,6 +77,14 @@ Feature: Map edition
     And Arnaud has created a map "Bons plans Bordeaux"
     When Pepito tries to add a marker on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
+#Rule: Cartographer can edit markers on *his* maps
+
+  Scenario: A cartographer edits a marker on his map
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito edits the marker "Bubar" on the map "Bons plans Nantes" with new properties
+    Then the marker "Bubar" on "Bons plans Nantes" has been edited with those properties
 
 #Rule: Cartographer can delete markers from his maps
 
