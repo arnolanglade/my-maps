@@ -22,16 +22,14 @@ final class EditMarkerOnMapHandler
 
     public function __invoke(EditMarkerOnMap $command): void
     {
-//        $map = $this->maps->get(new MapId($command->mapId()));
-//        $map->addMarker(
-//            $command->markerId(),
-//            $command->latitude(),
-//            $command->longitude(),
-//            $command->name(),
-//            $command->address(),
-//            $command->categories()
-//        );
-//
-//        $this->maps->add($map);
+        $map = $this->maps->get(new MapId($command->mapId()));
+
+        $map->editMarker(
+            $command->markerId(),
+            $command->name(),
+            $command->categories()
+        );
+
+        $this->maps->add($map);
     }
 }
