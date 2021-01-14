@@ -93,7 +93,7 @@ services:
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerShouldNotBeAddedToMapValidator: ~
 
     ### Category

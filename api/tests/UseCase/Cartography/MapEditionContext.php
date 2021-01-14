@@ -603,4 +603,36 @@ class MapEditionContext implements Context
 
         return \array_map('trim', \explode(',', $listOfCategories));
     }
+
+    /**
+     * @When :username tries to edit a marker on unknown map
+     */
+    public function pepitoTriesToEditAMarkerOnUnknownMap($username)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                '',
+                'poi.1234568764352345235',
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit an unknown marker
+     */
+    public function pepitoTriesToEditAMarkerIdentifiedBy($username)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'address.432141234',
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
 }

@@ -78,6 +78,18 @@ Feature: Map edition
     When Pepito tries to add a marker on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
+#Rule: Edit marker - Superficial validation
+
+  Scenario: Pepito cannot edit marker on unknown map
+    Given a map with a marker identified by "poi.123456876"
+    When Pepito tries to edit a marker on unknown map
+    Then Pepito gets the error "The map does not exist"
+
+  Scenario: Pepito cannot edit a marker if the marker does not exist
+    Given a map with a marker identified by "poi.123456876"
+    When Pepito tries to edit an unknown marker
+    Then Pepito gets the error "The marker does not exist"
+
 #Rule: Cartographer can edit markers on *his* maps
 
   Scenario: A cartographer edits a marker on his map

@@ -13,6 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class EditMarkerOnMap implements Command
 {
     public string $cartographer;
+    /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
     private string $mapId;
     private string $markerId;
     private string $name;
