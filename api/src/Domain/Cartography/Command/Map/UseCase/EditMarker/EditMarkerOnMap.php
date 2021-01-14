@@ -10,6 +10,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * @Assert\GroupSequence({"EditMarkerOnMap", "Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMap(groups={"Business"})
+ * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
  */
 final class EditMarkerOnMap implements Command
 {

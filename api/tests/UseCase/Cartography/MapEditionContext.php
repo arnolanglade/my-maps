@@ -263,7 +263,6 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-
                 $this->createdMaps[$mapName],
                 'poi.543252345',
                 34.42523532,
@@ -630,6 +629,22 @@ class MapEditionContext implements Context
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'address.432141234',
                 'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit :markerName on :mapName map
+     */
+    public function pepitoTriesToEditAMarkerOnMap($username, $markerName, $mapName)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                $markerName,
                 ['beer'],
                 $username
             )

@@ -98,6 +98,12 @@ Feature: Map edition
     When Pepito edits the marker "Bubar" on the map "Bons plans Nantes" with new properties
     Then the marker "Bubar" on "Bons plans Nantes" has been edited with those properties
 
+  Scenario: A cartographer can't edit a marker on someone else's map
+    Given the following cartographer "Pepito, Arnaud"
+    And Arnaud has created a map "Bons plans Bordeaux" with a marker "Bubar"
+    When Pepito tries to edit "Bubar" on "Bons plans Bordeaux" map
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
 #Rule: Cartographer can delete markers from his maps
 
   Scenario: A cartographer adds a marker on his map
