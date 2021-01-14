@@ -53,6 +53,13 @@ add_marker_to_map:
         _format: json
     methods: POST
 
+edit_marker_on_map:
+    path: /maps/edit-markers
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMarkerOnMap
+        _format: json
+    methods: POST
+
 map_list:
     path: /maps
     defaults:

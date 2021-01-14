@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;

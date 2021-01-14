@@ -45,6 +45,12 @@ final class Marker
             });
     }
 
+    public function edit(Name $name, MarkerCategories $categories): void
+    {
+        $this->name = $name;
+        $this->categories = $categories;
+    }
+
     /**
      * @return array{markerId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}
      */
@@ -65,5 +71,10 @@ final class Marker
     public function equals(MarkerId $markerId): bool
     {
         return $this->markerId->equals($markerId);
+    }
+
+    public function hasSameState(Marker $marker): bool
+    {
+        return md5(serialize($this)) === md5(serialize($marker));
     }
 }

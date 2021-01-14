@@ -117,6 +117,39 @@ final class Map
         );
     }
 
+    /**
+     * @param string[] $categories
+     */
+    public function editMarker(
+        string $markerId,
+        string $name,
+        array $categories
+    ): void {
+        $markerId = new MarkerId($markerId);
+        $name = new Name($name);
+        $categories = MarkerCategories::fromCodes(...$categories);
+
+        $marker = \current(
+            \array_filter(
+                $this->markers,
+                fn (Marker $marker) => $marker->equals($markerId)
+            )
+        );
+
+        if (false === $marker) {
+            throw new \InvalidArgumentException('The marker does not exist.');
+        }
+
+        $marker->edit($name, $categories);
+
+        $this->recordEvent(new MarkerEditedOnMap(
+            $this->mapId,
+            $markerId,
+            $name,
+            $categories
+        ));
+    }
+
     public function deleteMarker(MarkerId $markerId): void
     {
         $this->markers = \array_filter(

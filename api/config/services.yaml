@@ -82,16 +82,20 @@ services:
     MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
+    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMapHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
+    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MapShouldExistValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerShouldNotBeAddedToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMapValidator: ~
 
     ### Category
     MyMaps\Domain\Cartography\Command\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Command\PostgreSqlCategories'

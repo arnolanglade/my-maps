@@ -18,6 +18,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -262,7 +263,6 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-
                 $this->createdMaps[$mapName],
                 'poi.543252345',
                 34.42523532,
@@ -541,6 +541,46 @@ class MapEditionContext implements Context
     }
 
     /**
+     * @When :username edits the marker :markerName on the map :mapName with new properties
+     */
+    public function pepitoEditsTheMarkerOnTheMapWithNewProperties($username, $markerName, $mapName)
+    {
+        $this->commandBus->handle(
+            new EditMarkerOnMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @Then the marker :markerName on :mapName has been edited with those properties
+     */
+    public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
+    {
+        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $expectedMap = new Map(
+            new MapId($this->createdMaps[$mapName]),
+            new Username('Pepito'),
+            new MapName($mapName),
+            new Marker(
+                new MarkerId($this->addedMarker[$markerName]),
+                new Location(34.42523532, 54.45234523),
+                new Name('Bubar pub'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                MarkerCategories::fromCodes('beer')
+            )
+        );
+
+        if (!$map->hasSameState($expectedMap)) {
+            throw new \Exception('The marker has not been edited');
+        }
+    }
+
+    /**
      * @Transform :cartographers
      */
     public function castCartographerListToArray(string $listOfCartographers)
@@ -561,5 +601,53 @@ class MapEditionContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfCategories));
+    }
+
+    /**
+     * @When :username tries to edit a marker on unknown map
+     */
+    public function pepitoTriesToEditAMarkerOnUnknownMap($username)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                '',
+                'poi.1234568764352345235',
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit an unknown marker
+     */
+    public function pepitoTriesToEditAMarkerIdentifiedBy($username)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'address.432141234',
+                'Bubar pub',
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit :markerName on :mapName map
+     */
+    public function pepitoTriesToEditAMarkerOnMap($username, $markerName, $mapName)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                $markerName,
+                ['beer'],
+                $username
+            )
+        );
     }
 }
