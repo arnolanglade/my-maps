@@ -124,7 +124,7 @@ final class Map
         string $markerId,
         string $name,
         array $categories
-    ) {
+    ): void {
         $markerId = new MarkerId($markerId);
         $name = new Name($name);
         $categories = MarkerCategories::fromCodes(...$categories);

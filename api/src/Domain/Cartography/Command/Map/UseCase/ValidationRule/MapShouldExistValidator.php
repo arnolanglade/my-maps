@@ -7,7 +7,6 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
@@ -32,7 +31,7 @@ final class MapShouldExistValidator extends ConstraintValidator
 
         try {
             $this->maps->get(new MapId($mapId));
-        } catch (UnknownMap|\InvalidArgumentException $exception) {
+        } catch (UnknownMap | \InvalidArgumentException $exception) {
             $this->context->buildViolation('map.unknownMap')
                 ->addViolation();
         }
