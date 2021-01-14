@@ -11,6 +11,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\MarkerEditedOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
@@ -117,6 +118,32 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
+    }
+
+    function it edits marker on the map()
+    {
+        $this->editMarker(
+            'poi.76574675',
+            'Bubar pub',
+            ['beer']
+        )->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Marker(
+                    new MarkerId('poi.76574675'),
+                    new Location(12.2679890987, 87.213124322),
+                    new Name('Bubar pub'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    MarkerCategories::fromCodes('beer')
+                ),
+            )
+        )->shouldReturn(true);
+
+        $this->hasRecordedEvent(MarkerEditedOnMap::class)->shouldReturn(true);
     }
 
     function it deletes marker from the map()
