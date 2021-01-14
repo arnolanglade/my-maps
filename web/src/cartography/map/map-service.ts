@@ -250,6 +250,15 @@ export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => 
     return response.data;
 }
 
+export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> => {
+    const response = await httpClient.post(`/maps/edit-markers`, {
+        mapId: map.mapId,
+        ...marker,
+    });
+
+    return response.data;
+}
+
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
     const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
 

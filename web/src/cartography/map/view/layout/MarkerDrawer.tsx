@@ -7,6 +7,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
+import EditIcon from '@material-ui/icons/Edit';
 import Chip from "@material-ui/core/Chip";
 import MarkerIcon from "./MarkerIcon";
 
@@ -88,8 +89,9 @@ const MarkerDetail: React.FC<{
     marker: Marker,
     readOnly: boolean
     deleteMarkerFromMap: (marker: Marker) => void,
+    updateMarker: () => void,
     closeDrawer: () => void,
-}> = ({marker, readOnly, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, readOnly, deleteMarkerFromMap, updateMarker, closeDrawer}) => {
     const classes = useStyles();
 
     return (
@@ -97,7 +99,7 @@ const MarkerDetail: React.FC<{
             <MarkerTitle icon={marker.icon} closeDrawer={closeDrawer}>
                 {marker.name}
             </MarkerTitle>
-            <Divider/>
+            <Divider />
             {
                 !readOnly &&
                 <>
@@ -111,11 +113,11 @@ const MarkerDetail: React.FC<{
                             </Avatar>
                         </IconButton>
                         <IconButton
-                            onClick={() => deleteMarkerFromMap(marker)}
-                            data-testid="delete-action"
+                            onClick={updateMarker}
+                            data-testid="update-action"
                         >
                             <Avatar>
-                                <DeleteIcon/>
+                                <EditIcon/>
                             </Avatar>
                         </IconButton>
                     </div>
@@ -148,8 +150,9 @@ const MarkerDetail: React.FC<{
 const MarkerEditionForm: React.FC<{
     marker: Marker,
     addMarkerToMap: (marker: Marker) => void,
+    editMarker: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, addMarkerToMap, closeDrawer}) => {
+}> = ({marker, addMarkerToMap, editMarker, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [markerName, setMarkerName] = React.useState<string>('');
@@ -172,18 +175,35 @@ const MarkerEditionForm: React.FC<{
             </MarkerTitle>
             <Divider/>
             <div className={classes.markerAction} data-testid="marker-action">
-                <IconButton
-                    onClick={() => {
-                        marker.categories = markerCategories;
-                        marker.name = markerName;
-                        addMarkerToMap(marker);
-                    }}
-                    data-testid="add-action"
-                >
-                    <Avatar>
-                        <AddIcon/>
-                    </Avatar>
-                </IconButton>
+                {
+                    marker.addedToMap ?
+                        <IconButton
+                            onClick={() => {
+                                marker.categories = markerCategories;
+                                marker.name = markerName;
+                                editMarker(marker);
+                            }}
+                            data-testid="update-action"
+                        >
+                            <Avatar>
+                                <EditIcon/>
+                            </Avatar>
+                        </IconButton>
+                        :
+                        <IconButton
+                            onClick={() => {
+                                marker.categories = markerCategories;
+                                marker.name = markerName;
+                                addMarkerToMap(marker);
+                            }}
+                            data-testid="add-action"
+                        >
+                            <Avatar>
+                                <AddIcon/>
+                            </Avatar>
+                        </IconButton>
+                }
+
             </div>
             <Divider/>
             <div className={classes.markerInformation}>
@@ -237,10 +257,16 @@ const MarkerDrawer: React.FC<{
     marker?: Marker,
     readOnly: boolean,
     addMarkerToMap: (marker: Marker) => void,
+    editMarker: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, readOnly, addMarkerToMap, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, readOnly, addMarkerToMap, editMarker, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
+    const [displayMarkerDetail, setDisplayEditForm] = React.useState<boolean>(false);
+
+    useEffect(() => {
+        setDisplayEditForm(marker?.addedToMap || readOnly);
+    }, [marker, readOnly]);
 
     if (!marker) {
         return null;
@@ -258,17 +284,19 @@ const MarkerDrawer: React.FC<{
             onClose={closeDrawer}
         >
             {
-                (marker.addedToMap || readOnly) ?
+                displayMarkerDetail ?
                     <MarkerDetail
                         marker={marker}
                         readOnly={readOnly}
                         deleteMarkerFromMap={deleteMarkerFromMap}
+                        updateMarker={() => setDisplayEditForm(false)}
                         closeDrawer={closeDrawer}
                     />
                     :
                     <MarkerEditionForm
                         marker={marker}
                         addMarkerToMap={addMarkerToMap}
+                        editMarker={editMarker}
                         closeDrawer={closeDrawer}
                     />
             }

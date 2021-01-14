@@ -5,6 +5,7 @@ import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {
     addMarkerToMap,
+    editMarkerOnMap,
     refreshMapViewportFromMap,
     deleteMarkerFromMap,
     getMap,
@@ -107,6 +108,22 @@ const MapEdition: React.FC = () => {
         }
     }
 
+    const editMarker = async (marker: Marker) => {
+        if (!mapToDisplay) return;
+        try {
+            const newMap = await editMarkerOnMap(mapToDisplay, marker);
+            displayMap(newMap);
+            openMarkerDrawer(
+                newMap.markers
+                    .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
+                    .shift()
+            );
+            toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+        }
+    }
+
     const deleteMarker = async (marker: Marker) => {
         if (!mapToDisplay) return;
         try {
@@ -151,6 +168,7 @@ const MapEdition: React.FC = () => {
                         marker={markerToDisplay}
                         readOnly={!Boolean(mapId)}
                         addMarkerToMap={addMarker}
+                        editMarker={editMarker}
                         deleteMarkerFromMap={deleteMarker}
                         closeDrawer={() => openMarkerDrawer(undefined)}
                     />
