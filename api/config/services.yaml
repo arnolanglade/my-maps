@@ -91,6 +91,7 @@ services:
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
+    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
