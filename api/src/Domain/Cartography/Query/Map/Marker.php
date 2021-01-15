@@ -40,7 +40,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @param array{markerId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]} $state
+     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]} $state
      */
     public static function fromState(array $state): self
     {
@@ -59,7 +59,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, latitude: float, longitude: float, name: string, address: string, categories: string[], addedToMap: bool, icon: string, color: string}
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[], addedToMap: bool, icon: string, color: string}
      */
     public function normalize(): array
     {

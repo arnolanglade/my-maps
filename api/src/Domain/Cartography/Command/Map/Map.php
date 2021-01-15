@@ -44,7 +44,7 @@ final class Map
     }
 
     /**
-     * @param array{mapId: string, cartographer: string, name: string} $state
+     * @param array{mapId: string, cartographer: string, name: string, markers: string} $state
      */
     public static function fromState(array $state): self
     {
@@ -175,7 +175,7 @@ final class Map
     }
 
     /**
-     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
+     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {
