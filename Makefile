@@ -25,8 +25,7 @@ up-prod:
 	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
 
 .PHONY: app-prod
-app-prod: prod-images up-prod
-	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
+app-prod: prod-images up-prod db-schema
 
 .PHONY: down-prod
 down-prod:
@@ -34,7 +33,7 @@ down-prod:
 
 .PHONY: deploy
 deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
-deploy: app-prod
+deploy: prod-images up-prod db-backup db-schema
 	docker system prune -f
 
 ### END TO END
@@ -93,6 +92,14 @@ db: api/vendor
 db-schema: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 db-schema: api/vendor
 	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
+
+.PHONY: db-backup
+db-backup:
+	docker-compose exec database pg_dump -U my-maps my-maps > dump.sql
+
+.PHONY: db-restore
+db-restore:
+	docker-compose exec -T database psql -U my-maps my-maps < dump.sql
 
 .PHONY: fixtures
 fixtures: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
