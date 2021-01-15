@@ -261,7 +261,7 @@ export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> =>
 }
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.mapboxId}`);
+    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
 
     return response.data;
 }
