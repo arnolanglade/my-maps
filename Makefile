@@ -95,7 +95,7 @@ db-schema: api/vendor
 
 .PHONY: db-backup
 db-backup:
-	docker-compose exec database pg_dump -U my-maps my-maps > dump.sql
+	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
 
 .PHONY: db-restore
 db-restore:
