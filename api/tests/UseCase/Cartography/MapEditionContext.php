@@ -18,6 +18,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
@@ -142,7 +143,7 @@ class MapEditionContext implements Context
         );
 
         if (null !== $placeName) {
-            $this->addedMarker[$placeName] = 'poi.543252345';
+            $this->addedMarker[$placeName] = '20f15f56-c401-48bf-a364-5c7e87a3039d';
 
             $this->commandBus->handle(
                 new AddMarkerToMap(
@@ -153,6 +154,7 @@ class MapEditionContext implements Context
                     $placeName,
                     '5 Rue Louis Blanc, 44200 Nantes',
                     ['bar'],
+                    'poi.123456876',
                     $username
                 )
             );
@@ -201,12 +203,13 @@ class MapEditionContext implements Context
         $this->commandBus->handle(
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
                 $placeName,
                 '5 Rue Louis Blanc, 44200 Nantes',
                 $categories,
+                'poi.543252345',
                 $username
             )
         );
@@ -220,12 +223,13 @@ class MapEditionContext implements Context
         $this->commandBus->handle(
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
                 $placeName,
                 '5 Rue Louis Blanc, 44200 Nantes',
                 $categories,
+                'poi.543252345',
                 $username
             )
         );
@@ -243,7 +247,8 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Marker(
-                new MarkerId('poi.543252345'),
+                new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
+                new MapboxId('poi.543252345'),
                 new Location(34.42523532, 54.45234523),
                 new Name('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -264,12 +269,13 @@ class MapEditionContext implements Context
         $this->validator->validateMessage(
             new AddMarkerToMap(
                 $this->createdMaps[$mapName],
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.543252345',
                 $username
             )
         );
@@ -283,12 +289,13 @@ class MapEditionContext implements Context
         $this->validator->validateMessage(
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.543252345',
                 'Pepito'
             )
         );
@@ -302,12 +309,13 @@ class MapEditionContext implements Context
         $this->validator->validateMessage(
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 314.42523532,
                 354.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.543252345',
                 'Pepito'
             )
         );
@@ -321,12 +329,13 @@ class MapEditionContext implements Context
         $this->validator->validateMessage(
             new AddMarkerToMap(
                 '7eed6671-c866-438a-a705-09445d759646',
-                'poi.543252345',
+                '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 314.42523532,
                 354.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.543252345',
                 'Pepito'
             )
         );
@@ -359,6 +368,7 @@ class MapEditionContext implements Context
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.123456876',
                 'Pepito'
             )
         );
@@ -378,6 +388,7 @@ class MapEditionContext implements Context
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
                 ['bar'],
+                'poi.123456876',
                 'Pepito'
             )
         );
@@ -568,6 +579,7 @@ class MapEditionContext implements Context
             new MapName($mapName),
             new Marker(
                 new MarkerId($this->addedMarker[$markerName]),
+                new MapboxId('poi.123456876'),
                 new Location(34.42523532, 54.45234523),
                 new Name('Bubar pub'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),

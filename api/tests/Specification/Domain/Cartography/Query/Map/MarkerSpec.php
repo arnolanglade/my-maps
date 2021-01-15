@@ -11,6 +11,7 @@ class MarkerSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
+            '2e22839b-1917-4609-8a33-9edf7c70ed6e',
             'poi.76574675',
             12.2679890987,
             87.213124322,
@@ -34,6 +35,7 @@ class MarkerSpec extends ObjectBehavior
     {
         $marker = $this::fromState([
             'markerId' => 'poi.76574675',
+            'mapboxId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
             'latitude' => 12.2679890987,
             'longitude' => 87.213124322,
             'name' => 'Bubar',
@@ -43,6 +45,7 @@ class MarkerSpec extends ObjectBehavior
 
         $marker->hasSameState(
             new Marker(
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e',
                 'poi.76574675',
                 12.2679890987,
                 87.213124322,
@@ -63,7 +66,8 @@ class MarkerSpec extends ObjectBehavior
     function it turns a marker into an normalized array()
     {
         $this->normalize()->shouldReturn([
-            'markerId' => 'poi.76574675',
+            'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
+            'mapboxId' => 'poi.76574675',
             'latitude' => 12.2679890987,
             'longitude' => 87.213124322,
             'name' => 'Bubar',
@@ -79,6 +83,7 @@ class MarkerSpec extends ObjectBehavior
     {
         $this->hasSameState(
             new Marker(
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e',
                 'poi.76574675',
                 12.2679890987,
                 87.213124322,
@@ -90,6 +95,7 @@ class MarkerSpec extends ObjectBehavior
 
         $this->hasSameState(
             new Marker(
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e',
                 'poi.45644675',
                 23.2679890987,
                 12.213124322,

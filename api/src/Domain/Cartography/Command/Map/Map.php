@@ -7,6 +7,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
@@ -89,6 +90,7 @@ final class Map
      */
     public function addMarker(
         string $markerId,
+        string $mapboxId,
         float $latitude,
         float $longitude,
         string $name,
@@ -96,6 +98,7 @@ final class Map
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
+        $mapboxId = new MapboxId($mapboxId);
         $location = new Location($latitude, $longitude);
         $name = new Name($name);
         $address = new Address($address);
@@ -103,6 +106,7 @@ final class Map
 
         $this->markers[] = new Marker(
             $markerId,
+            $mapboxId,
             $location,
             $name,
             $address,
@@ -171,7 +175,7 @@ final class Map
     }
 
     /**
-     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
+     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, icon: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {

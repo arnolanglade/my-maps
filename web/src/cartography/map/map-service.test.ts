@@ -108,7 +108,7 @@ describe('map service', () => {
                 category: 'cat1,bar'
             }
         })).toEqual({
-            markerId: 'id',
+            mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
             icon: 'bar',
@@ -129,7 +129,7 @@ describe('map service', () => {
                     name: 'name',
                     markers: [
                         {
-                            markerId: 'id',
+                            mapboxId: 'id',
                             icon: 'bar',
                             latitude: 47.206724,
                             longitude: -1.554783,
@@ -139,7 +139,7 @@ describe('map service', () => {
                             addedToMap: true,
                         },
                         {
-                            markerId: 'id',
+                            mapboxId: 'id',
                             icon: 'bar',
                             latitude: 47.1573855,
                             longitude: -1.6048395,
@@ -149,7 +149,7 @@ describe('map service', () => {
                             addedToMap: true,
                         },
                         {
-                            markerId: 'id',
+                            mapboxId: 'id',
                             icon: 'bar',
                             latitude: 47.212177,
                             longitude: -1.561763,
@@ -181,7 +181,7 @@ describe('map service', () => {
                 name: 'name',
                 markers: [
                     {
-                        markerId: 'id',
+                        mapboxId: 'id',
                         icon: 'bar',
                         latitude: 47.206724,
                         longitude: -1.554783,

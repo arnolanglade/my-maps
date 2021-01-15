@@ -7,6 +7,7 @@ namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap as Command;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
@@ -43,6 +44,8 @@ final class AddMarkerToMap implements Controller
         if (null !== $this->tokenStorage->getToken()) {
             $command->cartographer = $this->tokenStorage->getToken()->getUsername();
         }
+
+        $command->markerId = Uuid::uuid4()->toString();
 
         $this->commandBus->handle($command);
 

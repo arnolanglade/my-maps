@@ -13,15 +13,18 @@ final class Marker
     private Name $name;
     private Address $address;
     private MarkerCategories $categories;
+    private MapboxId $mapboxId;
 
     public function __construct(
         MarkerId $markerId,
+        MapboxId $mapboxId,
         Location $location,
         Name $name,
         Address $address,
         MarkerCategories $categories
     ) {
         $this->markerId = $markerId;
+        $this->mapboxId = $mapboxId;
         $this->location = $location;
         $this->name = $name;
         $this->address = $address;
@@ -33,10 +36,11 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'latitude', 'longitude', 'name', 'address', 'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
+                    new MapboxId($state['mapboxId']),
                     new Location($state['latitude'], $state['longitude']),
                     new Name($state['name']),
                     new Address($state['address']),
@@ -58,6 +62,7 @@ final class Marker
     {
         $marker = [
             'markerId' => (string) $this->markerId,
+            'mapboxId' => (string) $this->mapboxId,
             'addedToMap' => true,
         ];
 
