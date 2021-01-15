@@ -8,6 +8,7 @@ up-dev: ~/.cache/yarn
 	docker-compose up -d
 
 .PHONY: app-dev
+app-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 app-dev: up-dev dependencies db db-migration fixtures
 
 .PHONY: down-dev
