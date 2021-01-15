@@ -20,6 +20,7 @@ export type SearchResult = {
 }
 
 export type Marker = {
+    markerId?: string,
     mapboxId: string,
     icon: string,
     latitude: number,

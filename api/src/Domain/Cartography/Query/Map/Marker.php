@@ -10,6 +10,7 @@ use MyMaps\Libraries\State;
 final class Marker implements ReadModel
 {
     private string $markerId;
+    private string $mapboxId;
     private float $latitude;
     private float $longitude;
     private string $name;
@@ -22,6 +23,7 @@ final class Marker implements ReadModel
      */
     public function __construct(
         string $markerId,
+        string $mapboxId,
         float $latitude,
         float $longitude,
         string $name,
@@ -29,6 +31,7 @@ final class Marker implements ReadModel
         array $categories
     ) {
         $this->markerId = $markerId;
+        $this->mapboxId = $mapboxId;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
         $this->name = $name;
@@ -41,10 +44,11 @@ final class Marker implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'latitude', 'longitude', 'name', 'address',  'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address',  'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     $state['markerId'],
+                    $state['mapboxId'],
                     $state['latitude'],
                     $state['longitude'],
                     $state['name'],
@@ -63,6 +67,7 @@ final class Marker implements ReadModel
 
         return [
             'markerId' => $this->markerId,
+            'mapboxId' => $this->mapboxId,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
             'name' => $this->name,
