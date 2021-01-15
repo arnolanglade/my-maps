@@ -12,7 +12,7 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
-            - name: Deploy app
+            - name: Database backup
               run: |
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
                   eval $(ssh-agent -s)
@@ -23,7 +23,7 @@ jobs:
                   chmod 644 ~/.ssh/known_hosts
                   DOCKER_HOST=ssh://root@vps784960.ovh.net make db-backup
 
-            - name: Database backup
+            - name: Save artefact
               uses: actions/upload-artifact@v2
               with:
                   name: pg-backup
