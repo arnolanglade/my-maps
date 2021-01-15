@@ -16,9 +16,10 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class AddMarkerToMap implements Command
 {
     public string $cartographer;
+    public string $markerId;
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
     private string $mapId;
-    private string $markerId;
+    private string $mapboxId;
     private float $latitude;
     private float $longitude;
     private string $name;
@@ -31,16 +32,18 @@ final class AddMarkerToMap implements Command
      */
     public function __construct(
         string $mapId,
-        string $markerId,
+        string $markerId = '',
         float $latitude,
         float $longitude,
         string $name,
         string $address,
         array $categories,
+        string $mapboxId,
         string $cartographer = ''
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
+        $this->mapboxId = $mapboxId;
         $this->markerId = $markerId;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
@@ -62,6 +65,11 @@ final class AddMarkerToMap implements Command
     public function markerId(): string
     {
         return $this->markerId;
+    }
+
+    public function mapboxId(): string
+    {
+        return $this->mapboxId;
     }
 
     public function latitude(): float

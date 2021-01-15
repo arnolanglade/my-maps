@@ -12,7 +12,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={{
-                        markerId: 'poi.432565463563',
+                        mapboxId: 'poi.432565463563',
                         icon: 'marker',
                         latitude: 23.43212,
                         longitude: 43.45432,
@@ -45,7 +45,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={{
-                        markerId: 'poi.432565463563',
+                        mapboxId: 'poi.432565463563',
                         icon: 'marker',
                         latitude: 23.43212,
                         longitude: 43.45432,
@@ -73,7 +73,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={{
-                        markerId: 'poi.432565463563',
+                        mapboxId: 'poi.432565463563',
                         icon: 'marker',
                         latitude: 23.43212,
                         longitude: 43.45432,
@@ -104,7 +104,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={{
-                        markerId: 'poi.432565463563',
+                        mapboxId: 'poi.432565463563',
                         icon: 'marker',
                         latitude: 23.43212,
                         longitude: 43.45432,

@@ -9,12 +9,12 @@ use Doctrine\Migrations\AbstractMigration;
 
 final class Version20210114185226 extends AbstractMigration
 {
-    public function getDescription() : string
+    public function getDescription(): string
     {
         return 'Turn marker id into an uuid';
     }
 
-    public function up(Schema $schema) : void
+    public function up(Schema $schema): void
     {
         $this->addSql('ALTER TABLE marker ADD "mapboxId" text;');
         $this->addSql('UPDATE marker SET "mapboxId" = marker."markerId";');
@@ -24,7 +24,7 @@ final class Version20210114185226 extends AbstractMigration
         $this->addSql('ALTER TABLE marker ADD PRIMARY KEY ("markerId", "mapId");');
     }
 
-    public function down(Schema $schema) : void
+    public function down(Schema $schema): void
     {
         $this->throwIrreversibleMigrationException();
     }

@@ -53,8 +53,8 @@ Feature: Map edition
     Then Pepito gets the error "The marker location is invalid"
 
   Scenario: Pepito cannot add marker if the marker have been already added to the map
-    Given a map with a marker identified by "poi.123456876"
-    When Pepito wants to add marker identified by "poi.123456876"
+    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+    When Pepito wants to add marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
     Then Pepito gets the error "The marker have been already added to the map"
 
 #Rule: Cartographer can add markers on *his* maps
@@ -81,12 +81,12 @@ Feature: Map edition
 #Rule: Edit marker - Superficial validation
 
   Scenario: Pepito cannot edit marker on unknown map
-    Given a map with a marker identified by "poi.123456876"
+    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
     When Pepito tries to edit a marker on unknown map
     Then Pepito gets the error "The map does not exist"
 
   Scenario: Pepito cannot edit a marker if the marker does not exist
-    Given a map with a marker identified by "poi.123456876"
+    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
     When Pepito tries to edit an unknown marker
     Then Pepito gets the error "The marker does not exist"
 

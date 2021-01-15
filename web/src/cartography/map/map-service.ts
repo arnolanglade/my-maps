@@ -20,7 +20,7 @@ export type SearchResult = {
 }
 
 export type Marker = {
-    markerId: string,
+    mapboxId: string,
     icon: string,
     latitude: number,
     longitude: number,
@@ -260,7 +260,7 @@ export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> =>
 }
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
+    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.mapboxId}`);
 
     return response.data;
 }
@@ -288,9 +288,9 @@ export const extractIconFromSearchResult = (searchResult: SearchResult): string 
         .shift() || 'marker';
 }
 
-export const createMarkerFromSearchResult = (searchResult: SearchResult) => {
+export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker => {
     return {
-        markerId: searchResult.id,
+        mapboxId: searchResult.id,
         latitude: searchResult.center[1],
         longitude: searchResult.center[0],
         icon: extractIconFromSearchResult(searchResult),
