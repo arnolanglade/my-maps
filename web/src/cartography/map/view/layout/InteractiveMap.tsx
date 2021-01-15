@@ -174,23 +174,32 @@ const MapMarker: React.FC<{
     toggleMarkerDrawer: (marker: Marker) => void,
 }> = ({marker, color, toggleMarkerDrawer}) => {
     const classes = useStyles();
-    const iconSise = 24;
+    const iconSise = 16;
 
     return (
         <MapboxMarker
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
-            offsetLeft={-iconSise/2}
-            offsetTop={-iconSise}
+            offsetLeft={-iconSise / 2}
+            offsetTop={-iconSise / 2}
         >
-            <MarkerIcon
-                icon={marker.icon}
-                color={color}
-                size={iconSise}
-                className={classes.marker}
-                onClick={() => toggleMarkerDrawer(marker)}
-            />
+            <div style={{
+                background: color,
+                width: iconSise,
+                height: iconSise,
+                borderRadius: '50%',
+                padding: '4px',
+                border: "2px solid #FFF"
+            }}>
+                <MarkerIcon
+                    icon={marker.icon}
+                    color="#FFFFFF"
+                    size={iconSise}
+                    className={classes.marker}
+                    onClick={() => toggleMarkerDrawer(marker)}
+                />
+            </div>
         </MapboxMarker>
     );
 };
