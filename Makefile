@@ -8,7 +8,7 @@ up-dev: ~/.cache/yarn
 	docker-compose up -d
 
 .PHONY: app-dev
-app-dev: up-dev dependencies db db-schema fixtures
+app-dev: up-dev dependencies db db-migration fixtures
 
 .PHONY: down-dev
 down-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
@@ -25,7 +25,7 @@ up-prod:
 	COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
 
 .PHONY: app-prod
-app-prod: prod-images up-prod db-schema
+app-prod: prod-images up-prod db-migration
 
 .PHONY: down-prod
 down-prod:
@@ -33,7 +33,7 @@ down-prod:
 
 .PHONY: deploy
 deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
-deploy: prod-images up-prod db-backup db-schema
+deploy: prod-images up-prod db-backup db-migration
 	docker system prune -f
 
 ### END TO END
@@ -88,9 +88,8 @@ db: api/vendor
 	docker-compose run --rm fpm bin/console doctrine:database:drop --force --no-interaction
 	docker-compose run --rm fpm bin/console doctrine:database:create --no-interaction
 
-.PHONY: db-schema
-db-schema: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-db-schema: api/vendor
+.PHONY: db-migration
+db-migration:
 	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: db-backup
