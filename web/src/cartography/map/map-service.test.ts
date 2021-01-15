@@ -108,7 +108,7 @@ describe('map service', () => {
                 category: 'cat1,bar'
             }
         })).toEqual({
-            markerId: 'id',
+            mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
             icon: 'bar',
