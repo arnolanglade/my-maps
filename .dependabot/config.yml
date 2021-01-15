@@ -1,0 +1,25 @@
+version: 1
+update_configs:
+    # Keeps composer.json and (lockfiles) up to date as soon as new dependencies versions is published
+    - package_manager: 'php:composer'
+      directory: '/api'
+      # Security updates are always created as soon as possible
+      update_schedule: 'monthly'
+      # Check dependecies on branch master
+      target_branch: main
+      # Labels defined on PRs created by dependabot 
+      default_labels:
+        - 'api'
+        - 'dependabot'
+
+      # Keeps package.json and (lockfiles) up to date as soon as new dependencies versions is published
+    - package_manager: 'javascript'
+      directory: '/web'
+      # Security updates are always created as soon as possible
+      update_schedule: 'monthly'
+      # Check dependecies on branch master 
+      target_branch: main
+      # Labels defined on PRs created by dependabot 
+      default_labels:
+        - 'web'
+        - 'dependabot'
