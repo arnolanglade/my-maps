@@ -87,11 +87,11 @@ const MarkerTitle: React.FC<{
 
 const MarkerDetail: React.FC<{
     marker: Marker,
-    readOnly: boolean
+    displayMarkerAction: boolean
     deleteMarkerFromMap: (marker: Marker) => void,
     updateMarker: () => void,
     closeDrawer: () => void,
-}> = ({marker, readOnly, deleteMarkerFromMap, updateMarker, closeDrawer}) => {
+}> = ({marker, displayMarkerAction, deleteMarkerFromMap, updateMarker, closeDrawer}) => {
     const classes = useStyles();
 
     return (
@@ -101,7 +101,7 @@ const MarkerDetail: React.FC<{
             </MarkerTitle>
             <Divider />
             {
-                !readOnly &&
+                displayMarkerAction &&
                 <>
                     <div className={classes.markerAction} data-testid="marker-action">
                         <IconButton
@@ -255,18 +255,14 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    readOnly: boolean,
+    editionMode: boolean,
+    switchEditionMode: (editionMode: boolean) => void,
     addMarkerToMap: (marker: Marker) => void,
     editMarker: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
     closeDrawer: () => void,
-}> = ({marker, readOnly, addMarkerToMap, editMarker, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, editionMode, switchEditionMode, addMarkerToMap, editMarker, deleteMarkerFromMap, closeDrawer}) => {
     const classes = useStyles();
-    const [displayMarkerDetail, setDisplayEditForm] = React.useState<boolean>(false);
-
-    useEffect(() => {
-        setDisplayEditForm(marker?.addedToMap || readOnly);
-    }, [marker, readOnly]);
 
     if (!marker) {
         return null;
@@ -284,12 +280,12 @@ const MarkerDrawer: React.FC<{
             onClose={closeDrawer}
         >
             {
-                displayMarkerDetail ?
+                !editionMode ?
                     <MarkerDetail
                         marker={marker}
-                        readOnly={readOnly}
+                        displayMarkerAction={marker?.addedToMap||false}
                         deleteMarkerFromMap={deleteMarkerFromMap}
-                        updateMarker={() => setDisplayEditForm(false)}
+                        updateMarker={() => switchEditionMode(true)}
                         closeDrawer={closeDrawer}
                     />
                     :
