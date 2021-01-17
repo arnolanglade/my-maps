@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
@@ -49,16 +49,23 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: WebMercatorViewportOptions,
+    editedMarkerId?: string,
     onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
     openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
+}> = ({markers, searchResult, mapViewport, editedMarkerId, onViewportChange, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
+    const [markersToDisplay, setMarkersToDisplay] = useState<Marker[]>();
+
+    useEffect(() => {
+        if (!markers) return;
+        setMarkersToDisplay(markers);
+    }, [markers]);
 
     const handleViewportChange = useCallback(
         (newMapViewport) => onViewportChange(newMapViewport),
@@ -130,15 +137,32 @@ const InteractiveMap: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
+                        draggable={false}
                         color={searchResult.color}
                         toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
                     />
                 }
 
                 {
-                    markers?.map((marker) => {
+                    markersToDisplay?.map((marker: Marker) => {
                         return (
                             <MapMarker
+                                draggable={editedMarkerId && editedMarkerId == marker.markerId||false}
+                                onDragEnd={(event: {lngLat: number[]}) => {
+                                    const newMarkers = markersToDisplay?.map((marker: Marker) => {
+                                        if (editedMarkerId && editedMarkerId == marker.markerId) {
+                                            marker.latitude = event.lngLat[1];
+                                            marker.longitude = event.lngLat[0];
+                                            console.error(event)
+                                            console.error(marker)
+                                        }
+
+                                        return marker;
+                                    });
+
+                                    console.error(newMarkers)
+                                    setMarkersToDisplay(newMarkers);
+                                }}
                                 key={marker.markerId}
                                 color={marker.color}
                                 marker={marker}
@@ -171,14 +195,18 @@ const InteractiveMap: React.FC<{
 const MapMarker: React.FC<{
     marker: Marker,
     color: string,
+    draggable: boolean
     toggleMarkerDrawer: (marker: Marker) => void,
-}> = ({marker, color, toggleMarkerDrawer}) => {
+    onDragEnd?: (event: {lngLat: number[]}) => void
+}> = ({marker, color, draggable, onDragEnd, toggleMarkerDrawer}) => {
     const classes = useStyles();
     const iconSise = 16;
 
     return (
         <MapboxMarker
             key={marker.markerId}
+            draggable={draggable}
+            onDragEnd={onDragEnd}
             longitude={marker.longitude}
             latitude={marker.latitude}
             offsetLeft={-iconSise / 2}

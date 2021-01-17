@@ -184,6 +184,7 @@ const MapEdition: React.FC = () => {
                         markers={mapToDisplay?.markers}
                         searchResult={searchResult}
                         onViewportChange={setMapViewport}
+                        editedMarkerId={isEditionMode ? markerToDisplay?.markerId : undefined}
                         mapViewport={mapViewport}
                         openMarkerDrawer={(marker: Marker) => {
                             openMarkerDrawer(marker);
