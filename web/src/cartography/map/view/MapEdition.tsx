@@ -105,8 +105,8 @@ const MapEdition: React.FC = () => {
             displayMap(newMap);
             openMarkerDrawer(
                 newMap.markers
-                    .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
-                    .shift()
+                    .slice(-1)
+                    .pop()
             );
             toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
         } catch (e) {
