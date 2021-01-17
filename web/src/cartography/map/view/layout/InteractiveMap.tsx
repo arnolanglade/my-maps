@@ -46,6 +46,41 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+const MapMarker: React.FC<{
+    marker: Marker,
+    onClick: (marker: Marker) => void,
+}> = ({marker, onClick}) => {
+    const classes = useStyles();
+    const iconSise = 16;
+
+    return (
+        <MapboxMarker
+            key={marker.markerId}
+            longitude={marker.longitude}
+            latitude={marker.latitude}
+            offsetLeft={-iconSise / 2}
+            offsetTop={-iconSise / 2}
+        >
+            <div style={{
+                background: marker.color,
+                width: iconSise,
+                height: iconSise,
+                borderRadius: '50%',
+                padding: '4px',
+                border: "2px solid #FFF"
+            }}>
+                <MarkerIcon
+                    icon={marker.icon}
+                    color="#FFFFFF"
+                    size={iconSise}
+                    className={classes.marker}
+                    onClick={() => onClick(marker)}
+                />
+            </div>
+        </MapboxMarker>
+    );
+};
+
 const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
@@ -131,7 +166,6 @@ const InteractiveMap: React.FC<{
                     searchResult &&
                     <MapMarker
                         marker={searchResult}
-                        color={searchResult.color}
                         onClick={() => map.selectMarker(searchResult)}
                     />
                 }
@@ -141,7 +175,6 @@ const InteractiveMap: React.FC<{
                         return (
                             <MapMarker
                                 key={marker.markerId}
-                                color={marker.color}
                                 marker={marker}
                                 onClick={() => map.selectMarker(marker)}
                             />
@@ -166,42 +199,6 @@ const InteractiveMap: React.FC<{
                 </div>
             </ReactMapGL>
         </>
-    );
-};
-
-const MapMarker: React.FC<{
-    marker: Marker,
-    color: string,
-    onClick: (marker: Marker) => void,
-}> = ({marker, color, onClick}) => {
-    const classes = useStyles();
-    const iconSise = 16;
-
-    return (
-        <MapboxMarker
-            key={marker.markerId}
-            longitude={marker.longitude}
-            latitude={marker.latitude}
-            offsetLeft={-iconSise / 2}
-            offsetTop={-iconSise / 2}
-        >
-            <div style={{
-                background: color,
-                width: iconSise,
-                height: iconSise,
-                borderRadius: '50%',
-                padding: '4px',
-                border: "2px solid #FFF"
-            }}>
-                <MarkerIcon
-                    icon={marker.icon}
-                    color="#FFFFFF"
-                    size={iconSise}
-                    className={classes.marker}
-                    onClick={() => onClick(marker)}
-                />
-            </div>
-        </MapboxMarker>
     );
 };
 
