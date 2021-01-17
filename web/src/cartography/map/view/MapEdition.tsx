@@ -108,8 +108,10 @@ const MapEdition: React.FC = () => {
 
 
     useEffect(() => {
-        setMarkerEditionMode(!markerToDisplay?.addedToMap && Boolean(mapId));
-    }, [markerToDisplay, mapId]);
+        if (!isMarkerEditionModeEnabled) {
+            setMarkerEditionMode(markerToDisplay && !markerToDisplay?.addedToMap && Boolean(mapId)||false);
+        }
+    }, [isMarkerEditionModeEnabled, markerToDisplay, mapId]);
 
     const addMarker = async (marker: Marker) => {
         if (!mapToDisplay) return;
@@ -170,7 +172,7 @@ const MapEdition: React.FC = () => {
             return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
         },
         dragMarkerToNewLocation: (latitude: number, longitude: number) => {
-            if (!mapToDisplay) return;
+            if (!mapToDisplay || !markerToDisplay) return;
 
             displayMap({
                 ...mapToDisplay,
@@ -183,6 +185,14 @@ const MapEdition: React.FC = () => {
 
                         return marker;
                     })
+                }
+            });
+
+            openMarkerDrawer({
+                ...markerToDisplay,
+                ...{
+                    latitude: latitude,
+                    longitude: longitude,
                 }
             });
         }
