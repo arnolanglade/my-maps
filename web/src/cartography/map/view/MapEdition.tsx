@@ -40,6 +40,16 @@ export const Context = React.createContext<{renameMap: (mapIdToRename: string, n
     renameMap: (mapIdToRename: string, name: string) => {},
 });
 
+export const MapContext = React.createContext<{
+    selectedMarker?: Marker,
+    selectMarker: (marker: Marker) => void
+    unselectMarker: () => void
+}>({
+    selectedMarker: undefined,
+    selectMarker: (marker: Marker) => {},
+    unselectMarker: () => {},
+});
+
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
@@ -136,7 +146,18 @@ const MapEdition: React.FC = () => {
         }
     }
 
+    const mapContext = {
+        selectedMarker: markerToDisplay,
+        selectMarker: (marker: Marker) => {
+            openMarkerDrawer(marker);
+        },
+        unselectMarker:() => {
+            openMarkerDrawer(undefined);
+        }
+    }
+
     return (
+        <MapContext.Provider value={mapContext}>
         <Context.Provider value={{renameMap: renameMap}}>
             <div>
                 <MapAppBar
@@ -170,7 +191,6 @@ const MapEdition: React.FC = () => {
                         addMarkerToMap={addMarker}
                         editMarker={editMarker}
                         deleteMarkerFromMap={deleteMarker}
-                        closeDrawer={() => openMarkerDrawer(undefined)}
                     />
 
                     <InteractiveMap
@@ -207,6 +227,7 @@ const MapEdition: React.FC = () => {
                 />
             </div>
         </Context.Provider>
+        </MapContext.Provider>
     );
 }
 

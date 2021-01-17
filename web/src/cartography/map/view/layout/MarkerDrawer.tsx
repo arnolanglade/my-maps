@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {useContext, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, iconSet} from "../../map-service";
 import {useIntl} from "react-intl";
@@ -10,6 +10,7 @@ import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import EditIcon from '@material-ui/icons/Edit';
 import Chip from "@material-ui/core/Chip";
 import MarkerIcon from "./MarkerIcon";
+import {MapContext} from "../MapEdition";
 
 const drawerWidth = 500;
 
@@ -64,9 +65,9 @@ const useStyles = makeStyles((theme) => ({
 
 const MarkerTitle: React.FC<{
     icon: string,
-    closeDrawer: () => void,
-}> = ({icon, children, closeDrawer}) => {
+}> = ({icon, children}) => {
     const classes = useStyles();
+    const map = useContext(MapContext);
 
     return (
         <div className={classes.markerName}>
@@ -78,7 +79,9 @@ const MarkerTitle: React.FC<{
                     {children}
                 </Grid>
             </Grid>
-            <IconButton onClick={closeDrawer}>
+            <IconButton onClick={() => {
+                map.unselectMarker()
+            }}>
                 <ChevronLeftIcon/>
             </IconButton>
         </div>
@@ -90,13 +93,12 @@ const MarkerDetail: React.FC<{
     readOnly: boolean
     deleteMarkerFromMap: (marker: Marker) => void,
     updateMarker: () => void,
-    closeDrawer: () => void,
-}> = ({marker, readOnly, deleteMarkerFromMap, updateMarker, closeDrawer}) => {
+}> = ({marker, readOnly, deleteMarkerFromMap, updateMarker, }) => {
     const classes = useStyles();
 
     return (
         <>
-            <MarkerTitle icon={marker.icon} closeDrawer={closeDrawer}>
+            <MarkerTitle icon={marker.icon}>
                 {marker.name}
             </MarkerTitle>
             <Divider />
@@ -151,8 +153,7 @@ const MarkerEditionForm: React.FC<{
     marker: Marker,
     addMarkerToMap: (marker: Marker) => void,
     editMarker: (marker: Marker) => void,
-    closeDrawer: () => void,
-}> = ({marker, addMarkerToMap, editMarker, closeDrawer}) => {
+}> = ({marker, addMarkerToMap, editMarker}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [markerName, setMarkerName] = React.useState<string>('');
@@ -165,7 +166,7 @@ const MarkerEditionForm: React.FC<{
 
     return (
         <>
-            <MarkerTitle icon={marker.icon} closeDrawer={closeDrawer}>
+            <MarkerTitle icon={marker.icon}>
                 <TextField
                     value={markerName}
                     aria-label="marker-name"
@@ -259,8 +260,7 @@ const MarkerDrawer: React.FC<{
     addMarkerToMap: (marker: Marker) => void,
     editMarker: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
-    closeDrawer: () => void,
-}> = ({marker, readOnly, addMarkerToMap, editMarker, deleteMarkerFromMap, closeDrawer}) => {
+}> = ({marker, readOnly, addMarkerToMap, editMarker, deleteMarkerFromMap}) => {
     const classes = useStyles();
     const [displayMarkerDetail, setDisplayEditForm] = React.useState<boolean>(false);
 
@@ -281,7 +281,6 @@ const MarkerDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
-            onClose={closeDrawer}
         >
             {
                 displayMarkerDetail ?
@@ -290,14 +289,12 @@ const MarkerDrawer: React.FC<{
                         readOnly={readOnly}
                         deleteMarkerFromMap={deleteMarkerFromMap}
                         updateMarker={() => setDisplayEditForm(false)}
-                        closeDrawer={closeDrawer}
                     />
                     :
                     <MarkerEditionForm
                         marker={marker}
                         addMarkerToMap={addMarkerToMap}
                         editMarker={editMarker}
-                        closeDrawer={closeDrawer}
                     />
             }
         </Drawer>
