@@ -203,7 +203,6 @@ const MapEdition: React.FC = () => {
                             displaySearchResultOnMap(undefined);
                         }}
                         searchResultSelected={(marker: Marker) => {
-                            openMapListDrawer(false);
                             openMarkerDrawer(marker);
                             displaySearchResultOnMap(marker);
                         }}
