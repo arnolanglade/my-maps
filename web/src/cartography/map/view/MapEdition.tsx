@@ -198,9 +198,6 @@ const MapEdition: React.FC = () => {
                         searchResult={searchResult}
                         onViewportChange={setMapViewport}
                         mapViewport={mapViewport}
-                        openMarkerDrawer={(marker: Marker) => {
-                            openMarkerDrawer(marker);
-                        }}
                         clearSearchResult={() => {
                             openMarkerDrawer(undefined);
                             displaySearchResultOnMap(undefined);

@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useContext, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
@@ -12,6 +12,7 @@ import Geocoder from "react-map-gl-geocoder";
 import {Marker, SearchResult} from "../../map-service";
 import {extractIconFromSearchResult, createMarkerFromSearchResult} from "../../map-service";
 import MarkerIcon from "./MarkerIcon";
+import {MapContext} from "../MapEdition";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -52,13 +53,13 @@ const InteractiveMap: React.FC<{
     onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
-    openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
+}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
+    const map = useContext(MapContext);
 
     const handleViewportChange = useCallback(
         (newMapViewport) => onViewportChange(newMapViewport),
@@ -131,7 +132,7 @@ const InteractiveMap: React.FC<{
                     <MapMarker
                         marker={searchResult}
                         color={searchResult.color}
-                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
+                        onClick={() => map.selectMarker(searchResult)}
                     />
                 }
 
@@ -142,7 +143,7 @@ const InteractiveMap: React.FC<{
                                 key={marker.markerId}
                                 color={marker.color}
                                 marker={marker}
-                                toggleMarkerDrawer={() => openMarkerDrawer  (marker)}
+                                onClick={() => map.selectMarker(marker)}
                             />
                         );
                     })
@@ -171,8 +172,8 @@ const InteractiveMap: React.FC<{
 const MapMarker: React.FC<{
     marker: Marker,
     color: string,
-    toggleMarkerDrawer: (marker: Marker) => void,
-}> = ({marker, color, toggleMarkerDrawer}) => {
+    onClick: (marker: Marker) => void,
+}> = ({marker, color, onClick}) => {
     const classes = useStyles();
     const iconSise = 16;
 
@@ -197,7 +198,7 @@ const MapMarker: React.FC<{
                     color="#FFFFFF"
                     size={iconSise}
                     className={classes.marker}
-                    onClick={() => toggleMarkerDrawer(marker)}
+                    onClick={() => onClick(marker)}
                 />
             </div>
         </MapboxMarker>
