@@ -63,6 +63,7 @@ const MapEdition: React.FC = () => {
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
+    const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
     const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
         latitude: 46.2276,
         longitude: 2.2137,
@@ -100,6 +101,11 @@ const MapEdition: React.FC = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [mapToDisplay, refreshMapViewportFrom]);
+
+
+    useEffect(() => {
+        setMarkerEditionMode(!markerToDisplay?.addedToMap && Boolean(mapId));
+    }, [markerToDisplay, mapId]);
 
     const addMarker = async (marker: Marker) => {
         if (!mapToDisplay) return;
@@ -187,7 +193,8 @@ const MapEdition: React.FC = () => {
 
                     <MarkerDrawer
                         marker={markerToDisplay}
-                        readOnly={!Boolean(mapId)}
+                        isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
+                        onSwitchToMarkerEditionButtonClick={setMarkerEditionMode}
                         addMarkerToMap={addMarker}
                         editMarker={editMarker}
                         deleteMarkerFromMap={deleteMarker}

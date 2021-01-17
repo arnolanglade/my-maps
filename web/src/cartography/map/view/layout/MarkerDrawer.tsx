@@ -90,10 +90,10 @@ const MarkerTitle: React.FC<{
 
 const MarkerDetail: React.FC<{
     marker: Marker,
-    readOnly: boolean
+    displayMarkerAction: boolean
     deleteMarkerFromMap: (marker: Marker) => void,
-    updateMarker: () => void,
-}> = ({marker, readOnly, deleteMarkerFromMap, updateMarker, }) => {
+    onSwitchToMarkerEditionButtonClick: () => void,
+}> = ({marker, displayMarkerAction, deleteMarkerFromMap, onSwitchToMarkerEditionButtonClick, }) => {
     const classes = useStyles();
 
     return (
@@ -103,7 +103,7 @@ const MarkerDetail: React.FC<{
             </MarkerTitle>
             <Divider />
             {
-                !readOnly &&
+                displayMarkerAction &&
                 <>
                     <div className={classes.markerAction} data-testid="marker-action">
                         <IconButton
@@ -115,7 +115,7 @@ const MarkerDetail: React.FC<{
                             </Avatar>
                         </IconButton>
                         <IconButton
-                            onClick={updateMarker}
+                            onClick={onSwitchToMarkerEditionButtonClick}
                             data-testid="update-action"
                         >
                             <Avatar>
@@ -256,17 +256,13 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    readOnly: boolean,
+    isMarkerEditionModeEnabled: boolean,
+    onSwitchToMarkerEditionButtonClick: (editionMode: boolean) => void,
     addMarkerToMap: (marker: Marker) => void,
     editMarker: (marker: Marker) => void,
     deleteMarkerFromMap: (marker: Marker) => void,
-}> = ({marker, readOnly, addMarkerToMap, editMarker, deleteMarkerFromMap}) => {
+}> = ({marker, isMarkerEditionModeEnabled, onSwitchToMarkerEditionButtonClick, addMarkerToMap, editMarker, deleteMarkerFromMap}) => {
     const classes = useStyles();
-    const [displayMarkerDetail, setDisplayEditForm] = React.useState<boolean>(false);
-
-    useEffect(() => {
-        setDisplayEditForm(marker?.addedToMap || readOnly);
-    }, [marker, readOnly]);
 
     if (!marker) {
         return null;
@@ -283,12 +279,12 @@ const MarkerDrawer: React.FC<{
             }}
         >
             {
-                displayMarkerDetail ?
+                !isMarkerEditionModeEnabled ?
                     <MarkerDetail
                         marker={marker}
-                        readOnly={readOnly}
+                        displayMarkerAction={marker?.addedToMap||false}
                         deleteMarkerFromMap={deleteMarkerFromMap}
-                        updateMarker={() => setDisplayEditForm(false)}
+                        onSwitchToMarkerEditionButtonClick={() => onSwitchToMarkerEditionButtonClick(true)}
                     />
                     :
                     <MarkerEditionForm
