@@ -42,12 +42,16 @@ export const Context = React.createContext<{renameMap: (mapIdToRename: string, n
 
 export const MapContext = React.createContext<{
     selectedMarker?: Marker,
-    selectMarker: (marker: Marker) => void
-    unselectMarker: () => void
+    openMarkerDrawer: (marker: Marker) => void,
+    closeMarkerDrawer: () => void,
+    isDraggableMarker: (marker: Marker) => boolean,
+    dragMarkerToNewLocation: (latitude: number, longitude: number) => void,
 }>({
     selectedMarker: undefined,
-    selectMarker: (marker: Marker) => {},
-    unselectMarker: () => {},
+    openMarkerDrawer: (marker: Marker) => {},
+    closeMarkerDrawer: () => {},
+    isDraggableMarker: (marker: Marker): boolean => false,
+    dragMarkerToNewLocation: (latitude: number, longitude: number) => {},
 });
 
 const MapEdition: React.FC = () => {
@@ -154,11 +158,33 @@ const MapEdition: React.FC = () => {
 
     const mapContext = {
         selectedMarker: markerToDisplay,
-        selectMarker: (marker: Marker) => {
+        openMarkerDrawer: (marker: Marker) => {
             openMarkerDrawer(marker);
         },
-        unselectMarker:() => {
+        closeMarkerDrawer:() => {
             openMarkerDrawer(undefined);
+            setMarkerEditionMode(false);
+            // todo: reset the marker position
+        },
+        isDraggableMarker: (marker: Marker): boolean => {
+            return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
+        },
+        dragMarkerToNewLocation: (latitude: number, longitude: number) => {
+            if (!mapToDisplay) return;
+
+            displayMap({
+                ...mapToDisplay,
+                ...{
+                    markers: mapToDisplay.markers.map((marker: Marker) => {
+                        if (markerToDisplay?.markerId === marker.markerId) {
+                            marker.latitude = latitude;
+                            marker.longitude = longitude;
+                        }
+
+                        return marker;
+                    })
+                }
+            });
         }
     }
 

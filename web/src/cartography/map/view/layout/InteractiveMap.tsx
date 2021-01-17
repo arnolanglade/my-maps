@@ -3,6 +3,7 @@ import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import ReactMapGL, {
+    DragEvent,
     GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
@@ -47,10 +48,11 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapMarker: React.FC<{
-    marker: Marker,
-    onClick: (marker: Marker) => void,
-}> = ({marker, onClick}) => {
+    marker: Marker
+}> = ({marker}) => {
     const classes = useStyles();
+    const map = useContext(MapContext);
+
     const iconSise = 16;
 
     return (
@@ -58,6 +60,8 @@ const MapMarker: React.FC<{
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
+            draggable={map.isDraggableMarker(marker)}
+            onDragEnd={(event: DragEvent) => map.dragMarkerToNewLocation(event.lngLat[1], event.lngLat[0])}
             offsetLeft={-iconSise / 2}
             offsetTop={-iconSise / 2}
         >
@@ -74,7 +78,7 @@ const MapMarker: React.FC<{
                     color="#FFFFFF"
                     size={iconSise}
                     className={classes.marker}
-                    onClick={() => onClick(marker)}
+                    onClick={() => map.openMarkerDrawer(marker)}
                 />
             </div>
         </MapboxMarker>
@@ -94,7 +98,6 @@ const InteractiveMap: React.FC<{
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
-    const map = useContext(MapContext);
 
     const handleViewportChange = useCallback(
         (newMapViewport) => onViewportChange(newMapViewport),
@@ -164,10 +167,7 @@ const InteractiveMap: React.FC<{
 
                 {
                     searchResult &&
-                    <MapMarker
-                        marker={searchResult}
-                        onClick={() => map.selectMarker(searchResult)}
-                    />
+                    <MapMarker marker={searchResult} />
                 }
 
                 {
@@ -176,7 +176,6 @@ const InteractiveMap: React.FC<{
                             <MapMarker
                                 key={marker.markerId}
                                 marker={marker}
-                                onClick={() => map.selectMarker(marker)}
                             />
                         );
                     })

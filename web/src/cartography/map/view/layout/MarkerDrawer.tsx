@@ -80,7 +80,7 @@ const MarkerTitle: React.FC<{
                 </Grid>
             </Grid>
             <IconButton onClick={() => {
-                map.unselectMarker()
+                map.closeMarkerDrawer()
             }}>
                 <ChevronLeftIcon/>
             </IconButton>
