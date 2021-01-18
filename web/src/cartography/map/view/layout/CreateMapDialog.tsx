@@ -31,7 +31,10 @@ const CreateMapDialog: React.FC<{
         <Dialog
             open={isCreateMapDialogOpen}
             fullWidth={true}
-            onClose={closeDialog}
+            onClose={() => {
+                closeDialog();
+                setFormErrors({});
+            }}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
