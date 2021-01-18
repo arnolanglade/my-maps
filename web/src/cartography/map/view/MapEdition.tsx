@@ -43,13 +43,11 @@ export const Context = React.createContext<{renameMap: (mapIdToRename: string, n
 export const MapContext = React.createContext<{
     selectedMarker?: Marker,
     openMarkerDrawer: (marker: Marker) => void,
-    closeMarkerDrawer: () => void,
     isDraggableMarker: (marker: Marker) => boolean,
     dragMarkerToNewLocation: (latitude: number, longitude: number) => void,
 }>({
     selectedMarker: undefined,
     openMarkerDrawer: (marker: Marker) => {},
-    closeMarkerDrawer: () => {},
     isDraggableMarker: (marker: Marker): boolean => false,
     dragMarkerToNewLocation: (latitude: number, longitude: number) => {},
 });
@@ -60,7 +58,7 @@ const MapEdition: React.FC = () => {
     const {mapId} = useParams<{ mapId: string }>()
     const [mapToDisplay, displayMap] = useState<Map>();
     const [mapToRename, setMapToRename] = useState<Map>();
-    const [markerToDisplay, openMarkerDrawer] = useState<Marker>();
+    const [markerToDisplay, setMarkerToDisplay] = useState<Marker>();
     const [searchResult, displaySearchResultOnMap] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, openCreateMapDialog] = useState<boolean>(false);
@@ -119,7 +117,7 @@ const MapEdition: React.FC = () => {
             const newMap = await addMarkerToMap(mapToDisplay, marker);
             displaySearchResultOnMap(undefined);
             displayMap(newMap);
-            openMarkerDrawer(
+            setMarkerToDisplay(
                 newMap.markers
                     .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
                     .shift()
@@ -135,11 +133,12 @@ const MapEdition: React.FC = () => {
         try {
             const newMap = await editMarkerOnMap(mapToDisplay, marker);
             displayMap(newMap);
-            openMarkerDrawer(
+            setMarkerToDisplay(
                 newMap.markers
                     .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
                     .shift()
             );
+            setMarkerEditionMode(false);
             toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -150,7 +149,7 @@ const MapEdition: React.FC = () => {
         if (!mapToDisplay) return;
         try {
             const newMap = await deleteMarkerFromMap(mapToDisplay, marker);
-            openMarkerDrawer(undefined);
+            closeMarkerDrawer();
             displayMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
         } catch (e) {
@@ -158,15 +157,16 @@ const MapEdition: React.FC = () => {
         }
     }
 
+    const closeMarkerDrawer = () => {
+        setMarkerToDisplay(undefined);
+        setMarkerEditionMode(false);
+        // todo: reset the marker position
+    }
+
     const mapContext = {
         selectedMarker: markerToDisplay,
         openMarkerDrawer: (marker: Marker) => {
-            openMarkerDrawer(marker);
-        },
-        closeMarkerDrawer:() => {
-            openMarkerDrawer(undefined);
-            setMarkerEditionMode(false);
-            // todo: reset the marker position
+            setMarkerToDisplay(marker);
         },
         isDraggableMarker: (marker: Marker): boolean => {
             return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
@@ -188,7 +188,7 @@ const MapEdition: React.FC = () => {
                 }
             });
 
-            openMarkerDrawer({
+            setMarkerToDisplay({
                 ...markerToDisplay,
                 ...{
                     latitude: latitude,
@@ -206,7 +206,7 @@ const MapEdition: React.FC = () => {
                     title={mapToDisplay?.name}
                     openMapListDrawer={() => {
                         openMapListDrawer(!isMapListDrawerOpen);
-                        openMarkerDrawer(undefined);
+                        closeMarkerDrawer();
                     }}
                     openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
                 />
@@ -242,11 +242,11 @@ const MapEdition: React.FC = () => {
                         onViewportChange={setMapViewport}
                         mapViewport={mapViewport}
                         clearSearchResult={() => {
-                            openMarkerDrawer(undefined);
+                            closeMarkerDrawer();
                             displaySearchResultOnMap(undefined);
                         }}
                         searchResultSelected={(marker: Marker) => {
-                            openMarkerDrawer(marker);
+                            setMarkerToDisplay(marker);
                             displaySearchResultOnMap(marker);
                         }}
                     />
