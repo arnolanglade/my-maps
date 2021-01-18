@@ -36,6 +36,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+// TODO: should be removed
 export const Context = React.createContext<{renameMap: (mapIdToRename: string, name: string) => void }>({
     renameMap: (mapIdToRename: string, name: string) => {},
 });
@@ -103,7 +104,7 @@ const MapEdition: React.FC = () => {
         if (!mapToDisplay) return;
         try {
             const newMap = await addMarkerToMap(mapToDisplay, marker);
-            setSearchResult(undefined);
+            hideSearchResult();
             setMapToDisplay(newMap);
             setMarkerToDisplay(
                 newMap.markers
@@ -158,7 +159,6 @@ const MapEdition: React.FC = () => {
     const closeMarkerDrawer = (): void => {
         setMarkerToDisplay(undefined);
         setMarkerEditionMode(false);
-        // todo: reset the marker position
     }
 
     const openMarkerDrawer = (marker: Marker): void => {
