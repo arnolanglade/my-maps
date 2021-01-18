@@ -8,6 +8,7 @@ import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
 import EditIcon from '@material-ui/icons/Edit';
 import Chip from "@material-ui/core/Chip";
+import CheckIcon from '@material-ui/icons/Check';
 import MarkerIcon from "./MarkerIcon";
 
 const drawerWidth = 500;
@@ -37,7 +38,7 @@ const useStyles = makeStyles((theme) => ({
         },
     },
     markerAction: {
-        textAlign: 'left',
+        textAlign: 'center',
     },
     markerName: {
         display: 'flex',
@@ -179,7 +180,7 @@ const MarkerEditionForm: React.FC<{
                             data-testid="update-action"
                         >
                             <Avatar>
-                                <EditIcon/>
+                                <CheckIcon/>
                             </Avatar>
                         </IconButton>
                         :

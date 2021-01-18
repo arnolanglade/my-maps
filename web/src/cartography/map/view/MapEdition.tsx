@@ -192,6 +192,7 @@ const MapEdition: React.FC = () => {
     const openMarkerDrawer = (marker: Marker): void => {
         setSelectedMarker(marker);
         setMapListDrawerState(false);
+        setMarkerEditionMode(false);
     }
 
     const dragMarkerToNewLocationOnSelectedMap = (latitude: number, longitude: number) => {
