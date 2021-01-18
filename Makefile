@@ -34,7 +34,7 @@ down-prod:
 
 .PHONY: deploy
 deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
-deploy: prod-images up-prod db-backup db-migration
+deploy: prod-images up-prod db-migration
 	docker system prune -f
 
 ### END TO END

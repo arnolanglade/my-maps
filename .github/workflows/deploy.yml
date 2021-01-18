@@ -13,6 +13,15 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
+            - name: Database backup
+              run: make db-backup
+
+            - name: Upload database backup
+              uses: actions/upload-artifact@v2
+              with:
+                  name: pg-backup
+                  path: dump.sql
+
             - name: Deploy app
               run: |
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
@@ -24,8 +33,3 @@ jobs:
                   chmod 644 ~/.ssh/known_hosts
                   USER_ID=1001 GROUP_ID=116 make deploy
 
-            - name: Database backup
-              uses: actions/upload-artifact@v2
-              with:
-                  name: pg-backup
-                  path: dump.sql
