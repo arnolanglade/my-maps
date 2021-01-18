@@ -111,8 +111,10 @@ const MapEdition: React.FC = () => {
         if (!mapToRename || !mapToDisplay) return;
         try {
             await renameMap(mapToRename.mapId, name);
-            mapToDisplay.name = name;
-            setMapToDisplay(mapToDisplay);
+            if (mapToRename.mapId === mapToDisplay.mapId) {
+                mapToDisplay.name = name;
+                setMapToDisplay(mapToDisplay);
+            }
             setMapToRename(undefined);
             toggleRefreshMapList(!refreshMapList);
             toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
