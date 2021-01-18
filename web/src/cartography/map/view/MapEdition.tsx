@@ -14,8 +14,8 @@ import {
     renameMap,
     createNewMap,
 } from '../map-service';
-import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../cartographer";
+import MapAppBar from "./layout/MapAppBar";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import RenameMapDialog from "./layout/RenameMapDialog";
