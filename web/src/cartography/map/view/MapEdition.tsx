@@ -40,12 +40,6 @@ export const Context = React.createContext<{renameMap: (mapIdToRename: string, n
     renameMap: (mapIdToRename: string, name: string) => {},
 });
 
-export const MapContext = React.createContext<{
-    isDraggableMarker: (marker: Marker) => boolean,
-}>({
-    isDraggableMarker: (marker: Marker): boolean => false,
-});
-
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
@@ -187,15 +181,11 @@ const MapEdition: React.FC = () => {
         });
     }
 
-    const mapContext = {
-        isDraggableMarker: (marker: Marker): boolean => {
-            return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
-        },
-
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
     }
 
     return (
-        <MapContext.Provider value={mapContext}>
         <Context.Provider value={{renameMap: renameMap}}>
             <div>
                 <MapAppBar
@@ -247,6 +237,7 @@ const MapEdition: React.FC = () => {
                         }}
                         onMarkerClick={openMarkerDrawer}
                         onMarkerDraggedToNewLocation={dragMarkerToNewLocation}
+                        isDraggableMarker={isDraggableMarker}
                     />
                 </div>
 
@@ -264,7 +255,6 @@ const MapEdition: React.FC = () => {
                 />
             </div>
         </Context.Provider>
-        </MapContext.Provider>
     );
 }
 

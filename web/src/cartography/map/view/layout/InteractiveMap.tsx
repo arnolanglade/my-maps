@@ -1,4 +1,4 @@
-import React, {useCallback, useContext, useRef, useState} from "react";
+import React, {useCallback, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
@@ -13,7 +13,6 @@ import Geocoder from "react-map-gl-geocoder";
 import {Marker, SearchResult} from "../../map-service";
 import {extractIconFromSearchResult, createMarkerFromSearchResult} from "../../map-service";
 import MarkerIcon from "./MarkerIcon";
-import {MapContext} from "../MapEdition";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -49,11 +48,11 @@ const useStyles = makeStyles((theme) => ({
 
 const MapMarker: React.FC<{
     marker: Marker,
+    draggable?: boolean,
     onClick: (marker: Marker) => void,
     onDraggedToNewLocation?: (latitude: number, longitude: number) => void
-}> = ({marker, onClick, onDraggedToNewLocation}) => {
+}> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
     const classes = useStyles();
-    const map = useContext(MapContext);
 
     const iconSise = 16;
 
@@ -62,7 +61,7 @@ const MapMarker: React.FC<{
             key={marker.markerId}
             longitude={marker.longitude}
             latitude={marker.latitude}
-            draggable={map.isDraggableMarker(marker)}
+            draggable={draggable}
             onDragEnd={(event: DragEvent) => {
                 if (onDraggedToNewLocation) {
                     onDraggedToNewLocation(event.lngLat[1], event.lngLat[0])
@@ -95,12 +94,13 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: WebMercatorViewportOptions,
+    isDraggableMarker: (marker: Marker) => boolean,
     onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
     onMarkerClick: (marker: Marker) => void,
     onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
-}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, onMarkerClick, onMarkerDraggedToNewLocation}) => {
+}> = ({markers, searchResult, mapViewport, isDraggableMarker, onViewportChange, clearSearchResult, searchResultSelected, onMarkerClick, onMarkerDraggedToNewLocation}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -185,6 +185,7 @@ const InteractiveMap: React.FC<{
                                 key={marker.markerId}
                                 marker={marker}
                                 onClick={onMarkerClick}
+                                draggable={isDraggableMarker(marker)}
                                 onDraggedToNewLocation={onMarkerDraggedToNewLocation}
                             />
                         );
