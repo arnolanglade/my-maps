@@ -44,10 +44,10 @@ const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
-    const [mapToDisplay, displayMap] = useState<Map>();
+    const [mapToDisplay, setMapToDisplay] = useState<Map>();
     const [mapToRename, setMapToRename] = useState<Map>();
     const [markerToDisplay, setMarkerToDisplay] = useState<Marker>();
-    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
+    const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
     const [isCreateMapDialogOpen, openCreateMapDialog] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
@@ -63,7 +63,7 @@ const MapEdition: React.FC = () => {
     const renameMap = (mapIdToRename: string, name: string) => {
         if (mapId === mapIdToRename && mapToDisplay) {
             mapToDisplay.name = name;
-            displayMap(mapToDisplay);
+            setMapToDisplay(mapToDisplay);
         }
     }
 
@@ -72,7 +72,7 @@ const MapEdition: React.FC = () => {
 
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
-            displayMap(map);
+            setMapToDisplay(map);
         }
 
         getAndSetMap();
@@ -103,8 +103,8 @@ const MapEdition: React.FC = () => {
         if (!mapToDisplay) return;
         try {
             const newMap = await addMarkerToMap(mapToDisplay, marker);
-            displaySearchResultOnMap(undefined);
-            displayMap(newMap);
+            setSearchResult(undefined);
+            setMapToDisplay(newMap);
             setMarkerToDisplay(
                 newMap.markers
                     .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
@@ -120,7 +120,7 @@ const MapEdition: React.FC = () => {
         if (!mapToDisplay) return;
         try {
             const newMap = await editMarkerOnMap(mapToDisplay, marker);
-            displayMap(newMap);
+            setMapToDisplay(newMap);
             setMarkerToDisplay(
                 newMap.markers
                     .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
@@ -138,7 +138,7 @@ const MapEdition: React.FC = () => {
         try {
             const newMap = await deleteMarkerFromMap(mapToDisplay, marker);
             closeMarkerDrawer();
-            displayMap(newMap);
+            setMapToDisplay(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -158,7 +158,7 @@ const MapEdition: React.FC = () => {
     const dragMarkerToNewLocation = (latitude: number, longitude: number) => {
         if (!mapToDisplay || !markerToDisplay) return;
 
-        displayMap({
+        setMapToDisplay({
             ...mapToDisplay,
             ...{
                 markers: mapToDisplay.markers.map((marker: Marker) => {
@@ -225,19 +225,19 @@ const MapEdition: React.FC = () => {
                     <InteractiveMap
                         markers={mapToDisplay?.markers}
                         searchResult={searchResult}
-                        onViewportChange={setMapViewport}
                         mapViewport={mapViewport}
+                        isDraggableMarker={isDraggableMarker}
+                        onViewportChange={setMapViewport}
                         clearSearchResult={() => {
                             closeMarkerDrawer();
-                            displaySearchResultOnMap(undefined);
+                            setSearchResult(undefined);
                         }}
                         searchResultSelected={(marker: Marker) => {
                             setMarkerToDisplay(marker);
-                            displaySearchResultOnMap(marker);
+                            setSearchResult(marker);
                         }}
                         onMarkerClick={openMarkerDrawer}
                         onMarkerDraggedToNewLocation={dragMarkerToNewLocation}
-                        isDraggableMarker={isDraggableMarker}
                     />
                 </div>
 
