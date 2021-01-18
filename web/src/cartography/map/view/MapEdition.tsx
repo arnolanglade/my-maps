@@ -145,6 +145,16 @@ const MapEdition: React.FC = () => {
         }
     }
 
+    const hideSearchResult = (): void => {
+        setSearchResult(undefined);
+        setMarkerToDisplay(undefined);
+    }
+
+    const displaySearchResult = (marker: Marker): void => {
+        setSearchResult(marker);
+        setMarkerToDisplay(marker);
+    }
+
     const closeMarkerDrawer = (): void => {
         setMarkerToDisplay(undefined);
         setMarkerEditionMode(false);
@@ -228,13 +238,9 @@ const MapEdition: React.FC = () => {
                         mapViewport={mapViewport}
                         isDraggableMarker={isDraggableMarker}
                         onViewportChange={setMapViewport}
-                        clearSearchResult={() => {
-                            closeMarkerDrawer();
-                            setSearchResult(undefined);
-                        }}
+                        clearSearchResult={hideSearchResult}
                         searchResultSelected={(marker: Marker) => {
-                            setMarkerToDisplay(marker);
-                            setSearchResult(marker);
+                            displaySearchResult(marker);
                         }}
                         onMarkerClick={openMarkerDrawer}
                         onMarkerDraggedToNewLocation={dragMarkerToNewLocation}
