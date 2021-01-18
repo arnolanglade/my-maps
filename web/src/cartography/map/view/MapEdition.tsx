@@ -246,9 +246,7 @@ const MapEdition: React.FC = () => {
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
                     clearSearchResult={hideSearchResult}
-                    searchResultSelected={(marker: Marker) => {
-                        displaySearchResult(marker);
-                    }}
+                    searchResultSelected={(marker: Marker) => displaySearchResult(marker)}
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocation}
                 />
@@ -256,14 +254,14 @@ const MapEdition: React.FC = () => {
 
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
-                closeDialog={() => openCreateMapDialog(false)}
                 onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
+                closeDialog={() => openCreateMapDialog(false)}
             />
 
             <RenameMapDialog
                 map={mapToRename}
-                closeDialog={() => setMapToRename(undefined)}
                 onRenamingFormSubmit={renameSelectedMap}
+                closeDialog={() => setMapToRename(undefined)}
             />
         </div>
     );
