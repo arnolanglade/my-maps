@@ -11,7 +11,8 @@ import {
     getMap,
     Map,
     Marker,
-    renameMap
+    renameMap,
+    createNewMap,
 } from '../map-service';
 import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../cartographer";
@@ -88,6 +89,23 @@ const MapEdition: React.FC = () => {
             setMarkerEditionMode(markerToDisplay && !markerToDisplay?.addedToMap && Boolean(mapId)||false);
         }
     }, [isMarkerEditionModeEnabled, markerToDisplay, mapId]);
+
+    const createMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
+        if (!mapToDisplay) return;
+        try {
+            await createNewMap(name);
+            openCreateMapDialog(false);
+            toggleRefreshMapList(!refreshMapList);
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
+        } catch (e) {
+            const response = e.response;
+            if (400 === response.status) {
+                return response.data.errors;
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
+        }
+    }
 
     const renameSelectedMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
         if (!mapToRename || !mapToDisplay) return;
@@ -254,7 +272,7 @@ const MapEdition: React.FC = () => {
 
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
-                onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
+                onCreationFormSubmit={createMap}
                 closeDialog={() => openCreateMapDialog(false)}
             />
 

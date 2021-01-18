@@ -26,7 +26,7 @@ const RenameMapDialog: React.FC<{
     }, [map]);
 
     const submitForm = async () => {
-        const formErrors = await onRenamingFormSubmit(name)
+        const formErrors = await onRenamingFormSubmit(name);
         if (formErrors) {
             setFormErrors(formErrors);
         } else {
