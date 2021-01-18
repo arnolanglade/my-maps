@@ -41,13 +41,9 @@ export const Context = React.createContext<{renameMap: (mapIdToRename: string, n
 });
 
 export const MapContext = React.createContext<{
-    selectedMarker?: Marker,
-    openMarkerDrawer: (marker: Marker) => void,
     isDraggableMarker: (marker: Marker) => boolean,
     dragMarkerToNewLocation: (latitude: number, longitude: number) => void,
 }>({
-    selectedMarker: undefined,
-    openMarkerDrawer: (marker: Marker) => {},
     isDraggableMarker: (marker: Marker): boolean => false,
     dragMarkerToNewLocation: (latitude: number, longitude: number) => {},
 });
@@ -157,17 +153,17 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const closeMarkerDrawer = () => {
+    const closeMarkerDrawer = (): void => {
         setMarkerToDisplay(undefined);
         setMarkerEditionMode(false);
         // todo: reset the marker position
     }
 
+    const openMarkerDrawer = (marker: Marker): void => {
+        setMarkerToDisplay(marker);
+    }
+
     const mapContext = {
-        selectedMarker: markerToDisplay,
-        openMarkerDrawer: (marker: Marker) => {
-            setMarkerToDisplay(marker);
-        },
         isDraggableMarker: (marker: Marker): boolean => {
             return markerToDisplay?.markerId === marker.markerId && isMarkerEditionModeEnabled;
         },
@@ -249,6 +245,7 @@ const MapEdition: React.FC = () => {
                             setMarkerToDisplay(marker);
                             displaySearchResultOnMap(marker);
                         }}
+                        onMarkerClick={openMarkerDrawer}
                     />
                 </div>
 

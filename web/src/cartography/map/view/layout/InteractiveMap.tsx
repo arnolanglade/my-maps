@@ -48,8 +48,9 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapMarker: React.FC<{
-    marker: Marker
-}> = ({marker}) => {
+    marker: Marker,
+    onClick: (marker: Marker) => void,
+}> = ({marker, onClick}) => {
     const classes = useStyles();
     const map = useContext(MapContext);
 
@@ -78,7 +79,7 @@ const MapMarker: React.FC<{
                     color="#FFFFFF"
                     size={iconSise}
                     className={classes.marker}
-                    onClick={() => map.openMarkerDrawer(marker)}
+                    onClick={() => onClick(marker)}
                 />
             </div>
         </MapboxMarker>
@@ -92,7 +93,8 @@ const InteractiveMap: React.FC<{
     onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
-}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected}) => {
+    onMarkerClick: (marker: Marker) => void,
+}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, onMarkerClick}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -167,7 +169,7 @@ const InteractiveMap: React.FC<{
 
                 {
                     searchResult &&
-                    <MapMarker marker={searchResult} />
+                    <MapMarker marker={searchResult} onClick={onMarkerClick}/>
                 }
 
                 {
@@ -176,6 +178,7 @@ const InteractiveMap: React.FC<{
                             <MapMarker
                                 key={marker.markerId}
                                 marker={marker}
+                                onClick={onMarkerClick}
                             />
                         );
                     })
