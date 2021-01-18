@@ -90,6 +90,11 @@ Feature: Map edition
     When Pepito tries to edit an unknown marker
     Then Pepito gets the error "The marker does not exist"
 
+  Scenario: Pepito cannot edit a marker with an invalid location
+    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+    When Pepito tries to edit a marker with an invalid location
+    Then Pepito gets the error "The marker location is invalid"
+
 #Rule: Cartographer can edit markers on *his* maps
 
   Scenario: A cartographer edits a marker on his map

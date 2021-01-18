@@ -1,7 +1,6 @@
-import React, {ChangeEvent, useContext, useEffect, useState} from "react";
+import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {toast} from "react-toastify";
-import {renameMap, Map} from "../../map-service";
+import {Map} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -10,18 +9,15 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
-import {Context} from '../MapEdition';
 
 const RenameMapDialog: React.FC<{
     map?: Map,
-    isRenameMapDialogOpen: boolean,
     closeDialog: () => void,
-    onSuccessMapRenaming: () => void,
-}> = ({map, isRenameMapDialogOpen, closeDialog, onSuccessMapRenaming}) => {
+    onRenamingFormSubmit: (newName: string) => Promise<{ [key:string]:string }|undefined>,
+}> = ({map, closeDialog, onRenamingFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
-    const context = useContext(Context);
 
     useEffect(() => {
         if (map) {
@@ -30,30 +26,22 @@ const RenameMapDialog: React.FC<{
     }, [map]);
 
     const submitForm = async () => {
-        try {
-            if (!map) return;
-            map.name = name;
-            await renameMap(map.mapId, name);
-            context.renameMap(map.mapId, name);
-            closeDialog();
-            onSuccessMapRenaming();
+        const formErrors = await onRenamingFormSubmit(name);
+        if (formErrors) {
+            setFormErrors(formErrors);
+        } else {
             setName('');
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
-        } catch (e) {
-            const response = e.response;
-            if (400 === response.status) {
-                setFormErrors(response.data.errors);
-            } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
-            }
         }
     };
 
     return (
         <Dialog
-            open={isRenameMapDialogOpen}
+            open={Boolean(map)}
             fullWidth={true}
-            onClose={closeDialog}
+            onClose={() => {
+                closeDialog();
+                setFormErrors({});
+            }}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.renameMap'})}</DialogTitle>

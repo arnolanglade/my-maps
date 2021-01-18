@@ -127,10 +127,13 @@ final class Map
     public function editMarker(
         string $markerId,
         string $name,
+        float $latiude,
+        float $longitude,
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
         $name = new Name($name);
+        $localization = new Location($latiude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
 
         $marker = \current(
@@ -144,7 +147,7 @@ final class Map
             throw new \InvalidArgumentException('The marker does not exist.');
         }
 
-        $marker->edit($name, $categories);
+        $marker->edit($name, $localization, $categories);
 
         $this->recordEvent(new MarkerEditedOnMap(
             $this->mapId,

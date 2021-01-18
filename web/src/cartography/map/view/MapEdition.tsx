@@ -10,10 +10,12 @@ import {
     deleteMarkerFromMap,
     getMap,
     Map,
-    Marker
+    Marker,
+    renameMap,
+    createNewMap,
 } from '../map-service';
-import MapAppBar from "./layout/MapAppBar";
 import {ProfilePopover} from "../../cartographer";
+import MapAppBar from "./layout/MapAppBar";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
 import RenameMapDialog from "./layout/RenameMapDialog";
@@ -36,42 +38,32 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-export const Context = React.createContext<{renameMap: (mapIdToRename: string, name: string) => void }>({
-    renameMap: (mapIdToRename: string, name: string) => {},
-});
-
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
-    const [mapToDisplay, displayMap] = useState<Map>();
+    const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToRename, setMapToRename] = useState<Map>();
-    const [markerToDisplay, openMarkerDrawer] = useState<Marker>();
-    const [searchResult, displaySearchResultOnMap] = useState<Marker>();
-    const [isMapListDrawerOpen, openMapListDrawer] = useState<boolean>(false);
-    const [isCreateMapDialogOpen, openCreateMapDialog] = useState<boolean>(false);
+    const [selectedMarker, setSelectedMarker] = useState<Marker>();
+    const [searchResult, setSearchResult] = useState<Marker>();
+    const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
+    const [isCreateMapDialogOpen, setCreateMapDialogState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
+    const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
     const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5,
     });
 
-    const renameMap = (mapIdToRename: string, name: string) => {
-        if (mapId === mapIdToRename && mapToDisplay) {
-            mapToDisplay.name = name;
-            displayMap(mapToDisplay);
-        }
-    }
-
     useEffect(() => {
         if (!mapId) return;
 
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
-            displayMap(map);
+            setSelectedMap(map);
         }
 
         getAndSetMap();
@@ -86,127 +78,213 @@ const MapEdition: React.FC = () => {
 
     useEffect(() => {
         if (!isMapViewportInitialized) {
-            refreshMapViewportFrom(mapToDisplay);
+            refreshMapViewportFrom(selectedMap);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [mapToDisplay, refreshMapViewportFrom]);
+    }, [selectedMap, refreshMapViewportFrom]);
 
-    const addMarker = async (marker: Marker) => {
-        if (!mapToDisplay) return;
+
+    useEffect(() => {
+        if (!isMarkerEditionModeEnabled) {
+            setMarkerEditionMode(selectedMarker && !selectedMarker?.addedToMap && Boolean(mapId)||false);
+        }
+    }, [isMarkerEditionModeEnabled, selectedMarker, mapId]);
+
+    const createMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
         try {
-            const newMap = await addMarkerToMap(mapToDisplay, marker);
-            displaySearchResultOnMap(undefined);
-            displayMap(newMap);
-            openMarkerDrawer(
+            await createNewMap(name);
+            setCreateMapDialogState(false);
+            toggleRefreshMapList(!refreshMapList);
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
+        } catch (e) {
+            const response = e.response;
+            if (400 === response.status) {
+                return response.data.errors;
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
+        }
+    }
+
+    const renameSelectedMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
+        if (!mapToRename) return;
+        try {
+            await renameMap(mapToRename.mapId, name);
+            if (mapToRename.mapId === selectedMap?.mapId) {
+                selectedMap.name = name;
+                setSelectedMap(selectedMap);
+            }
+            setMapToRename(undefined);
+            toggleRefreshMapList(!refreshMapList);
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
+        } catch (e) {
+            const response = e.response;
+            if (400 === response.status) {
+                return response.data.errors;
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
+        }
+    }
+
+    const addMarkerOnSelectedMap = async (marker: Marker) => {
+        if (!selectedMap) return;
+        try {
+            const newMap = await addMarkerToMap(selectedMap, marker);
+            hideSearchResultFromMap();
+            setSelectedMap(newMap);
+            setSelectedMarker(
                 newMap.markers
-                    .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
-                    .shift()
+                    .slice(-1)
+                    .pop()
             );
+            setMarkerEditionMode(false);
             toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
         }
     }
 
-    const editMarker = async (marker: Marker) => {
-        if (!mapToDisplay) return;
+    const editMarkerOnSelectedMap = async (marker: Marker) => {
+        if (!selectedMap) return;
         try {
-            const newMap = await editMarkerOnMap(mapToDisplay, marker);
-            displayMap(newMap);
-            openMarkerDrawer(
+            const newMap = await editMarkerOnMap(selectedMap, marker);
+            setSelectedMap(newMap);
+            setSelectedMarker(
                 newMap.markers
-                    .filter((marker: Marker) => marker.markerId === markerToDisplay?.markerId)
+                    .filter((marker: Marker) => marker.markerId === selectedMarker?.markerId)
                     .shift()
             );
+            setMarkerEditionMode(false);
             toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
         }
     }
 
-    const deleteMarker = async (marker: Marker) => {
-        if (!mapToDisplay) return;
+    const deleteMarkerFromSelectedMap = async (marker: Marker) => {
+        if (!selectedMap) return;
         try {
-            const newMap = await deleteMarkerFromMap(mapToDisplay, marker);
-            openMarkerDrawer(undefined);
-            displayMap(newMap);
+            const newMap = await deleteMarkerFromMap(selectedMap, marker);
+            closeMarkerDrawer();
+            setSelectedMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
         }
     }
 
+    const hideSearchResultFromMap = (): void => {
+        setSearchResult(undefined);
+        setSelectedMarker(undefined);
+    }
+
+    const displaySearchResultOnMap = (marker: Marker): void => {
+        setSearchResult(marker);
+        setSelectedMarker(marker);
+    }
+
+    const closeMarkerDrawer = (): void => {
+        setSelectedMarker(undefined);
+        setMarkerEditionMode(false);
+    }
+
+    const openMarkerDrawer = (marker: Marker): void => {
+        setSelectedMarker(marker);
+        setMapListDrawerState(false);
+    }
+
+    const dragMarkerToNewLocationOnSelectedMap = (latitude: number, longitude: number) => {
+        if (!selectedMap || !selectedMarker) return;
+
+        setSelectedMap({
+            ...selectedMap,
+            ...{
+                markers: selectedMap.markers.map((marker: Marker) => {
+                    if (selectedMarker?.markerId === marker.markerId) {
+                        marker.latitude = latitude;
+                        marker.longitude = longitude;
+                    }
+
+                    return marker;
+                })
+            }
+        });
+
+        setSelectedMarker({
+            ...selectedMarker,
+            ...{
+                latitude: latitude,
+                longitude: longitude,
+            }
+        });
+    }
+
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return selectedMarker?.markerId === marker.markerId && isMarkerEditionModeEnabled;
+    }
+
     return (
-        <Context.Provider value={{renameMap: renameMap}}>
-            <div>
-                <MapAppBar
-                    title={mapToDisplay?.name}
-                    openMapListDrawer={() => {
-                        openMapListDrawer(!isMapListDrawerOpen);
-                        openMarkerDrawer(undefined);
-                    }}
-                    openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
+        <div>
+            <MapAppBar
+                title={selectedMap?.name}
+                openMapListDrawer={() => {
+                    setMapListDrawerState(!isMapListDrawerOpen);
+                    closeMarkerDrawer();
+                }}
+                openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
+            />
+
+            <ProfilePopover
+                isProfilePopoverOpen={Boolean(profilePopoverAnchor)}
+                closeProfilePopover={() => setProfilePopoverAnchor(undefined)}
+                profilePopoverAnchor={profilePopoverAnchor}
+            />
+
+            <div className={classes.mapContainer}>
+                <MapListDrawer
+                    isDrawerOpen={isMapListDrawerOpen}
+                    refreshMapList={refreshMapList}
+                    openCreateMapDialog={() => setCreateMapDialogState(true)}
+                    openRenameMapDialog={(map: Map) => setMapToRename(map)}
+                    selectMap={() => setMapViewportInitialized(false)}
+                    closeDrawer={() => setMapListDrawerState(false)}
                 />
 
-                <ProfilePopover
-                    isProfilePopoverOpen={Boolean(profilePopoverAnchor)}
-                    closeProfilePopover={() => setProfilePopoverAnchor(undefined)}
-                    profilePopoverAnchor={profilePopoverAnchor}
+                <MarkerDrawer
+                    marker={selectedMarker}
+                    isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
+                    onSwitchToMarkerEditionButtonClick={setMarkerEditionMode}
+                    addMarkerToMap={addMarkerOnSelectedMap}
+                    editMarker={editMarkerOnSelectedMap}
+                    deleteMarkerFromMap={deleteMarkerFromSelectedMap}
                 />
 
-                <div className={classes.mapContainer}>
-                    <MapListDrawer
-                        isDrawerOpen={isMapListDrawerOpen}
-                        refreshMapList={refreshMapList}
-                        openCreateMapDialog={() => openCreateMapDialog(true)}
-                        openRenameMapDialog={(map: Map) => setMapToRename(map)}
-                        selectMap={() => setMapViewportInitialized(false)}
-                        closeDrawer={() => openMapListDrawer(false)}
-                    />
-
-                    <MarkerDrawer
-                        marker={markerToDisplay}
-                        readOnly={!Boolean(mapId)}
-                        addMarkerToMap={addMarker}
-                        editMarker={editMarker}
-                        deleteMarkerFromMap={deleteMarker}
-                        closeDrawer={() => openMarkerDrawer(undefined)}
-                    />
-
-                    <InteractiveMap
-                        markers={mapToDisplay?.markers}
-                        searchResult={searchResult}
-                        onViewportChange={setMapViewport}
-                        mapViewport={mapViewport}
-                        openMarkerDrawer={(marker: Marker) => {
-                            openMarkerDrawer(marker);
-                        }}
-                        clearSearchResult={() => {
-                            openMarkerDrawer(undefined);
-                            displaySearchResultOnMap(undefined);
-                        }}
-                        searchResultSelected={(marker: Marker) => {
-                            openMapListDrawer(false);
-                            openMarkerDrawer(marker);
-                            displaySearchResultOnMap(marker);
-                        }}
-                    />
-                </div>
-
-                <CreateMapDialog
-                    isCreateMapDialogOpen={isCreateMapDialogOpen}
-                    closeDialog={() => openCreateMapDialog(false)}
-                    onSuccessMapCreation={() => toggleRefreshMapList(!refreshMapList)}
-                />
-
-                <RenameMapDialog
-                    map={mapToRename}
-                    isRenameMapDialogOpen={Boolean(mapToRename)}
-                    closeDialog={() => setMapToRename(undefined)}
-                    onSuccessMapRenaming={() => toggleRefreshMapList(!refreshMapList)}
+                <InteractiveMap
+                    markers={selectedMap?.markers}
+                    searchResult={searchResult}
+                    mapViewport={mapViewport}
+                    isDraggableMarker={isDraggableMarker}
+                    onViewportChange={setMapViewport}
+                    clearSearchResult={hideSearchResultFromMap}
+                    searchResultSelected={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onMarkerClick={openMarkerDrawer}
+                    onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                 />
             </div>
-        </Context.Provider>
+
+            <CreateMapDialog
+                isCreateMapDialogOpen={isCreateMapDialogOpen}
+                onCreationFormSubmit={createMap}
+                closeDialog={() => setCreateMapDialogState(false)}
+            />
+
+            <RenameMapDialog
+                map={mapToRename}
+                onRenamingFormSubmit={renameSelectedMap}
+                closeDialog={() => setMapToRename(undefined)}
+            />
+        </div>
     );
 }
 

@@ -3,6 +3,7 @@ import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import ReactMapGL, {
+    DragEvent,
     GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
@@ -45,15 +46,61 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+const MapMarker: React.FC<{
+    marker: Marker,
+    draggable?: boolean,
+    onClick: (marker: Marker) => void,
+    onDraggedToNewLocation?: (latitude: number, longitude: number) => void
+}> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
+    const classes = useStyles();
+
+    const iconSise = 16;
+
+    return (
+        <MapboxMarker
+            key={marker.markerId}
+            longitude={marker.longitude}
+            latitude={marker.latitude}
+            draggable={draggable}
+            onDragEnd={(event: DragEvent) => {
+                if (onDraggedToNewLocation) {
+                    onDraggedToNewLocation(event.lngLat[1], event.lngLat[0])
+                }
+            }}
+            offsetLeft={-iconSise / 2}
+            offsetTop={-iconSise / 2}
+        >
+            <div style={{
+                background: marker.color,
+                width: iconSise,
+                height: iconSise,
+                borderRadius: '50%',
+                padding: '4px',
+                border: "2px solid #FFF"
+            }}>
+                <MarkerIcon
+                    icon={marker.icon}
+                    color="#FFFFFF"
+                    size={iconSise}
+                    className={classes.marker}
+                    onClick={() => onClick(marker)}
+                />
+            </div>
+        </MapboxMarker>
+    );
+};
+
 const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: WebMercatorViewportOptions,
+    isDraggableMarker: (marker: Marker) => boolean,
     onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
-    openMarkerDrawer: (marker: Marker) => void,
-}> = ({markers, searchResult, mapViewport, onViewportChange, clearSearchResult, searchResultSelected, openMarkerDrawer}) => {
+    onMarkerClick: (marker: Marker) => void,
+    onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
+}> = ({markers, searchResult, mapViewport, isDraggableMarker, onViewportChange, clearSearchResult, searchResultSelected, onMarkerClick, onMarkerDraggedToNewLocation}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
@@ -128,11 +175,7 @@ const InteractiveMap: React.FC<{
 
                 {
                     searchResult &&
-                    <MapMarker
-                        marker={searchResult}
-                        color={searchResult.color}
-                        toggleMarkerDrawer={() => searchResult && openMarkerDrawer(searchResult)}
-                    />
+                    <MapMarker marker={searchResult} onClick={onMarkerClick}/>
                 }
 
                 {
@@ -140,9 +183,10 @@ const InteractiveMap: React.FC<{
                         return (
                             <MapMarker
                                 key={marker.markerId}
-                                color={marker.color}
                                 marker={marker}
-                                toggleMarkerDrawer={() => openMarkerDrawer  (marker)}
+                                onClick={onMarkerClick}
+                                draggable={isDraggableMarker(marker)}
+                                onDraggedToNewLocation={onMarkerDraggedToNewLocation}
                             />
                         );
                     })
@@ -165,42 +209,6 @@ const InteractiveMap: React.FC<{
                 </div>
             </ReactMapGL>
         </>
-    );
-};
-
-const MapMarker: React.FC<{
-    marker: Marker,
-    color: string,
-    toggleMarkerDrawer: (marker: Marker) => void,
-}> = ({marker, color, toggleMarkerDrawer}) => {
-    const classes = useStyles();
-    const iconSise = 16;
-
-    return (
-        <MapboxMarker
-            key={marker.markerId}
-            longitude={marker.longitude}
-            latitude={marker.latitude}
-            offsetLeft={-iconSise / 2}
-            offsetTop={-iconSise / 2}
-        >
-            <div style={{
-                background: color,
-                width: iconSise,
-                height: iconSise,
-                borderRadius: '50%',
-                padding: '4px',
-                border: "2px solid #FFF"
-            }}>
-                <MarkerIcon
-                    icon={marker.icon}
-                    color="#FFFFFF"
-                    size={iconSise}
-                    className={classes.marker}
-                    onClick={() => toggleMarkerDrawer(marker)}
-                />
-            </div>
-        </MapboxMarker>
     );
 };
 

@@ -1,7 +1,5 @@
 import React, {ChangeEvent, useState} from "react";
 import {useIntl} from "react-intl";
-import {toast} from "react-toastify";
-import {createNewMap} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -14,26 +12,18 @@ import {
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
     closeDialog: () => void,
-    onSuccessMapCreation: () => void,
-}> = ({isCreateMapDialogOpen, closeDialog, onSuccessMapCreation}) => {
+    onCreationFormSubmit: (name: string) => Promise<{ [key:string]:string }|undefined>,
+}> = ({isCreateMapDialogOpen, closeDialog, onCreationFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
-    const createMap = async () => {
-        try {
-            await createNewMap(name);
-            closeDialog();
-            onSuccessMapCreation();
+    const submitForm = async () => {
+        const formErrors = await onCreationFormSubmit(name);
+        if (formErrors) {
+            setFormErrors(formErrors);
+        } else {
             setName('');
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
-        } catch (e) {
-            const response = e.response;
-            if (400 === response.status) {
-                setFormErrors(response.data.errors);
-            } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
-            }
         }
     };
 
@@ -41,7 +31,10 @@ const CreateMapDialog: React.FC<{
         <Dialog
             open={isCreateMapDialogOpen}
             fullWidth={true}
-            onClose={closeDialog}
+            onClose={() => {
+                closeDialog();
+                setFormErrors({});
+            }}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
@@ -62,7 +55,7 @@ const CreateMapDialog: React.FC<{
                 <Button onClick={closeDialog} color="primary">
                     {formatMessage({id: 'cancel'})}
                 </Button>
-                <Button onClick={createMap} color="primary">
+                <Button onClick={submitForm} color="primary">
                     {formatMessage({id: 'create'})}
                 </Button>
             </DialogActions>
