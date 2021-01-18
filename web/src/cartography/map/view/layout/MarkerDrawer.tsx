@@ -1,6 +1,6 @@
 import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker, iconSet} from "../../map-service";
+import {Marker, iconSet, extractIconFromCategories} from "../../map-service";
 import {useIntl} from "react-intl";
 import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -86,7 +86,7 @@ const MarkerDetail: React.FC<{
     displayMarkerAction: boolean
     deleteMarkerFromMap: (marker: Marker) => void,
     onSwitchToMarkerEditionButtonClick: () => void,
-}> = ({marker, displayMarkerAction, deleteMarkerFromMap, onSwitchToMarkerEditionButtonClick, }) => {
+}> = ({marker, displayMarkerAction, deleteMarkerFromMap, onSwitchToMarkerEditionButtonClick}) => {
     const classes = useStyles();
 
     return (
@@ -159,7 +159,7 @@ const MarkerEditionForm: React.FC<{
 
     return (
         <>
-            <MarkerTitle icon={marker.icon}>
+            <MarkerTitle icon={extractIconFromCategories(markerCategories||[])}>
                 <TextField
                     value={markerName}
                     aria-label="marker-name"

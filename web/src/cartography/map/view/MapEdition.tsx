@@ -86,7 +86,7 @@ const MapEdition: React.FC = () => {
 
     useEffect(() => {
         if (!isMarkerEditionModeEnabled) {
-            setMarkerEditionMode(selectedMarker && !selectedMarker?.addedToMap && Boolean(mapId)||false);
+            setMarkerEditionMode((selectedMarker && !selectedMarker?.addedToMap && Boolean(mapId))||false);
         }
     }, [isMarkerEditionModeEnabled, selectedMarker, mapId]);
 
