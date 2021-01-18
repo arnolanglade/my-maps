@@ -1,4 +1,4 @@
-import React, {useContext, useEffect} from "react";
+import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, iconSet} from "../../map-service";
 import {useIntl} from "react-intl";
@@ -6,11 +6,9 @@ import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from "@material-ui/icons/Add";
 import DeleteIcon from '@material-ui/icons/Delete';
-import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
 import EditIcon from '@material-ui/icons/Edit';
 import Chip from "@material-ui/core/Chip";
 import MarkerIcon from "./MarkerIcon";
-import {MapContext} from "../MapEdition";
 
 const drawerWidth = 500;
 
@@ -67,7 +65,6 @@ const MarkerTitle: React.FC<{
     icon: string,
 }> = ({icon, children}) => {
     const classes = useStyles();
-    const map = useContext(MapContext);
 
     return (
         <div className={classes.markerName}>
@@ -79,11 +76,6 @@ const MarkerTitle: React.FC<{
                     {children}
                 </Grid>
             </Grid>
-            <IconButton onClick={() => {
-                map.closeMarkerDrawer()
-            }}>
-                <ChevronLeftIcon/>
-            </IconButton>
         </div>
     );
 };
