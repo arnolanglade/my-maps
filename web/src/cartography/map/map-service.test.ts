@@ -3,6 +3,7 @@ import {
     extractCategoriesFromSearchResult,
     createMarkerFromSearchResult,
     refreshMapViewportFromMap,
+    extractIconFromCategories,
 } from "./map-service";
 
 describe('map service', () => {
@@ -58,7 +59,12 @@ describe('map service', () => {
         })).toEqual(['beer', 'cat1', 'cat2', 'cat3']);
     });
 
-    test('it extract marker icon from search result', async () => {
+    test('it extract marker icon from a list of categories', async () => {
+        expect(extractIconFromCategories(['cat1','cat2','bar','museum'])).toEqual('bar');
+        expect(extractIconFromCategories(['cat1','cat2'])).toEqual('marker');
+    });
+
+    test('it extract marker icon from search result icon', async () => {
         expect(extractIconFromSearchResult({
             center: [23.4321, 34.5423],
             id: 'id',
@@ -72,7 +78,7 @@ describe('map service', () => {
         })).toEqual('bar');
     });
 
-    test('it extract marker icon from categories', async () => {
+    test('it extract marker icon from search result categories', async () => {
         expect(extractIconFromSearchResult({
             center: [23.4321, 34.5423],
             id: 'id',

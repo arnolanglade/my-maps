@@ -285,7 +285,12 @@ export const extractCategoriesFromSearchResult = (searchResult: SearchResult): s
 
 export const extractIconFromSearchResult = (searchResult: SearchResult): string => {
     return extractCategoriesFromSearchResult(searchResult)
-        .filter((category) => iconSet.includes(category))
+        .filter((category: string) => iconSet.includes(category))
+        .shift() || 'marker';
+}
+
+export const extractIconFromCategories = (categories: string[]): string => {
+    return categories.filter((category: string) => iconSet.includes(category))
         .shift() || 'marker';
 }
 
