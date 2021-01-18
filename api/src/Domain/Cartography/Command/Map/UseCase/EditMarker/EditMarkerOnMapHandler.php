@@ -23,6 +23,8 @@ final class EditMarkerOnMapHandler
         $map->editMarker(
             $command->markerId(),
             $command->name(),
+            $command->latitude(),
+            $command->longitude(),
             $command->categories()
         );
 

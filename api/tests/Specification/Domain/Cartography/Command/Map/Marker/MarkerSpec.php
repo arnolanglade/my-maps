@@ -64,6 +64,7 @@ class MarkerSpec extends ObjectBehavior
     {
         $this->edit(
             new Name('Bubar'),
+            new Location(25.536562543, 21.64365356),
             MarkerCategories::fromCodes('beer')
         )->shouldBeLike(null);
 
@@ -71,7 +72,7 @@ class MarkerSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
-                new Location(23.252353245, 43.5432563457),
+                new Location(25.536562543, 21.64365356),
                 new Name('Bubar'),
                 new Address('marker address'),
                 MarkerCategories::fromCodes('beer')

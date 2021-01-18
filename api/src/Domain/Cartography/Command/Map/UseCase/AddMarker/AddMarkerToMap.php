@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @Assert\GroupSequence({"AddMarkerToMap", "Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMap()
- * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
+ * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
  */
 final class AddMarkerToMap implements Command
 {

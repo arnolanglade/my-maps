@@ -12,4 +12,4 @@ map.onlyMapOwnerCanEditMap: "Vous n'êtes pas autorisé à éditer la carte '%ma
 map.unknownMap: "La carte n'existe pas"
 map.markerLocationShouldBeValid: "La localisation du marker n'est pas valide"
 map.markerIsAlreadyAddedToMap: "Le marker est déjà ajouté à la carte"
-map.markerShouldBeAddedToMap: "The marker n'existe pas"
+map.markerShouldBeAddedToMap: "Le marker n'existe pas"

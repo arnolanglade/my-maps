@@ -561,6 +561,8 @@ class MapEditionContext implements Context
                 $this->createdMaps[$mapName],
                 $this->addedMarker[$markerName],
                 'Bubar pub',
+                23.42424325,
+                34.235235235,
                 ['beer'],
                 $username
             )
@@ -580,7 +582,7 @@ class MapEditionContext implements Context
             new Marker(
                 new MarkerId($this->addedMarker[$markerName]),
                 new MapboxId('poi.123456876'),
-                new Location(34.42523532, 54.45234523),
+                new Location(23.42424325, 34.235235235),
                 new Name('Bubar pub'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('beer')
@@ -625,6 +627,8 @@ class MapEditionContext implements Context
                 '',
                 'poi.1234568764352345235',
                 'Bubar pub',
+                23.42424325,
+                34.235235235,
                 ['beer'],
                 $username
             )
@@ -641,6 +645,8 @@ class MapEditionContext implements Context
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'address.432141234',
                 'Bubar pub',
+                23.42424325,
+                34.235235235,
                 ['beer'],
                 $username
             )
@@ -657,6 +663,26 @@ class MapEditionContext implements Context
                 $this->createdMaps[$mapName],
                 $this->addedMarker[$markerName],
                 $markerName,
+                23.42424325,
+                34.235235235,
+                ['beer'],
+                $username
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit a marker with an invalid location
+     */
+    public function pepitoTriesToEditWithAnInvalidLocation($username)
+    {
+        $this->validator->validateMessage(
+            new EditMarkerOnMap(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'address.432141234',
+                'marker name',
+                230.42424325,
+                340.235235235,
                 ['beer'],
                 $username
             )

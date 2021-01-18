@@ -11,6 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @Assert\GroupSequence({"EditMarkerOnMap", "Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMap(groups={"Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
+ * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
  */
 final class EditMarkerOnMap implements Command
 {
@@ -19,6 +20,8 @@ final class EditMarkerOnMap implements Command
     private string $mapId;
     private string $markerId;
     private string $name;
+    private float $latitude;
+    private float $longitude;
     /** @var string[] */
     private array $categories;
 
@@ -29,6 +32,8 @@ final class EditMarkerOnMap implements Command
         string $mapId,
         string $markerId,
         string $name,
+        float $latitude,
+        float $longitude,
         array $categories,
         string $cartographer = ''
     ) {
@@ -36,6 +41,8 @@ final class EditMarkerOnMap implements Command
         $this->mapId = $mapId;
         $this->markerId = $markerId;
         $this->name = $name;
+        $this->latitude = $latitude;
+        $this->longitude = $longitude;
         $this->categories = $categories;
     }
 
@@ -57,6 +64,16 @@ final class EditMarkerOnMap implements Command
     public function name(): string
     {
         return $this->name;
+    }
+
+    public function latitude(): float
+    {
+        return $this->latitude;
+    }
+
+    public function longitude(): float
+    {
+        return $this->longitude;
     }
 
     /**

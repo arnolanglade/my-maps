@@ -49,9 +49,13 @@ final class Marker
             });
     }
 
-    public function edit(Name $name, MarkerCategories $categories): void
-    {
+    public function edit(
+        Name $name,
+        Location $location,
+        MarkerCategories $categories
+    ): void {
         $this->name = $name;
+        $this->location = $location;
         $this->categories = $categories;
     }
 
