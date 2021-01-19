@@ -15,7 +15,6 @@ jobs:
 
             - name: Database backup
               run: |
-                  docker-compose up -d database
                   make db-backup
 
             - name: Upload database backup

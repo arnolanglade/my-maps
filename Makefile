@@ -94,6 +94,7 @@ db-migration:
 	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: db-backup
+db-backup: export DOCKER_HOST=ssh://root@vps784960.ovh.net
 db-backup:
 	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
 
