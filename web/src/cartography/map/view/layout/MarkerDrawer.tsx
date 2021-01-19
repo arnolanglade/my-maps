@@ -257,10 +257,6 @@ const MarkerDrawer: React.FC<{
 }> = ({marker, isMarkerEditionModeEnabled, onSwitchToMarkerEditionButtonClick, addMarkerToMap, editMarker, deleteMarkerFromMap}) => {
     const classes = useStyles();
 
-    if (!marker) {
-        return null;
-    }
-
     return (
         <Drawer
             variant="persistent"
@@ -270,16 +266,19 @@ const MarkerDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
+            onClose={() => console.error('onClose')}
         >
             {
-                !isMarkerEditionModeEnabled ?
+                !isMarkerEditionModeEnabled && marker &&
                     <MarkerDetail
                         marker={marker}
                         displayMarkerAction={marker?.addedToMap||false}
                         deleteMarkerFromMap={deleteMarkerFromMap}
                         onSwitchToMarkerEditionButtonClick={() => onSwitchToMarkerEditionButtonClick(true)}
                     />
-                    :
+            }
+            {
+                isMarkerEditionModeEnabled && marker &&
                     <MarkerEditionForm
                         marker={marker}
                         addMarkerToMap={addMarkerToMap}

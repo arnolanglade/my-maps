@@ -83,7 +83,11 @@ const MapMarker: React.FC<{
                     color="#FFFFFF"
                     size={iconSise}
                     className={classes.marker}
-                    onClick={() => onClick(marker)}
+                    onClick={() => {
+                        if (!draggable) {
+                            onClick(marker);
+                        }
+                    }}
                 />
             </div>
         </MapboxMarker>
@@ -158,6 +162,7 @@ const InteractiveMap: React.FC<{
                         return (
                             `<div class='geocoder-dropdown-item'>
                                 <img class='geocoder-dropdown-icon'
+                                     alt="${icon}"
                                      src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
                                 <span class='geocoder-dropdown-text'>
                                     <strong>${searchResult.text}</strong>

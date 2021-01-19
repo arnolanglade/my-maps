@@ -14,7 +14,9 @@ jobs:
               uses: actions/checkout@v2
 
             - name: Database backup
-              run: make db-backup
+              run: |
+                  docker-compose up -d database
+                  make db-backup
 
             - name: Upload database backup
               uses: actions/upload-artifact@v2

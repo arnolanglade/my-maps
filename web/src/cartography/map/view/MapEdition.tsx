@@ -83,13 +83,6 @@ const MapEdition: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedMap, refreshMapViewportFrom]);
 
-
-    useEffect(() => {
-        if (!isMarkerEditionModeEnabled) {
-            setMarkerEditionMode((selectedMarker && !selectedMarker?.addedToMap && Boolean(mapId))||false);
-        }
-    }, [isMarkerEditionModeEnabled, selectedMarker, mapId]);
-
     const createMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
         try {
             await createNewMap(name);
@@ -222,7 +215,7 @@ const MapEdition: React.FC = () => {
     }
 
     const isDraggableMarker = (marker: Marker): boolean => {
-        return selectedMarker?.markerId === marker.markerId && isMarkerEditionModeEnabled;
+        return selectedMarker?.markerId === marker.markerId && true === isMarkerEditionModeEnabled;
     }
 
     return (
