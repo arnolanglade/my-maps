@@ -23,8 +23,8 @@ jobs:
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
 
-            - name: Database backup
-              run: make db-backup
+#            - name: Database backup
+#              run: make db-backup
 
             - name: Archive database backup
               uses: actions/upload-artifact@v2
