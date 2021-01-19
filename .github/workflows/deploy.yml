@@ -1,4 +1,4 @@
-name: Deploy master branch
+name: Deploy main branch
 
 on:
     pull_request:
@@ -6,7 +6,7 @@ on:
 
 jobs:
     deploy:
-        name: Deploy master branch
+        name: Deploy main branch
         runs-on: ubuntu-latest
         if: github.event.pull_request.merged == true
         steps:
