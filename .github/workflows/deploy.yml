@@ -10,20 +10,10 @@ jobs:
         runs-on: ubuntu-latest
         if: github.event.pull_request.merged == true
         steps:
-            - name: Checkout code
+            - name: Checkout source code
               uses: actions/checkout@v2
 
-            - name: Database backup
-              run: |
-                  make db-backup
-
-            - name: Upload database backup
-              uses: actions/upload-artifact@v2
-              with:
-                  name: pg-backup
-                  path: dump.sql
-
-            - name: Deploy app
+            - name: Set up private key
               run: |
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
                   eval $(ssh-agent -s)
@@ -32,5 +22,15 @@ jobs:
                   chmod 700 ~/.ssh
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
-                  USER_ID=1001 GROUP_ID=116 make deploy
 
+            - name: Database backup
+              run: make db-backup
+
+            - name: Archive database backup
+              uses: actions/upload-artifact@v2
+              with:
+                  name: pg-backup
+                  path: dump.sql
+
+            - name: Deploy application to VPS
+              run: USER_ID=1001 GROUP_ID=116 make deploy

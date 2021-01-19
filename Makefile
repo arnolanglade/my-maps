@@ -1,6 +1,9 @@
 USER_ID?=1000
 GROUP_ID?=1000
 
+.PHONY: down
+down: down-prod down-dev down-critical-use-case
+
 ### DEV
 .PHONY: up-dev
 up-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
@@ -37,16 +40,32 @@ deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
 deploy: prod-images up-prod db-migration
 	docker system prune -f
 
-### END TO END
-.PHONY: down-critical-use-case
-down-critical-use-case: export COMPOSE_FILE=docker-compose.yaml:docker-compose.end-to-end.yaml
-down-critical-use-case:
-	docker-compose down -v --remove-orphan
+### Database
+.PHONY: db
+db: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
+db: api/vendor
+	docker-compose run --rm fpm bin/console doctrine:database:drop --force --no-interaction
+	docker-compose run --rm fpm bin/console doctrine:database:create --no-interaction
 
-.PHONY: down
-down: down-prod down-dev down-critical-use-case
+.PHONY: db-migration
+db-migration:
+	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
-### DEPS
+.PHONY: db-backup
+db-backup: export DOCKER_HOST=ssh://root@vps784960.ovh.net
+db-backup:
+	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
+
+.PHONY: db-restore
+db-restore:
+	docker-compose exec -T database psql -U my-maps my-maps < dump.sql
+
+.PHONY: fixtures
+fixtures: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
+fixtures: api/vendor
+	docker-compose run --rm fpm bin/console fixtures:load
+
+### Application dependencies
 .PHONY: dependencies
 dependencies: web/node_modules api/vendor
 
@@ -82,30 +101,6 @@ web-tests: lint-web unit-web
 
 api/var:
 	mkdir -p api/var
-
-.PHONY: db
-db: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-db: api/vendor
-	docker-compose run --rm fpm bin/console doctrine:database:drop --force --no-interaction
-	docker-compose run --rm fpm bin/console doctrine:database:create --no-interaction
-
-.PHONY: db-migration
-db-migration:
-	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
-
-.PHONY: db-backup
-db-backup: export DOCKER_HOST=ssh://root@vps784960.ovh.net
-db-backup:
-	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
-
-.PHONY: db-restore
-db-restore:
-	docker-compose exec -T database psql -U my-maps my-maps < dump.sql
-
-.PHONY: fixtures
-fixtures: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-fixtures: api/vendor
-	docker-compose run --rm fpm bin/console fixtures:load
 
 api/composer.lock: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 api/composer.lock: api/composer.json
@@ -165,6 +160,12 @@ use-case: api/vendor
 
 .PHONY: api-tests
 api-tests: lint-api unit-api integration use-case
+
+### END TO END (not used for now...)
+.PHONY: down-critical-use-case
+down-critical-use-case: export COMPOSE_FILE=docker-compose.yaml:docker-compose.end-to-end.yaml
+down-critical-use-case:
+	docker-compose down -v --remove-orphan
 
 .PHONY: critical-use-case
 critical-use-case: export COMPOSE_FILE=docker-compose.yaml:docker-compose.end-to-end.yaml
