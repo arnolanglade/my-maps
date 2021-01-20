@@ -229,9 +229,10 @@ export const getMapList = async (): Promise<Map[]> => {
     return response.data;
 }
 
-export const createNewMap = async (name: string) => {
+export const createNewMap = async (name: string, description: string) => {
     await httpClient.post(`/maps`, {
         name,
+        description,
     });
 }
 

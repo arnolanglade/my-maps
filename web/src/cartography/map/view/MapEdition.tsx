@@ -83,9 +83,9 @@ const MapEdition: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedMap, refreshMapViewportFrom]);
 
-    const createMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
+    const createMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
         try {
-            await createNewMap(name);
+            await createNewMap(name, description);
             setCreateMapDialogState(false);
             toggleRefreshMapList(!refreshMapList);
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));

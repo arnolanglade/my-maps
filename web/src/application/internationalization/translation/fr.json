@@ -2,6 +2,7 @@
   "create": "Créer",
   "cancel": "Annuler",
   "name": "Nom",
+  "description": "Description",
   "rename": "Renommer",
   "login": "Connexion",
   "logout": "Déconnexion",

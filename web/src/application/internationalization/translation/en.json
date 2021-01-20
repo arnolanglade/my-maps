@@ -2,6 +2,7 @@
   "create": "Create",
   "cancel": "Cancel",
   "name": "Name",
+  "description": "Description",
   "rename": "Rename",
   "login": "Login",
   "logout": "Logout",
