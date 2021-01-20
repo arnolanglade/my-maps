@@ -9,6 +9,10 @@ describe('Marker Drawer', () => {
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
                 "cartography.addCategoriesToMarker": "Add categories to your marker",
+                "cartography.sendForm": "Validate your changes",
+                "cartography.addMarker": "Add this marker on the map",
+                "cartography.deleteMarker": "Delete this marker from the map",
+                "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
                     marker={{
@@ -43,6 +47,10 @@ describe('Marker Drawer', () => {
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
                 "cartography.addCategoriesToMarker": "Add categories to your marker",
+                "cartography.sendForm": "Validate your changes",
+                "cartography.addMarker": "Add this marker on the map",
+                "cartography.deleteMarker": "Delete this marker from the map",
+                "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
                     marker={{
@@ -72,6 +80,10 @@ describe('Marker Drawer', () => {
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
                 "cartography.addCategoriesToMarker": "Add categories to your marker",
+                "cartography.sendForm": "Validate your changes",
+                "cartography.addMarker": "Add this marker on the map",
+                "cartography.deleteMarker": "Delete this marker from the map",
+                "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
                     marker={{
