@@ -34,5 +34,10 @@
   "cartography.mapHaveBeenRenamed": "Your map has been renamed.",
   "cartography.geocoderPlaceholder": "Find a place",
   "cartography.categories": "Categories",
-  "cartography.addCategoriesToMarker": "Add categories to your marker"
+  "cartography.addCategoriesToMarker": "Add categories to your marker",
+  "cartography.sendForm": "Validate your changes",
+  "cartography.addMarker": "Add this marker on the map",
+  "cartography.deleteMarker": "Delete this marker from the map",
+  "cartography.updateMarker": "Update marker",
+  "cartography.createMap": "Create a new map"
 }

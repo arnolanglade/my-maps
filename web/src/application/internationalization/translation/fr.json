@@ -34,5 +34,10 @@
   "cartography.mapHaveBeenRenamed": "Votre carte a été renommée.",
   "cartography.geocoderPlaceholder": "Chercher un lieu",
   "cartography.categories": "Catégories",
-  "cartography.addCategoriesToMarker": "Ajouter des catégories à votre marker"
+  "cartography.addCategoriesToMarker": "Ajouter des catégories à votre marker",
+  "cartography.sendForm": "Valider vos changements",
+  "cartography.addMarker": "Ajouter ce marker sur la carte",
+  "cartography.deleteMarker": "Supprimer ce marker de la carte",
+  "cartography.updateMarker": "Mettre à jour le marker",
+  "cartography.createMap": "Créer une nouvelle carte"
 }

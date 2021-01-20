@@ -4,19 +4,17 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList, Map} from "../../map-service";
 import {
-    Avatar,
     Divider,
     Drawer,
-    IconButton,
+    IconButton as Icon,
     List,
     ListItem,
     ListItemSecondaryAction,
     ListItemText,
     Typography
 } from "@material-ui/core";
-import AddIcon from "@material-ui/icons/Add";
-import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import EditIcon from '@material-ui/icons/Edit';
+import {Add, ChevronLeft, Edit} from "@material-ui/icons";
+import IconButton from "../../../component/IconButton";
 
 const drawerWidth = 500;
 
@@ -98,15 +96,17 @@ const MapListDrawer: React.FC<{
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
                     {formatMessage({id: 'cartography.maps.title'})}
-                    <IconButton onClick={openCreateMapDialog}>
-                        <Avatar>
-                            <AddIcon/>
-                        </Avatar>
+                    <IconButton
+                        title="cartography.createMap"
+                        placement="right"
+                        onClick={openCreateMapDialog}
+                    >
+                        <Add/>
                     </IconButton>
                 </Typography>
-                <IconButton onClick={closeDrawer}>
-                    <ChevronLeftIcon/>
-                </IconButton>
+                <Icon onClick={closeDrawer}>
+                    <ChevronLeft/>
+                </Icon>
             </div>
 
             <Divider/>
@@ -127,8 +127,11 @@ const MapListDrawer: React.FC<{
                             key={map.mapId}
                         />
                         <ListItemSecondaryAction onClick={() => openRenameMapDialog(map)}>
-                            <IconButton>
-                                <EditIcon/>
+                            <IconButton
+                                title="cartography.renameMap"
+                                placement="left"
+                            >
+                                <Edit/>
                             </IconButton>
                         </ListItemSecondaryAction>
                     </ListItem>

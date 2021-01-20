@@ -2,14 +2,12 @@ import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Marker, iconSet, extractIconFromCategories} from "../../map-service";
 import {useIntl} from "react-intl";
-import {Avatar, Divider, Drawer, IconButton, Grid, TextField} from "@material-ui/core";
+import {Divider, Drawer, Grid, TextField} from "@material-ui/core";
 import Autocomplete from '@material-ui/lab/Autocomplete';
-import AddIcon from "@material-ui/icons/Add";
-import DeleteIcon from '@material-ui/icons/Delete';
-import EditIcon from '@material-ui/icons/Edit';
+import {Add ,Delete ,Edit, Check} from "@material-ui/icons";
 import Chip from "@material-ui/core/Chip";
-import CheckIcon from '@material-ui/icons/Check';
 import MarkerIcon from "./MarkerIcon";
+import {IconButton} from "../../../component";
 
 const drawerWidth = 500;
 
@@ -100,20 +98,20 @@ const MarkerDetail: React.FC<{
                 <>
                     <div className={classes.markerAction} data-testid="marker-action">
                         <IconButton
-                            onClick={() => deleteMarkerFromMap(marker)}
-                            data-testid="delete-action"
+                            id="update-action"
+                            title="cartography.updateMarker"
+                            placement="left"
+                            onClick={onSwitchToMarkerEditionButtonClick}
                         >
-                            <Avatar>
-                                <DeleteIcon/>
-                            </Avatar>
+                            <Edit/>
                         </IconButton>
                         <IconButton
-                            onClick={onSwitchToMarkerEditionButtonClick}
-                            data-testid="update-action"
+                            id="delete-action"
+                            title="cartography.deleteMarker"
+                            placement="right"
+                            onClick={() => deleteMarkerFromMap(marker)}
                         >
-                            <Avatar>
-                                <EditIcon/>
-                            </Avatar>
+                            <Delete/>
                         </IconButton>
                     </div>
                     <Divider/>
@@ -171,31 +169,31 @@ const MarkerEditionForm: React.FC<{
             <div className={classes.markerAction} data-testid="marker-action">
                 {
                     marker.addedToMap ?
-                        <IconButton
-                            onClick={() => {
-                                marker.categories = markerCategories;
-                                marker.name = markerName;
-                                editMarker(marker);
-                            }}
-                            data-testid="update-action"
-                        >
-                            <Avatar>
-                                <CheckIcon/>
-                            </Avatar>
-                        </IconButton>
+                            <IconButton
+                                id="update-action"
+                                title="cartography.sendForm"
+                                placement="right"
+                                onClick={() => {
+                                    marker.categories = markerCategories;
+                                    marker.name = markerName;
+                                    editMarker(marker);
+                                }}
+                            >
+                                <Check/>
+                            </IconButton>
                         :
-                        <IconButton
-                            onClick={() => {
-                                marker.categories = markerCategories;
-                                marker.name = markerName;
-                                addMarkerToMap(marker);
-                            }}
-                            data-testid="add-action"
-                        >
-                            <Avatar>
-                                <AddIcon/>
-                            </Avatar>
-                        </IconButton>
+                            <IconButton
+                                id="add-action"
+                                title="cartography.addMarker"
+                                placement="right"
+                                onClick={() => {
+                                    marker.categories = markerCategories;
+                                    marker.name = markerName;
+                                    addMarkerToMap(marker);
+                                }}
+                            >
+                                <Add/>
+                            </IconButton>
                 }
 
             </div>

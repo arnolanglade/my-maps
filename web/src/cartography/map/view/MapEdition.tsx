@@ -170,11 +170,13 @@ const MapEdition: React.FC = () => {
     const hideSearchResultFromMap = (): void => {
         setSearchResult(undefined);
         setSelectedMarker(undefined);
+        setMarkerEditionMode(false);
     }
 
     const displaySearchResultOnMap = (marker: Marker): void => {
         setSearchResult(marker);
         setSelectedMarker(marker);
+        setMarkerEditionMode(true);
     }
 
     const closeMarkerDrawer = (): void => {
@@ -215,7 +217,7 @@ const MapEdition: React.FC = () => {
     }
 
     const isDraggableMarker = (marker: Marker): boolean => {
-        return selectedMarker?.markerId === marker.markerId && true === isMarkerEditionModeEnabled;
+        return selectedMarker?.markerId === marker.markerId && isMarkerEditionModeEnabled;
     }
 
     return (
