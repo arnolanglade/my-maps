@@ -10,7 +10,7 @@ import {
     getMap,
     editMap,
     createNewMap,
-} from '../map-service';
+} from '../use-case';
 import {ProfilePopover} from "../../cartographer";
 import MapAppBar from "./layout/MapAppBar";
 import MapListDrawer from "./layout/MapListDrawer";

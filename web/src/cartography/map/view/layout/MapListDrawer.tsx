@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
-import {getMapList} from "../../map-service";
+import {getMapList} from "../../use-case";
 import {
     Divider,
     Drawer,
