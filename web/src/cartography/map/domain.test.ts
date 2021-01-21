@@ -2,10 +2,11 @@ import {
     createMarkerFromSearchResult,
     extractCategoriesFromSearchResult,
     extractIconFromCategories,
-    extractIconFromSearchResult, refreshMapViewportFromMap
+    extractIconFromSearchResult,
+    refreshMapViewportFromMap
 } from "./domain";
 
-describe('map service', () => {
+describe('map domain', () => {
     test('it extracts categories from search result', async () => {
         expect(extractCategoriesFromSearchResult({
             center: [23.4321, 34.5423],
