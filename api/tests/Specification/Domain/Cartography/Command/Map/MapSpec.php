@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
-use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
+use MyMaps\Domain\Cartography\Command\Map\MapEdited;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -194,9 +194,9 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
 
-    function it renames the map()
+    function it edits the map()
     {
-        $this->rename('Bons plans sur Bordeaux')->shouldReturn(null);
+        $this->edit('Bons plans sur Bordeaux')->shouldReturn(null);
 
         $this->hasSameState(
             new Map(
@@ -215,7 +215,7 @@ class MapSpec extends ObjectBehavior
             )
         )->shouldReturn(true);
 
-        $this->hasRecordedEvent(MapRenamed::class)->shouldReturn(true);
+        $this->hasRecordedEvent(MapEdited::class)->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()

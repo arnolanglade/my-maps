@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Libraries\MessageBus\Command\Event;
 
-final class MapRenamed implements Event
+final class MapEdited implements Event
 {
     private MapId $mapId;
     private MapName $newMapName;

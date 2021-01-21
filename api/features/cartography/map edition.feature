@@ -125,22 +125,22 @@ Feature: Map edition
 
 #Rule: Map creation - Superficial validation
 
-  Scenario: Pepito cannot rename a map if the given name is empty
+  Scenario: Pepito cannot edit a map if the given name is empty
     Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"
-    When Pepito tries to rename "Bon plan Bordeaux" with an empty name
+    When Pepito tries to edit "Bon plan Bordeaux" with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
-#Rule: Cartographer can only rename his maps
+#Rule: Cartographer can only edit his maps
 
-  Scenario: A cartographer can renames his maps
+  Scenario: A cartographer can edits his maps
     Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"
-    When Pepito renames "Bon plan Bordeaux" to "Bons plans Bordeaux"
-    Then The map "Bon plan Bordeaux" has been renamed "Bons plans Bordeaux"
+    When Pepito edits "Bon plan Bordeaux" to "Bons plans Bordeaux"
+    Then The map "Bon plan Bordeaux" has been edited "Bons plans Bordeaux"
 
   Scenario: A cartographer cannot delete a marker from someone else's map
     Given the following cartographer "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux"
-    When Pepito tries to rename "Bons plans Bordeaux"
+    When Pepito tries to edit "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"

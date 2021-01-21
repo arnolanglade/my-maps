@@ -30,7 +30,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Edition\EditMap;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
@@ -489,12 +489,12 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username renames :mapName to :newMapName
+     * @When :username edits :mapName to :newMapName
      */
-    public function pepitoRenamesTo($username, $mapName, $newMapName)
+    public function pepitoEditsTo($username, $mapName, $newMapName)
     {
         $this->commandBus->handle(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
                 $newMapName,
                 $username
@@ -503,9 +503,9 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then The map :mapName has been renamed :newMapName
+     * @Then The map :mapName has been edited :newMapName
      */
-    public function theMapHasBeenRenamed($mapName, $newMapName)
+    public function theMapHasBeenEdited($mapName, $newMapName)
     {
         $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
         $expectedMap = new Map(
@@ -516,18 +516,18 @@ class MapEditionContext implements Context
         );
 
         if (!$map->hasSameState($expectedMap)) {
-            throw new \Exception('The map has not been renamed');
+            throw new \Exception('The map has not been edited');
         }
 
     }
 
     /**
-     * @When :username tries to rename :mapName
+     * @When :username tries to edit :mapName
      */
-    public function pepitoTriesToRename($username, $mapName)
+    public function pepitoTriesToEdit($username, $mapName)
     {
         $this->validator->validateMessage(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
                 'New map name',
                 $username
@@ -536,12 +536,12 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username tries to rename :mapName with an empty name
+     * @When :username tries to edit :mapName with an empty name
      */
-    public function pepitoTriesToRenameAMapWithAnEmptyName($username, $mapName)
+    public function pepitoTriesToEditAMapWithAnEmptyName($username, $mapName)
     {
         $this->validator->validateMessage(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
                 '',
                 $username

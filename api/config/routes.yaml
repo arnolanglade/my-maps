@@ -39,10 +39,10 @@ create_map:
         _format: json
     methods: POST
 
-rename_map:
+edit_map:
     path: /maps/edit-map
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\RenameMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMap
         _format: json
     methods: POST
 

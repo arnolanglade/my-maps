@@ -4,11 +4,11 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
-use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
+use MyMaps\Domain\Cartography\Command\Map\MapEdited;
 use MyMaps\Libraries\MessageBus\Command\Event;
 use PhpSpec\ObjectBehavior;
 
-class MapRenamedSpec extends ObjectBehavior
+class MapEditedSpec extends ObjectBehavior
 {
     function let()
     {
@@ -21,7 +21,7 @@ class MapRenamedSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(MapRenamed::class);
+        $this->shouldHaveType(MapEdited::class);
     }
 
     function it is an event()
