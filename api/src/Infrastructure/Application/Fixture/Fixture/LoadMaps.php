@@ -24,6 +24,7 @@ final class LoadMaps implements Fixture
         $nantesMapId = Uuid::uuid4()->toString();
         $this->commandBus->handle(new CreateMap(
             'Nantes',
+            'Ma vie sur Nantes',
             'arn0',
             $nantesMapId,
         ));
@@ -55,6 +56,7 @@ final class LoadMaps implements Fixture
         $bordeauxMapId = Uuid::uuid4()->toString();
         $this->commandBus->handle(new CreateMap(
             'Bordeaux',
+            'Ma vie sur Bordeaux',
             'arn0',
             $bordeauxMapId,
         ));
