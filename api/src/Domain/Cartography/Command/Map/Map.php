@@ -11,7 +11,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -117,7 +117,7 @@ final class Map
         $markerId = new MarkerId($markerId);
         $mapboxId = new MapboxId($mapboxId);
         $location = new Location($latitude, $longitude);
-        $name = new Name($name);
+        $name = new MarkerName($name);
         $address = new Address($address);
         $categories = MarkerCategories::fromCodes(...$categories);
 
@@ -149,7 +149,7 @@ final class Map
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
-        $name = new Name($name);
+        $name = new MarkerName($name);
         $localization = new Location($latiude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
 

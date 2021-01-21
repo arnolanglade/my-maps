@@ -6,20 +6,20 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class MarkerEditedOnMap implements Event
 {
     private MapId $mapId;
     private MarkerId $markerId;
-    private Name $newName;
+    private MarkerName $newName;
     private MarkerCategories $newCategories;
 
     public function __construct(
         MapId $mapId,
         MarkerId $markerId,
-        Name $newName,
+        MarkerName $newName,
         MarkerCategories $newCategories
     ) {
         $this->mapId = $mapId;
@@ -38,7 +38,7 @@ final class MarkerEditedOnMap implements Event
         return $this->markerId;
     }
 
-    public function newName(): Name
+    public function newName(): MarkerName
     {
         return $this->newName;
     }

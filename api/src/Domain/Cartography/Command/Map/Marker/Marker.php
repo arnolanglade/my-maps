@@ -10,7 +10,7 @@ final class Marker
 {
     private MarkerId $markerId;
     private Location $location;
-    private Name $name;
+    private MarkerName $name;
     private Address $address;
     private MarkerCategories $categories;
     private MapboxId $mapboxId;
@@ -19,7 +19,7 @@ final class Marker
         MarkerId $markerId,
         MapboxId $mapboxId,
         Location $location,
-        Name $name,
+        MarkerName $name,
         Address $address,
         MarkerCategories $categories
     ) {
@@ -42,7 +42,7 @@ final class Marker
                     new MarkerId($state['markerId']),
                     new MapboxId($state['mapboxId']),
                     new Location($state['latitude'], $state['longitude']),
-                    new Name($state['name']),
+                    new MarkerName($state['name']),
                     new Address($state['address']),
                     MarkerCategories::fromCodes(...$state['categories'])
                 );
@@ -50,7 +50,7 @@ final class Marker
     }
 
     public function edit(
-        Name $name,
+        MarkerName $name,
         Location $location,
         MarkerCategories $categories
     ): void {

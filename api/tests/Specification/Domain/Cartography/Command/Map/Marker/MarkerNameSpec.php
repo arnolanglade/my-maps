@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use PhpSpec\ObjectBehavior;
 
-class NameSpec extends ObjectBehavior
+class MarkerNameSpec extends ObjectBehavior
 {
     function let()
     {
@@ -14,7 +14,7 @@ class NameSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Name::class);
+        $this->shouldHaveType(MarkerName::class);
     }
 
     function it turns marker name into a string()

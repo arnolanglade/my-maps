@@ -26,7 +26,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
@@ -269,7 +269,7 @@ class MapEditionContext implements Context
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
                 new Location(34.42523532, 54.45234523),
-                new Name('Bubar'),
+                new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('bar')
             )
@@ -573,7 +573,7 @@ class MapEditionContext implements Context
                 new MarkerId($this->addedMarker[$markerName]),
                 new MapboxId('poi.123456876'),
                 new Location(23.42424325, 34.235235235),
-                new Name('Bubar pub'),
+                new MarkerName('Bubar pub'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('beer')
             )

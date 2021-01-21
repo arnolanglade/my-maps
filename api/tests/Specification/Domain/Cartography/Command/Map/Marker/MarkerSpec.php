@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -19,7 +19,7 @@ class MarkerSpec extends ObjectBehavior
             new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
             new MapboxId('poi.21344567'),
             new Location(23.252353245, 43.5432563457),
-            new Name('marker name'),
+            new MarkerName('marker name'),
             new Address('marker address'),
             MarkerCategories::fromCodes('cat1', 'cat2')
         );
@@ -45,7 +45,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
                 new Location(23.252353245, 43.5432563457),
-                new Name('marker name'),
+                new MarkerName('marker name'),
                 new Address('marker address'),
                 MarkerCategories::fromCodes('cat1', 'cat2')
             )
@@ -63,7 +63,7 @@ class MarkerSpec extends ObjectBehavior
     function it edits marker properties()
     {
         $this->edit(
-            new Name('Bubar'),
+            new MarkerName('Bubar'),
             new Location(25.536562543, 21.64365356),
             MarkerCategories::fromCodes('beer')
         )->shouldBeLike(null);
@@ -73,7 +73,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
                 new Location(25.536562543, 21.64365356),
-                new Name('Bubar'),
+                new MarkerName('Bubar'),
                 new Address('marker address'),
                 MarkerCategories::fromCodes('beer')
             )
@@ -101,7 +101,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
                 new Location(23.252353245, 43.5432563457),
-                new Name('marker name'),
+                new MarkerName('marker name'),
                 new Address('marker address'),
                 MarkerCategories::fromCodes('cat1', 'cat2')
             )
@@ -112,7 +112,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
                 new Location(12.2679890987, 87.213124322),
-                new Name('Bubar'),
+                new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('bar')
             )
