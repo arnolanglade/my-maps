@@ -37,6 +37,11 @@ final class CreateMap implements Command
         return $this->name;
     }
 
+    public function description(): string
+    {
+        return $this->description;
+    }
+
     public function cartographer(): string
     {
         return $this->cartographer;

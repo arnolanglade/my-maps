@@ -264,6 +264,7 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
+            new Description('Map description'),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -510,7 +511,8 @@ class MapEditionContext implements Context
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
-            new MapName($newMapName)
+            new MapName($newMapName),
+            new Description('Map description')
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -598,6 +600,7 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
+            new Description('Map description'),
             new Marker(
                 new MarkerId($this->addedMarker[$markerName]),
                 new MapboxId('poi.123456876'),
