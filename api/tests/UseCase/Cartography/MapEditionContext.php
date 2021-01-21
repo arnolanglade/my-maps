@@ -361,48 +361,14 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Given a map with a marker identified by :markerId
+     * @When Pepito tries to add again the marker :markerName on the map :mapName
      */
-    public function aMapWithAMarkerIdentifiedBy(string $markerId)
-    {
-        $this->cartographers->add(new Cartographer(
-            new Username('Pepito'),
-            new Email('Pepito@gmail.com')
-        ));
-
-        $this->commandBus->handle(
-            new CreateMap(
-                'Map name',
-                'Map description',
-                'Pepito',
-                'e9a01a8a-9d40-476e-a946-06b159cd484a'
-            )
-        );
-
-        $this->commandBus->handle(
-            new AddMarkerToMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                $markerId,
-                34.42523532,
-                54.45234523,
-                'Bubar',
-                '5 Rue Louis Blanc, 44200 Nantes',
-                ['bar'],
-                'poi.123456876',
-                'Pepito'
-            )
-        );
-    }
-
-    /**
-     * @When Pepito wants to add marker identified by :markerId
-     */
-    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerId)
+    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerName, string $mapName)
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                $markerId,
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
                 14.42523532,
                 54.45234523,
                 'Bubar',
@@ -658,13 +624,13 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username tries to edit an unknown marker
+     * @When :username tries to edit an unknown marker on the map :mapName
      */
-    public function pepitoTriesToEditAMarkerIdentifiedBy($username)
+    public function pepitoTriesToEditAMarkerIdentifiedBy($username, $mapName)
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $this->createdMaps[$mapName],
                 'address.432141234',
                 'Bubar pub',
                 23.42424325,
@@ -694,15 +660,15 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username tries to edit a marker with an invalid location
+     * @When :username tries to edit a marker :markerName on the map :mapName with an invalid location
      */
-    public function pepitoTriesToEditWithAnInvalidLocation($username)
+    public function pepitoTriesToEditWithAnInvalidLocation($username, $mapName, $markerName)
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                'address.432141234',
-                'marker name',
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                $markerName,
                 230.42424325,
                 340.235235235,
                 ['beer'],

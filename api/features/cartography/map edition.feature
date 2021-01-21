@@ -53,8 +53,9 @@ Feature: Map edition
     Then Pepito gets the error "The marker location is invalid"
 
   Scenario: Pepito cannot add marker if the marker have been already added to the map
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito wants to add marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito tries to add again the marker "Bubar" on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker have been already added to the map"
 
 #Rule: Cartographer can add markers on *his* maps
@@ -80,19 +81,20 @@ Feature: Map edition
 
 #Rule: Edit marker - Superficial validation
 
-  Scenario: Pepito cannot edit marker on unknown map
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+  Scenario: Pepito cannot edit a marker on unknown map
     When Pepito tries to edit a marker on unknown map
     Then Pepito gets the error "The map does not exist"
 
   Scenario: Pepito cannot edit a marker if the marker does not exist
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito tries to edit an unknown marker
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes"
+    When Pepito tries to edit an unknown marker on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker does not exist"
 
   Scenario: Pepito cannot edit a marker with an invalid location
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito tries to edit a marker with an invalid location
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito tries to edit a marker "Bubar" on the map "Bons plans Nantes" with an invalid location
     Then Pepito gets the error "The marker location is invalid"
 
 #Rule: Cartographer can edit markers on *his* maps
