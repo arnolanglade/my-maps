@@ -1,6 +1,6 @@
 import React from "react";
-import {iconSet} from "../../map-service";
 import icons from "./marker.svg";
+import {iconSet} from "../../domain";
 
 const MarkerIcon: React.FC<{
     icon: string,

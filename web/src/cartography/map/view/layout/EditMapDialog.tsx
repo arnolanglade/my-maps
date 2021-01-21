@@ -1,6 +1,5 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {Map} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -9,6 +8,7 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
+import {Map} from "../../domain";
 
 const EditMapDialog: React.FC<{
     map?: Map,

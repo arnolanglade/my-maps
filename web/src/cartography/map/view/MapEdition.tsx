@@ -6,11 +6,8 @@ import {toast} from "react-toastify";
 import {
     addMarkerToMap,
     editMarkerOnMap,
-    refreshMapViewportFromMap,
     deleteMarkerFromMap,
     getMap,
-    Map,
-    Marker,
     editMap,
     createNewMap,
 } from '../map-service';
@@ -23,6 +20,7 @@ import InteractiveMap from "./layout/InteractiveMap";
 import MarkerDrawer from "./layout/MarkerDrawer";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
+import {Map, Marker, refreshMapViewportFromMap} from "../domain";
 
 const useStyles = makeStyles((theme) => ({
     mapContainer: {

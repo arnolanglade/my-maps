@@ -1,10 +1,9 @@
 import {
-    extractIconFromSearchResult,
-    extractCategoriesFromSearchResult,
     createMarkerFromSearchResult,
-    refreshMapViewportFromMap,
+    extractCategoriesFromSearchResult,
     extractIconFromCategories,
-} from "./map-service";
+    extractIconFromSearchResult, refreshMapViewportFromMap
+} from "./domain";
 
 describe('map service', () => {
     test('it extracts categories from search result', async () => {

@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
-import {getMapList, Map} from "../../map-service";
+import {getMapList} from "../../map-service";
 import {
     Divider,
     Drawer,
@@ -15,6 +15,7 @@ import {
 } from "@material-ui/core";
 import {Add, ChevronLeft, Edit} from "@material-ui/icons";
 import IconButton from "../../../component/IconButton";
+import {Map} from "../../domain";
 
 const drawerWidth = 500;
 

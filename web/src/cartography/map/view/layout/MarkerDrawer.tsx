@@ -1,6 +1,5 @@
 import React, {useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Marker, iconSet, extractIconFromCategories} from "../../map-service";
 import {useIntl} from "react-intl";
 import {Divider, Drawer, Grid, TextField} from "@material-ui/core";
 import Autocomplete from '@material-ui/lab/Autocomplete';
@@ -8,6 +7,7 @@ import {Add ,Delete ,Edit, Check} from "@material-ui/icons";
 import Chip from "@material-ui/core/Chip";
 import MarkerIcon from "./MarkerIcon";
 import {IconButton} from "../../../component";
+import {extractIconFromCategories, iconSet, Marker} from "../../domain";
 
 const drawerWidth = 500;
 

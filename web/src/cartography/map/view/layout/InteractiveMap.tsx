@@ -10,9 +10,8 @@ import ReactMapGL, {
     ScaleControl
 } from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
-import {Marker, SearchResult} from "../../map-service";
-import {extractIconFromSearchResult, createMarkerFromSearchResult} from "../../map-service";
 import MarkerIcon from "./MarkerIcon";
+import {createMarkerFromSearchResult, extractIconFromSearchResult, Marker, SearchResult} from "../../domain";
 
 const useStyles = makeStyles((theme) => ({
     control: {
