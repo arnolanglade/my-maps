@@ -28,6 +28,7 @@ class PostgreSqlMaps implements Maps
                     map."mapId", 
                     cartographer, 
                     map.name, 
+                    map.description, 
                     COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
                 FROM map
                 LEFT JOIN marker ON map."mapId" = marker."mapId"
@@ -54,7 +55,7 @@ class PostgreSqlMaps implements Maps
             try {
                 /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(
-                    'SELECT "mapId", name, null as markers FROM map WHERE cartographer = :cartographer',
+                    'SELECT "mapId", name, description, null as markers FROM map WHERE cartographer = :cartographer',
                     ['cartographer' => $cartographer]
                 );
 
