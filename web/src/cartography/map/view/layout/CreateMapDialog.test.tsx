@@ -4,12 +4,13 @@ import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import CreateMapDialog from "./CreateMapDialog";
 
-describe('Create a map', () => {
+describe('Create a map dialog', () => {
     test('when data submitted are invalid, the popin stays open and form error are displayed', async () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.createNewMap": "Create new map",
                 "name": "Name",
+                "description": "Description",
                 "create": "Create",
                 "cancel": "Cancel",
             }}>
@@ -18,6 +19,7 @@ describe('Create a map', () => {
                     onCreationFormSubmit={() => {
                         return {
                             name: 'name error',
+                            description: 'description error',
                         }
                     }}
                     closeDialog={jest.fn()}
@@ -33,6 +35,7 @@ describe('Create a map', () => {
 
         await waitFor(() => {
             screen.getByText('name error');
+            screen.getByText('description error');
         });
     });
 });

@@ -13,6 +13,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
@@ -73,7 +74,11 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName()
     {
-        $this->validator->validateMessage(new CreateMap('', 'Pepito', 'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->validator->validateMessage(new CreateMap(
+            '',
+            'Map description',
+            'Pepito',
+            'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
     /**
@@ -84,6 +89,7 @@ class MapEditionContext implements Context
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
+                'Map description',
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -98,6 +104,7 @@ class MapEditionContext implements Context
         $this->validator->validateMessage(
             new CreateMap(
                 $mapName,
+                'Map description',
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -105,11 +112,21 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then The map is created
+     * @Then The map :mapName has been created by :username
      */
-    public function pepitoCanEditTheMap()
+    public function pepitoCanEditTheMap($mapName, $username)
     {
-        $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $map = $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $mapExpected = new Map(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username($username),
+            new MapName($mapName),
+            new Description('Map description')
+        );
+
+        if (!$map->hasSameState($mapExpected)) {
+            throw new \Exception('The map is not well created');
+        }
     }
 
     /**
@@ -137,6 +154,7 @@ class MapEditionContext implements Context
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
+                'Map description',
                 $username,
                 $this->createdMaps[$mapName]
             )
@@ -246,6 +264,7 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
+            new Description('Map description'),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -354,6 +373,7 @@ class MapEditionContext implements Context
         $this->commandBus->handle(
             new CreateMap(
                 'Map name',
+                'Map description',
                 'Pepito',
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -491,7 +511,8 @@ class MapEditionContext implements Context
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
-            new MapName($newMapName)
+            new MapName($newMapName),
+            new Description('Map description')
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -579,6 +600,7 @@ class MapEditionContext implements Context
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
+            new Description('Map description'),
             new Marker(
                 new MarkerId($this->addedMarker[$markerName]),
                 new MapboxId('poi.123456876'),

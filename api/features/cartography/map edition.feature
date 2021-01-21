@@ -14,7 +14,7 @@ Feature: Map edition
   Scenario: Pepito creates a map
     Given Pepito has an account
     When Pepito wants to create a map "Bons plan sur Nantes"
-    Then The map is created
+    Then The map "Bons plan sur Nantes" has been created by Pepito
 
   Scenario: People needs to be registered as cartographer to create a map
     When Someone tries to create a map "Bons plan sur Nantes"

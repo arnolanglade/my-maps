@@ -12,18 +12,20 @@ import {
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
     closeDialog: () => void,
-    onCreationFormSubmit: (name: string) => Promise<{ [key:string]:string }|undefined>,
+    onCreationFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
 }> = ({isCreateMapDialogOpen, closeDialog, onCreationFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
+    const [description, setDescription] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
     const submitForm = async () => {
-        const formErrors = await onCreationFormSubmit(name);
+        const formErrors = await onCreationFormSubmit(name, description);
         if (formErrors) {
             setFormErrors(formErrors);
         } else {
             setName('');
+            setDescription('');
         }
     };
 
@@ -49,6 +51,18 @@ const CreateMapDialog: React.FC<{
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                     value={name}
+                />
+                <TextField
+                    error={Boolean(formErrors?.description)}
+                    helperText={formErrors?.description}
+                    margin="dense"
+                    multiline
+                    rows={4}
+                    id="description"
+                    label={formatMessage({id: 'description'})}
+                    fullWidth
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
+                    value={description}
                 />
             </DialogContent>
             <DialogActions>
