@@ -248,6 +248,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
+            'description' => 'Ma vie sur Nantes',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
