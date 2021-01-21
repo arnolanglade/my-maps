@@ -2,19 +2,19 @@ import React from 'react';
 import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
-import RenameMapDialog from "./RenameMapDialog";
+import EditMapDialog from "./EditMapDialog";
 
-describe('Rename a map dialog', () => {
+describe('Edit a map dialog', () => {
     test('when data submitted are invalid, the popin stays open and form error are displayed', async () => {
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.renameMap": "Rename new map",
+                "cartography.editMap": "Edit map",
                 "name": "Name",
                 "description": "Description",
-                "rename": "Rename",
+                "edit": "Edit",
                 "cancel": "Cancel",
             }}>
-                <RenameMapDialog
+                <EditMapDialog
                     map={{
                         mapId: 'mapId',
                         name: 'name',
@@ -35,7 +35,7 @@ describe('Rename a map dialog', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Rename'));
+        fireEvent.click(screen.getByText('Edit'));
 
         await waitFor(() => {
             screen.getByText('name error');

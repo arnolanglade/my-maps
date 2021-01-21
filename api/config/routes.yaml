@@ -40,7 +40,7 @@ create_map:
     methods: POST
 
 rename_map:
-    path: /maps/rename-map
+    path: /maps/edit-map
     defaults:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\RenameMap
         _format: json

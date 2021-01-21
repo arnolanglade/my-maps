@@ -20,7 +20,7 @@ describe('Map List Drawer', () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.maps.title": "Your maps",
-                "cartography.renameMap": "Rename this map",
+                "cartography.editMap": "Edit this map",
                 "cartography.createMap": "Create a new map",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
@@ -29,7 +29,7 @@ describe('Map List Drawer', () => {
                         refreshMapList={false}
                         selectMap={jest.fn()}
                         openCreateMapDialog={jest.fn()}
-                        openRenameMapDialog={jest.fn()}
+                        openEditMapDialog={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
                 </MemoryRouter>
@@ -58,7 +58,7 @@ describe('Map List Drawer', () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.maps.title": "Your maps",
-                "cartography.renameMap": "Rename this map",
+                "cartography.editMap": "Edit this map",
                 "cartography.createMap": "Create a new map",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
@@ -67,7 +67,7 @@ describe('Map List Drawer', () => {
                         refreshMapList={false}
                         selectMap={jest.fn()}
                         openCreateMapDialog={jest.fn()}
-                        openRenameMapDialog={jest.fn()}
+                        openEditMapDialog={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
                     <Route

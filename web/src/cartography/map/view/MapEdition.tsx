@@ -11,14 +11,14 @@ import {
     getMap,
     Map,
     Marker,
-    renameMap,
+    editMap,
     createNewMap,
 } from '../map-service';
 import {ProfilePopover} from "../../cartographer";
 import MapAppBar from "./layout/MapAppBar";
 import MapListDrawer from "./layout/MapListDrawer";
 import CreateMapDialog from "./layout/CreateMapDialog";
-import RenameMapDialog from "./layout/RenameMapDialog";
+import EditMapDialog from "./layout/EditMapDialog";
 import InteractiveMap from "./layout/InteractiveMap";
 import MarkerDrawer from "./layout/MarkerDrawer";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
@@ -43,7 +43,7 @@ const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
-    const [mapToRename, setMapToRename] = useState<Map>();
+    const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
     const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
@@ -99,17 +99,17 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const renameSelectedMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
-        if (!mapToRename) return;
+    const editSelectedMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
+        if (!mapToEdit) return;
         try {
-            await renameMap(mapToRename.mapId, name, description);
-            if (mapToRename.mapId === selectedMap?.mapId) {
+            await editMap(mapToEdit.mapId, name, description);
+            if (mapToEdit.mapId === selectedMap?.mapId) {
                 selectedMap.name = name;
                 setSelectedMap(selectedMap);
             }
-            setMapToRename(undefined);
+            setMapToEdit(undefined);
             toggleRefreshMapList(!refreshMapList);
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {
@@ -242,7 +242,7 @@ const MapEdition: React.FC = () => {
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     openCreateMapDialog={() => setCreateMapDialogState(true)}
-                    openRenameMapDialog={(map: Map) => setMapToRename(map)}
+                    openEditMapDialog={(map: Map) => setMapToEdit(map)}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
                 />
@@ -275,10 +275,10 @@ const MapEdition: React.FC = () => {
                 closeDialog={() => setCreateMapDialogState(false)}
             />
 
-            <RenameMapDialog
-                map={mapToRename}
-                onRenamingFormSubmit={renameSelectedMap}
-                closeDialog={() => setMapToRename(undefined)}
+            <EditMapDialog
+                map={mapToEdit}
+                onRenamingFormSubmit={editSelectedMap}
+                closeDialog={() => setMapToEdit(undefined)}
             />
         </div>
     );

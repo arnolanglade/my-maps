@@ -60,9 +60,9 @@ const MapListDrawer: React.FC<{
     refreshMapList: boolean,
     selectMap: () => void,
     openCreateMapDialog: () => void,
-    openRenameMapDialog: (map: Map) => void,
+    openEditMapDialog: (map: Map) => void,
     closeDrawer: () => void,
-}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openRenameMapDialog, closeDrawer}) => {
+}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openEditMapDialog, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -126,9 +126,9 @@ const MapListDrawer: React.FC<{
                             primary={map.name}
                             key={map.mapId}
                         />
-                        <ListItemSecondaryAction onClick={() => openRenameMapDialog(map)}>
+                        <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
                             <IconButton
-                                title="cartography.renameMap"
+                                title="cartography.editMap"
                                 placement="left"
                             >
                                 <Edit/>

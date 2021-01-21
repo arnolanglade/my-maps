@@ -10,7 +10,7 @@ import {
     TextField,
 } from "@material-ui/core";
 
-const RenameMapDialog: React.FC<{
+const EditMapDialog: React.FC<{
     map?: Map,
     closeDialog: () => void,
     onRenamingFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
@@ -47,7 +47,7 @@ const RenameMapDialog: React.FC<{
             }}
             aria-labelledby="form-dialog-title"
         >
-            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.renameMap'})}</DialogTitle>
+            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.editMap'})}</DialogTitle>
             <DialogContent>
                 <TextField
                     error={Boolean(formErrors?.name)}
@@ -78,11 +78,11 @@ const RenameMapDialog: React.FC<{
                     {formatMessage({id: 'cancel'})}
                 </Button>
                 <Button onClick={submitForm} color="primary">
-                    {formatMessage({id: 'rename'})}
+                    {formatMessage({id: 'edit'})}
                 </Button>
             </DialogActions>
         </Dialog>
     );
 };
 
-export default RenameMapDialog;
+export default EditMapDialog;

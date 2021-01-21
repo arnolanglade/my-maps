@@ -237,8 +237,8 @@ export const createNewMap = async (name: string, description: string) => {
     });
 }
 
-export const renameMap = async (mapId: string, name: string, description: string): Promise<void> => {
-    await httpClient.post(`/maps/rename-map`, {
+export const editMap = async (mapId: string, name: string, description: string): Promise<void> => {
+    await httpClient.post(`/maps/edit-map`, {
         mapId,
         name,
         description
