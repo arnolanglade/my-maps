@@ -3,6 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
+import {ProfilePopover} from "../../cartographer";
 import {
     addMarkerToMap,
     editMarkerOnMap,
@@ -11,13 +12,14 @@ import {
     editMap,
     createNewMap,
 } from '../use-case';
-import {ProfilePopover} from "../../cartographer";
-import MapAppBar from "./layout/MapAppBar";
-import MapListDrawer from "./layout/MapListDrawer";
-import CreateMapDialog from "./layout/CreateMapDialog";
-import EditMapDialog from "./layout/EditMapDialog";
-import InteractiveMap from "./layout/InteractiveMap";
-import MarkerDrawer from "./layout/MarkerDrawer";
+import {
+    MapAppBar,
+    MapListDrawer,
+    CreateMapDialog,
+    EditMapDialog,
+    InteractiveMap,
+    MarkerDrawer
+} from "./layout";
 import {
     refreshMapViewportFromMap,
     Map,
