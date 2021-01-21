@@ -9,17 +9,17 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 final class MapEdited implements Event
 {
     private MapId $mapId;
-    private MapName $newMapName;
-    private MapName $oldMapName;
+    private MapName $mapName;
+    private Description $description;
 
     public function __construct(
         MapId $mapId,
-        MapName $newMapName,
-        MapName $oldMapName
+        MapName $mapName,
+        Description $description
     ) {
         $this->mapId = $mapId;
-        $this->newMapName = $newMapName;
-        $this->oldMapName = $oldMapName;
+        $this->mapName = $mapName;
+        $this->description = $description;
     }
 
     public function mapId(): MapId
@@ -27,13 +27,13 @@ final class MapEdited implements Event
         return $this->mapId;
     }
 
-    public function newMapName(): MapName
+    public function mapName(): MapName
     {
-        return $this->newMapName;
+        return $this->mapName;
     }
 
-    public function oldMapName(): MapName
+    public function description(): Description
     {
-        return $this->oldMapName;
+        return $this->description;
     }
 }

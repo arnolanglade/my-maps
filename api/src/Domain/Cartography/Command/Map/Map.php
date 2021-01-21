@@ -20,11 +20,11 @@ final class Map
     use EventRecorderCapabilities;
 
     private MapId $mapId;
-    private MapName $name;
     private Username $cartographer;
+    private MapName $name;
+    private Description $description;
     /** @var Marker[] */
     private array $markers;
-    private Description $description;
 
     /**
      * @param Marker ...$markers
@@ -42,7 +42,7 @@ final class Map
         $this->name = $name;
         $this->markers = $markers;
 
-        $this->recordEvent(new MapCreated($mapId, $name));
+        $this->recordEvent(new MapCreated($mapId, $name, $description));
     }
 
     public static function create(
@@ -96,11 +96,10 @@ final class Map
 
     public function edit(string $newName, string $description): void
     {
-        $oldName = $this->name;
         $this->name = new MapName($newName);
         $this->description = new Description($description);
 
-        $this->recordEvent(new MapEdited($this->mapId, $oldName, $this->name));
+        $this->recordEvent(new MapEdited($this->mapId, $this->name, $this->description));
     }
 
     /**
