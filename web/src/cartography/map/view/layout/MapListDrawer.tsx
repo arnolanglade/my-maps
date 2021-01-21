@@ -53,6 +53,10 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
+    mapListItem: {
+        paddingRight: 72,
+        textAlign: 'justify',
+    }
 }));
 
 const MapListDrawer: React.FC<{
@@ -77,12 +81,6 @@ const MapListDrawer: React.FC<{
         getAndSetMapList();
     }, [isDrawerOpen, refreshMapList]);
 
-    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-    };
-
     return (
         <Drawer
             variant="persistent" anchor={'left'}
@@ -91,7 +89,6 @@ const MapListDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
-            onClose={onCloseDrawer(false)}
         >
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
@@ -116,6 +113,7 @@ const MapListDrawer: React.FC<{
                     <ListItem
                         button
                         key={map.mapId}
+                        className={classes.mapListItem}
                         onClick={() => {
                             selectMap()
                             closeDrawer();
@@ -124,10 +122,13 @@ const MapListDrawer: React.FC<{
                     >
                         <ListItemText
                             primary={map.name}
+                            secondary={map.description}
+
                             key={map.mapId}
                         />
                         <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
                             <IconButton
+                                edge="end"
                                 title="cartography.editMap"
                                 placement="left"
                             >

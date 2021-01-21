@@ -6,9 +6,10 @@ const IconButton: React.FC<{
     title: string,
     children: ReactNode
     placement?: 'bottom-end' | 'bottom-start' | 'bottom' | 'left-end' | 'left-start' | 'left' | 'right-end' | 'right-start' | 'right' | 'top-end' | 'top-start' | 'top',
+    edge?: 'start' | 'end' | false;
     id?: string,
     onClick?: () => void
-}> = ({title, children, placement= 'bottom', id= '', onClick}) => {
+}> = ({title, children, placement= 'bottom', edge, id= '', onClick}) => {
     const {formatMessage} = useIntl();
 
     return (
@@ -18,6 +19,7 @@ const IconButton: React.FC<{
             arrow
         >
             <Button
+                edge={edge||false}
                 onClick={onClick}
                 data-testid={id}
             >
