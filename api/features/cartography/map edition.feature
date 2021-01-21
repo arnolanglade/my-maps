@@ -125,7 +125,7 @@ Feature: Map edition
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
-#Rule: Map creation - Superficial validation
+#Rule: Map edition - Superficial validation
 
   Scenario: Pepito cannot edit a map if the given name is empty
     Given the following cartographer "Pepito"
@@ -137,9 +137,9 @@ Feature: Map edition
 
   Scenario: A cartographer can edits his maps
     Given the following cartographer "Pepito"
-    And Pepito has created a map "Bon plan Bordeaux"
-    When Pepito edits "Bon plan Bordeaux" to "Bons plans Bordeaux"
-    Then The map "Bon plan Bordeaux" has been edited "Bons plans Bordeaux"
+    And Pepito has created a map "Bon plan Nantes"
+    When Pepito edits "Bon plan Nantes" with the new properties
+    Then The map "Bon plan Nantes" has been edited
 
   Scenario: A cartographer cannot delete a marker from someone else's map
     Given the following cartographer "Pepito, Arnaud"

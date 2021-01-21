@@ -455,30 +455,31 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username edits :mapName to :newMapName
+     * @When :username edits :mapName with the new properties
      */
-    public function pepitoEditsTo($username, $mapName, $newMapName)
+    public function pepitoEditsTo($username, $mapName)
     {
         $this->commandBus->handle(
             new EditMap(
                 $this->createdMaps[$mapName],
-                $newMapName,
+                'Bons plans Bordeaux',
+                'Ma vie sur Bordeaux',
                 $username
             )
         );
     }
 
     /**
-     * @Then The map :mapName has been edited :newMapName
+     * @Then The map :mapName has been edited
      */
-    public function theMapHasBeenEdited($mapName, $newMapName)
+    public function theMapHasBeenEdited($mapName)
     {
         $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
-            new MapName($newMapName),
-            new Description('Map description')
+            new MapName('Bons plans Bordeaux'),
+            new Description('Ma vie sur Bordeaux')
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -496,6 +497,7 @@ class MapEditionContext implements Context
             new EditMap(
                 $this->createdMaps[$mapName],
                 'New map name',
+                'map description',
                 $username
             )
         );
