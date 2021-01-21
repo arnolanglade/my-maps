@@ -35,6 +35,7 @@ export type Marker = {
 export type Map = {
     mapId: string,
     name: string,
+    description: string,
     markers: Marker[]
 };
 
@@ -236,10 +237,11 @@ export const createNewMap = async (name: string, description: string) => {
     });
 }
 
-export const renameMap = async (mapId: string, name: string): Promise<void> => {
+export const renameMap = async (mapId: string, name: string, description: string): Promise<void> => {
     await httpClient.post(`/maps/rename-map`, {
         mapId,
-        newMapName: name,
+        name,
+        description
     });
 }
 

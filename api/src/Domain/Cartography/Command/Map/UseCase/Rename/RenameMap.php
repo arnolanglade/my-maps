@@ -20,12 +20,12 @@ final class RenameMap implements Command
 
     public function __construct(
         string $mapId,
-        string $newMapName,
+        string $name,
         string $cartographer = ''
     ) {
         $this->cartographer = $cartographer;
         $this->mapId = $mapId;
-        $this->name = $newMapName;
+        $this->name = $name;
     }
 
     public function cartographer(): string

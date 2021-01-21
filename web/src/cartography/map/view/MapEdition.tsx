@@ -99,10 +99,10 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const renameSelectedMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
+    const renameSelectedMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
         if (!mapToRename) return;
         try {
-            await renameMap(mapToRename.mapId, name);
+            await renameMap(mapToRename.mapId, name, description);
             if (mapToRename.mapId === selectedMap?.mapId) {
                 selectedMap.name = name;
                 setSelectedMap(selectedMap);
