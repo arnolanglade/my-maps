@@ -1,7 +1,6 @@
 import React, {useCallback, useRef, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import ReactMapGL, {
     DragEvent,
     GeolocateControl,
@@ -11,7 +10,13 @@ import ReactMapGL, {
 } from "react-map-gl";
 import Geocoder from "react-map-gl-geocoder";
 import MarkerIcon from "./MarkerIcon";
-import {createMarkerFromSearchResult, extractIconFromSearchResult, Marker, SearchResult} from "../../domain";
+import {
+    Marker,
+    SearchResult,
+    MapViewport,
+    createMarkerFromSearchResult,
+    extractIconFromSearchResult
+} from "../../domain";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -96,9 +101,9 @@ const MapMarker: React.FC<{
 const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
-    mapViewport: WebMercatorViewportOptions,
+    mapViewport: MapViewport,
     isDraggableMarker: (marker: Marker) => boolean,
-    onViewportChange: (mapViewport: WebMercatorViewportOptions) => void,
+    onViewportChange: (mapViewport: MapViewport) => void,
     clearSearchResult: () => void,
     searchResultSelected: (marker: Marker) => void,
     onMarkerClick: (marker: Marker) => void,

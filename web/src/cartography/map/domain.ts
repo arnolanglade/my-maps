@@ -16,6 +16,8 @@ export type SearchResult = {
     }
 }
 
+export type MapViewport = WebMercatorViewportOptions
+
 export type Map = {
     mapId: string,
     name: string,

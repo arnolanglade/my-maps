@@ -18,9 +18,13 @@ import CreateMapDialog from "./layout/CreateMapDialog";
 import EditMapDialog from "./layout/EditMapDialog";
 import InteractiveMap from "./layout/InteractiveMap";
 import MarkerDrawer from "./layout/MarkerDrawer";
+import {
+    refreshMapViewportFromMap,
+    Map,
+    Marker,
+    MapViewport
+} from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
-import {Map, Marker, refreshMapViewportFromMap} from "../domain";
 
 const useStyles = makeStyles((theme) => ({
     mapContainer: {
@@ -50,7 +54,7 @@ const MapEdition: React.FC = () => {
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
-    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5,
