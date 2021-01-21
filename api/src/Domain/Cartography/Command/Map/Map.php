@@ -94,10 +94,11 @@ final class Map
         return $this->cartographer->equals($cartographer);
     }
 
-    public function edit(string $newName): void
+    public function edit(string $newName, string $description): void
     {
         $oldName = $this->name;
         $this->name = new MapName($newName);
+        $this->description = new Description($description);
 
         $this->recordEvent(new MapEdited($this->mapId, $oldName, $this->name));
     }
@@ -217,11 +218,13 @@ final class Map
                 'mapId' => (string) $this->mapId,
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
+                'description' => (string) $this->description,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
+                'description' => (string) $map->description,
                 'markers' => serialize($map->markers),
             ]));
     }
