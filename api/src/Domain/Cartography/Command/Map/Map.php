@@ -24,23 +24,39 @@ final class Map
     private Username $cartographer;
     /** @var Marker[] */
     private array $markers;
+    private Description $description;
 
     /**
      * @param Marker ...$markers
      */
-    public function __construct(MapId $mapId, Username $cartographer, MapName $name, Marker ...$markers)
-    {
+    public function __construct(
+        MapId $mapId,
+        Username $cartographer,
+        MapName $name,
+        Description $description,
+        Marker ...$markers
+    ) {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
+        $this->description = $description;
         $this->name = $name;
         $this->markers = $markers;
 
         $this->recordEvent(new MapCreated($mapId, $name));
     }
 
-    public static function create(string $mapId, string $cartographer, string $name): self
-    {
-        return new self(new MapId($mapId), new Username($cartographer), new MapName($name));
+    public static function create(
+        string $mapId,
+        string $cartographer,
+        string $name,
+        string $description
+    ): self {
+        return new self(
+            new MapId($mapId),
+            new Username($cartographer),
+            new MapName($name),
+            new Description($description)
+        );
     }
 
     /**
@@ -48,12 +64,13 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer', 'name']))
+        return (new State($state, ['mapId', 'cartographer',  'description', 'name']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['cartographer']),
                     new MapName($state['name']),
+                    new Description($state['description']),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),

@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -30,6 +31,7 @@ class MapSpec extends ObjectBehavior
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
             new MapName('Bons plans sur Nantes'),
+            new Description('Ma vie sur Nantes'),
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -48,13 +50,19 @@ class MapSpec extends ObjectBehavior
 
     function it creates a map()
     {
-        $map = $this::create('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Pepito', 'Bons plans sur Nantes');
+        $map = $this::create(
+            'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'Pepito',
+            'Bons plans sur Nantes',
+            'Ma vie sur Nantes'
+        );
 
         $map->hasSameState(
             new Map(
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
-                new MapName('Bons plans sur Nantes')
+                new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes')
             )
         )->shouldReturn(true);
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
@@ -66,6 +74,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
+            'description' => 'Ma vie sur Nantes',
             'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]',
         ]);
 
@@ -74,6 +83,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -104,6 +114,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -141,6 +152,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -175,6 +187,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes')
             )
         )->shouldReturn(true);
 
@@ -190,6 +203,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Bordeaux'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -256,6 +270,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -272,6 +287,7 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
