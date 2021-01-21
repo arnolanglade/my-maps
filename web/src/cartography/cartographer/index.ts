@@ -1,4 +1,4 @@
-export type {  Profile } from './use-case';
-export { getProfile } from './use-case';
+export {getProfile} from './use-case';
+export type {Profile} from "./domain";
 
-export { default as ProfilePopover } from './view/layout/ProfilePopover';
+export {default as ProfilePopover} from './view/layout/ProfilePopover';
