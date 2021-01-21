@@ -36,9 +36,13 @@ down-prod:
 	docker-compose down -v --remove-orphan
 
 .PHONY: deploy
-deploy: export DOCKER_HOST=ssh://root@vps784960.ovh.net
-deploy: prod-images up-prod db-migration
-	docker system prune -f
+deploy:
+	$(MAKE) prod-images
+	docker image save my-maps/web:prod | DOCKER_HOST=ssh://root@vps784960.ovh.net docker image load
+	docker image save my-maps/php:prod | DOCKER_HOST=ssh://root@vps784960.ovh.net docker image load
+	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) up-prod
+	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) db-migration
+	#DOCKER_HOST=ssh://root@vps784960.ovh.net docker system prune -f
 
 ### Database
 .PHONY: db
