@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Rename;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Edition;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 
-final class RenameMapHandler
+final class EditMapHandler
 {
     private Maps $maps;
 
@@ -16,10 +16,10 @@ final class RenameMapHandler
         $this->maps = $maps;
     }
 
-    public function __invoke(RenameMap $command): void
+    public function __invoke(EditMap $command): void
     {
         $map = $this->maps->get(new MapId($command->mapId()));
-        $map->rename($command->newMapName());
+        $map->edit($command->name(), $command->description());
 
         $this->maps->add($map);
     }

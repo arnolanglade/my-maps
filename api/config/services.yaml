@@ -79,7 +79,7 @@ services:
     MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMapHandler:
+    MyMaps\Domain\Cartography\Command\Map\UseCase\Edition\EditMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMapHandler:

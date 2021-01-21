@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMap as Command;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Edition\EditMap as Command;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class RenameMap implements Controller
+final class EditMap implements Controller
 {
     private SerializerInterface $serializer;
     private CommandBus $commandBus;

@@ -53,8 +53,9 @@ Feature: Map edition
     Then Pepito gets the error "The marker location is invalid"
 
   Scenario: Pepito cannot add marker if the marker have been already added to the map
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito wants to add marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito tries to add again the marker "Bubar" on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker have been already added to the map"
 
 #Rule: Cartographer can add markers on *his* maps
@@ -80,19 +81,20 @@ Feature: Map edition
 
 #Rule: Edit marker - Superficial validation
 
-  Scenario: Pepito cannot edit marker on unknown map
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
+  Scenario: Pepito cannot edit a marker on unknown map
     When Pepito tries to edit a marker on unknown map
     Then Pepito gets the error "The map does not exist"
 
   Scenario: Pepito cannot edit a marker if the marker does not exist
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito tries to edit an unknown marker
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes"
+    When Pepito tries to edit an unknown marker on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker does not exist"
 
   Scenario: Pepito cannot edit a marker with an invalid location
-    Given a map with a marker identified by "2e22839b-1917-4609-8a33-9edf7c70ed6e"
-    When Pepito tries to edit a marker with an invalid location
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito tries to edit a marker "Bubar" on the map "Bons plans Nantes" with an invalid location
     Then Pepito gets the error "The marker location is invalid"
 
 #Rule: Cartographer can edit markers on *his* maps
@@ -123,24 +125,24 @@ Feature: Map edition
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
-#Rule: Map creation - Superficial validation
+#Rule: Map edition - Superficial validation
 
-  Scenario: Pepito cannot rename a map if the given name is empty
+  Scenario: Pepito cannot edit a map if the given name is empty
     Given the following cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"
-    When Pepito tries to rename "Bon plan Bordeaux" with an empty name
+    When Pepito tries to edit "Bon plan Bordeaux" with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
-#Rule: Cartographer can only rename his maps
+#Rule: Cartographer can only edit his maps
 
-  Scenario: A cartographer can renames his maps
+  Scenario: A cartographer can edits his maps
     Given the following cartographer "Pepito"
-    And Pepito has created a map "Bon plan Bordeaux"
-    When Pepito renames "Bon plan Bordeaux" to "Bons plans Bordeaux"
-    Then The map "Bon plan Bordeaux" has been renamed "Bons plans Bordeaux"
+    And Pepito has created a map "Bon plan Nantes"
+    When Pepito edits "Bon plan Nantes" with the new properties
+    Then The map "Bon plan Nantes" has been edited
 
   Scenario: A cartographer cannot delete a marker from someone else's map
     Given the following cartographer "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux"
-    When Pepito tries to rename "Bons plans Bordeaux"
+    When Pepito tries to edit "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"

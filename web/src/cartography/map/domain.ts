@@ -1,9 +1,6 @@
-import HttpClient from "../../application/HttpClient";
+import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
-
-const httpClient: HttpClient = new HttpClient();
 
 export type SearchResult = {
     center: number[],
@@ -19,6 +16,15 @@ export type SearchResult = {
     }
 }
 
+export type MapViewport = WebMercatorViewportOptions
+
+export type Map = {
+    mapId: string,
+    name: string,
+    description: string,
+    markers: Marker[]
+}
+
 export type Marker = {
     markerId?: string,
     mapboxId: string,
@@ -30,13 +36,7 @@ export type Marker = {
     color: string,
     categories?: string[],
     addedToMap: boolean,
-};
-
-export type Map = {
-    mapId: string,
-    name: string,
-    markers: Marker[]
-};
+}
 
 export const iconSet = [
     'aerialway',
@@ -215,57 +215,7 @@ export const iconSet = [
     'wheelchair',
     'windmill',
     'zoo',
-];
-
-export const getMap = async (mapId: string): Promise<Map> => {
-    const response = await httpClient.get(`/maps/${mapId}`);
-
-    return response.data;
-}
-
-export const getMapList = async (): Promise<Map[]> => {
-    const response = await httpClient.get(`/maps`);
-
-    return response.data;
-}
-
-export const createNewMap = async (name: string, description: string) => {
-    await httpClient.post(`/maps`, {
-        name,
-        description,
-    });
-}
-
-export const renameMap = async (mapId: string, name: string): Promise<void> => {
-    await httpClient.post(`/maps/rename-map`, {
-        mapId,
-        newMapName: name,
-    });
-}
-
-export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const response = await httpClient.post(`/maps/add-markers`, {
-        mapId: map.mapId,
-        ...marker,
-    });
-
-    return response.data;
-}
-
-export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const response = await httpClient.post(`/maps/edit-markers`, {
-        mapId: map.mapId,
-        ...marker,
-    });
-
-    return response.data;
-}
-
-export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
-
-    return response.data;
-}
+]
 
 export const extractCategoriesFromSearchResult = (searchResult: SearchResult): string[] => {
     let categories = searchResult.properties.category?.split(',')
@@ -287,12 +237,12 @@ export const extractCategoriesFromSearchResult = (searchResult: SearchResult): s
 export const extractIconFromSearchResult = (searchResult: SearchResult): string => {
     return extractCategoriesFromSearchResult(searchResult)
         .filter((category: string) => iconSet.includes(category))
-        .shift() || 'marker';
+        .shift() || 'marker';
 }
 
 export const extractIconFromCategories = (categories: string[]): string => {
     return categories.filter((category: string) => iconSet.includes(category))
-        .shift() || 'marker';
+        .shift() || 'marker';
 }
 
 export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker => {
@@ -329,8 +279,8 @@ export const refreshMapViewportFromMap = (
     const bounds = map.markers.reduce(
         (bounds: LngLatBounds, marker: Marker) => bounds.extend([marker.longitude, marker.latitude]),
         new LngLatBounds(
-        [firstMarker.longitude, firstMarker.latitude],
-        [firstMarker.longitude, firstMarker.latitude]
+            [firstMarker.longitude, firstMarker.latitude],
+            [firstMarker.longitude, firstMarker.latitude]
         )
     );
 
@@ -345,7 +295,7 @@ export const refreshMapViewportFromMap = (
     return {
         longitude: viewport.longitude,
         latitude: viewport.latitude,
-        zoom: 1 === numberOfMarker ? 10 :viewport.zoom,
+        zoom: 1 === numberOfMarker ? 10 : viewport.zoom,
         pitch: viewport.pitch,
         bearing: viewport.bearing,
         altitude: viewport.altitude,

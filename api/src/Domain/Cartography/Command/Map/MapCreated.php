@@ -10,11 +10,16 @@ final class MapCreated implements Event
 {
     private MapId $mapId;
     private MapName $name;
+    private Description $description;
 
-    public function __construct(MapId $mapId, MapName $name)
-    {
+    public function __construct(
+        MapId $mapId,
+        MapName $name,
+        Description $description
+    ) {
         $this->mapId = $mapId;
         $this->name = $name;
+        $this->description = $description;
     }
 
     public function mapId(): MapId
@@ -25,5 +30,10 @@ final class MapCreated implements Event
     public function mane(): MapName
     {
         return $this->name;
+    }
+
+    public function description(): Description
+    {
+        return $this->description;
     }
 }

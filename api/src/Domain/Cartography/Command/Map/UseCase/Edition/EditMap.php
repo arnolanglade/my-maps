@@ -2,30 +2,33 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Rename;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Edition;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * @Assert\GroupSequence({"RenameMap", "Business"})
+ * @Assert\GroupSequence({"EditMap", "Business"})
  * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
  */
-final class RenameMap implements Command
+final class EditMap implements Command
 {
     public string $cartographer;
     private string $mapId;
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
+    private string $description;
 
     public function __construct(
         string $mapId,
-        string $newMapName,
+        string $name,
+        string $description,
         string $cartographer = ''
     ) {
-        $this->cartographer = $cartographer;
         $this->mapId = $mapId;
-        $this->name = $newMapName;
+        $this->name = $name;
+        $this->description = $description;
+        $this->cartographer = $cartographer;
     }
 
     public function cartographer(): string
@@ -38,8 +41,13 @@ final class RenameMap implements Command
         return $this->mapId;
     }
 
-    public function newMapName(): string
+    public function name(): string
     {
         return $this->name;
+    }
+
+    public function description(): string
+    {
+        return $this->description;
     }
 }

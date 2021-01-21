@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
-use MyMaps\Domain\Cartography\Command\Map\MapRenamed;
+use MyMaps\Domain\Cartography\Command\Map\MapEdited;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -17,7 +17,7 @@ use MyMaps\Domain\Cartography\Command\Map\MarkerEditedOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
@@ -36,7 +36,7 @@ class MapSpec extends ObjectBehavior
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
                 new Location(12.2679890987, 87.213124322),
-                new Name('Bubar'),
+                new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('bar')
             )
@@ -88,7 +88,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(12.2679890987, 87.213124322),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 )
@@ -119,7 +119,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(12.2679890987, 87.213124322),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 ),
@@ -127,7 +127,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
                     new MapboxId('poi.21344567'),
                     new Location(23.252353245, 43.5432563457),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 )
@@ -157,7 +157,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(25.536562543, 21.64365356),
-                    new Name('Bubar pub'),
+                    new MarkerName('Bubar pub'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('beer')
                 ),
@@ -194,28 +194,28 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
 
-    function it renames the map()
+    function it edits the map()
     {
-        $this->rename('Bons plans sur Bordeaux')->shouldReturn(null);
+        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux')->shouldReturn(null);
 
         $this->hasSameState(
             new Map(
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Bordeaux'),
-                new Description('Ma vie sur Nantes'),
+                new Description('Ma vie sur Bordeaux'),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(12.2679890987, 87.213124322),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 )
             )
         )->shouldReturn(true);
 
-        $this->hasRecordedEvent(MapRenamed::class)->shouldReturn(true);
+        $this->hasRecordedEvent(MapEdited::class)->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()
@@ -276,7 +276,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(12.2679890987, 87.213124322),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 ),
@@ -293,7 +293,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
                     new Location(23.252353245, 43.5432563457),
-                    new Name('Bubar'),
+                    new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('bar')
                 )

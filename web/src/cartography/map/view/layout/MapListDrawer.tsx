@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
-import {getMapList, Map} from "../../map-service";
+import {getMapList} from "../../use-case";
 import {
     Divider,
     Drawer,
@@ -15,6 +15,7 @@ import {
 } from "@material-ui/core";
 import {Add, ChevronLeft, Edit} from "@material-ui/icons";
 import IconButton from "../../../component/IconButton";
+import {Map} from "../../domain";
 
 const drawerWidth = 500;
 
@@ -53,6 +54,10 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
+    mapListItem: {
+        paddingRight: 72,
+        textAlign: 'justify',
+    }
 }));
 
 const MapListDrawer: React.FC<{
@@ -60,9 +65,9 @@ const MapListDrawer: React.FC<{
     refreshMapList: boolean,
     selectMap: () => void,
     openCreateMapDialog: () => void,
-    openRenameMapDialog: (map: Map) => void,
+    openEditMapDialog: (map: Map) => void,
     closeDrawer: () => void,
-}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openRenameMapDialog, closeDrawer}) => {
+}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openEditMapDialog, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -77,12 +82,6 @@ const MapListDrawer: React.FC<{
         getAndSetMapList();
     }, [isDrawerOpen, refreshMapList]);
 
-    const onCloseDrawer = (open: boolean) => (event: { key: string, type: string }) => {
-        if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
-    };
-
     return (
         <Drawer
             variant="persistent" anchor={'left'}
@@ -91,7 +90,6 @@ const MapListDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
-            onClose={onCloseDrawer(false)}
         >
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
@@ -116,6 +114,7 @@ const MapListDrawer: React.FC<{
                     <ListItem
                         button
                         key={map.mapId}
+                        className={classes.mapListItem}
                         onClick={() => {
                             selectMap()
                             closeDrawer();
@@ -124,11 +123,14 @@ const MapListDrawer: React.FC<{
                     >
                         <ListItemText
                             primary={map.name}
+                            secondary={map.description}
+
                             key={map.mapId}
                         />
-                        <ListItemSecondaryAction onClick={() => openRenameMapDialog(map)}>
+                        <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
                             <IconButton
-                                title="cartography.renameMap"
+                                edge="end"
+                                title="cartography.editMap"
                                 placement="left"
                             >
                                 <Edit/>

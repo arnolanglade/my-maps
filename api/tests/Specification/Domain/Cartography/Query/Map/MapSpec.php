@@ -14,6 +14,7 @@ class MapSpec extends ObjectBehavior
         $this->beConstructedWith(
             'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'Bons plans sur Nantes',
+            'Ma vie sur Nantes',
             [
                 new Marker(
                     '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -43,6 +44,7 @@ class MapSpec extends ObjectBehavior
         $map = $this::fromState([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
+            'description' => 'Ma vie sur Nantes',
             'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]',
         ]);
 
@@ -50,6 +52,7 @@ class MapSpec extends ObjectBehavior
             new Map(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Bons plans sur Nantes',
+                'Ma vie sur Nantes',
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -78,6 +81,7 @@ class MapSpec extends ObjectBehavior
             new Map(
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Bons plans sur Nantes',
+                'Ma vie sur Nantes',
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -91,8 +95,15 @@ class MapSpec extends ObjectBehavior
                 ]
             )
         )->shouldReturn(true);
-        $this->hasSameState(new Map('e9a01a8a-9d40-476e-a946-06b159cd484a', 'Nantes', []))
-            ->shouldReturn(false);
+
+        $this->hasSameState(
+            new Map(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'Nantes',
+                'Nantes',
+                []
+            )
+        )->shouldReturn(false);
     }
 
     function it turns a map into an normalized array()
@@ -100,6 +111,7 @@ class MapSpec extends ObjectBehavior
         $this->normalize()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
+            'description' => 'Ma vie sur Nantes',
             'markers' => [
                 [
                     'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',

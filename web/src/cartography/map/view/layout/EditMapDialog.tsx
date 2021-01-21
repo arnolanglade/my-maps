@@ -1,6 +1,5 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {Map} from "../../map-service";
 import {
     Button,
     Dialog,
@@ -9,28 +8,32 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
+import {Map} from "../../domain";
 
-const RenameMapDialog: React.FC<{
+const EditMapDialog: React.FC<{
     map?: Map,
     closeDialog: () => void,
-    onRenamingFormSubmit: (newName: string) => Promise<{ [key:string]:string }|undefined>,
+    onRenamingFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
 }> = ({map, closeDialog, onRenamingFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
+    const [description, setDescription] = useState<string>('');
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
     useEffect(() => {
         if (map) {
             setName(map.name);
+            setDescription(map.description);
         }
     }, [map]);
 
     const submitForm = async () => {
-        const formErrors = await onRenamingFormSubmit(name);
+        const formErrors = await onRenamingFormSubmit(name, description);
         if (formErrors) {
             setFormErrors(formErrors);
         } else {
             setName('');
+            setDescription('');
         }
     };
 
@@ -44,7 +47,7 @@ const RenameMapDialog: React.FC<{
             }}
             aria-labelledby="form-dialog-title"
         >
-            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.renameMap'})}</DialogTitle>
+            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.editMap'})}</DialogTitle>
             <DialogContent>
                 <TextField
                     error={Boolean(formErrors?.name)}
@@ -57,17 +60,29 @@ const RenameMapDialog: React.FC<{
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
                     value={name}
                 />
+                <TextField
+                    error={Boolean(formErrors?.description)}
+                    helperText={formErrors?.description}
+                    margin="dense"
+                    multiline
+                    rows={4}
+                    id="description"
+                    label={formatMessage({id: 'description'})}
+                    fullWidth
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
+                    value={description}
+                />
             </DialogContent>
             <DialogActions>
                 <Button onClick={closeDialog} color="primary">
                     {formatMessage({id: 'cancel'})}
                 </Button>
                 <Button onClick={submitForm} color="primary">
-                    {formatMessage({id: 'rename'})}
+                    {formatMessage({id: 'edit'})}
                 </Button>
             </DialogActions>
         </Dialog>
     );
 };
 
-export default RenameMapDialog;
+export default EditMapDialog;

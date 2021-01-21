@@ -3,26 +3,30 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
+import {ProfilePopover} from "../../cartographer";
 import {
     addMarkerToMap,
     editMarkerOnMap,
-    refreshMapViewportFromMap,
     deleteMarkerFromMap,
     getMap,
+    editMap,
+    createNewMap,
+} from '../use-case';
+import {
+    MapAppBar,
+    MapListDrawer,
+    CreateMapDialog,
+    EditMapDialog,
+    InteractiveMap,
+    MarkerDrawer
+} from "./layout";
+import {
+    refreshMapViewportFromMap,
     Map,
     Marker,
-    renameMap,
-    createNewMap,
-} from '../map-service';
-import {ProfilePopover} from "../../cartographer";
-import MapAppBar from "./layout/MapAppBar";
-import MapListDrawer from "./layout/MapListDrawer";
-import CreateMapDialog from "./layout/CreateMapDialog";
-import RenameMapDialog from "./layout/RenameMapDialog";
-import InteractiveMap from "./layout/InteractiveMap";
-import MarkerDrawer from "./layout/MarkerDrawer";
+    MapViewport
+} from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
 
 const useStyles = makeStyles((theme) => ({
     mapContainer: {
@@ -43,7 +47,7 @@ const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
-    const [mapToRename, setMapToRename] = useState<Map>();
+    const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
     const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
@@ -52,7 +56,7 @@ const MapEdition: React.FC = () => {
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
-    const [mapViewport, setMapViewport] = useState<WebMercatorViewportOptions>({
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5,
@@ -99,17 +103,17 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const renameSelectedMap = async (name: string): Promise<{ [key:string]:string }|undefined> => {
-        if (!mapToRename) return;
+    const editSelectedMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
+        if (!mapToEdit) return;
         try {
-            await renameMap(mapToRename.mapId, name);
-            if (mapToRename.mapId === selectedMap?.mapId) {
+            await editMap(mapToEdit.mapId, name, description);
+            if (mapToEdit.mapId === selectedMap?.mapId) {
                 selectedMap.name = name;
                 setSelectedMap(selectedMap);
             }
-            setMapToRename(undefined);
+            setMapToEdit(undefined);
             toggleRefreshMapList(!refreshMapList);
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenRenamed'}));
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {
@@ -242,7 +246,7 @@ const MapEdition: React.FC = () => {
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     openCreateMapDialog={() => setCreateMapDialogState(true)}
-                    openRenameMapDialog={(map: Map) => setMapToRename(map)}
+                    openEditMapDialog={(map: Map) => setMapToEdit(map)}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
                 />
@@ -275,10 +279,10 @@ const MapEdition: React.FC = () => {
                 closeDialog={() => setCreateMapDialogState(false)}
             />
 
-            <RenameMapDialog
-                map={mapToRename}
-                onRenamingFormSubmit={renameSelectedMap}
-                closeDialog={() => setMapToRename(undefined)}
+            <EditMapDialog
+                map={mapToEdit}
+                onRenamingFormSubmit={editSelectedMap}
+                closeDialog={() => setMapToEdit(undefined)}
             />
         </div>
     );

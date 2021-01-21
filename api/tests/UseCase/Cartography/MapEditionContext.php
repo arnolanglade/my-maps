@@ -26,11 +26,11 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\Rename\RenameMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Edition\EditMap;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
@@ -269,7 +269,7 @@ class MapEditionContext implements Context
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
                 new Location(34.42523532, 54.45234523),
-                new Name('Bubar'),
+                new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('bar')
             )
@@ -361,48 +361,14 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Given a map with a marker identified by :markerId
+     * @When Pepito tries to add again the marker :markerName on the map :mapName
      */
-    public function aMapWithAMarkerIdentifiedBy(string $markerId)
-    {
-        $this->cartographers->add(new Cartographer(
-            new Username('Pepito'),
-            new Email('Pepito@gmail.com')
-        ));
-
-        $this->commandBus->handle(
-            new CreateMap(
-                'Map name',
-                'Map description',
-                'Pepito',
-                'e9a01a8a-9d40-476e-a946-06b159cd484a'
-            )
-        );
-
-        $this->commandBus->handle(
-            new AddMarkerToMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                $markerId,
-                34.42523532,
-                54.45234523,
-                'Bubar',
-                '5 Rue Louis Blanc, 44200 Nantes',
-                ['bar'],
-                'poi.123456876',
-                'Pepito'
-            )
-        );
-    }
-
-    /**
-     * @When Pepito wants to add marker identified by :markerId
-     */
-    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerId)
+    public function pepitoWantsToAddMarkerIdentifiedBy(string $markerName, string $mapName)
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                $markerId,
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
                 14.42523532,
                 54.45234523,
                 'Bubar',
@@ -489,59 +455,61 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username renames :mapName to :newMapName
+     * @When :username edits :mapName with the new properties
      */
-    public function pepitoRenamesTo($username, $mapName, $newMapName)
+    public function pepitoEditsTo($username, $mapName)
     {
         $this->commandBus->handle(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
-                $newMapName,
+                'Bons plans Bordeaux',
+                'Ma vie sur Bordeaux',
                 $username
             )
         );
     }
 
     /**
-     * @Then The map :mapName has been renamed :newMapName
+     * @Then The map :mapName has been edited
      */
-    public function theMapHasBeenRenamed($mapName, $newMapName)
+    public function theMapHasBeenEdited($mapName)
     {
         $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
         $expectedMap = new Map(
             new MapId($this->createdMaps[$mapName]),
             new Username('Pepito'),
-            new MapName($newMapName),
-            new Description('Map description')
+            new MapName('Bons plans Bordeaux'),
+            new Description('Ma vie sur Bordeaux')
         );
 
         if (!$map->hasSameState($expectedMap)) {
-            throw new \Exception('The map has not been renamed');
+            throw new \Exception('The map has not been edited');
         }
 
     }
 
     /**
-     * @When :username tries to rename :mapName
+     * @When :username tries to edit :mapName
      */
-    public function pepitoTriesToRename($username, $mapName)
+    public function pepitoTriesToEdit($username, $mapName)
     {
         $this->validator->validateMessage(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
                 'New map name',
+                'map description',
                 $username
             )
         );
     }
 
     /**
-     * @When :username tries to rename :mapName with an empty name
+     * @When :username tries to edit :mapName with an empty name
      */
-    public function pepitoTriesToRenameAMapWithAnEmptyName($username, $mapName)
+    public function pepitoTriesToEditAMapWithAnEmptyName($username, $mapName)
     {
         $this->validator->validateMessage(
-            new RenameMap(
+            new EditMap(
                 $this->createdMaps[$mapName],
                 '',
                 $username
@@ -605,7 +573,7 @@ class MapEditionContext implements Context
                 new MarkerId($this->addedMarker[$markerName]),
                 new MapboxId('poi.123456876'),
                 new Location(23.42424325, 34.235235235),
-                new Name('Bubar pub'),
+                new MarkerName('Bubar pub'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 MarkerCategories::fromCodes('beer')
             )
@@ -658,13 +626,13 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username tries to edit an unknown marker
+     * @When :username tries to edit an unknown marker on the map :mapName
      */
-    public function pepitoTriesToEditAMarkerIdentifiedBy($username)
+    public function pepitoTriesToEditAMarkerIdentifiedBy($username, $mapName)
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                $this->createdMaps[$mapName],
                 'address.432141234',
                 'Bubar pub',
                 23.42424325,
@@ -694,15 +662,15 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username tries to edit a marker with an invalid location
+     * @When :username tries to edit a marker :markerName on the map :mapName with an invalid location
      */
-    public function pepitoTriesToEditWithAnInvalidLocation($username)
+    public function pepitoTriesToEditWithAnInvalidLocation($username, $mapName, $markerName)
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                'address.432141234',
-                'marker name',
+                $this->createdMaps[$mapName],
+                $this->addedMarker[$markerName],
+                $markerName,
                 230.42424325,
                 340.235235235,
                 ['beer'],

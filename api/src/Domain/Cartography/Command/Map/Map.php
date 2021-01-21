@@ -11,7 +11,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Name;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
@@ -20,11 +20,11 @@ final class Map
     use EventRecorderCapabilities;
 
     private MapId $mapId;
-    private MapName $name;
     private Username $cartographer;
+    private MapName $name;
+    private Description $description;
     /** @var Marker[] */
     private array $markers;
-    private Description $description;
 
     /**
      * @param Marker ...$markers
@@ -42,7 +42,7 @@ final class Map
         $this->name = $name;
         $this->markers = $markers;
 
-        $this->recordEvent(new MapCreated($mapId, $name));
+        $this->recordEvent(new MapCreated($mapId, $name, $description));
     }
 
     public static function create(
@@ -94,12 +94,12 @@ final class Map
         return $this->cartographer->equals($cartographer);
     }
 
-    public function rename(string $newName): void
+    public function edit(string $newName, string $description): void
     {
-        $oldName = $this->name;
         $this->name = new MapName($newName);
+        $this->description = new Description($description);
 
-        $this->recordEvent(new MapRenamed($this->mapId, $oldName, $this->name));
+        $this->recordEvent(new MapEdited($this->mapId, $this->name, $this->description));
     }
 
     /**
@@ -117,7 +117,7 @@ final class Map
         $markerId = new MarkerId($markerId);
         $mapboxId = new MapboxId($mapboxId);
         $location = new Location($latitude, $longitude);
-        $name = new Name($name);
+        $name = new MarkerName($name);
         $address = new Address($address);
         $categories = MarkerCategories::fromCodes(...$categories);
 
@@ -149,7 +149,7 @@ final class Map
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
-        $name = new Name($name);
+        $name = new MarkerName($name);
         $localization = new Location($latiude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
 
@@ -217,11 +217,13 @@ final class Map
                 'mapId' => (string) $this->mapId,
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
+                'description' => (string) $this->description,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
+                'description' => (string) $map->description,
                 'markers' => serialize($map->markers),
             ]));
     }
