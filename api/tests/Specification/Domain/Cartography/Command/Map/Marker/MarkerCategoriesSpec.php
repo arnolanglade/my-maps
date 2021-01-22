@@ -20,7 +20,13 @@ class MarkerCategoriesSpec extends ObjectBehavior
 
     function it builds categories from category codes()
     {
-        $this::fromCodes('bar', 'pub')->shouldBeLike(new MarkerCategories(new CategoryCode('bar'), new CategoryCode('pub')));
+        $this::fromCodes('bar', 'pub', 'fast food')->shouldBeLike(
+            new MarkerCategories(
+                new CategoryCode('bar'),
+                new CategoryCode('pub'),
+                new CategoryCode('fast-food')
+            )
+        );
     }
 
     function it turns categories into an array()
