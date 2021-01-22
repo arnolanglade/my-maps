@@ -20,7 +20,7 @@ final class MarkerCategories
     {
         return new self(
             ...\array_map(
-                fn (string $code) => new CategoryCode($code),
+                fn (string $code) => new CategoryCode(str_replace(' ', '-', $code)),
                 $categoryCodes
             )
         );
