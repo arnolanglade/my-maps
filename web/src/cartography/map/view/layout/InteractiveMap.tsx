@@ -72,8 +72,8 @@ const MapMarker: React.FC<{
                     onDraggedToNewLocation(event.lngLat[1], event.lngLat[0])
                 }
             }}
-            offsetLeft={-iconSise / 2}
-            offsetTop={-iconSise / 2}
+            offsetLeft={-iconSise}
+            offsetTop={-iconSise}
         >
             <div style={{
                 background: marker.color,
