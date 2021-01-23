@@ -15,11 +15,13 @@ export const getMapList = async (): Promise<Map[]> => {
     return response.data;
 }
 
-export const createNewMap = async (name: string, description: string) => {
-    await httpClient.post(`/maps`, {
+export const createNewMap = async (name: string, description: string): Promise<Map> => {
+    const response = await httpClient.post(`/maps`, {
         name,
         description,
     });
+
+    return response.data;
 }
 
 export const editMap = async (mapId: string, name: string, description: string): Promise<void> => {

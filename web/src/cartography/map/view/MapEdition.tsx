@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import {useHistory} from 'react-router-dom';
 import {makeStyles} from "@material-ui/core/styles";
 import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
@@ -45,6 +46,7 @@ const useStyles = makeStyles((theme) => ({
 const MapEdition: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
@@ -89,9 +91,11 @@ const MapEdition: React.FC = () => {
 
     const createMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
         try {
-            await createNewMap(name, description);
+            const map = await createNewMap(name, description);
+            setMapViewportInitialized(false);
             setCreateMapDialogState(false);
             toggleRefreshMapList(!refreshMapList);
+            history.push(`/maps/${map.mapId}`)
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             const response = e.response;
