@@ -1,4 +1,5 @@
 import {
+    createMarkerFromLocation,
     createMarkerFromSearchResult,
     extractCategoriesFromSearchResult,
     extractIconFromCategories,
@@ -123,6 +124,20 @@ describe('map domain', () => {
             color: '#f34b21',
             categories: ['bar', 'cat1'],
             addedToMap: false
+        });
+    });
+
+    test('it creates a marker from a location', async () => {
+        expect(createMarkerFromLocation(12.12354, 32.123568)).toEqual({
+            mapboxId: '',
+            icon: 'marker',
+            latitude: 12.12354,
+            longitude: 32.123568,
+            name: '',
+            address: '',
+            color: '#f34b21',
+            categories: [],
+            addedToMap: false,
         });
     });
 

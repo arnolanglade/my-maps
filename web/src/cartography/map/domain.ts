@@ -259,6 +259,20 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker
     }
 }
 
+export const createMarkerFromLocation = (latitude: number, longitude: number): Marker => {
+    return {
+        mapboxId: '',
+        latitude: latitude,
+        longitude: longitude,
+        icon: 'marker',
+        name: '',
+        address: '',
+        color: '#f34b21',
+        categories: [],
+        addedToMap: false
+    }
+}
+
 export const refreshMapViewportFromMap = (
     mapViewPort: WebMercatorViewportOptions,
     map: Map

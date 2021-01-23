@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useRef, useState, MouseEvent} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import ReactMapGL, {
@@ -15,8 +15,9 @@ import {
     SearchResult,
     MapViewport,
     createMarkerFromSearchResult,
-    extractIconFromSearchResult
+    extractIconFromSearchResult, createMarkerFromLocation
 } from "../../domain";
+import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -102,18 +103,34 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: MapViewport,
+    isEditable: boolean,
     isDraggableMarker: (marker: Marker) => boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
-    clearSearchResult: () => void,
-    searchResultSelected: (marker: Marker) => void,
+    onSearchResultCleared: () => void,
+    onSearchResultSelected: (marker: Marker) => void,
     onMarkerClick: (marker: Marker) => void,
     onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
-}> = ({markers, searchResult, mapViewport, isDraggableMarker, onViewportChange, clearSearchResult, searchResultSelected, onMarkerClick, onMarkerDraggedToNewLocation}) => {
+    onManualMarkerAddition?: (marker: Marker) => void,
+}> = ({
+    markers,
+    searchResult,
+    mapViewport,
+    isDraggableMarker,
+    isEditable,
+    onViewportChange,
+    onSearchResultCleared,
+    onSearchResultSelected,
+    onMarkerClick,
+    onMarkerDraggedToNewLocation,
+    onManualMarkerAddition
+}) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<ReactMapGL>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
+    const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
+    const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
 
     const handleViewportChange = useCallback(
         (newMapViewport) => onViewportChange(newMapViewport),
@@ -130,8 +147,36 @@ const InteractiveMap: React.FC<{
         [handleViewportChange]
     );
 
+    const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
+        if (isEditable) {
+            event.preventDefault();
+            setMapMenuPosition({
+                top: event.clientY - 4,
+                left: event.clientX - 2,
+            });
+        }
+    };
+
+    const addMarkerManually = () => {
+        if (markerPosition && onManualMarkerAddition) {
+            onManualMarkerAddition(createMarkerFromLocation(markerPosition.latitude, markerPosition.longitude));
+        }
+        setMapMenuPosition(undefined);
+        setMarkerPosition(undefined);
+    };
+
     return (
-        <>
+        <span onContextMenu={openMapMenu}>
+            <Menu
+                keepMounted
+                open={Boolean(mapMenuPosition)}
+                onClose={addMarkerManually}
+                anchorReference="anchorPosition"
+                anchorPosition={mapMenuPosition}
+            >
+                <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
+            </Menu>
+
             <div
                 ref={geocoderContainerReference}
                 className={classes.geocoderContainer}
@@ -145,6 +190,11 @@ const InteractiveMap: React.FC<{
                 mapStyle="mapbox://styles/mapbox/streets-v9"
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
+                onClick={(event) => {
+                    if (2 === event.srcEvent.button) {
+                        setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
+                    }
+                }}
             >
                 <Geocoder
                     trackProximity={true}
@@ -158,9 +208,9 @@ const InteractiveMap: React.FC<{
                         const marker = createMarkerFromSearchResult(event.result);
 
                         setSearchQuery('');
-                        searchResultSelected(marker);
+                        onSearchResultSelected(marker);
                     }}
-                    onClear={clearSearchResult}
+                    onClear={onSearchResultCleared}
                     render={(searchResult: SearchResult) => {
                         const icon = extractIconFromSearchResult(searchResult);
                         return (
@@ -217,7 +267,7 @@ const InteractiveMap: React.FC<{
                     />
                 </div>
             </ReactMapGL>
-        </>
+        </span>
     );
 };
 

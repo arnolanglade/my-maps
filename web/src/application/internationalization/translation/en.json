@@ -38,6 +38,7 @@
   "cartography.addCategoriesToMarker": "Add categories to your marker",
   "cartography.sendForm": "Validate your changes",
   "cartography.addMarker": "Add this marker on the map",
+  "cartography.addMarkerAtLocation": "Add a marker at this location",
   "cartography.deleteMarker": "Delete this marker from the map",
   "cartography.updateMarker": "Update marker",
   "cartography.createMap": "Create a new map"

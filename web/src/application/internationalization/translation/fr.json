@@ -38,6 +38,7 @@
   "cartography.addCategoriesToMarker": "Ajouter des catégories à votre marker",
   "cartography.sendForm": "Valider vos changements",
   "cartography.addMarker": "Ajouter ce marker sur la carte",
+  "cartography.addMarkerAtLocation": "Ajouter un marker à cet emplacement",
   "cartography.deleteMarker": "Supprimer ce marker de la carte",
   "cartography.updateMarker": "Mettre à jour le marker",
   "cartography.createMap": "Créer une nouvelle carte"
