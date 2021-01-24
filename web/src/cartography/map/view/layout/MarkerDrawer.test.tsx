@@ -26,10 +26,10 @@ describe('Marker Drawer', () => {
                         addedToMap: true
                     }}
                     isMarkerEditionModeEnabled={false}
-                    addMarkerToMap={jest.fn()}
-                    onSwitchToMarkerEditionButtonClick={jest.fn()}
-                    deleteMarkerFromMap={jest.fn()}
-                    editMarker={jest.fn()}
+                    onAddMarkerToMap={jest.fn()}
+                    onSwitchMarkerEditionMode={jest.fn()}
+                    onDeleteMarkerFromMap={jest.fn()}
+                    onEditMarkerOnMap={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -64,10 +64,10 @@ describe('Marker Drawer', () => {
                         addedToMap: false
                     }}
                     isMarkerEditionModeEnabled={false}
-                    addMarkerToMap={jest.fn()}
-                    onSwitchToMarkerEditionButtonClick={jest.fn()}
-                    deleteMarkerFromMap={jest.fn()}
-                    editMarker={jest.fn()}
+                    onAddMarkerToMap={jest.fn()}
+                    onSwitchMarkerEditionMode={jest.fn()}
+                    onDeleteMarkerFromMap={jest.fn()}
+                    onEditMarkerOnMap={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -97,10 +97,10 @@ describe('Marker Drawer', () => {
                         addedToMap: false
                     }}
                     isMarkerEditionModeEnabled={true}
-                    onSwitchToMarkerEditionButtonClick={jest.fn()}
-                    addMarkerToMap={jest.fn()}
-                    deleteMarkerFromMap={jest.fn()}
-                    editMarker={jest.fn()}
+                    onSwitchMarkerEditionMode={jest.fn()}
+                    onAddMarkerToMap={jest.fn()}
+                    onDeleteMarkerFromMap={jest.fn()}
+                    onEditMarkerOnMap={jest.fn()}
                 />
             </IntlProvider>
         );

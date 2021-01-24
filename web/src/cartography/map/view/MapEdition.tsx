@@ -258,10 +258,10 @@ const MapEdition: React.FC = () => {
                 <MarkerDrawer
                     marker={selectedMarker}
                     isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
-                    onSwitchToMarkerEditionButtonClick={setMarkerEditionMode}
-                    addMarkerToMap={addMarkerOnSelectedMap}
-                    editMarker={editMarkerOnSelectedMap}
-                    deleteMarkerFromMap={deleteMarkerFromSelectedMap}
+                    onSwitchMarkerEditionMode={setMarkerEditionMode}
+                    onAddMarkerToMap={addMarkerOnSelectedMap}
+                    onEditMarkerOnMap={editMarkerOnSelectedMap}
+                    onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
                 />
 
                 <InteractiveMap
