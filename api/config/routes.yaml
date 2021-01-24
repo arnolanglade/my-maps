@@ -88,3 +88,11 @@ open_profile:
         _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile
         _format: json
     methods: GET
+
+### Category
+ask_for_all_categories:
+    path: /categories
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\AskForAllCategories
+        _format: json
+    methods: GET
