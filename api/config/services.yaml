@@ -99,3 +99,6 @@ services:
 
     ### Category
     MyMaps\Domain\Cartography\Command\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Command\PostgreSqlCategories'
+
+    MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategoriesHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
