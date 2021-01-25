@@ -205,6 +205,17 @@ final class Icon
         $this->color = $color;
     }
 
+    public static function fromCategoryCode(string $categoryCode): self
+    {
+        foreach (self::$iconSet as $icon) {
+            if ($icon['icon'] === $categoryCode) {
+                return new self($icon['icon'], $icon['color']);
+            }
+        }
+
+        throw new \InvalidArgumentException("The given category code {$categoryCode} does not match an icon");
+    }
+
     /**
      * @param string[] $categoryCodes
      */
@@ -230,5 +241,10 @@ final class Icon
             'icon' => $this->name,
             'color' => $this->color,
         ];
+    }
+
+    public function __toString(): string
+    {
+        return $this->name;
     }
 }

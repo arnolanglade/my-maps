@@ -9,7 +9,7 @@ class CategorySpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('bar');
+        $this->beConstructedWith('bar', 'bar-icon');
     }
 
     function it is initializable()
@@ -17,25 +17,35 @@ class CategorySpec extends ObjectBehavior
         $this->shouldHaveType(Category::class);
     }
 
-    function it creates a map from state()
+    function it creates a category from state with a code that matches an icon()
     {
         $category = $this::fromState([
-            'code' => 'bar'
+            'code' => 'bar',
         ]);
 
-        $category->hasSameState(new Category('bar'))->shouldReturn(true);
+        $category->hasSameState(new Category('bar', 'bar'))->shouldReturn(true);
+    }
+
+    function it creates a map from state without any code that matches an icon()
+    {
+        $category = $this::fromState([
+            'code' => 'cat1',
+        ]);
+
+        $category->hasSameState(new Category('cat1', ''))->shouldReturn(true);
     }
 
     function it turns a category into an array()
     {
         $this->normalize()->shouldReturn([
-            'code' => 'bar'
+            'code' => 'bar',
+            'icon' => 'bar-icon'
         ]);
     }
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(new Category('bar'))->shouldReturn(true);
-        $this->hasSameState(new Category('restaurant'))->shouldReturn(false);
+        $this->hasSameState(new Category('bar', 'bar-icon'))->shouldReturn(true);
+        $this->hasSameState(new Category('restaurant', 'bar-icon'))->shouldReturn(false);
     }
 }

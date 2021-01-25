@@ -5,7 +5,8 @@ import {
     extractCategoriesFromSearchResult,
     extractIconFromCategories,
     extractIconFromSearchResult,
-    refreshMapViewportFromMap, turnCategoriesToCategoryCodes
+    refreshMapViewportFromMap,
+    turnCategoriesToCategoryCodes
 } from "./domain";
 
 describe('map domain', () => {
@@ -232,15 +233,15 @@ describe('map domain', () => {
 
     test('it creates a list of category from category codes', async () => {
         expect(createCategoriesFromCodes(['bar', 'restaurant'])).toEqual([
-            {code: 'bar'},
-            {code: 'restaurant'},
+            {code: 'bar', icon: ''},
+            {code: 'restaurant', icon: ''},
         ]);
     });
 
     test('it turns a list of category to category codes', async () => {
         expect(turnCategoriesToCategoryCodes([
-            {code: 'bar'},
-            {code: 'restaurant'},
+            {code: 'bar', icon: ''},
+            {code: 'restaurant', icon: ''},
         ])).toEqual(['bar', 'restaurant']);
     });
 });

@@ -20,6 +20,7 @@ export type MapViewport = WebMercatorViewportOptions
 
 export type Category = {
     code: string,
+    icon: string,
 }
 
 export type Map = {
@@ -324,7 +325,7 @@ export const refreshMapViewportFromMap = (
 
 export const createCategoriesFromCodes = (categoryCodes: string[]): Category[] => {
     return categoryCodes.map((categoryCode: string): Category => {
-        return {code: categoryCode}
+        return {code: categoryCode, icon: ''} // todo
     });
 }
 

@@ -229,7 +229,7 @@ const MarkerEditionForm: React.FC<{
                         return categories.map((category: Category, index: number) => (
                             <Chip
                                 {...getTagProps({index})}
-                                icon={<MarkerIcon icon={category.code}/>}
+                                icon={<MarkerIcon icon={category.icon}/>}
                                 variant="outlined"
                                 key={index}
                                 label={category.code}
@@ -238,7 +238,7 @@ const MarkerEditionForm: React.FC<{
                     }}
                     renderOption={(category: Category) => (
                         <>
-                            <MarkerIcon icon={category.code}/>
+                            <MarkerIcon icon={category.icon}/>
                             <span className={classes.categoryOption}>{category.code}</span>
                         </>
                     )}
