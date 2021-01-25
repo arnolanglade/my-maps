@@ -1,5 +1,5 @@
 import HttpClient from "../../application/HttpClient";
-import {Map, Marker} from "./domain";
+import {Category, Map, Marker} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
@@ -52,6 +52,12 @@ export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> =>
 
 export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map> => {
     const response = await httpClient.delete(`/maps/${map.mapId}/markers/${marker.markerId}`);
+
+    return response.data;
+}
+
+export const askForAllCategories = async (): Promise<Category[]> => {
+    const response = await httpClient.get(`/categories`);
 
     return response.data;
 }

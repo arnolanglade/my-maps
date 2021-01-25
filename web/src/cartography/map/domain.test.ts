@@ -1,10 +1,11 @@
 import {
+    createCategoriesFromCodes,
     createMarkerFromLocation,
     createMarkerFromSearchResult,
     extractCategoriesFromSearchResult,
     extractIconFromCategories,
     extractIconFromSearchResult,
-    refreshMapViewportFromMap
+    refreshMapViewportFromMap, turnCategoriesToCategoryCodes
 } from "./domain";
 
 describe('map domain', () => {
@@ -227,5 +228,19 @@ describe('map domain', () => {
         expect(viewport.latitude).toEqual(46.2276);
         expect(viewport.longitude).toEqual(2.2137);
         expect(viewport.zoom).toEqual(5);
+    });
+
+    test('it creates a list of category from category codes', async () => {
+        expect(createCategoriesFromCodes(['bar', 'restaurant'])).toEqual([
+            {code: 'bar'},
+            {code: 'restaurant'},
+        ]);
+    });
+
+    test('it turns a list of category to category codes', async () => {
+        expect(turnCategoriesToCategoryCodes([
+            {code: 'bar'},
+            {code: 'restaurant'},
+        ])).toEqual(['bar', 'restaurant']);
     });
 });

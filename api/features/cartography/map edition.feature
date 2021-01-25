@@ -146,3 +146,10 @@ Feature: Map edition
     And Arnaud has created a map "Bons plans Bordeaux"
     When Pepito tries to edit "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
+#Rule: Cartographer can asf for all categories (to add them on a marker)
+  Scenario: A cartographer get marker categories
+    Given the following cartographer "Pepito"
+    And the following categories "bar, restaurant, music"
+    When Petito asks for all categories
+    Then Petito gets the categories "bar, restaurant, music"

@@ -21,7 +21,7 @@ use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
-use MyMaps\Domain\Cartography\Query\Map\Icon;
+use MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
@@ -49,9 +49,10 @@ class MapEditionContext implements Context
     private Categories $categories;
     private Cartographers $cartographers;
     private array $normalizedMaps;
-    private array $createdMaps;
+    private array $createdMapIds;
+    private array $addedMarkerIds;
     private $normalizedMap;
-    private array $addedMarker;
+    private array $normalizedMarkerCategories;
 
     public function __construct(
         CommandBus $commandBus,
@@ -149,24 +150,24 @@ class MapEditionContext implements Context
      */
     public function arnaudHasCreatedAMap($username, $mapName, $placeName = null)
     {
-        $this->createdMaps[$mapName] = Uuid::uuid4()->toString();
+        $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
                 'Map description',
                 $username,
-                $this->createdMaps[$mapName]
+                $this->createdMapIds[$mapName]
             )
         );
 
         if (null !== $placeName) {
-            $this->addedMarker[$placeName] = '20f15f56-c401-48bf-a364-5c7e87a3039d';
+            $this->addedMarkerIds[$placeName] = '20f15f56-c401-48bf-a364-5c7e87a3039d';
 
             $this->commandBus->handle(
                 new AddMarkerToMap(
-                    $this->createdMaps[$mapName],
-                    $this->addedMarker[$placeName],
+                    $this->createdMapIds[$mapName],
+                    $this->addedMarkerIds[$placeName],
                     34.42523532,
                     54.45234523,
                     $placeName,
@@ -220,7 +221,7 @@ class MapEditionContext implements Context
     {
         $this->commandBus->handle(
             new AddMarkerToMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
@@ -240,7 +241,7 @@ class MapEditionContext implements Context
     {
         $this->commandBus->handle(
             new AddMarkerToMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
@@ -258,10 +259,10 @@ class MapEditionContext implements Context
      */
     public function theMarkerHasBeenAddedTo($placeName, $mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
 
         $expectedMap = new Map(
-            new MapId($this->createdMaps[$mapName]),
+            new MapId($this->createdMapIds[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
@@ -287,7 +288,7 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 '20f15f56-c401-48bf-a364-5c7e87a3039d',
                 34.42523532,
                 54.45234523,
@@ -367,8 +368,8 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new AddMarkerToMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$markerName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$markerName],
                 14.42523532,
                 54.45234523,
                 'Bubar',
@@ -386,7 +387,7 @@ class MapEditionContext implements Context
     public function pepitoOpensTheMap($username, $mapName)
     {
         try {
-            $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMaps[$mapName], $username))
+            $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMapIds[$mapName], $username))
                 ->normalize();
         } catch (HandlerFailedException $e) {
             if ($e->getPrevious() instanceof UnknownMap) {
@@ -420,8 +421,8 @@ class MapEditionContext implements Context
      */
     public function theMarkerHasBeenDeleteFrom($placeName, $mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
-        if ($map->hasMarker(new MarkerId($this->addedMarker[$placeName]))) {
+        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
+        if ($map->hasMarker(new MarkerId($this->addedMarkerIds[$placeName]))) {
             throw new \Exception("The maker $placeName has not been added");
         }
     }
@@ -433,8 +434,8 @@ class MapEditionContext implements Context
     {
         $this->commandBus->handle(
             new DeleteMarkerFromMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$placeName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$placeName],
                 $username
             )
         );
@@ -447,8 +448,8 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new DeleteMarkerFromMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$placeName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$placeName],
                 $username
             )
         );
@@ -461,7 +462,7 @@ class MapEditionContext implements Context
     {
         $this->commandBus->handle(
             new EditMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
                 $username
@@ -474,9 +475,9 @@ class MapEditionContext implements Context
      */
     public function theMapHasBeenEdited($mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
         $expectedMap = new Map(
-            new MapId($this->createdMaps[$mapName]),
+            new MapId($this->createdMapIds[$mapName]),
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux')
@@ -495,7 +496,7 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new EditMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 'New map name',
                 'map description',
                 $username
@@ -510,7 +511,7 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new EditMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 '',
                 $username
             )
@@ -547,8 +548,8 @@ class MapEditionContext implements Context
     {
         $this->commandBus->handle(
             new EditMarkerOnMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$markerName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$markerName],
                 'Bubar pub',
                 23.42424325,
                 34.235235235,
@@ -563,14 +564,14 @@ class MapEditionContext implements Context
      */
     public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMaps[$mapName]));
+        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
         $expectedMap = new Map(
-            new MapId($this->createdMaps[$mapName]),
+            new MapId($this->createdMapIds[$mapName]),
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
             new Marker(
-                new MarkerId($this->addedMarker[$markerName]),
+                new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),
                 new Location(23.42424325, 34.235235235),
                 new MarkerName('Bubar pub'),
@@ -632,7 +633,7 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                $this->createdMaps[$mapName],
+                $this->createdMapIds[$mapName],
                 'address.432141234',
                 'Bubar pub',
                 23.42424325,
@@ -650,8 +651,8 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$markerName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$markerName],
                 $markerName,
                 23.42424325,
                 34.235235235,
@@ -668,8 +669,8 @@ class MapEditionContext implements Context
     {
         $this->validator->validateMessage(
             new EditMarkerOnMap(
-                $this->createdMaps[$mapName],
-                $this->addedMarker[$markerName],
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$markerName],
                 $markerName,
                 230.42424325,
                 340.235235235,
@@ -677,5 +678,26 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @When :username asks for all categories
+     */
+    public function petitoAsksForAllCategories($username)
+    {
+        $this->normalizedMarkerCategories = $this->queryBus->handle(new AskForAllCategories($username))->normalize();
+    }
+
+    /**
+     * @Then Petito gets the categories :categories
+     */
+    public function petitoGetsTheCategories($categories)
+    {
+        if ($this->normalizedMarkerCategories === $categories) {
+            $expectedCategories = implode(',', $categories);
+            $categories = implode(',', $this->normalizedMarkerCategories);
+
+            throw new \Exception("Expected categories are '$expectedCategories' given '$categories'");
+        }
     }
 }

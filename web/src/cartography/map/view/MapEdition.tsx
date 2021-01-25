@@ -11,7 +11,7 @@ import {
     deleteMarkerFromMap,
     getMap,
     editMap,
-    createNewMap,
+    createNewMap, askForAllCategories,
 } from '../use-case';
 import {
     MapAppBar,
@@ -25,7 +25,7 @@ import {
     refreshMapViewportFromMap,
     Map,
     Marker,
-    MapViewport
+    MapViewport, Category
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
@@ -48,6 +48,7 @@ const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
+    const [categories, setCategories] = useState<Category[]>([]);
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
@@ -63,6 +64,13 @@ const MapEdition: React.FC = () => {
         longitude: 2.2137,
         zoom: 5,
     });
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const categories = await askForAllCategories();
+            setCategories(categories);
+        })()
+    }, []);
 
     useEffect(() => {
         if (!mapId) return;
@@ -257,11 +265,12 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={selectedMarker}
+                    categories={categories}
                     isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
-                    onSwitchToMarkerEditionButtonClick={setMarkerEditionMode}
-                    addMarkerToMap={addMarkerOnSelectedMap}
-                    editMarker={editMarkerOnSelectedMap}
-                    deleteMarkerFromMap={deleteMarkerFromSelectedMap}
+                    onSwitchMarkerEditionMode={setMarkerEditionMode}
+                    onAddMarkerToMap={addMarkerOnSelectedMap}
+                    onEditMarkerOnMap={editMarkerOnSelectedMap}
+                    onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
                 />
 
                 <InteractiveMap

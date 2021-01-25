@@ -18,6 +18,10 @@ export type SearchResult = {
 
 export type MapViewport = WebMercatorViewportOptions
 
+export type Category = {
+    code: string,
+}
+
 export type Map = {
     mapId: string,
     name: string,
@@ -316,4 +320,14 @@ export const refreshMapViewportFromMap = (
         width: viewport.width,
         height: viewport.height,
     };
+}
+
+export const createCategoriesFromCodes = (categoryCodes: string[]): Category[] => {
+    return categoryCodes.map((categoryCode: string): Category => {
+        return {code: categoryCode}
+    });
+}
+
+export const turnCategoriesToCategoryCodes = (categories: Category[]): string[] => {
+    return categories.map((category: Category): string => category.code);
 }
