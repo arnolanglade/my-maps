@@ -9,12 +9,12 @@ use Doctrine\Migrations\AbstractMigration;
 
 final class Version20210125121349 extends AbstractMigration
 {
-    public function getDescription() : string
+    public function getDescription(): string
     {
         return 'Add missing categories';
     }
 
-    public function up(Schema $schema) : void
+    public function up(Schema $schema): void
     {
         $sql = <<<SQL
     INSERT INTO category (code) VALUES
@@ -143,7 +143,7 @@ SQL;
         $this->addSql('ALTER TABLE map ADD markers jsonb');
     }
 
-    public function down(Schema $schema) : void
+    public function down(Schema $schema): void
     {
         $this->throwIrreversibleMigrationException();
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Category\Storage\Query;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Query\Category\Categories;
 use MyMaps\Domain\Cartography\Query\Category\Category;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
@@ -23,9 +24,11 @@ class PostgreSqlCategories implements Categories
     {
         $executeQuery = function (): \Generator {
             try {
+                /** @var Result $statement */
                 $statement = $this->connection->executeQuery('SELECT code FROM category ORDER BY code ASC');
 
                 while ($category = $statement->fetchAssociative()) {
+                    /* @phpstan-ignore-next-line */
                     yield Category::fromState($category);
                 }
             } catch (\Exception $e) {

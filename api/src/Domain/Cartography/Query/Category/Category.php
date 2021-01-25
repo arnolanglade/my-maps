@@ -15,6 +15,9 @@ final class Category
         $this->code = $code;
     }
 
+    /**
+     * @param array{code: string} $state
+     */
     public static function fromState(array $state): self
     {
         return (new State($state, ['code']))
