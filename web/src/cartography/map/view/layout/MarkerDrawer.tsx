@@ -225,17 +225,17 @@ const MarkerEditionForm: React.FC<{
                     getOptionSelected={(option: Category, value: Category): boolean => {
                         return option.code === value.code;
                     }}
-                    renderTags={(categories: Category[], getTagProps: AutocompleteGetTagProps) =>
-                        categories.map((category: Category, index: number) => (
+                    renderTags={(categories: Category[], getTagProps: AutocompleteGetTagProps) => {
+                        return categories.map((category: Category, index: number) => (
                             <Chip
                                 {...getTagProps({index})}
                                 icon={<MarkerIcon icon={category.code}/>}
                                 variant="outlined"
-                                key={category.code}
+                                key={index}
                                 label={category.code}
                             />
                         ))
-                    }
+                    }}
                     renderOption={(category: Category) => (
                         <>
                             <MarkerIcon icon={category.code}/>
@@ -252,7 +252,15 @@ const MarkerEditionForm: React.FC<{
                     )}
                     onChange={(event: any, selectedCategories: (string|Category)[] | null) => {
                         if (null !== selectedCategories) {
-                            setMarkerCategories(turnCategoriesToCategoryCodes(selectedCategories as Category[]));
+                            setMarkerCategories(
+                                selectedCategories.map((category: Category|string): string => {
+                                    if (typeof category === "string") {
+                                        return category;
+                                    }
+
+                                    return category.code;
+                                })
+                            );
                         }
                     }}
                 />
@@ -292,7 +300,6 @@ const MarkerDrawer: React.FC<{
             classes={{
                 paper: classes.drawerPaper,
             }}
-            onClose={() => console.error('onClose')}
         >
             {
                 !isMarkerEditionModeEnabled && marker &&
