@@ -26,6 +26,7 @@ describe('Marker Drawer', () => {
                         addedToMap: true
                     }}
                     isMarkerEditionModeEnabled={false}
+                    categories={[{code: 'bar'}]}
                     onAddMarkerToMap={jest.fn()}
                     onSwitchMarkerEditionMode={jest.fn()}
                     onDeleteMarkerFromMap={jest.fn()}
@@ -63,6 +64,7 @@ describe('Marker Drawer', () => {
                         categories: ['bar', 'museum'],
                         addedToMap: false
                     }}
+                    categories={[{code: 'bar'}]}
                     isMarkerEditionModeEnabled={false}
                     onAddMarkerToMap={jest.fn()}
                     onSwitchMarkerEditionMode={jest.fn()}
@@ -96,6 +98,7 @@ describe('Marker Drawer', () => {
                         categories: ['bar', 'museum'],
                         addedToMap: false
                     }}
+                    categories={[{code: 'bar'}]}
                     isMarkerEditionModeEnabled={true}
                     onSwitchMarkerEditionMode={jest.fn()}
                     onAddMarkerToMap={jest.fn()}
