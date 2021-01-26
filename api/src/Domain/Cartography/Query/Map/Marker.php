@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map;
 
+use MyMaps\Domain\Cartography\Query\Category\Category;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 
@@ -40,7 +41,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]} $state
+     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>} $state
      */
     public static function fromState(array $state): self
     {
@@ -59,7 +60,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[], addedToMap: bool, icon: string, color: string}
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}
      */
     public function normalize(): array
     {
@@ -72,7 +73,10 @@ final class Marker implements ReadModel
             'longitude' => $this->longitude,
             'name' => $this->name,
             'address' => $this->address,
-            'categories' => $this->categories,
+            'categories' => \array_map(
+                fn (string $category): array => Category::fromCode($category)->normalize(),
+                $this->categories
+            ),
             'addedToMap' => true,
         ] + $icon->toArray();
     }

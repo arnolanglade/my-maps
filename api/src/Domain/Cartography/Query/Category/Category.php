@@ -18,6 +18,17 @@ final class Category
         $this->icon = $icon;
     }
 
+    public static function fromCode(string $code): self
+    {
+        try {
+            $icon = (string) Icon::fromCategoryCode($code);
+        } catch (\InvalidArgumentException $e) {
+            $icon = '';
+        }
+
+        return new self($code, $icon);
+    }
+
     /**
      * @param array{code: string} $state
      */
