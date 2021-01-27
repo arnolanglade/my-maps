@@ -120,7 +120,10 @@ class MapSpec extends ObjectBehavior
                     'longitude' => 87.213124322,
                     'name' => 'Bubar',
                     'address' => '5 Rue Louis Blanc, 44200 Nantes',
-                    'categories' => ['alcohol', 'bar'],
+                    'categories' => [
+                        ['code' => 'alcohol', 'icon' => ''],
+                        ['code' => 'bar', 'icon' => 'bar'],
+                    ],
                     'addedToMap' => true,
                     'icon' => 'bar',
                     'color' => '#D4930C',

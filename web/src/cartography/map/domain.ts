@@ -20,6 +20,7 @@ export type MapViewport = WebMercatorViewportOptions
 
 export type Category = {
     code: string,
+    icon: string,
 }
 
 export type Map = {
@@ -38,7 +39,7 @@ export type Marker = {
     name: string
     address: string
     color: string,
-    categories?: string[],
+    categories?: Category[],
     addedToMap: boolean,
 }
 
@@ -244,9 +245,11 @@ export const extractIconFromSearchResult = (searchResult: SearchResult): string 
         .shift() || 'marker';
 }
 
-export const extractIconFromCategories = (categories: string[]): string => {
-    return categories.filter((category: string) => iconSet.includes(category))
-        .shift() || 'marker';
+export const extractIconFromCategories = (categories: Category[]): string => {
+     const category = categories.filter((category: Category) => iconSet.includes(category.icon))
+        .shift()
+
+    return category ? category.icon : 'marker';
 }
 
 export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker => {
@@ -258,7 +261,12 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker
         name: searchResult.text,
         address: searchResult.place_name,
         color: '#f34b21',
-        categories: extractCategoriesFromSearchResult(searchResult),
+        categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): Category => {
+            return {
+                code: categoryCode,
+                icon: categoryCode
+            }
+        }),
         addedToMap: false
     }
 }
@@ -320,14 +328,4 @@ export const refreshMapViewportFromMap = (
         width: viewport.width,
         height: viewport.height,
     };
-}
-
-export const createCategoriesFromCodes = (categoryCodes: string[]): Category[] => {
-    return categoryCodes.map((categoryCode: string): Category => {
-        return {code: categoryCode}
-    });
-}
-
-export const turnCategoriesToCategoryCodes = (categories: Category[]): string[] => {
-    return categories.map((category: Category): string => category.code);
 }

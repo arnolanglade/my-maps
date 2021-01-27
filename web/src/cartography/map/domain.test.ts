@@ -5,7 +5,8 @@ import {
     extractCategoriesFromSearchResult,
     extractIconFromCategories,
     extractIconFromSearchResult,
-    refreshMapViewportFromMap, turnCategoriesToCategoryCodes
+    refreshMapViewportFromMap,
+    turnCategoriesToCategoryCodes
 } from "./domain";
 
 describe('map domain', () => {
@@ -62,8 +63,16 @@ describe('map domain', () => {
     });
 
     test('it extract marker icon from a list of categories', async () => {
-        expect(extractIconFromCategories(['cat1','cat2','bar','museum'])).toEqual('bar');
-        expect(extractIconFromCategories(['cat1','cat2'])).toEqual('marker');
+        expect(extractIconFromCategories([
+            {code: 'cat1', icon: ''},
+            {code: 'cat2', icon: 'cat2'},
+            {code: 'bar', icon: 'bar'},
+            {code: 'museum', icon: 'museum'}
+        ])).toEqual('bar');
+        expect(extractIconFromCategories([
+            {code: 'cat1', icon: ''},
+            {code: 'cat2', icon: 'cat2'},
+        ])).toEqual('marker');
     });
 
     test('it extract marker icon from search result icon', async () => {
@@ -123,7 +132,10 @@ describe('map domain', () => {
             name: 'text',
             address: 'place_name',
             color: '#f34b21',
-            categories: ['bar', 'cat1'],
+            categories: [
+                {code: 'bar', icon: 'bar'},
+                {code: 'cat1', icon: 'cat1'},
+            ],
             addedToMap: false
         });
     });
@@ -228,19 +240,5 @@ describe('map domain', () => {
         expect(viewport.latitude).toEqual(46.2276);
         expect(viewport.longitude).toEqual(2.2137);
         expect(viewport.zoom).toEqual(5);
-    });
-
-    test('it creates a list of category from category codes', async () => {
-        expect(createCategoriesFromCodes(['bar', 'restaurant'])).toEqual([
-            {code: 'bar'},
-            {code: 'restaurant'},
-        ]);
-    });
-
-    test('it turns a list of category to category codes', async () => {
-        expect(turnCategoriesToCategoryCodes([
-            {code: 'bar'},
-            {code: 'restaurant'},
-        ])).toEqual(['bar', 'restaurant']);
     });
 });
