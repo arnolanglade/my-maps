@@ -8,10 +8,8 @@ import MarkerIcon from "./MarkerIcon";
 import {IconButton} from "../../../component";
 import {
     Category,
-    createCategoriesFromCodes,
     extractIconFromCategories,
     Marker,
-    turnCategoriesToCategoryCodes
 } from "../../domain";
 
 const drawerWidth = 500;
@@ -133,10 +131,10 @@ const MarkerDetail: React.FC<{
                     marker.categories?.map(
                         category => {
                             return <Chip
-                                key={category}
-                                icon={<MarkerIcon icon={category}/>}
+                                key={category.code}
+                                icon={<MarkerIcon icon={category.icon}/>}
                                 className={classes.markerCategory}
-                                label={category}
+                                label={category.code}
                                 variant="outlined"
                             />
                         }
@@ -164,7 +162,7 @@ const MarkerEditionForm: React.FC<{
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<string[]>([]);
+    const [markerCategories, setMarkerCategories] = React.useState<Category[]>([]);
 
     useEffect(() => {
         setMarkerName(marker.name);
@@ -220,7 +218,7 @@ const MarkerEditionForm: React.FC<{
                     freeSolo
                     options={categories}
                     aria-label="marker-categories"
-                    value={createCategoriesFromCodes(markerCategories)}
+                    value={markerCategories}
                     getOptionLabel={(option: Category) => option.code}
                     getOptionSelected={(option: Category, value: Category): boolean => {
                         return option.code === value.code;
@@ -253,12 +251,12 @@ const MarkerEditionForm: React.FC<{
                     onChange={(event: any, selectedCategories: (string|Category)[] | null) => {
                         if (null !== selectedCategories) {
                             setMarkerCategories(
-                                selectedCategories.map((category: Category|string): string => {
+                                selectedCategories.map((category: Category|string): Category => {
                                     if (typeof category === "string") {
-                                        return category;
+                                        return {code: category, icon: category};
                                     }
 
-                                    return category.code;
+                                    return category;
                                 })
                             );
                         }

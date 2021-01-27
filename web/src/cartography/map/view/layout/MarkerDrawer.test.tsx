@@ -22,7 +22,10 @@ describe('Marker Drawer', () => {
                         longitude: 43.45432,
                         name: 'Marker name',
                         address: 'Marker address',
-                        categories: ['bar', 'museum'],
+                        categories: [
+                            {code: 'bar', icon: ''},
+                            {code: 'museum', icon: ''}
+                        ],
                         addedToMap: true
                     }}
                     isMarkerEditionModeEnabled={false}
@@ -61,7 +64,10 @@ describe('Marker Drawer', () => {
                         longitude: 43.45432,
                         name: 'Marker name',
                         address: 'Marker address',
-                        categories: ['bar', 'museum'],
+                        categories: [
+                            {code: 'bar', icon: ''},
+                            {code: 'museum', icon: ''}
+                        ],
                         addedToMap: false
                     }}
                     categories={[{code: 'bar'}]}
@@ -95,7 +101,10 @@ describe('Marker Drawer', () => {
                         longitude: 43.45432,
                         name: 'Marker name',
                         address: 'Marker address',
-                        categories: ['bar', 'museum'],
+                        categories: [
+                            {code: 'bar', icon: ''},
+                            {code: 'museum', icon: ''}
+                        ],
                         addedToMap: false
                     }}
                     categories={[{code: 'bar'}]}
