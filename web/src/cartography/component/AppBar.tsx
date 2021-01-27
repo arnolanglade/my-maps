@@ -6,9 +6,8 @@ import SettingsIcon from '@material-ui/icons/Settings';
 import {makeStyles} from "@material-ui/core/styles";
 
 const useStyles = makeStyles((theme) => ({
-    profileButton: {
+    menuAction: {
         color: '#FFFFFF',
-        padding: 0
     },
     menu: {
         flexGrow: 1,
@@ -21,9 +20,15 @@ const useStyles = makeStyles((theme) => ({
 
 const MapAppBar: React.FC<{
     title?: string,
-    openMapListDrawer: () => void,
-    openProfilePopover: (event: MouseEvent<HTMLButtonElement>) => void
-}> = ({title, openMapListDrawer, openProfilePopover}) => {
+    isOpenSettingsActionDisplayed?: boolean,
+    onOpenMenuClick: () => void,
+    onOpenProfileClick: (event: MouseEvent<HTMLButtonElement>) => void
+}> = ({
+          title,
+          isOpenSettingsActionDisplayed = false,
+          onOpenMenuClick,
+          onOpenProfileClick
+      }) => {
     const classes = useStyles();
 
     return (
@@ -34,7 +39,7 @@ const MapAppBar: React.FC<{
                         data-testid="openMapListDrawer"
                         color="inherit"
                         aria-label="open drawer"
-                        onClick={openMapListDrawer}
+                        onClick={onOpenMenuClick}
                         edge="start"
                     >
                         <MenuIcon/>
@@ -42,23 +47,28 @@ const MapAppBar: React.FC<{
                     <Typography
                         variant="h6"
                         noWrap
-                        onClick={openMapListDrawer}
+                        onClick={onOpenMenuClick}
                         className={classes.menuTitle}
                     >
                         {title}
                     </Typography>
                 </>
+                {
+                    isOpenSettingsActionDisplayed &&
+                    <IconButton
+                        className={classes.menuAction}
+                        data-testid="open-settings-action"
+                    >
+                        <SettingsIcon fontSize={"large"}/>
+                    </IconButton>
+                }
                 <IconButton
-                    className={classes.profileButton}
-                >
-                    <SettingsIcon fontSize={"large"} />
-                </IconButton>
-                <IconButton
+                    edge="end"
                     data-testid="openProfilePopover"
-                    onClick={openProfilePopover}
-                    className={classes.profileButton}
+                    onClick={onOpenProfileClick}
+                    className={classes.menuAction}
                 >
-                    <AccountCircleIcon fontSize={"large"} />
+                    <AccountCircleIcon fontSize={"large"}/>
                 </IconButton>
             </Toolbar>
         </AppBar>

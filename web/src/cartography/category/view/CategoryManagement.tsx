@@ -37,9 +37,9 @@ const CategoryManagement: React.FC = () => {
         <div>
             <AppBar
                 title="Category management"
-                openMapListDrawer={() => {
+                onOpenMenuClick={() => {
                 }}
-                openProfilePopover={(event) => {
+                onOpenProfileClick={(event) => {
                 }}
             />
             <div className={classes.container}>

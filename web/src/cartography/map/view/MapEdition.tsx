@@ -241,11 +241,11 @@ const MapEdition: React.FC = () => {
         <div>
             <AppBar
                 title={selectedMap?.name}
-                openMapListDrawer={() => {
+                onOpenMenuClick={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                     closeMarkerDrawer();
                 }}
-                openProfilePopover={(event) => setProfilePopoverAnchor(event.currentTarget)}
+                onOpenProfileClick={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
             <ProfilePopover
