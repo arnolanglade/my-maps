@@ -10,6 +10,8 @@
   "password": "Mot de passe",
   "secondPassword": "Confirmer votre mot de passe",
   "email": "Couriel",
+  "category": "Catégorie",
+  "icon": "Icône",
   "identity.createAccount": "Créé votre compte",
   "identity.buttonCreateAccount": "Créé votre compte",
   "identity.buttonLogin": "Connexion",
