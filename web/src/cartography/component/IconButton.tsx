@@ -1,6 +1,6 @@
 import React, {ReactNode} from "react";
-import {Avatar, IconButton as Button, Tooltip} from "@material-ui/core";
 import {useIntl} from "react-intl";
+import {Avatar, IconButton as Button, Tooltip} from "@material-ui/core";
 
 const IconButton: React.FC<{
     title: string,

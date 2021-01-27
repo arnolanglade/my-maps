@@ -5,22 +5,23 @@ import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {ProfilePopover} from "../../cartographer";
+import {AppBar} from "../../component";
 import {
-    addMarkerToMap,
-    editMarkerOnMap,
-    deleteMarkerFromMap,
-    getMap,
-    editMap,
-    createNewMap, askForAllCategories,
-} from '../use-case';
-import {
-    MapAppBar,
     MapListDrawer,
     CreateMapDialog,
     EditMapDialog,
     InteractiveMap,
     MarkerDrawer
 } from "./layout";
+import {
+    addMarkerToMap,
+    editMarkerOnMap,
+    deleteMarkerFromMap,
+    getMap,
+    editMap,
+    createNewMap,
+    askForAllCategories,
+} from '../use-case';
 import {
     refreshMapViewportFromMap,
     Map,
@@ -238,7 +239,7 @@ const MapEdition: React.FC = () => {
 
     return (
         <div>
-            <MapAppBar
+            <AppBar
                 title={selectedMap?.name}
                 openMapListDrawer={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);

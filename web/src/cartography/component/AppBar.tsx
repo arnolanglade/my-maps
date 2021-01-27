@@ -2,6 +2,7 @@ import React, {MouseEvent} from "react";
 import {AppBar, IconButton, Toolbar, Typography} from "@material-ui/core";
 import MenuIcon from "@material-ui/icons/Menu";
 import AccountCircleIcon from "@material-ui/icons/AccountCircle";
+import SettingsIcon from '@material-ui/icons/Settings';
 import {makeStyles} from "@material-ui/core/styles";
 
 const useStyles = makeStyles((theme) => ({
@@ -47,6 +48,11 @@ const MapAppBar: React.FC<{
                         {title}
                     </Typography>
                 </>
+                <IconButton
+                    className={classes.profileButton}
+                >
+                    <SettingsIcon fontSize={"large"} />
+                </IconButton>
                 <IconButton
                     data-testid="openProfilePopover"
                     onClick={openProfilePopover}

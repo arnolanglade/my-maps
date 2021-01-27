@@ -4,11 +4,9 @@ import {useIntl} from "react-intl";
 import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
 import {Chip, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps, AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
-import {
-    MapAppBar,
-} from "../../map/view/layout";
 import {iconSet} from "../../map/domain";
 import MarkerIcon from "../../map/view/layout/MarkerIcon";
+import {AppBar} from "../../component";
 
 const useStyles = makeStyles((theme) => ({
     container: {
@@ -37,7 +35,7 @@ const CategoryManagement: React.FC = () => {
 
     return (
         <div>
-            <MapAppBar
+            <AppBar
                 title="Category management"
                 openMapListDrawer={() => {
                 }}
