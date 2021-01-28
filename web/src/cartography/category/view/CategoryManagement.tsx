@@ -36,11 +36,12 @@ const CategoryManagement: React.FC = () => {
     return (
         <div>
             <AppBar
+                profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                locale="en"
                 title="Category management"
-                onOpenMenuClick={() => {
-                }}
-                onOpenProfileClick={(event) => {
-                }}
+                onOpenMenu={() => {}}
+                onLogout={() => {}}
+                onLanguageSwitch={(language:string) => {}}
             />
             <div className={classes.container}>
                 <DataGrid

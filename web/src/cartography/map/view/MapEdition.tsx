@@ -240,12 +240,16 @@ const MapEdition: React.FC = () => {
     return (
         <div>
             <AppBar
+                profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
                 title={selectedMap?.name}
-                onOpenMenuClick={() => {
+                locale="en"
+                onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                     closeMarkerDrawer();
                 }}
-                onOpenProfileClick={(event) => setProfilePopoverAnchor(event.currentTarget)}
+                onLogout={() => {}}
+                onLanguageSwitch={(language:string) => {}}
+                // onOpenProfileClick={(event) => setProfilePopoverAnchor(event.currentTarget)}
             />
 
             <ProfilePopover
