@@ -14,7 +14,7 @@ import {
     Typography
 } from "@material-ui/core";
 import {Add, ChevronLeft, Edit} from "@material-ui/icons";
-import IconButton from "../../../../component/IconButton";
+import IconButton from "../../../component/IconButton";
 import {Map} from "../../domain";
 
 const drawerWidth = 500;

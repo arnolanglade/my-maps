@@ -25,7 +25,7 @@ import {
     MapViewport, Category
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import PageLayout from "../../PageLayout";
+import PageLayout from "../../component/PageLayout";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
