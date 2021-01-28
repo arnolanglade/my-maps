@@ -6,7 +6,7 @@ import {Chip, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps, AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
 import {iconSet} from "../../map/domain";
 import MarkerIcon from "../../map/view/layout/MarkerIcon";
-import {AppBar} from "../../component";
+import {AppBar} from "../../../component";
 
 const useStyles = makeStyles((theme) => ({
     container: {

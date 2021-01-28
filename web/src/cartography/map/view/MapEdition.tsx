@@ -5,7 +5,7 @@ import {useParams} from "react-router-dom";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {ProfilePopover} from "../../cartographer";
-import {AppBar} from "../../component";
+import {AppBar} from "../../../component";
 import {
     MapListDrawer,
     CreateMapDialog,
