@@ -1,6 +1,7 @@
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
+import {Category} from "../category/domain";
 
 export type SearchResult = {
     center: number[],
@@ -17,11 +18,6 @@ export type SearchResult = {
 }
 
 export type MapViewport = WebMercatorViewportOptions
-
-export type Category = {
-    code: string,
-    icon: string,
-}
 
 export type Map = {
     mapId: string,

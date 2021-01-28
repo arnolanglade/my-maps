@@ -6,10 +6,10 @@ import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from '@material-ui/lab/Autocomplete';
 import {IconButton, MarkerIcon} from "../../../component";
 import {
-    Category,
     extractIconFromCategories,
     Marker,
 } from "../../domain";
+import {Category} from "../../../category/domain";
 
 const drawerWidth = 500;
 

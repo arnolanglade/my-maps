@@ -16,16 +16,18 @@ import {
     getMap,
     editMap,
     createNewMap,
-    askForAllCategories,
+
 } from '../use-case';
 import {
     refreshMapViewportFromMap,
     Map,
     Marker,
-    MapViewport, Category
+    MapViewport
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
+import {Category} from "../../category/domain";
+import {askForAllCategories} from "../../category/use-case";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();

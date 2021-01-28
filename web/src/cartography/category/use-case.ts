@@ -1,0 +1,10 @@
+import HttpClient from "../../application/HttpClient";
+import {Category} from "./domain";
+
+const httpClient: HttpClient = new HttpClient();
+
+export const askForAllCategories = async (): Promise<Category[]> => {
+    const response = await httpClient.get(`/categories`);
+
+    return response.data;
+}

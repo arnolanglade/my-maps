@@ -1,5 +1,6 @@
 import HttpClient from "../../application/HttpClient";
-import {Category, Map, Marker} from "./domain";
+import {Map, Marker} from "./domain";
+import {Category} from "../category/domain";
 
 const httpClient: HttpClient = new HttpClient();
 
@@ -62,8 +63,3 @@ export const deleteMarkerFromMap = async (map: Map, marker: Marker): Promise<Map
     return response.data;
 }
 
-export const askForAllCategories = async (): Promise<Category[]> => {
-    const response = await httpClient.get(`/categories`);
-
-    return response.data;
-}
