@@ -3,7 +3,7 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
-import ProfilePopover from "./ProfilePopover";
+import PageLayout from "./PageLayout";
 
 describe('Profile Popover', () => {
     test('when a user logs out he is redirected to the login page', async () => {
@@ -20,11 +20,11 @@ describe('Profile Popover', () => {
                 "logout": "Logout",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <ProfilePopover
-                        isProfilePopoverOpen={true}
-                        profilePopoverAnchor={<button/>}
-                        closeProfilePopover={jest.fn()}
-                    />
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
                     <Route
                         path="*"
                         render={({history, location}) => {
@@ -36,6 +36,7 @@ describe('Profile Popover', () => {
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByTestId('open-profile'));
         fireEvent.click(screen.getByText('Logout'));
 
         await waitFor(() => {
@@ -58,11 +59,11 @@ describe('Profile Popover', () => {
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <ProfilePopover
-                        isProfilePopoverOpen={true}
-                        profilePopoverAnchor={<button/>}
-                        closeProfilePopover={jest.fn()}
-                    />
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
                     <ToastContainer
                         position="bottom-right"
                         pauseOnFocusLoss
@@ -78,11 +79,12 @@ describe('Profile Popover', () => {
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByTestId('open-profile'));
         fireEvent.click(screen.getByText('Logout'));
 
         await waitFor(() => {
             expect(testLocation.pathname).toBe("/maps");
-            screen.getByText('An error occurred, please try again.');
+            expect(screen.getByText('An error occurred, please try again.')).toBeTruthy();
         });
     });
 
@@ -96,17 +98,19 @@ describe('Profile Popover', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <ProfilePopover
-                    isProfilePopoverOpen={true}
-                    profilePopoverAnchor={<button/>}
-                    closeProfilePopover={jest.fn()}
-                />
+                <PageLayout onOpenMenu={jest.fn()}>
+                    <div>
+                        App content
+                    </div>
+                </PageLayout>
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByTestId('open-profile'));
+
         await waitFor(() => {
-            screen.getByText('Pepito');
-            screen.getByText('pepito@gmail.com');
+            expect(screen.getByText('Pepito')).toBeTruthy();
+            expect(screen.getByText('pepito@gmail.com')).toBeTruthy();
         });
     });
 });

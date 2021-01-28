@@ -35,11 +35,11 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapAppBar: React.FC<{
-    profile: { username: string, email: string },
+    profile?: { username: string, email: string },
     locale: string,
     title?: string,
     isOpenSettingsActionDisplayed?: boolean,
-    onOpenMenu: () => void,
+    onOpenMenu?: () => void,
     onLogout: () => void,
     onLanguageSwitch: (language: string) => void,
 }> = ({
@@ -113,8 +113,8 @@ const MapAppBar: React.FC<{
             >
                 <div className={classes.profilePopover}>
                     <AccountCircle fontSize={"large"} color={"primary"}/>
-                    <Typography variant={"h5"}>{profile.username}</Typography>
-                    <Typography variant={"subtitle1"}>{profile.email}</Typography>
+                    <Typography variant={"h5"}>{profile?.username}</Typography>
+                    <Typography variant={"subtitle1"}>{profile?.email}</Typography>
 
                     <Button
                         variant="contained"

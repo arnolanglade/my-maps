@@ -1,11 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import {useHistory} from 'react-router-dom';
-import {makeStyles} from "@material-ui/core/styles";
-import {useParams} from "react-router-dom";
+import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {ProfilePopover} from "../../cartographer";
-import {AppBar} from "../../../component";
 import {
     MapListDrawer,
     CreateMapDialog,
@@ -29,23 +25,9 @@ import {
     MapViewport, Category
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-
-const useStyles = makeStyles((theme) => ({
-    mapContainer: {
-        width: '100%',
-        position: 'absolute',
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            height: 'calc(100vh - 56px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            height: 'calc(100vh - 64px)',
-        },
-    },
-}));
+import PageLayout from "../../PageLayout";
 
 const MapEdition: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
@@ -58,7 +40,6 @@ const MapEdition: React.FC = () => {
     const [isCreateMapDialogOpen, setCreateMapDialogState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
-    const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         latitude: 46.2276,
@@ -98,7 +79,7 @@ const MapEdition: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedMap, refreshMapViewportFrom]);
 
-    const createMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
+    const createMap = async (name: string, description: string): Promise<{ [key: string]: string } | undefined> => {
         try {
             const map = await createNewMap(name, description);
             setMapViewportInitialized(false);
@@ -116,7 +97,7 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const editSelectedMap = async (name: string, description: string): Promise<{ [key:string]:string }|undefined> => {
+    const editSelectedMap = async (name: string, description: string): Promise<{ [key: string]: string } | undefined> => {
         if (!mapToEdit) return;
         try {
             await editMap(mapToEdit.mapId, name, description);
@@ -238,27 +219,14 @@ const MapEdition: React.FC = () => {
     }
 
     return (
-        <div>
-            <AppBar
-                profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+        <>
+            <PageLayout
                 title={selectedMap?.name}
-                locale="en"
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                     closeMarkerDrawer();
                 }}
-                onLogout={() => {}}
-                onLanguageSwitch={(language:string) => {}}
-                // onOpenProfileClick={(event) => setProfilePopoverAnchor(event.currentTarget)}
-            />
-
-            <ProfilePopover
-                isProfilePopoverOpen={Boolean(profilePopoverAnchor)}
-                closeProfilePopover={() => setProfilePopoverAnchor(undefined)}
-                profilePopoverAnchor={profilePopoverAnchor}
-            />
-
-            <div className={classes.mapContainer}>
+            >
                 <MapListDrawer
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
@@ -291,8 +259,7 @@ const MapEdition: React.FC = () => {
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
                 />
-            </div>
-
+            </PageLayout>
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 onCreationFormSubmit={createMap}
@@ -304,7 +271,7 @@ const MapEdition: React.FC = () => {
                 onRenamingFormSubmit={editSelectedMap}
                 closeDialog={() => setMapToEdit(undefined)}
             />
-        </div>
+        </>
     );
 }
 

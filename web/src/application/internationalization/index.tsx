@@ -13,7 +13,7 @@ type Translations = {
 const defaultLocale = navigator.language.split(/[-_]/)[0] || 'en';
 const translations: Translations = {en, fr};
 
-export const Context = React.createContext<{locale:string, selectLanguage: (locale:string) => void}>({
+export const IntlContext = React.createContext<{locale:string, selectLanguage: (locale:string) => void}>({
     locale: defaultLocale,
     selectLanguage: (locale: string) => {},
 });
@@ -28,11 +28,11 @@ const IntlProvider: React.FC = ({children}) => {
     }
 
     return (
-        <Context.Provider value={{locale, selectLanguage}}>
+        <IntlContext.Provider value={{locale, selectLanguage}}>
             <IntlProviderReact locale={locale} messages={messages}>
                 {children}
             </IntlProviderReact>
-        </Context.Provider>
+        </IntlContext.Provider>
     );
 };
 
