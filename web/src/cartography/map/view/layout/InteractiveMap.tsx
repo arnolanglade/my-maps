@@ -8,16 +8,21 @@ import ReactMapGL, {
     NavigationControl,
     ScaleControl
 } from "react-map-gl";
+import {
+    Menu,
+    MenuItem,
+    PopoverPosition
+} from "@material-ui/core";
 import Geocoder from "react-map-gl-geocoder";
-import MarkerIcon from "./MarkerIcon";
+import {MarkerIcon} from "../../../component";
 import {
     Marker,
     SearchResult,
     MapViewport,
     createMarkerFromSearchResult,
-    extractIconFromSearchResult, createMarkerFromLocation
+    extractIconFromSearchResult,
+    createMarkerFromLocation
 } from "../../domain";
-import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 
 const useStyles = makeStyles((theme) => ({
     control: {

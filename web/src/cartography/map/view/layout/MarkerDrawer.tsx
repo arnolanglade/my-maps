@@ -4,8 +4,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from '@material-ui/lab/Autocomplete';
-import MarkerIcon from "./MarkerIcon";
-import {IconButton} from "../../../component";
+import {IconButton, MarkerIcon} from "../../../component";
 import {
     Category,
     extractIconFromCategories,

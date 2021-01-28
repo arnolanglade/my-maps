@@ -5,7 +5,7 @@ import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import PageLayout from "./PageLayout";
 
-describe('Profile Popover', () => {
+describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',

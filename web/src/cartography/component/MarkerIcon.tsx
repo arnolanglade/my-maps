@@ -1,6 +1,6 @@
 import React from "react";
 import icons from "./marker.svg";
-import {iconSet} from "../../domain";
+import {iconSet} from "../map/domain";
 
 const MarkerIcon: React.FC<{
     icon: string,
@@ -8,7 +8,13 @@ const MarkerIcon: React.FC<{
     size?: number,
     className?: string,
     onClick?: () => void,
-}> = ({icon, color, size = 20, className, onClick}) => {
+}> = ({
+          icon,
+          color,
+          size = 20,
+          className,
+          onClick
+      }) => {
     if (!iconSet.includes(icon)) {
         return null;
     }
