@@ -1,24 +1,15 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
-import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
-import {Chip, TextField} from "@material-ui/core";
-import Autocomplete, {AutocompleteGetTagProps, AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
+import {ColDef, DataGrid, RowModel, ValueFormatterParams} from '@material-ui/data-grid';
+import {TextField} from "@material-ui/core";
+import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
 import {iconSet} from "../../map/domain";
 import {PageLayout, MarkerIcon} from "../../component";
+import {askForAllCategories} from "../use-case";
+import {Category} from "../domain";
 
 const useStyles = makeStyles((theme) => ({
-    container: {
-        width: '100%',
-        position: 'absolute',
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            height: 'calc(100vh - 56px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            height: 'calc(100vh - 64px)',
-        },
-    },
     iconAutocomplete: {
         // width: '100%',
         lineHeight: '38px'
@@ -31,14 +22,31 @@ const useStyles = makeStyles((theme) => ({
 const CategoryManagement: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const [categories, setCategories] = useState<RowModel[]>();
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const categories = await askForAllCategories();
+            setCategories(
+                categories.map((category: Category) => {
+                    return {
+                        ...category,
+                        ...{id: category.code}
+                    }
+                })
+            );
+        })();
+    }, []);
 
     return (
         <PageLayout
-            title="Category management"
+            title={formatMessage({id: "cartography.categoryManagement"})}
             onOpenMenu={() => {
             }}
         >
             <DataGrid
+                pagination
+                pageSize={20}
                 disableColumnMenu
                 columns={[
                     {
@@ -56,17 +64,6 @@ const CategoryManagement: React.FC = () => {
                                 className={classes.iconAutocomplete}
                                 defaultValue={params.value as string}
                                 fullWidth
-                                renderTags={(icons: string[], getTagProps: AutocompleteGetTagProps) => {
-                                    return icons.map((icon: string, index: number) => (
-                                        <Chip
-                                            {...getTagProps({index})}
-                                            icon={<MarkerIcon icon={icon}/>}
-                                            variant="outlined"
-                                            key={index}
-                                            label={icon}
-                                        />
-                                    ))
-                                }}
                                 renderOption={(icon: string) => (
                                     <>
                                         <MarkerIcon icon={icon}/>
@@ -86,19 +83,14 @@ const CategoryManagement: React.FC = () => {
                                 }}
                                 onChange={(event: any, selectedCategories: string | null): void => {
                                     if (null !== selectedCategories) {
-                                        alert(selectedCategories);
+                                        alert(params.getValue('code') + '---' + selectedCategories);
                                     }
                                 }}
                             />
                         )
                     }
                 ] as ColDef[]}
-                rows={[
-                    {id: 'bar', code: 'bar', icon: 'bar'},
-                    {id: 'cat', code: 'cat', icon: ''},
-                    {id: 'park', code: 'park', icon: 'restaurant'},
-                    {id: 'cat-cat', code: 'cat-cat', icon: 'park'},
-                ]}
+                rows={categories||[]}
             />
         </PageLayout>
     );

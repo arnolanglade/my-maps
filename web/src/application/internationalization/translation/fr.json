@@ -43,5 +43,6 @@
   "cartography.addMarkerAtLocation": "Ajouter un marker à cet emplacement",
   "cartography.deleteMarker": "Supprimer ce marker de la carte",
   "cartography.updateMarker": "Mettre à jour le marker",
-  "cartography.createMap": "Créer une nouvelle carte"
+  "cartography.createMap": "Créer une nouvelle carte",
+  "cartography.categoryManagement": "Gestion des Categories"
 }
