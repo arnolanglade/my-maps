@@ -1,22 +1,21 @@
 import HttpClient from "../../application/HttpClient";
-import {AutocompleteModel, CategoryClass} from "./domain";
-import {RowModel} from "@material-ui/data-grid";
+import {CategoryAutocompleteOption, CategoryClass, CategoryDatagridRow} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const askForAllCategories = async (): Promise<AutocompleteModel[]> => {
+export const askForAllCategories = async (): Promise<CategoryAutocompleteOption[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data.map(
-        (category: {code: string, icon: string}): AutocompleteModel => new CategoryClass(category).toAutocompleteModel()
+        (category: {code: string, icon: string}): CategoryAutocompleteOption => new CategoryClass(category).toAutocompleteOption()
     );
 }
 
-export const getAllCategoriesToDisplayDatagrid = async (): Promise<RowModel[]> => {
+export const getAllCategoriesToDisplayDatagrid = async (): Promise<CategoryDatagridRow[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data.map(
-        (category: {code: string, icon: string}): RowModel => new CategoryClass(category).toDatagridRowModel()
+        (category: {code: string, icon: string}): CategoryDatagridRow => new CategoryClass(category).toDatagridRow()
     );
 }
 

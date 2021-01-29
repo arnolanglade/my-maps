@@ -27,13 +27,13 @@ import {
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
 import {askForAllCategories} from "../../category/use-case";
-import {AutocompleteModel} from "../../category/domain";
+import {CategoryAutocompleteOption} from "../../category/domain";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
-    const [categories, setCategories] = useState<AutocompleteModel[]>([]);
+    const [categories, setCategories] = useState<CategoryAutocompleteOption[]>([]);
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();

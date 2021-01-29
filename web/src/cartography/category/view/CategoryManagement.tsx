@@ -1,12 +1,13 @@
 import React, {useEffect, useState} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
-import {ColDef, DataGrid, RowModel, ValueFormatterParams} from '@material-ui/data-grid';
+import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
 import {TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
 import {iconSet} from "../../map/domain";
 import {PageLayout, MarkerIcon} from "../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
+import {CategoryDatagridRow} from "../domain";
 
 const useStyles = makeStyles((theme) => ({
     iconAutocomplete: {
@@ -21,7 +22,7 @@ const useStyles = makeStyles((theme) => ({
 const CategoryManagement: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [categories, setCategories] = useState<RowModel[]>([]);
+    const [categories, setCategories] = useState<CategoryDatagridRow[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {

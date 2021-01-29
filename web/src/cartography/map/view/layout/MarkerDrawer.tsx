@@ -10,7 +10,7 @@ import {
     extractIconFromCategories,
     Marker,
 } from "../../domain";
-import {AutocompleteModel} from "../../../category/domain";
+import {CategoryAutocompleteOption} from "../../../category/domain";
 
 const drawerWidth = 500;
 
@@ -150,7 +150,7 @@ const MarkerDetail: React.FC<{
 
 const MarkerEditionForm: React.FC<{
     marker: Marker,
-    categories: AutocompleteModel[],
+    categories: CategoryAutocompleteOption[],
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
@@ -219,12 +219,12 @@ const MarkerEditionForm: React.FC<{
                     options={categories}
                     aria-label="marker-categories"
                     value={markerCategories.map(category => {return {code: category.code, label: category.code, icon: category.icon}})}
-                    getOptionLabel={(option: AutocompleteModel) => option.label}
-                    getOptionSelected={(option: AutocompleteModel, value: AutocompleteModel): boolean => {
+                    getOptionLabel={(option: CategoryAutocompleteOption) => option.label}
+                    getOptionSelected={(option: CategoryAutocompleteOption, value: CategoryAutocompleteOption): boolean => {
                         return option.code === value.code;
                     }}
-                    renderTags={(categories: AutocompleteModel[], getTagProps: AutocompleteGetTagProps) => {
-                        return categories.map((category: AutocompleteModel, index: number) => (
+                    renderTags={(categories: CategoryAutocompleteOption[], getTagProps: AutocompleteGetTagProps) => {
+                        return categories.map((category: CategoryAutocompleteOption, index: number) => (
                             <Chip
                                 {...getTagProps({index})}
                                 icon={<MarkerIcon icon={category.icon}/>}
@@ -234,7 +234,7 @@ const MarkerEditionForm: React.FC<{
                             />
                         ))
                     }}
-                    renderOption={(category: AutocompleteModel) => (
+                    renderOption={(category: CategoryAutocompleteOption) => (
                         <>
                             <MarkerIcon icon={category.icon}/>
                             <span className={classes.categoryOption}>{category.label}</span>
@@ -248,10 +248,10 @@ const MarkerEditionForm: React.FC<{
                             placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
                         />
                     )}
-                    onChange={(event: any, selectedCategories: (string|AutocompleteModel)[] | null) => {
+                    onChange={(event: any, selectedCategories: (string|CategoryAutocompleteOption)[] | null) => {
                         if (null !== selectedCategories) {
                             setMarkerCategories(
-                                selectedCategories.map((category: AutocompleteModel|string): MarkerCategory => {
+                                selectedCategories.map((category: CategoryAutocompleteOption|string): MarkerCategory => {
                                     if (typeof category === "string") {
                                         return {code: category, icon: category};
                                     }
@@ -272,7 +272,7 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    categories: AutocompleteModel[],
+    categories: CategoryAutocompleteOption[],
     isMarkerEditionModeEnabled: boolean,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
     onAddMarkerToMap: (marker: Marker) => void,
