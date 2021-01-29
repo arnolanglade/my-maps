@@ -1,10 +1,11 @@
 import HttpClient from "../../application/HttpClient";
-import {Category, CategoryClass} from "./domain";
+import {CategoryClass} from "./domain";
 import {RowModel} from "@material-ui/data-grid";
+import {MarkerCategory} from "../map/domain";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const askForAllCategories = async (): Promise<Category[]> => {
+export const askForAllCategories = async (): Promise<MarkerCategory[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data;

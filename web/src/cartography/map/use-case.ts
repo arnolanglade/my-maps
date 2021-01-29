@@ -1,6 +1,5 @@
 import HttpClient from "../../application/HttpClient";
-import {Map, Marker} from "./domain";
-import {Category} from "../category/domain";
+import {MarkerCategory, Map, Marker} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
@@ -34,7 +33,7 @@ export const editMap = async (mapId: string, name: string, description: string):
 }
 
 export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const categories = marker.categories?.map((category: Category) => category.code)
+    const categories = marker.categories?.map((category: MarkerCategory) => category.code)
 
     const response = await httpClient.post(`/maps/add-markers`, {
         mapId: map.mapId,
@@ -46,7 +45,7 @@ export const addMarkerToMap = async (map: Map, marker: Marker): Promise<Map> => 
 }
 
 export const editMarkerOnMap = async (map: Map, marker: Marker): Promise<Map> => {
-    const categories = marker.categories?.map((category: Category) => category.code)
+    const categories = marker.categories?.map((category: MarkerCategory) => category.code)
 
     const response = await httpClient.post(`/maps/edit-markers`, {
         mapId: map.mapId,

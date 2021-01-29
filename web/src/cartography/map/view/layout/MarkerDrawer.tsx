@@ -6,10 +6,10 @@ import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from '@material-ui/lab/Autocomplete';
 import {IconButton, MarkerIcon} from "../../../component";
 import {
+    MarkerCategory,
     extractIconFromCategories,
     Marker,
 } from "../../domain";
-import {Category} from "../../../category/domain";
 
 const drawerWidth = 500;
 
@@ -149,7 +149,7 @@ const MarkerDetail: React.FC<{
 
 const MarkerEditionForm: React.FC<{
     marker: Marker,
-    categories: Category[],
+    categories: MarkerCategory[],
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
@@ -161,7 +161,7 @@ const MarkerEditionForm: React.FC<{
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<Category[]>([]);
+    const [markerCategories, setMarkerCategories] = React.useState<MarkerCategory[]>([]);
 
     useEffect(() => {
         setMarkerName(marker.name);
@@ -218,12 +218,12 @@ const MarkerEditionForm: React.FC<{
                     options={categories}
                     aria-label="marker-categories"
                     value={markerCategories}
-                    getOptionLabel={(option: Category) => option.code}
-                    getOptionSelected={(option: Category, value: Category): boolean => {
+                    getOptionLabel={(option: MarkerCategory) => option.code}
+                    getOptionSelected={(option: MarkerCategory, value: MarkerCategory): boolean => {
                         return option.code === value.code;
                     }}
-                    renderTags={(categories: Category[], getTagProps: AutocompleteGetTagProps) => {
-                        return categories.map((category: Category, index: number) => (
+                    renderTags={(categories: MarkerCategory[], getTagProps: AutocompleteGetTagProps) => {
+                        return categories.map((category: MarkerCategory, index: number) => (
                             <Chip
                                 {...getTagProps({index})}
                                 icon={<MarkerIcon icon={category.icon}/>}
@@ -233,7 +233,7 @@ const MarkerEditionForm: React.FC<{
                             />
                         ))
                     }}
-                    renderOption={(category: Category) => (
+                    renderOption={(category: MarkerCategory) => (
                         <>
                             <MarkerIcon icon={category.icon}/>
                             <span className={classes.categoryOption}>{category.code}</span>
@@ -247,10 +247,10 @@ const MarkerEditionForm: React.FC<{
                             placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
                         />
                     )}
-                    onChange={(event: any, selectedCategories: (string|Category)[] | null) => {
+                    onChange={(event: any, selectedCategories: (string|MarkerCategory)[] | null) => {
                         if (null !== selectedCategories) {
                             setMarkerCategories(
-                                selectedCategories.map((category: Category|string): Category => {
+                                selectedCategories.map((category: MarkerCategory|string): MarkerCategory => {
                                     if (typeof category === "string") {
                                         return {code: category, icon: category};
                                     }
@@ -271,7 +271,7 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    categories: Category[],
+    categories: MarkerCategory[],
     isMarkerEditionModeEnabled: boolean,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
     onAddMarkerToMap: (marker: Marker) => void,

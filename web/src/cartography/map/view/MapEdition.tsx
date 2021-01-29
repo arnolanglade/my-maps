@@ -22,18 +22,17 @@ import {
     refreshMapViewportFromMap,
     Map,
     Marker,
-    MapViewport
+    MapViewport, MarkerCategory
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
-import {Category} from "../../category/domain";
 import {askForAllCategories} from "../../category/use-case";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
-    const [categories, setCategories] = useState<Category[]>([]);
+    const [categories, setCategories] = useState<MarkerCategory[]>([]);
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();

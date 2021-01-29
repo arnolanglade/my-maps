@@ -1,10 +1,5 @@
 import {RowModel} from "@material-ui/data-grid";
 
-export type Category = {
-    code: string,
-    icon: string,
-}
-
 export class CategoryClass {
     private code: string;
     private icon: string;

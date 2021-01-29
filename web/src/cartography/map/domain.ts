@@ -1,7 +1,6 @@
 import {WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
-import {Category} from "../category/domain";
 
 export type SearchResult = {
     center: number[],
@@ -35,8 +34,13 @@ export type Marker = {
     name: string
     address: string
     color: string,
-    categories?: Category[],
+    categories?: MarkerCategory[],
     addedToMap: boolean,
+}
+
+export type MarkerCategory = {
+    code: string,
+    icon: string,
 }
 
 export const iconSet = [
@@ -241,8 +245,8 @@ export const extractIconFromSearchResult = (searchResult: SearchResult): string 
         .shift() || 'marker';
 }
 
-export const extractIconFromCategories = (categories: Category[]): string => {
-     const category = categories.filter((category: Category) => iconSet.includes(category.icon))
+export const extractIconFromCategories = (categories: MarkerCategory[]): string => {
+     const category = categories.filter((category: MarkerCategory) => iconSet.includes(category.icon))
         .shift()
 
     return category ? category.icon : 'marker';
@@ -257,7 +261,7 @@ export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker
         name: searchResult.text,
         address: searchResult.place_name,
         color: '#f34b21',
-        categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): Category => {
+        categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): MarkerCategory => {
             return {
                 code: categoryCode,
                 icon: categoryCode
