@@ -6,8 +6,7 @@ import {TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
 import {iconSet} from "../../map/domain";
 import {PageLayout, MarkerIcon} from "../../component";
-import {askForAllCategories} from "../use-case";
-import {Category} from "../domain";
+import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 
 const useStyles = makeStyles((theme) => ({
     iconAutocomplete: {
@@ -22,19 +21,12 @@ const useStyles = makeStyles((theme) => ({
 const CategoryManagement: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [categories, setCategories] = useState<RowModel[]>();
+    const [categories, setCategories] = useState<RowModel[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const categories = await askForAllCategories();
-            setCategories(
-                categories.map((category: Category) => {
-                    return {
-                        ...category,
-                        ...{id: category.code}
-                    }
-                })
-            );
+            const categories = await getAllCategoriesToDisplayDatagrid();
+            setCategories(categories);
         })();
     }, []);
 
@@ -81,16 +73,16 @@ const CategoryManagement: React.FC = () => {
                                         }}
                                     />
                                 }}
-                                onChange={(event: any, selectedCategories: string | null): void => {
-                                    if (null !== selectedCategories) {
-                                        alert(params.getValue('code') + '---' + selectedCategories);
+                                onChange={async (event: any, selectedCategory: string | null): Promise<void> => {
+                                    if (null !== selectedCategory) {
+                                        await changeCategoryIcon(params.getValue('code') as string, selectedCategory)
                                     }
                                 }}
                             />
                         )
                     }
                 ] as ColDef[]}
-                rows={categories||[]}
+                rows={categories}
             />
         </PageLayout>
     );
