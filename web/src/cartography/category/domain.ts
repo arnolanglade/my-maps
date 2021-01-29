@@ -1,5 +1,11 @@
 import {RowModel} from "@material-ui/data-grid";
 
+export type AutocompleteModel = {
+    code: string,
+    label: string,
+    icon: string,
+}
+
 export class CategoryClass {
     private code: string;
     private icon: string;
@@ -13,6 +19,14 @@ export class CategoryClass {
         return {
             id: this.code,
             code: this.code,
+            icon: this.icon,
+        }
+    }
+
+    public toAutocompleteModel(): AutocompleteModel {
+        return {
+            code: this.code,
+            label: this.code,
             icon: this.icon,
         }
     }

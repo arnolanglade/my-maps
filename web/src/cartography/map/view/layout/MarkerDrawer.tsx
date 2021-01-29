@@ -10,6 +10,7 @@ import {
     extractIconFromCategories,
     Marker,
 } from "../../domain";
+import {AutocompleteModel} from "../../../category/domain";
 
 const drawerWidth = 500;
 
@@ -149,7 +150,7 @@ const MarkerDetail: React.FC<{
 
 const MarkerEditionForm: React.FC<{
     marker: Marker,
-    categories: MarkerCategory[],
+    categories: AutocompleteModel[],
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
@@ -217,26 +218,26 @@ const MarkerEditionForm: React.FC<{
                     freeSolo
                     options={categories}
                     aria-label="marker-categories"
-                    value={markerCategories}
-                    getOptionLabel={(option: MarkerCategory) => option.code}
-                    getOptionSelected={(option: MarkerCategory, value: MarkerCategory): boolean => {
+                    value={markerCategories.map(category => {return {code: category.code, label: category.code, icon: category.icon}})}
+                    getOptionLabel={(option: AutocompleteModel) => option.label}
+                    getOptionSelected={(option: AutocompleteModel, value: AutocompleteModel): boolean => {
                         return option.code === value.code;
                     }}
-                    renderTags={(categories: MarkerCategory[], getTagProps: AutocompleteGetTagProps) => {
-                        return categories.map((category: MarkerCategory, index: number) => (
+                    renderTags={(categories: AutocompleteModel[], getTagProps: AutocompleteGetTagProps) => {
+                        return categories.map((category: AutocompleteModel, index: number) => (
                             <Chip
                                 {...getTagProps({index})}
                                 icon={<MarkerIcon icon={category.icon}/>}
                                 variant="outlined"
                                 key={index}
-                                label={category.code}
+                                label={category.label}
                             />
                         ))
                     }}
-                    renderOption={(category: MarkerCategory) => (
+                    renderOption={(category: AutocompleteModel) => (
                         <>
                             <MarkerIcon icon={category.icon}/>
-                            <span className={classes.categoryOption}>{category.code}</span>
+                            <span className={classes.categoryOption}>{category.label}</span>
                         </>
                     )}
                     renderInput={(params) => (
@@ -247,15 +248,15 @@ const MarkerEditionForm: React.FC<{
                             placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
                         />
                     )}
-                    onChange={(event: any, selectedCategories: (string|MarkerCategory)[] | null) => {
+                    onChange={(event: any, selectedCategories: (string|AutocompleteModel)[] | null) => {
                         if (null !== selectedCategories) {
                             setMarkerCategories(
-                                selectedCategories.map((category: MarkerCategory|string): MarkerCategory => {
+                                selectedCategories.map((category: AutocompleteModel|string): MarkerCategory => {
                                     if (typeof category === "string") {
                                         return {code: category, icon: category};
                                     }
 
-                                    return category;
+                                    return {code: category.code, icon: category.icon};
                                 })
                             );
                         }
@@ -271,7 +272,7 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    categories: MarkerCategory[],
+    categories: AutocompleteModel[],
     isMarkerEditionModeEnabled: boolean,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
     onAddMarkerToMap: (marker: Marker) => void,

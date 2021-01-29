@@ -1,7 +1,7 @@
-import {getAllCategoriesToDisplayDatagrid} from "./use-case";
+import {askForAllCategories, getAllCategoriesToDisplayDatagrid} from "./use-case";
 
 describe('category use cases', () => {
-    test('it get all categories', async () => {
+    test('it get all categories to display them on a datagrid', async () => {
         HttpMock.onGet('/categories').reply(200, [
             {
                 code: 'bar',
@@ -24,6 +24,34 @@ describe('category use cases', () => {
             {
                 id: 'restaurant',
                 code: 'restaurant',
+                icon: 'restaurant-icon'
+            }
+        ]);
+    });
+
+    test('it ask for available categories to add them on a marker', async () => {
+        HttpMock.onGet('/categories').reply(200, [
+            {
+                code: 'bar',
+                icon: 'bar-icon'
+            },
+            {
+                code: 'restaurant',
+                icon: 'restaurant-icon'
+            },
+        ]);
+
+        const categories = await askForAllCategories();
+
+        expect(categories).toEqual([
+            {
+                code: 'bar',
+                label: 'bar',
+                icon: 'bar-icon'
+            },
+            {
+                code: 'restaurant',
+                label: 'restaurant',
                 icon: 'restaurant-icon'
             }
         ]);
