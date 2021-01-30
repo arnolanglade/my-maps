@@ -8,8 +8,8 @@ export type CategoryAutocompleteOption = {
 }
 
 export class CategoryClass {
-    private code: string;
-    private icon: string;
+    public readonly code: string;
+    public readonly icon: string;
 
     constructor(state: {code: string, icon: string}) {
         this.code = state.code;

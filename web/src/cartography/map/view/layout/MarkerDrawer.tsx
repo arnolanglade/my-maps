@@ -10,6 +10,7 @@ import {
 } from "../../domain";
 import {CategoryAutocompleteOption} from "../../../category/domain";
 import CategoryAutocomplete from "../../../category/view/layout/CategoryAutocomplete";
+import {IconSet} from "../../../component/MarkerIcon";
 
 const drawerWidth = 500;
 
@@ -158,24 +159,16 @@ const MarkerEditionForm: React.FC<{
       }) => {
     const classes = useStyles();
     const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<CategoryAutocompleteOption[]>([]);
+    const [markerCategories, setMarkerCategories] = React.useState<MarkerCategory[]>([]);
 
     useEffect(() => {
         setMarkerName(marker.name);
-        setMarkerCategories(
-            marker.categories?.map((category: MarkerCategory) => {
-                return {
-                    code: category.code,
-                    label: category.code,
-                    icon: category.icon
-                }
-            }) || []
-        );
+        setMarkerCategories(marker.categories||[]);
     }, [marker]);
 
     return (
         <>
-            <MarkerTitle icon={extractIconFromCategories(markerCategories)}>
+            <MarkerTitle icon={new IconSet().matchFirstIconCode(markerCategories.map((category: MarkerCategory): string => category.code))}>
                 <TextField
                     value={markerName}
                     aria-label="marker-name"
@@ -218,9 +211,20 @@ const MarkerEditionForm: React.FC<{
             <Divider/>
             <div className={classes.markerInformation}>
                 <CategoryAutocomplete
-                    value={markerCategories}
+                    value={markerCategories.map((category: MarkerCategory) => {
+                        return {
+                            code: category.code,
+                            label: category.code,
+                            icon: category.icon
+                        }
+                    })}
                     onChange={(selectedCategories: CategoryAutocompleteOption[]): void => {
-                        setMarkerCategories(selectedCategories);
+                        setMarkerCategories(selectedCategories.map((option: CategoryAutocompleteOption) => {
+                            return {
+                                code: option.code,
+                                icon: option.icon
+                            }
+                        }));
                     }}
                 />
                 <p>
