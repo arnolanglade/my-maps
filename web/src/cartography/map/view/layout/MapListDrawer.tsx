@@ -15,7 +15,7 @@ import {
 } from "@material-ui/core";
 import {Add, ChevronLeft, Edit} from "@material-ui/icons";
 import IconButton from "../../../component/IconButton";
-import {Map} from "../../domain";
+import {Map, MapClass} from "../../domain";
 
 const drawerWidth = 500;
 
@@ -65,12 +65,12 @@ const MapListDrawer: React.FC<{
     refreshMapList: boolean,
     selectMap: () => void,
     openCreateMapDialog: () => void,
-    openEditMapDialog: (map: Map) => void,
+    openEditMapDialog: (map: MapClass) => void,
     closeDrawer: () => void,
 }> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openEditMapDialog, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [maps, setMaps] = useState<Map[]>();
+    const [maps, setMaps] = useState<MapClass[]>();
     const history = useHistory();
 
     useEffect(() => {
@@ -110,22 +110,20 @@ const MapListDrawer: React.FC<{
             <Divider/>
 
             <List>
-                {maps?.map((map, index) => (
+                {maps?.map((map: MapClass) => (
                     <ListItem
                         button
-                        key={map.mapId}
+                        key={map.mapId()}
                         className={classes.mapListItem}
                         onClick={() => {
                             selectMap()
                             closeDrawer();
-                            history.push(`/maps/${map.mapId}`);
+                            history.push(`/maps/${map.mapId()}`);
                         }}
                     >
                         <ListItemText
-                            primary={map.name}
-                            secondary={map.description}
-
-                            key={map.mapId}
+                            primary={map.name()}
+                            secondary={map.description()}
                         />
                         <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
                             <IconButton

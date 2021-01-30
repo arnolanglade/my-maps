@@ -16,13 +16,11 @@ import {
     getMap,
     editMap,
     createNewMap,
-
 } from '../use-case';
 import {
     refreshMapViewportFromMap,
-    Map,
     Marker,
-    MapViewport,
+    MapViewport, MapClass, MarkerClass,
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
@@ -31,10 +29,10 @@ const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
-    const [selectedMap, setSelectedMap] = useState<Map>();
-    const [mapToEdit, setMapToEdit] = useState<Map>();
-    const [selectedMarker, setSelectedMarker] = useState<Marker>();
-    const [searchResult, setSearchResult] = useState<Marker>();
+    const [selectedMap, setSelectedMap] = useState<MapClass>();
+    const [mapToEdit, setMapToEdit] = useState<MapClass>();
+    const [selectedMarker, setSelectedMarker] = useState<MarkerClass>();
+    const [searchResult, setSearchResult] = useState<MarkerClass>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [isCreateMapDialogOpen, setCreateMapDialogState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
@@ -77,7 +75,7 @@ const MapEdition: React.FC = () => {
             setMapViewportInitialized(false);
             setCreateMapDialogState(false);
             toggleRefreshMapList(!refreshMapList);
-            history.push(`/maps/${map.mapId}`)
+            history.push(`/maps/${map.mapId()}`)
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             const response = e.response;
@@ -92,10 +90,9 @@ const MapEdition: React.FC = () => {
     const editSelectedMap = async (name: string, description: string): Promise<{ [key: string]: string } | undefined> => {
         if (!mapToEdit) return;
         try {
-            await editMap(mapToEdit.mapId, name, description);
-            if (mapToEdit.mapId === selectedMap?.mapId) {
-                selectedMap.name = name;
-                setSelectedMap(selectedMap);
+            await editMap(mapToEdit.mapId(), name, description);
+            if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
+                setSelectedMap(selectedMap.edit(name, description));
             }
             setMapToEdit(undefined);
             toggleRefreshMapList(!refreshMapList);
@@ -110,17 +107,13 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const addMarkerOnSelectedMap = async (marker: Marker) => {
+    const addMarkerOnSelectedMap = async (marker: MarkerClass) => {
         if (!selectedMap) return;
         try {
-            const newMap = await addMarkerToMap(selectedMap, marker);
+            const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
             hideSearchResultFromMap();
             setSelectedMap(newMap);
-            setSelectedMarker(
-                newMap.markers
-                    .slice(-1)
-                    .pop()
-            );
+            setSelectedMarker(newMap.getLastAddedMarker());
             setMarkerEditionMode(false);
             toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
         } catch (e) {
@@ -128,16 +121,12 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const editMarkerOnSelectedMap = async (marker: Marker) => {
-        if (!selectedMap) return;
+    const editMarkerOnSelectedMap = async (marker: MarkerClass) => {
+        if (!selectedMap || !selectedMarker) return;
         try {
-            const newMap = await editMarkerOnMap(selectedMap, marker);
+            const newMap = await editMarkerOnMap(selectedMap.mapId(), marker);
             setSelectedMap(newMap);
-            setSelectedMarker(
-                newMap.markers
-                    .filter((marker: Marker) => marker.markerId === selectedMarker?.markerId)
-                    .shift()
-            );
+            setSelectedMarker(newMap.getMarkerById(selectedMarker.markerId()));
             setMarkerEditionMode(false);
             toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
         } catch (e) {
@@ -145,10 +134,10 @@ const MapEdition: React.FC = () => {
         }
     }
 
-    const deleteMarkerFromSelectedMap = async (marker: Marker) => {
+    const deleteMarkerFromSelectedMap = async (marker: MarkerClass) => {
         if (!selectedMap) return;
         try {
-            const newMap = await deleteMarkerFromMap(selectedMap, marker);
+            const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
             closeMarkerDrawer();
             setSelectedMap(newMap);
             toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
@@ -163,7 +152,7 @@ const MapEdition: React.FC = () => {
         setMarkerEditionMode(false);
     }
 
-    const displaySearchResultOnMap = (marker: Marker): void => {
+    const displaySearchResultOnMap = (marker: MarkerClass): void => {
         setSearchResult(marker);
         setSelectedMarker(marker);
         setMarkerEditionMode(true);
@@ -174,7 +163,7 @@ const MapEdition: React.FC = () => {
         setMarkerEditionMode(false);
     }
 
-    const openMarkerDrawer = (marker: Marker): void => {
+    const openMarkerDrawer = (marker: MarkerClass): void => {
         setSelectedMarker(marker);
         setMapListDrawerState(false);
         setMarkerEditionMode(false);
@@ -183,37 +172,18 @@ const MapEdition: React.FC = () => {
     const dragMarkerToNewLocationOnSelectedMap = (latitude: number, longitude: number) => {
         if (!selectedMap || !selectedMarker) return;
 
-        setSelectedMap({
-            ...selectedMap,
-            ...{
-                markers: selectedMap.markers.map((marker: Marker) => {
-                    if (selectedMarker?.markerId === marker.markerId) {
-                        marker.latitude = latitude;
-                        marker.longitude = longitude;
-                    }
-
-                    return marker;
-                })
-            }
-        });
-
-        setSelectedMarker({
-            ...selectedMarker,
-            ...{
-                latitude: latitude,
-                longitude: longitude,
-            }
-        });
+        setSelectedMap(selectedMap.moveMarkerToNewLocation(selectedMarker.markerId(), latitude, longitude));
+        setSelectedMarker(selectedMarker.move(latitude, longitude));
     }
 
-    const isDraggableMarker = (marker: Marker): boolean => {
-        return selectedMarker?.markerId === marker.markerId && isMarkerEditionModeEnabled;
+    const isDraggableMarker = (marker: MarkerClass): boolean => {
+        return selectedMarker?.markerId() === marker.markerId() && isMarkerEditionModeEnabled;
     }
 
     return (
         <>
             <PageLayout
-                title={selectedMap?.name}
+                title={selectedMap?.name()}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                     closeMarkerDrawer();
@@ -223,7 +193,7 @@ const MapEdition: React.FC = () => {
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     openCreateMapDialog={() => setCreateMapDialogState(true)}
-                    openEditMapDialog={(map: Map) => setMapToEdit(map)}
+                    openEditMapDialog={(map: MapClass) => setMapToEdit(map)}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
                 />
@@ -238,17 +208,17 @@ const MapEdition: React.FC = () => {
                 />
 
                 <InteractiveMap
-                    markers={selectedMap?.markers}
+                    markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
                     isEditable={Boolean(mapId)}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
                     onSearchResultCleared={hideSearchResultFromMap}
-                    onSearchResultSelected={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onSearchResultSelected={(marker: MarkerClass) => displaySearchResultOnMap(marker)}
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
-                    onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onManualMarkerAddition={(marker: MarkerClass) => displaySearchResultOnMap(marker)}
                 />
             </PageLayout>
             <CreateMapDialog

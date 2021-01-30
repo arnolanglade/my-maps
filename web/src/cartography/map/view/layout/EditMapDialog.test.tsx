@@ -3,6 +3,7 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import EditMapDialog from "./EditMapDialog";
+import {MapClass} from "../../domain";
 
 describe('Edit a map dialog', () => {
     test('when data submitted are invalid, the popin stays open and form error are displayed', async () => {
@@ -15,11 +16,14 @@ describe('Edit a map dialog', () => {
                 "cancel": "Cancel",
             }}>
                 <EditMapDialog
-                    map={{
-                        mapId: 'mapId',
-                        name: 'name',
-                        description: 'description',
-                    }}
+                    map={
+                        new MapClass({
+                            mapId: 'mapId',
+                            name: 'name',
+                            description: 'description',
+                            markers: []
+                        })
+                    }
                     onRenamingFormSubmit={() => {
                         return {
                             name: 'name error',

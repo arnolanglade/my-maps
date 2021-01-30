@@ -1,7 +1,5 @@
 import {
-    createMarkerFromLocation,
-    createMarkerFromSearchResult,
-    extractCategoriesFromSearchResult, MarkerClass,
+    extractCategoriesFromSearchResult, MapClass, MarkerClass,
     refreshMapViewportFromMap,
 } from "./domain";
 
@@ -58,134 +56,95 @@ describe('map domain', () => {
         })).toEqual(['beer', 'cat1', 'cat2', 'cat3']);
     });
 
-    test('it creates marker from search result', async () => {
-        expect(createMarkerFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                maki: 'bar',
-                category: 'cat1,bar'
-            }
-        })).toEqual({
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'text',
-            address: 'place_name',
-            color: '#f34b21',
-            categories: [
-                {code: 'bar', icon: 'bar'},
-                {code: 'cat1', icon: 'cat1'},
-            ],
-            addedToMap: false
-        });
-    });
-
-    test('it creates a marker from a location', async () => {
-        expect(createMarkerFromLocation(12.12354, 32.123568)).toEqual({
-            mapboxId: '',
-            icon: 'marker',
-            latitude: 12.12354,
-            longitude: 32.123568,
-            name: '',
-            address: '',
-            color: '#f34b21',
-            categories: [],
-            addedToMap: false,
-        });
-    });
-
-    test('it computes map viewport from a list of marker', async () => {
-        expect(
-            refreshMapViewportFromMap(
-                {height: 1024, width: 1024},
-                {
-                    mapId: 'mapId',
-                    name: 'name',
-                    markers: [
-                        {
-                            mapboxId: 'id',
-                            icon: 'bar',
-                            latitude: 47.206724,
-                            longitude: -1.554783,
-                            name: 'name',
-                            address: 'address',
-                            color: '#FFF',
-                            addedToMap: true,
-                        },
-                        {
-                            mapboxId: 'id',
-                            icon: 'bar',
-                            latitude: 47.1573855,
-                            longitude: -1.6048395,
-                            name: 'name',
-                            address: 'address',
-                            color: '#FFF',
-                            addedToMap: true,
-                        },
-                        {
-                            mapboxId: 'id',
-                            icon: 'bar',
-                            latitude: 47.212177,
-                            longitude: -1.561763,
-                            name: 'name',
-                            address: 'address',
-                            color: '#FFF',
-                            addedToMap: true,
-                        },
-                    ]
-                }
-            )
-        ).toEqual({
-            longitude: -1.5798112499995307,
-            latitude: 47.18478831914181,
-            zoom: 12.811092072967885,
-            pitch: 0,
-            bearing: 0,
-            altitude: 1.5,
-            width: 1024,
-            height: 1024,
-        });
-    });
-
-    test('The zoom level should be 10 is there is only one marker on the map', async () => {
-        const viewport = refreshMapViewportFromMap(
-            {height: 1024, width: 1024},
-            {
-                mapId: 'mapId',
-                name: 'name',
-                markers: [
-                    {
-                        mapboxId: 'id',
-                        icon: 'bar',
-                        latitude: 47.206724,
-                        longitude: -1.554783,
-                        name: 'name',
-                        address: 'address',
-                        color: '#FFF',
-                        addedToMap: true,
-                    },
-                ]
-            }
-        );
-
-        expect(viewport.zoom).toEqual(10);
-    });
-
-    test('The map is centered on France if there is no marker in it', async () => {
-        const viewport = refreshMapViewportFromMap(
-            {height: 1024, width: 1024},
-            {mapId: 'mapId', name: 'name', markers: []}
-        );
-
-        expect(viewport.latitude).toEqual(46.2276);
-        expect(viewport.longitude).toEqual(2.2137);
-        expect(viewport.zoom).toEqual(5);
-    });
+    // test('it computes map viewport from a list of marker', async () => {
+    //     expect(
+    //         refreshMapViewportFromMap(
+    //             {height: 1024, width: 1024},
+    //             {
+    //                 mapId: 'mapId',
+    //                 name: 'name',
+    //                 description: '',
+    //                 markers: [
+    //                     {
+    //                         mapboxId: 'id',
+    //                         icon: 'bar',
+    //                         latitude: 47.206724,
+    //                         longitude: -1.554783,
+    //                         name: 'name',
+    //                         address: 'address',
+    //                         color: '#FFF',
+    //                         addedToMap: true,
+    //                     },
+    //                     {
+    //                         mapboxId: 'id',
+    //                         icon: 'bar',
+    //                         latitude: 47.1573855,
+    //                         longitude: -1.6048395,
+    //                         name: 'name',
+    //                         address: 'address',
+    //                         color: '#FFF',
+    //                         addedToMap: true,
+    //                     },
+    //                     {
+    //                         mapboxId: 'id',
+    //                         icon: 'bar',
+    //                         latitude: 47.212177,
+    //                         longitude: -1.561763,
+    //                         name: 'name',
+    //                         address: 'address',
+    //                         color: '#FFF',
+    //                         addedToMap: true,
+    //                     },
+    //                 ]
+    //             }
+    //         )
+    //     ).toEqual({
+    //         longitude: -1.5798112499995307,
+    //         latitude: 47.18478831914181,
+    //         zoom: 12.811092072967885,
+    //         pitch: 0,
+    //         bearing: 0,
+    //         altitude: 1.5,
+    //         width: 1024,
+    //         height: 1024,
+    //     });
+    // });
+    //
+    // test('The zoom level should be 10 is there is only one marker on the map', async () => {
+    //     const viewport = refreshMapViewportFromMap(
+    //         {height: 1024, width: 1024},
+    //         {
+    //             mapId: 'mapId',
+    //             name: 'name',
+    //             description: '',
+    //             markers: [
+    //                 {
+    //                     mapboxId: 'id',
+    //                     icon: 'bar',
+    //                     latitude: 47.206724,
+    //                     longitude: -1.554783,
+    //                     name: 'name',
+    //                     address: 'address',
+    //                     color: '#FFF',
+    //                     addedToMap: true,
+    //                 },
+    //             ]
+    //         }
+    //     );
+    //
+    //     expect(viewport.zoom).toEqual(10);
+    // });
+    //
+    // test('The map is centered on France if there is no marker in it', async () => {
+    //     const viewport = refreshMapViewportFromMap(
+    //         {height: 1024, width: 1024},
+    //         {mapId: 'mapId', name: 'name', description: '', markers: []}
+    //     );
+    //
+    //     expect(viewport.latitude).toEqual(46.2276);
+    //     expect(viewport.longitude).toEqual(2.2137);
+    //     expect(viewport.zoom).toEqual(5);
+    // });
 });
 
 describe('Marker model', () => {
@@ -203,6 +162,7 @@ describe('Marker model', () => {
                 }
             })
         ).toEqual(new MarkerClass({
+            markerId: '',
             mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
@@ -223,6 +183,7 @@ describe('Marker model', () => {
             MarkerClass.fromLocation(12.12354, 32.123568)
         ).toEqual(
             new MarkerClass({
+                markerId: '',
                 mapboxId: '',
                 icon: 'marker',
                 latitude: 12.12354,
@@ -277,5 +238,358 @@ describe('Marker model', () => {
                 addedToMap: false
             })
         );
+    });
+
+    test('it moves a marker to a new location', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(marker.move(44.5423, 53.4321)).toEqual(new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 44.5423,
+            longitude: 53.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            color: '#f34b21',
+            addedToMap: false
+        }));
+    });
+
+    test('it check if a marker is identified by the given id', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(marker.isIdentifiedBy('markerId')).toEqual(true);
+        expect(marker.isIdentifiedBy('id')).toEqual(false);
+    });
+
+    test('it has properties', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'marker address',
+            categories: [
+                {code: 'restaurant', icon: 'restaurant-icon'},
+                {code: 'bar', icon: 'bar-icon'},
+            ],
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(marker.markerId()).toEqual('markerId');
+        expect(marker.latitude()).toEqual(34.5423);
+        expect(marker.longitude()).toEqual(23.4321);
+        expect(marker.color()).toEqual('#f34b21');
+        expect(marker.address()).toEqual('marker address');
+        expect(marker.name()).toEqual('marker name');
+        expect(marker.isAddedToTheMap()).toEqual(false);
+        expect(marker.icon()).toEqual('bar');
+        expect(marker.categories()).toEqual([
+            {code: 'restaurant', icon: 'restaurant-icon'},
+            {code: 'bar', icon: 'bar-icon'},
+        ]);
+    });
+
+    test('it turns a marker into data to submit', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            categories: [
+                {code: 'restaurant', icon: 'restaurant-icon'},
+                {code: 'bar', icon: 'bar-icon'},
+            ],
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(marker.toDataToSubmit()).toEqual({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            categories: ['restaurant', 'bar'],
+            color: '#f34b21',
+            addedToMap: false
+        });
+    });
+});
+
+describe('Map model', () => {
+    test('it build a map from state', async () => {
+        expect(
+            MapClass.fromState({
+                mapId: 'mapId',
+                name: 'map name',
+                description: 'description',
+                markers: [
+                    {
+                        markerId: 'markerId',
+                        mapboxId: 'id',
+                        icon: 'bar',
+                        latitude: 47.206724,
+                        longitude: -1.554783,
+                        name: 'name',
+                        address: 'address',
+                        color: '#FFF',
+                        addedToMap: true,
+                    },
+                ]
+            })).toEqual(
+            new MapClass({
+                mapId: 'mapId',
+                name: 'map name',
+                description: 'description',
+                markers: [
+                    new MarkerClass({
+                        markerId: 'markerId',
+                        mapboxId: 'id',
+                        icon: 'bar',
+                        latitude: 47.206724,
+                        longitude: -1.554783,
+                        name: 'name',
+                        address: 'address',
+                        color: '#FFF',
+                        addedToMap: true,
+                    }),
+                ]
+            }));
+    });
+
+    test('it has properties', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            markers: [
+                new MarkerClass({
+                    markerId: 'markerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+            ]
+        });
+
+        expect(map.mapId()).toEqual('mapId');
+        expect(map.name()).toEqual('map name');
+        expect(map.description()).toEqual('map description');
+        expect(map.markers()).toEqual([
+            new MarkerClass({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                icon: 'bar',
+                latitude: 47.206724,
+                longitude: -1.554783,
+                name: 'name',
+                address: 'address',
+                color: '#FFF',
+                addedToMap: true,
+            }),
+        ]);
+    });
+
+    test('it edits the map', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            markers: []
+        });
+
+        expect(map.edit('new map name', 'new description')).toEqual(new MapClass({
+            mapId: 'mapId',
+            name: 'new map name',
+            description: 'new description',
+            markers: []
+        }));
+    });
+
+    test('it move a marker on the map', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            markers: [
+                new MarkerClass({
+                    markerId: 'markerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+            ]
+        });
+
+        expect(
+            map.moveMarkerToNewLocation('markerId', 57.206724, -15.554783)
+        ).toEqual(
+            new MapClass({
+                mapId: 'mapId',
+                name: 'map name',
+                description: 'description',
+                markers: [
+                    new MarkerClass({
+                        markerId: 'markerId',
+                        mapboxId: 'id',
+                        icon: 'bar',
+                        latitude: 57.206724,
+                        longitude: -15.554783,
+                        name: 'name',
+                        address: 'address',
+                        color: '#FFF',
+                        addedToMap: true,
+                    }),
+                ]
+            })
+        );
+    });
+
+    test('it gets a marker by its id', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            markers: [
+                new MarkerClass({
+                    markerId: 'markerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+                new MarkerClass({
+                    markerId: 'otherMarkerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+            ]
+        });
+
+        expect(
+            map.getMarkerById('otherMarkerId')
+        ).toEqual(
+            new MarkerClass({
+                markerId: 'otherMarkerId',
+                mapboxId: 'id',
+                icon: 'bar',
+                latitude: 47.206724,
+                longitude: -1.554783,
+                name: 'name',
+                address: 'address',
+                color: '#FFF',
+                addedToMap: true,
+            })
+        );
+    });
+
+    test('it gets the last added marker', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            markers: [
+                new MarkerClass({
+                    markerId: 'markerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+                new MarkerClass({
+                    markerId: 'otherMarkerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 47.206724,
+                    longitude: -1.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
+            ]
+        });
+
+        expect(
+            map.getLastAddedMarker()
+        ).toEqual(
+            new MarkerClass({
+                markerId: 'otherMarkerId',
+                mapboxId: 'id',
+                icon: 'bar',
+                latitude: 47.206724,
+                longitude: -1.554783,
+                name: 'name',
+                address: 'address',
+                color: '#FFF',
+                addedToMap: true,
+            })
+        );
+    });
+
+    test('it check if a map is identified by the given id', async () => {
+        const map = new MapClass({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            markers: []
+        });
+
+        expect(map.isIdentifiedBy('mapId')).toEqual(true);
+        expect(map.isIdentifiedBy('id')).toEqual(false);
     });
 });

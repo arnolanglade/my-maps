@@ -17,19 +17,21 @@ describe('Marker Drawer', () => {
                 "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
-                    marker={{
-                        mapboxId: 'poi.432565463563',
-                        icon: 'marker',
-                        latitude: 23.43212,
-                        longitude: 43.45432,
-                        name: 'Marker name',
-                        address: 'Marker address',
-                        categories: [
-                            {code: 'bar', icon: ''},
-                            {code: 'museum', icon: ''}
-                        ],
-                        addedToMap: true
-                    }}
+                    marker={
+                        new MarkerClass({
+                            mapboxId: 'poi.432565463563',
+                            icon: 'marker',
+                            latitude: 23.43212,
+                            longitude: 43.45432,
+                            name: 'Marker name',
+                            address: 'Marker address',
+                            categories: [
+                                {code: 'bar', icon: ''},
+                                {code: 'museum', icon: ''}
+                            ],
+                            addedToMap: true
+                        })
+                    }
                     isMarkerEditionModeEnabled={false}
                     categories={[{code: 'bar'}]}
                     onAddMarkerToMap={jest.fn()}
@@ -61,19 +63,21 @@ describe('Marker Drawer', () => {
                 "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
-                    marker={{
-                        mapboxId: 'poi.432565463563',
-                        icon: 'marker',
-                        latitude: 23.43212,
-                        longitude: 43.45432,
-                        name: 'Marker name',
-                        address: 'Marker address',
-                        categories: [
-                            {code: 'bar', icon: ''},
-                            {code: 'museum', icon: ''}
-                        ],
-                        addedToMap: false
-                    }}
+                    marker={
+                        new MarkerClass({
+                            mapboxId: 'poi.432565463563',
+                            icon: 'marker',
+                            latitude: 23.43212,
+                            longitude: 43.45432,
+                            name: 'Marker name',
+                            address: 'Marker address',
+                            categories: [
+                                {code: 'bar', icon: ''},
+                                {code: 'museum', icon: ''}
+                            ],
+                            addedToMap: false
+                        })
+                    }
                     categories={[{code: 'bar'}]}
                     isMarkerEditionModeEnabled={false}
                     onAddMarkerToMap={jest.fn()}
@@ -100,19 +104,20 @@ describe('Marker Drawer', () => {
                 "cartography.updateMarker": "Update marker",
             }}>
                 <MarkerDrawer
-                    marker={{
-                        mapboxId: 'poi.432565463563',
-                        icon: 'marker',
-                        latitude: 23.43212,
-                        longitude: 43.45432,
-                        name: 'Marker name',
-                        address: 'Marker address',
-                        categories: [
-                            {code: 'bar', icon: ''},
-                            {code: 'museum', icon: ''}
-                        ],
-                        addedToMap: false
-                    }}
+                    marker={
+                        new MarkerClass({
+                            mapboxId: 'poi.432565463563',
+                            icon: 'marker',
+                            latitude: 23.43212,
+                            longitude: 43.45432,
+                            name: 'Marker name',
+                            address: 'Marker address',
+                            categories: [
+                                {code: 'bar', icon: ''},
+                                {code: 'museum', icon: ''}
+                            ],
+                            addedToMap: false
+                        })}
                     categories={[{code: 'bar'}]}
                     isMarkerEditionModeEnabled={true}
                     onSwitchMarkerEditionMode={jest.fn()}

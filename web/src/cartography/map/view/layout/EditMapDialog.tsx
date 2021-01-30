@@ -8,10 +8,10 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
-import {Map} from "../../domain";
+import {MapClass} from "../../domain";
 
 const EditMapDialog: React.FC<{
-    map?: Map,
+    map?: MapClass,
     closeDialog: () => void,
     onRenamingFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
 }> = ({map, closeDialog, onRenamingFormSubmit}) => {
@@ -22,8 +22,8 @@ const EditMapDialog: React.FC<{
 
     useEffect(() => {
         if (map) {
-            setName(map.name);
-            setDescription(map.description);
+            setName(map.name());
+            setDescription(map.description());
         }
     }, [map]);
 

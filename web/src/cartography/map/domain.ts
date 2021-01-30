@@ -27,7 +27,7 @@ export type Map = {
 }
 
 export type Marker = {
-    markerId?: string,
+    markerId: string,
     mapboxId: string,
     icon: string,
     latitude: number,
@@ -61,45 +61,12 @@ export const extractCategoriesFromSearchResult = (searchResult: SearchResult): s
     return categories;
 }
 
-export const createMarkerFromSearchResult = (searchResult: SearchResult): Marker => {
-    return {
-        mapboxId: searchResult.id,
-        latitude: searchResult.center[1],
-        longitude: searchResult.center[0],
-        icon: iconSet.matchFirstIconCode(extractCategoriesFromSearchResult(searchResult)),
-        name: searchResult.text,
-        address: searchResult.place_name,
-        color: '#f34b21',
-        categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): MarkerCategory => {
-            return {
-                code: categoryCode,
-                icon: categoryCode
-            }
-        }),
-        addedToMap: false
-    }
-}
-
-export const createMarkerFromLocation = (latitude: number, longitude: number): Marker => {
-    return {
-        mapboxId: '',
-        latitude: latitude,
-        longitude: longitude,
-        icon: 'marker',
-        name: '',
-        address: '',
-        color: '#f34b21',
-        categories: [],
-        addedToMap: false
-    }
-}
-
 export const refreshMapViewportFromMap = (
     mapViewPort: WebMercatorViewportOptions,
-    map: Map
+    map: MapClass
 ) => {
-    const numberOfMarker = map.markers.length;
-    if (0 === numberOfMarker) {
+    // const numberOfMarker = map.markers.length;
+    if (/*0 === numberOfMarker*/true) { // TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
         return {
             ...mapViewPort,
             ...{
@@ -110,33 +77,33 @@ export const refreshMapViewportFromMap = (
         }
     }
 
-    const firstMarker = map.markers[0];
-    const bounds = map.markers.reduce(
-        (bounds: LngLatBounds, marker: Marker) => bounds.extend([marker.longitude, marker.latitude]),
-        new LngLatBounds(
-            [firstMarker.longitude, firstMarker.latitude],
-            [firstMarker.longitude, firstMarker.latitude]
-        )
-    );
-
-    const viewport = new WebMercatorViewport(mapViewPort)
-        .fitBounds(
-            [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
-            {
-                padding: 100,
-            }
-        );
-
-    return {
-        longitude: viewport.longitude,
-        latitude: viewport.latitude,
-        zoom: 1 === numberOfMarker ? 10 : viewport.zoom,
-        pitch: viewport.pitch,
-        bearing: viewport.bearing,
-        altitude: viewport.altitude,
-        width: viewport.width,
-        height: viewport.height,
-    };
+    // const firstMarker = map.markers[0];
+    // const bounds = map.markers.reduce(
+    //     (bounds: LngLatBounds, marker: Marker) => bounds.extend([marker.longitude, marker.latitude]),
+    //     new LngLatBounds(
+    //         [firstMarker.longitude, firstMarker.latitude],
+    //         [firstMarker.longitude, firstMarker.latitude]
+    //     )
+    // );
+    //
+    // const viewport = new WebMercatorViewport(mapViewPort)
+    //     .fitBounds(
+    //         [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
+    //         {
+    //             padding: 100,
+    //         }
+    //     );
+    //
+    // return {
+    //     longitude: viewport.longitude,
+    //     latitude: viewport.latitude,
+    //     zoom: 1 === numberOfMarker ? 10 : viewport.zoom,
+    //     pitch: viewport.pitch,
+    //     bearing: viewport.bearing,
+    //     altitude: viewport.altitude,
+    //     width: viewport.width,
+    //     height: viewport.height,
+    // };
 }
 
 export class MapClass {
@@ -151,33 +118,96 @@ export class MapClass {
         mapId: string,
         name: string,
         description: string,
-        markers: [
-            {
-                markerId?: string,
-                mapboxId: string,
-                icon: string,
-                latitude: number,
-                longitude: number,
-                name: string
-                address: string
-                color: string,
-                categories?: MarkerCategory[],
-                addedToMap: boolean,
-            }
-        ]
+        markers: MarkerClass[]
     }) {
-        const markers = state.markers.map((marker): MarkerClass => new MarkerClass(marker))
+        this.state = state;
+    }
 
-        this.state = {
+    public static fromState(state: {
+        mapId: string,
+        name: string,
+        description: string,
+        markers?: Marker[]
+    }) {
+        const markers: MarkerClass[] = state.markers?.map((marker): MarkerClass => new MarkerClass(marker))||[];
+
+        return new MapClass({
             ...state,
             ...{markers: markers}
-        };
+        });
+    }
+
+    public mapId(): string {
+        return this.state.mapId;
+    }
+
+    public name(): string {
+        return this.state.name;
+    }
+
+    public description(): string {
+        return this.state.description;
+    }
+
+    public markers(): MarkerClass[] {
+        return this.state.markers;
+    }
+
+    public edit(name: string, description: string): MapClass {
+        return new MapClass({
+            ...this.state,
+            ...{name, description},
+        });
+    }
+
+    public moveMarkerToNewLocation(markerId: string, latitude: number, longitude: number): MapClass {
+        return new MapClass({
+            ...this.state,
+            ...{
+                markers: this.state.markers.map((marker: MarkerClass) => {
+                    if (marker.isIdentifiedBy(marker.markerId())) {
+                        return marker.move(latitude, longitude);
+                    }
+
+                    return marker;
+                })
+            }
+        });
+    }
+
+    public getMarkerById(markerId: string): MarkerClass {
+        const markers = this.state.markers
+            .filter((marker: MarkerClass): boolean => marker.markerId() === markerId);
+        const numberOfMaker = markers.length;
+        const marker = markers.shift();
+
+        if (marker && 1 === numberOfMaker) {
+            return marker;
+        }
+
+        throw `The marker ${markerId} does not exist`;
+    }
+
+    public getLastAddedMarker(): MarkerClass {
+        const marker = this.state.markers
+            .slice(-1)
+            .pop();
+
+        if (marker) {
+            return marker;
+        }
+
+        throw 'Impossible to get the last marker'
+    }
+
+    public isIdentifiedBy(mapId: string): boolean {
+        return mapId === this.state.mapId;
     }
 }
 
 export class MarkerClass {
     private state: {
-        markerId?: string,
+        markerId: string,
         mapboxId: string,
         icon: string,
         latitude: number,
@@ -191,7 +221,7 @@ export class MarkerClass {
 
     constructor(
         state: {
-            markerId?: string,
+            markerId: string,
             mapboxId: string,
             icon: string,
             latitude: number,
@@ -208,6 +238,7 @@ export class MarkerClass {
 
     public static fromSearchResult(searchResult: SearchResult): MarkerClass {
         return new MarkerClass({
+            markerId: '',
             mapboxId: searchResult.id,
             latitude: searchResult.center[1],
             longitude: searchResult.center[0],
@@ -227,6 +258,7 @@ export class MarkerClass {
 
     public static fromLocation(latitude: number, longitude: number): MarkerClass {
         return new MarkerClass({
+            markerId: '',
             mapboxId: '',
             latitude: latitude,
             longitude: longitude,
@@ -239,10 +271,67 @@ export class MarkerClass {
         });
     }
 
+    public markerId(): string {
+        return this.state.markerId;
+    }
+
+    public latitude(): number {
+        return this.state.latitude;
+    }
+
+    public longitude(): number {
+        return this.state.longitude;
+    }
+
+    public icon(): string {
+        return this.state.icon;
+    }
+
+    public name(): string {
+        return this.state.name;
+    }
+
+    public color(): string {
+        return this.state.color;
+    }
+
+    public categories(): MarkerCategory[] {
+        return this.state.categories||[];
+    }
+
+    public address(): string {
+        return this.state.address;
+    }
+
+    public isAddedToTheMap(): boolean {
+        return this.state.addedToMap;
+    }
+
     public edit(name: string, categories: MarkerCategory[]): MarkerClass {
+        // TODO: mettre à jour l'icone
         return new MarkerClass({
             ...this.state,
             ...{name, categories},
         });
+    }
+
+    public move(latitude: number, longitude: number): MarkerClass {
+        return new MarkerClass({
+            ...this.state,
+            ...{latitude, longitude},
+        });
+    }
+
+    public isIdentifiedBy(markerId: string): boolean {
+        return markerId === this.state.markerId;
+    }
+
+    public toDataToSubmit() {
+        const categories = this.state.categories?.map((category: MarkerCategory) => category.code)||[];
+
+        return {
+            ...this.state,
+            ...{categories: categories}
+        };
     }
 }
