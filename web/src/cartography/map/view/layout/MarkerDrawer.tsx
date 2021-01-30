@@ -11,6 +11,7 @@ import {
     Marker,
 } from "../../domain";
 import {CategoryAutocompleteOption} from "../../../category/domain";
+import CategoryAutocomplete from "../../../category/view/layout/CategoryAutocomplete";
 
 const drawerWidth = 500;
 
@@ -160,13 +161,20 @@ const MarkerEditionForm: React.FC<{
           onEditMarkerOnMap
       }) => {
     const classes = useStyles();
-    const {formatMessage} = useIntl();
     const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<MarkerCategory[]>([]);
+    const [markerCategories, setMarkerCategories] = React.useState<CategoryAutocompleteOption[]>([]);
 
     useEffect(() => {
         setMarkerName(marker.name);
-        setMarkerCategories(marker.categories||[]);
+        setMarkerCategories(
+            marker.categories?.map((category: MarkerCategory) => {
+                return {
+                    code: category.code,
+                    label: category.code,
+                    icon: category.icon
+                }
+            }) || []
+        );
     }, [marker]);
 
     return (
@@ -213,53 +221,10 @@ const MarkerEditionForm: React.FC<{
             </div>
             <Divider/>
             <div className={classes.markerInformation}>
-                <Autocomplete
-                    multiple
-                    freeSolo
-                    options={categories}
-                    aria-label="marker-categories"
-                    value={markerCategories.map(category => {return {code: category.code, label: category.code, icon: category.icon}})}
-                    getOptionLabel={(option: CategoryAutocompleteOption) => option.label}
-                    getOptionSelected={(option: CategoryAutocompleteOption, value: CategoryAutocompleteOption): boolean => {
-                        return option.code === value.code;
-                    }}
-                    renderTags={(categories: CategoryAutocompleteOption[], getTagProps: AutocompleteGetTagProps) => {
-                        return categories.map((category: CategoryAutocompleteOption, index: number) => (
-                            <Chip
-                                {...getTagProps({index})}
-                                icon={<MarkerIcon icon={category.icon}/>}
-                                variant="outlined"
-                                key={index}
-                                label={category.label}
-                            />
-                        ))
-                    }}
-                    renderOption={(category: CategoryAutocompleteOption) => (
-                        <>
-                            <MarkerIcon icon={category.icon}/>
-                            <span className={classes.categoryOption}>{category.label}</span>
-                        </>
-                    )}
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            variant="standard"
-                            label={formatMessage({id: 'cartography.categories'})}
-                            placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
-                        />
-                    )}
-                    onChange={(event: any, selectedCategories: (string|CategoryAutocompleteOption)[] | null) => {
-                        if (null !== selectedCategories) {
-                            setMarkerCategories(
-                                selectedCategories.map((category: CategoryAutocompleteOption|string): MarkerCategory => {
-                                    if (typeof category === "string") {
-                                        return {code: category, icon: category};
-                                    }
-
-                                    return {code: category.code, icon: category.icon};
-                                })
-                            );
-                        }
+                <CategoryAutocomplete
+                    value={markerCategories}
+                    onChange={(selectedCategories: CategoryAutocompleteOption[]): void => {
+                        setMarkerCategories(selectedCategories);
                     }}
                 />
                 <p>
