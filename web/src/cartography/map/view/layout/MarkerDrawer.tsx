@@ -5,12 +5,11 @@ import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {
     MarkerCategory,
-    extractIconFromCategories,
     Marker,
 } from "../../domain";
 import {CategoryAutocompleteOption} from "../../../category/domain";
 import CategoryAutocomplete from "../../../category/view/layout/CategoryAutocomplete";
-import {IconSet} from "../../../component/MarkerIcon";
+import {iconSet} from "../../../component";
 
 const drawerWidth = 500;
 
@@ -168,7 +167,7 @@ const MarkerEditionForm: React.FC<{
 
     return (
         <>
-            <MarkerTitle icon={new IconSet().matchFirstIconCode(markerCategories.map((category: MarkerCategory): string => category.code))}>
+            <MarkerTitle icon={iconSet.matchFirstIconCode(markerCategories.map((category: MarkerCategory): string => category.code))}>
                 <TextField
                     value={markerName}
                     aria-label="marker-name"

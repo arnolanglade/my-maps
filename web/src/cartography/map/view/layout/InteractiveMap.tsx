@@ -20,9 +20,10 @@ import {
     SearchResult,
     MapViewport,
     createMarkerFromSearchResult,
-    extractIconFromSearchResult,
-    createMarkerFromLocation
+    createMarkerFromLocation,
+    extractCategoriesFromSearchResult
 } from "../../domain";
+import {iconSet} from "../../../component";
 
 const useStyles = makeStyles((theme) => ({
     control: {
@@ -217,7 +218,7 @@ const InteractiveMap: React.FC<{
                     }}
                     onClear={onSearchResultCleared}
                     render={(searchResult: SearchResult) => {
-                        const icon = extractIconFromSearchResult(searchResult);
+                        const icon = iconSet.matchFirstIconCode(extractCategoriesFromSearchResult(searchResult));
                         return (
                             `<div class='geocoder-dropdown-item'>
                                 <img class='geocoder-dropdown-icon'

@@ -1,12 +1,8 @@
 import {
-    createCategoriesFromCodes,
     createMarkerFromLocation,
     createMarkerFromSearchResult,
     extractCategoriesFromSearchResult,
-    extractIconFromCategories,
-    extractIconFromSearchResult,
     refreshMapViewportFromMap,
-    turnCategoriesToCategoryCodes
 } from "./domain";
 
 describe('map domain', () => {
@@ -60,57 +56,6 @@ describe('map domain', () => {
                 maki: 'beer'
             }
         })).toEqual(['beer', 'cat1', 'cat2', 'cat3']);
-    });
-
-    test('it extract marker icon from a list of categories', async () => {
-        expect(extractIconFromCategories([
-            {code: 'cat1', icon: ''},
-            {code: 'cat2', icon: 'cat2'},
-            {code: 'bar', icon: 'bar'},
-            {code: 'museum', icon: 'museum'}
-        ])).toEqual('bar');
-        expect(extractIconFromCategories([
-            {code: 'cat1', icon: ''},
-            {code: 'cat2', icon: 'cat2'},
-        ])).toEqual('marker');
-    });
-
-    test('it extract marker icon from search result icon', async () => {
-        expect(extractIconFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                maki: 'bar',
-                category: 'cat1,cat2,museum'
-            }
-        })).toEqual('bar');
-    });
-
-    test('it extract marker icon from search result categories', async () => {
-        expect(extractIconFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                category: 'cat1,cat2,museum'
-            }
-        })).toEqual('museum');
-    });
-
-    test('it returns the default marker icon if it is not possible to extract icon', async () => {
-        expect(extractIconFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {}
-        })).toEqual('marker');
     });
 
     test('it creates marker from search result', async () => {
