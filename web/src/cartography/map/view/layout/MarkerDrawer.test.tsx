@@ -5,6 +5,8 @@ import {IntlProvider} from "react-intl";
 
 describe('Marker Drawer', () => {
     test('it displays marker information if marker edition mode is disabled', async () => {
+        HttpMock.onGet('/categories').reply([]);
+
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
@@ -47,6 +49,8 @@ describe('Marker Drawer', () => {
     });
 
     test('it hides marker action if marker edition mode is disabled and the marker is not added to the map', async () => {
+        HttpMock.onGet('/categories').reply([]);
+
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
@@ -84,6 +88,8 @@ describe('Marker Drawer', () => {
     });
 
     test('it displays the marker form if marker edition mode is enabled', async () => {
+        HttpMock.onGet('/categories').reply([]);
+
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.categories": "Categories",
@@ -118,7 +124,7 @@ describe('Marker Drawer', () => {
         );
 
         expect(screen.queryByLabelText('marker-name')).toBeTruthy();
-        expect(screen.queryByLabelText('marker-categories')).toBeTruthy();
+        expect(screen.queryByLabelText('categories-autocomplete')).toBeTruthy();
 
         expect(screen.queryByTestId('add-action')).toBeTruthy();
     });

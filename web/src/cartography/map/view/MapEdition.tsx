@@ -26,7 +26,6 @@ import {
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
-import {askForAllCategories} from "../../category/use-case";
 import {CategoryAutocompleteOption} from "../../category/domain";
 
 const MapEdition: React.FC = () => {
@@ -48,13 +47,6 @@ const MapEdition: React.FC = () => {
         longitude: 2.2137,
         zoom: 5,
     });
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const categories = await askForAllCategories();
-            setCategories(categories);
-        })()
-    }, []);
 
     useEffect(() => {
         if (!mapId) return;
@@ -240,7 +232,6 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={selectedMarker}
-                    categories={categories}
                     isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
                     onSwitchMarkerEditionMode={setMarkerEditionMode}
                     onAddMarkerToMap={addMarkerOnSelectedMap}

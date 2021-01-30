@@ -1,9 +1,7 @@
 import React, {useEffect} from "react";
-import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
-import Autocomplete, {AutocompleteGetTagProps} from '@material-ui/lab/Autocomplete';
 import {IconButton, MarkerIcon} from "../../../component";
 import {
     MarkerCategory,
@@ -151,12 +149,10 @@ const MarkerDetail: React.FC<{
 
 const MarkerEditionForm: React.FC<{
     marker: Marker,
-    categories: CategoryAutocompleteOption[],
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
           marker,
-          categories,
           onAddMarkerToMap,
           onEditMarkerOnMap
       }) => {
@@ -237,7 +233,6 @@ const MarkerEditionForm: React.FC<{
 
 const MarkerDrawer: React.FC<{
     marker?: Marker,
-    categories: CategoryAutocompleteOption[],
     isMarkerEditionModeEnabled: boolean,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
     onAddMarkerToMap: (marker: Marker) => void,
@@ -245,7 +240,6 @@ const MarkerDrawer: React.FC<{
     onDeleteMarkerFromMap: (marker: Marker) => void,
 }> = ({
           marker,
-          categories,
           isMarkerEditionModeEnabled,
           onSwitchMarkerEditionMode,
           onAddMarkerToMap,
@@ -277,7 +271,6 @@ const MarkerDrawer: React.FC<{
                 isMarkerEditionModeEnabled && marker &&
                 <MarkerEditionForm
                     marker={marker}
-                    categories={categories}
                     onAddMarkerToMap={onAddMarkerToMap}
                     onEditMarkerOnMap={onEditMarkerOnMap}
                 />
