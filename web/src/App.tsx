@@ -4,8 +4,8 @@ import history from './application/history';
 import IntlProvider from './application/internationalization';
 import {MapEdition} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
+import {CategoryManagement} from './cartography/category';
 import {ToastContainer} from "react-toastify";
-import CategoryManagement from "./cartography/category/view/CategoryManagement";
 
 function App() {
     return (

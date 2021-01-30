@@ -22,17 +22,15 @@ import {
     refreshMapViewportFromMap,
     Map,
     Marker,
-    MapViewport, MarkerCategory
+    MapViewport,
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
-import {CategoryAutocompleteOption} from "../../category/domain";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
-    const [categories, setCategories] = useState<CategoryAutocompleteOption[]>([]);
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();

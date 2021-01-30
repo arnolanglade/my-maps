@@ -3,12 +3,8 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
-import {
-    MarkerCategory,
-    Marker,
-} from "../../domain";
-import {CategoryAutocompleteOption} from "../../../category/domain";
-import CategoryAutocomplete from "../../../category/view/layout/CategoryAutocomplete";
+import {MarkerCategory, Marker} from "../../domain";
+import {CategoryAutocomplete, CategoryAutocompleteOption} from "../../../category";
 import {iconSet} from "../../../component";
 
 const drawerWidth = 500;
