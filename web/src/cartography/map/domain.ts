@@ -139,6 +139,42 @@ export const refreshMapViewportFromMap = (
     };
 }
 
+export class MapClass {
+    private state: {
+        mapId: string,
+        name: string,
+        description: string,
+        markers: MarkerClass[]
+    };
+
+    constructor(state: {
+        mapId: string,
+        name: string,
+        description: string,
+        markers: [
+            {
+                markerId?: string,
+                mapboxId: string,
+                icon: string,
+                latitude: number,
+                longitude: number,
+                name: string
+                address: string
+                color: string,
+                categories?: MarkerCategory[],
+                addedToMap: boolean,
+            }
+        ]
+    }) {
+        const markers = state.markers.map((marker): MarkerClass => new MarkerClass(marker))
+
+        this.state = {
+            ...state,
+            ...{markers: markers}
+        };
+    }
+}
+
 export class MarkerClass {
     private state: {
         markerId?: string,
