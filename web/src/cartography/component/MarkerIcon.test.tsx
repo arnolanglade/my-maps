@@ -1,6 +1,6 @@
 import React from 'react';
 import {render, screen} from '@testing-library/react';
-import MarkerIcon, {iconSet} from "./MarkerIcon";
+import {MarkerIcon, iconSet} from "./MarkerIcon";
 
 describe('Marker Icon commponent', () => {
     test('it displays the marker icon if it belongs to the icon set', async () => {
