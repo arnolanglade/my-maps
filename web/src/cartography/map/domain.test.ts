@@ -1,7 +1,7 @@
 import {
     createMarkerFromLocation,
     createMarkerFromSearchResult,
-    extractCategoriesFromSearchResult,
+    extractCategoriesFromSearchResult, MarkerClass,
     refreshMapViewportFromMap,
 } from "./domain";
 
@@ -185,5 +185,97 @@ describe('map domain', () => {
         expect(viewport.latitude).toEqual(46.2276);
         expect(viewport.longitude).toEqual(2.2137);
         expect(viewport.zoom).toEqual(5);
+    });
+});
+
+describe('Marker model', () => {
+    test('it builds a marker from a search result', async () => {
+        expect(
+            MarkerClass.fromSearchResult({
+                center: [23.4321, 34.5423],
+                id: 'id',
+                place_type: 'place_type',
+                text: 'text',
+                place_name: 'place_name',
+                properties: {
+                    maki: 'bar',
+                    category: 'cat1,bar'
+                }
+            })
+        ).toEqual(new MarkerClass({
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'text',
+            address: 'place_name',
+            color: '#f34b21',
+            categories: [
+                {code: 'bar', icon: 'bar'},
+                {code: 'cat1', icon: 'cat1'},
+            ],
+            addedToMap: false
+        }));
+    });
+
+    test('it builds a marker from a location', async () => {
+        expect(
+            MarkerClass.fromLocation(12.12354, 32.123568)
+        ).toEqual(
+            new MarkerClass({
+                mapboxId: '',
+                icon: 'marker',
+                latitude: 12.12354,
+                longitude: 32.123568,
+                name: '',
+                address: '',
+                color: '#f34b21',
+                categories: [],
+                addedToMap: false,
+            })
+        );
+    });
+
+    test('it edits the marker name and categories properties', async () => {
+        const marker = new MarkerClass({
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            color: '#f34b21',
+            categories: [
+                {code: 'bar', icon: 'bar'},
+                {code: 'cat1', icon: 'cat1'},
+            ],
+            addedToMap: false
+        });
+
+        expect(
+            marker.edit(
+                'new marker name',
+                [
+                    {
+                        code: 'restaurant',
+                        icon: 'restaurant-icon',
+                    }
+                ]
+            )
+        ).toEqual(
+            new MarkerClass({
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'new marker name',
+                address: 'place_name',
+                color: '#f34b21',
+                categories: [
+                    {code: 'restaurant', icon: 'restaurant-icon'},
+                ],
+                addedToMap: false
+            })
+        );
     });
 });

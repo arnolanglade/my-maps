@@ -138,3 +138,75 @@ export const refreshMapViewportFromMap = (
         height: viewport.height,
     };
 }
+
+export class MarkerClass {
+    private state: {
+        markerId?: string,
+        mapboxId: string,
+        icon: string,
+        latitude: number,
+        longitude: number,
+        name: string
+        address: string
+        color: string,
+        categories?: MarkerCategory[],
+        addedToMap: boolean,
+    };
+
+    constructor(
+        state: {
+            markerId?: string,
+            mapboxId: string,
+            icon: string,
+            latitude: number,
+            longitude: number,
+            name: string
+            address: string
+            color: string,
+            categories?: MarkerCategory[],
+            addedToMap: boolean,
+        }
+    ) {
+        this.state = state;
+    }
+
+    public static fromSearchResult(searchResult: SearchResult): MarkerClass {
+        return new MarkerClass({
+            mapboxId: searchResult.id,
+            latitude: searchResult.center[1],
+            longitude: searchResult.center[0],
+            icon: iconSet.matchFirstIconCode(extractCategoriesFromSearchResult(searchResult)),
+            name: searchResult.text,
+            address: searchResult.place_name,
+            color: '#f34b21',
+            categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): MarkerCategory => {
+                return {
+                    code: categoryCode,
+                    icon: categoryCode
+                }
+            }),
+            addedToMap: false
+        });
+    }
+
+    public static fromLocation(latitude: number, longitude: number): MarkerClass {
+        return new MarkerClass({
+            mapboxId: '',
+            latitude: latitude,
+            longitude: longitude,
+            icon: 'marker',
+            name: '',
+            address: '',
+            color: '#f34b21',
+            categories: [],
+            addedToMap: false
+        });
+    }
+
+    public edit(name: string, categories: MarkerCategory[]): MarkerClass {
+        return new MarkerClass({
+            ...this.state,
+            ...{name, categories},
+        });
+    }
+}
