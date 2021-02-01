@@ -18,9 +18,9 @@ import {
     createNewMap,
 } from '../use-case';
 import {
-    refreshMapViewportFromMap,
-    Marker,
-    MapViewport, MapClass, MarkerClass,
+    MapViewport,
+    MapClass,
+    MarkerClass,
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../component/PageLayout";
@@ -57,7 +57,7 @@ const MapEdition: React.FC = () => {
 
     const refreshMapViewportFrom = useCallback((mapToDisplay) => {
         if (mapToDisplay) {
-            setMapViewport(refreshMapViewportFromMap(mapViewport, mapToDisplay));
+            setMapViewport(mapToDisplay.refreshViewport(mapViewport));
             setMapViewportInitialized(true);
         }
     }, [mapViewport]);

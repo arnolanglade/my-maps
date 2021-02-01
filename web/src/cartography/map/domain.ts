@@ -1,5 +1,5 @@
-import {WebMercatorViewportOptions} from "viewport-mercator-project";
-import {LngLatBounds} from "mapbox-gl";
+import {Bounds, WebMercatorViewportOptions} from "viewport-mercator-project";
+import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
 
@@ -59,51 +59,6 @@ export const extractCategoriesFromSearchResult = (searchResult: SearchResult): s
     }
 
     return categories;
-}
-
-export const refreshMapViewportFromMap = (
-    mapViewPort: WebMercatorViewportOptions,
-    map: MapClass
-) => {
-    // const numberOfMarker = map.markers.length;
-    if (/*0 === numberOfMarker*/true) { // TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-        return {
-            ...mapViewPort,
-            ...{
-                latitude: 46.2276,
-                longitude: 2.2137,
-                zoom: 5
-            }
-        }
-    }
-
-    // const firstMarker = map.markers[0];
-    // const bounds = map.markers.reduce(
-    //     (bounds: LngLatBounds, marker: Marker) => bounds.extend([marker.longitude, marker.latitude]),
-    //     new LngLatBounds(
-    //         [firstMarker.longitude, firstMarker.latitude],
-    //         [firstMarker.longitude, firstMarker.latitude]
-    //     )
-    // );
-    //
-    // const viewport = new WebMercatorViewport(mapViewPort)
-    //     .fitBounds(
-    //         [[bounds.getWest(), bounds.getSouth()], [bounds.getEast(), bounds.getNorth()]],
-    //         {
-    //             padding: 100,
-    //         }
-    //     );
-    //
-    // return {
-    //     longitude: viewport.longitude,
-    //     latitude: viewport.latitude,
-    //     zoom: 1 === numberOfMarker ? 10 : viewport.zoom,
-    //     pitch: viewport.pitch,
-    //     bearing: viewport.bearing,
-    //     altitude: viewport.altitude,
-    //     width: viewport.width,
-    //     height: viewport.height,
-    // };
 }
 
 export class MapClass {
@@ -200,8 +155,52 @@ export class MapClass {
         throw 'Impossible to get the last marker'
     }
 
+    public refreshViewport(mapViewPort: MapViewport): MapViewport {
+        if (!this.hasMarker()) {
+            return {
+                ...mapViewPort,
+                ...{
+                    latitude: 46.2276,
+                    longitude: 2.2137,
+                    zoom: 5
+                }
+            }
+        }
+
+        const bounds = this.state.markers.reduce(
+            (bounds: LngLatBounds, marker: MarkerClass) => bounds.extend(marker.toLngLat()),
+            this.state.markers[0].toLngLatBounds()
+        );
+
+        const viewport = new WebMercatorViewport(mapViewPort).fitBounds(
+            bounds.toArray() as Bounds,
+            {
+                padding: 100,
+            }
+        );
+
+        return {
+            longitude: viewport.longitude,
+            latitude: viewport.latitude,
+            zoom: this.hasOnlyOneMarker() ? 10 : viewport.zoom,
+            pitch: viewport.pitch,
+            bearing: viewport.bearing,
+            altitude: viewport.altitude,
+            width: viewport.width,
+            height: viewport.height,
+        };
+    }
+
     public isIdentifiedBy(mapId: string): boolean {
         return mapId === this.state.mapId;
+    }
+
+    private hasMarker(): boolean {
+        return 0 < this.state.markers.length;
+    }
+
+    private hasOnlyOneMarker(): boolean {
+        return 1 === this.state.markers.length;
     }
 }
 
@@ -333,5 +332,16 @@ export class MarkerClass {
             ...this.state,
             ...{categories: categories}
         };
+    }
+
+    public toLngLatBounds(): LngLatBounds {
+        return new LngLatBounds(
+            [this.state.longitude, this.state.latitude],
+            [this.state.longitude, this.state.latitude]
+        );
+    }
+
+    public toLngLat(): LngLat {
+        return new LngLat(this.state.longitude, this.state.latitude);
     }
 }
