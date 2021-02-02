@@ -499,19 +499,6 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Given the following categories :categories
-     */
-    public function theFollowingCategories($categories)
-    {
-        $categories = \array_map(
-            fn (string $categoryCode) => Category::fromCode($categoryCode),
-            $categories
-        );
-
-        $this->categories->add(...$categories);
-    }
-
-    /**
      * @Then the category/categories :categories is created
      */
     public function theCategoryIsCreated($categories)
@@ -563,18 +550,6 @@ class MapEditionContext implements Context
         if (!$map->hasSameState($expectedMap)) {
             throw new \Exception('The marker has not been edited');
         }
-    }
-
-    /**
-     * @Transform :categories
-     */
-    public function castCartegoriesListToArray(string $listOfCategories)
-    {
-        if ('' === $listOfCategories) {
-            return [];
-        }
-
-        return \array_map('trim', \explode(',', $listOfCategories));
     }
 
     /**

@@ -35,6 +35,19 @@ class CategoryManagementContext implements Context
     }
 
     /**
+     * @Given the following categories :categories
+     */
+    public function theFollowingCategories($categories)
+    {
+        $categories = \array_map(
+            fn (string $categoryCode) => Category::fromCode($categoryCode),
+            $categories
+        );
+
+        $this->categories->add(...$categories);
+    }
+
+    /**
      * @When :administrator change the icon of :categoryCode to :icon
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
@@ -52,5 +65,17 @@ class CategoryManagementContext implements Context
         if (!$category->hasSameState(new Category(new CategoryCode($categoryCode), new Icon($icon)))) {
             throw new \Exception('The icon has not been changed');
         }
+    }
+
+    /**
+     * @Transform :categories
+     */
+    public function castCartegoriesListToArray(string $listOfCategories)
+    {
+        if ('' === $listOfCategories) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfCategories));
     }
 }
