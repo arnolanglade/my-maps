@@ -15,7 +15,7 @@ export type SearchResult = {
     properties: Properties
 }
 
-export type Properties = {
+type Properties = {
     address?: string,
     category?: string,
     maki?: string
@@ -78,7 +78,7 @@ export type MapState = {
     markers: MarkerState[]
 }
 
-export type MarkerState = {
+type MarkerState = {
     markerId: string,
     mapboxId: string,
     icon: string,
@@ -234,7 +234,7 @@ export class Map {
     }
 }
 
-export type MarkerDataToSubmit = {
+type MarkerDataToSubmit = {
     markerId: string,
     mapboxId: string,
     icon: string,
