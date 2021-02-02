@@ -6,10 +6,6 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Command\Cartographer\Email;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
@@ -48,7 +44,6 @@ class MapEditionContext implements Context
     private MessageValidationContext $validator;
     private Maps $maps;
     private Categories $categories;
-    private Cartographers $cartographers;
     private array $normalizedMaps;
     private array $createdMapIds;
     private array $addedMarkerIds;
@@ -60,14 +55,12 @@ class MapEditionContext implements Context
         QueryBus $queryBus,
         MessageValidationContext $validator,
         Maps $maps,
-        Cartographers $cartographers,
         Categories $categories
     ) {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;
         $this->maps = $maps;
-        $this->cartographers = $cartographers;
         $this->categories = $categories;
     }
 
@@ -128,21 +121,6 @@ class MapEditionContext implements Context
 
         if (!$map->hasSameState($mapExpected)) {
             throw new \Exception('The map is not well created');
-        }
-    }
-
-    /**
-     * @Given the following cartographers :cartographers
-     * @Given the following cartographer :cartographers
-     */
-    public function theFollowingCartographers($cartographers)
-    {
-        foreach ($cartographers as $cartographer) {
-            $this->cartographers->add(new Cartographer(
-                new Username($cartographer),
-                new Email("$cartographer@gmail.com"),
-                Role::cartographer()
-            ));
         }
     }
 
@@ -587,17 +565,6 @@ class MapEditionContext implements Context
         }
     }
 
-    /**
-     * @Transform :cartographers
-     */
-    public function castCartographerListToArray(string $listOfCartographers)
-    {
-        if ('' === $listOfCartographers) {
-            return [];
-        }
-
-        return \array_map('trim', \explode(',', $listOfCartographers));
-    }
     /**
      * @Transform :categories
      */

@@ -88,4 +88,31 @@ class RegisterCartographerContext implements Context
             throw new \Exception('Cartographer cannot get his profile');
         }
     }
+
+    /**
+     * @Given the following cartographers :cartographers
+     * @Given the following cartographer :cartographers
+     */
+    public function theFollowingCartographers($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(new Cartographer(
+                new Username($cartographer),
+                new Email("$cartographer@gmail.com"),
+                Role::cartographer()
+            ));
+        }
+    }
+
+    /**
+     * @Transform :cartographers
+     */
+    public function castCartographerListToArray(string $listOfCartographers)
+    {
+        if ('' === $listOfCartographers) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfCartographers));
+    }
 }
