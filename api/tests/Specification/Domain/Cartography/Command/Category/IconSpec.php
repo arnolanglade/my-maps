@@ -17,6 +17,11 @@ class IconSpec extends ObjectBehavior
         $this->shouldHaveType(Icon::class);
     }
 
+    function it builds an empty icon()
+    {
+        $this::none()->shouldBeLike(new Icon(''));
+    }
+
     function it turns an icon into a string()
     {
         $this->__toString()->shouldReturn('bar');

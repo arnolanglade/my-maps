@@ -25,7 +25,7 @@ class CategorySpec extends ObjectBehavior
     function it creates a category()
     {
         $category = $this::fromCode('bar');
-        $category->hasSameState(new Category(new CategoryCode('bar'), new Icon('')))->shouldReturn(true);
+        $category->hasSameState(new Category(new CategoryCode('bar'), Icon::none()))->shouldReturn(true);
         $category->hasRecordedEvent(CategoryCreated::class)->shouldReturn(true);
 
     }
@@ -34,10 +34,10 @@ class CategorySpec extends ObjectBehavior
     {
         $map = $this::fromState([
             'code' => 'bar',
-            'color' => '#f34b21',
+            'icon' => 'bar',
         ]);
 
-        $map->hasSameState(new Category(new CategoryCode('bar'), new Icon('')));
+        $map->hasSameState(new Category(new CategoryCode('bar'), new Icon('bar')))->shouldReturn(true);
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
@@ -58,6 +58,7 @@ class CategorySpec extends ObjectBehavior
     {
         $this->toState()->shouldReturn([
             'code' => 'bar',
+            'icon' => 'bar',
         ]);
     }
 

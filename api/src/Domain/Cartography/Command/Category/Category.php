@@ -24,19 +24,19 @@ final class Category
 
     public static function fromCode(string $code): self
     {
-        return new self(new CategoryCode($code), new Icon(''));
+        return new self(new CategoryCode($code), Icon::none());
     }
 
     /**
-     * @param array{code: string} $state
+     * @param array{code: string, icon: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['code']))
+        return (new State($state, ['code', 'icon']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new CategoryCode($state['code']),
-                    new Icon('')
+                    new Icon($state['icon'])
                 );
 
                 $map->eraseRecordedEvents();
@@ -57,12 +57,13 @@ final class Category
     }
 
     /**
-     * @return array{code: string}
+     * @return array{code: string, icon: string}
      */
     public function toState(): array
     {
         return [
             'code' => (string) $this->code,
+            'icon' => (string) $this->icon,
         ];
     }
 

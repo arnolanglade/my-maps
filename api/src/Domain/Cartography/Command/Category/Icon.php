@@ -13,6 +13,11 @@ final class Icon
         $this->code = $code;
     }
 
+    public static function none(): self
+    {
+        return new Icon('');
+    }
+
     public function __toString(): string
     {
         return $this->code;
