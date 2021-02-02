@@ -2,7 +2,7 @@ import React from 'react';
 import {render, screen} from '@testing-library/react';
 import MarkerDrawer from "./MarkerDrawer";
 import {IntlProvider} from "react-intl";
-import {MarkerClass} from "../../domain";
+import {Marker} from "../../domain";
 
 describe('Marker Drawer', () => {
     test('it displays marker information if marker edition mode is disabled', async () => {
@@ -17,7 +17,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={
-                        new MarkerClass({
+                        new Marker({
                             markerId: 'markerId',
                             mapboxId: 'poi.432565463563',
                             icon: 'marker',
@@ -63,7 +63,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={
-                        new MarkerClass({
+                        new Marker({
                             markerId: 'markerId',
                             mapboxId: 'poi.432565463563',
                             icon: 'marker',
@@ -105,7 +105,7 @@ describe('Marker Drawer', () => {
             }}>
                 <MarkerDrawer
                     marker={
-                        new MarkerClass({
+                        new Marker({
                             markerId: 'markerId',
                             mapboxId: 'poi.432565463563',
                             icon: 'marker',

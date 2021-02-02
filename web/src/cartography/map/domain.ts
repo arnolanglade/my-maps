@@ -4,12 +4,7 @@ import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
 import {CategoryAutocompleteOption} from "../category";
 
-export type SearchResultProperties = {
-    address?: string,
-    category?: string,
-    maki?: string
-    wikidata?: string
-}
+// Search result
 
 export type SearchResult = {
     center: number[],
@@ -17,45 +12,25 @@ export type SearchResult = {
     place_type: string,
     text: string,
     place_name: string,
-    properties: SearchResultProperties
+    properties: Properties
 }
 
-export type MapViewport = WebMercatorViewportOptions
-
-export type Map = {
-    mapId: string,
-    name: string,
-    description: string,
-    markers: Marker[]
+export type Properties = {
+    address?: string,
+    category?: string,
+    maki?: string
+    wikidata?: string
 }
 
-export type Marker = {
-    markerId: string,
-    mapboxId: string,
-    icon: string,
-    latitude: number,
-    longitude: number,
-    name: string
-    address: string
-    color: string,
-    categories?: MarkerCategory[],
-    addedToMap: boolean,
-}
+export class SearchResultProperties {
+    private properties: Properties;
 
-export type MarkerCategory = {
-    code: string,
-    icon: string,
-}
-
-export class SearchResultPropertiesClass {
-    private properties: SearchResultProperties;
-
-    constructor(properties: SearchResultProperties) {
+    constructor(properties: Properties) {
         this.properties = properties;
     }
 
-    public extractMarkerCategory(): MarkerCategory[] {
-        return this.extractCategories().map((categoryCode: string): MarkerCategory => {
+    public extractMarkerCategory(): MarkerCategoryState[] {
+        return this.extractCategories().map((categoryCode: string): MarkerCategoryState => {
             return {
                 code: categoryCode,
                 icon: iconSet.belongToIconSet(categoryCode) ? categoryCode : '',
@@ -92,32 +67,56 @@ export class SearchResultPropertiesClass {
     }
 }
 
-export class MapClass {
+// Map
+
+export type MapViewport = WebMercatorViewportOptions
+
+export type MapState = {
+    mapId: string,
+    name: string,
+    description: string,
+    markers: MarkerState[]
+}
+
+export type MarkerState = {
+    markerId: string,
+    mapboxId: string,
+    icon: string,
+    latitude: number,
+    longitude: number,
+    name: string
+    address: string
+    color: string,
+    categories?: MarkerCategoryState[],
+    addedToMap: boolean,
+}
+
+export type MarkerCategoryState = {
+    code: string,
+    icon: string,
+}
+
+export class Map {
     private state: {
         mapId: string,
         name: string,
         description: string,
-        markers: MarkerClass[]
+        markers: Marker[]
     };
 
     constructor(state: {
         mapId: string,
         name: string,
         description: string,
-        markers: MarkerClass[]
+        markers: Marker[]
     }) {
         this.state = state;
     }
 
-    public static fromState(state: {
-        mapId: string,
-        name: string,
-        description: string,
-        markers?: Marker[]
-    }) {
-        const markers: MarkerClass[] = state.markers?.map((marker): MarkerClass => new MarkerClass(marker))||[];
+    public static fromState(state: MapState): Map {
+        const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
 
-        return new MapClass({
+        return new Map({
             ...state,
             ...{markers: markers}
         });
@@ -135,22 +134,22 @@ export class MapClass {
         return this.state.description;
     }
 
-    public markers(): MarkerClass[] {
+    public markers(): Marker[] {
         return this.state.markers;
     }
 
-    public edit(name: string, description: string): MapClass {
-        return new MapClass({
+    public edit(name: string, description: string): Map {
+        return new Map({
             ...this.state,
             ...{name, description},
         });
     }
 
-    public moveMarkerToNewLocation(markerId: string, latitude: number, longitude: number): MapClass {
-        return new MapClass({
+    public moveMarkerToNewLocation(markerId: string, latitude: number, longitude: number): Map {
+        return new Map({
             ...this.state,
             ...{
-                markers: this.state.markers.map((marker: MarkerClass) => {
+                markers: this.state.markers.map((marker: Marker) => {
                     if (marker.isIdentifiedBy(marker.markerId())) {
                         return marker.move(latitude, longitude);
                     }
@@ -161,9 +160,9 @@ export class MapClass {
         });
     }
 
-    public getMarkerById(markerId: string): MarkerClass {
+    public getMarkerById(markerId: string): Marker {
         const markers = this.state.markers
-            .filter((marker: MarkerClass): boolean => marker.markerId() === markerId);
+            .filter((marker: Marker): boolean => marker.markerId() === markerId);
         const numberOfMaker = markers.length;
         const marker = markers.shift();
 
@@ -174,7 +173,7 @@ export class MapClass {
         throw new Error(`The marker ${markerId} does not exist`);
     }
 
-    public getLastAddedMarker(): MarkerClass {
+    public getLastAddedMarker(): Marker {
         const marker = this.state.markers
             .slice(-1)
             .pop();
@@ -199,7 +198,7 @@ export class MapClass {
         }
 
         const bounds = this.state.markers.reduce(
-            (bounds: LngLatBounds, marker: MarkerClass) => bounds.extend(marker.toLngLat()),
+            (bounds: LngLatBounds, marker: Marker) => bounds.extend(marker.toLngLat()),
             this.state.markers[0].toLngLatBounds()
         );
 
@@ -235,7 +234,7 @@ export class MapClass {
     }
 }
 
-export class MarkerClass {
+export class Marker {
     private state: {
         markerId: string,
         mapboxId: string,
@@ -245,7 +244,7 @@ export class MarkerClass {
         name: string
         address: string
         color: string,
-        categories?: MarkerCategory[],
+        categories?: MarkerCategoryState[],
         addedToMap: boolean,
     };
 
@@ -259,17 +258,17 @@ export class MarkerClass {
             name: string
             address: string
             color: string,
-            categories?: MarkerCategory[],
+            categories?: MarkerCategoryState[],
             addedToMap: boolean,
         }
     ) {
         this.state = state;
     }
 
-    public static fromSearchResult(searchResult: SearchResult): MarkerClass {
-        const searchResultProperties = new SearchResultPropertiesClass(searchResult.properties);
+    public static fromSearchResult(searchResult: SearchResult): Marker {
+        const searchResultProperties = new SearchResultProperties(searchResult.properties);
 
-        return new MarkerClass({
+        return new Marker({
             markerId: '',
             mapboxId: searchResult.id,
             latitude: searchResult.center[1],
@@ -283,8 +282,8 @@ export class MarkerClass {
         });
     }
 
-    public static fromLocation(latitude: number, longitude: number): MarkerClass {
-        return new MarkerClass({
+    public static fromLocation(latitude: number, longitude: number): Marker {
+        return new Marker({
             markerId: '',
             mapboxId: '',
             latitude: latitude,
@@ -318,8 +317,8 @@ export class MarkerClass {
         return this.state.name;
     }
 
-    public editName(name: string): MarkerClass {
-        return new MarkerClass({
+    public editName(name: string): Marker {
+        return new Marker({
             ...this.state,
             ...{name}
         });
@@ -329,12 +328,12 @@ export class MarkerClass {
         return this.state.color;
     }
 
-    public categories(): MarkerCategory[] {
+    public categories(): MarkerCategoryState[] {
         return this.state.categories||[];
     }
 
     public turnCategoriesToCategoryOption(): CategoryAutocompleteOption[] {
-        return this.state.categories?.map((category: MarkerCategory) => {
+        return this.state.categories?.map((category: MarkerCategoryState) => {
             return {
                 code: category.code,
                 label: category.code,
@@ -343,7 +342,7 @@ export class MarkerClass {
         })||[];
     }
 
-    public editCategories(autocompleteOptions: CategoryAutocompleteOption[]): MarkerClass {
+    public editCategories(autocompleteOptions: CategoryAutocompleteOption[]): Marker {
         const categories = autocompleteOptions.map((option: CategoryAutocompleteOption) => {
             return {
                 code: option.code,
@@ -351,9 +350,9 @@ export class MarkerClass {
             }
         });
 
-        this.state.icon = iconSet.matchFirstIconCode(categories.map((category: MarkerCategory): string => category.code));
+        this.state.icon = iconSet.matchFirstIconCode(categories.map((category: MarkerCategoryState): string => category.code));
 
-        return new MarkerClass({
+        return new Marker({
             ...this.state,
             ...{categories}
         });
@@ -367,16 +366,8 @@ export class MarkerClass {
         return this.state.addedToMap;
     }
 
-    public edit(name: string, categories: MarkerCategory[]): MarkerClass {
-        // TODO: mettre à jour l'icone
-        return new MarkerClass({
-            ...this.state,
-            ...{name, categories},
-        });
-    }
-
-    public move(latitude: number, longitude: number): MarkerClass {
-        return new MarkerClass({
+    public move(latitude: number, longitude: number): Marker {
+        return new Marker({
             ...this.state,
             ...{latitude, longitude},
         });
@@ -387,7 +378,7 @@ export class MarkerClass {
     }
 
     public toDataToSubmit() {
-        const categories = this.state.categories?.map((category: MarkerCategory) => category.code)||[];
+        const categories = this.state.categories?.map((category: MarkerCategoryState) => category.code)||[];
 
         return {
             ...this.state,

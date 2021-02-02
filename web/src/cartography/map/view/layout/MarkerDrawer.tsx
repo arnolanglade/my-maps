@@ -3,7 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
-import {MarkerCategory, MarkerClass} from "../../domain";
+import {MarkerCategoryState, Marker} from "../../domain";
 import {CategoryAutocomplete, CategoryAutocompleteOption} from "../../../category";
 
 const drawerWidth = 500;
@@ -77,9 +77,9 @@ const MarkerTitle: React.FC<{
 };
 
 const MarkerDetail: React.FC<{
-    marker: MarkerClass,
+    marker: Marker,
     isMarkerActionsDisplayed: boolean
-    onDeleteMarkerFromMap: (marker: MarkerClass) => void,
+    onDeleteMarkerFromMap: (marker: Marker) => void,
     onSwitchToMarkerEditionButtonClick: () => void,
 }> = ({
           marker,
@@ -123,7 +123,7 @@ const MarkerDetail: React.FC<{
             <div className={classes.markerInformation}>
                 {
                     marker.categories().map(
-                        (category: MarkerCategory): ReactNode => {
+                        (category: MarkerCategoryState): ReactNode => {
                             return <Chip
                                 key={category.code}
                                 icon={<MarkerIcon icon={category.icon}/>}
@@ -143,16 +143,16 @@ const MarkerDetail: React.FC<{
 };
 
 const MarkerEditionForm: React.FC<{
-    marker: MarkerClass,
-    onAddMarkerToMap: (marker: MarkerClass) => void,
-    onEditMarkerOnMap: (marker: MarkerClass) => void,
+    marker: Marker,
+    onAddMarkerToMap: (marker: Marker) => void,
+    onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
           marker,
           onAddMarkerToMap,
           onEditMarkerOnMap
       }) => {
     const classes = useStyles();
-    const [markerToEdit, setMarkerToEdit] = React.useState<MarkerClass>();
+    const [markerToEdit, setMarkerToEdit] = React.useState<Marker>();
 
     useEffect(() => {
         setMarkerToEdit(marker);
@@ -217,12 +217,12 @@ const MarkerEditionForm: React.FC<{
 };
 
 const MarkerDrawer: React.FC<{
-    marker?: MarkerClass,
+    marker?: Marker,
     isMarkerEditionModeEnabled: boolean,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
-    onAddMarkerToMap: (marker: MarkerClass) => void,
-    onEditMarkerOnMap: (marker: MarkerClass) => void,
-    onDeleteMarkerFromMap: (marker: MarkerClass) => void,
+    onAddMarkerToMap: (marker: Marker) => void,
+    onEditMarkerOnMap: (marker: Marker) => void,
+    onDeleteMarkerFromMap: (marker: Marker) => void,
 }> = ({
           marker,
           isMarkerEditionModeEnabled,

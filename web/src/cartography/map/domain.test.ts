@@ -1,13 +1,13 @@
 import {
-    MapClass,
-    MarkerClass,
-    SearchResultPropertiesClass,
+    Map,
+    Marker,
+    SearchResultProperties,
 } from "./domain";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 
 describe('map domain', () => {
     test('it extracts categories from search result', async () => {
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3'
         }).extractMarkerCategory()).toEqual([
             {
@@ -26,11 +26,11 @@ describe('map domain', () => {
     });
 
     test('it extracts categories from unset categories', async () => {
-        expect(new SearchResultPropertiesClass({}).extractMarkerCategory()).toEqual([]);
+        expect(new SearchResultProperties({}).extractMarkerCategory()).toEqual([]);
     });
 
     test('it adds the maki icon to categories if it does not match the first category', async () => {
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'bar, cat2, cat3',
             maki: 'beer'
         }).extractMarkerCategory()).toEqual([
@@ -54,7 +54,7 @@ describe('map domain', () => {
     });
 
     test('it moves the category to the beginning of the category list the maki icon that matches it', async () => {
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3, beer',
             maki: 'beer'
         }).extractMarkerCategory()).toEqual([
@@ -78,16 +78,16 @@ describe('map domain', () => {
     });
 
     test('it extracts the icon', async () => {
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3, beer',
         }).extractIcon()).toEqual('beer');
 
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3, beer',
             maki: 'restaurant'
         }).extractIcon()).toEqual('restaurant');
 
-        expect(new SearchResultPropertiesClass({
+        expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3',
         }).extractIcon()).toEqual('marker');
     });
@@ -96,7 +96,7 @@ describe('map domain', () => {
 describe('Map model', () => {
     test('it build a map from state', async () => {
         expect(
-            MapClass.fromState({
+            Map.fromState({
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
@@ -114,12 +114,12 @@ describe('Map model', () => {
                     },
                 ]
             })).toEqual(
-            new MapClass({
+            new Map({
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
                 markers: [
-                    new MarkerClass({
+                    new Marker({
                         markerId: 'markerId',
                         mapboxId: 'id',
                         icon: 'bar',
@@ -135,12 +135,12 @@ describe('Map model', () => {
     });
 
     test('it has properties', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'markerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -158,7 +158,7 @@ describe('Map model', () => {
         expect(map.name()).toEqual('map name');
         expect(map.description()).toEqual('map description');
         expect(map.markers()).toEqual([
-            new MarkerClass({
+            new Marker({
                 markerId: 'markerId',
                 mapboxId: 'id',
                 icon: 'bar',
@@ -173,14 +173,14 @@ describe('Map model', () => {
     });
 
     test('it edits the map', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
             markers: []
         });
 
-        expect(map.edit('new map name', 'new description')).toEqual(new MapClass({
+        expect(map.edit('new map name', 'new description')).toEqual(new Map({
             mapId: 'mapId',
             name: 'new map name',
             description: 'new description',
@@ -189,12 +189,12 @@ describe('Map model', () => {
     });
 
     test('it move a marker on the map', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'markerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -211,12 +211,12 @@ describe('Map model', () => {
         expect(
             map.moveMarkerToNewLocation('markerId', 57.206724, -15.554783)
         ).toEqual(
-            new MapClass({
+            new Map({
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
                 markers: [
-                    new MarkerClass({
+                    new Marker({
                         markerId: 'markerId',
                         mapboxId: 'id',
                         icon: 'bar',
@@ -233,12 +233,12 @@ describe('Map model', () => {
     });
 
     test('it gets a marker by its id', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'markerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -249,7 +249,7 @@ describe('Map model', () => {
                     color: '#FFF',
                     addedToMap: true,
                 }),
-                new MarkerClass({
+                new Marker({
                     markerId: 'otherMarkerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -266,7 +266,7 @@ describe('Map model', () => {
         expect(
             map.getMarkerById('otherMarkerId')
         ).toEqual(
-            new MarkerClass({
+            new Marker({
                 markerId: 'otherMarkerId',
                 mapboxId: 'id',
                 icon: 'bar',
@@ -281,12 +281,12 @@ describe('Map model', () => {
     });
 
     test('it gets the last added marker', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'markerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -297,7 +297,7 @@ describe('Map model', () => {
                     color: '#FFF',
                     addedToMap: true,
                 }),
-                new MarkerClass({
+                new Marker({
                     markerId: 'otherMarkerId',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -314,7 +314,7 @@ describe('Map model', () => {
         expect(
             map.getLastAddedMarker()
         ).toEqual(
-            new MarkerClass({
+            new Marker({
                 markerId: 'otherMarkerId',
                 mapboxId: 'id',
                 icon: 'bar',
@@ -329,7 +329,7 @@ describe('Map model', () => {
     });
 
     test('it check if a map is identified by the given id', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
@@ -341,12 +341,12 @@ describe('Map model', () => {
     });
 
     test('it refreshes map viewport when the map has markers added on it', async () => {
-        const mapWithMarkers = new MapClass({
+        const mapWithMarkers = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'id',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -357,7 +357,7 @@ describe('Map model', () => {
                     color: '#FFF',
                     addedToMap: true,
                 }),
-                new MarkerClass({
+                new Marker({
                     markerId: 'id',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -368,7 +368,7 @@ describe('Map model', () => {
                     color: '#FFF',
                     addedToMap: true,
                 }),
-                new MarkerClass({
+                new Marker({
                     markerId: 'id',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -395,12 +395,12 @@ describe('Map model', () => {
     });
 
     test('The zoom level should be 10 is there is only one marker on the map', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
             markers: [
-                new MarkerClass({
+                new Marker({
                     markerId: 'id',
                     mapboxId: 'id',
                     icon: 'bar',
@@ -418,7 +418,7 @@ describe('Map model', () => {
     });
 
     test('The map is centered on France if there is no marker in it', async () => {
-        const map = new MapClass({
+        const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
@@ -434,7 +434,7 @@ describe('Map model', () => {
 describe('Marker model', () => {
     test('it builds a marker from a search result', async () => {
         expect(
-            MarkerClass.fromSearchResult({
+            Marker.fromSearchResult({
                 center: [23.4321, 34.5423],
                 id: 'id',
                 place_type: 'place_type',
@@ -445,7 +445,7 @@ describe('Marker model', () => {
                     category: 'cat1,bar'
                 }
             })
-        ).toEqual(new MarkerClass({
+        ).toEqual(new Marker({
             markerId: '',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -464,9 +464,9 @@ describe('Marker model', () => {
 
     test('it builds a marker from a location', async () => {
         expect(
-            MarkerClass.fromLocation(12.12354, 32.123568)
+            Marker.fromLocation(12.12354, 32.123568)
         ).toEqual(
-            new MarkerClass({
+            new Marker({
                 markerId: '',
                 mapboxId: '',
                 icon: 'marker',
@@ -481,53 +481,8 @@ describe('Marker model', () => {
         );
     });
 
-    test('it edits the marker name and categories properties', async () => {
-        const marker = new MarkerClass({
-            markerId: 'id',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            color: '#f34b21',
-            categories: [
-                {code: 'bar', icon: 'bar'},
-                {code: 'cat1', icon: 'cat1'},
-            ],
-            addedToMap: false
-        });
-
-        expect(
-            marker.edit(
-                'new marker name',
-                [
-                    {
-                        code: 'restaurant',
-                        icon: 'restaurant-icon',
-                    }
-                ]
-            )
-        ).toEqual(
-            new MarkerClass({
-                markerId: 'id',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
-                name: 'new marker name',
-                address: 'place_name',
-                color: '#f34b21',
-                categories: [
-                    {code: 'restaurant', icon: 'restaurant-icon'},
-                ],
-                addedToMap: false
-            })
-        );
-    });
-
     test('it turns marker categories into category option', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -560,7 +515,7 @@ describe('Marker model', () => {
     });
 
     test('it edit marker categories and it update icon depending on new categories', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -590,7 +545,7 @@ describe('Marker model', () => {
                 },
             ])
         ).toEqual(
-            new MarkerClass({
+            new Marker({
                 markerId: 'markerId',
                 mapboxId: 'id',
                 latitude: 34.5423,
@@ -609,7 +564,7 @@ describe('Marker model', () => {
     });
 
     test('it edit marker name', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -624,7 +579,7 @@ describe('Marker model', () => {
         expect(
             marker.editName('new marker name')
         ).toEqual(
-            new MarkerClass({
+            new Marker({
                 markerId: 'markerId',
                 mapboxId: 'id',
                 latitude: 34.5423,
@@ -639,7 +594,7 @@ describe('Marker model', () => {
     });
 
     test('it moves a marker to a new location', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -651,7 +606,7 @@ describe('Marker model', () => {
             addedToMap: false
         });
 
-        expect(marker.move(44.5423, 53.4321)).toEqual(new MarkerClass({
+        expect(marker.move(44.5423, 53.4321)).toEqual(new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 44.5423,
@@ -665,7 +620,7 @@ describe('Marker model', () => {
     });
 
     test('it check if a marker is identified by the given id', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -682,7 +637,7 @@ describe('Marker model', () => {
     });
 
     test('it has properties', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -713,7 +668,7 @@ describe('Marker model', () => {
     });
 
     test('it turns a marker into data to submit', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -744,7 +699,7 @@ describe('Marker model', () => {
     });
 
     test('it turns a marker into a LnglatBounds', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -769,7 +724,7 @@ describe('Marker model', () => {
     });
 
     test('it turns a marker into a LngLat', async () => {
-        const marker = new MarkerClass({
+        const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,

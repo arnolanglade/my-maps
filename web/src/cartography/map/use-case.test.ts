@@ -1,5 +1,5 @@
 import {getMapList, getMap} from "./use-case";
-import {MapClass} from "./domain";
+import {Map} from "./domain";
 
 describe('Map use cases', () => {
 
@@ -15,7 +15,7 @@ describe('Map use cases', () => {
         const map = await getMap('mapId');
 
         expect(map).toEqual(
-            new MapClass({
+            new Map({
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
@@ -41,13 +41,13 @@ describe('Map use cases', () => {
         const maps = await getMapList();
 
         expect(maps).toEqual([
-            new MapClass({
+            new Map({
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
                 markers: []
             }),
-            new MapClass({
+            new Map({
                 mapId: 'other mapId',
                 name: 'other name',
                 description: 'other description',

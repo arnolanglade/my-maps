@@ -1,27 +1,27 @@
 import HttpClient from "../../application/HttpClient";
-import {MapClass, Map, MarkerClass} from "./domain";
+import {Map, MapState, Marker} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const getMap = async (mapId: string): Promise<MapClass> => {
+export const getMap = async (mapId: string): Promise<Map> => {
     const response = await httpClient.get(`/maps/${mapId}`);
 
-    return MapClass.fromState(response.data);
+    return Map.fromState(response.data);
 }
 
-export const getMapList = async (): Promise<MapClass[]> => {
+export const getMapList = async (): Promise<Map[]> => {
     const response = await httpClient.get(`/maps`);
 
-    return response.data.map((map: Map) => MapClass.fromState(map));
+    return response.data.map((map: MapState) => Map.fromState(map));
 }
 
-export const createNewMap = async (name: string, description: string): Promise<MapClass> => {
+export const createNewMap = async (name: string, description: string): Promise<Map> => {
     const response = await httpClient.post(`/maps`, {
         name,
         description,
     });
 
-    return MapClass.fromState(response.data);
+    return Map.fromState(response.data);
 }
 
 export const editMap = async (mapId: string, name: string, description: string): Promise<void> => {
@@ -32,27 +32,27 @@ export const editMap = async (mapId: string, name: string, description: string):
     });
 }
 
-export const addMarkerToMap = async (mapId: string, marker: MarkerClass): Promise<MapClass> => {
+export const addMarkerToMap = async (mapId: string, marker: Marker): Promise<Map> => {
     const response = await httpClient.post(`/maps/add-markers`, {
         mapId,
         ...marker.toDataToSubmit(),
     });
 
-    return MapClass.fromState(response.data);
+    return Map.fromState(response.data);
 }
 
-export const editMarkerOnMap = async (mapId: string, marker: MarkerClass): Promise<MapClass> => {
+export const editMarkerOnMap = async (mapId: string, marker: Marker): Promise<Map> => {
     const response = await httpClient.post(`/maps/edit-markers`, {
         mapId,
         ...marker.toDataToSubmit(),
     });
 
-    return MapClass.fromState(response.data);
+    return Map.fromState(response.data);
 }
 
-export const deleteMarkerFromMap = async (mapId: string, marker: MarkerClass): Promise<MapClass> => {
+export const deleteMarkerFromMap = async (mapId: string, marker: Marker): Promise<Map> => {
     const response = await httpClient.delete(`/maps/${mapId}/markers/${marker.markerId()}`);
 
-    return MapClass.fromState(response.data);
+    return Map.fromState(response.data);
 }
 

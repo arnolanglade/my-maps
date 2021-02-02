@@ -18,8 +18,8 @@ import {MarkerIcon} from "../../../component";
 import {
     SearchResult,
     MapViewport,
-    MarkerClass,
-    SearchResultPropertiesClass
+    Marker,
+    SearchResultProperties
 } from "../../domain";
 
 const useStyles = makeStyles((theme) => ({
@@ -55,9 +55,9 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapMarker: React.FC<{
-    marker: MarkerClass,
+    marker: Marker,
     draggable?: boolean,
-    onClick: (marker: MarkerClass) => void,
+    onClick: (marker: Marker) => void,
     onDraggedToNewLocation?: (latitude: number, longitude: number) => void
 }> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
     const classes = useStyles();
@@ -102,17 +102,17 @@ const MapMarker: React.FC<{
 };
 
 const InteractiveMap: React.FC<{
-    markers?: MarkerClass[],
-    searchResult?: MarkerClass,
+    markers?: Marker[],
+    searchResult?: Marker,
     mapViewport: MapViewport,
     isEditable: boolean,
-    isDraggableMarker: (marker: MarkerClass) => boolean,
+    isDraggableMarker: (marker: Marker) => boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
     onSearchResultCleared: () => void,
-    onSearchResultSelected: (marker: MarkerClass) => void,
-    onMarkerClick: (marker: MarkerClass) => void,
+    onSearchResultSelected: (marker: Marker) => void,
+    onMarkerClick: (marker: Marker) => void,
     onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
-    onManualMarkerAddition?: (marker: MarkerClass) => void,
+    onManualMarkerAddition?: (marker: Marker) => void,
 }> = ({
     markers,
     searchResult,
@@ -161,7 +161,7 @@ const InteractiveMap: React.FC<{
 
     const addMarkerManually = () => {
         if (markerPosition && onManualMarkerAddition) {
-            onManualMarkerAddition(MarkerClass.fromLocation(markerPosition.latitude, markerPosition.longitude));
+            onManualMarkerAddition(Marker.fromLocation(markerPosition.latitude, markerPosition.longitude));
         }
         setMapMenuPosition(undefined);
         setMarkerPosition(undefined);
@@ -207,14 +207,14 @@ const InteractiveMap: React.FC<{
                     marker={false}
                     zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                     onResult={(event: { result: SearchResult }) => {
-                        const marker = MarkerClass.fromSearchResult(event.result);
+                        const marker = Marker.fromSearchResult(event.result);
 
                         setSearchQuery('');
                         onSearchResultSelected(marker);
                     }}
                     onClear={onSearchResultCleared}
                     render={(searchResult: SearchResult) => {
-                        const icon = new SearchResultPropertiesClass(searchResult.properties).extractIcon();
+                        const icon = new SearchResultProperties(searchResult.properties).extractIcon();
 
                         return (
                             `<div class='geocoder-dropdown-item'>
@@ -241,7 +241,7 @@ const InteractiveMap: React.FC<{
                 }
 
                 {
-                    markers?.map((marker: MarkerClass) => {
+                    markers?.map((marker: Marker) => {
                         return (
                             <MapMarker
                                 key={marker.markerId()}

@@ -15,7 +15,7 @@ import {
 } from "@material-ui/core";
 import {Add, ChevronLeft, Edit} from "@material-ui/icons";
 import IconButton from "../../../component/IconButton";
-import {MapClass} from "../../domain";
+import {Map} from "../../domain";
 
 const drawerWidth = 500;
 
@@ -65,12 +65,12 @@ const MapListDrawer: React.FC<{
     refreshMapList: boolean,
     selectMap: () => void,
     openCreateMapDialog: () => void,
-    openEditMapDialog: (map: MapClass) => void,
+    openEditMapDialog: (map: Map) => void,
     closeDrawer: () => void,
 }> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openEditMapDialog, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [maps, setMaps] = useState<MapClass[]>();
+    const [maps, setMaps] = useState<Map[]>();
     const history = useHistory();
 
     useEffect(() => {
@@ -110,7 +110,7 @@ const MapListDrawer: React.FC<{
             <Divider/>
 
             <List>
-                {maps?.map((map: MapClass) => (
+                {maps?.map((map: Map) => (
                     <ListItem
                         button
                         key={map.mapId()}
