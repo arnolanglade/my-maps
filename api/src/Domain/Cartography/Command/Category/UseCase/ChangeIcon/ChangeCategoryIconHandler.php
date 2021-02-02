@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ChangeIcon;
+namespace MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon;
 
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;

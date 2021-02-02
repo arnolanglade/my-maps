@@ -6,32 +6,32 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Command\Cartographer\Email;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
-use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ChangeIcon\ChangeCategoryIcon;
-use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon\ChangeCategoryIcon;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Category\Icon;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class CategoryManagementContext implements Context
 {
     private CommandBus $commandBus;
     private Categories $categories;
     private Cartographers $cartographers;
+    private MessageValidationContext $validator;
 
     public function __construct(
         CommandBus $commandBus,
         Categories $categories,
-        Cartographers $cartographers
+        Cartographers $cartographers,
+        MessageValidationContext $validator
     ) {
         $this->commandBus = $commandBus;
         $this->categories = $categories;
         $this->cartographers = $cartographers;
+        $this->validator = $validator;
     }
 
     /**
@@ -48,7 +48,7 @@ class CategoryManagementContext implements Context
     }
 
     /**
-     * @When :administrator change the icon of :categoryCode to :icon
+     * @When :administrator changes the icon of :categoryCode to :icon
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
@@ -65,6 +65,14 @@ class CategoryManagementContext implements Context
         if (!$category->hasSameState(new Category(new CategoryCode($categoryCode), new Icon($icon)))) {
             throw new \Exception('The icon has not been changed');
         }
+    }
+
+    /**
+     * @When :administrator tries to change the icon of :categoryCode to :icon
+     */
+    public function pepitoTriesToChangeTheIconOfTo($administrator, $categoryCode, $icon)
+    {
+        $this->validator->validateMessage(new ChangeCategoryIcon($administrator, $categoryCode, $icon));
     }
 
     /**

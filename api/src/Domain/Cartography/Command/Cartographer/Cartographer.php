@@ -27,11 +27,6 @@ final class Cartographer
         $this->role = $role;
     }
 
-    public static function register(string $username, string $email): self
-    {
-        return new self(new Username($username), new Email($email), new Role());
-    }
-
     /**
      * @param array{username: string, email: string} $state
      */
@@ -48,6 +43,16 @@ final class Cartographer
 
                 return $cartographer;
             });
+    }
+
+    public static function register(string $username, string $email): self
+    {
+        return new self(new Username($username), new Email($email), new Role());
+    }
+
+    public function isAdmin(): bool
+    {
+        return false;
     }
 
     /**

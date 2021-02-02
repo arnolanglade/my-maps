@@ -80,6 +80,7 @@ class RegisterCartographerContext implements Context
     /**
      * @Given the following cartographers :cartographers
      * @Given the following cartographer :cartographers
+     * @Given a cartographer :cartographers
      */
     public function theFollowingCartographers($cartographers)
     {

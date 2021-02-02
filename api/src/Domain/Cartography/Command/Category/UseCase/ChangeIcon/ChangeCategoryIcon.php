@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ChangeIcon;
+namespace MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"ChangeCategoryIcon", "Business"})
+ * @MyMaps\Domain\Cartography\Command\Category\UseCase\ValidationRule\OnlyAdministratorCanEditCategories(groups={"Business"})
  */
 final class ChangeCategoryIcon implements Command
 {

@@ -60,6 +60,11 @@ class CartographerSpec extends ObjectBehavior
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
+    function it checks if cartographer is an admin()
+    {
+        $this->isAdmin()->shouldReturn(false);
+    }
+
     function it raises an error if the given state do not has expected keys()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[]]);
