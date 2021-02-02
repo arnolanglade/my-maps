@@ -10,6 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ChangeIcon\ChangeCategoryIcon;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
@@ -51,7 +52,7 @@ class CategoryManagementContext implements Context
      */
     public function arnChangeTheIconOfTo($administrator, $category, $icon)
     {
-        $this->commandBus->handle(new ChangeCategoryIcon($category, $icon));
+        $this->commandBus->handle(new ChangeCategoryIcon($administrator, $category, $icon));
     }
 
     /**

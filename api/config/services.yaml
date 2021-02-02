@@ -103,3 +103,6 @@ services:
 
     MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
+
+    MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ChangeIcon\ChangeCategoryIconHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
