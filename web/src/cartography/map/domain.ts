@@ -2,7 +2,7 @@ import {Bounds, WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
-import {CategoryClass} from "../category";
+import {Category} from "../category";
 
 // Search result
 
@@ -345,17 +345,17 @@ export class Marker {
         return this.state.categories||[];
     }
 
-    public turnMarkerCategoriesToCategories(): CategoryClass[] {
-        return this.state.categories?.map((category: MarkerCategoryState): CategoryClass => {
-            return new CategoryClass({
+    public turnMarkerCategoriesToCategories(): Category[] {
+        return this.state.categories?.map((category: MarkerCategoryState): Category => {
+            return new Category({
                 code: category.code,
                 icon: category.icon
             });
         })||[];
     }
 
-    public editCategories(selectedCategories: CategoryClass[]): Marker {
-        const categories = selectedCategories.map((category: CategoryClass) => {
+    public editCategories(selectedCategories: Category[]): Marker {
+        const categories = selectedCategories.map((category: Category) => {
             return {
                 code: category.code,
                 icon: category.icon

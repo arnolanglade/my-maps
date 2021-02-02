@@ -1,13 +1,8 @@
 import {RowModel} from "@material-ui/data-grid";
 
 export type CategoryDatagridRow = RowModel;
-export type CategoryAutocompleteOption = {
-    code: string,
-    label: string,
-    icon: string,
-}
 
-export class CategoryClass {
+export class Category {
     public readonly code: string;
     public readonly label: string;
     public readonly icon: string;

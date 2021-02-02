@@ -27,8 +27,7 @@ const CategoryManagement: React.FC = () => {
     return (
         <PageLayout
             title={formatMessage({id: "cartography.categoryManagement"})}
-            onOpenMenu={() => {
-            }}
+            onOpenMenu={() => {}}
         >
             <DataGrid
                 pagination

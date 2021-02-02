@@ -1,10 +1,10 @@
 import {
-    CategoryClass
+    Category
 } from "./domain";
 
 describe('category domain', () => {
     test('it turns a category into datagrid row model', async () => {
-        expect(new CategoryClass({code: 'bar', icon: 'bar-icon'}).toDatagridRow()).toEqual({
+        expect(new Category({code: 'bar', icon: 'bar-icon'}).toDatagridRow()).toEqual({
             id: 'bar',
             code: 'bar',
             icon: 'bar-icon'

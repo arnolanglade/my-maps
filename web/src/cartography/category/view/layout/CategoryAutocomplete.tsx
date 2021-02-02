@@ -4,7 +4,7 @@ import {useIntl} from "react-intl";
 import {Chip, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
 import {MarkerIcon} from "../../../component";
-import {CategoryClass} from "../../domain";
+import {Category} from "../../domain";
 import {askForAllCategories} from "../../use-case";
 
 const useStyles = makeStyles((theme) => ({
@@ -14,15 +14,15 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const CategoryAutocomplete: React.FC<{
-    value: CategoryClass[],
-    onChange: (category: CategoryClass[]) => void,
+    value: Category[],
+    onChange: (category: Category[]) => void,
 }> = ({
           value,
           onChange
       }) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
-    const [categories, setCategories] = useState<CategoryClass[]>([]);
+    const [categories, setCategories] = useState<Category[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -38,12 +38,12 @@ const CategoryAutocomplete: React.FC<{
             options={categories}
             aria-label="categories-autocomplete"
             value={value}
-            getOptionLabel={(option: CategoryClass) => option.label}
-            getOptionSelected={(option: CategoryClass, value: CategoryClass): boolean => {
+            getOptionLabel={(option: Category) => option.label}
+            getOptionSelected={(option: Category, value: Category): boolean => {
                 return option.code === value.code;
             }}
-            renderTags={(categories: CategoryClass[], getTagProps: AutocompleteGetTagProps) => {
-                return categories.map((category: CategoryClass, index: number) => (
+            renderTags={(categories: Category[], getTagProps: AutocompleteGetTagProps) => {
+                return categories.map((category: Category, index: number) => (
                     <Chip
                         {...getTagProps({index})}
                         icon={<MarkerIcon icon={category.icon}/>}
@@ -53,7 +53,7 @@ const CategoryAutocomplete: React.FC<{
                     />
                 ))
             }}
-            renderOption={(category: CategoryClass) => (
+            renderOption={(category: Category) => (
                 <>
                     <MarkerIcon icon={category.icon}/>
                     <span className={classes.categoryOption}>{category.label}</span>
@@ -67,12 +67,12 @@ const CategoryAutocomplete: React.FC<{
                     placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
                 />
             )}
-            onChange={(event: any, selectedCategories: (string | CategoryClass)[] | null) => {
+            onChange={(event: any, selectedCategories: (string | Category)[] | null) => {
                 if (null !== selectedCategories) {
                     onChange(
-                        selectedCategories.map((category: CategoryClass | string): CategoryClass => {
+                        selectedCategories.map((category: Category | string): Category => {
                             if (typeof category === "string") {
-                                return new CategoryClass({code: category, icon: category});
+                                return new Category({code: category, icon: category});
                             }
 
                             return category;

@@ -1,5 +1,5 @@
 import {askForAllCategories, getAllCategoriesToDisplayDatagrid} from "./use-case";
-import {CategoryClass} from "./domain";
+import {Category} from "./domain";
 
 describe('category use cases', () => {
     test('it get all categories to display them on a datagrid', async () => {
@@ -45,11 +45,11 @@ describe('category use cases', () => {
         const categories = await askForAllCategories();
 
         expect(categories).toEqual([
-            new CategoryClass({
+            new Category({
                 code: 'bar',
                 icon: 'bar-icon'
             }),
-            new CategoryClass({
+            new Category({
                 code: 'restaurant',
                 icon: 'restaurant-icon'
             })
