@@ -21,7 +21,6 @@ import {
     MarkerClass,
     SearchResultPropertiesClass
 } from "../../domain";
-import {iconSet} from "../../../component";
 
 const useStyles = makeStyles((theme) => ({
     control: {

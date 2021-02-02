@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
-import {PageLayout, iconSet, IconSetAutocomplete} from "../../component";
+import {PageLayout, IconSetAutocomplete} from "../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 import {CategoryDatagridRow} from "../domain";
 

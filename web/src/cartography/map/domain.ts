@@ -171,7 +171,7 @@ export class MapClass {
             return marker;
         }
 
-        throw `The marker ${markerId} does not exist`;
+        throw new Error(`The marker ${markerId} does not exist`);
     }
 
     public getLastAddedMarker(): MarkerClass {
@@ -183,7 +183,7 @@ export class MapClass {
             return marker;
         }
 
-        throw 'Impossible to get the last marker'
+        throw new Error('Impossible to get the last marker');
     }
 
     public refreshViewport(mapViewPort: MapViewport): MapViewport {
