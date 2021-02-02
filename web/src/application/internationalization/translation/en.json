@@ -11,6 +11,7 @@
   "secondPassword": "Confirm your password",
   "email": "Email Address",
   "category": "Category",
+  "administration": "Administration",
   "icon": "Icon",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
@@ -44,5 +45,6 @@
   "cartography.deleteMarker": "Delete this marker from the map",
   "cartography.updateMarker": "Update marker",
   "cartography.createMap": "Create a new map",
-  "cartography.categoryManagement": "Category Management"
+  "cartography.categoryManagement": "Category Management",
+  "cartography.mapEdition": "Edit your maps"
 }

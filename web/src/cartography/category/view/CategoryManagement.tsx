@@ -5,8 +5,55 @@ import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
 import {PageLayout, IconSetAutocomplete} from "../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 import {CategoryDatagridRow} from "../domain";
+import {
+    Divider,
+    Drawer,
+    IconButton as Icon,
+    List,
+    ListItem,
+    ListItemText,
+    Typography
+} from "@material-ui/core";
+import {ChevronLeft} from "@material-ui/icons";
+import {useHistory} from "react-router-dom";
+
+const drawerWidth = 500;
 
 const useStyles = makeStyles((theme) => ({
+    drawer: {
+        flexShrink: 0,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: drawerWidth,
+        },
+    },
+    drawerTitle: {
+        padding: theme.spacing(1),
+        width: '100%'
+    },
+    drawerPaper: {
+        position: 'absolute',
+        zIndex: 1300,
+        bottom: 0,
+        [theme.breakpoints.down('sm')]: {
+            width: '100%',
+            height: 'calc(100vh - 56px)',
+        },
+        [theme.breakpoints.up('sm')]: {
+            width: drawerWidth,
+            height: 'calc(100vh - 64px)',
+        },
+    },
+    drawerHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        padding: theme.spacing(0, 1),
+        // necessary for content to be below app bar
+        ...theme.mixins.toolbar,
+        justifyContent: 'flex-end',
+    },
     iconAutocomplete: {
         lineHeight: '38px'
     },
@@ -14,7 +61,9 @@ const useStyles = makeStyles((theme) => ({
 
 const CategoryManagement: React.FC = () => {
     const classes = useStyles();
+    const history = useHistory();
     const {formatMessage} = useIntl();
+    const [isDrawerOpen, setDrawerOpen] = useState<boolean>(false);
     const [categories, setCategories] = useState<CategoryDatagridRow[]>([]);
 
     useEffect(() => {
@@ -24,11 +73,63 @@ const CategoryManagement: React.FC = () => {
         })();
     }, []);
 
+    const openDrawer = () => {
+        setDrawerOpen(true);
+    }
+
+    const closeDrawer = () => {
+        setDrawerOpen(false);
+    }
+
     return (
         <PageLayout
             title={formatMessage({id: "cartography.categoryManagement"})}
-            onOpenMenu={() => {}}
+            onOpenMenu={openDrawer}
         >
+            <Drawer
+                variant="persistent" anchor={'left'}
+                open={isDrawerOpen}
+                className={classes.drawer}
+                classes={{
+                    paper: classes.drawerPaper,
+                }}
+            >
+                <div className={classes.drawerHeader}>
+                    <Typography variant="h5" className={classes.drawerTitle}>
+                        {formatMessage({id: 'administration'})}
+                    </Typography>
+                    <Icon onClick={closeDrawer}>
+                        <ChevronLeft/>
+                    </Icon>
+                </div>
+
+                <Divider/>
+
+                <List>
+                        <ListItem
+                            button
+                            onClick={() => {
+                                history.push('/categories');
+                            }}
+                        >
+                            <ListItemText
+                                primary={formatMessage({id: "cartography.categoryManagement"})}
+                            />
+                        </ListItem>
+                        <ListItem
+                            button
+                            onClick={() => {
+                                closeDrawer();
+                                history.push('/maps');
+                            }}
+                        >
+                            <ListItemText
+                                primary={formatMessage({id: 'cartography.mapEdition'})}
+                            />
+                        </ListItem>
+                </List>
+            </Drawer>
+
             <DataGrid
                 pagination
                 pageSize={20}

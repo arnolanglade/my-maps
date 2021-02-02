@@ -11,6 +11,7 @@
   "secondPassword": "Confirmer votre mot de passe",
   "email": "Couriel",
   "category": "Catégorie",
+  "administration": "Administration",
   "icon": "Icône",
   "identity.createAccount": "Créé votre compte",
   "identity.buttonCreateAccount": "Créé votre compte",
@@ -44,5 +45,6 @@
   "cartography.deleteMarker": "Supprimer ce marker de la carte",
   "cartography.updateMarker": "Mettre à jour le marker",
   "cartography.createMap": "Créer une nouvelle carte",
-  "cartography.categoryManagement": "Gestion des Categories"
+  "cartography.categoryManagement": "Gestion des Categories",
+  "cartography.mapEdition": "Editez vos cartes"
 }
