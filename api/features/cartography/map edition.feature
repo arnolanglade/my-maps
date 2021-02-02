@@ -1,7 +1,7 @@
 Feature: Map edition
-  In order to remember a marker is located
-  As a user
-  I need to add marker on a map
+  In order to remember places I have been
+  As a cartographer
+  I need to be able mark them on maps
 
 #Rule: Map creation - Superficial validation
 

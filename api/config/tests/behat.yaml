@@ -11,6 +11,7 @@ default:
                 - MyMaps\Tests\UseCase\Identity\ResetPasswordContext
                 - MyMaps\Tests\UseCase\Cartography\RegisterCartographerContext
                 - MyMaps\Tests\UseCase\Cartography\MapEditionContext
+                - MyMaps\Tests\UseCase\Cartography\CategoryManagementContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'
