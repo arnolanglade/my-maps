@@ -4,6 +4,7 @@ import {
     SearchResultProperties,
 } from "./domain";
 import {LngLat, LngLatBounds} from "mapbox-gl";
+import {CategoryClass} from "../category/domain";
 
 describe('map domain', () => {
     test('it extracts categories from search result', async () => {
@@ -499,18 +500,16 @@ describe('Marker model', () => {
         });
 
         expect(
-            marker.turnCategoriesToCategoryOption()
+            marker.turnMarkerCategoriesToCategories()
         ).toEqual([
-            {
+            new CategoryClass({
                 code: 'restaurant',
-                label: 'restaurant',
                 icon: 'restaurant-icon',
-            },
-            {
+            }),
+            new CategoryClass({
                 code: 'bar',
-                label: 'bar',
                 icon: 'bar-icon',
-            },
+            }),
         ]);
     });
 

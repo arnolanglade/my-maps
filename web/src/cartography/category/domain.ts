@@ -9,10 +9,12 @@ export type CategoryAutocompleteOption = {
 
 export class CategoryClass {
     public readonly code: string;
+    public readonly label: string;
     public readonly icon: string;
 
     constructor(state: {code: string, icon: string}) {
         this.code = state.code;
+        this.label = state.code;
         this.icon = state.icon;
     }
 
@@ -20,14 +22,6 @@ export class CategoryClass {
         return {
             id: this.code,
             code: this.code,
-            icon: this.icon,
-        }
-    }
-
-    public toAutocompleteOption(): CategoryAutocompleteOption {
-        return {
-            code: this.code,
-            label: this.code,
             icon: this.icon,
         }
     }

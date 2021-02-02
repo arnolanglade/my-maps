@@ -4,7 +4,7 @@ import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {MarkerCategoryState, Marker} from "../../domain";
-import {CategoryAutocomplete, CategoryAutocompleteOption} from "../../../category";
+import {CategoryAutocomplete, CategoryClass} from "../../../category";
 
 const drawerWidth = 500;
 
@@ -203,9 +203,9 @@ const MarkerEditionForm: React.FC<{
             <Divider/>
             <div className={classes.markerInformation}>
                 <CategoryAutocomplete
-                    value={markerToEdit.turnCategoriesToCategoryOption()}
-                    onChange={(selectedCategories: CategoryAutocompleteOption[]): void => {
-                        setMarkerToEdit(markerToEdit?.editCategories(selectedCategories))
+                    value={markerToEdit.turnMarkerCategoriesToCategories()}
+                    onChange={(selectedCategories: CategoryClass[]): void => {
+                        setMarkerToEdit(markerToEdit.editCategories(selectedCategories))
                     }}
                 />
                 <p>

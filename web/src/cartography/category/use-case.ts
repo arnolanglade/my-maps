@@ -1,13 +1,13 @@
 import HttpClient from "../../application/HttpClient";
-import {CategoryAutocompleteOption, CategoryClass, CategoryDatagridRow} from "./domain";
+import {CategoryClass, CategoryDatagridRow} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const askForAllCategories = async (): Promise<CategoryAutocompleteOption[]> => {
+export const askForAllCategories = async (): Promise<CategoryClass[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data.map(
-        (category: {code: string, icon: string}): CategoryAutocompleteOption => new CategoryClass(category).toAutocompleteOption()
+        (category: {code: string, icon: string}): CategoryClass => new CategoryClass(category)
     );
 }
 
