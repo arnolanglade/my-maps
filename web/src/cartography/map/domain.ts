@@ -234,6 +234,19 @@ export class Map {
     }
 }
 
+export type MarkerDataToSubmit = {
+    markerId: string,
+    mapboxId: string,
+    icon: string,
+    latitude: number,
+    longitude: number,
+    name: string
+    address: string
+    color: string,
+    categories: string[],
+    addedToMap: boolean,
+}
+
 export class Marker {
     private state: {
         markerId: string,
@@ -377,7 +390,7 @@ export class Marker {
         return markerId === this.state.markerId;
     }
 
-    public toDataToSubmit() {
+    public toDataToSubmit(): MarkerDataToSubmit {
         const categories = this.state.categories?.map((category: MarkerCategoryState) => category.code)||[];
 
         return {
