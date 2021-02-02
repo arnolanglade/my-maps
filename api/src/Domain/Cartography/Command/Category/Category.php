@@ -12,17 +12,19 @@ final class Category
     use EventRecorderCapabilities;
 
     private CategoryCode $code;
+    private Icon $icon;
 
-    public function __construct(CategoryCode $code)
+    public function __construct(CategoryCode $code, Icon $icon)
     {
         $this->code = $code;
+        $this->icon = $icon;
 
         $this->recordEvent(new CategoryCreated($code));
     }
 
     public static function fromCode(string $code): self
     {
-        return new self(new CategoryCode($code));
+        return new self(new CategoryCode($code), new Icon(''));
     }
 
     /**
@@ -33,7 +35,8 @@ final class Category
         return (new State($state, ['code']))
             ->toObject(function (array $state) {
                 $map = new self(
-                    new CategoryCode($state['code'])
+                    new CategoryCode($state['code']),
+                    new Icon('')
                 );
 
                 $map->eraseRecordedEvents();
@@ -61,8 +64,10 @@ final class Category
     {
         return md5(serialize([
                 'code' => (string) $this->code,
+                'icon' => (string) $this->icon,
             ])) === md5(serialize([
                 'code' => (string) $category->code,
+                'icon' => (string) $category->icon,
             ]));
     }
 }

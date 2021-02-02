@@ -15,6 +15,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Category\Icon;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 
 class CategoryManagementContext implements Context
@@ -48,21 +49,21 @@ class CategoryManagementContext implements Context
     }
 
     /**
-     * @When :administrator change the icon of :category to :icon
+     * @When :administrator change the icon of :categoryCode to :icon
      */
-    public function arnChangeTheIconOfTo($administrator, $category, $icon)
+    public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
-        $this->commandBus->handle(new ChangeCategoryIcon($administrator, $category, $icon));
+        $this->commandBus->handle(new ChangeCategoryIcon($administrator, $categoryCode, $icon));
     }
 
     /**
-     * @Then the icon of :category is :icon
+     * @Then the icon of :categoryCode is :icon
      */
-    public function theIconOfIs($category, $icon)
+    public function theIconOfIs($categoryCode, $icon)
     {
-        $category = $this->categories->get(new CategoryCode($category));
+        $category = $this->categories->get(new CategoryCode($categoryCode));
 
-        if (!$category->hasSameState(new Category($category), new Icon($icon))) {
+        if (!$category->hasSameState(new Category(new CategoryCode($categoryCode), new Icon($icon)))) {
             throw new \Exception('The icon has not been changed');
         }
     }

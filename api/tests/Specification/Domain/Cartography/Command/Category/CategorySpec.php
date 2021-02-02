@@ -6,13 +6,14 @@ use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCreated;
 use MyMaps\Domain\Cartography\Command\Category\Color;
+use MyMaps\Domain\Cartography\Command\Category\Icon;
 use PhpSpec\ObjectBehavior;
 
 class CategorySpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new CategoryCode('bar'));
+        $this->beConstructedWith(new CategoryCode('bar'), new Icon('bar'));
     }
 
     function it is initializable()
@@ -23,7 +24,7 @@ class CategorySpec extends ObjectBehavior
     function it creates a category()
     {
         $category = $this::fromCode('bar');
-        $category->hasSameState(new Category(new CategoryCode('bar')))->shouldReturn(true);
+        $category->hasSameState(new Category(new CategoryCode('bar'), new Icon('')))->shouldReturn(true);
         $category->hasRecordedEvent(CategoryCreated::class)->shouldReturn(true);
 
     }
@@ -35,7 +36,7 @@ class CategorySpec extends ObjectBehavior
             'color' => '#f34b21',
         ]);
 
-        $map->hasSameState(new Category(new CategoryCode('bar')));
+        $map->hasSameState(new Category(new CategoryCode('bar'), new Icon('')));
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
@@ -53,7 +54,7 @@ class CategorySpec extends ObjectBehavior
 
     function it checks if another category has the same state()
     {
-        $this->hasSameState(new Category(new CategoryCode('bar')))->shouldReturn(true);
-        $this->hasSameState(new Category(new CategoryCode('restaurant')))->shouldReturn(false);
+        $this->hasSameState(new Category(new CategoryCode('bar'), new Icon('bar')))->shouldReturn(true);
+        $this->hasSameState(new Category(new CategoryCode('restaurant'), new Icon('bar')))->shouldReturn(false);
     }
 }
