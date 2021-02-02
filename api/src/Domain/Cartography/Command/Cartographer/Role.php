@@ -11,6 +11,11 @@ final class Role
         return new self();
     }
 
+    public static function cartographer(): self
+    {
+        return new self();
+    }
+
     public function __toString(): string
     {
         return '';

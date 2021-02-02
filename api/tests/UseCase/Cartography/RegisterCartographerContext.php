@@ -9,6 +9,7 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
 use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile;
@@ -64,8 +65,9 @@ class RegisterCartographerContext implements Context
     public function petitoIsRegisteredAsCartographer()
     {
         $this->cartographers->add(new Cartographer(
-            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Pepito'),
-            new Email("pepito@gmail.com")
+            new Username('Pepito'),
+            new Email("pepito@gmail.com"),
+            Role::cartographer()
         ));
     }
 

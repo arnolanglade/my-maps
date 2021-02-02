@@ -9,6 +9,7 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
@@ -139,7 +140,8 @@ class MapEditionContext implements Context
         foreach ($cartographers as $cartographer) {
             $this->cartographers->add(new Cartographer(
                 new Username($cartographer),
-                new Email("$cartographer@gmail.com")
+                new Email("$cartographer@gmail.com"),
+                Role::cartographer()
             ));
         }
     }

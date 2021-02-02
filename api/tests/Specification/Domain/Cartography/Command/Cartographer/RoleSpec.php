@@ -17,6 +17,11 @@ class RoleSpec extends ObjectBehavior
         $this::administrator()->shouldHaveType(Role::class);
     }
 
+    function it build an cartographer role()
+    {
+        $this::cartographer()->shouldHaveType(Role::class);
+    }
+
     function it turns a role into a cartographer()
     {
         $this->__toString()->shouldReturn('');
