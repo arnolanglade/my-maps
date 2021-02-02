@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {ReactNode, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
@@ -124,7 +124,7 @@ const MarkerDetail: React.FC<{
             <div className={classes.markerInformation}>
                 {
                     marker.categories().map(
-                        category => {
+                        (category: MarkerCategory): ReactNode => {
                             return <Chip
                                 key={category.code}
                                 icon={<MarkerIcon icon={category.icon}/>}
@@ -136,7 +136,7 @@ const MarkerDetail: React.FC<{
                     )
                 }
                 <p>
-                    {marker.address}
+                    {marker.address()}
                 </p>
             </div>
         </>
@@ -219,7 +219,7 @@ const MarkerEditionForm: React.FC<{
                     }}
                 />
                 <p>
-                    {marker.address}
+                    {marker.address()}
                 </p>
             </div>
         </>
