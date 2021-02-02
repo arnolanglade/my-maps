@@ -19,7 +19,7 @@ final class Category
         $this->code = $code;
         $this->icon = $icon;
 
-        $this->recordEvent(new CategoryCreated($code));
+        $this->recordEvent(new CategoryCreated($code, $icon));
     }
 
     public static function fromCode(string $code): self
@@ -48,6 +48,12 @@ final class Category
     public function code(): CategoryCode
     {
         return $this->code;
+    }
+
+    public function changeIcon(string $icon): void
+    {
+        $this->icon = new Icon($icon);
+        $this->recordEvent(new CategoryIconChanged($this->code, $this->icon));
     }
 
     /**

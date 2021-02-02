@@ -5,6 +5,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Category;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCreated;
+use MyMaps\Domain\Cartography\Command\Category\CategoryIconChanged;
 use MyMaps\Domain\Cartography\Command\Category\Color;
 use MyMaps\Domain\Cartography\Command\Category\Icon;
 use PhpSpec\ObjectBehavior;
@@ -43,6 +44,14 @@ class CategorySpec extends ObjectBehavior
     function it has a code()
     {
         $this->code()->shouldBeLike(new CategoryCode('bar'));
+    }
+
+    function it changes the icon()
+    {
+        $this->changeIcon('restaurant')->shouldReturn(null);
+
+        $this->hasSameState(new Category(new CategoryCode('bar'), new Icon('restaurant')))->shouldReturn(true);
+        $this->hasRecordedEvent(CategoryIconChanged::class)->shouldReturn(true);
     }
 
     function it turns an map into an array()
