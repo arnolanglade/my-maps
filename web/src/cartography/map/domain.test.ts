@@ -1,59 +1,95 @@
 import {
-    extractCategoriesFromSearchResult, MapClass, MapViewportClass, MarkerClass,
+    MapClass,
+    MarkerClass,
+    SearchResultPropertiesClass,
 } from "./domain";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 
 describe('map domain', () => {
     test('it extracts categories from search result', async () => {
-        expect(extractCategoriesFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                category: 'cat1, cat2, cat3'
-            }
-        })).toEqual(['cat1', 'cat2', 'cat3']);
+        expect(new SearchResultPropertiesClass({
+            category: 'cat1, cat2, cat3'
+        }).extractMarkerCategory()).toEqual([
+            {
+                code: 'cat1',
+                icon: '',
+            },
+            {
+                code: 'cat2',
+                icon: '',
+            },
+            {
+                code: 'cat3',
+                icon: '',
+            },
+        ]);
     });
 
     test('it extracts categories from unset categories', async () => {
-        expect(extractCategoriesFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {}
-        })).toEqual([]);
+        expect(new SearchResultPropertiesClass({}).extractMarkerCategory()).toEqual([]);
     });
 
     test('it adds the maki icon to categories if it does not match the first category', async () => {
-        expect(extractCategoriesFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                category: 'bar, cat2, cat3',
-                maki: 'beer'
-            }
-        })).toEqual(['beer', 'bar', 'cat2', 'cat3']);
+        expect(new SearchResultPropertiesClass({
+            category: 'bar, cat2, cat3',
+            maki: 'beer'
+        }).extractMarkerCategory()).toEqual([
+            {
+                code: 'beer',
+                icon: 'beer',
+            },
+            {
+                code: 'bar',
+                icon: 'bar',
+            },
+            {
+                code: 'cat2',
+                icon: '',
+            },
+            {
+                code: 'cat3',
+                icon: '',
+            },
+        ]);
     });
 
     test('it moves the category to the beginning of the category list the maki icon that matches it', async () => {
-        expect(extractCategoriesFromSearchResult({
-            center: [23.4321, 34.5423],
-            id: 'id',
-            place_type: 'place_type',
-            text: 'text',
-            place_name: 'place_name',
-            properties: {
-                category: 'cat1, cat2, cat3, beer',
-                maki: 'beer'
-            }
-        })).toEqual(['beer', 'cat1', 'cat2', 'cat3']);
+        expect(new SearchResultPropertiesClass({
+            category: 'cat1, cat2, cat3, beer',
+            maki: 'beer'
+        }).extractMarkerCategory()).toEqual([
+            {
+                code: 'beer',
+                icon: 'beer',
+            },
+            {
+                code: 'cat1',
+                icon: '',
+            },
+            {
+                code: 'cat2',
+                icon: '',
+            },
+            {
+                code: 'cat3',
+                icon: '',
+            },
+        ]);
+    });
+
+    test('it extracts the icon', async () => {
+        expect(new SearchResultPropertiesClass({
+            category: 'cat1, cat2, cat3, beer',
+        }).extractIcon()).toEqual('beer');
+
+        expect(new SearchResultPropertiesClass({
+            category: 'cat1, cat2, cat3, beer',
+            maki: 'restaurant'
+        }).extractIcon()).toEqual('restaurant');
+
+        expect(new SearchResultPropertiesClass({
+            category: 'cat1, cat2, cat3',
+        }).extractIcon()).toEqual('marker');
     });
 });
 
@@ -420,7 +456,7 @@ describe('Marker model', () => {
             color: '#f34b21',
             categories: [
                 {code: 'bar', icon: 'bar'},
-                {code: 'cat1', icon: 'cat1'},
+                {code: 'cat1', icon: ''},
             ],
             addedToMap: false
         }));

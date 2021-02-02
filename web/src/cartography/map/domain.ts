@@ -3,18 +3,20 @@ import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
 
+export type SearchResultProperties = {
+    address?: string,
+    category?: string,
+    maki?: string
+    wikidata?: string
+}
+
 export type SearchResult = {
     center: number[],
     id: string,
     place_type: string,
     text: string,
     place_name: string,
-    properties: {
-        address?: string,
-        category?: string,
-        maki?: string
-        wikidata?: string
-    }
+    properties: SearchResultProperties
 }
 
 export type MapViewport = WebMercatorViewportOptions
@@ -44,21 +46,49 @@ export type MarkerCategory = {
     icon: string,
 }
 
-export const extractCategoriesFromSearchResult = (searchResult: SearchResult): string[] => {
-    let categories = searchResult.properties.category?.split(',')
-        .map(category => category.trim()) || [];
+export class SearchResultPropertiesClass {
+    private properties: SearchResultProperties;
 
-    if (!searchResult.properties.maki) {
-        return categories
+    constructor(properties: SearchResultProperties) {
+        this.properties = properties;
     }
 
-    categories = categories.filter((category: string) => category !== searchResult.properties.maki)
-
-    if (!categories.includes(searchResult.properties.maki)) {
-        categories.unshift(searchResult.properties.maki);
+    public extractMarkerCategory(): MarkerCategory[] {
+        return this.extractCategories().map((categoryCode: string): MarkerCategory => {
+            return {
+                code: categoryCode,
+                icon: iconSet.belongToIconSet(categoryCode) ? categoryCode : '',
+            }
+        });
     }
 
-    return categories;
+    public extractIcon(): string {
+        return iconSet.matchFirstIconCode(this.extractCategories());
+    }
+
+    private extractCategories(): string[] {
+        let categories = this.properties.category?.split(',')
+            .map((category: string): string => category.trim()) || [];
+
+        if (this.properties.maki) {
+            categories = this.removeMakiIconFromCategories(categories);
+            categories = this.addMakiIconAsFirstCategory(categories);
+        }
+
+        return categories;
+    }
+
+    private removeMakiIconFromCategories(categories: string[]): string[] {
+        return categories.filter((category: string) => category !== this.properties.maki);
+    }
+
+    private addMakiIconAsFirstCategory(categories: string[]): string[] {
+        if (!this.properties.maki) {
+            return [];
+        }
+
+        return [this.properties.maki, ...categories];
+    }
 }
 
 export class MapClass {
@@ -236,21 +266,18 @@ export class MarkerClass {
     }
 
     public static fromSearchResult(searchResult: SearchResult): MarkerClass {
+        const searchResultProperties = new SearchResultPropertiesClass(searchResult.properties);
+
         return new MarkerClass({
             markerId: '',
             mapboxId: searchResult.id,
             latitude: searchResult.center[1],
             longitude: searchResult.center[0],
-            icon: iconSet.matchFirstIconCode(extractCategoriesFromSearchResult(searchResult)),
+            icon: searchResultProperties.extractIcon(),
             name: searchResult.text,
             address: searchResult.place_name,
             color: '#f34b21',
-            categories: extractCategoriesFromSearchResult(searchResult).map((categoryCode: string): MarkerCategory => {
-                return {
-                    code: categoryCode,
-                    icon: categoryCode
-                }
-            }),
+            categories: searchResultProperties.extractMarkerCategory(),
             addedToMap: false
         });
     }
