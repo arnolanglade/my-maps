@@ -2,6 +2,7 @@ import {Bounds, WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
+import {CategoryAutocompleteOption} from "../category";
 
 export type SearchResultProperties = {
     address?: string,
@@ -317,12 +318,45 @@ export class MarkerClass {
         return this.state.name;
     }
 
+    public editName(name: string): MarkerClass {
+        return new MarkerClass({
+            ...this.state,
+            ...{name}
+        });
+    }
+
     public color(): string {
         return this.state.color;
     }
 
     public categories(): MarkerCategory[] {
         return this.state.categories||[];
+    }
+
+    public turnCategoriesToCategoryOption(): CategoryAutocompleteOption[] {
+        return this.state.categories?.map((category: MarkerCategory) => {
+            return {
+                code: category.code,
+                label: category.code,
+                icon: category.icon
+            }
+        })||[];
+    }
+
+    public editCategories(autocompleteOptions: CategoryAutocompleteOption[]): MarkerClass {
+        const categories = autocompleteOptions.map((option: CategoryAutocompleteOption) => {
+            return {
+                code: option.code,
+                icon: option.icon
+            }
+        });
+
+        this.state.icon = iconSet.matchFirstIconCode(categories.map((category: MarkerCategory): string => category.code));
+
+        return new MarkerClass({
+            ...this.state,
+            ...{categories}
+        });
     }
 
     public address(): string {

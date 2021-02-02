@@ -153,22 +153,24 @@ const MarkerEditionForm: React.FC<{
           onEditMarkerOnMap
       }) => {
     const classes = useStyles();
-    const [markerName, setMarkerName] = React.useState<string>('');
-    const [markerCategories, setMarkerCategories] = React.useState<MarkerCategory[]>([]);
+    const [markerToEdit, setMarkerToEdit] = React.useState<MarkerClass>();
 
     useEffect(() => {
-        setMarkerName(marker.name());
-        setMarkerCategories(marker.categories());
+        setMarkerToEdit(marker);
     }, [marker]);
+
+    if (!markerToEdit) {
+        return null;
+    }
 
     return (
         <>
-            <MarkerTitle icon={iconSet.matchFirstIconCode(markerCategories.map((category: MarkerCategory): string => category.code))}>
+            <MarkerTitle icon={markerToEdit.icon()}>
                 <TextField
-                    value={markerName}
+                    value={markerToEdit.name()}
                     aria-label="marker-name"
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => setMarkerName(event.target.value)}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => markerToEdit.editName(event.target.value)}
                 />
             </MarkerTitle>
             <Divider/>
@@ -180,7 +182,7 @@ const MarkerEditionForm: React.FC<{
                             title="cartography.sendForm"
                             placement="right"
                             onClick={() => {
-                                onEditMarkerOnMap(marker.edit(markerName, markerCategories));
+                                onEditMarkerOnMap(markerToEdit);
                             }}
                         >
                             <Check/>
@@ -191,7 +193,7 @@ const MarkerEditionForm: React.FC<{
                             title="cartography.addMarker"
                             placement="right"
                             onClick={() => {
-                                onAddMarkerToMap(marker.edit(markerName, markerCategories));
+                                onAddMarkerToMap(markerToEdit);
                             }}
                         >
                             <Add/>
@@ -202,24 +204,13 @@ const MarkerEditionForm: React.FC<{
             <Divider/>
             <div className={classes.markerInformation}>
                 <CategoryAutocomplete
-                    value={markerCategories.map((category: MarkerCategory) => {
-                        return {
-                            code: category.code,
-                            label: category.code,
-                            icon: category.icon
-                        }
-                    })}
+                    value={markerToEdit.turnCategoriesToCategoryOption()}
                     onChange={(selectedCategories: CategoryAutocompleteOption[]): void => {
-                        setMarkerCategories(selectedCategories.map((option: CategoryAutocompleteOption) => {
-                            return {
-                                code: option.code,
-                                icon: option.icon
-                            }
-                        }));
+                        setMarkerToEdit(markerToEdit?.editCategories(selectedCategories))
                     }}
                 />
                 <p>
-                    {marker.address()}
+                    {markerToEdit.address()}
                 </p>
             </div>
         </>

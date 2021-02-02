@@ -526,6 +526,118 @@ describe('Marker model', () => {
         );
     });
 
+    test('it turns marker categories into category option', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            categories: [
+                {code: 'restaurant', icon: 'restaurant-icon'},
+                {code: 'bar', icon: 'bar-icon'},
+            ],
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.turnCategoriesToCategoryOption()
+        ).toEqual([
+            {
+                code: 'restaurant',
+                label: 'restaurant',
+                icon: 'restaurant-icon',
+            },
+            {
+                code: 'bar',
+                label: 'bar',
+                icon: 'bar-icon',
+            },
+        ]);
+    });
+
+    test('it edit marker categories and it update icon depending on new categories', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            categories: [
+                {code: 'bar', icon: 'bar-icon'},
+                {code: 'restaurant', icon: 'restaurant-icon'},
+            ],
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.editCategories([
+                {
+                    code: 'restaurant',
+                    label: 'Restaurant',
+                    icon: 'restaurant-icon',
+                },
+                {
+                    code: 'park',
+                    label: 'Park',
+                    icon: 'park-icon',
+                },
+            ])
+        ).toEqual(
+            new MarkerClass({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'restaurant',
+                name: 'marker name',
+                address: 'place_name',
+                color: '#f34b21',
+                categories: [
+                    {code: 'restaurant', icon: 'restaurant-icon'},
+                    {code: 'park', icon: 'park-icon'},
+                ],
+                addedToMap: false
+            })
+        );
+    });
+
+    test('it edit marker name', async () => {
+        const marker = new MarkerClass({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.editName('new marker name')
+        ).toEqual(
+            new MarkerClass({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'new marker name',
+                address: 'place_name',
+                color: '#f34b21',
+                addedToMap: false
+            })
+        );
+    });
+
     test('it moves a marker to a new location', async () => {
         const marker = new MarkerClass({
             markerId: 'markerId',
