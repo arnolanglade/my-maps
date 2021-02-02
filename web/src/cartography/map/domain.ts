@@ -346,7 +346,7 @@ export class Marker {
     }
 
     public turnCategoriesToCategoryOption(): CategoryAutocompleteOption[] {
-        return this.state.categories?.map((category: MarkerCategoryState) => {
+        return this.state.categories?.map((category: MarkerCategoryState): CategoryAutocompleteOption => {
             return {
                 code: category.code,
                 label: category.code,
@@ -391,7 +391,7 @@ export class Marker {
     }
 
     public toDataToSubmit(): MarkerDataToSubmit {
-        const categories = this.state.categories?.map((category: MarkerCategoryState) => category.code)||[];
+        const categories = this.state.categories?.map((category: MarkerCategoryState): string => category.code)||[];
 
         return {
             ...this.state,
