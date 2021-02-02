@@ -35,20 +35,6 @@ class CategoryManagementContext implements Context
     }
 
     /**
-     * @Given an administrator :username
-     */
-    public function anAdministrator($username)
-    {
-        $this->cartographers->add(
-            new Cartographer(
-                new Username($username),
-                new Email('email@email.com'),
-                Role::administrator()
-            )
-        );
-    }
-
-    /**
      * @When :administrator change the icon of :categoryCode to :icon
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)

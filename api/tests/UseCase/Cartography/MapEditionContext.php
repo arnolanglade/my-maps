@@ -65,14 +65,14 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When Pepito wants to create a map with an empty name
+     * @When :username wants to create a map with an empty name
      */
-    public function pepitoWantsToCreateAMapWithAnEmptyName()
+    public function pepitoWantsToCreateAMapWithAnEmptyName($username)
     {
         $this->validator->validateMessage(new CreateMap(
             '',
             'Map description',
-            'Pepito',
+            $username,
             'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
