@@ -13,18 +13,23 @@ final class Cartographer
 
     private Username $username;
     private Email $email;
+    private Role $role;
 
-    public function __construct(Username $username, Email $email)
-    {
+    public function __construct(
+        Username $username,
+        Email $email,
+        Role $role
+    ) {
         $this->username = $username;
         $this->email = $email;
 
         $this->recordEvent(new CartographerRegistered($username, $email));
+        $this->role = $role;
     }
 
     public static function register(string $username, string $email): self
     {
-        return new self(new Username($username), new Email($email));
+        return new self(new Username($username), new Email($email), new Role());
     }
 
     /**
@@ -34,7 +39,11 @@ final class Cartographer
     {
         return (new State($state, ['username', 'email']))
             ->toObject(function (array $state) {
-                $cartographer = new self(new Username($state['username']), new Email($state['email']));
+                $cartographer = new self(
+                    new Username($state['username']),
+                    new Email($state['email']),
+                    new Role()
+                );
                 $cartographer->eraseRecordedEvents();
 
                 return $cartographer;
@@ -57,9 +66,11 @@ final class Cartographer
         return md5(serialize([
                 'email' => (string) $this->email,
                 'username' => (string) $this->username,
+                'role' => (string) $this->role,
             ])) === md5(serialize([
                 'email' => (string) $cartographer->email,
                 'username' => (string) $cartographer->username,
+                'role' => (string) $cartographer->role,
             ]));
     }
 }

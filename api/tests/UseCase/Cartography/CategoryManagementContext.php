@@ -9,6 +9,7 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
@@ -36,11 +37,13 @@ class CategoryManagementContext implements Context
      */
     public function anAdministrator($username)
     {
-        $this->commandBus->handle(new Cartographer(
-            new Username($username),
-            new Email('email@email.com'),
-            Role::Administrator()
-        ));
+        $this->cartographers->add(
+            new Cartographer(
+                new Username($username),
+                new Email('email@email.com'),
+                Role::administrator()
+            )
+        );
     }
 
     /**

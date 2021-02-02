@@ -5,6 +5,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use PhpSpec\ObjectBehavior;
 
@@ -12,7 +13,11 @@ class CartographerSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new Username('Pepito'), new Email('pepito@gmail.com'));
+        $this->beConstructedWith(
+            new Username('Pepito'),
+            new Email('pepito@gmail.com'),
+            new Role()
+        );
 
         $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
     }
@@ -25,7 +30,11 @@ class CartographerSpec extends ObjectBehavior
     function it register a cartographer()
     {
         $this::register('Pepito', 'pepito@gmail.com')
-            ->shouldBeLike(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')));
+            ->shouldBeLike(new Cartographer(
+                new Username('Pepito'),
+                new Email('pepito@gmail.com'),
+                new Role()
+            ));
     }
 
     function it turns an cartographer into an array()
@@ -43,7 +52,11 @@ class CartographerSpec extends ObjectBehavior
             'email' => 'pepito@gmail.com',
         ]);
 
-        $account->hasSameState(new Cartographer(new Username('Pepito'), new Email('pepito@gmail.com')))->shouldReturn(true);
+        $account->hasSameState(new Cartographer(
+            new Username('Pepito'),
+            new Email('pepito@gmail.com'),
+            new Role()
+        ))->shouldReturn(true);
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
