@@ -72,7 +72,7 @@ class RegisterCartographerContext implements Context
      */
     public function pepitoGetsHisProfileInformation($username)
     {
-        if (!$this->profile->hasSameState(new Profile($username, "$username@gmail.com"))) {
+        if (!$this->profile->hasSameState(new Profile($username, "$username@gmail.com", false))) {
             throw new \Exception('Cartographer cannot get his profile');
         }
     }
