@@ -16,7 +16,7 @@ class CartographerSpec extends ObjectBehavior
         $this->beConstructedWith(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            new Role()
+            Role::administrator()
         );
 
         $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
@@ -29,11 +29,11 @@ class CartographerSpec extends ObjectBehavior
 
     function it register a cartographer()
     {
-        $this::register('Pepito', 'pepito@gmail.com')
+        $this::register('Pepito', 'pepito@gmail.com', true)
             ->shouldBeLike(new Cartographer(
                 new Username('Pepito'),
                 new Email('pepito@gmail.com'),
-                new Role()
+                Role::administrator()
             ));
     }
 
@@ -42,6 +42,7 @@ class CartographerSpec extends ObjectBehavior
         $this->toState()->shouldReturn([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
+            'isAdmin' => '1',
         ]);
     }
 
@@ -50,19 +51,20 @@ class CartographerSpec extends ObjectBehavior
         $account = $this::fromState([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
+            'isAdmin' => '1@gmail.com',
         ]);
 
         $account->hasSameState(new Cartographer(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            new Role()
+            Role::administrator()
         ))->shouldReturn(true);
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
     function it checks if cartographer is an admin()
     {
-        $this->isAdmin()->shouldReturn(false);
+        $this->isAdmin()->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()
@@ -72,7 +74,7 @@ class CartographerSpec extends ObjectBehavior
 
     function it checks if another account has the same state()
     {
-        $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com'))->shouldReturn(true);
-        $this->hasSameState(Cartographer::register('Pepi', 'pepito@gmail.com'))->shouldReturn(false);
+        $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com', true))->shouldReturn(true);
+        $this->hasSameState(Cartographer::register('Pepi', 'pepito@gmail.com', true))->shouldReturn(false);
     }
 }

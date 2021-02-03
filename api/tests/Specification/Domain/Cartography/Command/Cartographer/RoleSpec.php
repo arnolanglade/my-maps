@@ -7,6 +7,11 @@ use PhpSpec\ObjectBehavior;
 
 class RoleSpec extends ObjectBehavior
 {
+    function let()
+    {
+        $this->beConstructedWith(false);
+    }
+
     function it is initializable()
     {
         $this->shouldHaveType(Role::class);
@@ -14,16 +19,16 @@ class RoleSpec extends ObjectBehavior
 
     function it build an administrator role()
     {
-        $this::administrator()->shouldHaveType(Role::class);
+        $this::administrator()->shouldBeLike(new Role(true));
     }
 
     function it build an cartographer role()
     {
-        $this::cartographer()->shouldHaveType(Role::class);
+        $this::cartographer()->shouldBeLike(new Role(false));
     }
 
-    function it turns a role into a cartographer()
+    function it turns a role into a string()
     {
-        $this->__toString()->shouldReturn('');
+        $this->__toString()->shouldReturn('0');
     }
 }

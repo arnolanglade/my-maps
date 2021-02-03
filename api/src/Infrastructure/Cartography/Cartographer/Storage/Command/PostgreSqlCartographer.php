@@ -26,7 +26,7 @@ class PostgreSqlCartographer implements Cartographers
     public function get(Username $username): Cartographer
     {
         $statement = $this->executeQuery(
-            'SELECT username, email FROM cartographer WHERE username = :username',
+            'SELECT username, email, "isAdmin" FROM cartographer WHERE username = :username',
             ['username' => (string) $username]
         );
 
@@ -41,7 +41,7 @@ class PostgreSqlCartographer implements Cartographers
     public function add(Cartographer $cartographer): void
     {
         $this->executeQuery(
-            'INSERT INTO cartographer (username, email) VALUES (:username, :email)',
+            'INSERT INTO cartographer (username, email, "isAdmin") VALUES (:username, :email, :isAdmin)',
             $cartographer->toState()
         );
 
