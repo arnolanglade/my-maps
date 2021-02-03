@@ -28,7 +28,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByEmail(Email $email): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE email = :email',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE email = :email',
             ['email' => (string) $email]
         );
 
@@ -43,7 +43,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByToken(RenewalPasswordToken $token): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
             ['renewalPasswordToken' => (string) $token]
         );
 
@@ -58,7 +58,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByUsername(Username $username): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken" FROM account WHERE username = :username',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE username = :username',
             ['username' => (string) $username]
         );
 
@@ -72,19 +72,14 @@ class PostgreSqlAccounts implements Accounts
 
     public function add(Account $account): void
     {
-        try {
-            $this->getByUsername($account->username());
+        $sql = <<<SQL
+            INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken", "isAdmin") 
+            VALUES (:accountId, :username, :email, :password, :renewalPasswordToken, :isAdmin)
+            ON CONFLICT ("accountId")
+            DO UPDATE SET password = :password, "renewalPasswordToken" = :renewalPasswordToken
+        SQL;
 
-            $this->executeQuery(
-                'UPDATE account SET password = :password, "renewalPasswordToken" = :renewalPasswordToken WHERE email = :email',
-                $account->toState('email', 'password', 'renewalPasswordToken')
-            );
-        } catch (UnknownAccount $e) {
-            $this->executeQuery(
-                'INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken") VALUES (:accountId, :username, :email, :password, :renewalPasswordToken)',
-                $account->toState('accountId', 'username', 'email', 'password', 'renewalPasswordToken')
-            );
-        }
+        $this->executeQuery($sql, $account->toState());
 
         foreach ($account->recordedMessages() as $event) {
             $this->eventBus->handle($event);

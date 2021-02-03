@@ -17,51 +17,62 @@ final class Account
     private Username $username;
     private Email $email;
     private Password $password;
-    private ?RenewalPasswordToken $renewalPasswordToken = null;
+    private ?RenewalPasswordToken $renewalPasswordToken;
+    private Role $role;
 
     public function __construct(
         AccountId $accountId,
         Username $username,
         Email $email,
         Password $password,
+        Role $role,
         ?RenewalPasswordToken $renewalPasswordToken = null
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
         $this->email = $email;
         $this->password = $password;
+        $this->role = $role;
         $this->renewalPasswordToken = $renewalPasswordToken;
 
         $this->recordEvent(new AccountCreated(
             $accountId,
             $username,
             $email,
-            $password
+            $password,
+            $role
         ));
     }
 
-    public static function create(string $accountId, string $username, string $email, string $password): self
-    {
+    public static function create(
+        string $accountId,
+        string $username,
+        string $email,
+        string $password,
+        bool $isAdmin
+    ): self {
         return new self(
             new AccountId($accountId),
             new Username($username),
             new Email($email),
-            Password::fromString($password)
+            Password::fromString($password),
+            new Role($isAdmin)
         );
     }
 
     /**
-     * @param array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null} $state
+     * @param array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, isAdmin: string} $state
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken']))
+        return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken', 'isAdmin']))
             ->toObject(function (array $state) {
                 $account = new self(
                     new AccountId($state['accountId']),
                     new Username($state['username']),
                     new Email($state['email']),
                     new Password($state['password']),
+                    new Role((bool) $state['isAdmin']),
                     null === $state['renewalPasswordToken'] ? null : new RenewalPasswordToken($state['renewalPasswordToken'])
                 );
 
@@ -105,29 +116,27 @@ final class Account
     }
 
     /**
-     * @return array<string, string|null>
+     * @return array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, isAdmin: string}
      */
-    public function toState(string ...$allowedKeys): array
+    public function toState(): array
     {
-        $state = [
+        return [
             'accountId' => (string) $this->accountId,
             'username' => (string) $this->username,
             'email' => (string) $this->email,
             'password' => (string) $this->password,
             'renewalPasswordToken' => null === $this->renewalPasswordToken ? null : (string) $this->renewalPasswordToken,
+            'isAdmin' => (string) $this->role,
         ];
+    }
 
-        if ([] === $allowedKeys) {
-            return $state;
-        }
-
-        foreach ($state as $key => $value) {
-            if (!in_array($key, $allowedKeys)) {
-                unset($state[$key]);
-            }
-        }
-
-        return $state;
+    public function toUser(): UserInterface
+    {
+        return new User(
+            (string) $this->username,
+            (string) $this->password,
+            $this->role->toSymfonyRole()
+        );
     }
 
     public function hasSameState(Account $account): bool
@@ -141,10 +150,5 @@ final class Account
             'email' => (string) $account->email,
             'username' => (string) $account->username,
         ]));
-    }
-
-    public function toUser(): UserInterface
-    {
-        return new User((string) $this->username, (string) $this->password, ['ROLE_USER']);
     }
 }

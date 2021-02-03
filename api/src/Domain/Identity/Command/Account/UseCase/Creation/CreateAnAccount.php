@@ -24,19 +24,22 @@ final class CreateAnAccount implements Command
     /** @Assert\Callback({"MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", "validate"}) */
     private string $password;
     private string $secondPassword;
+    private bool $isAdmin;
 
     public function __construct(
-        string $accountId = '',
-        string $username = '',
-        string $email = '',
-        string $password = '',
-        string $secondPassword = ''
+        string $accountId,
+        string $username,
+        string $email,
+        string $password,
+        string $secondPassword,
+        bool $isAdmin = false
     ) {
         $this->accountId = $accountId;
         $this->email = $email;
         $this->password = $password;
         $this->secondPassword = $secondPassword;
         $this->username = $username;
+        $this->isAdmin = $isAdmin;
     }
 
     public function accountId(): string
@@ -62,5 +65,10 @@ final class CreateAnAccount implements Command
     public function secondPassword(): string
     {
         return $this->secondPassword;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->isAdmin;
     }
 }

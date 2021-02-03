@@ -10,6 +10,7 @@ use MyMaps\Domain\Identity\Command\Account\Password;
 use MyMaps\Domain\Identity\Command\Account\PasswordReset;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordTokenGenerated;
+use MyMaps\Domain\Identity\Command\Account\Role;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use PhpSpec\ObjectBehavior;
 use Symfony\Component\Security\Core\User\User;
@@ -22,7 +23,8 @@ class AccountSpec extends ObjectBehavior
             new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
             new Username('arn0'),
             new Email('al@gmail.com'),
-            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu')
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu'),
+            Role::admin()
         );
 
         $this->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -35,7 +37,7 @@ class AccountSpec extends ObjectBehavior
 
     function it creates an account()
     {
-        $account = $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1');
+        $account = $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1', true);
 
         $account->shouldHaveType(Account::class);
         $account->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -49,6 +51,7 @@ class AccountSpec extends ObjectBehavior
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
             'renewalPasswordToken' => '4b3403665fea6',
+            'isAdmin' => '0',
         ]);
 
         $account->shouldHaveType(Account::class);
@@ -89,14 +92,7 @@ class AccountSpec extends ObjectBehavior
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
             'renewalPasswordToken' => null,
-        ]);
-    }
-
-    function it turns an account into an array with the given keys()
-    {
-        $this->toState('accountId', 'username')->shouldReturn([
-            'accountId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
-            'username' => 'arn0',
+            'isAdmin' => '1',
         ]);
     }
 
@@ -109,8 +105,8 @@ class AccountSpec extends ObjectBehavior
 
     function it checks if another account has the same state()
     {
-        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1'))->shouldReturn(true);
-        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'laure@gmail.com', 'Password1'))->shouldReturn(false);
+        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1', true))->shouldReturn(true);
+        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'laure@gmail.com', 'Password1', true))->shouldReturn(false);
     }
 
     function it turns an account into a symfony user()
@@ -118,7 +114,7 @@ class AccountSpec extends ObjectBehavior
         $this->toUser()->shouldBeLike(new User(
             'arn0',
             '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-            ['ROLE_USER']
+            ['ROLE_USER', 'ROLE_ADMINISTRATOR']
         ));
     }
 }

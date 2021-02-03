@@ -22,7 +22,8 @@ final class CreateAnAccountHandler
             $command->accountId(),
             $command->username(),
             $command->email(),
-            $command->password()
+            $command->password(),
+            $command->isAdmin()
         );
         $this->accounts->add($account);
     }
