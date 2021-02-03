@@ -25,7 +25,7 @@ const useStyles = makeStyles((theme) => ({
 const PageLayout: React.FC<{
     title?: string,
     children: ReactNode | ReactNode[],
-    onOpenMenu?: () => void,
+    onOpenMenu: () => void,
 }> = ({
           title,
           children,
@@ -53,14 +53,23 @@ const PageLayout: React.FC<{
         }
     };
 
+    let openSettings;
+    if (profile?.isAdmin) {
+        openSettings = () => {
+            history.push(`/categories`);
+        }
+    }
+
     return (
         <div>
             <AppBar
-                profile={profile}
+                username={profile?.username}
+                email={profile?.email}
                 title={title}
                 locale={intlContext.locale}
                 onOpenMenu={onOpenMenu}
                 onLogout={logoutCartographer}
+                onOpenSettings={openSettings}
                 onLanguageSwitch={(language: string): void => {
                     intlContext.selectLanguage(language)
                 }}

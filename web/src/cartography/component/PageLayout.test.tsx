@@ -9,7 +9,8 @@ describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         HttpMock.onPost().reply(200);
@@ -47,7 +48,8 @@ describe('Page layout', () => {
     test('if logout fails a message is displayed to the user and the user stays on the same page', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         HttpMock.onPost().reply(500);
@@ -91,7 +93,8 @@ describe('Page layout', () => {
     test('it displays the profile information', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         render(
@@ -111,6 +114,30 @@ describe('Page layout', () => {
         await waitFor(() => {
             expect(screen.getByText('Pepito')).toBeTruthy();
             expect(screen.getByText('pepito@gmail.com')).toBeTruthy();
+        });
+    });
+
+    test('it displays settings edit if the cartographer is an administrator', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com',
+            isAdmin: true
+        });
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "logout": "Logout",
+            }}>
+                <PageLayout onOpenMenu={jest.fn()}>
+                    <div>
+                        App content
+                    </div>
+                </PageLayout>
+            </IntlProvider>
+        );
+
+        await waitFor(() => {
+            expect(screen.queryByTestId('open-settings')).toBeTruthy();
         });
     });
 });

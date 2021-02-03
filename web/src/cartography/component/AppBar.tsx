@@ -35,18 +35,20 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const MapAppBar: React.FC<{
-    profile?: { username: string, email: string },
+    username?: string,
+    email?: string,
     locale: string,
     title?: string,
-    isOpenSettingsActionDisplayed?: boolean,
-    onOpenMenu?: () => void,
+    onOpenSettings?: () => void,
+    onOpenMenu: () => void,
     onLogout: () => void,
     onLanguageSwitch: (language: string) => void,
 }> = ({
-          profile,
+          username,
+          email,
           locale,
           title,
-          isOpenSettingsActionDisplayed = false,
+          onOpenSettings,
           onOpenMenu,
           onLogout,
           onLanguageSwitch
@@ -79,10 +81,11 @@ const MapAppBar: React.FC<{
                         </Typography>
                     </>
                     {
-                        isOpenSettingsActionDisplayed &&
+                        onOpenSettings &&
                         <IconButton
                             className={classes.menuAction}
                             data-testid="open-settings"
+                            onClick={onOpenSettings}
                         >
                             <SettingsIcon fontSize={"large"}/>
                         </IconButton>
@@ -113,8 +116,8 @@ const MapAppBar: React.FC<{
             >
                 <div className={classes.profilePopover}>
                     <AccountCircle fontSize={"large"} color={"primary"}/>
-                    <Typography variant={"h5"}>{profile?.username}</Typography>
-                    <Typography variant={"subtitle1"}>{profile?.email}</Typography>
+                    <Typography variant={"h5"}>{username}</Typography>
+                    <Typography variant={"subtitle1"}>{email}</Typography>
 
                     <Button
                         variant="contained"

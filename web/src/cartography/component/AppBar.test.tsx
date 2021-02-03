@@ -1,7 +1,7 @@
 import React from 'react';
+import {IntlProvider} from "react-intl";
 import {fireEvent, render, screen} from '@testing-library/react';
 import AppBar from "./AppBar";
-import {IntlProvider} from "react-intl";
 
 describe('App Bar', () => {
     test('it displays the given page title', async () => {
@@ -10,7 +10,8 @@ describe('App Bar', () => {
                 "logout": "Logout",
             }}>
                 <AppBar
-                    profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                    username="Pepito"
+                    email="pepito@gmail.com"
                     locale="en"
                     title="Page title"
                     onOpenMenu={jest.fn()}
@@ -29,7 +30,8 @@ describe('App Bar', () => {
                 "logout": "Logout",
             }}>
                 <AppBar
-                    profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                    username="Pepito"
+                    email="pepito@gmail.com"
                     locale="en"
                     onOpenMenu={jest.fn()}
                     onLogout={jest.fn()}
@@ -47,9 +49,10 @@ describe('App Bar', () => {
                 "logout": "Logout",
             }}>
                 <AppBar
-                    profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                    username="Pepito"
+                    email="pepito@gmail.com"
                     locale="en"
-                    isOpenSettingsActionDisplayed={true}
+                    onOpenSettings={jest.fn()}
                     onOpenMenu={jest.fn()}
                     onLogout={jest.fn()}
                     onLanguageSwitch={jest.fn()}
@@ -66,9 +69,9 @@ describe('App Bar', () => {
                 "logout": "Logout",
             }}>
                 <AppBar
-                    profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                    username="Pepito"
+                    email="pepito@gmail.com"
                     locale="en"
-                    isOpenSettingsActionDisplayed={true}
                     onOpenMenu={jest.fn()}
                     onLogout={jest.fn()}
                     onLanguageSwitch={jest.fn()}
@@ -88,9 +91,9 @@ describe('App Bar', () => {
                 "logout": "Logout",
             }}>
                 <AppBar
-                    profile={{username: 'Pepito', email: 'pepito@gmail.com'}}
+                    username="Pepito"
+                    email="pepito@gmail.com"
                     locale="en"
-                    isOpenSettingsActionDisplayed={true}
                     onOpenMenu={jest.fn()}
                     onLogout={jest.fn()}
                     onLanguageSwitch={jest.fn()}
