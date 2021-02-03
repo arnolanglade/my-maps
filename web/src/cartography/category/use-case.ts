@@ -20,7 +20,7 @@ export const getAllCategoriesToDisplayDatagrid = async (): Promise<CategoryDatag
 }
 
 export const changeCategoryIcon = async (categoryCode: string, icon: string): Promise<void> => {
-    await httpClient.post(`/categories/change-icon`, {
+    await httpClient.post(`/settings/categories/change-icon`, {
         categoryCode,
         icon
     });

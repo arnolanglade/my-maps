@@ -52,7 +52,7 @@ class CategoryManagementContext implements Context
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
-        $this->commandBus->handle(new ChangeCategoryIcon($administrator, $categoryCode, $icon));
+        $this->commandBus->handle(new ChangeCategoryIcon($categoryCode, $icon, $administrator));
     }
 
     /**
@@ -72,7 +72,7 @@ class CategoryManagementContext implements Context
      */
     public function pepitoTriesToChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
-        $this->validator->validateMessage(new ChangeCategoryIcon($administrator, $categoryCode, $icon));
+        $this->validator->validateMessage(new ChangeCategoryIcon($categoryCode, $icon, $administrator));
     }
 
     /**

@@ -18,7 +18,7 @@ final class ChangeCategoryIconHandler
 
     public function __invoke(ChangeCategoryIcon $command): void
     {
-        $category = $this->categories->get(new CategoryCode($command->category()));
+        $category = $this->categories->get(new CategoryCode($command->categoryCode()));
         $category->changeIcon($command->icon());
         $this->categories->add($category);
     }
