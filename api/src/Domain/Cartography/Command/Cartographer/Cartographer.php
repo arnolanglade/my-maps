@@ -6,7 +6,6 @@ namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
-use phpDocumentor\Reflection\Types\Boolean;
 
 final class Cartographer
 {

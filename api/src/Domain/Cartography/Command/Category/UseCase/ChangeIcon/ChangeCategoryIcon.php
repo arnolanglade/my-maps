@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class ChangeCategoryIcon implements Command
 {
-    private string $administrator;
+    public string $administrator;
     private string $category;
     private string $icon;
 
