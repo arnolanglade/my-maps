@@ -21,18 +21,10 @@ class CategorySpec extends ObjectBehavior
     {
         $category = $this::fromState([
             'code' => 'bar',
+            'icon' => 'bar-icon',
         ]);
 
-        $category->hasSameState(new Category('bar', 'bar'))->shouldReturn(true);
-    }
-
-    function it creates a category from state without any code that matches an icon()
-    {
-        $category = $this::fromState([
-            'code' => 'cat1',
-        ]);
-
-        $category->hasSameState(new Category('cat1', ''))->shouldReturn(true);
+        $category->hasSameState(new Category('bar', 'bar-icon'))->shouldReturn(true);
     }
 
     function it creates a category from code that matches an icon()

@@ -34,17 +34,11 @@ final class Category
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['code']))
+        return (new State($state, ['code', 'icon']))
             ->toObject(function (array $state) {
-                try {
-                    $icon = (string) Icon::fromCategoryCode($state['code']);
-                } catch (\InvalidArgumentException $e) {
-                    $icon = '';
-                }
-
                 return new self(
                     $state['code'],
-                    $icon,
+                    $state['icon'],
                 );
             });
     }
