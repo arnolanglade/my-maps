@@ -200,6 +200,7 @@ const MapEdition: React.FC = () => {
 
                 <MarkerDrawer
                     marker={selectedMarker}
+                    onMarkerUpdate={setSelectedMarker}
                     isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
                     onSwitchMarkerEditionMode={setMarkerEditionMode}
                     onAddMarkerToMap={addMarkerOnSelectedMap}

@@ -150,7 +150,7 @@ export class Map {
             ...this.state,
             ...{
                 markers: this.state.markers.map((marker: Marker) => {
-                    if (marker.isIdentifiedBy(marker.markerId())) {
+                    if (marker.isIdentifiedBy(markerId)) {
                         return marker.move(latitude, longitude);
                     }
 

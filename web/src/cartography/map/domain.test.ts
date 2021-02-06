@@ -206,6 +206,17 @@ describe('Map model', () => {
                     color: '#FFF',
                     addedToMap: true,
                 }),
+                new Marker({
+                    markerId: 'otherMarkerId',
+                    mapboxId: 'id',
+                    icon: 'bar',
+                    latitude: 67.206724,
+                    longitude: -5.554783,
+                    name: 'name',
+                    address: 'address',
+                    color: '#FFF',
+                    addedToMap: true,
+                }),
             ]
         });
 
@@ -223,6 +234,17 @@ describe('Map model', () => {
                         icon: 'bar',
                         latitude: 57.206724,
                         longitude: -15.554783,
+                        name: 'name',
+                        address: 'address',
+                        color: '#FFF',
+                        addedToMap: true,
+                    }),
+                    new Marker({
+                        markerId: 'otherMarkerId',
+                        mapboxId: 'id',
+                        icon: 'bar',
+                        latitude: 67.206724,
+                        longitude: -5.554783,
                         name: 'name',
                         address: 'address',
                         color: '#FFF',

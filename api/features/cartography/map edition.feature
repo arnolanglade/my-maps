@@ -105,6 +105,13 @@ Feature: Map edition
     When Pepito edits the marker "Bubar" on the map "Bons plans Nantes" with new properties
     Then the marker "Bubar" on "Bons plans Nantes" has been edited with those properties
 
+  Scenario: The maker categories are created if they don't exist yet
+    Given the following cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    When Pepito edits a marker "Bubar" on the map "Bons plans Nantes" with unknown categories "bar, pub"
+    Then the categories "bar, pub" is created
+
   Scenario: A cartographer can't edit a marker on someone else's map
     Given the following cartographer "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux" with a marker "Bubar"
