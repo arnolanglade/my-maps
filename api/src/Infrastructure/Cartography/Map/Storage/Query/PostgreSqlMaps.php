@@ -29,9 +29,28 @@ class PostgreSqlMaps implements Maps
                     cartographer, 
                     map.name, 
                     map.description, 
-                    COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
+                    COALESCE(
+                    json_agg(
+                        json_build_object(
+                            'markerId', marker."markerId",
+                            'mapboxId', marker."mapboxId",
+                            'categories', marker."categories",
+                            'address', marker."address",
+                            'name', marker."name",
+                            'longitude', marker."longitude",
+                            'latitude', marker."latitude",
+                            'categoryOrder', marker.categories,
+                            'categories', markerCategories.category
+                        )
+                    ) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
                 FROM map
                 LEFT JOIN marker ON map."mapId" = marker."mapId"
+                LEFT JOIN (
+                    SELECT "markerId", json_agg(category) AS category
+                    FROM marker
+                    INNER JOIN category ON category.code = ANY(marker.categories)
+                    GROUP BY "markerId"
+                ) AS markerCategories ON marker."markerId" = markerCategories."markerId"
                 WHERE map."mapId" = :mapId
                 AND cartographer = :cartographer
                 GROUP BY map."mapId"

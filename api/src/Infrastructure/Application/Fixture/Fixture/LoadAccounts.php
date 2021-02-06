@@ -24,7 +24,17 @@ final class LoadAccounts implements Fixture
             'arn0',
             'arnaud.langlade@gmail.com',
             'Password1',
-            'Password1'
+            'Password1',
+            true
+        ));
+
+        $this->commandBus->handle(new CreateAnAccount(
+            'c427a3fa-10c7-4d10-8f08-5c0a1b00a65f',
+            'laure',
+            'arnaud.langlade@gmail.com',
+            'Password1',
+            'Password1',
+            false
         ));
     }
 }

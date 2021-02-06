@@ -205,27 +205,11 @@ final class Icon
         $this->color = $color;
     }
 
-    public static function fromCategoryCode(string $categoryCode): self
+    public static function fromCode(string $categoryCode): self
     {
         foreach (self::$iconSet as $icon) {
             if ($icon['icon'] === $categoryCode) {
                 return new self($icon['icon'], $icon['color']);
-            }
-        }
-
-        throw new \InvalidArgumentException("The given category code {$categoryCode} does not match an icon");
-    }
-
-    /**
-     * @param string[] $categoryCodes
-     */
-    public static function fromCategoryCodes(array $categoryCodes): self
-    {
-        foreach ($categoryCodes as $categoryCode) {
-            foreach (self::$iconSet as $icon) {
-                if ($icon['icon'] === $categoryCode) {
-                    return new self($icon['icon'], $icon['color']);
-                }
             }
         }
 

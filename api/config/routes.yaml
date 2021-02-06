@@ -96,3 +96,10 @@ ask_for_all_categories:
         _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\AskForAllCategories
         _format: json
     methods: GET
+
+change_icon_category:
+    path: /settings/categories/change-icon
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\ChangeIcon
+        _format: json
+    methods: POST

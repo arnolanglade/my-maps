@@ -17,7 +17,11 @@ class MarkerSpec extends ObjectBehavior
             87.213124322,
             'Bubar',
             '5 Rue Louis Blanc, 44200 Nantes',
-            ['alcohol', 'bar']
+            [
+                ['code' => 'alcohol', 'icon' => ''],
+                ['code' => 'bar', 'icon' => 'bar'],
+                ['code' => 'restaurant', 'icon' => 'restaurant'],
+            ]
         );
     }
 
@@ -34,13 +38,18 @@ class MarkerSpec extends ObjectBehavior
     function it creates a marker from state()
     {
         $marker = $this::fromState([
-            'markerId' => 'poi.76574675',
-            'mapboxId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
+            'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
+            'mapboxId' => 'poi.76574675',
             'latitude' => 12.2679890987,
             'longitude' => 87.213124322,
             'name' => 'Bubar',
             'address' => '5 Rue Louis Blanc, 44200 Nantes',
-            'categories' => ['alcohol', 'bar'],
+            'categoryOrder' => ['restaurant', 'alcohol', 'bar'],
+            'categories' => [
+                ['code' => 'alcohol', 'icon' => ''],
+                ['code' => 'bar', 'icon' => 'bar'],
+                ['code' => 'restaurant', 'icon' => 'restaurant'],
+            ],
         ]);
 
         $marker->hasSameState(
@@ -51,9 +60,13 @@ class MarkerSpec extends ObjectBehavior
                 87.213124322,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
-                ['alcohol', 'bar']
+                [
+                    ['code' => 'restaurant', 'icon' => 'restaurant'],
+                    ['code' => 'alcohol', 'icon' => ''],
+                    ['code' => 'bar', 'icon' => 'bar'],
+                ]
             )
-        );
+        )->shouldReturn(true);
     }
 
     function it raises an error if the given state do not has expected keys()
@@ -73,18 +86,39 @@ class MarkerSpec extends ObjectBehavior
             'name' => 'Bubar',
             'address' => '5 Rue Louis Blanc, 44200 Nantes',
             'categories' => [
-                [
-                    'code' => 'alcohol',
-                    'icon' => '',
-                ],
-                [
-                    'code' => 'bar',
-                    'icon' => 'bar',
-                ],
+                ['code' => 'alcohol', 'icon' => ''],
+                ['code' => 'bar', 'icon' => 'bar'],
+                ['code' => 'restaurant', 'icon' => 'restaurant'],
             ],
             'addedToMap' => true,
             'icon' => 'bar',
             'color' => '#D4930C',
+        ]);
+    }
+
+    function it turns a marker without any category into an normalized array()
+    {
+        $this->beConstructedWith(
+            '2e22839b-1917-4609-8a33-9edf7c70ed6e',
+            'poi.76574675',
+            12.2679890987,
+            87.213124322,
+            'Bubar',
+            '5 Rue Louis Blanc, 44200 Nantes',
+            []
+        );
+
+        $this->normalize()->shouldReturn([
+            'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
+            'mapboxId' => 'poi.76574675',
+            'latitude' => 12.2679890987,
+            'longitude' => 87.213124322,
+            'name' => 'Bubar',
+            'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'categories' => [],
+            'addedToMap' => true,
+            'icon' => 'marker',
+            'color' => '#2196f3',
         ]);
     }
 
@@ -98,19 +132,27 @@ class MarkerSpec extends ObjectBehavior
                 87.213124322,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
-                ['alcohol', 'bar']
+                [
+                    ['code' => 'alcohol', 'icon' => ''],
+                    ['code' => 'bar', 'icon' => 'bar'],
+                    ['code' => 'restaurant', 'icon' => 'restaurant'],
+                ]
             )
         )->shouldReturn(true);
 
         $this->hasSameState(
             new Marker(
                 '2e22839b-1917-4609-8a33-9edf7c70ed6e',
-                'poi.45644675',
-                23.2679890987,
-                12.213124322,
+                'poi.76574675',
+                12.2679890987,
+                87.213124322,
                 'Bubar',
-                'Else where',
-                ['alcohol', 'beer']
+                '5 Rue Louis Blanc, 44200 Nantes',
+                [
+                    ['code' => 'bar', 'icon' => 'bar'],
+                    ['code' => 'alcohol', 'icon' => ''],
+                    ['code' => 'restaurant', 'icon' => 'restaurant'],
+                ]
             )
         )->shouldReturn(false);
     }

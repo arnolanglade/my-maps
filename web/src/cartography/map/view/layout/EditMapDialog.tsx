@@ -22,8 +22,8 @@ const EditMapDialog: React.FC<{
 
     useEffect(() => {
         if (map) {
-            setName(map.name);
-            setDescription(map.description);
+            setName(map.name());
+            setDescription(map.description());
         }
     }, [map]);
 

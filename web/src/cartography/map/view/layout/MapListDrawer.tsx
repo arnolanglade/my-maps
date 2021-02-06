@@ -110,22 +110,20 @@ const MapListDrawer: React.FC<{
             <Divider/>
 
             <List>
-                {maps?.map((map, index) => (
+                {maps?.map((map: Map) => (
                     <ListItem
                         button
-                        key={map.mapId}
+                        key={map.mapId()}
                         className={classes.mapListItem}
                         onClick={() => {
                             selectMap()
                             closeDrawer();
-                            history.push(`/maps/${map.mapId}`);
+                            history.push(`/maps/${map.mapId()}`);
                         }}
                     >
                         <ListItemText
-                            primary={map.name}
-                            secondary={map.description}
-
-                            key={map.mapId}
+                            primary={map.name()}
+                            secondary={map.description()}
                         />
                         <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
                             <IconButton

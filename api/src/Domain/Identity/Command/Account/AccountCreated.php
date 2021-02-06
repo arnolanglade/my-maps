@@ -12,17 +12,20 @@ final class AccountCreated implements Event
     private Username $username;
     private Email $email;
     private Password $password;
+    private Role $role;
 
     public function __construct(
         AccountId $accountId,
         Username $username,
         Email $email,
-        Password $password
+        Password $password,
+        Role $role
     ) {
         $this->accountId = $accountId;
         $this->username = $username;
         $this->email = $email;
         $this->password = $password;
+        $this->role = $role;
     }
 
     public function accountId(): AccountId
@@ -43,5 +46,10 @@ final class AccountCreated implements Event
     public function password(): Password
     {
         return $this->password;
+    }
+
+    public function role(): Role
+    {
+        return $this->role;
     }
 }

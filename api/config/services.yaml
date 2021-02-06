@@ -100,6 +100,10 @@ services:
     ### Category
     MyMaps\Domain\Cartography\Command\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Command\PostgreSqlCategories'
     MyMaps\Domain\Cartography\Query\Category\Categories: '@MyMaps\Infrastructure\Cartography\Category\Storage\Query\PostgreSqlCategories'
+    MyMaps\Domain\Cartography\Command\Category\UseCase\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
 
     MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
+
+    MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon\ChangeCategoryIconHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]

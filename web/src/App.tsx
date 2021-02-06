@@ -4,6 +4,7 @@ import history from './application/history';
 import IntlProvider from './application/internationalization';
 import {MapEdition} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
+import {CategoryManagement} from './cartography/category';
 import {ToastContainer} from "react-toastify";
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
         <IntlProvider>
             <Router history={history}>
                 <Switch>
+                    <Route exact path="/categories" component={CategoryManagement}/>
                     <Route exact path="/maps" component={MapEdition}/>
                     <Route exact path="/maps/:mapId" component={MapEdition}/>
                     <Route exact path="/login" component={Login}/>

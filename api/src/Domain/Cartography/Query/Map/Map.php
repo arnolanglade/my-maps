@@ -31,7 +31,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @param array{mapId: string, name: string, markers: string} $state
+     * @param array{mapId: string, name: string, description: string, markers: string} $state
      */
     public static function fromState($state): self
     {

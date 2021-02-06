@@ -10,6 +10,9 @@
   "password": "Password",
   "secondPassword": "Confirm your password",
   "email": "Email Address",
+  "category": "Category",
+  "administration": "Administration",
+  "icon": "Icon",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
   "identity.buttonLogin": "Login",
@@ -41,5 +44,7 @@
   "cartography.addMarkerAtLocation": "Add a marker at this location",
   "cartography.deleteMarker": "Delete this marker from the map",
   "cartography.updateMarker": "Update marker",
-  "cartography.createMap": "Create a new map"
+  "cartography.createMap": "Create a new map",
+  "cartography.categoryManagement": "Category Management",
+  "cartography.mapEdition": "Edit your maps"
 }

@@ -6,9 +6,6 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
@@ -47,7 +44,6 @@ class MapEditionContext implements Context
     private MessageValidationContext $validator;
     private Maps $maps;
     private Categories $categories;
-    private Cartographers $cartographers;
     private array $normalizedMaps;
     private array $createdMapIds;
     private array $addedMarkerIds;
@@ -59,26 +55,24 @@ class MapEditionContext implements Context
         QueryBus $queryBus,
         MessageValidationContext $validator,
         Maps $maps,
-        Cartographers $cartographers,
         Categories $categories
     ) {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;
         $this->maps = $maps;
-        $this->cartographers = $cartographers;
         $this->categories = $categories;
     }
 
     /**
-     * @When Pepito wants to create a map with an empty name
+     * @When :username wants to create a map with an empty name
      */
-    public function pepitoWantsToCreateAMapWithAnEmptyName()
+    public function pepitoWantsToCreateAMapWithAnEmptyName($username)
     {
         $this->validator->validateMessage(new CreateMap(
             '',
             'Map description',
-            'Pepito',
+            $username,
             'e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
@@ -127,20 +121,6 @@ class MapEditionContext implements Context
 
         if (!$map->hasSameState($mapExpected)) {
             throw new \Exception('The map is not well created');
-        }
-    }
-
-    /**
-     * @Given the following cartographers :cartographers
-     * @Given the following cartographer :cartographers
-     */
-    public function theFollowingCartographers($cartographers)
-    {
-        foreach ($cartographers as $cartographer) {
-            $this->cartographers->add(new Cartographer(
-                new Username($cartographer),
-                new Email("$cartographer@gmail.com")
-            ));
         }
     }
 
@@ -519,19 +499,6 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Given the following categories :categories
-     */
-    public function theFollowingCategories($categories)
-    {
-        $categories = \array_map(
-            fn (string $categoryCode) => Category::fromCode($categoryCode),
-            $categories
-        );
-
-        $this->categories->add(...$categories);
-    }
-
-    /**
      * @Then the category/categories :categories is created
      */
     public function theCategoryIsCreated($categories)
@@ -583,29 +550,6 @@ class MapEditionContext implements Context
         if (!$map->hasSameState($expectedMap)) {
             throw new \Exception('The marker has not been edited');
         }
-    }
-
-    /**
-     * @Transform :cartographers
-     */
-    public function castCartographerListToArray(string $listOfCartographers)
-    {
-        if ('' === $listOfCartographers) {
-            return [];
-        }
-
-        return \array_map('trim', \explode(',', $listOfCartographers));
-    }
-    /**
-     * @Transform :categories
-     */
-    public function castCartegoriesListToArray(string $listOfCategories)
-    {
-        if ('' === $listOfCategories) {
-            return [];
-        }
-
-        return \array_map('trim', \explode(',', $listOfCategories));
     }
 
     /**

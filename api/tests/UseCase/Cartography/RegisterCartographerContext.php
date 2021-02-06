@@ -9,6 +9,7 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
 use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile;
@@ -35,14 +36,14 @@ class RegisterCartographerContext implements Context
     }
 
     /**
-     * @Given Petito has created an account
+     * @Given :username has created an account
      */
-    public function petitoHasCreatedAnAccount()
+    public function petitoHasCreatedAnAccount($username)
     {
         $this->commandBus->handle(
             new CreateAnAccount(
                 'df0a103f-69c1-4753-89e1-503af0a12894',
-                'Pepito',
+                $username,
                 'pepito@gmail.com',
                 'Password1',
                 'Password1'
@@ -51,39 +52,73 @@ class RegisterCartographerContext implements Context
     }
 
     /**
-     * @Then Pepito is registered as cartographer
+     * @Then :username is registered as cartographer
      */
-    public function pepitoIsRegisteredAsCartographer()
+    public function pepitoIsRegisteredAsCartographer($username)
     {
-        $this->cartographers->get(new Username('Pepito'));
+        $this->cartographers->get(new Username($username));
     }
 
     /**
-     * @Given Petito is registered as cartographer
+     * @When :username opens his profile
      */
-    public function petitoIsRegisteredAsCartographer()
+    public function petitoOpensHisProfile($username)
     {
-        $this->cartographers->add(new Cartographer(
-            new \MyMaps\Domain\Cartography\Command\Cartographer\Username('Pepito'),
-            new Email("pepito@gmail.com")
-        ));
+        $this->profile = $this->queryBus->handle(new OpenProfile($username));
     }
 
     /**
-     * @When Petito opens his profile
+     * @Then :username gets his profile information
      */
-    public function petitoOpensHisProfile()
+    public function pepitoGetsHisProfileInformation($username)
     {
-        $this->profile = $this->queryBus->handle(new OpenProfile('Pepito'));
-    }
-
-    /**
-     * @Then Pepito gets his profile information
-     */
-    public function pepitoGetsHisProfileInformation()
-    {
-        if (!$this->profile->hasSameState(new Profile('Pepito', 'pepito@gmail.com'))) {
+        if (!$this->profile->hasSameState(new Profile($username, "$username@gmail.com", false))) {
             throw new \Exception('Cartographer cannot get his profile');
         }
+    }
+
+    /**
+     * @Given the following cartographers :cartographers
+     * @Given the following cartographer :cartographers
+     * @Given a cartographer :cartographers
+     */
+    public function theFollowingCartographers($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(new Cartographer(
+                new Username($cartographer),
+                new Email("$cartographer@gmail.com"),
+                Role::cartographer()
+            ));
+        }
+    }
+
+    /**
+     * @Given an administrator :cartographers
+     * @Given the following administrators :cartographers
+     */
+    public function anAdministrator($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(
+                new Cartographer(
+                    new Username($cartographer),
+                    new Email("$cartographer@email.com"),
+                    Role::administrator()
+                )
+            );
+        }
+    }
+
+    /**
+     * @Transform :cartographers
+     */
+    public function castCartographerListToArray(string $listOfCartographers)
+    {
+        if ('' === $listOfCartographers) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfCartographers));
     }
 }

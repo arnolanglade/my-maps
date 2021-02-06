@@ -3,13 +3,14 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
-import ProfilePopover from "./ProfilePopover";
+import PageLayout from "./PageLayout";
 
-describe('Profile Popover', () => {
+describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         HttpMock.onPost().reply(200);
@@ -20,11 +21,11 @@ describe('Profile Popover', () => {
                 "logout": "Logout",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <ProfilePopover
-                        isProfilePopoverOpen={true}
-                        profilePopoverAnchor={<button/>}
-                        closeProfilePopover={jest.fn()}
-                    />
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
                     <Route
                         path="*"
                         render={({history, location}) => {
@@ -36,6 +37,7 @@ describe('Profile Popover', () => {
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByTestId('open-profile'));
         fireEvent.click(screen.getByText('Logout'));
 
         await waitFor(() => {
@@ -46,7 +48,8 @@ describe('Profile Popover', () => {
     test('if logout fails a message is displayed to the user and the user stays on the same page', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         HttpMock.onPost().reply(500);
@@ -58,11 +61,11 @@ describe('Profile Popover', () => {
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
-                    <ProfilePopover
-                        isProfilePopoverOpen={true}
-                        profilePopoverAnchor={<button/>}
-                        closeProfilePopover={jest.fn()}
-                    />
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
                     <ToastContainer
                         position="bottom-right"
                         pauseOnFocusLoss
@@ -78,35 +81,63 @@ describe('Profile Popover', () => {
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByTestId('open-profile'));
         fireEvent.click(screen.getByText('Logout'));
 
         await waitFor(() => {
             expect(testLocation.pathname).toBe("/maps");
-            screen.getByText('An error occurred, please try again.');
+            expect(screen.getByText('An error occurred, please try again.')).toBeTruthy();
         });
     });
 
     test('it displays the profile information', async () => {
         HttpMock.onGet('/cartographers').reply(200, {
             username: 'Pepito',
-            email: 'pepito@gmail.com'
+            email: 'pepito@gmail.com',
+            isAdmin: false
         });
 
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <ProfilePopover
-                    isProfilePopoverOpen={true}
-                    profilePopoverAnchor={<button/>}
-                    closeProfilePopover={jest.fn()}
-                />
+                <PageLayout onOpenMenu={jest.fn()}>
+                    <div>
+                        App content
+                    </div>
+                </PageLayout>
+            </IntlProvider>
+        );
+
+        fireEvent.click(screen.getByTestId('open-profile'));
+
+        await waitFor(() => {
+            expect(screen.getByText('Pepito')).toBeTruthy();
+            expect(screen.getByText('pepito@gmail.com')).toBeTruthy();
+        });
+    });
+
+    test('it displays settings edit if the cartographer is an administrator', async () => {
+        HttpMock.onGet('/cartographers').reply(200, {
+            username: 'Pepito',
+            email: 'pepito@gmail.com',
+            isAdmin: true
+        });
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "logout": "Logout",
+            }}>
+                <PageLayout onOpenMenu={jest.fn()}>
+                    <div>
+                        App content
+                    </div>
+                </PageLayout>
             </IntlProvider>
         );
 
         await waitFor(() => {
-            screen.getByText('Pepito');
-            screen.getByText('pepito@gmail.com');
+            expect(screen.queryByTestId('open-settings')).toBeTruthy();
         });
     });
 });

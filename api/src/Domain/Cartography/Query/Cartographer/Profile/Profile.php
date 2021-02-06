@@ -11,11 +11,13 @@ final class Profile implements ReadModel
 {
     private string $username;
     private string $email;
+    private bool $isAdmin;
 
-    public function __construct(string $username, string $email)
+    public function __construct(string $username, string $email, bool $isAdmin)
     {
         $this->username = $username;
         $this->email = $email;
+        $this->isAdmin = $isAdmin;
     }
 
     /**
@@ -23,11 +25,12 @@ final class Profile implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['username', 'email']))
+        return (new State($state, ['username', 'email', 'isAdmin']))
             ->toObject(function (array $state) {
                 return new self(
                     $state['username'],
                     $state['email'],
+                    (bool) $state['isAdmin']
                 );
             });
     }
@@ -40,6 +43,7 @@ final class Profile implements ReadModel
         return [
             'username' => $this->username,
             'email' => $this->email,
+            'isAdmin' => $this->isAdmin,
         ];
     }
 
