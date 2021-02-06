@@ -12,23 +12,17 @@ class IconSpec extends ObjectBehavior
         $this->shouldHaveType(Icon::class);
     }
 
-    function it builds the icon that match the first category codes()
+
+    function it builds the icon from a icon code()
     {
-        $this::fromCategoryCodes(['cat', 'airport', 'cross'])->shouldBeLike(
+        $this::fromCode('airport')->shouldBeLike(
             new Icon('airport', '#bd3c4e')
         );
     }
 
-    function it builds the icon from a category codes()
+    function it builds default icon if the icon code do not match an existing icon()
     {
-        $this::fromCategoryCode('airport')->shouldBeLike(
-            new Icon('airport', '#bd3c4e')
-        );
-    }
-
-    function it builds default icon if the category codes do not match an existing category()
-    {
-        $this::fromCategoryCodes(['cat', 'cat1', 'cat2'])->shouldBeLike(
+        $this::fromCode('cat')->shouldBeLike(
             new Icon()
         );
     }

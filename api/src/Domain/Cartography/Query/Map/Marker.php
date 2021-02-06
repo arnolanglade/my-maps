@@ -16,11 +16,11 @@ final class Marker implements ReadModel
     private float $longitude;
     private string $name;
     private string $address;
-    /** @var string[] */
+    /** @var array<int, array{code: string, icon: string}>} */
     private array $categories;
 
     /**
-     * @param string[] $categories
+     * @param array<int, array{code: string, icon: string}> $categories
      */
     public function __construct(
         string $markerId,
@@ -45,8 +45,13 @@ final class Marker implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address',  'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categoryOrder', 'categories']))
             ->toObject(function (array $state) {
+                $categoryOrder = $state['categoryOrder'];
+                usort($state['categories'], function($category, $nextCategory) use ($categoryOrder) {
+                    return \array_search($category['code'], $categoryOrder) > \array_search($nextCategory['code'], $categoryOrder) ? 1 : -1;
+                });
+
                 return new self(
                     $state['markerId'],
                     $state['mapboxId'],
@@ -64,7 +69,14 @@ final class Marker implements ReadModel
      */
     public function normalize(): array
     {
-        $icon = Icon::fromCategoryCodes($this->categories);
+        $category = \current(
+            \array_filter(
+                $this->categories,
+                fn (array $category): bool => '' !== $category['icon'],
+            )
+        );
+
+        $icon = Icon::fromCode($category['icon']??'');
 
         return [
             'markerId' => $this->markerId,
@@ -73,10 +85,7 @@ final class Marker implements ReadModel
             'longitude' => $this->longitude,
             'name' => $this->name,
             'address' => $this->address,
-            'categories' => \array_map(
-                fn (string $category): array => Category::fromCode($category)->normalize(),
-                $this->categories
-            ),
+            'categories' => $this->categories,
             'addedToMap' => true,
         ] + $icon->toArray();
     }

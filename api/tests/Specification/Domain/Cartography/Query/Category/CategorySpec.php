@@ -27,20 +27,6 @@ class CategorySpec extends ObjectBehavior
         $category->hasSameState(new Category('bar', 'bar-icon'))->shouldReturn(true);
     }
 
-    function it creates a category from code that matches an icon()
-    {
-        $category = $this::fromCode('bar');
-
-        $category->hasSameState(new Category('bar', 'bar'))->shouldReturn(true);
-    }
-
-    function it creates a category from code that does not match an icon()
-    {
-        $category = $this::fromCode('cat1');
-
-        $category->hasSameState(new Category('cat1', ''))->shouldReturn(true);
-    }
-
     function it turns a category into an array()
     {
         $this->normalize()->shouldReturn([
