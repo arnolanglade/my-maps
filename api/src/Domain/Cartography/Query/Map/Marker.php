@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map;
 
-use MyMaps\Domain\Cartography\Query\Category\Category;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
+use Safe\Exceptions\ArrayException;
 
 final class Marker implements ReadModel
 {
@@ -42,13 +42,15 @@ final class Marker implements ReadModel
 
     /**
      * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>} $state
+     *
+     * @throws ArrayException
      */
     public static function fromState(array $state): self
     {
         return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categoryOrder', 'categories']))
             ->toObject(function (array $state) {
                 $categoryOrder = $state['categoryOrder'];
-                usort($state['categories'], function($category, $nextCategory) use ($categoryOrder) {
+                \Safe\usort($state['categories'], function ($category, $nextCategory) use ($categoryOrder) {
                     return \array_search($category['code'], $categoryOrder) > \array_search($nextCategory['code'], $categoryOrder) ? 1 : -1;
                 });
 
@@ -76,7 +78,7 @@ final class Marker implements ReadModel
             )
         );
 
-        $icon = Icon::fromCode($category['icon']??'');
+        $icon = Icon::fromCode(false !== $category ? $category['icon'] : '');
 
         return [
             'markerId' => $this->markerId,
