@@ -46,5 +46,6 @@
   "cartography.updateMarker": "Update marker",
   "cartography.createMap": "Create a new map",
   "cartography.categoryManagement": "Category Management",
-  "cartography.mapEdition": "Edit your maps"
+  "cartography.mapEdition": "Edit your maps",
+  "cartography.categoryIconHaveBeenChanged": "The category icon has been changed"
 }

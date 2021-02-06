@@ -16,6 +16,7 @@ import {
 } from "@material-ui/core";
 import {ChevronLeft} from "@material-ui/icons";
 import {useHistory} from "react-router-dom";
+import {toast} from "react-toastify";
 
 const drawerWidth = 500;
 
@@ -81,6 +82,15 @@ const CategoryManagement: React.FC = () => {
         setDrawerOpen(false);
     }
 
+    const changeIcon = async (code: string, icon: string) => {
+        try {
+            await changeCategoryIcon(code, icon);
+            toast.success(formatMessage({id: 'cartography.categoryIconHaveBeenChanged'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+        }
+    }
+
     return (
         <PageLayout
             title={formatMessage({id: "cartography.categoryManagement"})}
@@ -133,7 +143,6 @@ const CategoryManagement: React.FC = () => {
             <DataGrid
                 pagination
                 pageSize={20}
-                disableColumnMenu
                 columns={[
                     {
                         field: 'code',
@@ -149,7 +158,7 @@ const CategoryManagement: React.FC = () => {
                                 value={params.value as string}
                                 className={classes.iconAutocomplete}
                                 onChange={async (selectedIcon: string) => {
-                                    await changeCategoryIcon(params.getValue('code') as string, selectedIcon)
+                                    await changeIcon(params.getValue('code') as string, selectedIcon)
                                 }}
                             />
                         )
