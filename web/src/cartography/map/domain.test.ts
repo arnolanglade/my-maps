@@ -9,7 +9,7 @@ import {Category} from "../category/domain";
 describe('map domain', () => {
     test('it extracts categories from search result', async () => {
         expect(new SearchResultProperties({
-            category: 'cat1, cat2, cat3'
+            category: 'cat1, cat2, cat3, historic site'
         }).extractMarkerCategory()).toEqual([
             {
                 code: 'cat1',
@@ -21,6 +21,10 @@ describe('map domain', () => {
             },
             {
                 code: 'cat3',
+                icon: '',
+            },
+            {
+                code: 'historic-site',
                 icon: '',
             },
         ]);

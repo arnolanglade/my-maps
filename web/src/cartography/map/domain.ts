@@ -32,7 +32,7 @@ export class SearchResultProperties {
     public extractMarkerCategory(): MarkerCategoryState[] {
         return this.extractCategories().map((categoryCode: string): MarkerCategoryState => {
             return {
-                code: categoryCode,
+                code: categoryCode.replace(' ', '-'),
                 icon: iconSet.belongToIconSet(categoryCode) ? categoryCode : '',
             }
         });
