@@ -644,4 +644,22 @@ class MapEditionContext implements Context
             throw new \Exception("Expected categories are '$expectedCategories' given '$categories'");
         }
     }
+
+    /**
+     * @When :username edits a marker :markerName on the map :mapName with unknown categories :categories
+     */
+    public function pepitoEditsAMarkerOnTheMapWithUnknownCategories($username, $markerName, $mapName, $categories)
+    {
+        $this->commandBus->handle(
+            new EditMarkerOnMap(
+                $this->createdMapIds[$mapName],
+                $this->addedMarkerIds[$markerName],
+                'Bubar pub',
+                23.42424325,
+                34.235235235,
+                $categories,
+                $username
+            )
+        );
+    }
 }

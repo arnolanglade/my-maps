@@ -1,4 +1,4 @@
-import React, {ReactNode, useEffect} from "react";
+import React, {ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
@@ -144,32 +144,27 @@ const MarkerDetail: React.FC<{
 
 const MarkerEditionForm: React.FC<{
     marker: Marker,
+    onMarkerUpdate: (marker: Marker) => void,
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
           marker,
+          onMarkerUpdate,
           onAddMarkerToMap,
           onEditMarkerOnMap
       }) => {
     const classes = useStyles();
-    const [markerToEdit, setMarkerToEdit] = React.useState<Marker>();
-
-    useEffect(() => {
-        setMarkerToEdit(marker);
-    }, [marker]);
-
-    if (!markerToEdit) {
-        return null;
-    }
 
     return (
         <>
-            <MarkerTitle icon={markerToEdit.icon()}>
+            <MarkerTitle icon={marker.icon()}>
                 <TextField
-                    value={markerToEdit.name()}
+                    value={marker.name()}
                     aria-label="marker-name"
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => markerToEdit.editName(event.target.value)}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
+                        onMarkerUpdate(marker.editName(event.target.value));
+                    }}
                 />
             </MarkerTitle>
             <Divider/>
@@ -181,7 +176,7 @@ const MarkerEditionForm: React.FC<{
                             title="cartography.sendForm"
                             placement="right"
                             onClick={() => {
-                                onEditMarkerOnMap(markerToEdit);
+                                onEditMarkerOnMap(marker);
                             }}
                         >
                             <Check/>
@@ -192,7 +187,7 @@ const MarkerEditionForm: React.FC<{
                             title="cartography.addMarker"
                             placement="right"
                             onClick={() => {
-                                onAddMarkerToMap(markerToEdit);
+                                onAddMarkerToMap(marker);
                             }}
                         >
                             <Add/>
@@ -203,13 +198,13 @@ const MarkerEditionForm: React.FC<{
             <Divider/>
             <div className={classes.markerInformation}>
                 <CategoryAutocomplete
-                    value={markerToEdit.turnMarkerCategoriesToCategories()}
+                    value={marker.turnMarkerCategoriesToCategories()}
                     onChange={(selectedCategories: Category[]): void => {
-                        setMarkerToEdit(markerToEdit.editCategories(selectedCategories))
+                        onMarkerUpdate(marker.editCategories(selectedCategories));
                     }}
                 />
                 <p>
-                    {markerToEdit.address()}
+                    {marker.address()}
                 </p>
             </div>
         </>
@@ -219,6 +214,7 @@ const MarkerEditionForm: React.FC<{
 const MarkerDrawer: React.FC<{
     marker?: Marker,
     isMarkerEditionModeEnabled: boolean,
+    onMarkerUpdate: (marker: Marker) => void,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
@@ -226,6 +222,7 @@ const MarkerDrawer: React.FC<{
 }> = ({
           marker,
           isMarkerEditionModeEnabled,
+          onMarkerUpdate,
           onSwitchMarkerEditionMode,
           onAddMarkerToMap,
           onEditMarkerOnMap,
@@ -256,6 +253,7 @@ const MarkerDrawer: React.FC<{
                 isMarkerEditionModeEnabled && marker &&
                 <MarkerEditionForm
                     marker={marker}
+                    onMarkerUpdate={onMarkerUpdate}
                     onAddMarkerToMap={onAddMarkerToMap}
                     onEditMarkerOnMap={onEditMarkerOnMap}
                 />
