@@ -11,9 +11,9 @@ import {
 
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
-    closeDialog: () => void,
+    onClose: () => void,
     onCreationFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
-}> = ({isCreateMapDialogOpen, closeDialog, onCreationFormSubmit}) => {
+}> = ({isCreateMapDialogOpen, onClose, onCreationFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [description, setDescription] = useState<string>('');
@@ -29,14 +29,18 @@ const CreateMapDialog: React.FC<{
         }
     };
 
+    const closeDialog = () => {
+        onClose();
+        setFormErrors({});
+        setName('');
+        setDescription('');
+    }
+
     return (
         <Dialog
             open={isCreateMapDialogOpen}
             fullWidth={true}
-            onClose={() => {
-                closeDialog();
-                setFormErrors({});
-            }}
+            onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
