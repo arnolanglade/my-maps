@@ -22,7 +22,7 @@ describe('Create a map dialog', () => {
                             description: 'description error',
                         }
                     }}
-                    closeDialog={jest.fn()}
+                    onClose={jest.fn()}
                 />
                 <ToastContainer
                     position="bottom-right"

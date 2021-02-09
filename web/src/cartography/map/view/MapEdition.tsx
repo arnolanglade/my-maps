@@ -225,7 +225,7 @@ const MapEdition: React.FC = () => {
             <CreateMapDialog
                 isCreateMapDialogOpen={isCreateMapDialogOpen}
                 onCreationFormSubmit={createMap}
-                closeDialog={() => setCreateMapDialogState(false)}
+                onClose={() => setCreateMapDialogState(false)}
             />
 
             <EditMapDialog
