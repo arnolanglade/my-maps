@@ -170,10 +170,9 @@ const MapEdition: React.FC = () => {
     }
 
     const dragMarkerToNewLocationOnSelectedMap = (latitude: number, longitude: number) => {
-        if (!selectedMap || !selectedMarker) return;
-
-        setSelectedMap(selectedMap.moveMarkerToNewLocation(selectedMarker.markerId(), latitude, longitude));
-        setSelectedMarker(selectedMarker.move(latitude, longitude));
+        setSelectedMap(selectedMap?.moveMarkerToNewLocation(selectedMarker?.markerId()||'', latitude, longitude));
+        setSelectedMarker(selectedMarker?.move(latitude, longitude));
+        setSearchResult(searchResult?.move(latitude, longitude))
     }
 
     const isDraggableMarker = (marker: Marker): boolean => {
