@@ -237,7 +237,12 @@ const InteractiveMap: React.FC<{
 
                 {
                     searchResult &&
-                    <MapMarker marker={searchResult} onClick={onMarkerClick}/>
+                    <MapMarker
+                        marker={searchResult}
+                        draggable={true}
+                        onClick={onMarkerClick}
+                        onDraggedToNewLocation={onMarkerDraggedToNewLocation}
+                    />
                 }
 
                 {
