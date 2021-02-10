@@ -38,6 +38,7 @@ describe('Marker Drawer', () => {
                     onSwitchMarkerEditionMode={jest.fn()}
                     onDeleteMarkerFromMap={jest.fn()}
                     onEditMarkerOnMap={jest.fn()}
+                    onMarkerUpdate={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -84,6 +85,7 @@ describe('Marker Drawer', () => {
                     onSwitchMarkerEditionMode={jest.fn()}
                     onDeleteMarkerFromMap={jest.fn()}
                     onEditMarkerOnMap={jest.fn()}
+                    onMarkerUpdate={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -96,6 +98,7 @@ describe('Marker Drawer', () => {
 
         render(
             <IntlProvider locale='en' messages={{
+                "address": "Address",
                 "cartography.categories": "Categories",
                 "cartography.addCategoriesToMarker": "Add categories to your marker",
                 "cartography.sendForm": "Validate your changes",
@@ -125,11 +128,13 @@ describe('Marker Drawer', () => {
                     onAddMarkerToMap={jest.fn()}
                     onDeleteMarkerFromMap={jest.fn()}
                     onEditMarkerOnMap={jest.fn()}
+                    onMarkerUpdate={jest.fn()}
                 />
             </IntlProvider>
         );
 
         expect(screen.queryByLabelText('marker-name')).toBeTruthy();
+        expect(screen.queryByLabelText('marker-address')).toBeTruthy();
         expect(screen.queryByLabelText('categories-autocomplete')).toBeTruthy();
         expect(screen.queryByTestId('add-action')).toBeTruthy();
 

@@ -374,6 +374,13 @@ export class Marker {
         return this.state.address;
     }
 
+    public editAddress(address: string): Marker {
+        return new Marker({
+            ...this.state,
+            ...{address}
+        });
+    }
+
     public isAddedToTheMap(): boolean {
         return this.state.addedToMap;
     }

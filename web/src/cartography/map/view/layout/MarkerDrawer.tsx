@@ -5,6 +5,7 @@ import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {MarkerCategoryState, Marker} from "../../domain";
 import {CategoryAutocomplete, Category} from "../../../category";
+import {useIntl} from "react-intl";
 
 const drawerWidth = 500;
 
@@ -45,6 +46,9 @@ const useStyles = makeStyles((theme) => ({
     },
     markerInformation: {
         padding: theme.spacing(1),
+        '& .MuiTextField-root': {
+            marginTop: theme.spacing(2),
+        },
     },
     markerCategory: {
         margin: theme.spacing(0.5, 0.5),
@@ -154,6 +158,7 @@ const MarkerEditionForm: React.FC<{
           onEditMarkerOnMap
       }) => {
     const classes = useStyles();
+    const {formatMessage} = useIntl();
 
     return (
         <>
@@ -203,9 +208,16 @@ const MarkerEditionForm: React.FC<{
                         onMarkerUpdate(marker.editCategories(selectedCategories));
                     }}
                 />
-                <p>
-                    {marker.address()}
-                </p>
+                <TextField
+                    value={marker.address()}
+                    label={formatMessage({id: 'address'})}
+                    aria-label="marker-address"
+                    multiline
+                    fullWidth={true}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
+                        onMarkerUpdate(marker.editAddress(event.target.value));
+                    }}
+                />
             </div>
         </>
     );

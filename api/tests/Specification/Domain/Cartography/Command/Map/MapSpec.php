@@ -142,6 +142,7 @@ class MapSpec extends ObjectBehavior
         $this->editMarker(
             'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
             'Bubar pub',
+            '15 Rue Louis Blanc, 44200 Nantes',
             25.536562543,
             21.64365356,
             ['beer']
@@ -158,7 +159,7 @@ class MapSpec extends ObjectBehavior
                     new MapboxId('poi.76574675'),
                     new Location(25.536562543, 21.64365356),
                     new MarkerName('Bubar pub'),
-                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new Address('15 Rue Louis Blanc, 44200 Nantes'),
                     MarkerCategories::fromCodes('beer')
                 ),
             )
@@ -172,6 +173,7 @@ class MapSpec extends ObjectBehavior
         $this->shouldThrow(\InvalidArgumentException::class)->during('editMarker', [
             'poi.7657467533654365688673421',
             'Bubar pub',
+            '15 Rue Louis Blanc, 44200 Nantes',
             25.536562543,
             21.64365356,
             ['beer']
