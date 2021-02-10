@@ -20,6 +20,7 @@ final class EditMarkerOnMap implements Command
     private string $mapId;
     private string $markerId;
     private string $name;
+    private string $address;
     private float $latitude;
     private float $longitude;
     /** @var string[] */
@@ -32,6 +33,7 @@ final class EditMarkerOnMap implements Command
         string $mapId,
         string $markerId,
         string $name,
+        string $address,
         float $latitude,
         float $longitude,
         array $categories,
@@ -41,6 +43,7 @@ final class EditMarkerOnMap implements Command
         $this->mapId = $mapId;
         $this->markerId = $markerId;
         $this->name = $name;
+        $this->address = $address;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
         $this->categories = $categories;
@@ -64,6 +67,11 @@ final class EditMarkerOnMap implements Command
     public function name(): string
     {
         return $this->name;
+    }
+
+    public function address(): string
+    {
+        return $this->address;
     }
 
     public function latitude(): float

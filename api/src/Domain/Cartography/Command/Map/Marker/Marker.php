@@ -51,10 +51,12 @@ final class Marker
 
     public function edit(
         MarkerName $name,
+        Address $address,
         Location $location,
         MarkerCategories $categories
     ): void {
         $this->name = $name;
+        $this->address = $address;
         $this->location = $location;
         $this->categories = $categories;
     }

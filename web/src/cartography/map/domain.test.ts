@@ -618,6 +618,36 @@ describe('Marker model', () => {
         );
     });
 
+    test('it edit marker address', async () => {
+        const marker = new Marker({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'marker address',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.editAddress('new marker address')
+        ).toEqual(
+            new Marker({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'marker name',
+                address: 'new marker address',
+                color: '#f34b21',
+                addedToMap: false
+            })
+        );
+    });
+
     test('it moves a marker to a new location', async () => {
         const marker = new Marker({
             markerId: 'markerId',
