@@ -3,10 +3,12 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use PhpSpec\ObjectBehavior;
@@ -21,6 +23,8 @@ class MarkerSpec extends ObjectBehavior
             new Location(23.252353245, 43.5432563457),
             new MarkerName('marker name'),
             new Address('marker address'),
+            new MarkerDescription('marker description'),
+            new Link('http://url.com'),
             MarkerCategories::fromCodes('cat1', 'cat2')
         );
     }
@@ -39,6 +43,8 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 43.5432563457,
             'name' => 'marker name',
             'address' => 'marker address',
+            'description' => 'marker description',
+            'link' => 'http://url.com',
             'categories' => ['cat1', 'cat2'],
         ])->shouldBeLike(
             new Marker(
@@ -47,6 +53,8 @@ class MarkerSpec extends ObjectBehavior
                 new Location(23.252353245, 43.5432563457),
                 new MarkerName('marker name'),
                 new Address('marker address'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2')
             )
         );
@@ -65,6 +73,8 @@ class MarkerSpec extends ObjectBehavior
         $this->edit(
             new MarkerName('Bubar'),
             new Address('5 Rue Louis Blanc, 44200 Nantes'),
+            new MarkerDescription('new marker description'),
+            new Link('http://url.fr'),
             new Location(25.536562543, 21.64365356),
             MarkerCategories::fromCodes('beer')
         )->shouldBeLike(null);
@@ -76,6 +86,8 @@ class MarkerSpec extends ObjectBehavior
                 new Location(25.536562543, 21.64365356),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                new MarkerDescription('new marker description'),
+                new Link('http://url.fr'),
                 MarkerCategories::fromCodes('beer')
             )
         )->shouldReturn(true);
@@ -91,6 +103,8 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 43.5432563457,
             'name' => 'marker name',
             'address' => 'marker address',
+            'description' => 'marker description',
+            'link' => 'http://url.com',
             'categories' => "{cat1,cat2}",
         ]);
     }
@@ -104,6 +118,8 @@ class MarkerSpec extends ObjectBehavior
                 new Location(23.252353245, 43.5432563457),
                 new MarkerName('marker name'),
                 new Address('marker address'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2')
             )
         )->shouldReturn(true);
@@ -115,6 +131,8 @@ class MarkerSpec extends ObjectBehavior
                 new Location(12.2679890987, 87.213124322),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar')
             )
         )->shouldReturn(false);
