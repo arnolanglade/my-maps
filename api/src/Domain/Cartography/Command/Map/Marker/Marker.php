@@ -42,7 +42,7 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'description', 'link', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),

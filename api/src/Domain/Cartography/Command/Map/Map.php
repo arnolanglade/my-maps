@@ -6,10 +6,12 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
@@ -112,6 +114,8 @@ final class Map
         float $longitude,
         string $name,
         string $address,
+        string $description,
+        string $link,
         array $categories
     ): void {
         $markerId = new MarkerId($markerId);
@@ -119,6 +123,8 @@ final class Map
         $location = new Location($latitude, $longitude);
         $name = new MarkerName($name);
         $address = new Address($address);
+        $description = new MarkerDescription($description);
+        $link = new Link($link);
         $categories = MarkerCategories::fromCodes(...$categories);
 
         $this->markers[] = new Marker(
@@ -127,13 +133,22 @@ final class Map
             $location,
             $name,
             $address,
+            $description,
+            $link,
             $categories
         );
 
         $this->recordEvent(
             new MarkerAddedToMap(
+                $this->mapId,
                 $markerId,
+                $mapboxId,
+                $name,
+                $address,
+                $description,
+                $link,
                 $location,
+                $categories
             )
         );
     }
@@ -145,6 +160,8 @@ final class Map
         string $markerId,
         string $name,
         string $address,
+        string $description,
+        string $link,
         float $latiude,
         float $longitude,
         array $categories
@@ -152,7 +169,9 @@ final class Map
         $markerId = new MarkerId($markerId);
         $name = new MarkerName($name);
         $address = new Address($address);
-        $localization = new Location($latiude, $longitude);
+        $description = new MarkerDescription($description);
+        $link = new Link($link);
+        $location = new Location($latiude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
 
         $marker = \current(
@@ -166,13 +185,16 @@ final class Map
             throw new \InvalidArgumentException('The marker does not exist.');
         }
 
-        $marker->edit($name, $address, $localization, $categories);
+        $marker->edit($name, $address, $description, $link, $location, $categories);
 
         $this->recordEvent(new MarkerEditedOnMap(
             $this->mapId,
             $markerId,
             $name,
             $address,
+            $description,
+            $link,
+            $location,
             $categories
         ));
     }

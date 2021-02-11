@@ -10,9 +10,11 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\MapEdited;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\MarkerEditedOnMap;
 use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
@@ -38,6 +40,8 @@ class MapSpec extends ObjectBehavior
                 new Location(12.2679890987, 87.213124322),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar')
             )
         );
@@ -75,7 +79,7 @@ class MapSpec extends ObjectBehavior
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categories": ["bar"]}]',
+            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"]}]',
         ]);
 
         $map->hasSameState(
@@ -90,6 +94,8 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 )
             )
@@ -106,6 +112,8 @@ class MapSpec extends ObjectBehavior
             43.5432563457,
             'Bubar',
             '5 Rue Louis Blanc, 44200 Nantes',
+            'marker description',
+            'http://url.com',
             ['bar']
         )->shouldReturn(null);
 
@@ -121,6 +129,8 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 ),
                 new Marker(
@@ -129,6 +139,8 @@ class MapSpec extends ObjectBehavior
                     new Location(23.252353245, 43.5432563457),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 )
             )
@@ -143,6 +155,8 @@ class MapSpec extends ObjectBehavior
             'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
             'Bubar pub',
             '15 Rue Louis Blanc, 44200 Nantes',
+            'new marker description',
+            'http://url.fr',
             25.536562543,
             21.64365356,
             ['beer']
@@ -160,6 +174,8 @@ class MapSpec extends ObjectBehavior
                     new Location(25.536562543, 21.64365356),
                     new MarkerName('Bubar pub'),
                     new Address('15 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('new marker description'),
+                    new Link('http://url.fr'),
                     MarkerCategories::fromCodes('beer')
                 ),
             )
@@ -174,6 +190,8 @@ class MapSpec extends ObjectBehavior
             'poi.7657467533654365688673421',
             'Bubar pub',
             '15 Rue Louis Blanc, 44200 Nantes',
+            'new marker description',
+            'http://url.fr',
             25.536562543,
             21.64365356,
             ['beer']
@@ -212,6 +230,8 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 )
             )
@@ -260,6 +280,8 @@ class MapSpec extends ObjectBehavior
                     'longitude' => 87.213124322,
                     'name' => 'Bubar',
                     'address' => '5 Rue Louis Blanc, 44200 Nantes',
+                    'description' => 'marker description',
+                    'link' => 'http://url.com',
                     'categories' => "{bar}",
                 ],
             ],
@@ -280,6 +302,8 @@ class MapSpec extends ObjectBehavior
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 ),
             )
@@ -297,6 +321,8 @@ class MapSpec extends ObjectBehavior
                     new Location(23.252353245, 43.5432563457),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar')
                 )
             )

@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\Event;
@@ -14,21 +17,30 @@ final class MarkerEditedOnMap implements Event
 {
     private MapId $mapId;
     private MarkerId $markerId;
-    private MarkerName $newName;
+    private MarkerName $name;
     private Address $address;
     private MarkerCategories $newCategories;
+    private Link $link;
+    private MarkerDescription $description;
+    private Location $location;
 
     public function __construct(
         MapId $mapId,
         MarkerId $markerId,
-        MarkerName $newName,
+        MarkerName $name,
         Address $address,
+        MarkerDescription $description,
+        Link $link,
+        Location $location,
         MarkerCategories $newCategories
     ) {
         $this->mapId = $mapId;
         $this->markerId = $markerId;
-        $this->newName = $newName;
+        $this->name = $name;
         $this->address = $address;
+        $this->description = $description;
+        $this->link = $link;
+        $this->location = $location;
         $this->newCategories = $newCategories;
     }
 
@@ -42,9 +54,29 @@ final class MarkerEditedOnMap implements Event
         return $this->markerId;
     }
 
-    public function newName(): MarkerName
+    public function name(): MarkerName
     {
-        return $this->newName;
+        return $this->name;
+    }
+
+    public function address(): Address
+    {
+        return $this->address;
+    }
+
+    public function description(): MarkerDescription
+    {
+        return $this->description;
+    }
+
+    public function link(): Link
+    {
+        return $this->link;
+    }
+
+    public function location(): Location
+    {
+        return $this->location;
     }
 
     public function newCategories(): MarkerCategories
