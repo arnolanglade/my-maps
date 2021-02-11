@@ -218,6 +218,26 @@ const MarkerEditionForm: React.FC<{
                         onMarkerUpdate(marker.editAddress(event.target.value));
                     }}
                 />
+                <TextField
+                    value={marker.description()}
+                    label={formatMessage({id: 'description'})}
+                    aria-label="marker-description"
+                    multiline
+                    rows={8}
+                    fullWidth={true}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
+                        onMarkerUpdate(marker.editDescription(event.target.value));
+                    }}
+                />
+                <TextField
+                    value={marker.link()}
+                    label={formatMessage({id: 'link'})}
+                    aria-label="marker-link"
+                    fullWidth={true}
+                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
+                        onMarkerUpdate(marker.editLink(event.target.value));
+                    }}
+                />
             </div>
         </>
     );

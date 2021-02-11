@@ -114,6 +114,8 @@ describe('Map model', () => {
                         longitude: -1.554783,
                         name: 'name',
                         address: 'address',
+                        description: 'marker description',
+                        link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
                     },
@@ -132,6 +134,8 @@ describe('Map model', () => {
                         longitude: -1.554783,
                         name: 'name',
                         address: 'address',
+                        description: 'marker description',
+                        link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
                     }),
@@ -153,6 +157,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -171,6 +177,8 @@ describe('Map model', () => {
                 longitude: -1.554783,
                 name: 'name',
                 address: 'address',
+                description: 'marker description',
+                link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
             }),
@@ -207,6 +215,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -218,6 +228,8 @@ describe('Map model', () => {
                     longitude: -5.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -240,6 +252,8 @@ describe('Map model', () => {
                         longitude: -15.554783,
                         name: 'name',
                         address: 'address',
+                        description: 'marker description',
+                        link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
                     }),
@@ -251,6 +265,8 @@ describe('Map model', () => {
                         longitude: -5.554783,
                         name: 'name',
                         address: 'address',
+                        description: 'marker description',
+                        link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
                     }),
@@ -273,6 +289,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -284,6 +302,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -301,6 +321,8 @@ describe('Map model', () => {
                 longitude: -1.554783,
                 name: 'name',
                 address: 'address',
+                description: 'marker description',
+                link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
             })
@@ -321,6 +343,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -332,6 +356,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -349,6 +375,8 @@ describe('Map model', () => {
                 longitude: -1.554783,
                 name: 'name',
                 address: 'address',
+                description: 'marker description',
+                link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
             })
@@ -381,6 +409,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -392,6 +422,8 @@ describe('Map model', () => {
                     longitude: -1.6048395,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -403,6 +435,8 @@ describe('Map model', () => {
                     longitude: -1.561763,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true
                 })
@@ -435,6 +469,8 @@ describe('Map model', () => {
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
+                    description: 'marker description',
+                    link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
                 }),
@@ -480,6 +516,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'text',
             address: 'place_name',
+            description: '',
+            link: '',
             color: '#f34b21',
             categories: [
                 {code: 'bar', icon: 'bar'},
@@ -501,6 +539,8 @@ describe('Marker model', () => {
                 longitude: 32.123568,
                 name: '',
                 address: '',
+                description: '',
+                link: '',
                 color: '#f34b21',
                 categories: [],
                 addedToMap: false,
@@ -517,6 +557,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},
@@ -548,6 +590,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'bar', icon: 'bar-icon'},
                 {code: 'restaurant', icon: 'restaurant-icon'},
@@ -578,6 +622,8 @@ describe('Marker model', () => {
                 icon: 'restaurant',
                 name: 'marker name',
                 address: 'place_name',
+                description: 'marker description',
+                link: 'marker link',
                 color: '#f34b21',
                 categories: [
                     {code: 'restaurant', icon: 'restaurant-icon'},
@@ -597,6 +643,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             color: '#f34b21',
             addedToMap: false
         });
@@ -612,6 +660,76 @@ describe('Marker model', () => {
                 icon: 'bar',
                 name: 'new marker name',
                 address: 'place_name',
+                description: 'marker description',
+                link: 'marker link',
+                color: '#f34b21',
+                addedToMap: false
+            })
+        );
+    });
+
+    test('it edit marker description', async () => {
+        const marker = new Marker({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.editDescription('new marker description')
+        ).toEqual(
+            new Marker({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'marker name',
+                address: 'place_name',
+                description: 'new marker description',
+                link: 'marker link',
+                color: '#f34b21',
+                addedToMap: false
+            })
+        );
+    });
+
+    test('it edit marker link', async () => {
+        const marker = new Marker({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
+            color: '#f34b21',
+            addedToMap: false
+        });
+
+        expect(
+            marker.editLink('new marker link')
+        ).toEqual(
+            new Marker({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'marker name',
+                address: 'place_name',
+                description: 'marker description',
+                link: 'new marker link',
                 color: '#f34b21',
                 addedToMap: false
             })
@@ -627,6 +745,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             color: '#f34b21',
             addedToMap: false
         });
@@ -642,6 +762,8 @@ describe('Marker model', () => {
                 icon: 'bar',
                 name: 'marker name',
                 address: 'new marker address',
+                description: 'marker description',
+                link: 'marker link',
                 color: '#f34b21',
                 addedToMap: false
             })
@@ -657,6 +779,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             color: '#f34b21',
             addedToMap: false
         });
@@ -669,6 +793,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             color: '#f34b21',
             addedToMap: false
         }));
@@ -683,6 +809,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
             color: '#f34b21',
             addedToMap: false
         });
@@ -700,6 +828,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},
@@ -714,6 +844,8 @@ describe('Marker model', () => {
         expect(marker.color()).toEqual('#f34b21');
         expect(marker.address()).toEqual('marker address');
         expect(marker.name()).toEqual('marker name');
+        expect(marker.description()).toEqual('marker description');
+        expect(marker.link()).toEqual('marker link');
         expect(marker.isAddedToTheMap()).toEqual(false);
         expect(marker.icon()).toEqual('bar');
         expect(marker.categories()).toEqual([
@@ -730,7 +862,9 @@ describe('Marker model', () => {
             longitude: 23.4321,
             icon: 'bar',
             name: 'marker name',
-            address: 'place_name',
+            address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},
@@ -746,7 +880,9 @@ describe('Marker model', () => {
             longitude: 23.4321,
             icon: 'bar',
             name: 'marker name',
-            address: 'place_name',
+            address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             categories: ['restaurant', 'bar'],
             color: '#f34b21',
             addedToMap: false
@@ -762,6 +898,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},
@@ -787,6 +925,8 @@ describe('Marker model', () => {
             icon: 'bar',
             name: 'marker name',
             address: 'marker address',
+            description: 'marker description',
+            link: 'marker link',
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},

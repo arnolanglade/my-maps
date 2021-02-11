@@ -86,6 +86,8 @@ type MarkerState = {
     longitude: number,
     name: string
     address: string
+    description: string
+    link: string
     color: string,
     categories?: MarkerCategoryState[],
     addedToMap: boolean,
@@ -242,6 +244,8 @@ type MarkerDataToSubmit = {
     longitude: number,
     name: string
     address: string
+    description: string
+    link: string
     color: string,
     categories: string[],
     addedToMap: boolean,
@@ -254,8 +258,10 @@ export class Marker {
         icon: string,
         latitude: number,
         longitude: number,
-        name: string
-        address: string
+        name: string,
+        address: string,
+        description: string,
+        link: string,
         color: string,
         categories?: MarkerCategoryState[],
         addedToMap: boolean,
@@ -268,8 +274,10 @@ export class Marker {
             icon: string,
             latitude: number,
             longitude: number,
-            name: string
-            address: string
+            name: string,
+            address: string,
+            description: string,
+            link: string,
             color: string,
             categories?: MarkerCategoryState[],
             addedToMap: boolean,
@@ -289,6 +297,8 @@ export class Marker {
             icon: searchResultProperties.extractIcon(),
             name: searchResult.text,
             address: searchResult.place_name,
+            description: '',
+            link: '',
             color: '#f34b21',
             categories: searchResultProperties.extractMarkerCategory(),
             addedToMap: false
@@ -304,6 +314,8 @@ export class Marker {
             icon: 'marker',
             name: '',
             address: '',
+            description: '',
+            link: '',
             color: '#f34b21',
             categories: [],
             addedToMap: false
@@ -378,6 +390,28 @@ export class Marker {
         return new Marker({
             ...this.state,
             ...{address}
+        });
+    }
+
+    public description(): string {
+        return this.state.description;
+    }
+
+    public editDescription(description: string): Marker {
+        return new Marker({
+            ...this.state,
+            ...{description}
+        });
+    }
+
+    public link(): string {
+        return this.state.link;
+    }
+
+    public editLink(link: string): Marker {
+        return new Marker({
+            ...this.state,
+            ...{link}
         });
     }
 
