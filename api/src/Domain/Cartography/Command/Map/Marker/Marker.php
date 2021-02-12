@@ -14,6 +14,8 @@ final class Marker
     private Address $address;
     private MarkerCategories $categories;
     private MapboxId $mapboxId;
+    private MarkerDescription $description;
+    private Link $link;
 
     public function __construct(
         MarkerId $markerId,
@@ -21,6 +23,8 @@ final class Marker
         Location $location,
         MarkerName $name,
         Address $address,
+        MarkerDescription $markerDescription,
+        Link $link,
         MarkerCategories $categories
     ) {
         $this->markerId = $markerId;
@@ -28,7 +32,9 @@ final class Marker
         $this->location = $location;
         $this->name = $name;
         $this->address = $address;
+        $this->description = $markerDescription;
         $this->categories = $categories;
+        $this->link = $link;
     }
 
     /**
@@ -36,7 +42,7 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'description', 'link', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
@@ -44,6 +50,8 @@ final class Marker
                     new Location($state['latitude'], $state['longitude']),
                     new MarkerName($state['name']),
                     new Address($state['address']),
+                    new MarkerDescription($state['description']),
+                    new Link($state['link']),
                     MarkerCategories::fromCodes(...$state['categories'])
                 );
             });
@@ -52,11 +60,15 @@ final class Marker
     public function edit(
         MarkerName $name,
         Address $address,
+        MarkerDescription $description,
+        Link $link,
         Location $location,
         MarkerCategories $categories
     ): void {
         $this->name = $name;
         $this->address = $address;
+        $this->description = $description;
+        $this->link = $link;
         $this->location = $location;
         $this->categories = $categories;
     }
@@ -75,6 +87,8 @@ final class Marker
         return $marker + $this->location->toArray() + [
             'name' => (string) $this->name,
             'address' => (string) $this->address,
+            'description' => (string) $this->description,
+            'link' => (string) $this->link,
             'categories' => '{'.implode(',', $this->categories->toArray()).'}',
         ];
     }

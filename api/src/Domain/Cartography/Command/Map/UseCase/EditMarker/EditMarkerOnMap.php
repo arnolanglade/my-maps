@@ -25,6 +25,8 @@ final class EditMarkerOnMap implements Command
     private float $longitude;
     /** @var string[] */
     private array $categories;
+    private string $description;
+    private string $link;
 
     /**
      * @param string[] $categories
@@ -34,6 +36,8 @@ final class EditMarkerOnMap implements Command
         string $markerId,
         string $name,
         string $address,
+        string $description,
+        string $link,
         float $latitude,
         float $longitude,
         array $categories,
@@ -44,6 +48,8 @@ final class EditMarkerOnMap implements Command
         $this->markerId = $markerId;
         $this->name = $name;
         $this->address = $address;
+        $this->description = $description;
+        $this->link = $link;
         $this->latitude = $latitude;
         $this->longitude = $longitude;
         $this->categories = $categories;
@@ -72,6 +78,16 @@ final class EditMarkerOnMap implements Command
     public function address(): string
     {
         return $this->address;
+    }
+
+    public function description(): string
+    {
+        return $this->description;
+    }
+
+    public function link(): string
+    {
+        return $this->link;
     }
 
     public function latitude(): float

@@ -36,6 +36,8 @@ final class LoadMaps implements Fixture
             -1.554783,
             'Bubar',
             'Bubar, Nantes, Loire-Atlantique 44200, France',
+            'description',
+            'link',
             ['bar', 'pub', 'alcohol', 'liquor', 'beer'],
             'poi.841813657917',
             'arn0'
@@ -48,6 +50,8 @@ final class LoadMaps implements Fixture
             -1.561763,
             'Le Cambronne',
             'Le Cambronne, 6 Rue L\'Heronniere, Nantes, Loire-Atlantique 44000, France',
+            'description',
+            'link',
             ['french restaurant', 'french food', 'restaurant'],
             'poi.1125281439415',
             'arn0'
@@ -68,6 +72,8 @@ final class LoadMaps implements Fixture
             -0.569822,
             'The Golden Apple',
             'The Golden Apple, 46 rue Borie, Bordeaux, Gironde 33300, France',
+            'description',
+            'link',
             ['bar', 'alcohol'],
             'poi.764504247319',
             'arn0'

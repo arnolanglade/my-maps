@@ -41,6 +41,8 @@ final class AddMarkerToMapHandler
             $command->longitude(),
             $command->name(),
             $command->address(),
+            $command->description(),
+            $command->link(),
             $command->categories()
         );
 

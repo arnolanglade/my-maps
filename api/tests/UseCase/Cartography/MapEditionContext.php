@@ -16,7 +16,9 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
 use MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
@@ -152,6 +154,8 @@ class MapEditionContext implements Context
                     54.45234523,
                     $placeName,
                     '5 Rue Louis Blanc, 44200 Nantes',
+                    'description',
+                    'http://url.com',
                     ['bar'],
                     'poi.123456876',
                     $username
@@ -207,6 +211,8 @@ class MapEditionContext implements Context
                 54.45234523,
                 $placeName,
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'Super pub',
+                'http://url.com',
                 $categories,
                 'poi.543252345',
                 $username
@@ -227,6 +233,8 @@ class MapEditionContext implements Context
                 54.45234523,
                 $placeName,
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 $categories,
                 'poi.543252345',
                 $username
@@ -252,6 +260,8 @@ class MapEditionContext implements Context
                 new Location(34.42523532, 54.45234523),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                new MarkerDescription('Super pub'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar')
             )
         );
@@ -274,6 +284,8 @@ class MapEditionContext implements Context
                 54.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 ['bar'],
                 'poi.543252345',
                 $username
@@ -294,6 +306,8 @@ class MapEditionContext implements Context
                 54.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 ['bar'],
                 'poi.543252345',
                 'Pepito'
@@ -314,6 +328,8 @@ class MapEditionContext implements Context
                 354.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 ['bar'],
                 'poi.543252345',
                 'Pepito'
@@ -334,6 +350,8 @@ class MapEditionContext implements Context
                 354.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 ['bar'],
                 'poi.543252345',
                 'Pepito'
@@ -354,6 +372,8 @@ class MapEditionContext implements Context
                 54.45234523,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
                 ['bar'],
                 'poi.123456876',
                 'Pepito'
@@ -518,7 +538,9 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 $this->addedMarkerIds[$markerName],
                 'Bubar pub',
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 23.42424325,
                 34.235235235,
                 ['beer'],
@@ -543,7 +565,9 @@ class MapEditionContext implements Context
                 new MapboxId('poi.123456876'),
                 new Location(23.42424325, 34.235235235),
                 new MarkerName('Bubar pub'),
-                new Address('Super pub'),
+                new Address('Pub Address'),
+                new MarkerDescription('Super pub'),
+                new Link('http://url.com'),
                 MarkerCategories::fromCodes('beer')
             )
         );
@@ -563,7 +587,9 @@ class MapEditionContext implements Context
                 '',
                 'poi.1234568764352345235',
                 'Bubar pub',
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 23.42424325,
                 34.235235235,
                 ['beer'],
@@ -582,7 +608,9 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'address.432141234',
                 'Bubar pub',
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 23.42424325,
                 34.235235235,
                 ['beer'],
@@ -601,7 +629,9 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 $this->addedMarkerIds[$markerName],
                 $markerName,
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 23.42424325,
                 34.235235235,
                 ['beer'],
@@ -620,7 +650,9 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 $this->addedMarkerIds[$markerName],
                 $markerName,
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 230.42424325,
                 340.235235235,
                 ['beer'],
@@ -660,7 +692,9 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 $this->addedMarkerIds[$markerName],
                 'Bubar pub',
+                'Pub Address',
                 'Super pub',
+                'http://url.com',
                 23.42424325,
                 34.235235235,
                 $categories,

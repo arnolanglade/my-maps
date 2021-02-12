@@ -3,6 +3,7 @@
   "cancel": "Annuler",
   "name": "Nom",
   "description": "Description",
+  "link": "Lien",
   "edit": "Editer",
   "login": "Connexion",
   "logout": "Déconnexion",

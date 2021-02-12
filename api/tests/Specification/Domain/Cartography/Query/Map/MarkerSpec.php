@@ -17,6 +17,8 @@ class MarkerSpec extends ObjectBehavior
             87.213124322,
             'Bubar',
             '5 Rue Louis Blanc, 44200 Nantes',
+            'Super pub',
+            'http://url.com',
             [
                 ['code' => 'alcohol', 'icon' => ''],
                 ['code' => 'bar', 'icon' => 'bar'],
@@ -44,6 +46,8 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 87.213124322,
             'name' => 'Bubar',
             'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'description' => 'Super pub',
+            'link' => 'http://url.com',
             'categoryOrder' => ['restaurant', 'alcohol', 'bar'],
             'categories' => [
                 ['code' => 'alcohol', 'icon' => ''],
@@ -60,6 +64,8 @@ class MarkerSpec extends ObjectBehavior
                 87.213124322,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'Super pub',
+                'http://url.com',
                 [
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
                     ['code' => 'alcohol', 'icon' => ''],
@@ -85,6 +91,8 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 87.213124322,
             'name' => 'Bubar',
             'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'description' => 'Super pub',
+            'link' => 'http://url.com',
             'categories' => [
                 ['code' => 'alcohol', 'icon' => ''],
                 ['code' => 'bar', 'icon' => 'bar'],
@@ -105,6 +113,8 @@ class MarkerSpec extends ObjectBehavior
             87.213124322,
             'Bubar',
             '5 Rue Louis Blanc, 44200 Nantes',
+            'Super pub',
+            'http://url.com',
             []
         );
 
@@ -115,6 +125,8 @@ class MarkerSpec extends ObjectBehavior
             'longitude' => 87.213124322,
             'name' => 'Bubar',
             'address' => '5 Rue Louis Blanc, 44200 Nantes',
+            'description' => 'Super pub',
+            'link' => 'http://url.com',
             'categories' => [],
             'addedToMap' => true,
             'icon' => 'marker',
@@ -132,6 +144,8 @@ class MarkerSpec extends ObjectBehavior
                 87.213124322,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'Super pub',
+                'http://url.com',
                 [
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'bar', 'icon' => 'bar'],
@@ -148,6 +162,8 @@ class MarkerSpec extends ObjectBehavior
                 87.213124322,
                 'Bubar',
                 '5 Rue Louis Blanc, 44200 Nantes',
+                'Super pub',
+                'http://url.com',
                 [
                     ['code' => 'bar', 'icon' => 'bar'],
                     ['code' => 'alcohol', 'icon' => ''],
