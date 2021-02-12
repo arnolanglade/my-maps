@@ -26,6 +26,8 @@ final class AddMarkerToMap implements Command
     private string $address;
     /** @var string[] */
     private array $categories;
+    private string $description;
+    private string $link;
 
     /**
      * @param string[] $categories
@@ -37,6 +39,8 @@ final class AddMarkerToMap implements Command
         float $longitude,
         string $name,
         string $address,
+        string $description,
+        string $link,
         array $categories,
         string $mapboxId,
         string $cartographer = ''
@@ -49,6 +53,8 @@ final class AddMarkerToMap implements Command
         $this->longitude = $longitude;
         $this->name = $name;
         $this->address = $address;
+        $this->description = $description;
+        $this->link = $link;
         $this->categories = $categories;
     }
 
@@ -90,6 +96,16 @@ final class AddMarkerToMap implements Command
     public function address(): string
     {
         return $this->address;
+    }
+
+    public function description(): string
+    {
+        return $this->description;
+    }
+
+    public function link(): string
+    {
+        return $this->link;
     }
 
     /**

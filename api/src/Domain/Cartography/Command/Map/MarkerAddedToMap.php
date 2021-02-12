@@ -58,11 +58,6 @@ final class MarkerAddedToMap implements Event
         return $this->markerId;
     }
 
-    public function mapboxId(): MarkerId
-    {
-        return $this->mapboxId;
-    }
-
     public function name(): MarkerName
     {
         return $this->name;
