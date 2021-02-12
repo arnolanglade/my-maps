@@ -36,6 +36,8 @@ class PostgreSqlMaps implements Maps
                                 'mapboxId', marker."mapboxId",
                                 'categories', marker."categories",
                                 'address', marker."address",
+                                'description', marker."description",
+                                'link', marker."link",
                                 'name', marker."name",
                                 'longitude', marker."longitude",
                                 'latitude', marker."latitude",

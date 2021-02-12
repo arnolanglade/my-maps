@@ -1,7 +1,7 @@
 import React, {ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
-import {Add, Delete, Edit, Check} from "@material-ui/icons";
-import {Divider, Drawer, Grid, TextField, Chip} from "@material-ui/core";
+import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
+import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {MarkerCategoryState, Marker} from "../../domain";
 import {CategoryAutocomplete, Category} from "../../../category";
@@ -58,6 +58,9 @@ const useStyles = makeStyles((theme) => ({
     },
     textAlignCenter: {
         textAlign: 'center',
+    },
+    listItemIcon: {
+        minWidth: 34,
     },
 }));
 
@@ -138,9 +141,35 @@ const MarkerDetail: React.FC<{
                         }
                     )
                 }
-                <p>
-                    {marker.address()}
-                </p>
+                <List dense>
+                    {
+                        marker.address() &&
+                        <ListItem disableGutters>
+                            <ListItemIcon className={classes.listItemIcon}>
+                                <Room />
+                            </ListItemIcon>
+                            <ListItemText primary={marker.address()} />
+                        </ListItem>
+                    }
+                    {
+                        marker.description() &&
+                        <ListItem disableGutters>
+                            <ListItemIcon className={classes.listItemIcon}>
+                                <Description />
+                            </ListItemIcon>
+                            <ListItemText primary={marker.description()} />
+                        </ListItem>
+                    }
+                    {
+                        marker.link() &&
+                        <ListItem disableGutters>
+                            <ListItemIcon className={classes.listItemIcon}>
+                                <Link />
+                            </ListItemIcon>
+                            <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
+                        </ListItem>
+                    }
+                </List>
             </div>
         </>
     );

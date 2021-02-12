@@ -16,6 +16,8 @@ final class Marker implements ReadModel
     private float $longitude;
     private string $name;
     private string $address;
+    private string $description;
+    private string $link;
     /** @var array<int, array{code: string, icon: string}>} */
     private array $categories;
 
@@ -29,6 +31,8 @@ final class Marker implements ReadModel
         float $longitude,
         string $name,
         string $address,
+        string $description,
+        string $link,
         array $categories
     ) {
         $this->markerId = $markerId;
@@ -37,6 +41,8 @@ final class Marker implements ReadModel
         $this->longitude = $longitude;
         $this->name = $name;
         $this->address = $address;
+        $this->description = $description;
+        $this->link = $link;
         $this->categories = $categories;
     }
 
@@ -47,7 +53,7 @@ final class Marker implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'categoryOrder', 'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address',  'description',  'link', 'categoryOrder', 'categories']))
             ->toObject(function (array $state) {
                 $categoryOrder = $state['categoryOrder'];
                 \Safe\usort($state['categories'], function ($category, $nextCategory) use ($categoryOrder) {
@@ -61,6 +67,8 @@ final class Marker implements ReadModel
                     $state['longitude'],
                     $state['name'],
                     $state['address'],
+                    $state['description'],
+                    $state['link'],
                     $state['categories']
                 );
             });
@@ -87,6 +95,8 @@ final class Marker implements ReadModel
             'longitude' => $this->longitude,
             'name' => $this->name,
             'address' => $this->address,
+            'description' => $this->description,
+            'link' => $this->link,
             'categories' => $this->categories,
             'addedToMap' => true,
         ] + $icon->toArray();
