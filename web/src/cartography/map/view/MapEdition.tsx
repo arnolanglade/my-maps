@@ -23,7 +23,7 @@ import {
     Marker,
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import PageLayout from "../../component/PageLayout";
+import PageLayout from "../../PageLayout";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
