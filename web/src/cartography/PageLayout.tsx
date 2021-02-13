@@ -12,12 +12,13 @@ const useStyles = makeStyles((theme) => ({
     appContent: {
         width: '100%',
         position: 'absolute',
-        bottom: 0,
         [theme.breakpoints.down('sm')]: {
             height: 'calc(100vh - 56px)',
+            top: 56,
         },
         [theme.breakpoints.up('sm')]: {
             height: 'calc(100vh - 64px)',
+            top: 64,
         },
     },
 }));
