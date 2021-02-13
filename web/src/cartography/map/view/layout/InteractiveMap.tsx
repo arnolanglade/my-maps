@@ -193,7 +193,7 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event) => {
-                    if (2 === event.srcEvent.button) {
+                    if (2 === event.srcEvent.button && isEditable) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
@@ -207,10 +207,10 @@ const InteractiveMap: React.FC<{
                     marker={false}
                     zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                     onResult={(event: { result: SearchResult }) => {
-                        const marker = Marker.fromSearchResult(event.result);
-
                         setSearchQuery('');
-                        onSearchResultSelected(marker);
+                        onSearchResultSelected(
+                            Marker.fromSearchResult(event.result)
+                        );
                     }}
                     onClear={onSearchResultCleared}
                     render={(searchResult: SearchResult) => {
