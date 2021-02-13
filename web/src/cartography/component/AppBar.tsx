@@ -1,7 +1,7 @@
 import React, {MouseEvent, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
-import {AppBar, Button, IconButton, Popover, Toolbar, Typography} from "@material-ui/core";
+import {AppBar, Button, Hidden, IconButton, Popover, Toolbar, Typography} from "@material-ui/core";
 import {Menu, ExitToApp, AccountCircle} from "@material-ui/icons";
 import SettingsIcon from '@material-ui/icons/Settings';
 import Flag from "react-world-flags";
@@ -82,13 +82,15 @@ const MapAppBar: React.FC<{
                     </>
                     {
                         onOpenSettings &&
-                        <IconButton
-                            className={classes.menuAction}
-                            data-testid="open-settings"
-                            onClick={onOpenSettings}
-                        >
-                            <SettingsIcon fontSize={"large"}/>
-                        </IconButton>
+                        <Hidden xsDown>
+                            <IconButton
+                                className={classes.menuAction}
+                                data-testid="open-settings"
+                                onClick={onOpenSettings}
+                            >
+                                <SettingsIcon fontSize={"large"}/>
+                            </IconButton>
+                        </Hidden>
                     }
                     <IconButton
                         edge="end"

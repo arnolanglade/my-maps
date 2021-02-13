@@ -2,22 +2,23 @@ import React, {useEffect, useState, useContext, ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {IntlContext} from '../../application/internationalization';
-import {getProfile, Profile} from "../cartographer";
-import {logout} from "../../identity/account/account-service";
-import {AppBar} from "./index";
+import {IntlContext} from '../application/internationalization';
+import {getProfile, Profile} from "./cartographer";
+import {logout} from "../identity/account/account-service";
+import {AppBar} from "./component";
 import {useHistory} from "react-router-dom";
 
 const useStyles = makeStyles((theme) => ({
     appContent: {
         width: '100%',
         position: 'absolute',
-        bottom: 0,
         [theme.breakpoints.down('sm')]: {
             height: 'calc(100vh - 56px)',
+            top: 56,
         },
         [theme.breakpoints.up('sm')]: {
             height: 'calc(100vh - 64px)',
+            top: 64,
         },
     },
 }));
