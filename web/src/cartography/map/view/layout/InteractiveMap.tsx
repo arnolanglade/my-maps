@@ -207,10 +207,10 @@ const InteractiveMap: React.FC<{
                     marker={false}
                     zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                     onResult={(event: { result: SearchResult }) => {
-                        const marker = Marker.fromSearchResult(event.result);
-
                         setSearchQuery('');
-                        onSearchResultSelected(marker);
+                        onSearchResultSelected(
+                            Marker.fromSearchResult(event.result)
+                        );
                     }}
                     onClear={onSearchResultCleared}
                     render={(searchResult: SearchResult) => {
