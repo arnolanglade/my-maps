@@ -31,7 +31,7 @@ const CartographerAutocomplete: React.FC<{
             multiple
             options={cartographers}
             aria-label="cartographers-autocomplete"
-            value={value}
+            value={value||[]}
             getOptionLabel={(option: Cartographer) => option.username}
             getOptionSelected={(option: Cartographer, value: Cartographer): boolean => {
                 return option.username === value.username;

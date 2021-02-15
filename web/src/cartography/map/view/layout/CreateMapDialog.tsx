@@ -29,7 +29,7 @@ const CreateMapDialog: React.FC<{
     const submitForm = async () => {
         try {
             if (workingMap) {
-                await onFormSubmition(workingMap?.name(), workingMap?.description());
+                await onFormSubmition(workingMap.name(), workingMap.description());
             }
             setWorkingMap(Map.create())
             setFormErrors({});
