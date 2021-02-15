@@ -3,7 +3,7 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import CreateMapDialog from "./CreateMapDialog";
-import {Map, Marker} from "../../domain";
+import {Map} from "../../domain";
 
 describe('Create a map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
@@ -15,18 +15,12 @@ describe('Create a map dialog', () => {
                 "cartography.addCartographer": "Add cartographer",
                 "name": "Name",
                 "description": "Description",
-                "create": "Create",
+                "validate": "Validate",
                 "cancel": "Cancel",
             }}>
                 <CreateMapDialog
-                    map={new Map({
-                        mapId: 'mapId',
-                        name: 'map name',
-                        description: 'description',
-                        cartographersAllowedToEditMap: [],
-                        markers: []
-                    })}
-                    onCreationFormSubmit={onSuccess}
+                    map={Map.create()}
+                    onFormSubmition={onSuccess}
                     onClose={jest.fn()}
                 />
                 <ToastContainer
@@ -36,7 +30,7 @@ describe('Create a map dialog', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Validate'));
 
         await waitFor(() => {
             expect(onSuccess).toHaveBeenCalled();
@@ -51,19 +45,13 @@ describe('Create a map dialog', () => {
                 "cartography.addCartographer": "Add cartographer",
                 "name": "Name",
                 "description": "Description",
-                "create": "Create",
+                "validate": "Validate",
                 "cancel": "Cancel",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
                 <CreateMapDialog
-                    map={new Map({
-                        mapId: 'mapId',
-                        name: 'map name',
-                        description: 'description',
-                        cartographersAllowedToEditMap: [],
-                        markers: []
-                    })}
-                    onCreationFormSubmit={(name: string, description: string) => {
+                    map={Map.create()}
+                    onFormSubmition={(name: string, description: string) => {
                         throw {
                             response: {
                                 status: 500,
@@ -79,7 +67,7 @@ describe('Create a map dialog', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Validate'));
 
         await waitFor(() => {
             expect(screen.getByText('An error occurred, please try again.')).toBeTruthy();
@@ -94,18 +82,12 @@ describe('Create a map dialog', () => {
                 "cartography.addCartographer": "Add cartographer",
                 "name": "Name",
                 "description": "Description",
-                "create": "Create",
+                "validate": "Validate",
                 "cancel": "Cancel",
             }}>
                 <CreateMapDialog
-                    map={new Map({
-                        mapId: 'mapId',
-                        name: 'map name',
-                        description: 'description',
-                        cartographersAllowedToEditMap: [],
-                        markers: []
-                    })}
-                    onCreationFormSubmit={(name: string, description: string) => {
+                    map={Map.create()}
+                    onFormSubmition={(name: string, description: string) => {
                         throw {
                             response: {
                                 status: 400,
@@ -126,7 +108,7 @@ describe('Create a map dialog', () => {
             </IntlProvider>
         );
 
-        fireEvent.click(screen.getByText('Create'));
+        fireEvent.click(screen.getByText('Validate'));
 
         await waitFor(() => {
             expect(screen.getByText('name error')).toBeTruthy();

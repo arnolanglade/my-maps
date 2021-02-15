@@ -15,6 +15,7 @@
   "administration": "Administration",
   "address": "Adresse",
   "icon": "Icône",
+  "validate": "Valider",
   "identity.createAccount": "Créé votre compte",
   "identity.buttonCreateAccount": "Créé votre compte",
   "identity.buttonLogin": "Connexion",
