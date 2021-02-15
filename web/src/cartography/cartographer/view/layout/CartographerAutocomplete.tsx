@@ -4,18 +4,9 @@ import {TextField} from "@material-ui/core";
 import Autocomplete from "@material-ui/lab/Autocomplete";
 import {Cartographer} from "../../domain";
 import {searchCartographers} from "../../use-case";
-import {makeStyles} from "@material-ui/core/styles";
-
-const useStyles = makeStyles((theme) => ({
-    autocomplete: {
-        marginTop: 8,
-        marginBottom: 4,
-    },
-}));
-
 
 const CartographerAutocomplete: React.FC<{
-    value: Cartographer[],
+    value?: Cartographer[],
     label: string,
     placeholder: string,
     onChange: (cartographer: Cartographer[]) => void,
@@ -25,7 +16,6 @@ const CartographerAutocomplete: React.FC<{
           placeholder,
           onChange
       }) => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const [cartographers, setCartographers] = useState<Cartographer[]>([]);
 
@@ -42,7 +32,6 @@ const CartographerAutocomplete: React.FC<{
             options={cartographers}
             aria-label="cartographers-autocomplete"
             value={value}
-            className={classes.autocomplete}
             getOptionLabel={(option: Cartographer) => option.username}
             getOptionSelected={(option: Cartographer, value: Cartographer): boolean => {
                 return option.username === value.username;
@@ -52,6 +41,7 @@ const CartographerAutocomplete: React.FC<{
                 <TextField
                     {...params}
                     variant="standard"
+                    margin="dense"
                     label={formatMessage({id: label})}
                     placeholder={formatMessage({id: placeholder})}
                 />
