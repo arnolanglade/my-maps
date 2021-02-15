@@ -1,5 +1,6 @@
-import React, {ChangeEvent, useState} from "react";
+import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
+import {Map} from "../../domain";
 import {
     Button,
     Dialog,
@@ -13,21 +14,27 @@ import {Cartographer} from "../../../cartographer";
 import {toast} from "react-toastify";
 
 const CreateMapDialog: React.FC<{
-    isCreateMapDialogOpen: boolean,
+    map?: Map,
     onClose: () => void,
     onCreationFormSubmit: (name: string, description: string) => Promise<void>,
-}> = ({isCreateMapDialogOpen, onClose, onCreationFormSubmit}) => {
+}> = ({map, onClose, onCreationFormSubmit}) => {
     const {formatMessage} = useIntl();
-    const [name, setName] = useState<string>('');
-    const [description, setDescription] = useState<string>('');
+    const [currentMap, setMap] = useState<Map>();
     const [cartographersAllowedToEditMap, setCartographersAllowedToEditMap] = useState<Cartographer[]>([]);
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
+    useEffect(() => {
+        setMap(map);
+    }, [map]);
+
+    if (!currentMap) {
+        return null;
+    }
+
     const submitForm = async () => {
         try {
-            const map = await onCreationFormSubmit(name, description);
-            setName('');
-            setDescription('');
+            await onCreationFormSubmit(currentMap?.name(), currentMap?.description());
+            setMap(undefined)
             setFormErrors({});
             toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
@@ -42,14 +49,13 @@ const CreateMapDialog: React.FC<{
 
     const closeDialog = () => {
         onClose();
+        setMap(undefined)
         setFormErrors({});
-        setName('');
-        setDescription('');
     }
 
     return (
         <Dialog
-            open={isCreateMapDialogOpen}
+            open={Boolean(currentMap)}
             fullWidth={true}
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
@@ -64,8 +70,8 @@ const CreateMapDialog: React.FC<{
                     id="name"
                     label={formatMessage({id: 'name'})}
                     fullWidth
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-                    value={name}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setMap(currentMap?.editName(e.target.value))}
+                    value={currentMap?.name()}
                 />
                 <TextField
                     error={Boolean(formErrors?.description)}
@@ -76,14 +82,16 @@ const CreateMapDialog: React.FC<{
                     id="description"
                     label={formatMessage({id: 'description'})}
                     fullWidth
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
-                    value={description}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setMap(currentMap?.editDescription(e.target.value))}
+                    value={currentMap?.description()}
                 />
                 <CartographerAutocomplete
-                    value={cartographersAllowedToEditMap}
+                    value={currentMap?.cartographersAllowedToEditMap()}
                     label="cartography.cartographersAllowedToEditMap"
                     placeholder="cartography.addCartographer"
-                    onChange={setCartographersAllowedToEditMap}
+                    onChange={(cartographers: Cartographer[]) => {
+                        setMap(currentMap?.editCartographersAllowedToEditMap(cartographers))
+                    }}
                 />
             </DialogContent>
             <DialogActions>

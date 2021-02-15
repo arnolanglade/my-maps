@@ -3,6 +3,7 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import CreateMapDialog from "./CreateMapDialog";
+import {Map, Marker} from "../../domain";
 
 describe('Create a map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
@@ -18,7 +19,13 @@ describe('Create a map dialog', () => {
                 "cancel": "Cancel",
             }}>
                 <CreateMapDialog
-                    isCreateMapDialogOpen={true}
+                    map={new Map({
+                        mapId: 'mapId',
+                        name: 'map name',
+                        description: 'description',
+                        cartographersAllowedToEditMap: [],
+                        markers: []
+                    })}
                     onCreationFormSubmit={jest.fn()}
                     onClose={jest.fn()}
                 />
@@ -49,7 +56,13 @@ describe('Create a map dialog', () => {
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
                 <CreateMapDialog
-                    isCreateMapDialogOpen={true}
+                    map={new Map({
+                        mapId: 'mapId',
+                        name: 'map name',
+                        description: 'description',
+                        cartographersAllowedToEditMap: [],
+                        markers: []
+                    })}
                     onCreationFormSubmit={(name: string, description: string) => {
                         throw {
                             response: {
@@ -85,7 +98,13 @@ describe('Create a map dialog', () => {
                 "cancel": "Cancel",
             }}>
                 <CreateMapDialog
-                    isCreateMapDialogOpen={true}
+                    map={new Map({
+                        mapId: 'mapId',
+                        name: 'map name',
+                        description: 'description',
+                        cartographersAllowedToEditMap: [],
+                        markers: []
+                    })}
                     onCreationFormSubmit={(name: string, description: string) => {
                         throw {
                             response: {
