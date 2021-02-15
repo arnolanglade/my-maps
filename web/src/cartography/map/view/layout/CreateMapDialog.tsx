@@ -8,24 +8,35 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
+import CartographerAutocomplete from "../../../cartographer/view/layout/CartographerAutocomplete";
+import {Cartographer} from "../../../cartographer";
+import {toast} from "react-toastify";
 
 const CreateMapDialog: React.FC<{
     isCreateMapDialogOpen: boolean,
     onClose: () => void,
-    onCreationFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
+    onCreationFormSubmit: (name: string, description: string) => Promise<void>,
 }> = ({isCreateMapDialogOpen, onClose, onCreationFormSubmit}) => {
     const {formatMessage} = useIntl();
     const [name, setName] = useState<string>('');
     const [description, setDescription] = useState<string>('');
+    const [cartographersAllowedToEditMap, setCartographersAllowedToEditMap] = useState<Cartographer[]>([]);
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
     const submitForm = async () => {
-        const formErrors = await onCreationFormSubmit(name, description);
-        if (formErrors) {
-            setFormErrors(formErrors);
-        } else {
+        try {
+            const map = await onCreationFormSubmit(name, description);
             setName('');
             setDescription('');
+            setFormErrors({});
+            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
+        } catch (e) {
+            const response = e.response;
+            if (400 === response.status) {
+                setFormErrors(response.data.errors);
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
         }
     };
 
@@ -67,6 +78,12 @@ const CreateMapDialog: React.FC<{
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
                     value={description}
+                />
+                <CartographerAutocomplete
+                    value={cartographersAllowedToEditMap}
+                    label="cartography.cartographersAllowedToEditMap"
+                    placeholder="cartography.addCartographer"
+                    onChange={setCartographersAllowedToEditMap}
                 />
             </DialogContent>
             <DialogActions>
