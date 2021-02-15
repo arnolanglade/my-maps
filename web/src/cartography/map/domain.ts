@@ -3,6 +3,7 @@ import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
 import {Category} from "../category";
+import {Cartographer} from "../cartographer";
 
 // Search result
 
@@ -75,6 +76,7 @@ export type MapState = {
     mapId: string,
     name: string,
     description: string,
+    cartographersAllowedToEditMap: string[],
     markers: MarkerState[]
 }
 
@@ -103,6 +105,7 @@ export class Map {
         mapId: string,
         name: string,
         description: string,
+        cartographersAllowedToEditMap: string[],
         markers: Marker[]
     };
 
@@ -110,9 +113,20 @@ export class Map {
         mapId: string,
         name: string,
         description: string,
+        cartographersAllowedToEditMap: string[],
         markers: Marker[]
     }) {
         this.state = state;
+    }
+
+    public static create(): Map {
+        return new Map({
+            mapId: '',
+            name: '',
+            description: '',
+            cartographersAllowedToEditMap: [],
+            markers: []
+        });
     }
 
     public static fromState(state: MapState): Map {
@@ -132,8 +146,42 @@ export class Map {
         return this.state.name;
     }
 
+    public editName(name: string): Map {
+        return new Map({
+            ...this.state,
+            ...{name},
+        });
+    }
+
     public description(): string {
         return this.state.description;
+    }
+
+    public editDescription(description: string): Map {
+        return new Map({
+            ...this.state,
+            ...{description},
+        });
+    }
+
+    public cartographersAllowedToEditMap(): Cartographer[] {
+        return this.state.cartographersAllowedToEditMap.map(
+            (cartographer: string): Cartographer => {
+                return {
+                    username: cartographer,
+                    email: '',
+                }
+            }
+        );
+    }
+
+    public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {
+        const cartographer = cartographers.map((cartographer: Cartographer): string => cartographer.username);
+
+        return new Map({
+            ...this.state,
+            ...{cartographersAllowedToEditMap: cartographer},
+        });
     }
 
     public markers(): Marker[] {
