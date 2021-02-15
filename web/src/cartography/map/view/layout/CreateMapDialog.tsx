@@ -36,7 +36,6 @@ const CreateMapDialog: React.FC<{
             await onCreationFormSubmit(currentMap?.name(), currentMap?.description());
             setMap(undefined)
             setFormErrors({});
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {

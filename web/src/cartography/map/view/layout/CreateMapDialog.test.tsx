@@ -7,9 +7,9 @@ import {Map, Marker} from "../../domain";
 
 describe('Create a map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
+        const onSuccess = jest.fn();
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.mapHaveBeenCreated": "Your map has been created.",
                 "cartography.createNewMap": "Create new map",
                 "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
                 "cartography.addCartographer": "Add cartographer",
@@ -26,7 +26,7 @@ describe('Create a map dialog', () => {
                         cartographersAllowedToEditMap: [],
                         markers: []
                     })}
-                    onCreationFormSubmit={jest.fn()}
+                    onCreationFormSubmit={onSuccess}
                     onClose={jest.fn()}
                 />
                 <ToastContainer
@@ -39,7 +39,7 @@ describe('Create a map dialog', () => {
         fireEvent.click(screen.getByText('Create'));
 
         await waitFor(() => {
-            expect(screen.getByText('Your map has been created.')).toBeTruthy();
+            expect(onSuccess).toHaveBeenCalled();
         });
     });
 
