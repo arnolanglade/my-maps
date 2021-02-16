@@ -31,7 +31,7 @@ const CreateMapDialog: React.FC<{
             if (workingMap) {
                 await onFormSubmition(workingMap.name(), workingMap.description());
             }
-            setWorkingMap(Map.create())
+            setWorkingMap(undefined)
             setFormErrors({});
         } catch (e) {
             const response = e.response;
@@ -67,7 +67,7 @@ const CreateMapDialog: React.FC<{
                     label={formatMessage({id: 'name'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editName(e.target.value))}
-                    value={workingMap?.name()}
+                    value={workingMap?.name()||''}
                 />
                 <TextField
                     error={Boolean(formErrors?.description)}
@@ -79,10 +79,10 @@ const CreateMapDialog: React.FC<{
                     label={formatMessage({id: 'description'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editDescription(e.target.value))}
-                    value={workingMap?.description()}
+                    value={workingMap?.description()||''}
                 />
                 <CartographerAutocomplete
-                    value={workingMap?.cartographersAllowedToEditMap()}
+                    value={workingMap?.cartographersAllowedToEditMap()||[]}
                     label="cartography.cartographersAllowedToEditMap"
                     placeholder="cartography.addCartographer"
                     onChange={(cartographers: Cartographer[]) => {

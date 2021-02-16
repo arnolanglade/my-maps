@@ -134,7 +134,10 @@ export class Map {
 
         return new Map({
             ...state,
-            ...{markers: markers}
+            ...{
+                markers: markers,
+                cartographersAllowedToEditMap: state.cartographersAllowedToEditMap ? state.cartographersAllowedToEditMap : [], // TODO remove
+            }
         });
     }
 

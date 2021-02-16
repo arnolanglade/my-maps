@@ -19,6 +19,7 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: [],
                 markers: [],
             })
         );
@@ -45,12 +46,14 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: [],
                 markers: []
             }),
             new Map({
                 mapId: 'other mapId',
                 name: 'other name',
                 description: 'other description',
+                cartographersAllowedToEditMap: [],
                 markers: []
             }),
         ]);
