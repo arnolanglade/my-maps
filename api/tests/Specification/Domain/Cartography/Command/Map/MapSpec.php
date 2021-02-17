@@ -225,7 +225,7 @@ class MapSpec extends ObjectBehavior
 
     function it edits the map()
     {
-        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux')->shouldReturn(null);
+        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux', ['Pepito', 'Arnaud'])->shouldReturn(null);
 
         $this->hasSameState(
             new Map(
@@ -233,7 +233,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Bordeaux'),
                 new Description('Ma vie sur Bordeaux'),
-                new CartographerAllowedToEdit(['Pepito']),
+                new CartographerAllowedToEdit(['Pepito', 'Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -327,7 +327,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito']),
+                new CartographerAllowedToEdit(['Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),

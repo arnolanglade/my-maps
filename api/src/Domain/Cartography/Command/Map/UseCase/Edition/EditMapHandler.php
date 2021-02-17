@@ -19,7 +19,11 @@ final class EditMapHandler
     public function __invoke(EditMap $command): void
     {
         $map = $this->maps->get(new MapId($command->mapId()));
-        $map->edit($command->name(), $command->description());
+        $map->edit(
+            $command->name(),
+            $command->description(),
+            $command->cartographerAllowedToEditMap()
+        );
 
         $this->maps->add($map);
     }

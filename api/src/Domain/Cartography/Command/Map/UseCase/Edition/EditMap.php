@@ -18,16 +18,19 @@ final class EditMap implements Command
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
     private string $description;
+    private array $cartographerAllowedToEditMap;
 
     public function __construct(
         string $mapId,
         string $name,
         string $description,
+        array $cartographerAllowedToEditMap,
         string $cartographer = ''
     ) {
         $this->mapId = $mapId;
         $this->name = $name;
         $this->description = $description;
+        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
         $this->cartographer = $cartographer;
     }
 
@@ -49,5 +52,10 @@ final class EditMap implements Command
     public function description(): string
     {
         return $this->description;
+    }
+
+    public function cartographerAllowedToEditMap(): array
+    {
+        return $this->cartographerAllowedToEditMap;
     }
 }

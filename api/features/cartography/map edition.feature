@@ -143,9 +143,9 @@ Feature: Map edition
 #Rule: Cartographer can only edit his maps
 
   Scenario: A cartographer can edits his maps
-    Given the following cartographer "Pepito"
+    Given the following cartographer "Pepito, Arnaud"
     And Pepito has created a map "Bon plan Nantes"
-    When Pepito edits "Bon plan Nantes" with the new properties
+    When Pepito edits "Bon plan Nantes" shared with "Arnaud" with the new properties
     Then The map "Bon plan Nantes" has been edited
 
   Scenario: A cartographer cannot delete a marker from someone else's map

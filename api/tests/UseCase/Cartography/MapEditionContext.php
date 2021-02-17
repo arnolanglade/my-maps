@@ -467,15 +467,16 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username edits :mapName with the new properties
+     * @When :username edits :mapName shared with :cartographerAllowedToEdit with the new properties
      */
-    public function pepitoEditsTo($username, $mapName)
+    public function pepitoEditsTo($username, $cartographerAllowedToEdit, $mapName)
     {
         $this->commandBus->handle(
             new EditMap(
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
+                [$cartographerAllowedToEdit],
                 $username
             )
         );
@@ -492,7 +493,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
-            new CartographerAllowedToEdit([]),
+            new CartographerAllowedToEdit(['Arnaud']),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -511,6 +512,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'New map name',
                 'map description',
+                [],
                 $username
             )
         );
@@ -525,6 +527,8 @@ class MapEditionContext implements Context
             new EditMap(
                 $this->createdMapIds[$mapName],
                 '',
+                '',
+                [],
                 $username
             )
         );
