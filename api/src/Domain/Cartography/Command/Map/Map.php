@@ -47,22 +47,30 @@ final class Map
         $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
         $this->markers = $markers;
 
-        $this->recordEvent(new MapCreated($mapId, $name, $description));
+        $this->recordEvent(new MapCreated(
+            $mapId,
+            $name,
+            $description,
+            $cartographerAllowedToEditMap
+        ));
     }
 
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
     public static function create(
         string $mapId,
         string $cartographer,
         string $name,
         string $description,
-        array $cartographerAllowedToEdit
+        array $cartographerAllowedToEditMap
     ): self {
         return new self(
             new MapId($mapId),
             new Username($cartographer),
             new MapName($name),
             new Description($description),
-            new CartographerAllowedToEditMap($cartographerAllowedToEdit),
+            new CartographerAllowedToEditMap($cartographerAllowedToEditMap),
         );
     }
 
@@ -102,13 +110,21 @@ final class Map
         return $this->cartographer->equals($cartographer);
     }
 
-    public function edit(string $newName, string $description, array $cartographerAllowedToEdit): void
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
+    public function edit(string $newName, string $description, array $cartographerAllowedToEditMap): void
     {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
-        $this->cartographerAllowedToEditMap = new CartographerAllowedToEditMap($cartographerAllowedToEdit);
+        $this->cartographerAllowedToEditMap = new CartographerAllowedToEditMap($cartographerAllowedToEditMap);
 
-        $this->recordEvent(new MapEdited($this->mapId, $this->name, $this->description));
+        $this->recordEvent(new MapEdited(
+            $this->mapId,
+            $this->name,
+            $this->description,
+            $this->cartographerAllowedToEditMap
+        ));
     }
 
     /**

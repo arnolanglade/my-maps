@@ -15,11 +15,15 @@ final class CreateMap implements Command
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
     private string $description;
+    /** @var string[] */
     private array $cartographerAllowedToEditMap;
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMap(groups={"Business"})  */
     public string $cartographer;
     public string $mapId;
 
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
     public function __construct(
         string $name,
         string $description,
@@ -54,6 +58,9 @@ final class CreateMap implements Command
         return $this->cartographer;
     }
 
+    /**
+     * @return string[]
+     */
     public function cartographerAllowedToEditMap(): array
     {
         return $this->cartographerAllowedToEditMap;

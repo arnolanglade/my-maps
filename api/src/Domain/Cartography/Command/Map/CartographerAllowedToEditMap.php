@@ -6,8 +6,12 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 final class CartographerAllowedToEditMap
 {
+    /** @var string[] */
     private array $cartographers;
 
+    /**
+     * @param string[] $cartographers
+     */
     public function __construct(array $cartographers)
     {
         $this->cartographers = $cartographers;
