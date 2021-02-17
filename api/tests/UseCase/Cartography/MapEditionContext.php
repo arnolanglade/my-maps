@@ -10,7 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEdit;
+use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -127,7 +127,7 @@ class MapEditionContext implements Context
             new Username($username),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEdit(['Arnaud'])
+            new CartographerAllowedToEditMap(['Arnaud'])
         );
 
         if (!$map->hasSameState($mapExpected)) {
@@ -264,7 +264,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEdit([]),
+            new CartographerAllowedToEditMap([]),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -493,7 +493,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
-            new CartographerAllowedToEdit(['Arnaud']),
+            new CartographerAllowedToEditMap(['Arnaud']),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -576,7 +576,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEdit([]),
+            new CartographerAllowedToEditMap([]),
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),

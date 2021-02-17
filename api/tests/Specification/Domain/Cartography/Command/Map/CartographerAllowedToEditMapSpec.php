@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
-use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEdit;
+use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEditMap;
 use PhpSpec\ObjectBehavior;
 
-class CartographerAllowedToEditSpec extends ObjectBehavior
+class CartographerAllowedToEditMapSpec extends ObjectBehavior
 {
     function let()
     {
@@ -14,7 +14,7 @@ class CartographerAllowedToEditSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(CartographerAllowedToEdit::class);
+        $this->shouldHaveType(CartographerAllowedToEditMap::class);
     }
 
     function it turns cartographer into a string()

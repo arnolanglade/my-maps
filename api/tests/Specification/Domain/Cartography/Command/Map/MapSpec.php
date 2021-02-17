@@ -3,7 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEdit;
+use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
@@ -35,7 +35,7 @@ class MapSpec extends ObjectBehavior
             new Username('Pepito'),
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
-            new CartographerAllowedToEdit(['Pepito']),
+            new CartographerAllowedToEditMap(['Pepito']),
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -70,7 +70,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito'])
+                new CartographerAllowedToEditMap(['Pepito'])
             )
         )->shouldReturn(true);
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
@@ -93,7 +93,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito', 'arn0']),
+                new CartographerAllowedToEditMap(['Pepito', 'arn0']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -129,7 +129,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito']),
+                new CartographerAllowedToEditMap(['Pepito']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -175,7 +175,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito']),
+                new CartographerAllowedToEditMap(['Pepito']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -216,7 +216,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito'])
+                new CartographerAllowedToEditMap(['Pepito'])
             )
         )->shouldReturn(true);
 
@@ -233,7 +233,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Bordeaux'),
                 new Description('Ma vie sur Bordeaux'),
-                new CartographerAllowedToEdit(['Pepito', 'Arnaud']),
+                new CartographerAllowedToEditMap(['Pepito', 'Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -307,7 +307,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Pepito']),
+                new CartographerAllowedToEditMap(['Pepito']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -327,7 +327,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
-                new CartographerAllowedToEdit(['Arnaud']),
+                new CartographerAllowedToEditMap(['Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),

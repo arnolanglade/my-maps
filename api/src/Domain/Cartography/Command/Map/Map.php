@@ -27,7 +27,7 @@ final class Map
     private Description $description;
     /** @var Marker[] */
     private array $markers;
-    private CartographerAllowedToEdit $cartographerAllowedToEdit;
+    private CartographerAllowedToEditMap $cartographerAllowedToEditMap;
 
     /**
      * @param Marker ...$markers
@@ -37,14 +37,14 @@ final class Map
         Username $cartographer,
         MapName $name,
         Description $description,
-        CartographerAllowedToEdit $cartographerAllowedToEdit,
+        CartographerAllowedToEditMap $cartographerAllowedToEditMap,
         Marker ...$markers
     ) {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
         $this->name = $name;
         $this->description = $description;
-        $this->cartographerAllowedToEdit = $cartographerAllowedToEdit;
+        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
         $this->markers = $markers;
 
         $this->recordEvent(new MapCreated($mapId, $name, $description));
@@ -62,7 +62,7 @@ final class Map
             new Username($cartographer),
             new MapName($name),
             new Description($description),
-            new CartographerAllowedToEdit($cartographerAllowedToEdit),
+            new CartographerAllowedToEditMap($cartographerAllowedToEdit),
         );
     }
 
@@ -78,7 +78,7 @@ final class Map
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographerAllowedToEdit(\Safe\json_decode($state['cartographerAllowedToEdit'])),
+                    new CartographerAllowedToEditMap(\Safe\json_decode($state['cartographerAllowedToEdit'])),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -106,7 +106,7 @@ final class Map
     {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
-        $this->cartographerAllowedToEdit = new CartographerAllowedToEdit($cartographerAllowedToEdit);
+        $this->cartographerAllowedToEditMap = new CartographerAllowedToEditMap($cartographerAllowedToEdit);
 
         $this->recordEvent(new MapEdited($this->mapId, $this->name, $this->description));
     }
@@ -236,7 +236,7 @@ final class Map
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
-            'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEdit,
+            'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEditMap,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
@@ -251,14 +251,14 @@ final class Map
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
                 'description' => (string) $this->description,
-                'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEdit,
+                'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEditMap,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
                 'description' => (string) $map->description,
-                'cartographerAllowedToEdit' => (string) $map->cartographerAllowedToEdit,
+                'cartographerAllowedToEdit' => (string) $map->cartographerAllowedToEditMap,
                 'markers' => serialize($map->markers),
             ]));
     }
