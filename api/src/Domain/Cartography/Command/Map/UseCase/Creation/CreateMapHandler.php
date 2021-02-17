@@ -22,7 +22,8 @@ final class CreateMapHandler
             $command->mapId(),
             $command->cartographer(),
             $command->mane(),
-            $command->description()
+            $command->description(),
+            $command->cartographerAllowedToEditMap()
         );
 
         $this->maps->add($map);

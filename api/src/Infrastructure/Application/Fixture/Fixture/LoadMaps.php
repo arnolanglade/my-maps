@@ -25,6 +25,7 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new CreateMap(
             'Nantes',
             'Ma vie sur Nantes',
+            ['laure'],
             'arn0',
             $nantesMapId,
         ));
@@ -61,6 +62,7 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new CreateMap(
             'Bordeaux',
             'Ma vie sur Bordeaux',
+            [],
             'arn0',
             $bordeauxMapId,
         ));

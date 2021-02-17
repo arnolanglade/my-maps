@@ -10,6 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEdit;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -58,7 +59,8 @@ class MapEditionContext implements Context
         MessageValidationContext $validator,
         Maps $maps,
         Categories $categories
-    ) {
+    )
+    {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;
@@ -67,26 +69,31 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username wants to create a map with an empty name
+     * @When :username tries to create a map with an empty name
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName($username)
     {
-        $this->validator->validateMessage(new CreateMap(
-            '',
-            'Map description',
-            $username,
-            'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->validator->validateMessage(
+            new CreateMap(
+                '',
+                'Map description',
+                [],
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
     }
 
     /**
-     * @When :username wants to create a map :mapName
+     * @When :username creates a map :mapName shared with :cartographerAllowedToEditMap
      */
-    public function pepitoWantsToCreateAMap($username, $mapName)
+    public function pepitoWantsToCreateAMap($username, $mapName, $cartographerAllowedToEditMap)
     {
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
                 'Map description',
+                [$cartographerAllowedToEditMap],
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -102,6 +109,7 @@ class MapEditionContext implements Context
             new CreateMap(
                 $mapName,
                 'Map description',
+                ['billy'],
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -118,7 +126,8 @@ class MapEditionContext implements Context
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username($username),
             new MapName($mapName),
-            new Description('Map description')
+            new Description('Map description'),
+            new CartographerAllowedToEdit(['Arnaud'])
         );
 
         if (!$map->hasSameState($mapExpected)) {
@@ -138,6 +147,7 @@ class MapEditionContext implements Context
             new CreateMap(
                 $mapName,
                 'Map description',
+                [],
                 $username,
                 $this->createdMapIds[$mapName]
             )
@@ -254,6 +264,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
+            new CartographerAllowedToEdit([]),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -480,7 +491,8 @@ class MapEditionContext implements Context
             new MapId($this->createdMapIds[$mapName]),
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
-            new Description('Ma vie sur Bordeaux')
+            new Description('Ma vie sur Bordeaux'),
+            new CartographerAllowedToEdit([]),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -560,6 +572,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
+            new CartographerAllowedToEdit([]),
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),

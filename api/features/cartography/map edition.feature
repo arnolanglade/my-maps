@@ -6,14 +6,14 @@ Feature: Map edition
 #Rule: Map creation - Superficial validation
 
   Scenario: Pepito cannot create a map if the given name is empty
-    When Pepito wants to create a map with an empty name
+    When Pepito tries to create a map with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
 #Rule: Only registered cartographers can create map
 
   Scenario: Pepito creates a map
-    Given Pepito has an account
-    When Pepito wants to create a map "Bons plan sur Nantes"
+    Given the following cartographers "Pepito, Arnaud"
+    When Pepito creates a map "Bons plan sur Nantes" shared with "Arnaud"
     Then The map "Bons plan sur Nantes" has been created by Pepito
 
   Scenario: People needs to be registered as cartographer to create a map

@@ -78,7 +78,7 @@ final class Map
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographerAllowedToEdit($state['cartographerAllowedToEdit']),
+                    new CartographerAllowedToEdit(\Safe\json_decode($state['cartographerAllowedToEdit'])),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
