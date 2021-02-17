@@ -27,6 +27,7 @@ final class Map
     private Description $description;
     /** @var Marker[] */
     private array $markers;
+    private CartographerAllowedToEdit $cartographerAllowedToEdit;
 
     /**
      * @param Marker ...$markers
@@ -36,12 +37,14 @@ final class Map
         Username $cartographer,
         MapName $name,
         Description $description,
+        CartographerAllowedToEdit $cartographerAllowedToEdit,
         Marker ...$markers
     ) {
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
-        $this->description = $description;
         $this->name = $name;
+        $this->description = $description;
+        $this->cartographerAllowedToEdit = $cartographerAllowedToEdit;
         $this->markers = $markers;
 
         $this->recordEvent(new MapCreated($mapId, $name, $description));
@@ -51,13 +54,15 @@ final class Map
         string $mapId,
         string $cartographer,
         string $name,
-        string $description
+        string $description,
+        array $cartographerAllowedToEdit
     ): self {
         return new self(
             new MapId($mapId),
             new Username($cartographer),
             new MapName($name),
-            new Description($description)
+            new Description($description),
+            new CartographerAllowedToEdit($cartographerAllowedToEdit),
         );
     }
 
@@ -66,13 +71,14 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer',  'description', 'name']))
+        return (new State($state, ['mapId', 'cartographer',  'description', 'name', 'cartographerAllowedToEdit']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
+                    new CartographerAllowedToEdit($state['cartographerAllowedToEdit']),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -229,6 +235,7 @@ final class Map
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
+            'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEdit,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
