@@ -36,7 +36,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @param array{mapId: string, name: string, description: string, cartographerAllowedToEditMap: string[], markers: string} $state
+     * @param array{mapId: string, name: string, description: string, cartographerAllowedToEditMap: string, markers: string} $state
      */
     public static function fromState($state): self
     {
@@ -52,7 +52,7 @@ final class Map implements ReadModel
                     $state['mapId'],
                     $state['name'],
                     $state['description'],
-                    $state['cartographerAllowedToEditMap'],
+                    \Safe\json_decode($state['cartographerAllowedToEditMap'], true),
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
