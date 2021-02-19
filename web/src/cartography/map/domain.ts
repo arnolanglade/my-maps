@@ -100,6 +100,13 @@ export type MarkerCategoryState = {
     icon: string,
 }
 
+type MapDataToSubmit = {
+    mapId: string,
+    name: string,
+    description: string,
+    cartographersAllowedToEditMap: string[],
+}
+
 export class Map {
     private state: {
         mapId: string,
@@ -136,7 +143,6 @@ export class Map {
             ...state,
             ...{
                 markers: markers,
-                cartographersAllowedToEditMap: state.cartographersAllowedToEditMap ? state.cartographersAllowedToEditMap : [], // TODO remove
             }
         });
     }
@@ -276,6 +282,15 @@ export class Map {
 
     public isIdentifiedBy(mapId: string): boolean {
         return mapId === this.state.mapId;
+    }
+
+    public toDataToSubmit(): MapDataToSubmit {
+        return {
+            mapId: this.state.mapId,
+            name: this.state.name,
+            description: this.state.description,
+            cartographersAllowedToEditMap: this.state.cartographersAllowedToEditMap,
+        };
     }
 
     private hasMarker(): boolean {

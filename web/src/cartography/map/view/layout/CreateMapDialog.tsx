@@ -16,7 +16,7 @@ import {toast} from "react-toastify";
 const CreateMapDialog: React.FC<{
     map?: Map,
     onClose: () => void,
-    onFormSubmition: (name: string, description: string) => Promise<void>,
+    onFormSubmition: (map: Map) => Promise<void>,
 }> = ({map, onClose, onFormSubmition}) => {
     const {formatMessage} = useIntl();
     const [workingMap, setWorkingMap] = useState<Map>();
@@ -29,7 +29,7 @@ const CreateMapDialog: React.FC<{
     const submitForm = async () => {
         try {
             if (workingMap) {
-                await onFormSubmition(workingMap.name(), workingMap.description());
+                await onFormSubmition(workingMap);
             }
             setWorkingMap(undefined)
             setFormErrors({});

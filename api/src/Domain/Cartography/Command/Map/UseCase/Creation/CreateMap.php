@@ -16,24 +16,24 @@ final class CreateMap implements Command
     private string $name;
     private string $description;
     /** @var string[] */
-    private array $cartographerAllowedToEditMap;
+    private array $cartographersAllowedToEditMap;
     /** @MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMap(groups={"Business"})  */
     public string $cartographer;
     public string $mapId;
 
     /**
-     * @param string[] $cartographerAllowedToEditMap
+     * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
         string $name,
         string $description,
-        array $cartographerAllowedToEditMap,
+        array $cartographersAllowedToEditMap,
         string $cartographer = '',
         string $mapId = ''
     ) {
         $this->name = $name;
         $this->description = $description;
-        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
         $this->mapId = $mapId;
         $this->cartographer = $cartographer;
     }
@@ -61,8 +61,8 @@ final class CreateMap implements Command
     /**
      * @return string[]
      */
-    public function cartographerAllowedToEditMap(): array
+    public function cartographersAllowedToEditMap(): array
     {
-        return $this->cartographerAllowedToEditMap;
+        return $this->cartographersAllowedToEditMap;
     }
 }

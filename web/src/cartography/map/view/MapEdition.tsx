@@ -68,20 +68,20 @@ const MapEdition: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedMap, refreshMapViewportFrom]);
 
-    const createMap = async (name: string, description: string): Promise<void> => {
-        const map = await createNewMap(name, description);
+    const createMap = async (map: Map): Promise<void> => {
+        const createdMap = await createNewMap(map);
         setMapViewportInitialized(false);
         setMapToCreate(undefined);
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
-        history.push(`/maps/${map.mapId()}`)
+        history.push(`/maps/${createdMap.mapId()}`)
     }
 
-    const editSelectedMap = async (name: string, description: string): Promise<void> => {
+    const editSelectedMap = async (map: Map): Promise<void> => {
         if (!mapToEdit) return;
-        await editMap(mapToEdit.mapId(), name, description);
+        await editMap(map);
         if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-            setSelectedMap(selectedMap.edit(name, description));
+            setSelectedMap(selectedMap.edit(map.name(), map.description()));
         }
         setMapToEdit(undefined);
         toggleRefreshMapList(!refreshMapList);

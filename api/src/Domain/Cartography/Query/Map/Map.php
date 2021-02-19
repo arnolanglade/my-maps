@@ -63,7 +63,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @return array{mapId: string, name: string, cartographerAllowedToEditMap: string[], markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}>}
+     * @return array{mapId: string, name: string, cartographersAllowedToEditMap: string[], markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}>}
      */
     public function normalize(): array
     {
@@ -71,7 +71,7 @@ final class Map implements ReadModel
             'mapId' => $this->mapId,
             'name' => $this->name,
             'description' => $this->description,
-            'cartographerAllowedToEditMap' => $this->cartographerAllowedToEditMap,
+            'cartographersAllowedToEditMap' => $this->cartographerAllowedToEditMap,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers

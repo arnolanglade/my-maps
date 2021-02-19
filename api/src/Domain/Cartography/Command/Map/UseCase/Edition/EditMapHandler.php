@@ -22,7 +22,7 @@ final class EditMapHandler
         $map->edit(
             $command->name(),
             $command->description(),
-            $command->cartographerAllowedToEditMap()
+            $command->cartographersAllowedToEditMap()
         );
 
         $this->maps->add($map);

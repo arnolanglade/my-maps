@@ -575,6 +575,24 @@ describe('Map model', () => {
         expect(map.refreshViewport({height: 1024, width: 1024}).longitude).toEqual(2.2137);
         expect(map.refreshViewport({height: 1024, width: 1024}).zoom).toEqual(5);
     });
+
+    test('it turns a map into data to submit', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        });
+
+        expect(map.toDataToSubmit()).toEqual({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
+        });
+    });
+
 });
 
 describe('Marker model', () => {
