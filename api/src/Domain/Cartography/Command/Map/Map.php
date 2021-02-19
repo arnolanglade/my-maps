@@ -79,14 +79,14 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer',  'description', 'name', 'cartographerAllowedToEdit']))
+        return (new State($state, ['mapId', 'cartographer',  'description', 'name', 'cartographerAllowedToEditMap']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographerAllowedToEditMap(\Safe\json_decode($state['cartographerAllowedToEdit'])),
+                    new CartographerAllowedToEditMap(\Safe\json_decode($state['cartographerAllowedToEditMap'])),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -252,7 +252,7 @@ final class Map
             'cartographer' => (string) $this->cartographer,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
-            'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEditMap,
+            'cartographerAllowedToEditMap' => (string) $this->cartographerAllowedToEditMap,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
@@ -267,14 +267,14 @@ final class Map
                 'cartographer' => (string) $this->cartographer,
                 'name' => (string) $this->name,
                 'description' => (string) $this->description,
-                'cartographerAllowedToEdit' => (string) $this->cartographerAllowedToEditMap,
+                'cartographerAllowedToEditMap' => (string) $this->cartographerAllowedToEditMap,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
                 'cartographer' => (string) $map->cartographer,
                 'name' => (string) $map->name,
                 'description' => (string) $map->description,
-                'cartographerAllowedToEdit' => (string) $map->cartographerAllowedToEditMap,
+                'cartographerAllowedToEditMap' => (string) $map->cartographerAllowedToEditMap,
                 'markers' => serialize($map->markers),
             ]));
     }

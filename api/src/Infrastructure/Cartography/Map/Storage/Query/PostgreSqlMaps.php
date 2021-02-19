@@ -30,7 +30,7 @@ class PostgreSqlMaps implements Maps
                     map.name, 
                     map.description, 
                     map.description, 
-                    array_to_json(map."cartographerAllowedToEdit") AS "cartographerAllowedToEditMap",
+                    array_to_json(map."cartographerAllowedToEditMap") AS "cartographerAllowedToEditMap",
                     COALESCE(
                         json_agg(
                             json_build_object(
@@ -88,7 +88,7 @@ class PostgreSqlMaps implements Maps
                            "mapId", 
                            name, 
                            description, 
-                           array_to_json("cartographerAllowedToEdit") AS "cartographerAllowedToEditMap", 
+                           array_to_json("cartographerAllowedToEditMap") AS "cartographerAllowedToEditMap", 
                            null as markers 
                     FROM map 
                     WHERE cartographer = :cartographer

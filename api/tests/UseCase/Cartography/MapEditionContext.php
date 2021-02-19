@@ -467,16 +467,16 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username edits :mapName shared with :cartographerAllowedToEdit with the new properties
+     * @When :username edits :mapName shared with :cartographerAllowedToEditMap with the new properties
      */
-    public function pepitoEditsTo($username, $cartographerAllowedToEdit, $mapName)
+    public function pepitoEditsTo($username, $cartographerAllowedToEditMap, $mapName)
     {
         $this->commandBus->handle(
             new EditMap(
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
-                [$cartographerAllowedToEdit],
+                [$cartographerAllowedToEditMap],
                 $username
             )
         );
