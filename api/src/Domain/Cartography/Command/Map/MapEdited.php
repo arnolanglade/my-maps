@@ -11,18 +11,18 @@ final class MapEdited implements Event
     private MapId $mapId;
     private MapName $mapName;
     private Description $description;
-    private CartographerAllowedToEditMap $cartographerAllowedToEditMap;
+    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
 
     public function __construct(
         MapId $mapId,
         MapName $mapName,
         Description $description,
-        CartographerAllowedToEditMap $cartographerAllowedToEditMap
+        CartographersAllowedToEditMap $cartographersAllowedToEditMap
     ) {
         $this->mapId = $mapId;
         $this->mapName = $mapName;
         $this->description = $description;
-        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
 
     public function mapId(): MapId

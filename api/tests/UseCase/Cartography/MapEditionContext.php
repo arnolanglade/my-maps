@@ -10,7 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Map\CartographerAllowedToEditMap;
+use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -85,15 +85,15 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username creates a map :mapName shared with :cartographerAllowedToEditMap
+     * @When :username creates a map :mapName shared with :cartographersAllowedToEditMap
      */
-    public function pepitoWantsToCreateAMap($username, $mapName, $cartographerAllowedToEditMap)
+    public function pepitoWantsToCreateAMap($username, $mapName, $cartographersAllowedToEditMap)
     {
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
                 'Map description',
-                [$cartographerAllowedToEditMap],
+                [$cartographersAllowedToEditMap],
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -127,7 +127,7 @@ class MapEditionContext implements Context
             new Username($username),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEditMap(['Arnaud'])
+            new CartographersAllowedToEditMap(['Arnaud'])
         );
 
         if (!$map->hasSameState($mapExpected)) {
@@ -264,7 +264,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEditMap([]),
+            new CartographersAllowedToEditMap([]),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -467,16 +467,16 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username edits :mapName shared with :cartographerAllowedToEditMap with the new properties
+     * @When :username edits :mapName shared with :cartographersAllowedToEditMap with the new properties
      */
-    public function pepitoEditsTo($username, $cartographerAllowedToEditMap, $mapName)
+    public function pepitoEditsTo($username, $cartographersAllowedToEditMap, $mapName)
     {
         $this->commandBus->handle(
             new EditMap(
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
-                [$cartographerAllowedToEditMap],
+                [$cartographersAllowedToEditMap],
                 $username
             )
         );
@@ -493,7 +493,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
-            new CartographerAllowedToEditMap(['Arnaud']),
+            new CartographersAllowedToEditMap(['Arnaud']),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -576,7 +576,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographerAllowedToEditMap([]),
+            new CartographersAllowedToEditMap([]),
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),

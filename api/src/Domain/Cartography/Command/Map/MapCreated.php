@@ -11,18 +11,18 @@ final class MapCreated implements Event
     private MapId $mapId;
     private MapName $name;
     private Description $description;
-    private CartographerAllowedToEditMap $cartographerAllowedToEditMap;
+    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
 
     public function __construct(
         MapId $mapId,
         MapName $name,
         Description $description,
-        CartographerAllowedToEditMap $cartographerAllowedToEditMap
+        CartographersAllowedToEditMap $cartographersAllowedToEditMap
     ) {
         $this->mapId = $mapId;
         $this->name = $name;
         $this->description = $description;
-        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
 
     public function mapId(): MapId
