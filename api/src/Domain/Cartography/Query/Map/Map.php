@@ -12,30 +12,35 @@ final class Map implements ReadModel
     private string $mapId;
     private string $name;
     private string $description;
+    /** @var string[] */
+    private array $cartographerAllowedToEditMap;
     /** @var Marker[] */
     private array $markers;
 
     /**
      * @param Marker[] $markers
+     * @param string[] $cartographerAllowedToEditMap
      */
     public function __construct(
         string $mapId,
         string $name,
         string $description,
+        array $cartographerAllowedToEditMap,
         array $markers
     ) {
         $this->mapId = $mapId;
         $this->name = $name;
         $this->description = $description;
+        $this->cartographerAllowedToEditMap = $cartographerAllowedToEditMap;
         $this->markers = $markers;
     }
 
     /**
-     * @param array{mapId: string, name: string, description: string, markers: string} $state
+     * @param array{mapId: string, name: string, description: string, cartographerAllowedToEditMap: string[], markers: string} $state
      */
     public static function fromState($state): self
     {
-        return (new State($state, ['mapId', 'name', 'description', 'markers']))
+        return (new State($state, ['mapId', 'name', 'description', 'markers', 'cartographerAllowedToEditMap']))
             ->toObject(function (array $state) {
                 try {
                     $markers = \Safe\json_decode($state['markers'], true);
@@ -47,6 +52,7 @@ final class Map implements ReadModel
                     $state['mapId'],
                     $state['name'],
                     $state['description'],
+                    $state['cartographerAllowedToEditMap'],
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -57,7 +63,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @return array{mapId: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}>}
+     * @return array{mapId: string, name: string, cartographerAllowedToEditMap: string[], markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}>}
      */
     public function normalize(): array
     {
@@ -65,6 +71,7 @@ final class Map implements ReadModel
             'mapId' => $this->mapId,
             'name' => $this->name,
             'description' => $this->description,
+            'cartographerAllowedToEditMap' => $this->cartographerAllowedToEditMap,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers
