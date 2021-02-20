@@ -185,7 +185,6 @@ describe('Map model', () => {
         expect(map.description()).toEqual('map description');
         expect(map.cartographersAllowedToEditMap()).toEqual([{
             username: 'billy',
-            email: '',
         }]);
         expect(map.markers()).toEqual([
             new Marker({
@@ -249,7 +248,7 @@ describe('Map model', () => {
             markers: []
         });
 
-        expect(map.editCartographersAllowedToEditMap([{username: 'laure', email: 'laure@mail.com'}])).toEqual(new Map({
+        expect(map.editCartographersAllowedToEditMap([{username: 'laure'}])).toEqual(new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',

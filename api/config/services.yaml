@@ -67,9 +67,6 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
-    MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile:
-        tags: [ 'controller.service_arguments' ]
-
     # Map
     MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'
     MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'

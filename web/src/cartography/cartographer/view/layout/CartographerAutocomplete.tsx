@@ -3,7 +3,7 @@ import {useIntl} from "react-intl";
 import {TextField} from "@material-ui/core";
 import Autocomplete from "@material-ui/lab/Autocomplete";
 import {Cartographer} from "../../domain";
-import {searchCartographers} from "../../use-case";
+import {askForAllCartographers} from "../../use-case";
 
 const CartographerAutocomplete: React.FC<{
     value?: Cartographer[],
@@ -21,7 +21,7 @@ const CartographerAutocomplete: React.FC<{
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const cartographers = await searchCartographers();
+            const cartographers = await askForAllCartographers();
             setCartographers(cartographers);
         })();
     }, []);

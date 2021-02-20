@@ -6,5 +6,4 @@ export type Profile = {
 
 export type Cartographer = {
     username: string;
-    email: string;
 }

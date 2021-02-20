@@ -178,7 +178,6 @@ export class Map {
             (cartographer: string): Cartographer => {
                 return {
                     username: cartographer,
-                    email: '',
                 }
             }
         );
