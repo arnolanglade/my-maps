@@ -20,23 +20,24 @@ Feature: Map edition
     When Someone tries to create a map "Bons plan sur Nantes"
     Then the error "You need to be registered to create a map" is raised
 
-#Rule: Cartographer only sees his maps
+#Rule: Cartographer can see his maps and those ones shared with him
 
-  Scenario: Cartographer map list
-    Given the following cartographers "Pepito, Arnaud"
-    And Arnaud has created a map "Bons plans Bordeaux"
+  Scenario: The cartographer's map list contains the maps he owns and the maps he is allowed to edit
+    Given the following cartographers "Pepito, Arnaud, Billy"
     And Pepito has created a map "Bons plans Nantes"
+    And Arnaud has created a map "Bons plans Bordeaux" shared with "Pepito"
+    And Billy has created a map "Bons plans Pau"
     When Pepito gets his maps
-    Then Pepito only gets the map "Bons plans Nantes"
-    And Pepito cannot see the map "Bons plans Bordeaux"
+    Then Pepito only gets the map "Bons plans Nantes, Bons plans Bordeaux"
+    But Pepito cannot see the map "Bons plans Pau"
 
-  Scenario: Cartographer opens his maps
+  Scenario: Cartographer can opens his maps he owns
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"
     Then Pepito gets the map "Bons plans Nantes"
 
-  Scenario: Cartographer cannot open someone else's map
+  Scenario: Cartographer cannot open someone else's map if he is not allowed to edit it
     Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Nantes"
     When Arnaud opens the map "Bons plans Nantes"
@@ -155,6 +156,7 @@ Feature: Map edition
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
 #Rule: Cartographer can ask for all categories (to add them on a marker)
+
   Scenario: A cartographer get marker categories
     Given the following cartographer "Pepito"
     And the following categories "bar, restaurant, music"

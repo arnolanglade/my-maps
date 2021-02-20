@@ -36,12 +36,15 @@ use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
 
 class MapEditionContext implements Context
 {
+    use AssertReadModelSet;
+
     private CommandBus $commandBus;
     private QueryBus $queryBus;
     private MessageValidationContext $validator;
@@ -93,7 +96,7 @@ class MapEditionContext implements Context
             new CreateMap(
                 $mapName,
                 'Map description',
-                [$cartographersAllowedToEditMap],
+                $cartographersAllowedToEditMap,
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -137,9 +140,10 @@ class MapEditionContext implements Context
 
     /**
      * @Given :username has created a map :mapName
+     * @Given :username has created a map :mapName shared with :cartographersAllowedToEditMap
      * @Given :username has created a map :mapName with a marker :placeName
      */
-    public function arnaudHasCreatedAMap($username, $mapName, $placeName = null)
+    public function arnaudHasCreatedAMap($username, $mapName, $placeName = null, $cartographersAllowedToEditMap = [])
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -147,7 +151,7 @@ class MapEditionContext implements Context
             new CreateMap(
                 $mapName,
                 'Map description',
-                [],
+                $cartographersAllowedToEditMap,
                 $username,
                 $this->createdMapIds[$mapName]
             )
@@ -183,29 +187,27 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then Pepito only gets the map :mapName
+     * @Then Pepito only gets the map :mapNames
      */
-    public function pepitoOnlyGetsTheMap($mapName)
+    public function pepitoOnlyGetsTheMap($mapNames)
     {
-        foreach ($this->normalizedMaps as $map) {
-            if ($map['name'] === $mapName) {
-                return;
-            }
-        }
-
-        throw new \Exception("The map $mapName does not belong to result");
+        $this->assertReadModelSetContainsElement(
+            'name',
+            $this->normalizedMaps,
+            $mapNames
+        );
     }
 
     /**
-     * @Then Pepito cannot see the map :mapName
+     * @Then Pepito cannot see the map :mapNames
      */
-    public function pepitoCannotSeeTheMap($mapName)
+    public function pepitoCannotSeeTheMap($mapNames)
     {
-        foreach ($this->normalizedMaps as $map) {
-            if ($map['name'] === $mapName) {
-                throw new \Exception("The map $mapName must not belong to result");
-            }
-        }
+        $this->assertReadModelSetDoNotContainElement(
+            'name',
+            $this->normalizedMaps,
+            $mapNames
+        );
     }
 
     /**
@@ -476,7 +478,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
-                [$cartographersAllowedToEditMap],
+                $cartographersAllowedToEditMap,
                 $username
             )
         );
@@ -718,5 +720,17 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @Transform :mapNames
+     */
+    public function castMapListToArray(string $mapNames)
+    {
+        if ('' === $mapNames) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $mapNames));
     }
 }

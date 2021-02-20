@@ -18,9 +18,12 @@ use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Tests\UseCase\AssertReadModelSet;
 
 class CartographerContext implements Context
 {
+    use AssertReadModelSet;
+
     private CommandBus $commandBus;
     private Cartographers $cartographers;
     private QueryBus $queryBus;
@@ -114,6 +117,7 @@ class CartographerContext implements Context
 
     /**
      * @Transform :cartographers
+     * @Transform :cartographersAllowedToEditMap
      */
     public function castCartographerListToArray(string $listOfCartographers)
     {
@@ -133,17 +137,14 @@ class CartographerContext implements Context
     }
 
     /**
-     * @Then Pepito gets cartographer :cartographers
+     * @Then Pepito gets the cartographers :cartographers
      */
     public function pepitoGetsCartographer($cartographers)
     {
-        $actualUsername = \array_column($this->cartographerSearchResult, 'username');
-
-        \sort($cartographers);
-        \sort($actualUsername);
-
-        if ($actualUsername !== $cartographers) {
-            throw new \Exception();
-        }
+        $this->assertReadModelSetContainsElement(
+            'username',
+            $this->cartographerSearchResult,
+            $cartographers
+        );
     }
 }

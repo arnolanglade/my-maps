@@ -21,4 +21,4 @@ Feature: Cartographer
   Scenario: Search a cartographer
     Given the following cartographers "Pepito, Arnaud, Laure"
     When Pepito ask for all cartographers
-    Then Pepito gets cartographer "Arnaud, Laure"
+    Then Pepito gets the cartographers "Arnaud, Laure"

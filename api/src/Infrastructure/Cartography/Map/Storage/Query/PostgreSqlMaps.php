@@ -91,7 +91,7 @@ class PostgreSqlMaps implements Maps
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers 
                     FROM map 
-                    WHERE cartographer = :cartographer
+                    WHERE cartographer = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
 SQL;
 
                 /* @phpstan-ignore-next-line */
