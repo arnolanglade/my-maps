@@ -7,7 +7,7 @@ namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query;
 use Doctrine\DBAL\Driver\Connection;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile\UnknownProfile;
-use MyMaps\Domain\Cartography\Query\Profile\Profiles;
+use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profiles;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 class PostgreSqlProfiles implements Profiles
