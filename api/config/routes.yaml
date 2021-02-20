@@ -83,9 +83,16 @@ delete_marker_from_map:
 
 ### Cartographer
 open_profile:
-    path: /cartographers
+    path: /cartographers/profile
     defaults:
         _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile
+        _format: json
+    methods: GET
+
+ask_for_all_cartographers:
+    path: /cartographers
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\AskForAllCartographers
         _format: json
     methods: GET
 
