@@ -37,6 +37,12 @@ Feature: Map edition
     When Pepito opens the map "Bons plans Nantes"
     Then Pepito gets the map "Bons plans Nantes"
 
+  Scenario: Cartographer can opens his maps he is allowed to edit
+    Given the following cartographers "Pepito, Arnaud"
+    And Pepito has created a map "Bons plans Nantes" shared with "Arnaud"
+    When Arnaud opens the map "Bons plans Nantes"
+    Then Pepito gets the map "Bons plans Nantes"
+
   Scenario: Cartographer cannot open someone else's map if he is not allowed to edit it
     Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Nantes"
