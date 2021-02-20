@@ -54,12 +54,12 @@ services:
 
     # Cartographer
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
-    MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
+    MyMaps\Domain\Cartography\Query\Cartographer\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
-    MyMaps\Domain\Cartography\Query\Cartographer\Profile\UseCase\OpenProfileHandler:
+    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfileHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 

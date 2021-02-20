@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\UseCase\OpenProfile as Query;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile as Query;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;

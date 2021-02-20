@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\UnknownProfile;
+use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
 use PhpSpec\ObjectBehavior;
 
 class UnknownProfileSpec extends ObjectBehavior

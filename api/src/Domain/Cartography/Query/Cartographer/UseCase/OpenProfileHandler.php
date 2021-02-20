@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Cartographer\Profile\UseCase;
+namespace MyMaps\Domain\Cartography\Query\Cartographer\UseCase;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profiles;
+use MyMaps\Domain\Cartography\Query\Cartographer\Profiles;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class OpenProfileHandler

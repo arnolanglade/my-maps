@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+namespace MyMaps\Domain\Cartography\Query\Cartographer;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\UnknownProfile;
+use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 interface Profiles
