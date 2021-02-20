@@ -19,7 +19,7 @@ use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-class RegisterCartographerContext implements Context
+class CartographerContext implements Context
 {
     private CommandBus $commandBus;
     private Cartographers $cartographers;
