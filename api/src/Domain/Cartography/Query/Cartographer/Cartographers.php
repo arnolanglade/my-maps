@@ -17,5 +17,5 @@ interface Cartographers
     /**
      * @throws \LogicException
      */
-    public function all(): ReadModel;
+    public function all(string $cartographer): ReadModel;
 }

@@ -18,6 +18,6 @@ final class AskForAllCartographersHandler
 
     public function __invoke(AskForAllCartographers $query): ReadModel
     {
-        return $this->profiles->all();
+        return $this->profiles->all($query->cartographer());
     }
 }

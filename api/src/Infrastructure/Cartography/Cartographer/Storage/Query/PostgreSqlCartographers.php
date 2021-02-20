@@ -41,12 +41,15 @@ class PostgreSqlCartographers implements Cartographers
         return Profile::fromState($profile);
     }
 
-    public function all(): SetOfReadModel
+    public function all(string $cartographer): SetOfReadModel
     {
-        $executeQuery = function (): \Generator {
+        $executeQuery = function (string $cartographer): \Generator {
             try {
                 /** @var Result $statement */
-                $statement = $this->connection->executeQuery('SELECT username FROM cartographer ORDER BY username ASC');
+                $statement = $this->connection->executeQuery(
+                    'SELECT username FROM cartographer WHERE username != :username ORDER BY username ASC',
+                    ['username' => $cartographer]
+                );
 
                 while ($category = $statement->fetchAssociative()) {
                     /* @phpstan-ignore-next-line */
@@ -57,6 +60,6 @@ class PostgreSqlCartographers implements Cartographers
             }
         };
 
-        return new SetOfReadModel($executeQuery());
+        return new SetOfReadModel($executeQuery($cartographer));
     }
 }

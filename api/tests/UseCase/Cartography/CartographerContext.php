@@ -125,11 +125,11 @@ class CartographerContext implements Context
     }
 
     /**
-     * @When Pepito ask for all cartographers
+     * @When :username ask for all cartographers
      */
-    public function pepitoSearchesForACartographerCalled()
+    public function pepitoSearchesForACartographerCalled($username)
     {
-        $this->cartographerSearchResult = $this->queryBus->handle(new AskForAllCartographers())->normalize();
+        $this->cartographerSearchResult = $this->queryBus->handle(new AskForAllCartographers($username))->normalize();
     }
 
     /**

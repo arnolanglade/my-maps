@@ -29,9 +29,7 @@ final class AskForAllCartographers implements Controller
         $response = new \stdClass();
         if (null !== $this->tokenStorage->getToken()) {
             $cartographer = $this->tokenStorage->getToken()->getUsername();
-            $response = $this->queryBus->handle(new Query(
-
-            ))->normalize();
+            $response = $this->queryBus->handle(new Query($cartographer))->normalize();
         }
 
         return new JsonResponse($response);
