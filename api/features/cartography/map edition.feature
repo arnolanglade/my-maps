@@ -65,16 +65,15 @@ Feature: Map edition
     When Pepito tries to add again the marker "Bubar" on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker have been already added to the map"
 
-#Rule: Cartographer can add markers on *his* maps
+#Rule: Add marker - Cartographer can add markers on *his* maps
 
   Scenario: A cartographer adds a marker on his map
     Given the following cartographer "Pepito"
-    And the following categories "bar, restaurant"
     And Pepito has created a map "Bons plans Nantes"
-    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes" with the category "bar"
+    When Pepito adds a marker "Bubar" on the map "Bons plans Nantes"
     Then the marker "Bubar" has been added to "Bons plans Nantes"
 
-  Scenario: The maker categories are created if they don't exist yet
+  Scenario: Unknown categories are created during marker addition
     Given the following cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito adds a marker "Bubar" on the map "Bons plans Nantes" with unknown categories "bar, pub"

@@ -212,8 +212,9 @@ class MapEditionContext implements Context
 
     /**
      * @When :username adds a marker :placeName on the map :mapName with the category :categories
+     * @When :username adds a marker :placeName on the map :mapName
      */
-    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories)
+    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories = ['bar'])
     {
         $this->commandBus->handle(
             new AddMarkerToMap(
