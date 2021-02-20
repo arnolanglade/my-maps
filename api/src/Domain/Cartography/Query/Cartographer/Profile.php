@@ -21,7 +21,7 @@ final class Profile implements ReadModel
     }
 
     /**
-     * @param array{username: string, email:string} $state
+     * @param array{username: string, email:string, isAdmin: bool} $state
      */
     public static function fromState(array $state): self
     {

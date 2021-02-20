@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Cartographer;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface Profiles
+interface Cartographers
 {
     /**
      * @throws \LogicException
      * @throws UnknownProfile
      */
-    public function get(string $username): ReadModel;
+    public function openProfile(string $username): ReadModel;
+
+    /**
+     * @throws \LogicException
+     */
+    public function all(): ReadModel;
 }

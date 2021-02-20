@@ -54,7 +54,7 @@ services:
 
     # Cartographer
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
-    MyMaps\Domain\Cartography\Query\Cartographer\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
+    MyMaps\Domain\Cartography\Query\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlCartographers'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]

@@ -1,6 +1,6 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+namespace Specification\MyMaps\Domain\Cartography\Query\Cartographer;
 
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;

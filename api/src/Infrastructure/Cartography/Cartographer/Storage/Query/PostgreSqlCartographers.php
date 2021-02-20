@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query;
 
 use Doctrine\DBAL\Driver\Connection;
+use Doctrine\DBAL\Driver\Result;
+use MyMaps\Domain\Cartography\Query\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
-use MyMaps\Domain\Cartography\Query\Cartographer\Profiles;
+use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-class PostgreSqlProfiles implements Profiles
+class PostgreSqlCartographers implements Cartographers
 {
     private Connection $connection;
 
@@ -19,7 +22,7 @@ class PostgreSqlProfiles implements Profiles
         $this->connection = $connection;
     }
 
-    public function get(string $username): ReadModel
+    public function openProfile(string $username): ReadModel
     {
         try {
             /* @phpstan-ignore-next-line */
@@ -36,5 +39,24 @@ class PostgreSqlProfiles implements Profiles
         }
 
         return Profile::fromState($profile);
+    }
+
+    public function all(): SetOfReadModel
+    {
+        $executeQuery = function (): \Generator {
+            try {
+                /** @var Result $statement */
+                $statement = $this->connection->executeQuery('SELECT username FROM cartographer ORDER BY username ASC');
+
+                while ($category = $statement->fetchAssociative()) {
+                    /* @phpstan-ignore-next-line */
+                    yield Cartographer::fromState($category);
+                }
+            } catch (\Exception $e) {
+                throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+            }
+        };
+
+        return new SetOfReadModel($executeQuery());
     }
 }

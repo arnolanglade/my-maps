@@ -24,6 +24,17 @@ class CartographerSpec extends ObjectBehavior
         $this->shouldImplement(ReadModel::class);
     }
 
+    function it creates a profile from state()
+    {
+        $map = $this::fromState([
+            'username' => 'Pepito',
+        ]);
+
+        $map->hasSameState(
+            new Cartographer('Pepito')
+        );
+    }
+
     function it turns a profile into an normalized array()
     {
         $this->normalize()->shouldReturn([
