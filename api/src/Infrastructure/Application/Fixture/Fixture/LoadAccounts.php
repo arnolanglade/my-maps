@@ -36,5 +36,14 @@ final class LoadAccounts implements Fixture
             'Password1',
             false
         ));
+
+        $this->commandBus->handle(new CreateAnAccount(
+            'a8f2664a-4f87-4494-a032-72553d3737b1',
+            'billy',
+            'billy@gmail.com',
+            'Password1',
+            'Password1',
+            false
+        ));
     }
 }

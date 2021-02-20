@@ -62,7 +62,7 @@ final class LoadMaps implements Fixture
         $this->commandBus->handle(new CreateMap(
             'Bordeaux',
             'Ma vie sur Bordeaux',
-            [],
+            ['billy'],
             'arn0',
             $bordeauxMapId,
         ));
