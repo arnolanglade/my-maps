@@ -11,8 +11,9 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
-use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile;
+use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographers;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
@@ -24,6 +25,7 @@ class RegisterCartographerContext implements Context
     private Cartographers $cartographers;
     private QueryBus $queryBus;
     private ReadModel $profile;
+    private array $cartographerSearchResult;
 
     public function __construct(
         CommandBus $commandBus,
@@ -120,5 +122,28 @@ class RegisterCartographerContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfCartographers));
+    }
+
+    /**
+     * @When Pepito ask for all cartographers
+     */
+    public function pepitoSearchesForACartographerCalled()
+    {
+        $this->cartographerSearchResult = $this->queryBus->handle(new AskForAllCartographers())->normalize();
+    }
+
+    /**
+     * @Then Pepito gets cartographer :cartographers
+     */
+    public function pepitoGetsCartographer($cartographers)
+    {
+        $actualUsername = \array_column($this->cartographerSearchResult, 'username');
+
+        \sort($cartographers);
+        \sort($actualUsername);
+
+        if ($actualUsername !== $cartographers) {
+            throw new \Exception();
+        }
     }
 }

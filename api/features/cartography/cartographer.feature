@@ -1,4 +1,4 @@
-Feature: Register a cartographer
+Feature: Cartographer
   In order to work on map
   As cartographer
   I need to be registered as a cartographer
@@ -15,3 +15,10 @@ Feature: Register a cartographer
     Given the following cartographers "Pepito"
     When Pepito opens his profile
     Then Pepito gets his profile information
+
+#Rule: Search ask for all cartographers
+
+  Scenario: Search a cartographer
+    Given the following cartographers "Pepito, Arnaud"
+    When Pepito ask for all cartographers
+    Then Pepito gets cartographer "Pepito, Arnaud"

@@ -63,6 +63,10 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
+    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographersHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
+
     MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile:
         tags: [ 'controller.service_arguments' ]
 
