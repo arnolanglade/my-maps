@@ -7,9 +7,9 @@ namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query;
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Query\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
-use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 

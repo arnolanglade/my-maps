@@ -19,7 +19,7 @@ final class CartographersAllowedToEditMap
         $this->cartographers = $cartographers;
     }
 
-    public function contains(Username $username)
+    public function contains(Username $username): bool
     {
         return \in_array((string) $username, $this->cartographers);
     }
