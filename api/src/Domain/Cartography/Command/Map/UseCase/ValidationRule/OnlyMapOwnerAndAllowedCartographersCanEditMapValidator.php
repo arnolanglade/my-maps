@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-final class OnlyMapOwnerCanEditMapValidator extends ConstraintValidator
+final class OnlyMapOwnerAndAllowedCartographersCanEditMapValidator extends ConstraintValidator
 {
     private Maps $maps;
 
@@ -29,15 +29,15 @@ final class OnlyMapOwnerCanEditMapValidator extends ConstraintValidator
      */
     public function validate($command, Constraint $constraint): void
     {
-        if (!$constraint instanceof OnlyMapOwnerCanEditMap) {
-            throw new UnexpectedTypeException($constraint, OnlyMapOwnerCanEditMap::class);
+        if (!$constraint instanceof OnlyMapOwnerAndAllowedCartographersCanEditMap) {
+            throw new UnexpectedTypeException($constraint, OnlyMapOwnerAndAllowedCartographersCanEditMap::class);
         }
 
         try {
             $map = $this->maps->get(new MapId($command->mapId()));
 
             if (!$map->isOwnedBy(new Username($command->cartographer()))) {
-                $this->context->buildViolation('map.onlyMapOwnerCanEditMap', ['%mapName%' => (string) $map])
+                $this->context->buildViolation('map.OnlyMapOwnerAndAllowedCartographersCanEditMap', ['%mapName%' => (string) $map])
                     ->addViolation();
             }
         } catch (UnknownMap $exception) {
