@@ -15,6 +15,7 @@ class MapSpec extends ObjectBehavior
             'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'Bons plans sur Nantes',
             'Ma vie sur Nantes',
+            ['Pepito', 'Arnaud'],
             [
                 new Marker(
                     '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -50,6 +51,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
+            'cartographersAllowedToEditMap' => '["Pepito", "Arnaud"]',
             'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categoryOrder": ["bar"], "description": "Super pub", "link": "http://url.com", "categories": [{"code":"bar", "icon":"bar"}]}]',
         ]);
 
@@ -58,6 +60,7 @@ class MapSpec extends ObjectBehavior
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Bons plans sur Nantes',
                 'Ma vie sur Nantes',
+                ['Pepito', 'Arnaud'],
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -91,6 +94,7 @@ class MapSpec extends ObjectBehavior
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Bons plans sur Nantes',
                 'Ma vie sur Nantes',
+                ['Pepito', 'Arnaud'],
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -115,6 +119,7 @@ class MapSpec extends ObjectBehavior
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 'Nantes',
                 'Nantes',
+                ['Pepito'],
                 []
             )
         )->shouldReturn(false);
@@ -126,6 +131,7 @@ class MapSpec extends ObjectBehavior
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
+            'cartographersAllowedToEditMap' => ['Pepito', 'Arnaud'],
             'markers' => [
                 [
                     'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',

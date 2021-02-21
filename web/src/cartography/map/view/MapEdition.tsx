@@ -5,7 +5,6 @@ import {toast} from "react-toastify";
 import {
     MapListDrawer,
     CreateMapDialog,
-    EditMapDialog,
     InteractiveMap,
     MarkerDrawer
 } from "./layout";
@@ -31,10 +30,10 @@ const MapEdition: React.FC = () => {
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
+    const [mapToCreate, setMapToCreate] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
     const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [isCreateMapDialogOpen, setCreateMapDialogState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
@@ -69,42 +68,24 @@ const MapEdition: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedMap, refreshMapViewportFrom]);
 
-    const createMap = async (name: string, description: string): Promise<{ [key: string]: string } | undefined> => {
-        try {
-            const map = await createNewMap(name, description);
-            setMapViewportInitialized(false);
-            setCreateMapDialogState(false);
-            toggleRefreshMapList(!refreshMapList);
-            history.push(`/maps/${map.mapId()}`)
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
-        } catch (e) {
-            const response = e.response;
-            if (400 === response.status) {
-                return response.data.errors;
-            } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
-            }
-        }
+    const createMap = async (map: Map): Promise<void> => {
+        const createdMap = await createNewMap(map);
+        setMapViewportInitialized(false);
+        setMapToCreate(undefined);
+        toggleRefreshMapList(!refreshMapList);
+        toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
+        history.push(`/maps/${createdMap.mapId()}`)
     }
 
-    const editSelectedMap = async (name: string, description: string): Promise<{ [key: string]: string } | undefined> => {
+    const editSelectedMap = async (map: Map): Promise<void> => {
         if (!mapToEdit) return;
-        try {
-            await editMap(mapToEdit.mapId(), name, description);
-            if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-                setSelectedMap(selectedMap.edit(name, description));
-            }
-            setMapToEdit(undefined);
-            toggleRefreshMapList(!refreshMapList);
-            toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
-        } catch (e) {
-            const response = e.response;
-            if (400 === response.status) {
-                return response.data.errors;
-            } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
-            }
+        await editMap(map);
+        if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
+            setSelectedMap(selectedMap.edit(map.name(), map.description()));
         }
+        setMapToEdit(undefined);
+        toggleRefreshMapList(!refreshMapList);
+        toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
     const addMarkerOnSelectedMap = async (marker: Marker) => {
@@ -191,7 +172,7 @@ const MapEdition: React.FC = () => {
                 <MapListDrawer
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
-                    openCreateMapDialog={() => setCreateMapDialogState(true)}
+                    openCreateMapDialog={() => setMapToCreate(Map.create())}
                     openEditMapDialog={(map: Map) => setMapToEdit(map)}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
@@ -221,16 +202,17 @@ const MapEdition: React.FC = () => {
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
                 />
             </PageLayout>
+
             <CreateMapDialog
-                isCreateMapDialogOpen={isCreateMapDialogOpen}
-                onCreationFormSubmit={createMap}
-                onClose={() => setCreateMapDialogState(false)}
+                map={mapToCreate}
+                onFormSubmition={createMap}
+                onClose={() => setMapToCreate(undefined)}
             />
 
-            <EditMapDialog
+            <CreateMapDialog
                 map={mapToEdit}
-                onRenamingFormSubmit={editSelectedMap}
-                closeDialog={() => setMapToEdit(undefined)}
+                onFormSubmition={editSelectedMap}
+                onClose={() => setMapToEdit(undefined)}
             />
         </>
     );

@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 use Symfony\Component\Validator\Constraint;
 
 /** @Annotation */
-final class OnlyMapOwnerCanEditMap extends Constraint
+final class OnlyMapOwnerAndAllowedCartographersCanEditMap extends Constraint
 {
     public string $message;
 

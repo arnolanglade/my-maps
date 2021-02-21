@@ -9,7 +9,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @Assert\GroupSequence({"EditMap", "Business"})
- * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMap(groups={"Business"})
+ * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups={"Business"})
  */
 final class EditMap implements Command
 {
@@ -18,16 +18,23 @@ final class EditMap implements Command
     /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
     private string $name;
     private string $description;
+    /** @var string[] */
+    private array $cartographersAllowedToEditMap;
 
+    /**
+     * @param string[] $cartographersAllowedToEditMap
+     */
     public function __construct(
         string $mapId,
         string $name,
         string $description,
+        array $cartographersAllowedToEditMap,
         string $cartographer = ''
     ) {
         $this->mapId = $mapId;
         $this->name = $name;
         $this->description = $description;
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
         $this->cartographer = $cartographer;
     }
 
@@ -49,5 +56,13 @@ final class EditMap implements Command
     public function description(): string
     {
         return $this->description;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function cartographersAllowedToEditMap(): array
+    {
+        return $this->cartographersAllowedToEditMap;
     }
 }

@@ -9,6 +9,7 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
             }
         );
 
@@ -19,6 +20,7 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
                 markers: [],
             })
         );
@@ -30,11 +32,13 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
             },
             {
                 mapId: 'other mapId',
                 name: 'other name',
                 description: 'other description',
+                cartographersAllowedToEditMap: ['Pepito'],
             },
         ]);
 
@@ -45,12 +49,14 @@ describe('Map use cases', () => {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
                 markers: []
             }),
             new Map({
                 mapId: 'other mapId',
                 name: 'other name',
                 description: 'other description',
+                cartographersAllowedToEditMap: ['Pepito'],
                 markers: []
             }),
         ]);

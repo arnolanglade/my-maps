@@ -15,6 +15,7 @@
   "administration": "Administration",
   "address": "Adresse",
   "icon": "Icône",
+  "validate": "Valider",
   "identity.createAccount": "Créé votre compte",
   "identity.buttonCreateAccount": "Créé votre compte",
   "identity.buttonLogin": "Connexion",
@@ -49,5 +50,7 @@
   "cartography.createMap": "Créer une nouvelle carte",
   "cartography.categoryManagement": "Gestion des Categories",
   "cartography.mapEdition": "Editez vos cartes",
-  "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée."
+  "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
+  "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
+  "cartography.addCartographer": "Ajouter un cartographe"
 }

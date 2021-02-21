@@ -54,17 +54,18 @@ services:
 
     # Cartographer
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
-    MyMaps\Domain\Cartography\Query\Profile\Profiles: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlProfiles'
+    MyMaps\Domain\Cartography\Query\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlCartographers'
 
     MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
-    MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfileHandler:
+    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfileHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
-    MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile:
-        tags: [ 'controller.service_arguments' ]
+    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographersHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
 
     # Map
     MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'
@@ -92,7 +93,7 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerCanEditMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMapValidator: ~

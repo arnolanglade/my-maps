@@ -1,5 +1,7 @@
-import React, {ChangeEvent, useState} from "react";
+import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
+import {Map} from "../../domain";
+import {Cartographer} from "../../../cartographer";
 import {
     Button,
     Dialog,
@@ -8,37 +10,48 @@ import {
     DialogTitle,
     TextField,
 } from "@material-ui/core";
+import CartographerAutocomplete from "../../../cartographer/view/layout/CartographerAutocomplete";
+import {toast} from "react-toastify";
 
 const CreateMapDialog: React.FC<{
-    isCreateMapDialogOpen: boolean,
+    map?: Map,
     onClose: () => void,
-    onCreationFormSubmit: (name: string, description: string) => Promise<{ [key:string]:string }|undefined>,
-}> = ({isCreateMapDialogOpen, onClose, onCreationFormSubmit}) => {
+    onFormSubmition: (map: Map) => Promise<void>,
+}> = ({map, onClose, onFormSubmition}) => {
     const {formatMessage} = useIntl();
-    const [name, setName] = useState<string>('');
-    const [description, setDescription] = useState<string>('');
+    const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
 
+    useEffect(() => {
+        setWorkingMap(map);
+    }, [map]);
+
     const submitForm = async () => {
-        const formErrors = await onCreationFormSubmit(name, description);
-        if (formErrors) {
-            setFormErrors(formErrors);
-        } else {
-            setName('');
-            setDescription('');
+        try {
+            if (workingMap) {
+                await onFormSubmition(workingMap);
+            }
+            setWorkingMap(undefined)
+            setFormErrors({});
+        } catch (e) {
+            const response = e.response;
+            if (400 === response.status) {
+                setFormErrors(response.data.errors);
+            } else {
+                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            }
         }
     };
 
     const closeDialog = () => {
         onClose();
+        setWorkingMap(undefined)
         setFormErrors({});
-        setName('');
-        setDescription('');
     }
 
     return (
         <Dialog
-            open={isCreateMapDialogOpen}
+            open={Boolean(workingMap)}
             fullWidth={true}
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
@@ -53,8 +66,8 @@ const CreateMapDialog: React.FC<{
                     id="name"
                     label={formatMessage({id: 'name'})}
                     fullWidth
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
-                    value={name}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editName(e.target.value))}
+                    value={workingMap?.name()||''}
                 />
                 <TextField
                     error={Boolean(formErrors?.description)}
@@ -65,8 +78,16 @@ const CreateMapDialog: React.FC<{
                     id="description"
                     label={formatMessage({id: 'description'})}
                     fullWidth
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setDescription(e.target.value)}
-                    value={description}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editDescription(e.target.value))}
+                    value={workingMap?.description()||''}
+                />
+                <CartographerAutocomplete
+                    value={workingMap?.cartographersAllowedToEditMap()||[]}
+                    label="cartography.cartographersAllowedToEditMap"
+                    placeholder="cartography.addCartographer"
+                    onChange={(cartographers: Cartographer[]) => {
+                        setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
+                    }}
                 />
             </DialogContent>
             <DialogActions>
@@ -74,7 +95,7 @@ const CreateMapDialog: React.FC<{
                     {formatMessage({id: 'cancel'})}
                 </Button>
                 <Button onClick={submitForm} color="primary">
-                    {formatMessage({id: 'create'})}
+                    {formatMessage({id: 'validate'})}
                 </Button>
             </DialogActions>
         </Dialog>

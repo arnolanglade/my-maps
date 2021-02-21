@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+namespace Specification\MyMaps\Domain\Cartography\Query\Cartographer;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\UnknownProfile;
+use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
 use PhpSpec\ObjectBehavior;
 
 class UnknownProfileSpec extends ObjectBehavior

@@ -22,9 +22,10 @@ final class Map
     use EventRecorderCapabilities;
 
     private MapId $mapId;
-    private Username $cartographer;
+    private Username $owner;
     private MapName $name;
     private Description $description;
+    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
     /** @var Marker[] */
     private array $markers;
 
@@ -33,31 +34,43 @@ final class Map
      */
     public function __construct(
         MapId $mapId,
-        Username $cartographer,
+        Username $owner,
         MapName $name,
         Description $description,
+        CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         Marker ...$markers
     ) {
         $this->mapId = $mapId;
-        $this->cartographer = $cartographer;
-        $this->description = $description;
+        $this->owner = $owner;
         $this->name = $name;
+        $this->description = $description;
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
         $this->markers = $markers;
 
-        $this->recordEvent(new MapCreated($mapId, $name, $description));
+        $this->recordEvent(new MapCreated(
+            $mapId,
+            $name,
+            $description,
+            $cartographersAllowedToEditMap
+        ));
     }
 
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
     public static function create(
         string $mapId,
         string $cartographer,
         string $name,
-        string $description
+        string $description,
+        array $cartographerAllowedToEditMap
     ): self {
         return new self(
             new MapId($mapId),
             new Username($cartographer),
             new MapName($name),
-            new Description($description)
+            new Description($description),
+            new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
         );
     }
 
@@ -66,13 +79,14 @@ final class Map
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer',  'description', 'name']))
+        return (new State($state, ['mapId', 'cartographer',  'description', 'name', 'cartographersAllowedToEditMap']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
+                    new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'])),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -91,17 +105,34 @@ final class Map
         return $this->mapId;
     }
 
-    public function isOwnedBy(Username $cartographer): bool
+    public function isEditabledBy(Username $cartographer): bool
     {
-        return $this->cartographer->equals($cartographer);
+        if ($this->owner->equals($cartographer)) {
+            return true;
+        }
+
+        if ($this->cartographersAllowedToEditMap->contains($cartographer)) {
+            return true;
+        }
+
+        return false;
     }
 
-    public function edit(string $newName, string $description): void
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
+    public function edit(string $newName, string $description, array $cartographerAllowedToEditMap): void
     {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
+        $this->cartographersAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap);
 
-        $this->recordEvent(new MapEdited($this->mapId, $this->name, $this->description));
+        $this->recordEvent(new MapEdited(
+            $this->mapId,
+            $this->name,
+            $this->description,
+            $this->cartographersAllowedToEditMap
+        ));
     }
 
     /**
@@ -226,9 +257,10 @@ final class Map
     {
         return [
             'mapId' => (string) $this->mapId,
-            'cartographer' => (string) $this->cartographer,
+            'cartographer' => (string) $this->owner,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
+            'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
@@ -240,15 +272,17 @@ final class Map
     {
         return md5(serialize([
                 'mapId' => (string) $this->mapId,
-                'cartographer' => (string) $this->cartographer,
+                'cartographer' => (string) $this->owner,
                 'name' => (string) $this->name,
                 'description' => (string) $this->description,
+                'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
-                'cartographer' => (string) $map->cartographer,
+                'cartographer' => (string) $map->owner,
                 'name' => (string) $map->name,
                 'description' => (string) $map->description,
+                'cartographersAllowedToEditMap' => (string) $map->cartographersAllowedToEditMap,
                 'markers' => serialize($map->markers),
             ]));
     }

@@ -36,6 +36,7 @@ class CategoryManagementContext implements Context
 
     /**
      * @Given the following categories :categories
+     * @Given the following category :categories
      */
     public function theFollowingCategories($categories)
     {

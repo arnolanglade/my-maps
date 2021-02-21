@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
@@ -34,6 +35,7 @@ class MapSpec extends ObjectBehavior
             new Username('Pepito'),
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
+            new CartographersAllowedToEditMap(['Arnaud']),
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -58,7 +60,8 @@ class MapSpec extends ObjectBehavior
             'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'Pepito',
             'Bons plans sur Nantes',
-            'Ma vie sur Nantes'
+            'Ma vie sur Nantes',
+            ['Arnaud']
         );
 
         $map->hasSameState(
@@ -66,7 +69,8 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes')
+                new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud'])
             )
         )->shouldReturn(true);
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
@@ -79,6 +83,7 @@ class MapSpec extends ObjectBehavior
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
+            'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"]}]',
         ]);
 
@@ -88,6 +93,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud', 'Laure']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -123,6 +129,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -168,6 +175,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -207,7 +215,8 @@ class MapSpec extends ObjectBehavior
                 new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes')
+                new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud'])
             )
         )->shouldReturn(true);
 
@@ -216,7 +225,7 @@ class MapSpec extends ObjectBehavior
 
     function it edits the map()
     {
-        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux')->shouldReturn(null);
+        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux', ['Laure', 'Arnaud'])->shouldReturn(null);
 
         $this->hasSameState(
             new Map(
@@ -224,6 +233,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Bordeaux'),
                 new Description('Ma vie sur Bordeaux'),
+                new CartographersAllowedToEditMap(['Laure', 'Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -252,10 +262,11 @@ class MapSpec extends ObjectBehavior
         $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
     }
 
-    function it checks if a cartographer owns the map()
+    function it checks if a cartographer can edit the map()
     {
-        $this->isOwnedBy(new Username('Pepito'))->shouldReturn(true);
-        $this->isOwnedBy(new Username('Pepita'))->shouldReturn(false);
+        $this->isEditabledBy(new Username('Pepita'))->shouldReturn(false);
+        $this->isEditabledBy(new Username('Pepito'))->shouldReturn(true);
+        $this->isEditabledBy(new Username('Arnaud'))->shouldReturn(true);
     }
 
     function it checks if marker has been added to the map()
@@ -271,6 +282,7 @@ class MapSpec extends ObjectBehavior
             'cartographer' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
+            'cartographersAllowedToEditMap' => '{Arnaud}',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
@@ -296,6 +308,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -315,6 +328,7 @@ class MapSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Laure']),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),

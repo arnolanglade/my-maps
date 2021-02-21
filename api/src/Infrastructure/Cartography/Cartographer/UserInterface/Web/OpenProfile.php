@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile as Query;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile as Query;
+use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class OpenProfile
+final class OpenProfile implements Controller
 {
     private QueryBus $queryBus;
     private TokenStorageInterface $tokenStorage;

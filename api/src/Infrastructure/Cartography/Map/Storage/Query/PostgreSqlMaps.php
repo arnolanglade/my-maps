@@ -29,6 +29,8 @@ class PostgreSqlMaps implements Maps
                     cartographer, 
                     map.name, 
                     map.description, 
+                    map.description, 
+                    array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
                     COALESCE(
                         json_agg(
                             json_build_object(
@@ -61,7 +63,7 @@ class PostgreSqlMaps implements Maps
                     GROUP BY "markerId"
                 ) AS markerCategories ON marker."markerId" = markerCategories."markerId"
                 WHERE map."mapId" = :mapId
-                AND cartographer = :cartographer
+                AND (cartographer = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap"))
                 GROUP BY map."mapId"
             SQL;
             /* @phpstan-ignore-next-line */
@@ -81,9 +83,20 @@ class PostgreSqlMaps implements Maps
     {
         $executeQuery = function (string $cartographer): \Generator {
             try {
+                $sql = <<<SQL
+                    SELECT 
+                           "mapId", 
+                           name, 
+                           description, 
+                           array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
+                           null as markers 
+                    FROM map 
+                    WHERE cartographer = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
+SQL;
+
                 /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(
-                    'SELECT "mapId", name, description, null as markers FROM map WHERE cartographer = :cartographer',
+                    $sql,
                     ['cartographer' => $cartographer]
                 );
 

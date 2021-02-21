@@ -99,12 +99,25 @@ describe('map domain', () => {
 });
 
 describe('Map model', () => {
+    test('it creates a map', async () => {
+        expect(Map.create()).toEqual(
+            new Map({
+                mapId: '',
+                name: '',
+                description: '',
+                cartographersAllowedToEditMap: [],
+                markers: []
+            })
+        );
+    });
+
     test('it build a map from state', async () => {
         expect(
             Map.fromState({
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['billy'],
                 markers: [
                     {
                         markerId: 'markerId',
@@ -125,6 +138,7 @@ describe('Map model', () => {
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['billy'],
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -148,6 +162,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -168,6 +183,9 @@ describe('Map model', () => {
         expect(map.mapId()).toEqual('mapId');
         expect(map.name()).toEqual('map name');
         expect(map.description()).toEqual('map description');
+        expect(map.cartographersAllowedToEditMap()).toEqual([{
+            username: 'billy',
+        }]);
         expect(map.markers()).toEqual([
             new Marker({
                 markerId: 'markerId',
@@ -185,11 +203,66 @@ describe('Map model', () => {
         ]);
     });
 
+    test('it edits the map name', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        });
+
+        expect(map.editName('new map name')).toEqual(new Map({
+            mapId: 'mapId',
+            name: 'new map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        }));
+    });
+
+    test('it edits the map description', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        });
+
+        expect(map.editDescription('new map description')).toEqual(new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'new map description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        }));
+    });
+
+    test('it edits the map cartographers allowed to edit map', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        });
+
+        expect(map.editCartographersAllowedToEditMap([{username: 'laure'}])).toEqual(new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['laure'],
+            markers: []
+        }));
+    });
+
     test('it edits the map', async () => {
         const map = new Map({
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: []
         });
 
@@ -197,6 +270,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'new map name',
             description: 'new description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: []
         }));
     });
@@ -206,6 +280,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -243,6 +318,7 @@ describe('Map model', () => {
                 mapId: 'mapId',
                 name: 'map name',
                 description: 'description',
+                cartographersAllowedToEditMap: ['billy'],
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -280,6 +356,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -334,6 +411,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -388,6 +466,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: []
         });
 
@@ -400,6 +479,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -460,6 +540,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -485,6 +566,7 @@ describe('Map model', () => {
             mapId: 'mapId',
             name: 'map name',
             description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
             markers: []
         });
 
@@ -492,6 +574,24 @@ describe('Map model', () => {
         expect(map.refreshViewport({height: 1024, width: 1024}).longitude).toEqual(2.2137);
         expect(map.refreshViewport({height: 1024, width: 1024}).zoom).toEqual(5);
     });
+
+    test('it turns a map into data to submit', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
+            markers: []
+        });
+
+        expect(map.toDataToSubmit()).toEqual({
+            mapId: 'mapId',
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy'],
+        });
+    });
+
 });
 
 describe('Marker model', () => {

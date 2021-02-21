@@ -15,6 +15,7 @@
   "administration": "Administration",
   "address": "Address",
   "icon": "Icon",
+  "validate": "Validate",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
   "identity.buttonLogin": "Login",
@@ -49,5 +50,7 @@
   "cartography.createMap": "Create a new map",
   "cartography.categoryManagement": "Category Management",
   "cartography.mapEdition": "Edit your maps",
-  "cartography.categoryIconHaveBeenChanged": "The category icon has been changed"
+  "cartography.categoryIconHaveBeenChanged": "The category icon has been changed",
+  "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
+  "cartography.addCartographer": "Add cartographer"
 }

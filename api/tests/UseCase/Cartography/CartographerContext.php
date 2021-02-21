@@ -11,19 +11,24 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile\Profile;
-use MyMaps\Domain\Cartography\Query\Profile\UseCase\OpenProfile;
+use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographers;
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Tests\UseCase\AssertReadModelSet;
 
-class RegisterCartographerContext implements Context
+class CartographerContext implements Context
 {
+    use AssertReadModelSet;
+
     private CommandBus $commandBus;
     private Cartographers $cartographers;
     private QueryBus $queryBus;
     private ReadModel $profile;
+    private array $cartographerSearchResult;
 
     public function __construct(
         CommandBus $commandBus,
@@ -112,6 +117,7 @@ class RegisterCartographerContext implements Context
 
     /**
      * @Transform :cartographers
+     * @Transform :cartographersAllowedToEditMap
      */
     public function castCartographerListToArray(string $listOfCartographers)
     {
@@ -120,5 +126,25 @@ class RegisterCartographerContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfCartographers));
+    }
+
+    /**
+     * @When :username ask for all cartographers
+     */
+    public function pepitoSearchesForACartographerCalled($username)
+    {
+        $this->cartographerSearchResult = $this->queryBus->handle(new AskForAllCartographers($username))->normalize();
+    }
+
+    /**
+     * @Then Pepito gets the cartographers :cartographers
+     */
+    public function pepitoGetsCartographer($cartographers)
+    {
+        $this->assertReadModelSetContainsElement(
+            'username',
+            $this->cartographerSearchResult,
+            $cartographers
+        );
     }
 }

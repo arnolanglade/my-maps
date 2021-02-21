@@ -10,6 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
 use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
@@ -35,12 +36,15 @@ use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
 
 class MapEditionContext implements Context
 {
+    use AssertReadModelSet;
+
     private CommandBus $commandBus;
     private QueryBus $queryBus;
     private MessageValidationContext $validator;
@@ -51,6 +55,7 @@ class MapEditionContext implements Context
     private array $addedMarkerIds;
     private $normalizedMap;
     private array $normalizedMarkerCategories;
+    private array $cartographersAllowedToEditMap = [];
 
     public function __construct(
         CommandBus $commandBus,
@@ -67,26 +72,31 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username wants to create a map with an empty name
+     * @When :username tries to create a map with an empty name
      */
     public function pepitoWantsToCreateAMapWithAnEmptyName($username)
     {
-        $this->validator->validateMessage(new CreateMap(
-            '',
-            'Map description',
-            $username,
-            'e9a01a8a-9d40-476e-a946-06b159cd484a'));
+        $this->validator->validateMessage(
+            new CreateMap(
+                '',
+                'Map description',
+                [],
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
     }
 
     /**
-     * @When :username wants to create a map :mapName
+     * @When :username creates a map :mapName shared with :cartographersAllowedToEditMap
      */
-    public function pepitoWantsToCreateAMap($username, $mapName)
+    public function pepitoWantsToCreateAMap($username, $mapName, $cartographersAllowedToEditMap)
     {
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
                 'Map description',
+                $cartographersAllowedToEditMap,
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -102,6 +112,7 @@ class MapEditionContext implements Context
             new CreateMap(
                 $mapName,
                 'Map description',
+                ['billy'],
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -118,7 +129,8 @@ class MapEditionContext implements Context
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username($username),
             new MapName($mapName),
-            new Description('Map description')
+            new Description('Map description'),
+            new CartographersAllowedToEditMap(['Arnaud'])
         );
 
         if (!$map->hasSameState($mapExpected)) {
@@ -128,16 +140,20 @@ class MapEditionContext implements Context
 
     /**
      * @Given :username has created a map :mapName
+     * @Given :username has created a map :mapName shared with :cartographersAllowedToEditMap
+     * @Given :username has created a map :mapName shared with :cartographersAllowedToEditMap with a marker :placeName
      * @Given :username has created a map :mapName with a marker :placeName
      */
-    public function arnaudHasCreatedAMap($username, $mapName, $placeName = null)
+    public function arnaudHasCreatedAMap($username, $mapName, $placeName = null, $cartographersAllowedToEditMap = [])
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
 
         $this->commandBus->handle(
             new CreateMap(
                 $mapName,
                 'Map description',
+                $cartographersAllowedToEditMap,
                 $username,
                 $this->createdMapIds[$mapName]
             )
@@ -173,35 +189,34 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then Pepito only gets the map :mapName
+     * @Then Pepito only gets the map :mapNames
      */
-    public function pepitoOnlyGetsTheMap($mapName)
+    public function pepitoOnlyGetsTheMap($mapNames)
     {
-        foreach ($this->normalizedMaps as $map) {
-            if ($map['name'] === $mapName) {
-                return;
-            }
-        }
-
-        throw new \Exception("The map $mapName does not belong to result");
+        $this->assertReadModelSetContainsElement(
+            'name',
+            $this->normalizedMaps,
+            $mapNames
+        );
     }
 
     /**
-     * @Then Pepito cannot see the map :mapName
+     * @Then Pepito cannot see the map :mapNames
      */
-    public function pepitoCannotSeeTheMap($mapName)
+    public function pepitoCannotSeeTheMap($mapNames)
     {
-        foreach ($this->normalizedMaps as $map) {
-            if ($map['name'] === $mapName) {
-                throw new \Exception("The map $mapName must not belong to result");
-            }
-        }
+        $this->assertReadModelSetDoNotContainElement(
+            'name',
+            $this->normalizedMaps,
+            $mapNames
+        );
     }
 
     /**
      * @When :username adds a marker :placeName on the map :mapName with the category :categories
+     * @When :username adds a marker :placeName on the map :mapName
      */
-    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories)
+    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories = ['bar'])
     {
         $this->commandBus->handle(
             new AddMarkerToMap(
@@ -254,11 +269,12 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
+            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
                 new Location(34.42523532, 54.45234523),
-                new MarkerName('Bubar'),
+                new MarkerName($placeName),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 new MarkerDescription('Super pub'),
                 new Link('http://url.com'),
@@ -465,6 +481,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
+                ['Arnaud'],
                 $username
             )
         );
@@ -480,7 +497,8 @@ class MapEditionContext implements Context
             new MapId($this->createdMapIds[$mapName]),
             new Username('Pepito'),
             new MapName('Bons plans Bordeaux'),
-            new Description('Ma vie sur Bordeaux')
+            new Description('Ma vie sur Bordeaux'),
+            new CartographersAllowedToEditMap(['Arnaud']),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -499,6 +517,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'New map name',
                 'map description',
+                [],
                 $username
             )
         );
@@ -513,13 +532,15 @@ class MapEditionContext implements Context
             new EditMap(
                 $this->createdMapIds[$mapName],
                 '',
+                '',
+                [],
                 $username
             )
         );
     }
 
     /**
-     * @Then the category/categories :categories is created
+     * @Then the category/categories :categories is/are created
      */
     public function theCategoryIsCreated($categories)
     {
@@ -560,6 +581,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
+            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),
@@ -701,5 +723,17 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @Transform :mapNames
+     */
+    public function castMapListToArray(string $mapNames)
+    {
+        if ('' === $mapNames) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $mapNames));
     }
 }

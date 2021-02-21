@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Cartographer\Profile;
+namespace MyMaps\Domain\Cartography\Query\Cartographer;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
@@ -21,7 +21,7 @@ final class Profile implements ReadModel
     }
 
     /**
-     * @param array{username: string, email:string} $state
+     * @param array{username: string, email:string, isAdmin: bool} $state
      */
     public static function fromState(array $state): self
     {

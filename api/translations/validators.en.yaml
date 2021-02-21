@@ -8,7 +8,7 @@ cartographer.emailShouldBeValid: 'The email is not a valid email address, exampl
 cartographer.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'
 cartographer.onlyCartographerCanCreateMap: 'You need to be registered to create a map'
 map.nameShouldBeValid: 'The name of the map should not be empty'
-map.onlyMapOwnerCanEditMap: "You're not allowed to edit the map '%mapName%'"
+map.onlyMapOwnerAndAllowedCartographersCanEditMap: "You're not allowed to edit the map '%mapName%'"
 map.unknownMap: "The map does not exist"
 map.markerLocationShouldBeValid: "The marker location is invalid"
 map.markerIsAlreadyAddedToMap: "The marker have been already added to the map"
