@@ -48,11 +48,17 @@ final class Map implements ReadModel
                     $markers = [];
                 }
 
+                try {
+                    $cartographersAllowedToEditMap = \Safe\json_decode($state['cartographersAllowedToEditMap'], true);
+                } catch (\Throwable $e) {
+                    $cartographersAllowedToEditMap = [];
+                }
+
                 return new self(
                     $state['mapId'],
                     $state['name'],
                     $state['description'],
-                    \Safe\json_decode($state['cartographersAllowedToEditMap'], true),
+                    $cartographersAllowedToEditMap,
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
