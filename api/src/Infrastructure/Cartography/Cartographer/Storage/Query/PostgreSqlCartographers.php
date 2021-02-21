@@ -46,6 +46,7 @@ class PostgreSqlCartographers implements Cartographers
         $executeQuery = function (string $cartographer): \Generator {
             try {
                 /** @var Result $statement */
+                /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(
                     'SELECT username FROM cartographer WHERE username != :username ORDER BY username ASC',
                     ['username' => $cartographer]
