@@ -55,6 +55,7 @@ class MapEditionContext implements Context
     private array $addedMarkerIds;
     private $normalizedMap;
     private array $normalizedMarkerCategories;
+    private array $cartographersAllowedToEditMap = [];
 
     public function __construct(
         CommandBus $commandBus,
@@ -147,6 +148,7 @@ class MapEditionContext implements Context
     public function arnaudHasCreatedAMap($username, $mapName, $placeName = null, $cartographersAllowedToEditMap = [])
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
+        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
 
         $this->commandBus->handle(
             new CreateMap(
@@ -268,12 +270,12 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographersAllowedToEditMap([]),
+            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
                 new Location(34.42523532, 54.45234523),
-                new MarkerName('Bubar'),
+                new MarkerName($placeName),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 new MarkerDescription('Super pub'),
                 new Link('http://url.com'),
@@ -580,7 +582,7 @@ class MapEditionContext implements Context
             new Username('Pepito'),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographersAllowedToEditMap([]),
+            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),

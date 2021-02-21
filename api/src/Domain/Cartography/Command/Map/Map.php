@@ -22,26 +22,26 @@ final class Map
     use EventRecorderCapabilities;
 
     private MapId $mapId;
-    private Username $cartographer;
+    private Username $owner;
     private MapName $name;
     private Description $description;
+    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
     /** @var Marker[] */
     private array $markers;
-    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
 
     /**
      * @param Marker ...$markers
      */
     public function __construct(
         MapId $mapId,
-        Username $cartographer,
+        Username $owner,
         MapName $name,
         Description $description,
         CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         Marker ...$markers
     ) {
         $this->mapId = $mapId;
-        $this->cartographer = $cartographer;
+        $this->owner = $owner;
         $this->name = $name;
         $this->description = $description;
         $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
@@ -105,9 +105,17 @@ final class Map
         return $this->mapId;
     }
 
-    public function isOwnedBy(Username $cartographer): bool
+    public function isEditabledBy(Username $cartographer): bool
     {
-        return $this->cartographer->equals($cartographer);
+        if ($this->owner->equals($cartographer)) {
+            return true;
+        }
+
+        if ($this->cartographersAllowedToEditMap->contains($cartographer)) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -249,7 +257,7 @@ final class Map
     {
         return [
             'mapId' => (string) $this->mapId,
-            'cartographer' => (string) $this->cartographer,
+            'cartographer' => (string) $this->owner,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
@@ -264,14 +272,14 @@ final class Map
     {
         return md5(serialize([
                 'mapId' => (string) $this->mapId,
-                'cartographer' => (string) $this->cartographer,
+                'cartographer' => (string) $this->owner,
                 'name' => (string) $this->name,
                 'description' => (string) $this->description,
                 'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
                 'markers' => serialize($this->markers),
             ])) === md5(serialize([
                 'mapId' => (string) $map->mapId,
-                'cartographer' => (string) $map->cartographer,
+                'cartographer' => (string) $map->owner,
                 'name' => (string) $map->name,
                 'description' => (string) $map->description,
                 'cartographersAllowedToEditMap' => (string) $map->cartographersAllowedToEditMap,

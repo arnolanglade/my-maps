@@ -83,14 +83,14 @@ Feature: Map edition
 
   Scenario: A cartographer can add a marker on someone else's map if map owner allows him to edit the map
     Given the following cartographer "Pepito, Arnaud"
-    And Arnaud has created a map "Bons plans Bordeaux" shared with "Pepito"
-    When Pepito adds a marker "Golden apple" on the map "Bons plans Bordeaux"
+    And Pepito has created a map "Bons plans Bordeaux" shared with "Arnaud"
+    When Arnaud adds a marker "Golden apple" on the map "Bons plans Bordeaux"
     Then the marker "Golden apple" has been added to "Bons plans Bordeaux"
 
   Scenario: A cartographer can't add a marker on someone else's map
     Given the following cartographer "Pepito, Arnaud"
-    And Arnaud has created a map "Bons plans Bordeaux"
-    When Pepito tries to add a marker on "Bons plans Bordeaux" map
+    And Pepito has created a map "Bons plans Bordeaux"
+    When Arnaud tries to add a marker on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
 #Rule: Edit marker - Superficial validation
@@ -129,14 +129,14 @@ Feature: Map edition
 
   Scenario: A cartographer can edit a marker on someone else's map if map owner allows him to edit the map
     Given the following cartographer "Pepito, Arnaud"
-    And Arnaud has created a map "Bons plans Bordeaux" shared with "Pepito" with a marker "Golden apple"
-    When Pepito edits the marker "Golden apple" on the map "Bons plans Bordeaux" with new properties
+    And Pepito has created a map "Bons plans Bordeaux" shared with "Arnaud" with a marker "Golden apple"
+    When Arnaud edits the marker "Golden apple" on the map "Bons plans Bordeaux" with new properties
     Then the marker "Golden apple" on "Bons plans Bordeaux" has been edited with those properties
 
   Scenario: A cartographer can't edit a marker on someone else's map
     Given the following cartographer "Pepito, Arnaud"
-    And Arnaud has created a map "Bons plans Bordeaux" with a marker "Bubar"
-    When Pepito tries to edit "Bubar" on "Bons plans Bordeaux" map
+    And Pepito has created a map "Bons plans Bordeaux" with a marker "Bubar"
+    When Arnaud tries to edit "Bubar" on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
 #Rule: Delete marker - Map owner and allowed cartographers can delete markers on maps
