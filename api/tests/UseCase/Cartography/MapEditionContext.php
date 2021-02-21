@@ -141,6 +141,7 @@ class MapEditionContext implements Context
     /**
      * @Given :username has created a map :mapName
      * @Given :username has created a map :mapName shared with :cartographersAllowedToEditMap
+     * @Given :username has created a map :mapName shared with :cartographersAllowedToEditMap with a marker :placeName
      * @Given :username has created a map :mapName with a marker :placeName
      */
     public function arnaudHasCreatedAMap($username, $mapName, $placeName = null, $cartographersAllowedToEditMap = [])
@@ -470,16 +471,16 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @When :username edits :mapName shared with :cartographersAllowedToEditMap with the new properties
+     * @When :username edits :mapName with the new properties
      */
-    public function pepitoEditsTo($username, $cartographersAllowedToEditMap, $mapName)
+    public function pepitoEditsTo($username, $mapName)
     {
         $this->commandBus->handle(
             new EditMap(
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
-                $cartographersAllowedToEditMap,
+                ['Arnaud'],
                 $username
             )
         );
@@ -538,7 +539,7 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Then the category/categories :categories is created
+     * @Then the category/categories :categories is/are created
      */
     public function theCategoryIsCreated($categories)
     {
