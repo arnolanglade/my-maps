@@ -63,8 +63,7 @@ class MapEditionContext implements Context
         MessageValidationContext $validator,
         Maps $maps,
         Categories $categories
-    )
-    {
+    ) {
         $this->commandBus = $commandBus;
         $this->queryBus = $queryBus;
         $this->validator = $validator;

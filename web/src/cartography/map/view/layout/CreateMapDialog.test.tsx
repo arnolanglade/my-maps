@@ -7,6 +7,7 @@ import {Map} from "../../domain";
 
 describe('Create a map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
+        HttpMock.onGet('/cartographers').reply(200, []);
         const onSuccess = jest.fn();
         render(
             <IntlProvider locale='en' messages={{

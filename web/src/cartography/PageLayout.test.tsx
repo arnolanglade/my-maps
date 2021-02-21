@@ -7,7 +7,7 @@ import PageLayout from "./PageLayout";
 
 describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
-        HttpMock.onGet('/cartographers').reply(200, {
+        HttpMock.onGet('/cartographers/profile').reply(200, {
             username: 'Pepito',
             email: 'pepito@gmail.com',
             isAdmin: false
@@ -46,7 +46,7 @@ describe('Page layout', () => {
     });
 
     test('if logout fails a message is displayed to the user and the user stays on the same page', async () => {
-        HttpMock.onGet('/cartographers').reply(200, {
+        HttpMock.onGet('/cartographers/profile').reply(200, {
             username: 'Pepito',
             email: 'pepito@gmail.com',
             isAdmin: false
@@ -91,7 +91,7 @@ describe('Page layout', () => {
     });
 
     test('it displays the profile information', async () => {
-        HttpMock.onGet('/cartographers').reply(200, {
+        HttpMock.onGet('/cartographers/profile').reply(200, {
             username: 'Pepito',
             email: 'pepito@gmail.com',
             isAdmin: false
@@ -118,7 +118,7 @@ describe('Page layout', () => {
     });
 
     test('it displays settings edit if the cartographer is an administrator', async () => {
-        HttpMock.onGet('/cartographers').reply(200, {
+        HttpMock.onGet('/cartographers/profile').reply(200, {
             username: 'Pepito',
             email: 'pepito@gmail.com',
             isAdmin: true

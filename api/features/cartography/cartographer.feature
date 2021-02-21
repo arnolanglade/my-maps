@@ -16,7 +16,7 @@ Feature: Cartographer
     When Pepito opens his profile
     Then Pepito gets his profile information
 
-#Rule: Search ask for all cartographers (without him)
+#Rule: A cartographer asks for all other cartographers registered on the application
 
   Scenario: Search a cartographer
     Given the following cartographers "Pepito, Arnaud, Laure"
