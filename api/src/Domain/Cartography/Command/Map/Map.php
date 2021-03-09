@@ -16,6 +16,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
+use Safe\Exceptions\JsonException;
 
 final class Map
 {
@@ -86,7 +87,7 @@ final class Map
                     new Username($state['cartographer']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'])),
+                    new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
