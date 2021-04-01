@@ -20,11 +20,11 @@ RUN echo 'APT::Install-Recommends "0" ; APT::Install-Suggests "0" ;' > /etc/apt/
     echo 'path-exclude=/usr/share/man/*' > /etc/dpkg/dpkg.cfg.d/path_exclusions && \
     echo 'path-exclude=/usr/share/doc/*' >> /etc/dpkg/dpkg.cfg.d/path_exclusions && \
     apt-get update && \
-    apt-get --yes install apt-transport-https ca-certificates && \
-    echo "deb https://packages.sury.org/php/ buster main" > /etc/apt/sources.list.d/php-packages-sury-org.list && \
+    apt-get --yes install apt-transport-https ca-certificates curl wget &&\
+    wget -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg &&\
+    sh -c 'echo "deb https://packages.sury.org/php/ buster main" > /etc/apt/sources.list.d/php.list' &&\
     apt-get update && \
     apt-get --yes install \
-        ghostscript \
         php7.4-fpm \
         php7.4-cli \
         php7.4-imagick \
