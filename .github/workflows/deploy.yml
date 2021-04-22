@@ -38,4 +38,5 @@ jobs:
                   chmod 700 ~/.ssh
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
-                  USER_ID=1001 GROUP_ID=116 make deploy
+                  docker-compose version
+                  make deploy
