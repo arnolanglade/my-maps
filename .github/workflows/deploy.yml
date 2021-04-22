@@ -22,7 +22,7 @@ jobs:
                   chmod 700 ~/.ssh
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
-                  docker/install-docker-compose.sh
+                  sudo docker/install-docker-compose.sh
                   make db-backup
 
             - name: Archive database backup
@@ -40,5 +40,5 @@ jobs:
                   chmod 700 ~/.ssh
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
-                  docker/install-docker-compose.sh
+                  sudo docker/install-docker-compose.sh
                   make deploy
