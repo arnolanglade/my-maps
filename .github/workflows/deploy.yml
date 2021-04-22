@@ -15,13 +15,9 @@ jobs:
 
             - name: Database backup
               run: |
-                  which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
-                  eval $(ssh-agent -s)
-                  echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' | ssh-add -
-                  mkdir -p ~/.ssh
-                  chmod 700 ~/.ssh
-                  echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-                  chmod 644 ~/.ssh/known_hosts
+                  docker/setup-ssh.sh
+                  docker/install-docker-compose.sh
+                  make db-backup
 
             - name: Archive database backup
               uses: actions/upload-artifact@v2
@@ -31,12 +27,6 @@ jobs:
 
             - name: Deploy application to VPS
               run: |
-                  which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
-                  eval $(ssh-agent -s)
-                  echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' | ssh-add -
-                  mkdir -p ~/.ssh
-                  chmod 700 ~/.ssh
-                  echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-                  chmod 644 ~/.ssh/known_hosts
-                  docker-compose version
+                  docker/setup-ssh.sh
+                  docker/install-docker-compose.sh
                   make deploy
