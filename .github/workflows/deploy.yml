@@ -15,7 +15,7 @@ jobs:
 
             - name: Database backup
               run: |
-                  docker/setup-ssh.sh
+                  docker/setup-ssh.sh ${{ secrets.SSH_PRIVATE_KEY }} {{ secrets.SSH_KNOWN_HOSTS }}
                   docker/install-docker-compose.sh
                   make db-backup
 
