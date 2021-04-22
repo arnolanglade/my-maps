@@ -57,11 +57,11 @@ db-migration:
 .PHONY: db-backup
 db-backup: export DOCKER_HOST=ssh://debian@vps784960.ovh.net
 db-backup:
-	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
+	docker-compose exec -T database pg_dump -U $(POSTGRES_USER) $(POSTGRES_DB) > dump.sql
 
 .PHONY: db-restore
 db-restore:
-	docker-compose exec -T database psql -U my-maps my-maps < dump.sql
+	docker-compose exec -T database psql -U $(POSTGRES_USER) $(POSTGRES_DB) < dump.sql
 
 .PHONY: fixtures
 fixtures: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
