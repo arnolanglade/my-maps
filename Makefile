@@ -42,7 +42,6 @@ deploy:
 	docker image save my-maps/php:prod | DOCKER_HOST=ssh://root@vps784960.ovh.net docker image load
 	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) up-prod
 	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) db-migration
-	#DOCKER_HOST=ssh://root@vps784960.ovh.net docker system prune -f
 
 ### Database
 .PHONY: db
@@ -113,11 +112,6 @@ api/composer.lock: api/composer.json
 api/vendor: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 api/vendor: api/composer.lock ~/.cache/composer
 	docker-compose run --rm fpm composer install
-
-.PHONY: cache
-cache: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-cache: api/vendor
-	docker-compose run --rm fpm bin/console cache:clear
 
 .PHONY: lint-yaml
 lint-yaml: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
