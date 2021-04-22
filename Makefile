@@ -38,11 +38,10 @@ down-prod:
 .PHONY: deploy
 deploy:
 	$(MAKE) prod-images
-	docker image save my-maps/web:prod | DOCKER_HOST=ssh://root@vps784960.ovh.net docker image load
-	docker image save my-maps/php:prod | DOCKER_HOST=ssh://root@vps784960.ovh.net docker image load
-	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) up-prod
-	DOCKER_HOST=ssh://root@vps784960.ovh.net $(MAKE) db-migration
-	#DOCKER_HOST=ssh://root@vps784960.ovh.net docker system prune -f
+	docker image save my-maps/web:prod | DOCKER_HOST=ssh://debian@vps784960.ovh.net docker image load
+	docker image save my-maps/php:prod | DOCKER_HOST=ssh://debian@vps784960.ovh.net docker image load
+	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) up-prod
+	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) db-migration
 
 ### Database
 .PHONY: db
@@ -56,7 +55,7 @@ db-migration:
 	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
 .PHONY: db-backup
-db-backup: export DOCKER_HOST=ssh://root@vps784960.ovh.net
+db-backup: export DOCKER_HOST=ssh://debian@vps784960.ovh.net
 db-backup:
 	docker-compose exec -T database pg_dump -U my-maps my-maps > dump.sql
 
@@ -113,11 +112,6 @@ api/composer.lock: api/composer.json
 api/vendor: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 api/vendor: api/composer.lock ~/.cache/composer
 	docker-compose run --rm fpm composer install
-
-.PHONY: cache
-cache: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-cache: api/vendor
-	docker-compose run --rm fpm bin/console cache:clear
 
 .PHONY: lint-yaml
 lint-yaml: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
