@@ -50,7 +50,7 @@ services:
 
     mailer:
         container_name: 'my-maps-mailer'
-        image: mailhog/mailhog
+        image: "mailhog/mailhog"
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.mailer.entrypoints=my-maps"
@@ -59,7 +59,7 @@ services:
 
     adminer:
         container_name: 'my-maps-adminer'
-        image: adminer
+        image: "adminer"
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.adminer.entrypoints=my-maps"

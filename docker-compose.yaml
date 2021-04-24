@@ -65,5 +65,49 @@ services:
         volumes:
             - '/var/run/docker.sock:/var/run/docker.sock'
 
+    cadvisor:
+        image: "google/cadvisor"
+        volumes:
+            - "/:/rootfs:ro"
+            - "/var/run:/var/run:rw"
+            - "/sys:/sys:ro"
+            - "/var/lib/docker/:/var/lib/docker:ro"
+#        networks:
+#            - monitoring
+
+    prometheus:
+        image: "prom/prometheus:v2.0.0"
+        volumes:
+            - "./docker/prometheus/:/etc/prometheus/"
+            - "prometheus-data:/prometheus"
+        command:
+            - '--config.file=/etc/prometheus/prometheus.yml'
+            - '--storage.tsdb.path=/prometheus'
+            - '--web.console.libraries=/etc/prometheus/console_libraries'
+            - '--web.console.templates=/etc/prometheus/consoles'
+            - '--storage.tsdb.retention=200h'
+#        networks:
+#            - monitoring
+
+    grafana:
+        image: "grafana/grafana:4.6.2"
+        volumes:
+            - "grafana-data:/var/lib/grafana"
+        labels:
+            - "traefik.enable=true"
+            - "traefik.http.routers.grafana.entrypoints=my-maps"
+            - "traefik.http.routers.grafana.rule=Host(`monitoring.localhost`)"
+            - "traefik.http.services.grafana.loadbalancer.server.port=3000"
+        expose:
+            - 3000
+#        networks:
+#            - monitoring
+
 volumes:
     database-postgres:
+    prometheus-data:
+    grafana-data:
+
+networks:
+    monitoring:
+        driver: bridge
