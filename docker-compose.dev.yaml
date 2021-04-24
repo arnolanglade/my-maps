@@ -11,6 +11,8 @@ services:
             - "traefik.http.routers.web.entrypoints=my-maps"
             - "traefik.http.routers.web.rule=PathPrefix(`/api`)"
             - "traefik.http.services.web.loadbalancer.server.port=80"
+        networks:
+            - "app"
 
     fpm:
         build:
@@ -29,6 +31,8 @@ services:
         volumes:
             - './api/:/srv/my-maps'
             - '${COMPOSER_HOME:-~/.cache/composer}:/home/.composer'
+        networks:
+            - "app"
 
     node:
         container_name: 'my-maps-node'
@@ -47,6 +51,8 @@ services:
             - "traefik.http.routers.node.entrypoints=my-maps"
             - "traefik.http.routers.node.rule=PathPrefix(`/`)"
             - "traefik.http.services.node.loadbalancer.server.port=3000"
+        networks:
+            - "app"
 
     mailer:
         container_name: 'my-maps-mailer'
@@ -56,6 +62,8 @@ services:
             - "traefik.http.routers.mailer.entrypoints=my-maps"
             - "traefik.http.routers.mailer.rule=Host(`mailer.localhost`)"
             - "traefik.http.services.mailer.loadbalancer.server.port=8025"
+        networks:
+            - "app"
 
     adminer:
         container_name: 'my-maps-adminer'
@@ -65,6 +73,8 @@ services:
             - "traefik.http.routers.adminer.entrypoints=my-maps"
             - "traefik.http.routers.adminer.rule=Host(`adminer.localhost`)"
             - "traefik.http.services.adminer.loadbalancer.server.port=8080"
+        networks:
+            - "app"
 
     reverse-proxy:
         depends_on:

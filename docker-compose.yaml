@@ -10,6 +10,8 @@ services:
             POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my-maps}'
         volumes:
             - 'database-postgres:/var/lib/postgresql/data'
+        networks:
+            - "app"
 
     web:
         container_name: 'my-maps-web'
@@ -25,6 +27,8 @@ services:
             - "traefik.http.services.web.loadbalancer.server.port=80"
         depends_on:
             - 'fpm'
+        networks:
+            - "app"
 
     fpm:
         build:
@@ -49,6 +53,8 @@ services:
             XDEBUG_MODE: '${XDEBUG_MODE:-off}'
         depends_on:
             - 'database'
+        networks:
+            - "app"
 
     reverse-proxy:
         image: "traefik:v2.2"
@@ -64,6 +70,9 @@ services:
             - "8080:8080"
         volumes:
             - '/var/run/docker.sock:/var/run/docker.sock'
+        networks:
+            - "monitoring"
+            - "app"
 
     cadvisor:
         image: "google/cadvisor"
@@ -72,8 +81,8 @@ services:
             - "/var/run:/var/run:rw"
             - "/sys:/sys:ro"
             - "/var/lib/docker/:/var/lib/docker:ro"
-#        networks:
-#            - monitoring
+        networks:
+            - "monitoring"
 
     prometheus:
         image: "prom/prometheus:v2.0.0"
@@ -86,8 +95,8 @@ services:
             - '--web.console.libraries=/etc/prometheus/console_libraries'
             - '--web.console.templates=/etc/prometheus/consoles'
             - '--storage.tsdb.retention=200h'
-#        networks:
-#            - monitoring
+        networks:
+            - "monitoring"
 
     grafana:
         image: "grafana/grafana:4.6.2"
@@ -100,8 +109,8 @@ services:
             - "traefik.http.services.grafana.loadbalancer.server.port=3000"
         expose:
             - 3000
-#        networks:
-#            - monitoring
+        networks:
+            - "monitoring"
 
 volumes:
     database-postgres:
@@ -109,5 +118,6 @@ volumes:
     grafana-data:
 
 networks:
+    app:
     monitoring:
         driver: bridge
