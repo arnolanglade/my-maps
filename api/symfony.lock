@@ -47,6 +47,9 @@
     "doctrine/dbal": {
         "version": "2.12.0"
     },
+    "doctrine/deprecations": {
+        "version": "v0.5.3"
+    },
     "doctrine/doctrine-bundle": {
         "version": "2.0",
         "recipe": {
@@ -123,6 +126,12 @@
             ".php_cs.dist"
         ]
     },
+    "friendsofphp/proxy-manager-lts": {
+        "version": "v1.0.3"
+    },
+    "graylog2/gelf-php": {
+        "version": "1.7.0"
+    },
     "laminas/laminas-code": {
         "version": "3.4.1"
     },
@@ -137,6 +146,9 @@
     },
     "ocramius/proxy-manager": {
         "version": "2.11.1"
+    },
+    "paragonie/constant_time_encoding": {
+        "version": "v2.4.0"
     },
     "php-cs-fixer/diff": {
         "version": "v1.3.1"

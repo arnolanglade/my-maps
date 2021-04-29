@@ -1,8 +1,10 @@
 monolog:
     handlers:
         main:
-            type: stream
-            path: php://stderr
+            type: gelf
+            publisher:
+                hostname: graylog
+                port: 12201
             level: debug
             channels: ["!event"]
         console:
