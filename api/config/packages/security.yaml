@@ -15,7 +15,6 @@ security:
                 check_path: login
             logout:
                 path: logout
-                success_handler: MyMaps\Infrastructure\Application\Security\LogoutSuccessHandler
             provider: default_provider
             anonymous: ~
 

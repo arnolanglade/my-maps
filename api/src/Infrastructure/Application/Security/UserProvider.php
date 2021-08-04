@@ -7,8 +7,8 @@ namespace MyMaps\Infrastructure\Application\Security;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\Username;
-use Symfony\Component\Security\Core\Exception\UsernameNotFoundException;
-use Symfony\Component\Security\Core\User\User;
+use Symfony\Component\Security\Core\Exception\UserNotFoundException;
+use Symfony\Component\Security\Core\User\InMemoryUser;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
 
@@ -31,7 +31,7 @@ final class UserProvider implements UserProviderInterface
 
             return $account->toUser();
         } catch (\Throwable $e) {
-            throw new UsernameNotFoundException();
+            throw new UserNotFoundException();
         }
     }
 
@@ -45,7 +45,7 @@ final class UserProvider implements UserProviderInterface
 
             return $account->toUser();
         } catch (UnknownAccount $e) {
-            throw new UsernameNotFoundException();
+            throw new UserNotFoundException();
         }
     }
 
@@ -54,6 +54,6 @@ final class UserProvider implements UserProviderInterface
      */
     public function supportsClass(string $class): bool
     {
-        return User::class === $class;
+        return InMemoryUser::class === $class;
     }
 }
