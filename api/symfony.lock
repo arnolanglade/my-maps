@@ -356,6 +356,9 @@
     "symfony/options-resolver": {
         "version": "v5.1.7"
     },
+    "symfony/password-hasher": {
+        "version": "v5.3.4"
+    },
     "symfony/polyfill-intl-grapheme": {
         "version": "v1.20.0"
     },
