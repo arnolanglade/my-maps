@@ -89,6 +89,7 @@ COPY api/translations translations
 COPY api/emails emails
 COPY api/composer.json .
 COPY api/composer.lock .
+COPY api/symfony.lock .
 
 RUN composer install \
     --no-scripts \
