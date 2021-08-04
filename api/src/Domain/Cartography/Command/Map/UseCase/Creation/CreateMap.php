@@ -23,7 +23,8 @@ final class CreateMap implements Command
         array $cartographersAllowedToEditMap,
         #[ValidationRule\OnlyCartographyCanCreateMap(groups: ['Business'])]
         public string $cartographer = '',
-        public string $mapId = ''
+        public string $mapId = '',
+        public bool $readOnly
     ) {
         $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
@@ -46,6 +47,11 @@ final class CreateMap implements Command
     public function cartographer(): string
     {
         return $this->cartographer;
+    }
+
+    public function readOnly(): bool
+    {
+        return $this->readOnly;
     }
 
     /**

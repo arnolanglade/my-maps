@@ -29,6 +29,7 @@ final class Map implements \Stringable
         private MapName $name,
         private Description $description,
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
+        private bool $accessibleThroughLink,
         Marker ...$markers
     ) {
         $this->markers = $markers;
@@ -49,7 +50,8 @@ final class Map implements \Stringable
         string $cartographer,
         string $name,
         string $description,
-        array $cartographerAllowedToEditMap
+        array $cartographerAllowedToEditMap,
+        bool $readOnly
     ): self {
         return new self(
             new MapId($mapId),
@@ -57,6 +59,7 @@ final class Map implements \Stringable
             new MapName($name),
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
+            $readOnly,
         );
     }
 
@@ -65,7 +68,7 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap']))
+        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap', 'accessibleThroughLink']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
@@ -73,6 +76,7 @@ final class Map implements \Stringable
                     new MapName($state['name']),
                     new Description($state['description']),
                     new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
+                    $state['accessibleThroughLink'],
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),

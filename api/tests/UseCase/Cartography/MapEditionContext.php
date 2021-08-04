@@ -98,7 +98,8 @@ class MapEditionContext implements Context
                 'Map description',
                 $cartographersAllowedToEditMap,
                 $username,
-                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                true
             )
         );
     }
