@@ -11,6 +11,7 @@ use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class CreateAccount implements Controller
@@ -27,8 +28,14 @@ final class CreateAccount implements Controller
     public function __invoke(Request $request): Response
     {
         /** @var CreateAnAccount $command */
-        $command = $this->serializer->deserialize($request->getContent(), CreateAnAccount::class, 'json');
-        $command->accountId = Uuid::uuid4()->toString();
+        $command = $this->serializer->deserialize(
+            $request->getContent(),
+            CreateAnAccount::class,
+            'json',
+            [AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
+                CreateAnAccount::class => ['accountId' => Uuid::uuid4()->toString()],
+            ]]
+        );
 
         $this->commandBus->handle($command);
 
