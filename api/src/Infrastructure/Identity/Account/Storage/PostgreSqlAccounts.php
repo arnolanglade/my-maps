@@ -92,7 +92,6 @@ class PostgreSqlAccounts implements Accounts
     private function executeQuery(string $sql, array $data): Result
     {
         try {
-            /* @phpstan-ignore-next-line */
             return $this->connection->executeQuery($sql, $data);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);

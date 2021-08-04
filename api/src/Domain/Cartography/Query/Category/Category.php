@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Query\Category;
 
 use MyMaps\Domain\Cartography\Query\Map\Icon;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 
-final class Category
+final class Category implements ReadModel
 {
     private string $code;
     private string $icon;
