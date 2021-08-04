@@ -13,7 +13,7 @@ use MyMaps\Domain\Identity\Command\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Command\Account\Role;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use PhpSpec\ObjectBehavior;
-use Symfony\Component\Security\Core\User\User;
+use Symfony\Component\Security\Core\User\InMemoryUser;
 
 class AccountSpec extends ObjectBehavior
 {
@@ -111,7 +111,7 @@ class AccountSpec extends ObjectBehavior
 
     function it turns an account into a symfony user()
     {
-        $this->toUser()->shouldBeLike(new User(
+        $this->toUser()->shouldBeLike(new InMemoryUser(
             'arn0',
             '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
             ['ROLE_USER', 'ROLE_ADMINISTRATOR']

@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Identity\Command\Account;
 
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
-use Symfony\Component\Security\Core\User\User;
+use Symfony\Component\Security\Core\User\InMemoryUser;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 final class Account
@@ -132,7 +132,7 @@ final class Account
 
     public function toUser(): UserInterface
     {
-        return new User(
+        return new InMemoryUser(
             (string) $this->username,
             (string) $this->password,
             $this->role->toSymfonyRole()
