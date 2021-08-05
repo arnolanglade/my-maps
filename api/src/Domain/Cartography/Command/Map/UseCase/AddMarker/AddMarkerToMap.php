@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule as MarkerValidationRule;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @Assert\GroupSequence({"AddMarkerToMap", "Business"})
- * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups={"Business"})
- * @MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMap()
- * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
- */
+#[Assert\GroupSequence(["AddMarkerToMap", "Business"])]
+#[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
+#[MarkerValidationRule\MarkerShouldNotBeAddedToMap(groups: ['Business'])]
+#[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"])]
+
 final class AddMarkerToMap implements Command
 {
     /** @var string[] */
@@ -22,7 +23,7 @@ final class AddMarkerToMap implements Command
      * @param string[] $categories
      */
     public function __construct(
-        /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
+        #[ValidationRule\MapShouldExist]
         private string $mapId,
         public string $markerId,
         private float $latitude,

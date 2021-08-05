@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Category\UseCase\ValidationRule;
 
 use Symfony\Component\Validator\Constraint;
 
-/** @Annotation */
+#[\Attribute]
 final class OnlyAdministratorCanEditCategories extends Constraint
 {
     public string $message;

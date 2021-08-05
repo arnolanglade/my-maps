@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule
 
 use Symfony\Component\Validator\Constraint;
 
-/** @Annotation */
+#[\Attribute]
 final class MarkerShouldNotBeAddedToMap extends Constraint
 {
     public function getTargets(): string

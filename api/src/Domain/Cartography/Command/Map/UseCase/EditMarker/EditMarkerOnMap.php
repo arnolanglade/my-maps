@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule as MarkerValidationRule;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @Assert\GroupSequence({"EditMarkerOnMap", "Business"})
- * @MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMap(groups={"Business"})
- * @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups={"Business"})
- * @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"})
- */
+#[Assert\GroupSequence(["EditMarkerOnMap", "Business"])]
+#[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"])]
+#[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
+#[MarkerValidationRule\MarkerShouldBeAddedToMap(groups: ['Business'])]
 final class EditMarkerOnMap implements Command
 {
     /** @var string[] */
@@ -22,7 +22,7 @@ final class EditMarkerOnMap implements Command
      * @param string[] $categories
      */
     public function __construct(
-        /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
+        #[ValidationRule\MapShouldExist]
         private string $mapId,
         private string $markerId,
         private string $name,

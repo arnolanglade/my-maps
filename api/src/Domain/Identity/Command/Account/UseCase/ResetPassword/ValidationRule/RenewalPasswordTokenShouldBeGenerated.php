@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\Validatio
 
 use Symfony\Component\Validator\Constraint;
 
-/** @Annotation */
+#[\Attribute]
 final class RenewalPasswordTokenShouldBeGenerated extends Constraint
 {
 }
