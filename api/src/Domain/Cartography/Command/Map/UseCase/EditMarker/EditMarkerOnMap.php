@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker;
 
-use MyMaps\Libraries\MessageBus\Command\Command;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule as MarkerValidationRule;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
+use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\GroupSequence(["EditMarkerOnMap", "Business"])]
-#[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", "validate"])]
+#[Assert\GroupSequence(['EditMarkerOnMap', 'Business'])]
+#[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", 'validate'])]
 #[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
 #[MarkerValidationRule\MarkerShouldBeAddedToMap(groups: ['Business'])]
 final class EditMarkerOnMap implements Command

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Edition;
 
-use MyMaps\Libraries\MessageBus\Command\Command;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
+use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\GroupSequence(["EditMap", "Business"])]
+#[Assert\GroupSequence(['EditMap', 'Business'])]
 #[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
 final class EditMap implements Command
 {
@@ -20,7 +20,7 @@ final class EditMap implements Command
      */
     public function __construct(
         private string $mapId,
-        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"])]
+        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", 'validate'])]
         private string $name,
         private string $description,
         array $cartographersAllowedToEditMap,
