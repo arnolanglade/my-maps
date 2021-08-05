@@ -14,8 +14,6 @@ use Webmozart\Assert\Assert;
 
 final class SerializeErrorContext implements Context
 {
-    use Comparison;
-
     private HttpClient $httpClient;
     private CommandBus $commandBus;
     private Response $response;
@@ -43,11 +41,11 @@ final class SerializeErrorContext implements Context
     /**
      * @Then the application serialize validation errors
      */
-    public function theApplicationSerializeValidationErrors()
+    public function dctheApplicationSerializeValidationErrors()
     {
         Assert::eq($this->response->getStatusCode(), 400);
         $body = json_decode($this->response->getContent(), true);
-        $this->assertSameArrays(
+        Assert::eq(
             $body['errors'],
             [
                 'name' => 'This value should not be blank.',

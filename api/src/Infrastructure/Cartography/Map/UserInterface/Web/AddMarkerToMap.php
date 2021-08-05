@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class AddMarkerToMap implements Controller
@@ -39,13 +40,20 @@ final class AddMarkerToMap implements Controller
 
     public function __invoke(Request $request): Response
     {
-        /** @var Command $command */
-        $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
-        if (null !== $this->tokenStorage->getToken()) {
-            $command->cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $token = $this->tokenStorage->getToken();
 
-        $command->markerId = Uuid::uuid4()->toString();
+        /** @var Command $command */
+        $command = $this->serializer->deserialize(
+            $request->getContent(),
+            Command::class,
+            'json',
+            [AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
+                Command::class => [
+                    'markerId' => Uuid::uuid4()->toString(),
+                    'cartographer' => null !== $token ? $token->getUsername() : '',
+                ],
+            ]]
+        );
 
         $this->commandBus->handle($command);
 
