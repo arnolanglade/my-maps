@@ -19,30 +19,32 @@ use Symfony\Component\Serializer\SerializerInterface;
 final class AddMarkerToMap implements Controller
 {
     public function __construct(
-        private SerializerInterface $serializer,
-        private CommandBus $commandBus,
+        private SerializerInterface   $serializer,
+        private CommandBus            $commandBus,
         private TokenStorageInterface $tokenStorage,
-        private HttpKernelInterface $kernel,
-        private RequestStack $requestStack
-    ) {
+        private HttpKernelInterface   $kernel,
+        private RequestStack          $requestStack
+    )
+    {
     }
 
     public function __invoke(Request $request): Response
     {
-        $token = $this->tokenStorage->getToken();
-
         /** @var Command $command */
         $command = $this->serializer->deserialize(
             $request->getContent(),
             Command::class,
             'json',
-            [AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
-                Command::class => [
-                    'markerId' => Uuid::uuid4()->toString(),
-                    'cartographer' => null !== $token ? $token->getUsername() : '',
+            [
+                AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
+                    Command::class => [
+                        'cartographer' => $this->tokenStorage->getToken()?->getUsername() ?? '',
+                    ],
                 ],
-            ]]
+            ]
         );
+
+        $command->markerId = Uuid::uuid4()->toString();
 
         $this->commandBus->handle($command);
 

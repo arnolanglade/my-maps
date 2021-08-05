@@ -16,9 +16,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final class AddMarkerToMap implements Command
 {
-    /** @var string[] */
-    private array $categories;
-
     /**
      * @param string[] $categories
      */
@@ -32,11 +29,10 @@ final class AddMarkerToMap implements Command
         private string $address,
         private string $description,
         private string $link,
-        array $categories,
+        private array $categories,
         private string $mapboxId,
-        public string $cartographer
+        private string $cartographer
     ) {
-        $this->categories = $categories;
     }
 
     public function cartographer(): string
