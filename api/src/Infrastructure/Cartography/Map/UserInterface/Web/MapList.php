@@ -22,7 +22,7 @@ final class MapList implements Controller
 
     public function __invoke(Request $request): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         $response = $this->queryBus->handle(new GetCartographerMaps($cartographer))->normalize();
 
         return new JsonResponse($response);

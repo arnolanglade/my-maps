@@ -24,7 +24,7 @@ final class DeleteMarkerFromMap implements Controller
 
     public function __invoke(string $mapId, string $markerId): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
 
         $this->commandBus->handle(new Command($mapId, $markerId, $cartographer));
 

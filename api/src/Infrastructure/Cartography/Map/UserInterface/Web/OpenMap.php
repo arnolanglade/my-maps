@@ -21,7 +21,7 @@ final class OpenMap implements Controller
 
     public function __invoke(string $mapId): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         $response = $this->queryBus->handle(new Query($mapId, $cartographer))->normalize();
 
         return new JsonResponse($response);

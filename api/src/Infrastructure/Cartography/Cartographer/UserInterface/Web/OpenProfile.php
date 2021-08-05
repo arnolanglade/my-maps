@@ -21,7 +21,7 @@ final class OpenProfile implements Controller
 
     public function __invoke(): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         $response = $this->queryBus->handle(new Query($cartographer))->normalize();
 
         return new JsonResponse($response);

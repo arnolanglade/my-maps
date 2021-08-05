@@ -9,7 +9,6 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -22,7 +21,6 @@ final class CreateMap implements Controller
         private CommandBus $commandBus,
         private TokenStorageInterface $tokenStorage,
         private HttpKernelInterface $kernel,
-        private RequestStack $requestStack
     ) {
     }
 
@@ -31,7 +29,7 @@ final class CreateMap implements Controller
         /** @var Command $command */
         $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
         $command->mapId = Uuid::uuid4()->toString();
-        $command->cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
 
         $this->commandBus->handle($command);
 

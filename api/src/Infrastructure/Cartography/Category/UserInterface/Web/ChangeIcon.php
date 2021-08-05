@@ -25,7 +25,7 @@ final class ChangeIcon implements Controller
     {
         /** @var ChangeCategoryIcon $command */
         $command = $this->serializer->deserialize($request->getContent(), ChangeCategoryIcon::class, 'json');
-        $command->administrator = $this->tokenStorage->getToken()?->getUsername();
+        $command->administrator = $this->tokenStorage->getToken()?->getUsername() ?? '';
 
         $this->commandBus->handle($command);
 

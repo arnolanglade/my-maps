@@ -21,8 +21,7 @@ final class AskForAllCartographers implements Controller
 
     public function __invoke(): Response
     {
-        $response = new \stdClass();
-        $cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         $response = $this->queryBus->handle(new Query($cartographer))->normalize();
 
         return new JsonResponse($response);

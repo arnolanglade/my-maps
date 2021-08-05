@@ -29,7 +29,7 @@ final class EditMarkerOnMap implements Controller
     {
         /** @var Command $command */
         $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
-        $command->cartographer = $this->tokenStorage->getToken()?->getUsername();
+        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
 
         $this->commandBus->handle($command);
 
