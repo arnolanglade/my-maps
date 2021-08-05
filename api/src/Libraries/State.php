@@ -6,19 +6,14 @@ namespace MyMaps\Libraries;
 
 final class State
 {
-    /** @var array<string, mixed> */
-    private array $state;
-    /** @var string[] */
-    private array $allowedKeys;
-
     /**
      * @param array<string, mixed> $state
      * @param string[]             $allowedKeys
      */
-    public function __construct(array $state, array $allowedKeys)
-    {
-        $this->state = $state;
-        $this->allowedKeys = $allowedKeys;
+    public function __construct(
+        private array $state,
+        private array $allowedKeys
+    ) {
     }
 
     /**

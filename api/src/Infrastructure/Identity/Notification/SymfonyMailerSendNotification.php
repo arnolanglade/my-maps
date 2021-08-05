@@ -12,13 +12,10 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SymfonyMailerSendNotification implements SendNotification
 {
-    private MailerInterface $mailer;
-    private TranslatorInterface $translator;
-
-    public function __construct(MailerInterface $mailer, TranslatorInterface $translator)
-    {
-        $this->mailer = $mailer;
-        $this->translator = $translator;
+    public function __construct(
+        private MailerInterface $mailer,
+        private TranslatorInterface $translator
+    ) {
     }
 
     /**

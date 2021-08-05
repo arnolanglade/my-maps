@@ -13,13 +13,10 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class ResetPassword implements Controller
 {
-    private CommandBus $commandBus;
-    private SerializerInterface $serializer;
-
-    public function __construct(CommandBus $commandBus, SerializerInterface $serializer)
-    {
-        $this->commandBus = $commandBus;
-        $this->serializer = $serializer;
+    public function __construct(
+        private CommandBus $commandBus,
+        private SerializerInterface $serializer
+    ) {
     }
 
     public function __invoke(Request $request): Response

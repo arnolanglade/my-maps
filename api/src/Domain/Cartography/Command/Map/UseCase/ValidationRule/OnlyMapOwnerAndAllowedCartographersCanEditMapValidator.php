@@ -15,11 +15,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class OnlyMapOwnerAndAllowedCartographersCanEditMapValidator extends ConstraintValidator
 {
-    private Maps $maps;
-
-    public function __construct(Maps $maps)
+    public function __construct(private Maps $maps)
     {
-        $this->maps = $maps;
     }
 
     /**
@@ -40,7 +37,7 @@ final class OnlyMapOwnerAndAllowedCartographersCanEditMapValidator extends Const
                 $this->context->buildViolation('map.onlyMapOwnerAndAllowedCartographersCanEditMap', ['%mapName%' => (string) $map])
                     ->addViolation();
             }
-        } catch (UnknownMap $exception) {
+        } catch (UnknownMap) {
         }
     }
 }

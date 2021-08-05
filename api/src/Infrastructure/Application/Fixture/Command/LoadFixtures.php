@@ -13,12 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 final class LoadFixtures extends Command
 {
     protected static $defaultName = 'fixtures:load';
-    private Fixtures $dataFixtures;
 
-    public function __construct(Fixtures $dataFixtures)
+    public function __construct(private Fixtures $dataFixtures)
     {
-        $this->dataFixtures = $dataFixtures;
-
         parent::__construct();
     }
 

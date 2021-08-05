@@ -9,11 +9,8 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class AskForAllCategoriesHandler
 {
-    private Categories $categories;
-
-    public function __construct(Categories $categories)
+    public function __construct(private Categories $categories)
     {
-        $this->categories = $categories;
     }
 
     public function __invoke(AskForAllCategories $query): ReadModel

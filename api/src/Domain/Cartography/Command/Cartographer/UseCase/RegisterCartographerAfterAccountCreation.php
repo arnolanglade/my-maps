@@ -10,11 +10,8 @@ use MyMaps\Domain\Identity\Command\Account\AccountCreated;
 
 class RegisterCartographerAfterAccountCreation
 {
-    private Cartographers $cartographers;
-
-    public function __construct(Cartographers $cartographers)
+    public function __construct(private Cartographers $cartographers)
     {
-        $this->cartographers = $cartographers;
     }
 
     public function __invoke(AccountCreated $event): void

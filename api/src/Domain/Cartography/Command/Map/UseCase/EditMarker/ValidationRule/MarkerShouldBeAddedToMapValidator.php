@@ -15,11 +15,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class MarkerShouldBeAddedToMapValidator extends ConstraintValidator
 {
-    private Maps $maps;
-
-    public function __construct(Maps $maps)
+    public function __construct(private Maps $maps)
     {
-        $this->maps = $maps;
     }
 
     /**
@@ -40,7 +37,7 @@ final class MarkerShouldBeAddedToMapValidator extends ConstraintValidator
                 $this->context->buildViolation('map.markerShouldBeAddedToMap')
                     ->addViolation();
             }
-        } catch (UnknownMap $exception) {
+        } catch (UnknownMap) {
         }
     }
 }

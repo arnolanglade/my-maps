@@ -4,11 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Map;
 
-final class Icon
+final class Icon implements \Stringable
 {
-    private string $name;
-    private string $color;
-
     /** @var array<int, array{icon: string, color: string}> */
     private static array $iconSet = [
         ['icon' => 'aerialway', 'color' => '#a90edc'],
@@ -199,10 +196,10 @@ final class Icon
         ['icon' => 'zoo', 'color' => '#d9135c'],
     ];
 
-    public function __construct(string $name = 'marker', string $color = '#2196f3')
-    {
-        $this->name = $name;
-        $this->color = $color;
+    public function __construct(
+        private string $name = 'marker',
+        private string $color = '#2196f3'
+    ) {
     }
 
     public static function fromCode(string $categoryCode): self

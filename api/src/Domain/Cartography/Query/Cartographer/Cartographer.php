@@ -9,11 +9,8 @@ use MyMaps\Libraries\State;
 
 final class Cartographer implements ReadModel
 {
-    private string $username;
-
-    public function __construct(string $username)
+    public function __construct(private string $username)
     {
-        $this->username = $username;
     }
 
     /**

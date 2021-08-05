@@ -15,11 +15,8 @@ use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
 class PostgreSqlCartographers implements Cartographers
 {
-    private Connection $connection;
-
-    public function __construct(Connection $connection)
+    public function __construct(private Connection $connection)
     {
-        $this->connection = $connection;
     }
 
     public function openProfile(string $username): ReadModel

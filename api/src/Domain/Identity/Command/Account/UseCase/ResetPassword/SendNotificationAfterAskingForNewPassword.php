@@ -10,11 +10,8 @@ use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 
 class SendNotificationAfterAskingForNewPassword
 {
-    private SendNotification $sendNotification;
-
-    public function __construct(SendNotification $sendNotification)
+    public function __construct(private SendNotification $sendNotification)
     {
-        $this->sendNotification = $sendNotification;
     }
 
     public function __invoke(RenewalPasswordTokenGenerated $event): void

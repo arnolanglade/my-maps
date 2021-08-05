@@ -13,15 +13,11 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class ChangeCategoryIcon implements Command
 {
-    public string $administrator;
-    private string $categoryCode;
-    private string $icon;
-
-    public function __construct(string $categoryCode, string $icon, string $administrator = '')
-    {
-        $this->administrator = $administrator;
-        $this->categoryCode = $categoryCode;
-        $this->icon = $icon;
+    public function __construct(
+        private string $categoryCode,
+        private string $icon,
+        public string $administrator = ''
+    ) {
     }
 
     public function administrator(): string

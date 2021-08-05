@@ -8,21 +8,12 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class PasswordReset implements Event
 {
-    private AccountId $accountId;
-    private Username $username;
-    private Password $password;
-    private Password $oldPassword;
-
     public function __construct(
-        AccountId $accountId,
-        Username $username,
-        Password $password,
-        Password $oldPassword
+        private AccountId $accountId,
+        private Username $username,
+        private Password $password,
+        private Password $oldPassword
     ) {
-        $this->accountId = $accountId;
-        $this->username = $username;
-        $this->password = $password;
-        $this->oldPassword = $oldPassword;
     }
 
     public function accountId(): AccountId

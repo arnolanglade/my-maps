@@ -8,21 +8,12 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class RenewalPasswordTokenGenerated implements Event
 {
-    private AccountId $accountId;
-    private Username $username;
-    private Email $email;
-    private RenewalPasswordToken $renewalPasswordToken;
-
     public function __construct(
-        AccountId $accountId,
-        Username $username,
-        Email $email,
-        RenewalPasswordToken $renewalPasswordToken
+        private AccountId $accountId,
+        private Username $username,
+        private Email $email,
+        private RenewalPasswordToken $renewalPasswordToken
     ) {
-        $this->accountId = $accountId;
-        $this->username = $username;
-        $this->email = $email;
-        $this->renewalPasswordToken = $renewalPasswordToken;
     }
 
     public function accountId(): AccountId

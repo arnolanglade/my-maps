@@ -14,11 +14,8 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
 
 final class UserProvider implements UserProviderInterface
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     /**
@@ -30,7 +27,7 @@ final class UserProvider implements UserProviderInterface
             $account = $this->accounts->getByUsername(new Username($username));
 
             return $account->toUser();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             throw new UserNotFoundException();
         }
     }
@@ -44,7 +41,7 @@ final class UserProvider implements UserProviderInterface
             $account = $this->accounts->getByUsername(new Username($user->getUsername()));
 
             return $account->toUser();
-        } catch (UnknownAccount $e) {
+        } catch (UnknownAccount) {
             throw new UserNotFoundException();
         }
     }

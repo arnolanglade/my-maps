@@ -13,7 +13,7 @@ final class MapNameShouldBeValid
     {
         try {
             new MapName($name);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $context->buildViolation('map.nameShouldBeValid')
                 ->addViolation();
         }

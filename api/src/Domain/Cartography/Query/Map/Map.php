@@ -9,30 +9,17 @@ use MyMaps\Libraries\State;
 
 final class Map implements ReadModel
 {
-    private string $mapId;
-    private string $name;
-    private string $description;
-    /** @var string[] */
-    private array $cartographersAllowedToEditMap;
-    /** @var Marker[] */
-    private array $markers;
-
     /**
      * @param Marker[] $markers
      * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
-        string $mapId,
-        string $name,
-        string $description,
-        array $cartographersAllowedToEditMap,
-        array $markers
+        private string $mapId,
+        private string $name,
+        private string $description,
+        private array $cartographersAllowedToEditMap,
+        private array $markers
     ) {
-        $this->mapId = $mapId;
-        $this->name = $name;
-        $this->description = $description;
-        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
-        $this->markers = $markers;
     }
 
     /**
@@ -44,13 +31,13 @@ final class Map implements ReadModel
             ->toObject(function (array $state) {
                 try {
                     $markers = \Safe\json_decode($state['markers'], true);
-                } catch (\Throwable $e) {
+                } catch (\Throwable) {
                     $markers = [];
                 }
 
                 try {
                     $cartographersAllowedToEditMap = \Safe\json_decode($state['cartographersAllowedToEditMap'], true);
-                } catch (\Throwable $e) {
+                } catch (\Throwable) {
                     $cartographersAllowedToEditMap = [];
                 }
 

@@ -9,7 +9,7 @@ Feature: Reset password
     When Pepito wants to ask for a new password with a invalid email
     Then Pepito gets the error "The email is not a valid email address, example: mary@mail.com"
 
-#Rule: The password renewal token is only generated if the given username matches an account
+#Rule: The password renewal token is only generated if the given username matches an account
 
   Scenario: Pepito asks for a new password with his email
     Given Pepito has an account

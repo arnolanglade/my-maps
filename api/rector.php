@@ -42,4 +42,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $services->set(ClassPropertyAssignToConstructorPromotionRector::class);
 
     $services->set(ChangeSwitchToMatchRector::class);
+    $services->set(\Rector\Php80\Rector\If_\NullsafeOperatorRector::class);
+    $services->set(\Rector\Php80\Rector\ClassMethod\OptionalParametersAfterRequiredRector::class);
 };

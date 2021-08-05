@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-final class AccountId
+final class AccountId implements \Stringable
 {
     private string $uuid;
 

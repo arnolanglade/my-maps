@@ -16,33 +16,20 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class EditMarkerOnMap implements Controller
 {
-    private SerializerInterface $serializer;
-    private CommandBus $commandBus;
-    private TokenStorageInterface $tokenStorage;
-    private HttpKernelInterface $kernel;
-    private RequestStack $requestStack;
-
     public function __construct(
-        SerializerInterface $serializer,
-        CommandBus $commandBus,
-        TokenStorageInterface $tokenStorage,
-        HttpKernelInterface $kernel,
-        RequestStack $requestStack
+        private SerializerInterface $serializer,
+        private CommandBus $commandBus,
+        private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface $kernel,
+        private RequestStack $requestStack
     ) {
-        $this->serializer = $serializer;
-        $this->commandBus = $commandBus;
-        $this->tokenStorage = $tokenStorage;
-        $this->kernel = $kernel;
-        $this->requestStack = $requestStack;
     }
 
     public function __invoke(Request $request): Response
     {
         /** @var Command $command */
         $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
-        if (null !== $this->tokenStorage->getToken()) {
-            $command->cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $command->cartographer = $this->tokenStorage->getToken()?->getUsername();
 
         $this->commandBus->handle($command);
 

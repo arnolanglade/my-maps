@@ -9,11 +9,8 @@ use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 
 final class ChangeCategoryIconHandler
 {
-    private Categories $categories;
-
-    public function __construct(Categories $categories)
+    public function __construct(private Categories $categories)
     {
-        $this->categories = $categories;
     }
 
     public function __invoke(ChangeCategoryIcon $command): void

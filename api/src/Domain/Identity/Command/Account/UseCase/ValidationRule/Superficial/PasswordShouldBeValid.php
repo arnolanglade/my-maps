@@ -13,7 +13,7 @@ final class PasswordShouldBeValid
     {
         try {
             Password::fromString($password);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $context->buildViolation('account.passwordShouldBeValid')
                 ->addViolation();
         }

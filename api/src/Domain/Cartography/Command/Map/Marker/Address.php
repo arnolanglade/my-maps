@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
-final class Address
+final class Address implements \Stringable
 {
-    private string $address;
-
-    public function __construct(string $address)
+    public function __construct(private string $address)
     {
-        $this->address = $address;
     }
 
     public function __toString(): string

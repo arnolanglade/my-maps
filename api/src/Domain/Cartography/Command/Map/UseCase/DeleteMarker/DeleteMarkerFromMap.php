@@ -13,18 +13,11 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class DeleteMarkerFromMap implements Command
 {
-    public string $cartographer;
-    private string $mapId;
-    private string $markerId;
-
     public function __construct(
-        string $mapId,
-        string $markerId,
-        string $cartographer
+        private string $mapId,
+        private string $markerId,
+        public string $cartographer
     ) {
-        $this->cartographer = $cartographer;
-        $this->mapId = $mapId;
-        $this->markerId = $markerId;
     }
 
     public function cartographer(): string

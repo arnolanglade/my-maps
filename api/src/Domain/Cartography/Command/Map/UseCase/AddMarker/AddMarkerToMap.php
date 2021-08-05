@@ -15,46 +15,26 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class AddMarkerToMap implements Command
 {
-    public string $cartographer;
-    public string $markerId;
-    /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
-    private string $mapId;
-    private string $mapboxId;
-    private float $latitude;
-    private float $longitude;
-    private string $name;
-    private string $address;
     /** @var string[] */
     private array $categories;
-    private string $description;
-    private string $link;
 
     /**
      * @param string[] $categories
      */
     public function __construct(
-        string $mapId,
-        string $markerId,
-        float $latitude,
-        float $longitude,
-        string $name,
-        string $address,
-        string $description,
-        string $link,
+        /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
+        private string $mapId,
+        public string $markerId,
+        private float $latitude,
+        private float $longitude,
+        private string $name,
+        private string $address,
+        private string $description,
+        private string $link,
         array $categories,
-        string $mapboxId,
-        string $cartographer
+        private string $mapboxId,
+        public string $cartographer
     ) {
-        $this->cartographer = $cartographer;
-        $this->mapId = $mapId;
-        $this->mapboxId = $mapboxId;
-        $this->markerId = $markerId;
-        $this->latitude = $latitude;
-        $this->longitude = $longitude;
-        $this->name = $name;
-        $this->address = $address;
-        $this->description = $description;
-        $this->link = $link;
         $this->categories = $categories;
     }
 

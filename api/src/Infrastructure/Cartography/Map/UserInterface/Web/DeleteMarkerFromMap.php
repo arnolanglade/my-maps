@@ -14,29 +14,17 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class DeleteMarkerFromMap implements Controller
 {
-    private CommandBus $commandBus;
-    private TokenStorageInterface $tokenStorage;
-    private HttpKernelInterface $kernel;
-    private RequestStack $requestStack;
-
     public function __construct(
-        CommandBus $commandBus,
-        TokenStorageInterface $tokenStorage,
-        HttpKernelInterface $kernel,
-        RequestStack $requestStack
+        private CommandBus $commandBus,
+        private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface $kernel,
+        private RequestStack $requestStack
     ) {
-        $this->commandBus = $commandBus;
-        $this->tokenStorage = $tokenStorage;
-        $this->kernel = $kernel;
-        $this->requestStack = $requestStack;
     }
 
     public function __invoke(string $mapId, string $markerId): Response
     {
-        $cartographer = '';
-        if (null !== $this->tokenStorage->getToken()) {
-            $cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $cartographer = $this->tokenStorage->getToken()?->getUsername();
 
         $this->commandBus->handle(new Command($mapId, $markerId, $cartographer));
 

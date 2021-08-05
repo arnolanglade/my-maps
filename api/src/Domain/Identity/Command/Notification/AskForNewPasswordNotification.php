@@ -11,15 +11,11 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
 final class AskForNewPasswordNotification implements Notification
 {
-    private Email $recipient;
-    private Username $username;
-    private RenewalPasswordToken $renewalPasswordToken;
-
-    public function __construct(Email $recipient, Username $username, RenewalPasswordToken $renewalPasswordToken)
-    {
-        $this->recipient = $recipient;
-        $this->username = $username;
-        $this->renewalPasswordToken = $renewalPasswordToken;
+    public function __construct(
+        private Email $recipient,
+        private Username $username,
+        private RenewalPasswordToken $renewalPasswordToken
+    ) {
     }
 
     public function isSentTo(string $recipient): bool

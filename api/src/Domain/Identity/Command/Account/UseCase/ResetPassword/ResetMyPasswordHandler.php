@@ -9,11 +9,8 @@ use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
 
 final class ResetMyPasswordHandler
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     public function __invoke(ResetMyPassword $command): void

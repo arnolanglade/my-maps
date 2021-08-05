@@ -15,13 +15,10 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class AskForPassword implements Controller
 {
-    private SerializerInterface $serializer;
-    private CommandBus $commandBus;
-
-    public function __construct(SerializerInterface $serializer, CommandBus $commandBus)
-    {
-        $this->serializer = $serializer;
-        $this->commandBus = $commandBus;
+    public function __construct(
+        private SerializerInterface $serializer,
+        private CommandBus $commandBus
+    ) {
     }
 
     public function __invoke(Request $request): Response

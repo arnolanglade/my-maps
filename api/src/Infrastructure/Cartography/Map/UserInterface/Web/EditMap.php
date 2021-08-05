@@ -15,27 +15,18 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class EditMap implements Controller
 {
-    private SerializerInterface $serializer;
-    private CommandBus $commandBus;
-    private TokenStorageInterface $tokenStorage;
-
     public function __construct(
-        SerializerInterface $serializer,
-        CommandBus $commandBus,
-        TokenStorageInterface $tokenStorage
+        private SerializerInterface $serializer,
+        private CommandBus $commandBus,
+        private TokenStorageInterface $tokenStorage
     ) {
-        $this->serializer = $serializer;
-        $this->commandBus = $commandBus;
-        $this->tokenStorage = $tokenStorage;
     }
 
     public function __invoke(Request $request): Response
     {
         /** @var Command $command */
         $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
-        if (null !== $this->tokenStorage->getToken()) {
-            $command->cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $command->cartographer = $this->tokenStorage->getToken()?->getUsername();
 
         $this->commandBus->handle($command);
 

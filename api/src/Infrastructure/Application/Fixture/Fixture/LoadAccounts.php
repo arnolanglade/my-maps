@@ -10,11 +10,8 @@ use MyMaps\Libraries\MessageBus\Command\MessengerCommandBus;
 
 final class LoadAccounts implements Fixture
 {
-    private MessengerCommandBus $commandBus;
-
-    public function __construct(MessengerCommandBus $commandBus)
+    public function __construct(private MessengerCommandBus $commandBus)
     {
-        $this->commandBus = $commandBus;
     }
 
     public function load(): void

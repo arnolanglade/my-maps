@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
-final class Username
+final class Username implements \Stringable
 {
     private string $username;
 

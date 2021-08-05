@@ -9,11 +9,8 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class OpenProfileHandler
 {
-    private Cartographers $profiles;
-
-    public function __construct(Cartographers $profiles)
+    public function __construct(private Cartographers $profiles)
     {
-        $this->profiles = $profiles;
     }
 
     public function __invoke(OpenProfile $query): ReadModel

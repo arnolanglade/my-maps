@@ -13,7 +13,7 @@ final class EmailShouldBeValid
     {
         try {
             new Email($email);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $context->buildViolation('account.emailShouldBeValid')
                 ->addViolation();
         }

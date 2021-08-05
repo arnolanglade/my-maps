@@ -8,33 +8,16 @@ use MyMaps\Libraries\State;
 
 final class Marker
 {
-    private MarkerId $markerId;
-    private Location $location;
-    private MarkerName $name;
-    private Address $address;
-    private MarkerCategories $categories;
-    private MapboxId $mapboxId;
-    private MarkerDescription $description;
-    private Link $link;
-
     public function __construct(
-        MarkerId $markerId,
-        MapboxId $mapboxId,
-        Location $location,
-        MarkerName $name,
-        Address $address,
-        MarkerDescription $markerDescription,
-        Link $link,
-        MarkerCategories $categories
+        private MarkerId $markerId,
+        private MapboxId $mapboxId,
+        private Location $location,
+        private MarkerName $name,
+        private Address $address,
+        private MarkerDescription $description,
+        private Link $link,
+        private MarkerCategories $categories
     ) {
-        $this->markerId = $markerId;
-        $this->mapboxId = $mapboxId;
-        $this->location = $location;
-        $this->name = $name;
-        $this->address = $address;
-        $this->description = $markerDescription;
-        $this->categories = $categories;
-        $this->link = $link;
     }
 
     /**

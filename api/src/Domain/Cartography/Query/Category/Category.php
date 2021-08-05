@@ -10,13 +10,10 @@ use MyMaps\Libraries\State;
 
 final class Category implements ReadModel
 {
-    private string $code;
-    private string $icon;
-
-    public function __construct(string $code, string $icon)
-    {
-        $this->code = $code;
-        $this->icon = $icon;
+    public function __construct(
+        private string $code,
+        private string $icon
+    ) {
     }
 
     /**

@@ -13,13 +13,10 @@ use MyMaps\Domain\Cartography\Command\Map\Maps;
 
 final class EditMarkerOnMapHandler
 {
-    private Maps $maps;
-    private Categories $categories;
-
-    public function __construct(Maps $maps, Categories $categories)
-    {
-        $this->maps = $maps;
-        $this->categories = $categories;
+    public function __construct(
+        private Maps $maps,
+        private Categories $categories
+    ) {
     }
 
     public function __invoke(EditMarkerOnMap $command): void
@@ -27,7 +24,7 @@ final class EditMarkerOnMapHandler
         foreach ($command->categories() as $categoryCode) {
             try {
                 $this->categories->get(new CategoryCode($categoryCode));
-            } catch (UnknownCategory $e) {
+            } catch (UnknownCategory) {
                 $category = Category::fromCode($categoryCode);
                 $this->categories->add($category);
             }

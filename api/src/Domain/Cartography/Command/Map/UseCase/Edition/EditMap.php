@@ -13,11 +13,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class EditMap implements Command
 {
-    public string $cartographer;
-    private string $mapId;
-    /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
-    private string $name;
-    private string $description;
     /** @var string[] */
     private array $cartographersAllowedToEditMap;
 
@@ -25,17 +20,14 @@ final class EditMap implements Command
      * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
-        string $mapId,
-        string $name,
-        string $description,
+        private string $mapId,
+        /** @Assert\Callback({"MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", "validate"}) */
+        private string $name,
+        private string $description,
         array $cartographersAllowedToEditMap,
-        string $cartographer = ''
+        public string $cartographer = ''
     ) {
-        $this->mapId = $mapId;
-        $this->name = $name;
-        $this->description = $description;
         $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
-        $this->cartographer = $cartographer;
     }
 
     public function cartographer(): string

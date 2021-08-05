@@ -8,11 +8,8 @@ use MyMaps\Libraries\MessageBus\Query\Query;
 
 final class AskForAllCategories implements Query
 {
-    private string $cartographer;
-
-    public function __construct(string $cartographer)
+    public function __construct(private string $cartographer)
     {
-        $this->cartographer = $cartographer;
     }
 
     public function cartographer(): string

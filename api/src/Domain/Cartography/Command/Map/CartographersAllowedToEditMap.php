@@ -6,17 +6,13 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 
-final class CartographersAllowedToEditMap
+final class CartographersAllowedToEditMap implements \Stringable
 {
-    /** @var string[] */
-    private array $cartographers;
-
     /**
      * @param string[] $cartographers
      */
-    public function __construct(array $cartographers)
+    public function __construct(private array $cartographers)
     {
-        $this->cartographers = $cartographers;
     }
 
     public function contains(Username $username): bool

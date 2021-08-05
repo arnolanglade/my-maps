@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
-final class MapId
+final class MapId implements \Stringable
 {
     private string $uuid;
 

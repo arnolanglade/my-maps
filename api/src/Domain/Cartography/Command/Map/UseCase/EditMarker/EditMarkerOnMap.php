@@ -15,43 +15,25 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class EditMarkerOnMap implements Command
 {
-    public string $cartographer;
-    /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
-    private string $mapId;
-    private string $markerId;
-    private string $name;
-    private string $address;
-    private float $latitude;
-    private float $longitude;
     /** @var string[] */
     private array $categories;
-    private string $description;
-    private string $link;
 
     /**
      * @param string[] $categories
      */
     public function __construct(
-        string $mapId,
-        string $markerId,
-        string $name,
-        string $address,
-        string $description,
-        string $link,
-        float $latitude,
-        float $longitude,
+        /** @MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExist() */
+        private string $mapId,
+        private string $markerId,
+        private string $name,
+        private string $address,
+        private string $description,
+        private string $link,
+        private float $latitude,
+        private float $longitude,
         array $categories,
-        string $cartographer = ''
+        public string $cartographer = ''
     ) {
-        $this->cartographer = $cartographer;
-        $this->mapId = $mapId;
-        $this->markerId = $markerId;
-        $this->name = $name;
-        $this->address = $address;
-        $this->description = $description;
-        $this->link = $link;
-        $this->latitude = $latitude;
-        $this->longitude = $longitude;
         $this->categories = $categories;
     }
 
