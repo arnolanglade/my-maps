@@ -14,13 +14,10 @@ use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlMaps implements Maps
 {
-    private Connection $connection;
-    private EventBus $eventBus;
-
-    public function __construct(Connection $connection, EventBus $eventBus)
-    {
-        $this->connection = $connection;
-        $this->eventBus = $eventBus;
+    public function __construct(
+        private Connection $connection,
+        private EventBus $eventBus
+    ) {
     }
 
     public function get(MapId $mapId): Map

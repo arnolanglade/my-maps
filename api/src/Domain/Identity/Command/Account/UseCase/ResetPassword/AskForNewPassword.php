@@ -9,14 +9,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final class AskForNewPassword implements Command
 {
-    /** @Assert\Callback({"MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", "validate"}) */
-    private string $email;
-    public string $renewalPasswordToken;
-
-    public function __construct(string $email, string $renewalPasswordToken = '')
-    {
-        $this->email = $email;
-        $this->renewalPasswordToken = $renewalPasswordToken;
+    public function __construct(
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", 'validate'])]
+        private string $email,
+        public string $renewalPasswordToken = ''
+    ) {
     }
 
     public function email(): string

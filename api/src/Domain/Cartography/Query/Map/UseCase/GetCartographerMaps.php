@@ -8,11 +8,8 @@ use MyMaps\Libraries\MessageBus\Query\Query;
 
 final class GetCartographerMaps implements Query
 {
-    private string $username;
-
-    public function __construct(string $username)
+    public function __construct(private string $username)
     {
-        $this->username = $username;
     }
 
     public function username(): string

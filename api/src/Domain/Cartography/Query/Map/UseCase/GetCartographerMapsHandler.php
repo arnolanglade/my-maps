@@ -9,11 +9,8 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class GetCartographerMapsHandler
 {
-    private Maps $maps;
-
-    public function __construct(Maps $maps)
+    public function __construct(private Maps $maps)
     {
-        $this->maps = $maps;
     }
 
     public function __invoke(GetCartographerMaps $query): ReadModel

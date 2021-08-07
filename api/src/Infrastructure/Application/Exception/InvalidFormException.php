@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Exception\RequestExceptionInterface;
 use Symfony\Component\Messenger\Exception\ValidationFailedException;
 use Symfony\Component\Validator\ConstraintViolationInterface;
 
-final class InvalidFormException extends \Exception implements RequestExceptionInterface
+final class InvalidFormException extends \Exception implements RequestExceptionInterface, \Stringable
 {
     private ValidationFailedException $exception;
 
@@ -33,7 +33,7 @@ final class InvalidFormException extends \Exception implements RequestExceptionI
         return $errors;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         $errors = '';
         foreach ($this->normalize() as $property => $error) {

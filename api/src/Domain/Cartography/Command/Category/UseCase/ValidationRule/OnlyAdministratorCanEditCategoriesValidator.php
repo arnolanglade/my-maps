@@ -14,11 +14,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValidator
 {
-    private Cartographers $cartographers;
-
-    public function __construct(Cartographers $cartographers)
+    public function __construct(private Cartographers $cartographers)
     {
-        $this->cartographers = $cartographers;
     }
 
     /**
@@ -39,7 +36,7 @@ final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValida
                 $this->context->buildViolation('category.onlyAdministratorCanEditCategories')
                     ->addViolation();
             }
-        } catch (UnknownCartographer $e) {
+        } catch (UnknownCartographer) {
             $this->context->buildViolation('category.onlyAdministratorCanEditCategories')
                 ->addViolation();
         }

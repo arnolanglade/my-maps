@@ -13,11 +13,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class RenewalPasswordTokenShouldBeGeneratedValidator extends ConstraintValidator
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     /**
@@ -31,7 +28,7 @@ final class RenewalPasswordTokenShouldBeGeneratedValidator extends ConstraintVal
 
         try {
             $this->accounts->getByToken(new RenewalPasswordToken($token));
-        } catch (UnknownAccount $exception) {
+        } catch (UnknownAccount) {
             $this->context->buildViolation('account.renewalTokenPasswordShouldBeGenerated')
                 ->addViolation();
         }

@@ -13,11 +13,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class UsernameShouldBeUniqueValidator extends ConstraintValidator
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     /**
@@ -34,7 +31,7 @@ final class UsernameShouldBeUniqueValidator extends ConstraintValidator
 
             $this->context->buildViolation('account.usernameShouldBeUnique')
                 ->addViolation();
-        } catch (UnknownAccount $exception) {
+        } catch (UnknownAccount) {
         }
     }
 }

@@ -13,11 +13,8 @@ use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
 class PostgreSqlMaps implements Maps
 {
-    private Connection $connection;
-
-    public function __construct(Connection $connection)
+    public function __construct(private Connection $connection)
     {
-        $this->connection = $connection;
     }
 
     public function get(string $mapId, string $cartographer): ReadModel

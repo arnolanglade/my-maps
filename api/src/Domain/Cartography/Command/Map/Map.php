@@ -17,34 +17,20 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
-final class Map
+final class Map implements \Stringable
 {
     use EventRecorderCapabilities;
-
-    private MapId $mapId;
-    private Username $owner;
-    private MapName $name;
-    private Description $description;
-    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
     /** @var Marker[] */
     private array $markers;
 
-    /**
-     * @param Marker ...$markers
-     */
     public function __construct(
-        MapId $mapId,
-        Username $owner,
-        MapName $name,
-        Description $description,
-        CartographersAllowedToEditMap $cartographersAllowedToEditMap,
+        private MapId $mapId,
+        private Username $owner,
+        private MapName $name,
+        private Description $description,
+        private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         Marker ...$markers
     ) {
-        $this->mapId = $mapId;
-        $this->owner = $owner;
-        $this->name = $name;
-        $this->description = $description;
-        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
         $this->markers = $markers;
 
         $this->recordEvent(new MapCreated(

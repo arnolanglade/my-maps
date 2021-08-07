@@ -13,11 +13,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class MapShouldExistValidator extends ConstraintValidator
 {
-    private Maps $maps;
-
-    public function __construct(Maps $maps)
+    public function __construct(private Maps $maps)
     {
-        $this->maps = $maps;
     }
 
     /**
@@ -31,7 +28,7 @@ final class MapShouldExistValidator extends ConstraintValidator
 
         try {
             $this->maps->get(new MapId($mapId));
-        } catch (UnknownMap | \InvalidArgumentException $exception) {
+        } catch (UnknownMap | \InvalidArgumentException) {
             $this->context->buildViolation('map.unknownMap')
                 ->addViolation();
         }

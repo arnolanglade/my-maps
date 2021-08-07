@@ -12,11 +12,8 @@ use Ramsey\Uuid\Uuid;
 
 final class LoadMaps implements Fixture
 {
-    private MessengerCommandBus $commandBus;
-
-    public function __construct(MessengerCommandBus $commandBus)
+    public function __construct(private MessengerCommandBus $commandBus)
     {
-        $this->commandBus = $commandBus;
     }
 
     public function load(): void

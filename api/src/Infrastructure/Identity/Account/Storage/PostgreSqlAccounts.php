@@ -16,13 +16,10 @@ use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlAccounts implements Accounts
 {
-    private Connection $connection;
-    private EventBus $eventBus;
-
-    public function __construct(Connection $connection, EventBus $eventBus)
-    {
-        $this->connection = $connection;
-        $this->eventBus = $eventBus;
+    public function __construct(
+        private Connection $connection,
+        private EventBus $eventBus
+    ) {
     }
 
     public function getByEmail(Email $email): Account

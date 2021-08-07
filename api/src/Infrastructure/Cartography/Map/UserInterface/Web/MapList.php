@@ -14,24 +14,16 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 final class MapList implements Controller
 {
-    private QueryBus $queryBus;
-    private TokenStorageInterface $tokenStorage;
-
     public function __construct(
-        QueryBus $queryBus,
-        TokenStorageInterface $tokenStorage
+        private QueryBus $queryBus,
+        private TokenStorageInterface $tokenStorage
     ) {
-        $this->queryBus = $queryBus;
-        $this->tokenStorage = $tokenStorage;
     }
 
     public function __invoke(Request $request): Response
     {
-        $response = new \stdClass();
-        if (null !== $this->tokenStorage->getToken()) {
-            $cartographer = $this->tokenStorage->getToken()->getUsername();
-            $response = $this->queryBus->handle(new GetCartographerMaps($cartographer))->normalize();
-        }
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $response = $this->queryBus->handle(new GetCartographerMaps($cartographer))->normalize();
 
         return new JsonResponse($response);
     }

@@ -13,28 +13,14 @@ final class Account
 {
     use EventRecorderCapabilities;
 
-    private AccountId $accountId;
-    private Username $username;
-    private Email $email;
-    private Password $password;
-    private ?RenewalPasswordToken $renewalPasswordToken;
-    private Role $role;
-
     public function __construct(
-        AccountId $accountId,
-        Username $username,
-        Email $email,
-        Password $password,
-        Role $role,
-        ?RenewalPasswordToken $renewalPasswordToken = null
+        private AccountId $accountId,
+        private Username $username,
+        private Email $email,
+        private Password $password,
+        private Role $role,
+        private ?RenewalPasswordToken $renewalPasswordToken = null
     ) {
-        $this->accountId = $accountId;
-        $this->username = $username;
-        $this->email = $email;
-        $this->password = $password;
-        $this->role = $role;
-        $this->renewalPasswordToken = $renewalPasswordToken;
-
         $this->recordEvent(new AccountCreated(
             $accountId,
             $username,

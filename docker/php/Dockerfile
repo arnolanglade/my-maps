@@ -25,24 +25,24 @@ RUN echo 'APT::Install-Recommends "0" ; APT::Install-Suggests "0" ;' > /etc/apt/
     sh -c 'echo "deb https://packages.sury.org/php/ buster main" > /etc/apt/sources.list.d/php.list' &&\
     apt-get update && \
     apt-get --yes install \
-        php7.4-fpm \
-        php7.4-cli \
-        php7.4-imagick \
-        php7.4-intl \
-        php7.4-mbstring \
-        php7.4-opcache \
-        php7.4-pgsql \
-        php7.4-curl \
-        php7.4-xml \
-        php7.4-zip && \
+        php8.0-fpm \
+        php8.0-cli \
+        php8.0-imagick \
+        php8.0-intl \
+        php8.0-mbstring \
+        php8.0-opcache \
+        php8.0-pgsql \
+        php8.0-curl \
+        php8.0-xml \
+        php8.0-zip && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
-    ln -s /usr/sbin/php-fpm7.4 /usr/local/sbin/php-fpm && \
+    ln -s /usr/sbin/php-fpm8.0 /usr/local/sbin/php-fpm && \
     mkdir -p /run/php
 
-COPY docker/php/my-maps.ini /etc/php/7.4/cli/conf.d/99-my-maps.ini
-COPY docker/php/my-maps.ini /etc/php/7.4/fpm/conf.d/99-my-maps.ini
-COPY docker/php/fpm.conf /etc/php/7.4/fpm/php-fpm.conf
+COPY docker/php/my-maps.ini /etc/php/8.0/cli/conf.d/99-my-maps.ini
+COPY docker/php/my-maps.ini /etc/php/8.0/fpm/conf.d/99-my-maps.ini
+COPY docker/php/fpm.conf /etc/php/8.0/fpm/php-fpm.conf
 
 RUN usermod --uid ${USER_ID} www-data && groupmod --gid ${GROUP_ID} www-data && \
     mkdir -p /srv/my-maps/var && \
@@ -59,13 +59,13 @@ ENV PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=1
 RUN apt-get update && \
     apt-get --yes install git \
         unzip \
-        php7.4-xdebug && \
+        php8.0-xdebug && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* \
     mkdir /home/.composer
 
-COPY docker/php/xdebug.ini /etc/php/7.4/cli/conf.d/99-my-maps-xdebug.ini
-COPY docker/php/xdebug.ini /etc/php/7.4/fpm/conf.d/99-my-maps-xdebug.ini
+COPY docker/php/xdebug.ini /etc/php/8.0/cli/conf.d/99-my-maps-xdebug.ini
+COPY docker/php/xdebug.ini /etc/php/8.0/fpm/conf.d/99-my-maps-xdebug.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 RUN chmod +x /usr/local/bin/composer

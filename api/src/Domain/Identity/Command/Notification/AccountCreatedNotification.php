@@ -10,13 +10,10 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
 final class AccountCreatedNotification implements Notification
 {
-    private Email $recipient;
-    private Username $username;
-
-    public function __construct(Email $recipient, Username $username)
-    {
-        $this->recipient = $recipient;
-        $this->username = $username;
+    public function __construct(
+        private Email $recipient,
+        private Username $username
+    ) {
     }
 
     public function toEmail(): TemplatedEmail

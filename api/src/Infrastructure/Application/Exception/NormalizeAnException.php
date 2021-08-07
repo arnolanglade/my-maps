@@ -9,11 +9,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 final class NormalizeAnException implements NormalizerInterface
 {
-    private NormalizerInterface $problemNormalizer;
-
-    public function __construct(NormalizerInterface $problemNormalizer)
+    public function __construct(private NormalizerInterface $problemNormalizer)
     {
-        $this->problemNormalizer = $problemNormalizer;
     }
 
     /**

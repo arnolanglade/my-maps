@@ -13,12 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 final class TruncateTable extends Command
 {
     protected static $defaultName = 'database:table:truncate';
-    private Database $database;
 
-    public function __construct(Database $database)
+    public function __construct(private Database $database)
     {
-        $this->database = $database;
-
         parent::__construct();
     }
 

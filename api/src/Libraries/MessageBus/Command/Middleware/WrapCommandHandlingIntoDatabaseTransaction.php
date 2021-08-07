@@ -11,11 +11,8 @@ use Symfony\Component\Messenger\Stamp\HandledStamp;
 
 class WrapCommandHandlingIntoDatabaseTransaction implements MiddlewareInterface
 {
-    private Connection $connection;
-
-    public function __construct(Connection $connection)
+    public function __construct(private Connection $connection)
     {
-        $this->connection = $connection;
     }
 
     final public function handle(Envelope $envelope, StackInterface $stack): Envelope

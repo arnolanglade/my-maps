@@ -8,15 +8,11 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class CartographerRegistered implements Event
 {
-    private Username $username;
-    private Email $email;
-    private Role $role;
-
-    public function __construct(Username $username, Email $email, Role $role)
-    {
-        $this->username = $username;
-        $this->email = $email;
-        $this->role = $role;
+    public function __construct(
+        private Username $username,
+        private Email $email,
+        private Role $role
+    ) {
     }
 
     public function username(): Username

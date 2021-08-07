@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
-final class MarkerId
+final class MarkerId implements \Stringable
 {
-    private string $markerId;
-
-    public function __construct(string $markerId)
+    public function __construct(private string $markerId)
     {
-        $this->markerId = $markerId;
     }
 
     public function equals(MarkerId $markerId): bool

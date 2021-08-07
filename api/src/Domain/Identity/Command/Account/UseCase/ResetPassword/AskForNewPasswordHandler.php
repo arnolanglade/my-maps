@@ -11,11 +11,8 @@ use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 
 final class AskForNewPasswordHandler
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     public function __invoke(AskForNewPassword $command): void
@@ -24,7 +21,7 @@ final class AskForNewPasswordHandler
             $account = $this->accounts->getByEmail(new Email($command->email()));
             $account->askForNewPassword(new RenewalPasswordToken($command->renewalPasswordToken()));
             $this->accounts->add($account);
-        } catch (UnknownAccount $e) {
+        } catch (UnknownAccount) {
         }
     }
 }

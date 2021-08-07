@@ -8,21 +8,12 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class MapCreated implements Event
 {
-    private MapId $mapId;
-    private MapName $name;
-    private Description $description;
-    private CartographersAllowedToEditMap $cartographersAllowedToEditMap;
-
     public function __construct(
-        MapId $mapId,
-        MapName $name,
-        Description $description,
-        CartographersAllowedToEditMap $cartographersAllowedToEditMap
+        private MapId $mapId,
+        private MapName $name,
+        private Description $description,
+        private CartographersAllowedToEditMap $cartographersAllowedToEditMap
     ) {
-        $this->mapId = $mapId;
-        $this->name = $name;
-        $this->description = $description;
-        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
 
     public function mapId(): MapId

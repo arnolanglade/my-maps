@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
-final class Description
+final class Description implements \Stringable
 {
-    private string $description;
-
-    public function __construct(string $description)
+    public function __construct(private string $description)
     {
-        $this->description = $description;
     }
 
     public function __toString(): string

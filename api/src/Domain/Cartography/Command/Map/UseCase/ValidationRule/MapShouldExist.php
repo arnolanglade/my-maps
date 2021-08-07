@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 
 use Symfony\Component\Validator\Constraint;
 
-/** @Annotation */
+#[\Attribute]
 final class MapShouldExist extends Constraint
 {
 }

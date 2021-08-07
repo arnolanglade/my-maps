@@ -10,11 +10,8 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 
 final class DeleteMarkerFromMapHandler
 {
-    private Maps $maps;
-
-    public function __construct(Maps $maps)
+    public function __construct(private Maps $maps)
     {
-        $this->maps = $maps;
     }
 
     public function __invoke(DeleteMarkerFromMap $command): void

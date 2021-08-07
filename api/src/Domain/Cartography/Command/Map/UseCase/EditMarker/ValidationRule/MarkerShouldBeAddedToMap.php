@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRul
 
 use Symfony\Component\Validator\Constraint;
 
-/** @Annotation */
+#[\Attribute]
 final class MarkerShouldBeAddedToMap extends Constraint
 {
     public function getTargets(): string

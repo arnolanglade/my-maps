@@ -13,37 +13,36 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class AddMarkerToMap implements Controller
 {
-    private SerializerInterface $serializer;
-    private CommandBus $commandBus;
-    private TokenStorageInterface $tokenStorage;
-    private HttpKernelInterface $kernel;
-    private RequestStack $requestStack;
-
     public function __construct(
-        SerializerInterface $serializer,
-        CommandBus $commandBus,
-        TokenStorageInterface $tokenStorage,
-        HttpKernelInterface $kernel,
-        RequestStack $requestStack
-    ) {
-        $this->serializer = $serializer;
-        $this->commandBus = $commandBus;
-        $this->tokenStorage = $tokenStorage;
-        $this->kernel = $kernel;
-        $this->requestStack = $requestStack;
+        private SerializerInterface   $serializer,
+        private CommandBus            $commandBus,
+        private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface   $kernel,
+        private RequestStack          $requestStack
+    )
+    {
     }
 
     public function __invoke(Request $request): Response
     {
         /** @var Command $command */
-        $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
-        if (null !== $this->tokenStorage->getToken()) {
-            $command->cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $command = $this->serializer->deserialize(
+            $request->getContent(),
+            Command::class,
+            'json',
+            [
+                AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
+                    Command::class => [
+                        'cartographer' => $this->tokenStorage->getToken()?->getUsername() ?? '',
+                    ],
+                ],
+            ]
+        );
 
         $command->markerId = Uuid::uuid4()->toString();
 

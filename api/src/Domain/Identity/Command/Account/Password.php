@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Identity\Command\Account;
 
 use Safe\Exceptions\PasswordException;
 
-final class Password
+final class Password implements \Stringable
 {
     private string $hash;
 
@@ -27,7 +27,7 @@ final class Password
 
         try {
             $hash = \Safe\password_hash($password, PASSWORD_BCRYPT);
-        } catch (PasswordException $exception) {
+        } catch (PasswordException) {
             throw new \InvalidArgumentException('Impossible to hash password');
         }
 

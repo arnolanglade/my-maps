@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-final class RenewalPasswordToken
+final class RenewalPasswordToken implements \Stringable
 {
-    private string $token;
-
-    public function __construct(string $token)
+    public function __construct(private string $token)
     {
-        $this->token = $token;
     }
 
     public function __toString(): string

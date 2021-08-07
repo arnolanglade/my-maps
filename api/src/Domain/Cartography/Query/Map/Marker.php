@@ -10,40 +10,20 @@ use Safe\Exceptions\ArrayException;
 
 final class Marker implements ReadModel
 {
-    private string $markerId;
-    private string $mapboxId;
-    private float $latitude;
-    private float $longitude;
-    private string $name;
-    private string $address;
-    private string $description;
-    private string $link;
-    /** @var array<int, array{code: string, icon: string}>} */
-    private array $categories;
-
     /**
      * @param array<int, array{code: string, icon: string}> $categories
      */
     public function __construct(
-        string $markerId,
-        string $mapboxId,
-        float $latitude,
-        float $longitude,
-        string $name,
-        string $address,
-        string $description,
-        string $link,
-        array $categories
+        private string $markerId,
+        private string $mapboxId,
+        private float $latitude,
+        private float $longitude,
+        private string $name,
+        private string $address,
+        private string $description,
+        private string $link,
+        private array $categories
     ) {
-        $this->markerId = $markerId;
-        $this->mapboxId = $mapboxId;
-        $this->latitude = $latitude;
-        $this->longitude = $longitude;
-        $this->name = $name;
-        $this->address = $address;
-        $this->description = $description;
-        $this->link = $link;
-        $this->categories = $categories;
     }
 
     /**

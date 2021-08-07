@@ -13,7 +13,7 @@ final class UsernameShouldBeValid
     {
         try {
             new Username($username);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $context->buildViolation('account.usernameShouldBeValid')
                 ->addViolation();
         }

@@ -9,7 +9,6 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -17,24 +16,12 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class CreateMap implements Controller
 {
-    private SerializerInterface $serializer;
-    private CommandBus $commandBus;
-    private TokenStorageInterface $tokenStorage;
-    private HttpKernelInterface $kernel;
-    private RequestStack $requestStack;
-
     public function __construct(
-        SerializerInterface $serializer,
-        CommandBus $commandBus,
-        TokenStorageInterface $tokenStorage,
-        HttpKernelInterface $kernel,
-        RequestStack $requestStack
+        private SerializerInterface $serializer,
+        private CommandBus $commandBus,
+        private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface $kernel,
     ) {
-        $this->serializer = $serializer;
-        $this->commandBus = $commandBus;
-        $this->tokenStorage = $tokenStorage;
-        $this->kernel = $kernel;
-        $this->requestStack = $requestStack;
     }
 
     public function __invoke(Request $request): Response
@@ -42,9 +29,7 @@ final class CreateMap implements Controller
         /** @var Command $command */
         $command = $this->serializer->deserialize($request->getContent(), Command::class, 'json');
         $command->mapId = Uuid::uuid4()->toString();
-        if (null !== $this->tokenStorage->getToken()) {
-            $command->cartographer = $this->tokenStorage->getToken()->getUsername();
-        }
+        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
 
         $this->commandBus->handle($command);
 

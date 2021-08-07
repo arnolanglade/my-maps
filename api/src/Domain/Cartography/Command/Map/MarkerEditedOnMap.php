@@ -15,33 +15,16 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class MarkerEditedOnMap implements Event
 {
-    private MapId $mapId;
-    private MarkerId $markerId;
-    private MarkerName $name;
-    private Address $address;
-    private MarkerCategories $newCategories;
-    private Link $link;
-    private MarkerDescription $description;
-    private Location $location;
-
     public function __construct(
-        MapId $mapId,
-        MarkerId $markerId,
-        MarkerName $name,
-        Address $address,
-        MarkerDescription $description,
-        Link $link,
-        Location $location,
-        MarkerCategories $newCategories
+        private MapId $mapId,
+        private MarkerId $markerId,
+        private MarkerName $name,
+        private Address $address,
+        private MarkerDescription $description,
+        private Link $link,
+        private Location $location,
+        private MarkerCategories $newCategories
     ) {
-        $this->mapId = $mapId;
-        $this->markerId = $markerId;
-        $this->name = $name;
-        $this->address = $address;
-        $this->description = $description;
-        $this->link = $link;
-        $this->location = $location;
-        $this->newCategories = $newCategories;
     }
 
     public function mapId(): MapId

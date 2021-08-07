@@ -13,11 +13,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 final class OnlyCartographyCanCreateMapValidator extends ConstraintValidator
 {
-    private Cartographers $cartographers;
-
-    public function __construct(Cartographers $cartographers)
+    public function __construct(private Cartographers $cartographers)
     {
-        $this->cartographers = $cartographers;
     }
 
     /**
@@ -31,7 +28,7 @@ final class OnlyCartographyCanCreateMapValidator extends ConstraintValidator
 
         try {
             $this->cartographers->get(new Username($cartographer));
-        } catch (UnknownCartographer $exception) {
+        } catch (UnknownCartographer) {
             $this->context->buildViolation('cartographer.onlyCartographerCanCreateMap')
                 ->addViolation();
         }

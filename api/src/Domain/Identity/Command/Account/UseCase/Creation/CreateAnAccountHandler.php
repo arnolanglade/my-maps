@@ -9,11 +9,8 @@ use MyMaps\Domain\Identity\Command\Account\Accounts;
 
 final class CreateAnAccountHandler
 {
-    private Accounts $accounts;
-
-    public function __construct(Accounts $accounts)
+    public function __construct(private Accounts $accounts)
     {
-        $this->accounts = $accounts;
     }
 
     public function __invoke(CreateAnAccount $command): void

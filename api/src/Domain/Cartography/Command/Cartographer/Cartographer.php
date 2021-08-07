@@ -11,19 +11,11 @@ final class Cartographer
 {
     use EventRecorderCapabilities;
 
-    private Username $username;
-    private Email $email;
-    private Role $role;
-
     public function __construct(
-        Username $username,
-        Email $email,
-        Role $role
+        private Username $username,
+        private Email $email,
+        private Role $role
     ) {
-        $this->username = $username;
-        $this->email = $email;
-        $this->role = $role;
-
         $this->recordEvent(new CartographerRegistered($username, $email, $role));
     }
 

@@ -9,15 +9,11 @@ use MyMaps\Libraries\State;
 
 final class Profile implements ReadModel
 {
-    private string $username;
-    private string $email;
-    private bool $isAdmin;
-
-    public function __construct(string $username, string $email, bool $isAdmin)
-    {
-        $this->username = $username;
-        $this->email = $email;
-        $this->isAdmin = $isAdmin;
+    public function __construct(
+        private string $username,
+        private string $email,
+        private bool $isAdmin
+    ) {
     }
 
     /**

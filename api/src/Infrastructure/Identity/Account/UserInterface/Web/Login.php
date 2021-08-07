@@ -11,11 +11,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 final class Login implements Controller
 {
-    private TokenStorageInterface $tokenStorage;
-
-    public function __construct(TokenStorageInterface $tokenStorage)
+    public function __construct(private TokenStorageInterface $tokenStorage)
     {
-        $this->tokenStorage = $tokenStorage;
     }
 
     public function __invoke(): Response

@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Category;
 
-final class Icon
+final class Icon implements \Stringable
 {
-    private string $code;
-
-    public function __construct(string $code)
+    public function __construct(private string $code)
     {
-        $this->code = $code;
     }
 
     public static function none(): self

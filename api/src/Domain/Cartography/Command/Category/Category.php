@@ -11,14 +11,10 @@ final class Category
 {
     use EventRecorderCapabilities;
 
-    private CategoryCode $code;
-    private Icon $icon;
-
-    public function __construct(CategoryCode $code, Icon $icon)
-    {
-        $this->code = $code;
-        $this->icon = $icon;
-
+    public function __construct(
+        private CategoryCode $code,
+        private Icon $icon
+    ) {
         $this->recordEvent(new CategoryCreated($code, $icon));
     }
 

@@ -4,13 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account;
 
-final class Role
+final class Role implements \Stringable
 {
-    private bool $isAdmin;
-
-    public function __construct(bool $isAdmin)
+    public function __construct(private bool $isAdmin)
     {
-        $this->isAdmin = $isAdmin;
     }
 
     public static function user(): self

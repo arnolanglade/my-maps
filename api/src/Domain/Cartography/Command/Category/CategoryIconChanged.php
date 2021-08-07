@@ -8,13 +8,10 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 
 final class CategoryIconChanged implements Event
 {
-    private CategoryCode $categoryCode;
-    private Icon $icon;
-
-    public function __construct(CategoryCode $categoryCode, Icon $icon)
-    {
-        $this->categoryCode = $categoryCode;
-        $this->icon = $icon;
+    public function __construct(
+        private CategoryCode $categoryCode,
+        private Icon $icon
+    ) {
     }
 
     public function categoryCode(): CategoryCode
