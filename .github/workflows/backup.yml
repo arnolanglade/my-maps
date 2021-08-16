@@ -26,7 +26,7 @@ jobs:
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
                   sudo docker/install-docker-compose.sh
-                  make db-backup
+                  make dump.sql
             - name: Save artefact
               uses: actions/upload-artifact@v2
               with:
