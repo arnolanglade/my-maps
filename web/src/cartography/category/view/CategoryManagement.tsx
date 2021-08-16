@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
-import {ColDef, DataGrid, ValueFormatterParams} from '@material-ui/data-grid';
+import {GridColDef, DataGrid, GridValueFormatterParams} from '@material-ui/data-grid';
 import {IconSetAutocomplete} from "../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 import {CategoryDatagridRow} from "../domain";
@@ -154,7 +154,7 @@ const CategoryManagement: React.FC = () => {
                         field: 'icon',
                         width: 300,
                         headerName: formatMessage({id: 'icon'}),
-                        renderCell: (params: ValueFormatterParams) => (
+                        renderCell: (params: GridValueFormatterParams) => (
                             <IconSetAutocomplete
                                 value={params.value as string}
                                 className={classes.iconAutocomplete}
@@ -164,7 +164,7 @@ const CategoryManagement: React.FC = () => {
                             />
                         )
                     }
-                ] as ColDef[]}
+                ] as GridColDef[]}
                 rows={categories}
             />
         </PageLayout>
