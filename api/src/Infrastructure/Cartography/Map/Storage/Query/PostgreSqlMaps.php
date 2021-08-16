@@ -89,6 +89,7 @@ class PostgreSqlMaps implements Maps
                            null as markers 
                     FROM map 
                     WHERE cartographer = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
+                    ORDER BY map.name ASC 
 SQL;
 
                 /* @phpstan-ignore-next-line */
