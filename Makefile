@@ -59,7 +59,7 @@ dump.sql:
 	docker-compose exec -T database pg_dump -U my_maps my_maps > dump.sql
 
 .PHONY: db-restore
-db-restore: dump.sql
+db-restore: dump.sql db
 	docker-compose exec -T database psql -U my_maps my_maps < dump.sql
 
 .PHONY: fixtures
