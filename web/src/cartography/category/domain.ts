@@ -1,6 +1,6 @@
-import {RowModel} from "@material-ui/data-grid";
+import {GridRowModel} from "@material-ui/data-grid";
 
-export type CategoryDatagridRow = RowModel;
+export type CategoryDatagridRow = GridRowModel;
 
 export class Category {
     public readonly code: string;
