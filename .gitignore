@@ -1,2 +1,4 @@
 .idea
-dumps.sql
+dump.sql
+api/var
+api/vendor

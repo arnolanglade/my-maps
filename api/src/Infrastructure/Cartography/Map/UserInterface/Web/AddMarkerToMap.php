@@ -19,13 +19,12 @@ use Symfony\Component\Serializer\SerializerInterface;
 final class AddMarkerToMap implements Controller
 {
     public function __construct(
-        private SerializerInterface   $serializer,
-        private CommandBus            $commandBus,
+        private SerializerInterface $serializer,
+        private CommandBus $commandBus,
         private TokenStorageInterface $tokenStorage,
-        private HttpKernelInterface   $kernel,
-        private RequestStack          $requestStack
-    )
-    {
+        private HttpKernelInterface $kernel,
+        private RequestStack $requestStack
+    ) {
     }
 
     public function __invoke(Request $request): Response

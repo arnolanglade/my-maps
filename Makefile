@@ -46,7 +46,7 @@ deploy:
 ### Database
 .PHONY: db
 db: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-db: api/vendor
+db:
 	docker-compose run --rm fpm bin/console doctrine:database:drop --force --no-interaction
 	docker-compose run --rm fpm bin/console doctrine:database:create --no-interaction
 
@@ -54,18 +54,17 @@ db: api/vendor
 db-migration:
 	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
-.PHONY: db-backup
-db-backup: export DOCKER_HOST=ssh://debian@vps784960.ovh.net
-db-backup:
-	docker-compose exec -T database pg_dump -U $(POSTGRES_USER) $(POSTGRES_DB) > dump.sql
+dump.sql: export DOCKER_HOST=ssh://debian@vps784960.ovh.net
+dump.sql:
+	docker-compose exec -T database pg_dump -U my_maps my_maps > dump.sql
 
 .PHONY: db-restore
-db-restore:
-	docker-compose exec -T database psql -U $(POSTGRES_USER) $(POSTGRES_DB) < dump.sql
+db-restore: dump.sql db
+	docker-compose exec -T database psql -U my_maps my_maps < dump.sql
 
 .PHONY: fixtures
 fixtures: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-fixtures: api/vendor
+fixtures:
 	docker-compose run --rm fpm bin/console fixtures:load
 
 ### Application dependencies
@@ -115,27 +114,27 @@ api/vendor: api/composer.lock ~/.cache/composer
 
 .PHONY: lint-yaml
 lint-yaml: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-lint-yaml: api/vendor
+lint-yaml:
 	docker-compose run --rm fpm bin/console lint:yaml config --parse-tags
 
 .PHONY: lint-container
 lint-container: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-lint-container: api/vendor
+lint-container:
 	docker-compose run --rm fpm bin/console lint:container
 
 .PHONY: lint-twig
 lint-twig: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-lint-twig: api/vendor
+lint-twig:
 	docker-compose run --rm fpm bin/console lint:twig emails
 
 .PHONY: cs
 cs: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-cs: api/vendor
+cs:
 	docker-compose run --rm fpm vendor/bin/php-cs-fixer fix --config=config/tests/php-cs-fixer.php
 
 .PHONY: phpstan
 phpstan: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-phpstan: api/vendor
+phpstan:
 	docker-compose run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: lint-api
@@ -143,17 +142,17 @@ lint-api: api/vendor api/var lint-yaml lint-container lint-twig cs phpstan
 
 .PHONY: unit-api
 unit-api: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-unit-api: api/vendor
+unit-api:
 	docker-compose run --rm fpm vendor/bin/phpspec --config config/tests/phpspec.yaml run
 
 .PHONY: integration
 integration: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-integration: api/vendor
+integration:
 	docker-compose run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s integration --append-snippets
 
 .PHONY: use-case
 use-case: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-use-case: api/vendor
+use-case:
 	docker-compose run -e APP_ENV=test --rm fpm vendor/bin/behat --config config/tests/behat.yaml --format progress -s use-case --append-snippets
 
 .PHONY: api-tests
