@@ -17,13 +17,13 @@ describe('Marker Icon commponent', () => {
     });
 
     test('it displays nothing if the icon does not belong to the icon set', async () => {
-        const {container} = render(
+        const {markerIcon} = render(
             <MarkerIcon
                 icon="icon"
             />
         );
 
-        expect(container).toBeEmpty()
+        expect(markerIcon).toBeUndefined()
     });
 });
 

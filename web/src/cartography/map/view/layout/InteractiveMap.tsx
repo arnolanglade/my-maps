@@ -2,7 +2,8 @@ import React, {useCallback, useRef, useState, MouseEvent} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import ReactMapGL, {
-    DragEvent,
+    MapRef,
+    MapEvent,
     GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
@@ -69,7 +70,7 @@ const MapMarker: React.FC<{
             longitude={marker.longitude()}
             latitude={marker.latitude()}
             draggable={draggable}
-            onDragEnd={(event: DragEvent) => {
+            onDragEnd={(event: { lngLat: [number, number]}) => {
                 if (onDraggedToNewLocation) {
                     onDraggedToNewLocation(event.lngLat[1], event.lngLat[0])
                 }
@@ -128,7 +129,7 @@ const InteractiveMap: React.FC<{
 }) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
-    const mapReference = useRef<ReactMapGL>(null);
+    const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
@@ -186,14 +187,14 @@ const InteractiveMap: React.FC<{
 
             <ReactMapGL
                 ref={mapReference}
+                {...mapViewport}
                 width="100%"
                 height="100%"
-                {...mapViewport}
                 mapStyle="mapbox://styles/mapbox/streets-v9"
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
-                onClick={(event) => {
-                    if (2 === event.srcEvent.button && isEditable) {
+                onClick={(event: MapEvent) => {
+                    if (event.rightButton && isEditable) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
