@@ -159,7 +159,7 @@ const CategoryManagement: React.FC = () => {
                                 value={params.value as string}
                                 className={classes.iconAutocomplete}
                                 onChange={async (selectedIcon: string) => {
-                                    await changeIcon(params.getValue('code') as string, selectedIcon)
+                                    await changeIcon(params.getValue(params.id, 'code') as string, selectedIcon)
                                 }}
                             />
                         )

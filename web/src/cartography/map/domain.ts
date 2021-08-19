@@ -1,4 +1,3 @@
-import {Bounds, WebMercatorViewportOptions} from "viewport-mercator-project";
 import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {iconSet} from "../component";
@@ -70,7 +69,20 @@ export class SearchResultProperties {
 
 // Map
 
-export type MapViewport = WebMercatorViewportOptions
+export type MapViewport = {
+    width: number;
+    height: number;
+    latitude?: number;
+    longitude?: number;
+    position?: number[];
+    zoom?: number;
+    pitch?: number;
+    bearing?: number;
+    altitude?: number;
+    fovy?: number;
+    nearZMultiplier?: number;
+    farZMultiplier?: number;
+};
 
 export type MapState = {
     mapId: string,
@@ -261,7 +273,7 @@ export class Map {
         );
 
         const viewport = new WebMercatorViewport(mapViewPort).fitBounds(
-            bounds.toArray() as Bounds,
+            bounds.toArray() as [[number, number], [number, number]],
             {
                 padding: 100,
             }

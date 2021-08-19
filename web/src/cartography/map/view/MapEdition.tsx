@@ -38,6 +38,8 @@ const MapEdition: React.FC = () => {
     const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
     const [mapViewport, setMapViewport] = useState<MapViewport>({
+        width: 500,
+        height: 500,
         latitude: 46.2276,
         longitude: 2.2137,
         zoom: 5,
