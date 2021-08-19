@@ -10,33 +10,22 @@ import ReactMapGL, {
     ScaleControl
 } from "react-map-gl";
 import {
+    Box,
     Menu,
     MenuItem,
-    PopoverPosition
+    PopoverPosition,
 } from "@material-ui/core";
+import {Add, Edit} from "@material-ui/icons";
 import Geocoder from "react-map-gl-geocoder";
-import {MarkerIcon} from "../../../component";
+import {MarkerIcon, IconButton} from "../../../component";
 import {
     SearchResult,
     MapViewport,
     Marker,
-    SearchResultProperties
+    SearchResultProperties,
 } from "../../domain";
 
 const useStyles = makeStyles((theme) => ({
-    control: {
-        position: 'absolute',
-        right: 10,
-        bottom: 30
-    },
-    navigationControl: {
-        marginTop: 10,
-    },
-    scaleControl: {
-        position: 'absolute',
-        left: 100,
-        bottom: 10
-    },
     geocoderContainer: {
         position: 'absolute',
         left: 10,
@@ -47,6 +36,19 @@ const useStyles = makeStyles((theme) => ({
         },
         [theme.breakpoints.up('sm')]: {
             width: 480,
+        },
+    },
+    mapAction: {
+        position: 'absolute',
+        zIndex: 1000,
+        width: 52,
+        [theme.breakpoints.down('sm')]: {
+            top: 60,
+            right: 0,
+        },
+        [theme.breakpoints.up('sm')]: {
+            top: 10,
+            right: 10,
         },
     },
     marker: {
@@ -114,6 +116,8 @@ const InteractiveMap: React.FC<{
     onMarkerClick: (marker: Marker) => void,
     onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
+    onCreateMapDialogOpened: () => void,
+    onEditMapDialogOpened: () => void,
 }> = ({
     markers,
     searchResult,
@@ -125,7 +129,9 @@ const InteractiveMap: React.FC<{
     onSearchResultSelected,
     onMarkerClick,
     onMarkerDraggedToNewLocation,
-    onManualMarkerAddition
+    onManualMarkerAddition,
+    onCreateMapDialogOpened,
+    onEditMapDialogOpened,
 }) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
@@ -184,6 +190,29 @@ const InteractiveMap: React.FC<{
                 ref={geocoderContainerReference}
                 className={classes.geocoderContainer}
             />
+
+            <Box className={classes.mapAction}>
+                <IconButton
+                    title="cartography.createMap"
+                    placement="right"
+                    id="create-map"
+                    onClick={onCreateMapDialogOpened}
+                >
+                    <Add/>
+                </IconButton>
+
+                {
+                    isEditable &&
+                    <IconButton
+                        title="cartography.editMap"
+                        placement="right"
+                        id="edit-map"
+                        onClick={onEditMapDialogOpened}
+                    >
+                        <Edit/>
+                    </IconButton>
+                }
+            </Box>
 
             <ReactMapGL
                 ref={mapReference}
@@ -260,21 +289,19 @@ const InteractiveMap: React.FC<{
                     })
                 }
 
-                <div className={classes.control}>
-                    <GeolocateControl
-                        positionOptions={{enableHighAccuracy: true}}
-                        trackUserLocation={true}
-                    />
+                <GeolocateControl
+                    positionOptions={{enableHighAccuracy: true}}
+                    style={{right: 10, bottom: 30}}
+                    trackUserLocation={true}
+                />
 
-                    <NavigationControl className={classes.navigationControl}/>
-                </div>
+                <NavigationControl style={{right: 10, bottom: 64}}/>
 
-                <div className={classes.scaleControl}>
-                    <ScaleControl
-                        maxWidth={100}
-                        unit="metric"
-                    />
-                </div>
+                <ScaleControl
+                    maxWidth={100}
+                    style={{left: 100, bottom: 10}}
+                    unit="metric"
+                />
             </ReactMapGL>
         </span>
     );
