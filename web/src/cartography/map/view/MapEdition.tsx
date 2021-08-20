@@ -174,8 +174,6 @@ const MapEdition: React.FC = () => {
                 <MapListDrawer
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
-                    openCreateMapDialog={() => setMapToCreate(Map.create())}
-                    openEditMapDialog={(map: Map) => setMapToEdit(map)}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
                 />
@@ -202,6 +200,8 @@ const MapEdition: React.FC = () => {
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onCreateMapDialogOpened={() => setMapToCreate(Map.create())}
+                    onEditMapDialogOpened={() => setMapToEdit(selectedMap)}
                 />
             </PageLayout>
 

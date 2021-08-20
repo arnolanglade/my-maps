@@ -9,12 +9,10 @@ import {
     IconButton as Icon,
     List,
     ListItem,
-    ListItemSecondaryAction,
     ListItemText,
     Typography
 } from "@material-ui/core";
-import {Add, ChevronLeft, Edit} from "@material-ui/icons";
-import IconButton from "../../../component/IconButton";
+import {ChevronLeft} from "@material-ui/icons";
 import {Map} from "../../domain";
 
 const drawerWidth = 500;
@@ -54,20 +52,14 @@ const useStyles = makeStyles((theme) => ({
         ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
     },
-    mapListItem: {
-        paddingRight: 72,
-        textAlign: 'justify',
-    }
 }));
 
 const MapListDrawer: React.FC<{
     isDrawerOpen: boolean,
     refreshMapList: boolean,
     selectMap: () => void,
-    openCreateMapDialog: () => void,
-    openEditMapDialog: (map: Map) => void,
     closeDrawer: () => void,
-}> = ({isDrawerOpen, refreshMapList, selectMap, openCreateMapDialog, openEditMapDialog, closeDrawer}) => {
+}> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -94,13 +86,6 @@ const MapListDrawer: React.FC<{
             <div className={classes.drawerHeader}>
                 <Typography variant="h5" className={classes.drawerTitle}>
                     {formatMessage({id: 'cartography.maps.title'})}
-                    <IconButton
-                        title="cartography.createMap"
-                        placement="right"
-                        onClick={openCreateMapDialog}
-                    >
-                        <Add/>
-                    </IconButton>
                 </Typography>
                 <Icon onClick={closeDrawer}>
                     <ChevronLeft/>
@@ -114,7 +99,6 @@ const MapListDrawer: React.FC<{
                     <ListItem
                         button
                         key={map.mapId()}
-                        className={classes.mapListItem}
                         onClick={() => {
                             selectMap()
                             closeDrawer();
@@ -125,15 +109,6 @@ const MapListDrawer: React.FC<{
                             primary={map.name()}
                             secondary={map.description()}
                         />
-                        <ListItemSecondaryAction onClick={() => openEditMapDialog(map)}>
-                            <IconButton
-                                edge="end"
-                                title="cartography.editMap"
-                                placement="left"
-                            >
-                                <Edit/>
-                            </IconButton>
-                        </ListItemSecondaryAction>
                     </ListItem>
                 ))}
             </List>

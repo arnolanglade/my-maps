@@ -28,8 +28,6 @@ describe('Map List Drawer', () => {
                         isDrawerOpen={true}
                         refreshMapList={false}
                         selectMap={jest.fn()}
-                        openCreateMapDialog={jest.fn()}
-                        openEditMapDialog={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
                 </MemoryRouter>
@@ -66,8 +64,6 @@ describe('Map List Drawer', () => {
                         isDrawerOpen={true}
                         refreshMapList={false}
                         selectMap={jest.fn()}
-                        openCreateMapDialog={jest.fn()}
-                        openEditMapDialog={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
                     <Route
