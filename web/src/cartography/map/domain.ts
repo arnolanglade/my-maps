@@ -199,6 +199,10 @@ export class Map {
         );
     }
 
+    public isSharedWithYou(): boolean {
+        return this.state.sharedWithYou;
+    }
+
     public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {
         const cartographer = cartographers.map((cartographer: Cartographer): string => cartographer.username);
 

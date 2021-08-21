@@ -190,6 +190,7 @@ describe('Map model', () => {
         expect(map.cartographersAllowedToEditMap()).toEqual([{
             username: 'billy',
         }]);
+        expect(map.isSharedWithYou()).toEqual(false);
         expect(map.markers()).toEqual([
             new Marker({
                 markerId: 'markerId',
