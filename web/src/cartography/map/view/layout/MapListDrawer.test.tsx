@@ -19,9 +19,10 @@ describe('Map List Drawer', () => {
 
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.maps.title": "Your maps",
                 "cartography.editMap": "Edit this map",
                 "cartography.createMap": "Create a new map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
@@ -55,9 +56,10 @@ describe('Map List Drawer', () => {
         let testLocation;
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.maps.title": "Your maps",
                 "cartography.editMap": "Edit this map",
                 "cartography.createMap": "Create a new map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer

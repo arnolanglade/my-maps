@@ -4,16 +4,18 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-case";
 import {
-    Divider,
+    AppBar,
     Drawer,
     IconButton as Icon,
     List,
     ListItem,
     ListItemText,
-    Typography
+    Tab,
+    Tabs,
 } from "@material-ui/core";
 import {ChevronLeft} from "@material-ui/icons";
 import {Map} from "../../domain";
+import {TabContext, TabPanel} from "@material-ui/lab";
 
 const drawerWidth = 500;
 
@@ -26,10 +28,6 @@ const useStyles = makeStyles((theme) => ({
         [theme.breakpoints.up('sm')]: {
             width: drawerWidth,
         },
-    },
-    drawerTitle: {
-        padding: theme.spacing(1),
-        width: '100%'
     },
     drawerPaper: {
         position: 'absolute',
@@ -46,11 +44,10 @@ const useStyles = makeStyles((theme) => ({
     },
     drawerHeader: {
         display: 'flex',
-        alignItems: 'center',
-        padding: theme.spacing(0, 1),
-        // necessary for content to be below app bar
-        ...theme.mixins.toolbar,
         justifyContent: 'flex-end',
+    },
+    tabPanel: {
+        padding: 0,
     },
 }));
 
@@ -64,6 +61,7 @@ const MapListDrawer: React.FC<{
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
     const history = useHistory();
+    const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
     useEffect(() => {
         const getAndSetMapList = async (): Promise<void> => {
@@ -84,34 +82,47 @@ const MapListDrawer: React.FC<{
             }}
         >
             <div className={classes.drawerHeader}>
-                <Typography variant="h5" className={classes.drawerTitle}>
-                    {formatMessage({id: 'cartography.maps.title'})}
-                </Typography>
                 <Icon onClick={closeDrawer}>
                     <ChevronLeft/>
                 </Icon>
             </div>
 
-            <Divider/>
-
-            <List>
-                {maps?.map((map: Map) => (
-                    <ListItem
-                        button
-                        key={map.mapId()}
-                        onClick={() => {
-                            selectMap()
-                            closeDrawer();
-                            history.push(`/maps/${map.mapId()}`);
-                        }}
+            <TabContext value={openedTabIndex}>
+                <AppBar position="static" color="transparent">
+                    <Tabs value={openedTabIndex}
+                          centered={true}
+                          onChange={(event: React.ChangeEvent<{}>, tabIndex: string) => setOpenedTabIndex(tabIndex)}
+                          indicatorColor="primary"
+                          textColor="primary"
                     >
-                        <ListItemText
-                            primary={map.name()}
-                            secondary={map.description()}
-                        />
-                    </ListItem>
-                ))}
-            </List>
+                        <Tab label={formatMessage({id: 'cartography.yourMaps'})} value="yourMapsTab" />
+                        <Tab label={formatMessage({id: 'cartography.mapsSharedWithYou'})} value="mapsSharedWithYouTab" />
+                    </Tabs>
+                </AppBar>
+                <TabPanel value="yourMapsTab" className={classes.tabPanel}>
+                    <List>
+                        {maps?.map((map: Map) => (
+                            <ListItem
+                                button
+                                key={map.mapId()}
+                                onClick={() => {
+                                    selectMap()
+                                    closeDrawer();
+                                    history.push(`/maps/${map.mapId()}`);
+                                }}
+                            >
+                                <ListItemText
+                                    primary={map.name()}
+                                    secondary={map.description()}
+                                />
+                            </ListItem>
+                        ))}
+                    </List>
+                </TabPanel>
+                <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
+                    Maps shared with you
+                </TabPanel>
+            </TabContext>
         </Drawer>
     );
 };

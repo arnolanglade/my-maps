@@ -34,7 +34,6 @@
   "identity.markerHasBeenAddedToMap": "Le marqueur a été ajouté.",
   "identity.markerHasBeenEdited": "Le marqueur a été édité.",
   "identity.markerHasBeenDeletedFromMap": "Le marqueur a été supprimé.",
-  "cartography.maps.title": "Vos Cartes",
   "cartography.createNewMap": "Créer une nouvelle carte",
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",
   "cartography.editMap": "Editer cette carte",
@@ -52,5 +51,7 @@
   "cartography.mapEdition": "Editez vos cartes",
   "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
-  "cartography.addCartographer": "Ajouter un cartographe"
+  "cartography.addCartographer": "Ajouter un cartographe",
+  "cartography.yourMaps": "Vos cartes",
+  "cartography.mapsSharedWithYou": "Les cartes partagées avec vous"
 }

@@ -34,7 +34,6 @@
   "identity.markerHasBeenAddedToMap": "The marker has been added.",
   "identity.markerHasBeenEdited": "The marker has been edited.",
   "identity.markerHasBeenDeletedFromMap": "The marker has been deleted.",
-  "cartography.maps.title": "Your maps",
   "cartography.createNewMap": "Create new map",
   "cartography.mapHaveBeenCreated": "Your map has been created.",
   "cartography.editMap": "Edit this map",
@@ -52,5 +51,7 @@
   "cartography.mapEdition": "Edit your maps",
   "cartography.categoryIconHaveBeenChanged": "The category icon has been changed",
   "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
-  "cartography.addCartographer": "Add cartographer"
+  "cartography.addCartographer": "Add cartographer",
+  "cartography.yourMaps": "Your maps",
+  "cartography.mapsSharedWithYou": "Maps shared with you"
 }
