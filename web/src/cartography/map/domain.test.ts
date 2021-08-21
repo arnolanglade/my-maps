@@ -106,6 +106,7 @@ describe('Map model', () => {
                 name: '',
                 description: '',
                 cartographersAllowedToEditMap: [],
+                sharedWithYou: false,
                 markers: []
             })
         );
@@ -118,6 +119,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                sharedWithYou: false,
                 markers: [
                     {
                         markerId: 'markerId',
@@ -139,6 +141,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                sharedWithYou: false,
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -163,6 +166,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -209,6 +213,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -217,6 +222,7 @@ describe('Map model', () => {
             name: 'new map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         }));
     });
@@ -227,6 +233,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -235,6 +242,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'new map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         }));
     });
@@ -245,6 +253,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -253,6 +262,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['laure'],
+            sharedWithYou: false,
             markers: []
         }));
     });
@@ -263,6 +273,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -271,6 +282,7 @@ describe('Map model', () => {
             name: 'new map name',
             description: 'new description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         }));
     });
@@ -281,6 +293,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -319,6 +332,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                sharedWithYou: false,
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -357,6 +371,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -412,6 +427,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -467,6 +483,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -480,6 +497,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -541,6 +559,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -567,6 +586,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
@@ -581,6 +601,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            sharedWithYou: false,
             markers: []
         });
 
