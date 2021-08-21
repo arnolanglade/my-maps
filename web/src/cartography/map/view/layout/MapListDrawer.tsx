@@ -128,13 +128,16 @@ const MapListDrawer: React.FC<{
                     </Tabs>
                 </AppBar>
                 <TabPanel value="yourMapsTab" className={classes.tabPanel}>
-                    <MapList maps={maps}
+                    <MapList maps={maps?.filter((map: Map): boolean => !map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
                      />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
-                    Maps shared with you
+                    <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
+                             closeDrawer={closeDrawer}
+                             selectMap={selectMap}
+                    />
                 </TabPanel>
             </TabContext>
         </Drawer>
