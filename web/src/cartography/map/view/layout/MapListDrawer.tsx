@@ -51,6 +51,35 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
+const MapList: React.FC<{
+    maps: Map[]|undefined,
+    selectMap: () => void,
+    closeDrawer: () => void,
+}> = ({maps, selectMap, closeDrawer}) => {
+    const history = useHistory();
+
+    return (
+        <List>
+            {maps?.map((map: Map) => (
+                <ListItem
+                    button
+                    key={map.mapId()}
+                    onClick={() => {
+                        selectMap()
+                        closeDrawer();
+                        history.push(`/maps/${map.mapId()}`);
+                    }}
+                >
+                    <ListItemText
+                        primary={map.name()}
+                        secondary={map.description()}
+                    />
+                </ListItem>
+            ))}
+        </List>
+    );
+};
+
 const MapListDrawer: React.FC<{
     isDrawerOpen: boolean,
     refreshMapList: boolean,
@@ -60,7 +89,6 @@ const MapListDrawer: React.FC<{
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
-    const history = useHistory();
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
     useEffect(() => {
@@ -100,24 +128,10 @@ const MapListDrawer: React.FC<{
                     </Tabs>
                 </AppBar>
                 <TabPanel value="yourMapsTab" className={classes.tabPanel}>
-                    <List>
-                        {maps?.map((map: Map) => (
-                            <ListItem
-                                button
-                                key={map.mapId()}
-                                onClick={() => {
-                                    selectMap()
-                                    closeDrawer();
-                                    history.push(`/maps/${map.mapId()}`);
-                                }}
-                            >
-                                <ListItemText
-                                    primary={map.name()}
-                                    secondary={map.description()}
-                                />
-                            </ListItem>
-                        ))}
-                    </List>
+                    <MapList maps={maps}
+                             closeDrawer={closeDrawer}
+                             selectMap={selectMap}
+                     />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
                     Maps shared with you
