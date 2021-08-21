@@ -2,8 +2,7 @@ import {getMapList, getMap} from "./use-case";
 import {Map} from "./domain";
 
 describe('Map use cases', () => {
-
-    test('it get a map by its id', async () => {
+    test('it gets a map by its id', async () => {
         HttpMock.onGet('/maps/mapId').reply(200,
             {
                 mapId: 'mapId',
@@ -26,7 +25,7 @@ describe('Map use cases', () => {
         );
     });
 
-    test('it get the cartographer\'s maps', async () => {
+    test('it gets the cartographer\'s maps', async () => {
         HttpMock.onGet('/maps').reply(200, [
             {
                 mapId: 'mapId',
@@ -61,5 +60,4 @@ describe('Map use cases', () => {
             }),
         ]);
     });
-
 });
