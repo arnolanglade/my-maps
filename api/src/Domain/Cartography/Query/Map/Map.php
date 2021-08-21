@@ -18,6 +18,7 @@ final class Map implements ReadModel
         private string $name,
         private string $description,
         private array $cartographersAllowedToEditMap,
+        private bool $sharedWithYou,
         private array $markers
     ) {
     }
@@ -46,6 +47,7 @@ final class Map implements ReadModel
                     $state['name'],
                     $state['description'],
                     $cartographersAllowedToEditMap,
+                    $state['sharedWithYou'],
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -65,6 +67,7 @@ final class Map implements ReadModel
             'name' => $this->name,
             'description' => $this->description,
             'cartographersAllowedToEditMap' => $this->cartographersAllowedToEditMap,
+            'sharedWithYou' => $this->sharedWithYou,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers
