@@ -28,6 +28,7 @@ class PostgreSqlMaps implements Maps
                     map.description, 
                     map.description, 
                     array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
+                    false AS "sharedWithYou",
                     COALESCE(
                         json_agg(
                             json_build_object(
@@ -86,7 +87,11 @@ class PostgreSqlMaps implements Maps
                            name, 
                            description, 
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
-                           null as markers 
+                           null as markers,
+                           CASE WHEN :cartographer = ANY("cartographersAllowedToEditMap") 
+                               THEN true 
+                               ELSE false
+                           END AS "sharedWithYou"
                     FROM map 
                     WHERE cartographer = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
                     ORDER BY map.name ASC 
