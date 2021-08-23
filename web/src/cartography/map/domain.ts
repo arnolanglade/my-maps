@@ -125,7 +125,7 @@ type MapDataToSubmit = {
 export class Map {
     private state: {
         mapId: string,
-        owner: Cartographer,
+        owner: string,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -135,7 +135,7 @@ export class Map {
 
     constructor(state: {
         mapId: string,
-        owner: Cartographer,
+        owner: string,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -148,7 +148,7 @@ export class Map {
     public static create(): Map {
         return new Map({
             mapId: '',
-            owner: {username: ''},
+            owner: '',
             name: '',
             description: '',
             cartographersAllowedToEditMap: [],
@@ -164,9 +164,6 @@ export class Map {
             ...state,
             ...{
                 markers: markers,
-                owner: {
-                    username: state.owner
-                },
             }
         });
     }
@@ -209,7 +206,7 @@ export class Map {
     }
 
     public extractCartographersWithout(excludedCartographer?: string): Cartographer[] {
-        return [...this.state.cartographersAllowedToEditMap, this.state.owner.username]
+        return [...this.state.cartographersAllowedToEditMap, this.state.owner]
             .filter((cartographer: string) => cartographer !== excludedCartographer)
             .map((cartographer: string): Cartographer => {
                 return {
@@ -230,7 +227,7 @@ export class Map {
     }
 
     public isOwnedBy(cartographer?: string): boolean {
-        return this.state.owner.username === cartographer;
+        return this.state.owner === cartographer;
     }
 
     public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {
