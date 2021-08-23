@@ -51,7 +51,7 @@ final class Map implements \Stringable
         string $name,
         string $description,
         array $cartographerAllowedToEditMap,
-        bool $readOnly
+        bool $accessibleThroughLink
     ): self {
         return new self(
             new MapId($mapId),
@@ -59,7 +59,7 @@ final class Map implements \Stringable
             new MapName($name),
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
-            $readOnly,
+            $accessibleThroughLink,
         );
     }
 
