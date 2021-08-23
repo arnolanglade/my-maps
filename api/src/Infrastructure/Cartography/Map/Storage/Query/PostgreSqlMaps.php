@@ -88,10 +88,10 @@ class PostgreSqlMaps implements Maps
                            description, 
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
-                           map.owner
+                           owner
                     FROM map 
                     WHERE owner = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
-                    ORDER BY map.name ASC 
+                    ORDER BY name ASC 
 SQL;
 
                 /* @phpstan-ignore-next-line */
