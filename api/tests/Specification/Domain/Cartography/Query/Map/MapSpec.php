@@ -137,7 +137,7 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => ['Pepito', 'Arnaud'],
-            'arn0' => 'arn0',
+            'owner' => 'arn0',
             'markers' => [
                 [
                     'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',

@@ -67,7 +67,7 @@ final class Map implements ReadModel
             'name' => $this->name,
             'description' => $this->description,
             'cartographersAllowedToEditMap' => $this->cartographersAllowedToEditMap,
-            'arn0' => $this->owner,
+            'owner' => $this->owner,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers

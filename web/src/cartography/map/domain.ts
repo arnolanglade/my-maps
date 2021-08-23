@@ -196,9 +196,9 @@ export class Map {
         });
     }
 
-    public shareWith(cartographer?: string): Cartographer[] {
+    public extractCartographersWithout(excludedCartographer?: string): Cartographer[] {
         return [...this.state.cartographersAllowedToEditMap, this.state.owner.username]
-            .filter((username: string) => username !== cartographer)
+            .filter((cartographer: string) => cartographer !== excludedCartographer)
             .map((cartographer: string): Cartographer => {
                 return {
                     username: cartographer,
@@ -217,8 +217,8 @@ export class Map {
         );
     }
 
-    public isSharedWithYou(): boolean {
-        return this.state.sharedWithYou;
+    public isOwnedBy(cartographer?: string): boolean {
+        return this.state.owner.username === cartographer;
     }
 
     public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {

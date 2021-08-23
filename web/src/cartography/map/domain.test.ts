@@ -199,7 +199,7 @@ describe('Map model', () => {
                 username: 'laure',
             }
         ]);
-        expect(map.shareWith('laure')).toEqual([
+        expect(map.extractCartographersWithout('laure')).toEqual([
             {
                 username: 'billy',
             },
@@ -207,7 +207,7 @@ describe('Map model', () => {
                 username: 'arn0',
             }
         ]);
-        expect(map.isSharedWithYou()).toEqual(false);
+        expect(map.isOwnedBy()).toEqual(false);
         expect(map.markers()).toEqual([
             new Marker({
                 markerId: 'markerId',
@@ -223,6 +223,21 @@ describe('Map model', () => {
                 addedToMap: true,
             }),
         ]);
+    });
+
+    test('it checks if the map is owned by a given cartographer', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            owner: {username: 'arn0'},
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy', 'laure'],
+            sharedWithYou: false,
+            markers: []
+        });
+
+        expect(map.isOwnedBy('arn0')).toEqual(true);
+        expect(map.isOwnedBy('billy')).toEqual(false);
     });
 
     test('it edits the map name', async () => {

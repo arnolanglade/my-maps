@@ -159,7 +159,7 @@ const MapListDrawer: React.FC<{
                     </Tabs>
                 </AppBar>
                 <TabPanel value="yourMapsTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => !map.isSharedWithYou())}
+                    <MapList maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.username))}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
                              extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
@@ -174,10 +174,10 @@ const MapListDrawer: React.FC<{
                      />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
+                    <MapList maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.username))}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
-                             extractCartographerFromMap={(map) => map.shareWith(authContext?.username)}
+                             extractCartographerFromMap={(map) => map.extractCartographersWithout(authContext?.username)}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
