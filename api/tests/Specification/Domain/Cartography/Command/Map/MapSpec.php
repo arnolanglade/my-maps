@@ -292,6 +292,7 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '{Arnaud}',
+            'accessibleThroughLink' => true,
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',

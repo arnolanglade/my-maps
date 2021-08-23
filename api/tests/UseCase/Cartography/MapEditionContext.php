@@ -81,6 +81,7 @@ class MapEditionContext implements Context
                 '',
                 'Map description',
                 [],
+                false,
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -97,6 +98,7 @@ class MapEditionContext implements Context
                 $mapName,
                 'Map description',
                 $cartographersAllowedToEditMap,
+                false,
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a',
                 true
@@ -114,6 +116,7 @@ class MapEditionContext implements Context
                 $mapName,
                 'Map description',
                 ['billy'],
+                false,
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -131,7 +134,8 @@ class MapEditionContext implements Context
             new Username($username),
             new MapName($mapName),
             new Description('Map description'),
-            new CartographersAllowedToEditMap(['Arnaud'])
+            new CartographersAllowedToEditMap(['Arnaud']),
+            false
         );
 
         if (!$map->hasSameState($mapExpected)) {
@@ -155,6 +159,7 @@ class MapEditionContext implements Context
                 $mapName,
                 'Map description',
                 $cartographersAllowedToEditMap,
+                false,
                 $username,
                 $this->createdMapIds[$mapName]
             )
@@ -271,6 +276,7 @@ class MapEditionContext implements Context
             new MapName($mapName),
             new Description('Map description'),
             new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
+            false,
             new Marker(
                 new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
                 new MapboxId('poi.543252345'),
@@ -500,6 +506,7 @@ class MapEditionContext implements Context
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
             new CartographersAllowedToEditMap(['Arnaud']),
+            false
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -583,6 +590,7 @@ class MapEditionContext implements Context
             new MapName($mapName),
             new Description('Map description'),
             new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
+            false,
             new Marker(
                 new MarkerId($this->addedMarkerIds[$markerName]),
                 new MapboxId('poi.123456876'),

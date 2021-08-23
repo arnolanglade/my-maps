@@ -251,6 +251,7 @@ final class Map implements \Stringable
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
+            'accessibleThroughLink' => $this->accessibleThroughLink,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
