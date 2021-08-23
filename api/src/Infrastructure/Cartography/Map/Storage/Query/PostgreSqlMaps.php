@@ -26,7 +26,7 @@ class PostgreSqlMaps implements Maps
                     map.owner, 
                     map.name, 
                     map.description, 
-                    map.description, 
+                    map."accessibleThroughLink", 
                     array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
                     map.owner,
                     COALESCE(
@@ -88,7 +88,8 @@ class PostgreSqlMaps implements Maps
                            description, 
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
-                           owner
+                           owner,
+                           "accessibleThroughLink"
                     FROM map 
                     WHERE owner = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
                     ORDER BY name ASC 
