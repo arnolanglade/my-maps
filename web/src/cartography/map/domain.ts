@@ -86,6 +86,7 @@ export type MapViewport = {
 
 export type MapState = {
     mapId: string,
+    owner: string,
     name: string,
     description: string,
     cartographersAllowedToEditMap: string[],
@@ -123,6 +124,7 @@ type MapDataToSubmit = {
 export class Map {
     private state: {
         mapId: string,
+        owner: Cartographer,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -132,6 +134,7 @@ export class Map {
 
     constructor(state: {
         mapId: string,
+        owner: Cartographer,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -144,6 +147,7 @@ export class Map {
     public static create(): Map {
         return new Map({
             mapId: '',
+            owner: {username: ''},
             name: '',
             description: '',
             cartographersAllowedToEditMap: [],
@@ -159,6 +163,9 @@ export class Map {
             ...state,
             ...{
                 markers: markers,
+                owner: {
+                    username: state.owner
+                },
             }
         });
     }

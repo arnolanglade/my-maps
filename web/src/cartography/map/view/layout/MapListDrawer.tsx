@@ -62,9 +62,10 @@ const useStyles = makeStyles((theme: Theme) => ({
 const MapList: React.FC<{
     maps: Map[]|undefined,
     emptyMapListMessage: ReactElement,
+    extractCartographerFromMap: (map: Map) => Cartographer[]
     selectMap: () => void,
     closeDrawer: () => void,
-}> = ({maps, selectMap, closeDrawer, emptyMapListMessage}) => {
+}> = ({maps, selectMap, closeDrawer, emptyMapListMessage, extractCartographerFromMap}) => {
     const history = useHistory();
     const classes = useStyles();
 
@@ -91,7 +92,7 @@ const MapList: React.FC<{
                             <>
                                 <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
                                 {
-                                    map.cartographersAllowedToEditMap().map(
+                                    extractCartographerFromMap(map).map(
                                         (cartographer: Cartographer): ReactElement => <Chip label={cartographer.username}
                                                                                             icon={<Face />}
                                                                                             variant="outlined"
@@ -159,6 +160,7 @@ const MapListDrawer: React.FC<{
                     <MapList maps={maps?.filter((map: Map): boolean => !map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
@@ -173,6 +175,7 @@ const MapListDrawer: React.FC<{
                     <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             extractCartographerFromMap={(map) => []}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
