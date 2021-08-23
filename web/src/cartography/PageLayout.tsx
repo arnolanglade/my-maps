@@ -1,4 +1,4 @@
-import React, {useContext, ReactNode} from "react";
+import React, {useContext, ReactNode, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
@@ -37,6 +37,11 @@ const PageLayout: React.FC<{
     const history = useHistory();
     const intlContext = useContext(IntlContext);
     const authContext = useContext(AuthContext);
+
+    useEffect(() => {
+        authContext.login();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const logoutCartographer = async () => {
         try {

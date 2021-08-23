@@ -18,7 +18,8 @@ describe('Page layout', () => {
             }}>
                 <AuthContext.Provider value={{
                     profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false},
-                    logout: logout
+                    logout: logout,
+                    login: jest.fn(),
                 }}>
                     <MemoryRouter initialEntries={["/maps"]}>
                         <PageLayout onOpenMenu={jest.fn()}>
@@ -56,7 +57,10 @@ describe('Page layout', () => {
                 "logout": "Logout",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
-                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false}}}>
+                <AuthContext.Provider value={{
+                    profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false},
+                    login: jest.fn(),
+                }}>
                     <MemoryRouter initialEntries={["/maps"]}>
                         <PageLayout onOpenMenu={jest.fn()}>
                             <div>
@@ -93,7 +97,10 @@ describe('Page layout', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false}}}>
+                <AuthContext.Provider value={{
+                    profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false},
+                    login: jest.fn(),
+                }}>
                     <PageLayout onOpenMenu={jest.fn()}>
                         <div>
                             App content
@@ -116,7 +123,10 @@ describe('Page layout', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: true}}}>
+                <AuthContext.Provider value={{
+                    profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: true},
+                    login: jest.fn(),
+                }}>
                     <PageLayout onOpenMenu={jest.fn()}>
                         <div>
                             App content
