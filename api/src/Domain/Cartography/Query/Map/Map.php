@@ -18,7 +18,7 @@ final class Map implements ReadModel
         private string $name,
         private string $description,
         private array $cartographersAllowedToEditMap,
-        private bool $sharedWithYou,
+        private string $owner,
         private array $markers
     ) {
     }
@@ -28,7 +28,7 @@ final class Map implements ReadModel
      */
     public static function fromState($state): self
     {
-        return (new State($state, ['mapId', 'name', 'description', 'markers', 'cartographersAllowedToEditMap', 'sharedWithYou']))
+        return (new State($state, ['mapId', 'name', 'description', 'markers', 'cartographersAllowedToEditMap', 'owner']))
             ->toObject(function (array $state) {
                 try {
                     $markers = \Safe\json_decode($state['markers'], true);
@@ -47,7 +47,7 @@ final class Map implements ReadModel
                     $state['name'],
                     $state['description'],
                     $cartographersAllowedToEditMap,
-                    $state['sharedWithYou'],
+                    $state['owner'],
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -67,7 +67,7 @@ final class Map implements ReadModel
             'name' => $this->name,
             'description' => $this->description,
             'cartographersAllowedToEditMap' => $this->cartographersAllowedToEditMap,
-            'sharedWithYou' => $this->sharedWithYou,
+            'arn0' => $this->owner,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers
