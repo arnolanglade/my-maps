@@ -11,11 +11,13 @@ describe('Map List Drawer', () => {
                 mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
                 name: 'Bons plans Nantes',
                 sharedWithYou: false,
+                cartographersAllowedToEditMap: [],
             },
             {
                 mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
                 name: 'Bons plans Bordeaux',
                 sharedWithYou: true,
+                cartographersAllowedToEditMap: [],
             },
         ]);
 
@@ -78,11 +80,13 @@ describe('Map List Drawer', () => {
                 mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
                 name: 'Bons plans Nantes',
                 sharedWithYou: false,
+                cartographersAllowedToEditMap: [],
             },
             {
                 mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
                 name: 'Bons plans Bordeaux',
                 sharedWithYou: false,
+                cartographersAllowedToEditMap: [],
             },
         ]);
 

@@ -1,10 +1,10 @@
 import React, {ReactElement, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles} from "@material-ui/core/styles";
+import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-case";
 import {
-    AppBar, Button,
+    AppBar, Avatar, Button, Chip,
     Drawer,
     IconButton as Icon,
     List,
@@ -14,13 +14,14 @@ import {
     Tabs,
     Typography,
 } from "@material-ui/core";
-import {ChevronLeft} from "@material-ui/icons";
+import {ChevronLeft, Edit, Face} from "@material-ui/icons";
 import {Map} from "../../domain";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
+import {Cartographer} from "../../../cartographer";
 
 const drawerWidth = 500;
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     drawer: {
         flexShrink: 0,
         [theme.breakpoints.down('sm')]: {
@@ -51,7 +52,10 @@ const useStyles = makeStyles((theme) => ({
         padding: 0,
     },
     emptyMapListAlert: {
-        margin: 16
+        margin: theme.spacing(2)
+    },
+    cartographersChip: {
+        marginRight: theme.spacing(0.5)
     },
 }));
 
@@ -62,6 +66,7 @@ const MapList: React.FC<{
     closeDrawer: () => void,
 }> = ({maps, selectMap, closeDrawer, emptyMapListMessage}) => {
     const history = useHistory();
+    const classes = useStyles();
 
     if (0 === maps?.length || undefined === maps) {
         return emptyMapListMessage;
@@ -80,8 +85,21 @@ const MapList: React.FC<{
                     }}
                 >
                     <ListItemText
-                        primary={map.name()}
-                        secondary={map.description()}
+                        primary={<Typography color={"textPrimary"}>{map.name()}</Typography>}
+                        disableTypography={true}
+                        secondary={
+                            <>
+                                <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
+                                {
+                                    map.cartographersAllowedToEditMap().map(
+                                        (cartographer: Cartographer): ReactElement => <Chip label={cartographer.username}
+                                                                                            icon={<Face />}
+                                                                                            variant="outlined"
+                                                                                            className={classes.cartographersChip}/>
+                                    )
+                                }
+                            </>
+                        }
                     />
                 </ListItem>
             ))}
