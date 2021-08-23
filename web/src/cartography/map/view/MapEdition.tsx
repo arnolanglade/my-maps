@@ -174,6 +174,7 @@ const MapEdition: React.FC = () => {
                 <MapListDrawer
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
+                    openCreateMapDialog={() => setMapToCreate(Map.create())}
                     selectMap={() => setMapViewportInitialized(false)}
                     closeDrawer={() => setMapListDrawerState(false)}
                 />

@@ -1,10 +1,10 @@
-import React, {useEffect, useState} from "react";
+import React, {ReactElement, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-case";
 import {
-    AppBar,
+    AppBar, Button,
     Drawer,
     IconButton as Icon,
     List,
@@ -12,10 +12,11 @@ import {
     ListItemText,
     Tab,
     Tabs,
+    Typography,
 } from "@material-ui/core";
 import {ChevronLeft} from "@material-ui/icons";
 import {Map} from "../../domain";
-import {TabContext, TabPanel} from "@material-ui/lab";
+import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 
 const drawerWidth = 500;
 
@@ -49,14 +50,22 @@ const useStyles = makeStyles((theme) => ({
     tabPanel: {
         padding: 0,
     },
+    emptyMapListAlert: {
+        margin: 16
+    },
 }));
 
 const MapList: React.FC<{
     maps: Map[]|undefined,
+    emptyMapListMessage: ReactElement,
     selectMap: () => void,
     closeDrawer: () => void,
-}> = ({maps, selectMap, closeDrawer}) => {
+}> = ({maps, selectMap, closeDrawer, emptyMapListMessage}) => {
     const history = useHistory();
+
+    if (0 === maps?.length || undefined === maps) {
+        return emptyMapListMessage;
+    }
 
     return (
         <List>
@@ -83,9 +92,10 @@ const MapList: React.FC<{
 const MapListDrawer: React.FC<{
     isDrawerOpen: boolean,
     refreshMapList: boolean,
+    openCreateMapDialog: () => void,
     selectMap: () => void,
     closeDrawer: () => void,
-}> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer}) => {
+}> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const [maps, setMaps] = useState<Map[]>();
@@ -131,12 +141,25 @@ const MapListDrawer: React.FC<{
                     <MapList maps={maps?.filter((map: Map): boolean => !map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             emptyMapListMessage={
+                                 <Alert severity="info" className={classes.emptyMapListAlert}>
+                                     <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
+                                     <Button onClick={openCreateMapDialog} color="primary" variant="outlined">
+                                         {formatMessage({id: 'cartography.createFirstMap'})}
+                                     </Button>
+                                 </Alert>
+                             }
                      />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
                     <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             emptyMapListMessage={
+                                 <Alert severity="info" className={classes.emptyMapListAlert}>
+                                     <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
+                                 </Alert>
+                             }
                     />
                 </TabPanel>
             </TabContext>

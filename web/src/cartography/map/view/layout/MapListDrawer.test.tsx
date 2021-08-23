@@ -21,8 +21,9 @@ describe('Map List Drawer', () => {
 
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.editMap": "Edit this map",
-                "cartography.createMap": "Create a new map",
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
                 "cartography.yourMaps": "Your maps",
                 "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
@@ -30,6 +31,7 @@ describe('Map List Drawer', () => {
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
                         selectMap={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
@@ -39,6 +41,34 @@ describe('Map List Drawer', () => {
 
         await waitFor(() => {
             screen.getByText('Bons plans Nantes');
+        });
+    });
+
+    test('it displays a message when the cartographer does not have any map', async () => {
+        HttpMock.onGet().reply(200, []);
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
+            }}>
+                <MemoryRouter initialEntries={["/maps"]}>
+                    <MapListDrawer
+                        isDrawerOpen={true}
+                        refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
+                        selectMap={jest.fn()}
+                        closeDrawer={jest.fn()}
+                    />
+                </MemoryRouter>
+            </IntlProvider>
+        );
+
+        await waitFor(() => {
+            screen.getByText('You have not created a map yet');
         });
     });
 
@@ -59,8 +89,9 @@ describe('Map List Drawer', () => {
         let testLocation;
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.editMap": "Edit this map",
-                "cartography.createMap": "Create a new map",
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
                 "cartography.yourMaps": "Your maps",
                 "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
@@ -68,6 +99,7 @@ describe('Map List Drawer', () => {
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
                         selectMap={jest.fn()}
                         closeDrawer={jest.fn()}
                     />

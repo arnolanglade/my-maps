@@ -53,5 +53,8 @@
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
   "cartography.addCartographer": "Ajouter un cartographe",
   "cartography.yourMaps": "Vos cartes",
-  "cartography.mapsSharedWithYou": "Les cartes partagées avec vous"
+  "cartography.mapsSharedWithYou": "Les cartes partagées avec vous",
+  "cartography.mapListEmpty": "Vous n'avez pas encore créé de carte !",
+  "cartography.sharedMapListEmpty": "Aucune carte n'a été partagé avec vous !",
+  "cartography.createFirstMap": "Créer votre première map"
 }
