@@ -175,7 +175,7 @@ const MapListDrawer: React.FC<{
                     <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
-                             extractCartographerFromMap={(map) => []}
+                             extractCartographerFromMap={(map) => map.shareWith('')}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>

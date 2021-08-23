@@ -1,12 +1,12 @@
-import React, {useEffect, useState, useContext, ReactNode} from "react";
+import React, {useContext, ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../application/internationalization';
-import {getProfile, Profile} from "./cartographer";
 import {logout} from "../identity/account/account-service";
 import {AppBar} from "./component";
 import {useHistory} from "react-router-dom";
+import {AuthContext} from "../application/auth";
 
 const useStyles = makeStyles((theme) => ({
     appContent: {
@@ -36,14 +36,7 @@ const PageLayout: React.FC<{
     const {formatMessage} = useIntl();
     const history = useHistory();
     const intlContext = useContext(IntlContext);
-    const [profile, setProfile] = useState<Profile>();
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const profile = await getProfile();
-            setProfile(profile);
-        })();
-    }, []);
+    const authContext = useContext(AuthContext);
 
     const logoutCartographer = async () => {
         try {
@@ -55,7 +48,7 @@ const PageLayout: React.FC<{
     };
 
     let openSettings;
-    if (profile?.isAdmin) {
+    if (authContext?.isAdmin) {
         openSettings = () => {
             history.push(`/categories`);
         }
@@ -64,8 +57,8 @@ const PageLayout: React.FC<{
     return (
         <div>
             <AppBar
-                username={profile?.username}
-                email={profile?.email}
+                username={authContext?.username}
+                email={authContext?.email}
                 title={title}
                 locale={intlContext.locale}
                 onOpenMenu={onOpenMenu}

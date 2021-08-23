@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import PageLayout from "./PageLayout";
+import AuthProvider from "../application/auth";
 
 describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
@@ -20,20 +21,22 @@ describe('Page layout', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <MemoryRouter initialEntries={["/maps"]}>
-                    <PageLayout onOpenMenu={jest.fn()}>
-                        <div>
-                            App content
-                        </div>
-                    </PageLayout>
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                <AuthProvider>
+                    <MemoryRouter initialEntries={["/maps"]}>
+                        <PageLayout onOpenMenu={jest.fn()}>
+                            <div>
+                                App content
+                            </div>
+                        </PageLayout>
+                        <Route
+                            path="*"
+                            render={({history, location}) => {
+                                testLocation = location;
+                                return null;
+                            }}
+                        />
+                    </MemoryRouter>
+                </AuthProvider>
             </IntlProvider>
         );
 
@@ -60,24 +63,26 @@ describe('Page layout', () => {
                 "logout": "Logout",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
-                <MemoryRouter initialEntries={["/maps"]}>
-                    <PageLayout onOpenMenu={jest.fn()}>
-                        <div>
-                            App content
-                        </div>
-                    </PageLayout>
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                <AuthProvider>
+                    <MemoryRouter initialEntries={["/maps"]}>
+                        <PageLayout onOpenMenu={jest.fn()}>
+                            <div>
+                                App content
+                            </div>
+                        </PageLayout>
+                        <ToastContainer
+                            position="bottom-right"
+                            pauseOnFocusLoss
+                        />
+                        <Route
+                            path="*"
+                            render={({history, location}) => {
+                                testLocation = location;
+                                return null;
+                            }}
+                        />
+                    </MemoryRouter>
+                </AuthProvider>
             </IntlProvider>
         );
 
@@ -101,11 +106,13 @@ describe('Page layout', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <PageLayout onOpenMenu={jest.fn()}>
-                    <div>
-                        App content
-                    </div>
-                </PageLayout>
+                <AuthProvider>
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
+                </AuthProvider>
             </IntlProvider>
         );
 
@@ -128,11 +135,13 @@ describe('Page layout', () => {
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <PageLayout onOpenMenu={jest.fn()}>
-                    <div>
-                        App content
-                    </div>
-                </PageLayout>
+                <AuthProvider>
+                    <PageLayout onOpenMenu={jest.fn()}>
+                        <div>
+                            App content
+                        </div>
+                    </PageLayout>
+                </AuthProvider>
             </IntlProvider>
         );
 
