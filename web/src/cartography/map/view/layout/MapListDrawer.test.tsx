@@ -10,23 +10,28 @@ describe('Map List Drawer', () => {
             {
                 mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
                 name: 'Bons plans Nantes',
+                sharedWithYou: false,
             },
             {
                 mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
                 name: 'Bons plans Bordeaux',
+                sharedWithYou: true,
             },
         ]);
 
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.maps.title": "Your maps",
-                "cartography.editMap": "Edit this map",
-                "cartography.createMap": "Create a new map",
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
                         selectMap={jest.fn()}
                         closeDrawer={jest.fn()}
                     />
@@ -35,8 +40,35 @@ describe('Map List Drawer', () => {
         );
 
         await waitFor(() => {
-            screen.getByText('Bons plans Bordeaux');
             screen.getByText('Bons plans Nantes');
+        });
+    });
+
+    test('it displays a message when the cartographer does not have any map', async () => {
+        HttpMock.onGet().reply(200, []);
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
+            }}>
+                <MemoryRouter initialEntries={["/maps"]}>
+                    <MapListDrawer
+                        isDrawerOpen={true}
+                        refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
+                        selectMap={jest.fn()}
+                        closeDrawer={jest.fn()}
+                    />
+                </MemoryRouter>
+            </IntlProvider>
+        );
+
+        await waitFor(() => {
+            screen.getByText('You have not created a map yet');
         });
     });
 
@@ -45,24 +77,29 @@ describe('Map List Drawer', () => {
             {
                 mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
                 name: 'Bons plans Nantes',
+                sharedWithYou: false,
             },
             {
                 mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
                 name: 'Bons plans Bordeaux',
+                sharedWithYou: false,
             },
         ]);
 
         let testLocation;
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.maps.title": "Your maps",
-                "cartography.editMap": "Edit this map",
-                "cartography.createMap": "Create a new map",
+                "cartography.mapListEmpty": "You have not created a map yet",
+                "cartography.sharedMapListEmpty": "No map has been shared with you!",
+                "cartography.createFirstMap": "Create your first map",
+                "cartography.yourMaps": "Your maps",
+                "cartography.mapsSharedWithYou": "Maps shared with you"
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
+                        openCreateMapDialog={jest.fn()}
                         selectMap={jest.fn()}
                         closeDrawer={jest.fn()}
                     />

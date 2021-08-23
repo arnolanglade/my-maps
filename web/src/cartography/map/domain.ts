@@ -89,6 +89,7 @@ export type MapState = {
     name: string,
     description: string,
     cartographersAllowedToEditMap: string[],
+    sharedWithYou: boolean,
     markers: MarkerState[]
 }
 
@@ -125,6 +126,7 @@ export class Map {
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
+        sharedWithYou: boolean,
         markers: Marker[]
     };
 
@@ -133,6 +135,7 @@ export class Map {
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
+        sharedWithYou: boolean,
         markers: Marker[]
     }) {
         this.state = state;
@@ -144,6 +147,7 @@ export class Map {
             name: '',
             description: '',
             cartographersAllowedToEditMap: [],
+            sharedWithYou: false,
             markers: []
         });
     }
@@ -193,6 +197,10 @@ export class Map {
                 }
             }
         );
+    }
+
+    public isSharedWithYou(): boolean {
+        return this.state.sharedWithYou;
     }
 
     public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {

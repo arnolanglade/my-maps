@@ -2,14 +2,14 @@ import {getMapList, getMap} from "./use-case";
 import {Map} from "./domain";
 
 describe('Map use cases', () => {
-
-    test('it get a map by its id', async () => {
+    test('it gets a map by its id', async () => {
         HttpMock.onGet('/maps/mapId').reply(200,
             {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: false,
             }
         );
 
@@ -21,24 +21,27 @@ describe('Map use cases', () => {
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: false,
                 markers: [],
             })
         );
     });
 
-    test('it get the cartographer\'s maps', async () => {
+    test('it gets the cartographer\'s maps', async () => {
         HttpMock.onGet('/maps').reply(200, [
             {
                 mapId: 'mapId',
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: false,
             },
             {
                 mapId: 'other mapId',
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: true,
             },
         ]);
 
@@ -50,6 +53,7 @@ describe('Map use cases', () => {
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: false,
                 markers: []
             }),
             new Map({
@@ -57,9 +61,9 @@ describe('Map use cases', () => {
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],
+                sharedWithYou: true,
                 markers: []
             }),
         ]);
     });
-
 });
