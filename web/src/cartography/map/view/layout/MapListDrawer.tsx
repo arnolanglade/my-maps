@@ -4,7 +4,9 @@ import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-case";
 import {
-    AppBar, Avatar, Button, Chip,
+    AppBar,
+    Button,
+    Chip,
     Drawer,
     IconButton as Icon,
     List,
@@ -14,7 +16,7 @@ import {
     Tabs,
     Typography,
 } from "@material-ui/core";
-import {ChevronLeft, Edit, Face} from "@material-ui/icons";
+import {ChevronLeft, Face} from "@material-ui/icons";
 import {Map} from "../../domain";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 import {Cartographer} from "../../../cartographer";
