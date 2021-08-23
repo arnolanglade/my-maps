@@ -4,24 +4,22 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import PageLayout from "./PageLayout";
-import AuthProvider from "../application/auth";
+import {AuthContext} from "../application/auth";
 
 describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {
-        HttpMock.onGet('/cartographers/profile').reply(200, {
-            username: 'Pepito',
-            email: 'pepito@gmail.com',
-            isAdmin: false
-        });
-
-        HttpMock.onPost().reply(200);
+        HttpMock.onPost('/logout').reply(200);
+        const logout = jest.fn()
 
         let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <AuthProvider>
+                <AuthContext.Provider value={{
+                    profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false},
+                    logout: logout
+                }}>
                     <MemoryRouter initialEntries={["/maps"]}>
                         <PageLayout onOpenMenu={jest.fn()}>
                             <div>
@@ -36,7 +34,7 @@ describe('Page layout', () => {
                             }}
                         />
                     </MemoryRouter>
-                </AuthProvider>
+                </AuthContext.Provider>
             </IntlProvider>
         );
 
@@ -44,18 +42,13 @@ describe('Page layout', () => {
         fireEvent.click(screen.getByText('Logout'));
 
         await waitFor(() => {
+            expect(logout).toHaveBeenCalled();
             expect(testLocation.pathname).toBe("/login");
         });
     });
 
     test('if logout fails a message is displayed to the user and the user stays on the same page', async () => {
-        HttpMock.onGet('/cartographers/profile').reply(200, {
-            username: 'Pepito',
-            email: 'pepito@gmail.com',
-            isAdmin: false
-        });
-
-        HttpMock.onPost().reply(500);
+        HttpMock.onPost('/logout').reply(500);
 
         let testLocation;
         render(
@@ -63,7 +56,7 @@ describe('Page layout', () => {
                 "logout": "Logout",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
-                <AuthProvider>
+                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false}}}>
                     <MemoryRouter initialEntries={["/maps"]}>
                         <PageLayout onOpenMenu={jest.fn()}>
                             <div>
@@ -82,7 +75,7 @@ describe('Page layout', () => {
                             }}
                         />
                     </MemoryRouter>
-                </AuthProvider>
+                </AuthContext.Provider>
             </IntlProvider>
         );
 
@@ -96,23 +89,17 @@ describe('Page layout', () => {
     });
 
     test('it displays the profile information', async () => {
-        HttpMock.onGet('/cartographers/profile').reply(200, {
-            username: 'Pepito',
-            email: 'pepito@gmail.com',
-            isAdmin: false
-        });
-
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <AuthProvider>
+                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false}}}>
                     <PageLayout onOpenMenu={jest.fn()}>
                         <div>
                             App content
                         </div>
                     </PageLayout>
-                </AuthProvider>
+                </AuthContext.Provider>
             </IntlProvider>
         );
 
@@ -125,23 +112,17 @@ describe('Page layout', () => {
     });
 
     test('it displays settings edit if the cartographer is an administrator', async () => {
-        HttpMock.onGet('/cartographers/profile').reply(200, {
-            username: 'Pepito',
-            email: 'pepito@gmail.com',
-            isAdmin: true
-        });
-
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
             }}>
-                <AuthProvider>
+                <AuthContext.Provider value={{profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: true}}}>
                     <PageLayout onOpenMenu={jest.fn()}>
                         <div>
                             App content
                         </div>
                     </PageLayout>
-                </AuthProvider>
+                </AuthContext.Provider>
             </IntlProvider>
         );
 

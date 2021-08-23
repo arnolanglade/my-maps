@@ -1,28 +1,27 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {getProfile, Profile} from "../../cartography/cartographer";
 
 export const AuthContext = React.createContext<{
     profile?: Profile,
+    login: () => void
     logout: () => void
 }>({
     profile: undefined,
+    login: () => {},
     logout: () => {},
 });
 
 const AuthProvider: React.FC = ({children}) => {
     const [profile, setProfile] = useState<Profile>();
 
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const profile = await getProfile();
-            setProfile(profile);
-        })();
-    }, []);
-
+    const login = async () => {
+        const profile = await getProfile();
+        setProfile(profile);
+    };
     const logout = () => setProfile(undefined);
 
     return (
-        <AuthContext.Provider value={{profile, logout}}>
+        <AuthContext.Provider value={{profile, login, logout}}>
             {children}
         </AuthContext.Provider>
     );

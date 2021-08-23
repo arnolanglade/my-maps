@@ -1,4 +1,4 @@
-import React, {ChangeEvent, FormEvent, useState} from 'react';
+import React, {ChangeEvent, FormEvent, useContext, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
 import {useHistory} from 'react-router-dom';
@@ -9,6 +9,7 @@ import TextField from '@material-ui/core/TextField';
 import Grid from '@material-ui/core/Grid';
 import {Link} from "react-router-dom";
 import IdentityPage from "./layout/IdentityPage";
+import {AuthContext} from "../../../application/auth";
 
 const useStyles = makeStyles((theme) => ({
     form: {
@@ -24,6 +25,7 @@ const Login: React.FC = () => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
+    const authContext = useContext(AuthContext);
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
@@ -31,6 +33,7 @@ const Login: React.FC = () => {
     const onSubmit = async () => {
         try {
             await login(username, password);
+            authContext.login();
             history.push(`/maps`);
         } catch (e) {
             toast.error(formatMessage({id: 'identity.loginError'}));

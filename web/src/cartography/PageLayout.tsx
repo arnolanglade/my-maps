@@ -41,6 +41,7 @@ const PageLayout: React.FC<{
     const logoutCartographer = async () => {
         try {
             await logout();
+            authContext.logout();
             history.push(`/login`);
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
