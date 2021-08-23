@@ -1,4 +1,4 @@
-import React, {ReactElement, useEffect, useState} from "react";
+import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
@@ -18,6 +18,7 @@ import {ChevronLeft, Edit, Face} from "@material-ui/icons";
 import {Map} from "../../domain";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 import {Cartographer} from "../../../cartographer";
+import {AuthContext} from "../../../../application/auth";
 
 const drawerWidth = 500;
 
@@ -117,6 +118,7 @@ const MapListDrawer: React.FC<{
 }> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const authContext = useContext(AuthContext);
     const [maps, setMaps] = useState<Map[]>();
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
@@ -175,7 +177,7 @@ const MapListDrawer: React.FC<{
                     <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
-                             extractCartographerFromMap={(map) => map.shareWith('')}
+                             extractCartographerFromMap={(map) => map.shareWith(authContext?.username)}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>

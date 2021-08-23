@@ -196,7 +196,7 @@ export class Map {
         });
     }
 
-    public shareWith(cartographer: string): Cartographer[] {
+    public shareWith(cartographer?: string): Cartographer[] {
         return [...this.state.cartographersAllowedToEditMap, this.state.owner.username]
             .filter((username: string) => username !== cartographer)
             .map((cartographer: string): Cartographer => {
