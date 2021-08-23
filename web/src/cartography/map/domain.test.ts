@@ -169,7 +169,7 @@ describe('Map model', () => {
             owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
-            cartographersAllowedToEditMap: ['billy'],
+            cartographersAllowedToEditMap: ['billy', 'laure'],
             sharedWithYou: false,
             markers: [
                 new Marker({
@@ -191,9 +191,22 @@ describe('Map model', () => {
         expect(map.mapId()).toEqual('mapId');
         expect(map.name()).toEqual('map name');
         expect(map.description()).toEqual('map description');
-        expect(map.cartographersAllowedToEditMap()).toEqual([{
-            username: 'billy',
-        }]);
+        expect(map.cartographersAllowedToEditMap()).toEqual([
+            {
+                username: 'billy',
+            },
+            {
+                username: 'laure',
+            }
+        ]);
+        expect(map.shareWith('laure')).toEqual([
+            {
+                username: 'billy',
+            },
+            {
+                username: 'arn0',
+            }
+        ]);
         expect(map.isSharedWithYou()).toEqual(false);
         expect(map.markers()).toEqual([
             new Marker({

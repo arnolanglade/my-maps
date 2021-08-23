@@ -196,6 +196,17 @@ export class Map {
         });
     }
 
+    public shareWith(cartographer: string): Cartographer[] {
+        return [...this.state.cartographersAllowedToEditMap, this.state.owner.username]
+            .filter((username: string) => username !== cartographer)
+            .map((cartographer: string): Cartographer => {
+                return {
+                    username: cartographer,
+                }
+            }
+        );
+    }
+
     public cartographersAllowedToEditMap(): Cartographer[] {
         return this.state.cartographersAllowedToEditMap.map(
             (cartographer: string): Cartographer => {
