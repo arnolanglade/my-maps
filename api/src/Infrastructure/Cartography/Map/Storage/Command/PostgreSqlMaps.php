@@ -25,7 +25,7 @@ class PostgreSqlMaps implements Maps
         $sql = <<<SQL
             SELECT 
                 map."mapId", 
-                cartographer, 
+                owner, 
                 map.name, 
                 map.description, 
                 array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
@@ -51,8 +51,8 @@ class PostgreSqlMaps implements Maps
         $state = $map->toState();
 
         $sql = <<<SQL
-            INSERT INTO map ("mapId", cartographer, name, description, "cartographersAllowedToEditMap") 
-            VALUES (:mapId, :cartographer, :name, :description, :cartographersAllowedToEditMap)
+            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap") 
+            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap)
             ON CONFLICT ("mapId")
             DO UPDATE SET 
                 name = :name, 

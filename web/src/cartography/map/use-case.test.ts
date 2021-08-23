@@ -6,6 +6,7 @@ describe('Map use cases', () => {
         HttpMock.onGet('/maps/mapId').reply(200,
             {
                 mapId: 'mapId',
+                owner: 'arn0',
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -18,6 +19,7 @@ describe('Map use cases', () => {
         expect(map).toEqual(
             new Map({
                 mapId: 'mapId',
+                owner: {username: 'arn0'},
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -32,12 +34,14 @@ describe('Map use cases', () => {
             {
                 mapId: 'mapId',
                 name: 'name',
+                owner: 'arn0',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
                 sharedWithYou: false,
             },
             {
                 mapId: 'other mapId',
+                owner: 'arn0',
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -50,6 +54,7 @@ describe('Map use cases', () => {
         expect(maps).toEqual([
             new Map({
                 mapId: 'mapId',
+                owner: {username: 'arn0'},
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -58,6 +63,7 @@ describe('Map use cases', () => {
             }),
             new Map({
                 mapId: 'other mapId',
+                owner: {username: 'arn0'},
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],

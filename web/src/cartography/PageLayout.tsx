@@ -1,12 +1,12 @@
-import React, {useEffect, useState, useContext, ReactNode} from "react";
+import React, {useContext, ReactNode, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../application/internationalization';
-import {getProfile, Profile} from "./cartographer";
 import {logout} from "../identity/account/account-service";
 import {AppBar} from "./component";
 import {useHistory} from "react-router-dom";
+import {AuthContext} from "../application/auth";
 
 const useStyles = makeStyles((theme) => ({
     appContent: {
@@ -36,18 +36,17 @@ const PageLayout: React.FC<{
     const {formatMessage} = useIntl();
     const history = useHistory();
     const intlContext = useContext(IntlContext);
-    const [profile, setProfile] = useState<Profile>();
+    const authContext = useContext(AuthContext);
 
     useEffect(() => {
-        (async (): Promise<void> => {
-            const profile = await getProfile();
-            setProfile(profile);
-        })();
+        authContext.login();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const logoutCartographer = async () => {
         try {
             await logout();
+            authContext.logout();
             history.push(`/login`);
         } catch (e) {
             toast.error(formatMessage({id: 'identity.formSubmissionError'}));
@@ -55,7 +54,7 @@ const PageLayout: React.FC<{
     };
 
     let openSettings;
-    if (profile?.isAdmin) {
+    if (authContext?.profile?.isAdmin) {
         openSettings = () => {
             history.push(`/categories`);
         }
@@ -64,8 +63,8 @@ const PageLayout: React.FC<{
     return (
         <div>
             <AppBar
-                username={profile?.username}
-                email={profile?.email}
+                username={authContext?.profile?.username}
+                email={authContext?.profile?.email}
                 title={title}
                 locale={intlContext.locale}
                 onOpenMenu={onOpenMenu}

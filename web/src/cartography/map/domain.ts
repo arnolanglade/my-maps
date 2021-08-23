@@ -86,6 +86,7 @@ export type MapViewport = {
 
 export type MapState = {
     mapId: string,
+    owner: string,
     name: string,
     description: string,
     cartographersAllowedToEditMap: string[],
@@ -123,6 +124,7 @@ type MapDataToSubmit = {
 export class Map {
     private state: {
         mapId: string,
+        owner: Cartographer,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -132,6 +134,7 @@ export class Map {
 
     constructor(state: {
         mapId: string,
+        owner: Cartographer,
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
@@ -144,6 +147,7 @@ export class Map {
     public static create(): Map {
         return new Map({
             mapId: '',
+            owner: {username: ''},
             name: '',
             description: '',
             cartographersAllowedToEditMap: [],
@@ -159,6 +163,9 @@ export class Map {
             ...state,
             ...{
                 markers: markers,
+                owner: {
+                    username: state.owner
+                },
             }
         });
     }
@@ -189,6 +196,17 @@ export class Map {
         });
     }
 
+    public extractCartographersWithout(excludedCartographer?: string): Cartographer[] {
+        return [...this.state.cartographersAllowedToEditMap, this.state.owner.username]
+            .filter((cartographer: string) => cartographer !== excludedCartographer)
+            .map((cartographer: string): Cartographer => {
+                return {
+                    username: cartographer,
+                }
+            }
+        );
+    }
+
     public cartographersAllowedToEditMap(): Cartographer[] {
         return this.state.cartographersAllowedToEditMap.map(
             (cartographer: string): Cartographer => {
@@ -199,8 +217,8 @@ export class Map {
         );
     }
 
-    public isSharedWithYou(): boolean {
-        return this.state.sharedWithYou;
+    public isOwnedBy(cartographer?: string): boolean {
+        return this.state.owner.username === cartographer;
     }
 
     public editCartographersAllowedToEditMap(cartographers: Cartographer[]): Map {

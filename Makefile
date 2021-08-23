@@ -86,16 +86,16 @@ web/node_modules: web/yarn.lock ~/.cache/yarn
 
 .PHONY: lint-web
 lint-web: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-lint-web: web/node_modules
+lint-web:
 	docker-compose run --rm node yarn eslint --ext=jsx,ts,tsx src --fix
 
 .PHONY: unit-web
 unit-web: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-unit-web: web/node_modules
+unit-web:
 	docker-compose run -e CI=true --rm node yarn react-scripts test --env=jest-environment-jsdom-sixteen
 
 .PHONY: web-tests
-web-tests: lint-web unit-web
+web-tests: web/node_modules lint-web unit-web
 
 ### API
 ~/.cache/composer:

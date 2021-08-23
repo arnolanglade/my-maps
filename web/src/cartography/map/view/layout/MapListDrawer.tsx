@@ -1,10 +1,12 @@
-import React, {ReactElement, useEffect, useState} from "react";
+import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles} from "@material-ui/core/styles";
+import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-case";
 import {
-    AppBar, Button,
+    AppBar,
+    Button,
+    Chip,
     Drawer,
     IconButton as Icon,
     List,
@@ -14,13 +16,15 @@ import {
     Tabs,
     Typography,
 } from "@material-ui/core";
-import {ChevronLeft} from "@material-ui/icons";
+import {ChevronLeft, Face} from "@material-ui/icons";
 import {Map} from "../../domain";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
+import {Cartographer} from "../../../cartographer";
+import {AuthContext} from "../../../../application/auth";
 
 const drawerWidth = 500;
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     drawer: {
         flexShrink: 0,
         [theme.breakpoints.down('sm')]: {
@@ -51,17 +55,22 @@ const useStyles = makeStyles((theme) => ({
         padding: 0,
     },
     emptyMapListAlert: {
-        margin: 16
+        margin: theme.spacing(2)
+    },
+    cartographersChip: {
+        marginRight: theme.spacing(0.5)
     },
 }));
 
 const MapList: React.FC<{
     maps: Map[]|undefined,
     emptyMapListMessage: ReactElement,
+    extractCartographerFromMap: (map: Map) => Cartographer[]
     selectMap: () => void,
     closeDrawer: () => void,
-}> = ({maps, selectMap, closeDrawer, emptyMapListMessage}) => {
+}> = ({maps, selectMap, closeDrawer, emptyMapListMessage, extractCartographerFromMap}) => {
     const history = useHistory();
+    const classes = useStyles();
 
     if (0 === maps?.length || undefined === maps) {
         return emptyMapListMessage;
@@ -80,8 +89,21 @@ const MapList: React.FC<{
                     }}
                 >
                     <ListItemText
-                        primary={map.name()}
-                        secondary={map.description()}
+                        primary={<Typography color={"textPrimary"}>{map.name()}</Typography>}
+                        disableTypography={true}
+                        secondary={
+                            <>
+                                <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
+                                {
+                                    extractCartographerFromMap(map).map(
+                                        (cartographer: Cartographer): ReactElement => <Chip label={cartographer.username}
+                                                                                            icon={<Face />}
+                                                                                            variant="outlined"
+                                                                                            className={classes.cartographersChip}/>
+                                    )
+                                }
+                            </>
+                        }
                     />
                 </ListItem>
             ))}
@@ -98,6 +120,7 @@ const MapListDrawer: React.FC<{
 }> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer, openCreateMapDialog}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const authContext = useContext(AuthContext);
     const [maps, setMaps] = useState<Map[]>();
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
@@ -138,9 +161,10 @@ const MapListDrawer: React.FC<{
                     </Tabs>
                 </AppBar>
                 <TabPanel value="yourMapsTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => !map.isSharedWithYou())}
+                    <MapList maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
@@ -152,9 +176,10 @@ const MapListDrawer: React.FC<{
                      />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => map.isSharedWithYou())}
+                    <MapList maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                              closeDrawer={closeDrawer}
                              selectMap={selectMap}
+                             extractCartographerFromMap={(map) => map.extractCartographersWithout(authContext?.profile?.username)}
                              emptyMapListMessage={
                                  <Alert severity="info" className={classes.emptyMapListAlert}>
                                      <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>

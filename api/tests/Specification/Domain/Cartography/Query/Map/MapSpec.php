@@ -16,7 +16,7 @@ class MapSpec extends ObjectBehavior
             'Bons plans sur Nantes',
             'Ma vie sur Nantes',
             ['Pepito', 'Arnaud'],
-            true,
+            'arn0',
             [
                 new Marker(
                     '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -53,7 +53,7 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '["Pepito", "Arnaud"]',
-            'sharedWithYou' => true,
+            'owner' => 'arn0',
             'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categoryOrder": ["bar"], "description": "Super pub", "link": "http://url.com", "categories": [{"code":"bar", "icon":"bar"}]}]',
         ]);
 
@@ -63,7 +63,7 @@ class MapSpec extends ObjectBehavior
                 'Bons plans sur Nantes',
                 'Ma vie sur Nantes',
                 ['Pepito', 'Arnaud'],
-                true,
+                'arn0',
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -98,7 +98,7 @@ class MapSpec extends ObjectBehavior
                 'Bons plans sur Nantes',
                 'Ma vie sur Nantes',
                 ['Pepito', 'Arnaud'],
-                true,
+                'arn0',
                 [
                     new Marker(
                         '2e22839b-1917-4609-8a33-9edf7c70ed6e',
@@ -124,7 +124,7 @@ class MapSpec extends ObjectBehavior
                 'Nantes',
                 'Nantes',
                 ['Pepito'],
-                true,
+                'arn0',
                 []
             )
         )->shouldReturn(false);
@@ -137,7 +137,7 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => ['Pepito', 'Arnaud'],
-            'sharedWithYou' => true,
+            'owner' => 'arn0',
             'markers' => [
                 [
                     'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',

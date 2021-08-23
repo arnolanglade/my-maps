@@ -65,11 +65,11 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'cartographer',  'description', 'name', 'cartographersAllowedToEditMap']))
+        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
-                    new Username($state['cartographer']),
+                    new Username($state['owner']),
                     new MapName($state['name']),
                     new Description($state['description']),
                     new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
@@ -237,13 +237,13 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, cartographer: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
+     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {
         return [
             'mapId' => (string) $this->mapId,
-            'cartographer' => (string) $this->owner,
+            'owner' => (string) $this->owner,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,

@@ -103,6 +103,7 @@ describe('Map model', () => {
         expect(Map.create()).toEqual(
             new Map({
                 mapId: '',
+                owner: {username: ''},
                 name: '',
                 description: '',
                 cartographersAllowedToEditMap: [],
@@ -116,6 +117,7 @@ describe('Map model', () => {
         expect(
             Map.fromState({
                 mapId: 'mapId',
+                owner: 'arn0',
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
@@ -138,6 +140,7 @@ describe('Map model', () => {
             })).toEqual(
             new Map({
                 mapId: 'mapId',
+                owner: {username: 'arn0'},
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
@@ -163,9 +166,10 @@ describe('Map model', () => {
     test('it has properties', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
-            cartographersAllowedToEditMap: ['billy'],
+            cartographersAllowedToEditMap: ['billy', 'laure'],
             sharedWithYou: false,
             markers: [
                 new Marker({
@@ -187,10 +191,23 @@ describe('Map model', () => {
         expect(map.mapId()).toEqual('mapId');
         expect(map.name()).toEqual('map name');
         expect(map.description()).toEqual('map description');
-        expect(map.cartographersAllowedToEditMap()).toEqual([{
-            username: 'billy',
-        }]);
-        expect(map.isSharedWithYou()).toEqual(false);
+        expect(map.cartographersAllowedToEditMap()).toEqual([
+            {
+                username: 'billy',
+            },
+            {
+                username: 'laure',
+            }
+        ]);
+        expect(map.extractCartographersWithout('laure')).toEqual([
+            {
+                username: 'billy',
+            },
+            {
+                username: 'arn0',
+            }
+        ]);
+        expect(map.isOwnedBy()).toEqual(false);
         expect(map.markers()).toEqual([
             new Marker({
                 markerId: 'markerId',
@@ -208,9 +225,25 @@ describe('Map model', () => {
         ]);
     });
 
+    test('it checks if the map is owned by a given cartographer', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            owner: {username: 'arn0'},
+            name: 'map name',
+            description: 'map description',
+            cartographersAllowedToEditMap: ['billy', 'laure'],
+            sharedWithYou: false,
+            markers: []
+        });
+
+        expect(map.isOwnedBy('arn0')).toEqual(true);
+        expect(map.isOwnedBy('billy')).toEqual(false);
+    });
+
     test('it edits the map name', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -220,6 +253,7 @@ describe('Map model', () => {
 
         expect(map.editName('new map name')).toEqual(new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'new map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -231,6 +265,7 @@ describe('Map model', () => {
     test('it edits the map description', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -240,6 +275,7 @@ describe('Map model', () => {
 
         expect(map.editDescription('new map description')).toEqual(new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'new map description',
             cartographersAllowedToEditMap: ['billy'],
@@ -251,6 +287,7 @@ describe('Map model', () => {
     test('it edits the map cartographers allowed to edit map', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
@@ -260,6 +297,7 @@ describe('Map model', () => {
 
         expect(map.editCartographersAllowedToEditMap([{username: 'laure'}])).toEqual(new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['laure'],
@@ -271,6 +309,7 @@ describe('Map model', () => {
     test('it edits the map', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -280,6 +319,7 @@ describe('Map model', () => {
 
         expect(map.edit('new map name', 'new description')).toEqual(new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'new map name',
             description: 'new description',
             cartographersAllowedToEditMap: ['billy'],
@@ -291,6 +331,7 @@ describe('Map model', () => {
     test('it move a marker on the map', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -330,6 +371,7 @@ describe('Map model', () => {
         ).toEqual(
             new Map({
                 mapId: 'mapId',
+                owner: {username: 'arn0'},
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
@@ -369,6 +411,7 @@ describe('Map model', () => {
     test('it gets a marker by its id', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -425,6 +468,7 @@ describe('Map model', () => {
     test('it gets the last added marker', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -481,6 +525,7 @@ describe('Map model', () => {
     test('it check if a map is identified by the given id', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -495,6 +540,7 @@ describe('Map model', () => {
     test('it refreshes map viewport when the map has markers added on it', async () => {
         const mapWithMarkers = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
@@ -557,6 +603,7 @@ describe('Map model', () => {
     test('The zoom level should be 10 is there is only one marker on the map', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
@@ -584,6 +631,7 @@ describe('Map model', () => {
     test('The map is centered on France if there is no marker in it', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
@@ -599,6 +647,7 @@ describe('Map model', () => {
     test('it turns a map into data to submit', async () => {
         const map = new Map({
             mapId: 'mapId',
+            owner: {username: 'arn0'},
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],

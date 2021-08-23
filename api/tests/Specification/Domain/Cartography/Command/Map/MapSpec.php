@@ -80,7 +80,7 @@ class MapSpec extends ObjectBehavior
     {
         $map = $this::fromState([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
-            'cartographer' => 'Pepito',
+            'owner' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
@@ -279,7 +279,7 @@ class MapSpec extends ObjectBehavior
     {
         $this->toState()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
-            'cartographer' => 'Pepito',
+            'owner' => 'Pepito',
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '{Arnaud}',
