@@ -1,10 +1,16 @@
 import React, {useEffect, useState} from 'react';
 import {getProfile, Profile} from "../../cartography/cartographer";
 
-export const AuthContext = React.createContext<Profile|null>(null);
+export const AuthContext = React.createContext<{
+    profile?: Profile,
+    logout: () => void
+}>({
+    profile: undefined,
+    logout: () => {},
+});
 
 const AuthProvider: React.FC = ({children}) => {
-    const [profile, setProfile] = useState<Profile|null>(null);
+    const [profile, setProfile] = useState<Profile>();
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -13,8 +19,10 @@ const AuthProvider: React.FC = ({children}) => {
         })();
     }, []);
 
+    const logout = () => setProfile(undefined);
+
     return (
-        <AuthContext.Provider value={profile}>
+        <AuthContext.Provider value={{profile, logout}}>
             {children}
         </AuthContext.Provider>
     );

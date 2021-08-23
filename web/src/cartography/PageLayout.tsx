@@ -48,7 +48,7 @@ const PageLayout: React.FC<{
     };
 
     let openSettings;
-    if (authContext?.isAdmin) {
+    if (authContext?.profile?.isAdmin) {
         openSettings = () => {
             history.push(`/categories`);
         }
@@ -57,8 +57,8 @@ const PageLayout: React.FC<{
     return (
         <div>
             <AppBar
-                username={authContext?.username}
-                email={authContext?.email}
+                username={authContext?.profile?.username}
+                email={authContext?.profile?.email}
                 title={title}
                 locale={intlContext.locale}
                 onOpenMenu={onOpenMenu}
