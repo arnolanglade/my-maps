@@ -4,10 +4,12 @@ import {Map} from "../../domain";
 import {Cartographer} from "../../../cartographer";
 import {
     Button,
+    Checkbox,
     Dialog,
     DialogActions,
     DialogContent,
     DialogTitle,
+    FormControlLabel,
     TextField,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../../../cartographer/view/layout/CartographerAutocomplete";
@@ -88,6 +90,17 @@ const CreateMapDialog: React.FC<{
                     onChange={(cartographers: Cartographer[]) => {
                         setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
                     }}
+                />
+                <FormControlLabel
+                    control={
+                        <Checkbox checked={workingMap?.accessibleThroughLink()||false}
+                                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                      setWorkingMap(workingMap?.editAccessibleThroughLink(event.target.checked));
+                                  }}
+                                  color="primary"
+                        />
+                    }
+                    label={formatMessage({id: 'cartography.accessibleThroughLink'})}
                 />
             </DialogContent>
             <DialogActions>

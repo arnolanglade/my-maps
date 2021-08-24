@@ -56,5 +56,6 @@
   "cartography.mapsSharedWithYou": "Les cartes partagées avec vous",
   "cartography.mapListEmpty": "Vous n'avez pas encore créé de carte !",
   "cartography.sharedMapListEmpty": "Aucune carte n'a été partagé avec vous !",
-  "cartography.createFirstMap": "Créer votre première map"
+  "cartography.createFirstMap": "Créer votre première map",
+  "cartography.accessibleThroughLink": "Accessible par un lien"
 }
