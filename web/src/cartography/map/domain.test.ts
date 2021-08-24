@@ -340,13 +340,20 @@ describe('Map model', () => {
             markers: []
         });
 
-        expect(map.edit('new map name', 'new description')).toEqual(new Map({
+        expect(map.edit(
+            'new map name',
+            'new description',
+            [
+                'laure'
+            ],
+            true
+        )).toEqual(new Map({
             mapId: 'mapId',
             owner: {username: 'arn0'},
             name: 'new map name',
             description: 'new description',
-            cartographersAllowedToEditMap: ['billy'],
-            accessibleThroughLink: false,
+            cartographersAllowedToEditMap: ['laure'],
+            accessibleThroughLink: true,
             markers: []
         }));
     });

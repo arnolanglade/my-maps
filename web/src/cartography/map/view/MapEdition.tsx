@@ -23,6 +23,7 @@ import {
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
+import {Cartographer} from "../../cartographer";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -83,7 +84,12 @@ const MapEdition: React.FC = () => {
         if (!mapToEdit) return;
         await editMap(map);
         if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-            setSelectedMap(selectedMap.edit(map.name(), map.description()));
+            setSelectedMap(selectedMap.edit(
+                map.name(),
+                map.description(),
+                map.cartographersAllowedToEditMap().map((cartographer: Cartographer): string => cartographer.username),
+                map.accessibleThroughLink()
+            ));
         }
         setMapToEdit(undefined);
         toggleRefreshMapList(!refreshMapList);

@@ -246,10 +246,16 @@ export class Map {
         return this.state.markers;
     }
 
-    public edit(name: string, description: string): Map {
+    public edit(
+        name: string,
+        description: string,
+        cartographersAllowedToEditMap: string[],
+        accessibleThroughLink: boolean,
+
+    ): Map {
         return new Map({
             ...this.state,
-            ...{name, description},
+            ...{name, description, cartographersAllowedToEditMap, accessibleThroughLink},
         });
     }
 
