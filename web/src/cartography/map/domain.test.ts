@@ -107,6 +107,7 @@ describe('Map model', () => {
                 name: '',
                 description: '',
                 cartographersAllowedToEditMap: [],
+                accessibleThroughLink: false,
                 markers: []
             })
         );
@@ -120,6 +121,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                accessibleThroughLink: false,
                 markers: [
                     {
                         markerId: 'markerId',
@@ -142,6 +144,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                accessibleThroughLink: false,
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -167,6 +170,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy', 'laure'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -187,6 +191,7 @@ describe('Map model', () => {
         expect(map.mapId()).toEqual('mapId');
         expect(map.name()).toEqual('map name');
         expect(map.description()).toEqual('map description');
+        expect(map.accessibleThroughLink()).toEqual(false);
         expect(map.cartographersAllowedToEditMap()).toEqual([
             {
                 username: 'billy',
@@ -228,6 +233,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy', 'laure'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -242,6 +248,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -251,6 +258,29 @@ describe('Map model', () => {
             name: 'new map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
+            markers: []
+        }));
+    });
+
+    test('it edit the "accessibleThroughLink" field', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            owner: {username: 'arn0'},
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
+            markers: []
+        });
+
+        expect(map.editAccessibleThroughLink(true)).toEqual(new Map({
+            mapId: 'mapId',
+            owner: {username: 'arn0'},
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: true,
             markers: []
         }));
     });
@@ -262,6 +292,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -271,6 +302,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'new map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         }));
     });
@@ -282,6 +314,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -291,6 +324,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['laure'],
+            accessibleThroughLink: false,
             markers: []
         }));
     });
@@ -302,6 +336,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -311,6 +346,7 @@ describe('Map model', () => {
             name: 'new map name',
             description: 'new description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         }));
     });
@@ -322,6 +358,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -361,6 +398,7 @@ describe('Map model', () => {
                 name: 'map name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['billy'],
+                accessibleThroughLink: false,
                 markers: [
                     new Marker({
                         markerId: 'markerId',
@@ -400,6 +438,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -456,6 +495,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'markerId',
@@ -512,6 +552,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -526,6 +567,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -588,6 +630,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: [
                 new Marker({
                     markerId: 'id',
@@ -615,6 +658,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -630,6 +674,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
             markers: []
         });
 
@@ -638,6 +683,7 @@ describe('Map model', () => {
             name: 'map name',
             description: 'map description',
             cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
         });
     });
 

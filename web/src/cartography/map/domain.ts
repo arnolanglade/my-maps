@@ -90,6 +90,7 @@ export type MapState = {
     name: string,
     description: string,
     cartographersAllowedToEditMap: string[],
+    accessibleThroughLink: boolean,
     markers: MarkerState[]
 }
 
@@ -118,6 +119,7 @@ type MapDataToSubmit = {
     name: string,
     description: string,
     cartographersAllowedToEditMap: string[],
+    accessibleThroughLink: boolean,
 }
 
 export class Map {
@@ -127,6 +129,7 @@ export class Map {
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
+        accessibleThroughLink: boolean,
         markers: Marker[]
     };
 
@@ -136,6 +139,7 @@ export class Map {
         name: string,
         description: string,
         cartographersAllowedToEditMap: string[],
+        accessibleThroughLink: boolean,
         markers: Marker[]
     }) {
         this.state = state;
@@ -148,6 +152,7 @@ export class Map {
             name: '',
             description: '',
             cartographersAllowedToEditMap: [],
+            accessibleThroughLink: false,
             markers: []
         });
     }
@@ -189,6 +194,17 @@ export class Map {
         return new Map({
             ...this.state,
             ...{description},
+        });
+    }
+
+    public accessibleThroughLink(): boolean {
+        return this.state.accessibleThroughLink;
+    }
+
+    public editAccessibleThroughLink(accessibleThroughLink: boolean): Map {
+        return new Map({
+            ...this.state,
+            ...{accessibleThroughLink},
         });
     }
 
@@ -323,6 +339,7 @@ export class Map {
             name: this.state.name,
             description: this.state.description,
             cartographersAllowedToEditMap: this.state.cartographersAllowedToEditMap,
+            accessibleThroughLink: this.state.accessibleThroughLink,
         };
     }
 
