@@ -18,7 +18,7 @@ final class CreateMap implements Command
         private string $name,
         private string $description,
         private array $cartographersAllowedToEditMap,
-        public bool $accessibleThroughLink,
+        private bool $accessibleThroughLink,
         #[ValidationRule\OnlyCartographyCanCreateMap(groups: ['Business'])]
         public string $cartographer = '',
         public string $mapId = '',

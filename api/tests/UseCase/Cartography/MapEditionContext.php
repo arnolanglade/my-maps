@@ -488,6 +488,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'Bons plans Bordeaux',
                 'Ma vie sur Bordeaux',
+                true,
                 ['Arnaud'],
                 $username
             )
@@ -506,7 +507,7 @@ class MapEditionContext implements Context
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            false
+            true
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -525,6 +526,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 'New map name',
                 'map description',
+                true,
                 [],
                 $username
             )
@@ -541,6 +543,7 @@ class MapEditionContext implements Context
                 $this->createdMapIds[$mapName],
                 '',
                 '',
+                true,
                 [],
                 $username
             )

@@ -12,9 +12,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
 final class EditMap implements Command
 {
-    /** @var string[] */
-    private array $cartographersAllowedToEditMap;
-
     /**
      * @param string[] $cartographersAllowedToEditMap
      */
@@ -23,10 +20,10 @@ final class EditMap implements Command
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", 'validate'])]
         private string $name,
         private string $description,
-        array $cartographersAllowedToEditMap,
+        private bool $accessibleThroughLink,
+        private array $cartographersAllowedToEditMap,
         public string $cartographer = ''
     ) {
-        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
 
     public function cartographer(): string
@@ -47,6 +44,11 @@ final class EditMap implements Command
     public function description(): string
     {
         return $this->description;
+    }
+
+    public function accessibleThroughLink(): bool
+    {
+        return $this->accessibleThroughLink;
     }
 
     /**

@@ -111,11 +111,16 @@ final class Map implements \Stringable
     /**
      * @param string[] $cartographerAllowedToEditMap
      */
-    public function edit(string $newName, string $description, array $cartographerAllowedToEditMap): void
-    {
+    public function edit(
+        string $newName,
+        string $description,
+        array $cartographerAllowedToEditMap,
+        bool $accessibleThroughLink
+    ): void {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
         $this->cartographersAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap);
+        $this->accessibleThroughLink = $accessibleThroughLink;
 
         $this->recordEvent(new MapEdited(
             $this->mapId,
@@ -261,21 +266,15 @@ final class Map implements \Stringable
 
     public function hasSameState(Map $map): bool
     {
-        return md5(serialize([
-                'mapId' => (string) $this->mapId,
-                'cartographer' => (string) $this->owner,
-                'name' => (string) $this->name,
-                'description' => (string) $this->description,
-                'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
-                'markers' => serialize($this->markers),
-            ])) === md5(serialize([
-                'mapId' => (string) $map->mapId,
-                'cartographer' => (string) $map->owner,
-                'name' => (string) $map->name,
-                'description' => (string) $map->description,
-                'cartographersAllowedToEditMap' => (string) $map->cartographersAllowedToEditMap,
-                'markers' => serialize($map->markers),
-            ]));
+        return
+            $this->mapId == $map->mapId &&
+            $this->owner == $map->owner &&
+            $this->name == $map->name &&
+            $this->description == $map->description &&
+            $this->cartographersAllowedToEditMap == $map->cartographersAllowedToEditMap &&
+            $this->accessibleThroughLink == $map->accessibleThroughLink &&
+            $this->markers == $map->markers
+       ;
     }
 
     public function __toString(): string
