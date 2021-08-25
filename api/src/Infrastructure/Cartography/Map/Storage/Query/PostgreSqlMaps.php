@@ -61,7 +61,7 @@ class PostgreSqlMaps implements Maps
                     GROUP BY "markerId"
                 ) AS markerCategories ON marker."markerId" = markerCategories."markerId"
                 WHERE map."mapId" = :mapId
-                AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap"))
+                AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap") OR map."accessibleThroughLink")
                 GROUP BY map."mapId"
             SQL;
             /* @phpstan-ignore-next-line */
