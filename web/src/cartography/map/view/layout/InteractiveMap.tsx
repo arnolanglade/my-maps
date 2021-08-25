@@ -108,22 +108,24 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: MapViewport,
-    isEditable: boolean,
-    isDraggableMarker: (marker: Marker) => boolean,
+    isOnlyModeEnable: boolean,
+    isMapPropertiesEditable: boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
-    onSearchResultCleared: () => void,
-    onSearchResultSelected: (marker: Marker) => void,
     onMarkerClick: (marker: Marker) => void,
-    onMarkerDraggedToNewLocation: (latitude: number, longitude: number) => void,
+    isDraggableMarker?: (marker: Marker) => boolean,
+    onSearchResultCleared?: () => void,
+    onSearchResultSelected?: (marker: Marker) => void,
+    onMarkerDraggedToNewLocation?: (latitude: number, longitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
-    onCreateMapDialogOpened: () => void,
-    onEditMapDialogOpened: () => void,
+    onCreateMapDialogOpened?: () => void,
+    onEditMapDialogOpened?: () => void,
 }> = ({
     markers,
     searchResult,
     mapViewport,
     isDraggableMarker,
-    isEditable,
+    isOnlyModeEnable,
+    isMapPropertiesEditable,
     onViewportChange,
     onSearchResultCleared,
     onSearchResultSelected,
@@ -157,7 +159,7 @@ const InteractiveMap: React.FC<{
     );
 
     const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
-        if (isEditable) {
+        if (isMapPropertiesEditable) {
             event.preventDefault();
             setMapMenuPosition({
                 top: event.clientY - 4,
@@ -191,28 +193,31 @@ const InteractiveMap: React.FC<{
                 className={classes.geocoderContainer}
             />
 
-            <Box className={classes.mapAction}>
-                <IconButton
-                    title="cartography.createMap"
-                    placement="right"
-                    id="create-map"
-                    onClick={onCreateMapDialogOpened}
-                >
-                    <Add/>
-                </IconButton>
-
-                {
-                    isEditable &&
+            {
+                !isOnlyModeEnable &&
+                <Box className={classes.mapAction}>
                     <IconButton
-                        title="cartography.editMap"
+                        title="cartography.createMap"
                         placement="right"
-                        id="edit-map"
-                        onClick={onEditMapDialogOpened}
+                        id="create-map"
+                        onClick={onCreateMapDialogOpened}
                     >
-                        <Edit/>
+                        <Add/>
                     </IconButton>
-                }
-            </Box>
+
+                    {
+                        isMapPropertiesEditable &&
+                        <IconButton
+                            title="cartography.editMap"
+                            placement="right"
+                            id="edit-map"
+                            onClick={onEditMapDialogOpened}
+                        >
+                            <Edit/>
+                        </IconButton>
+                    }
+                </Box>
+            }
 
             <ReactMapGL
                 ref={mapReference}
@@ -223,31 +228,33 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
-                    if (event.rightButton && isEditable) {
+                    if (event.rightButton && isMapPropertiesEditable) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
             >
-                <Geocoder
-                    trackProximity={true}
-                    language={locale}
-                    inputValue={searchQuery}
-                    containerRef={geocoderContainerReference}
-                    placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
-                    marker={false}
-                    zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
-                    onResult={(event: { result: SearchResult }) => {
-                        setSearchQuery('');
-                        onSearchResultSelected(
-                            Marker.fromSearchResult(event.result)
-                        );
-                    }}
-                    onClear={onSearchResultCleared}
-                    render={(searchResult: SearchResult) => {
-                        const icon = new SearchResultProperties(searchResult.properties).extractIcon();
+                {
+                    !isOnlyModeEnable &&
+                    <Geocoder
+                        trackProximity={true}
+                        language={locale}
+                        inputValue={searchQuery}
+                        containerRef={geocoderContainerReference}
+                        placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
+                        marker={false}
+                        zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
+                        onResult={(event: { result: SearchResult }) => {
+                            setSearchQuery('');
+                            onSearchResultSelected && onSearchResultSelected(
+                                Marker.fromSearchResult(event.result)
+                            );
+                        }}
+                        onClear={onSearchResultCleared}
+                        render={(searchResult: SearchResult) => {
+                            const icon = new SearchResultProperties(searchResult.properties).extractIcon();
 
-                        return (
-                            `<div class='geocoder-dropdown-item'>
+                            return (
+                                `<div class='geocoder-dropdown-item'>
                                 <img class='geocoder-dropdown-icon'
                                      alt="${icon}"
                                      src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
@@ -258,13 +265,13 @@ const InteractiveMap: React.FC<{
                             <div class="mapboxgl-ctrl-geocoder--suggestion-address">
                                 ${searchResult.place_name}
                             </div>`
-                        );
-                    }}
-                    mapRef={mapReference}
-                    onViewportChange={handleGeocoderViewportChange}
-                    mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                />
-
+                            );
+                        }}
+                        mapRef={mapReference}
+                        onViewportChange={handleGeocoderViewportChange}
+                        mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+                    />
+                }
                 {
                     searchResult &&
                     <MapMarker
@@ -282,7 +289,7 @@ const InteractiveMap: React.FC<{
                                 key={marker.markerId()}
                                 marker={marker}
                                 onClick={onMarkerClick}
-                                draggable={isDraggableMarker(marker)}
+                                draggable={isDraggableMarker && isDraggableMarker(marker)}
                                 onDraggedToNewLocation={onMarkerDraggedToNewLocation}
                             />
                         );

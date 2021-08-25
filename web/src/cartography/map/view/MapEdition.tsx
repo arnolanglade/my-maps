@@ -199,7 +199,8 @@ const MapEdition: React.FC = () => {
                     markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
-                    isEditable={Boolean(mapId)}
+                    isMapPropertiesEditable={Boolean(mapId)}
+                    isOnlyModeEnable={false}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
                     onSearchResultCleared={hideSearchResultFromMap}
