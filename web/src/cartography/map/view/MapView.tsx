@@ -62,7 +62,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MapEdition: React.FC = () => {
+const MapView: React.FC = () => {
     const classes = useStyles();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
@@ -158,5 +158,5 @@ const MapEdition: React.FC = () => {
     );
 }
 
-export default MapEdition;
+export default MapView;
 
