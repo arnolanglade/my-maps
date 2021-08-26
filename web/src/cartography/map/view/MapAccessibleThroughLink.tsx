@@ -62,7 +62,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const MapView: React.FC = () => {
+const MapAccessibleThroughLink: React.FC = () => {
     const classes = useStyles();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
@@ -158,5 +158,5 @@ const MapView: React.FC = () => {
     );
 }
 
-export default MapView;
+export default MapAccessibleThroughLink;
 

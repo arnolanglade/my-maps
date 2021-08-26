@@ -2,7 +2,7 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import history from './application/history';
 import IntlProvider from './application/internationalization';
-import {MapEdition, MapView} from './cartography/map';
+import {MapEdition, MapAccessibleThroughLink} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
 import {CategoryManagement} from './cartography/category';
 import {ToastContainer} from "react-toastify";
@@ -17,7 +17,7 @@ function App() {
                         <Route exact path="/categories" component={CategoryManagement}/>
                         <Route exact path="/maps" component={MapEdition}/>
                         <Route exact path="/maps/:mapId" component={MapEdition}/>
-                        <Route exact path="/maps/view/:mapId" component={MapView}/>
+                        <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
                         <Route exact path="/login" component={Login}/>
                         <Route exact path="/accounts/create" component={CreateAccount}/>
                         <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>

@@ -1,2 +1,2 @@
 export { default as MapEdition } from './view/MapEdition';
-export { default as MapView } from './view/MapView';
+export { default as MapAccessibleThroughLink } from './view/MapAccessibleThroughLink';
