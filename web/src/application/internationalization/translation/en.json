@@ -57,5 +57,6 @@
   "cartography.mapListEmpty": "You have not created any map yet!",
   "cartography.sharedMapListEmpty": "No map has been shared with you!",
   "cartography.createFirstMap": "Create your first map",
-  "cartography.accessibleThroughLink": "Accessible through a link"
+  "cartography.accessibleThroughLink": "Accessible through a link",
+  "cartography.clickToCopyUrl": "Click to copy the url"
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, waitFor, screen} from '@testing-library/react';
+import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import CreateMapDialog from "./CreateMapDialog";
@@ -116,6 +116,70 @@ describe('Create a map dialog', () => {
 
         await waitFor(() => {
             expect(screen.getByText('name error')).toBeTruthy();
+        });
+    });
+
+    test('it displays the model for creation purposes (title + map link should not be displayed)', async () => {
+        render(
+            <IntlProvider locale='en' messages={{
+                "cartography.createNewMap": "Create new map",
+                "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
+                "cartography.addCartographer": "Add cartographer",
+                "cartography.accessibleThroughLink": "Accessible through a link",
+                "cartography.clickToCopyUrl": "Click to copy the url",
+                "name": "Name",
+                "description": "Description",
+                "validate": "Validate",
+                "cancel": "Cancel",
+            }}>
+                <CreateMapDialog
+                    map={Map.create()}
+                    onFormSubmition={jest.fn()}
+                    onClose={jest.fn()}
+                />
+            </IntlProvider>
+        );
+
+        await waitFor(async () => {
+            expect(screen.getByText('Create new map')).toBeTruthy();
+            expect(screen.queryByText('Click to copy the url')).toBeFalsy();
+        });
+    });
+
+    test('it displays the model for update purposes (title + map link should be displayed)', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            owner: 'arn0',
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: false,
+            markers: []
+        });
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "cartography.editMap": "Edit this map",
+                "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
+                "cartography.addCartographer": "Add cartographer",
+                "cartography.accessibleThroughLink": "Accessible through a link",
+                "cartography.clickToCopyUrl": "Click to copy the url",
+                "name": "Name",
+                "description": "Description",
+                "validate": "Validate",
+                "cancel": "Cancel",
+            }}>
+                <CreateMapDialog
+                    map={map}
+                    onFormSubmition={jest.fn()}
+                    onClose={jest.fn()}
+                />
+            </IntlProvider>
+        );
+
+        await waitFor(async () => {
+            expect(screen.getByText('Edit this map')).toBeTruthy();
+            expect(screen.getByText('Click to copy the url')).toBeTruthy();
         });
     });
 });
