@@ -57,7 +57,7 @@ const MapDialog: React.FC<{
     }
 
     const getReadOnlyMapUrl = () => {
-        return window.location.protocol+'//'+window.location.host+'/maps/view/'+workingMap?.mapId();
+        return window.location.protocol+'//'+window.location.host+'/maps/'+workingMap?.mapId()+'/through-link';
     }
 
     return (
