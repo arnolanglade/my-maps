@@ -7,6 +7,7 @@ import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identi
 import {CategoryManagement} from './cartography/category';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./application/auth";
+import MapGallery from "./cartography/map/view/MapGallery";
 
 function App() {
     return (
@@ -18,6 +19,7 @@ function App() {
                         <Route exact path="/maps" component={MapEdition}/>
                         <Route exact path="/maps/:mapId" component={MapEdition}/>
                         <Route exact path="/maps/view/:mapId" component={MapView}/>
+                        <Route exact path="/maps/:mapId/gallery" component={MapGallery}/>
                         <Route exact path="/login" component={Login}/>
                         <Route exact path="/accounts/create" component={CreateAccount}/>
                         <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>
