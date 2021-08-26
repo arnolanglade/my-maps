@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import {useParams} from 'react-router-dom';
+import {useHistory, useParams} from 'react-router-dom';
 import {InteractiveMap, MapListDrawer,} from "./layout";
 import {getMap,} from '../use-case';
 import {
@@ -18,18 +18,31 @@ import {
     Typography
 } from "@material-ui/core";
 import {MarkerDetail} from "./layout/MarkerDrawer";
-import {ChevronLeft} from "@material-ui/icons";
+import {Cancel, ChevronLeft, Close, Photo} from "@material-ui/icons";
 import PageLayout from "../../PageLayout";
+import {useIntl} from "react-intl";
 
 const drawerWidth = 500;
 
 const useStyles = makeStyles((theme) => ({
+    title: {
+        padding: theme.spacing(1),
+        width: '100%'
+    },
+    header: {
+        display: 'flex',
+        alignItems: 'center',
+        padding: theme.spacing(0, 1),
+        justifyContent: 'flex-end',
+    },
 }));
 
 const MapGallery: React.FC = () => {
     const classes = useStyles();
+    const history = useHistory();
+    const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
-    const [selectedMap, setSelectedMap] = useState<Map>();
+    const [map, setMap] = useState<Map>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
 
     useEffect(() => {
@@ -37,16 +50,18 @@ const MapGallery: React.FC = () => {
 
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
-            setSelectedMap(map);
+            setMap(map);
         }
 
         getAndSetMap();
     }, [mapId]);
 
+    const closeGallery = () => history.push(`/maps/${map?.mapId()}`)
+
     return (
         <>
             <PageLayout
-                title={selectedMap?.name()}
+                title={map?.name()}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                 }}
@@ -55,7 +70,17 @@ const MapGallery: React.FC = () => {
                     isDrawerOpened={isMapListDrawerOpen}
                     onDrawerClosed={() => setMapListDrawerState(false)}
                 />
-                Gallery
+
+                <div className={classes.header}>
+                    <Typography variant="h5" className={classes.title}>
+                        {formatMessage({id: 'cartography.photoGallery'})}
+                    </Typography>
+                    <Icon onClick={closeGallery}>
+                        <Cancel fontSize={"large"}/>
+                    </Icon>
+                </div>
+
+                <Divider/>
             </PageLayout>
         </>
     );

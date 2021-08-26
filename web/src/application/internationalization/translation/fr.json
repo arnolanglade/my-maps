@@ -40,6 +40,7 @@
   "cartography.mapHaveBeenEdited": "Votre carte a été mise à jour.",
   "cartography.geocoderPlaceholder": "Chercher un lieu",
   "cartography.categories": "Catégories",
+  "cartography.photoGallery": "Galerie photo",
   "cartography.addCategoriesToMarker": "Nouvelle catégorie",
   "cartography.sendForm": "Valider vos changements",
   "cartography.addMarker": "Ajouter ce marqueur sur la carte",
