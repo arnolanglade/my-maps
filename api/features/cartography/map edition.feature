@@ -49,6 +49,20 @@ Feature: Map edition
     When Arnaud opens the map "Bons plans Nantes"
     Then Arnaud cannot open the map "Bons plans Nantes"
 
+# Map Accessible through a link
+
+  Scenario: Unregistered cartographer can open a map accessible through a link
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes" accessible through a link
+    When a unregistered cartographer opens the map "Bons plans Nantes"
+    Then the unregistered cartographer gets the map "Bons plans Nantes"
+
+  Scenario: Unregistered cartographer cannot open a map
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes"
+    When a unregistered cartographer opens the map "Bons plans Nantes"
+    Then the unregistered cartographer cannot open the map "Bons plans Nantes"
+
 # Marker addition
 
   Scenario: Pepito cannot add marker on unknown map

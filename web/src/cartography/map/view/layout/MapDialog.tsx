@@ -4,16 +4,21 @@ import {Map} from "../../domain";
 import {Cartographer} from "../../../cartographer";
 import {
     Button,
+    Checkbox,
     Dialog,
     DialogActions,
     DialogContent,
     DialogTitle,
+    FormControlLabel, InputAdornment,
     TextField,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../../../cartographer/view/layout/CartographerAutocomplete";
+import {Done, FileCopy} from '@material-ui/icons';
 import {toast} from "react-toastify";
+import {CopyToClipboard} from 'react-copy-to-clipboard';
+import { green } from '@material-ui/core/colors';
 
-const CreateMapDialog: React.FC<{
+const MapDialog: React.FC<{
     map?: Map,
     onClose: () => void,
     onFormSubmition: (map: Map) => Promise<void>,
@@ -21,6 +26,7 @@ const CreateMapDialog: React.FC<{
     const {formatMessage} = useIntl();
     const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
+    const [urlCopied, setUrlCopied] = useState<boolean>(false);
 
     useEffect(() => {
         setWorkingMap(map);
@@ -47,6 +53,11 @@ const CreateMapDialog: React.FC<{
         onClose();
         setWorkingMap(undefined)
         setFormErrors({});
+        setUrlCopied(false);
+    }
+
+    const getReadOnlyMapUrl = () => {
+        return window.location.protocol+'//'+window.location.host+'/maps/view/'+workingMap?.mapId();
     }
 
     return (
@@ -56,7 +67,9 @@ const CreateMapDialog: React.FC<{
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
-            <DialogTitle id="form-dialog-title">{formatMessage({id: 'cartography.createNewMap'})}</DialogTitle>
+            <DialogTitle id="form-dialog-title">
+                {formatMessage({id: map?.mapId() ? 'cartography.editMap' : 'cartography.createNewMap'})}
+            </DialogTitle>
             <DialogContent>
                 <TextField
                     error={Boolean(formErrors?.name)}
@@ -89,6 +102,36 @@ const CreateMapDialog: React.FC<{
                         setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
                     }}
                 />
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                            checked={workingMap?.accessibleThroughLink()||false}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                              setWorkingMap(workingMap?.editAccessibleThroughLink(event.target.checked));
+                            }}
+                            color="primary"
+                        />
+                    }
+                    label={formatMessage({id: 'cartography.accessibleThroughLink'})}
+                />
+                {
+                    map?.mapId() && map?.accessibleThroughLink() &&
+                    <CopyToClipboard
+                        text={getReadOnlyMapUrl()}
+                        onCopy={() => setUrlCopied(true)}
+                    >
+                        <TextField
+                            fullWidth
+                            value={getReadOnlyMapUrl()}
+                            label={formatMessage({id: 'cartography.clickToCopyUrl'})}
+                            InputProps={{
+                                startAdornment: <InputAdornment position="start">
+                                    {urlCopied ? <Done style={{color: green[500]}}/> : <FileCopy/>}
+                                </InputAdornment>
+                            }}
+                        />
+                    </CopyToClipboard>
+                }
             </DialogContent>
             <DialogActions>
                 <Button onClick={closeDialog} color="primary">
@@ -102,4 +145,4 @@ const CreateMapDialog: React.FC<{
     );
 };
 
-export default CreateMapDialog;
+export default MapDialog;

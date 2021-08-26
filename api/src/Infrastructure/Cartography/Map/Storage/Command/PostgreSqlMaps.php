@@ -27,7 +27,8 @@ class PostgreSqlMaps implements Maps
                 map."mapId", 
                 owner, 
                 map.name, 
-                map.description, 
+                map.description,
+                map."accessibleThroughLink",
                 array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                 COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
             FROM map
@@ -51,16 +52,19 @@ class PostgreSqlMaps implements Maps
         $state = $map->toState();
 
         $sql = <<<SQL
-            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap") 
-            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap)
+            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink") 
+            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink)
             ON CONFLICT ("mapId")
             DO UPDATE SET 
                 name = :name, 
                 description = :description, 
+                "accessibleThroughLink" = :accessibleThroughLink, 
                 "cartographersAllowedToEditMap" = :cartographersAllowedToEditMap;
         SQL;
 
-        $this->executeQuery($sql, $state);
+        $this->executeQuery($sql, $state, [
+            'accessibleThroughLink' => \PDO::PARAM_BOOL,
+        ]);
 
         $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
         foreach ($state['markers'] as $marker) {
@@ -87,11 +91,12 @@ class PostgreSqlMaps implements Maps
 
     /**
      * @param array<string, mixed> $data
+     * @param array<string, int>   $types
      */
-    private function executeQuery(string $sql, array $data): Result
+    private function executeQuery(string $sql, array $data, array $types = []): Result
     {
         try {
-            return $this->connection->executeQuery($sql, $data);
+            return $this->connection->executeQuery($sql, $data, $types);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }

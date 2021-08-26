@@ -23,6 +23,7 @@ final class LoadMaps implements Fixture
             'Nantes',
             'Ma vie sur Nantes',
             ['laure'],
+            false,
             'arn0',
             $nantesMapId,
         ));
@@ -60,6 +61,7 @@ final class LoadMaps implements Fixture
             'Bordeaux',
             'Ma vie sur Bordeaux',
             ['billy'],
+            false,
             'arn0',
             $bordeauxMapId,
         ));

@@ -19,7 +19,7 @@ describe('Map use cases', () => {
         expect(map).toEqual(
             new Map({
                 mapId: 'mapId',
-                owner: {username: 'arn0'},
+                owner: 'arn0',
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -54,7 +54,7 @@ describe('Map use cases', () => {
         expect(maps).toEqual([
             new Map({
                 mapId: 'mapId',
-                owner: {username: 'arn0'},
+                owner: 'arn0',
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
@@ -63,7 +63,7 @@ describe('Map use cases', () => {
             }),
             new Map({
                 mapId: 'other mapId',
-                owner: {username: 'arn0'},
+                owner: 'arn0',
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],

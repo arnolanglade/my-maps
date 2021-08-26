@@ -22,4 +22,5 @@ security:
         - { path: /test_validation_errors_serialization, roles: [ 'IS_AUTHENTICATED_ANONYMOUSLY' ] }
         - { path: ^/login, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
         - { path: ^/account, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
+        - { path: ^/maps/, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'], methods: [GET] }
         - { path: ^/, roles: ['ROLE_USER'] }

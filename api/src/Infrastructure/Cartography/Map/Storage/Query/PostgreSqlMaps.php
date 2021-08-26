@@ -26,7 +26,7 @@ class PostgreSqlMaps implements Maps
                     map.owner, 
                     map.name, 
                     map.description, 
-                    map.description, 
+                    map."accessibleThroughLink", 
                     array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
                     map.owner,
                     COALESCE(
@@ -61,7 +61,7 @@ class PostgreSqlMaps implements Maps
                     GROUP BY "markerId"
                 ) AS markerCategories ON marker."markerId" = markerCategories."markerId"
                 WHERE map."mapId" = :mapId
-                AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap"))
+                AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap") OR map."accessibleThroughLink")
                 GROUP BY map."mapId"
             SQL;
             /* @phpstan-ignore-next-line */
@@ -88,7 +88,8 @@ class PostgreSqlMaps implements Maps
                            description, 
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
-                           owner
+                           owner,
+                           "accessibleThroughLink"
                     FROM map 
                     WHERE owner = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
                     ORDER BY name ASC 

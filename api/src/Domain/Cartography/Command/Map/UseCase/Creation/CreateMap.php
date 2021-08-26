@@ -10,9 +10,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[Assert\GroupSequence(['CreateMap', 'Business'])]
 final class CreateMap implements Command
 {
-    /** @var string[] */
-    private array $cartographersAllowedToEditMap;
-
     /**
      * @param string[] $cartographersAllowedToEditMap
      */
@@ -20,12 +17,12 @@ final class CreateMap implements Command
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", 'validate'])]
         private string $name,
         private string $description,
-        array $cartographersAllowedToEditMap,
+        private array $cartographersAllowedToEditMap,
+        private bool $accessibleThroughLink,
         #[ValidationRule\OnlyCartographyCanCreateMap(groups: ['Business'])]
         public string $cartographer = '',
-        public string $mapId = ''
+        public string $mapId = '',
     ) {
-        $this->cartographersAllowedToEditMap = $cartographersAllowedToEditMap;
     }
 
     public function mapId(): string
@@ -46,6 +43,11 @@ final class CreateMap implements Command
     public function cartographer(): string
     {
         return $this->cartographer;
+    }
+
+    public function accessibleThroughLink(): bool
+    {
+        return $this->accessibleThroughLink;
     }
 
     /**

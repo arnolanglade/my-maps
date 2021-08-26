@@ -9,6 +9,7 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class OpenMap implements Controller
@@ -22,7 +23,11 @@ final class OpenMap implements Controller
     public function __invoke(string $mapId): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
-        $response = $this->queryBus->handle(new Query($mapId, $cartographer))->normalize();
+        try {
+            $response = $this->queryBus->handle(new Query($mapId, $cartographer))->normalize();
+        } catch (HandlerFailedException $exception) {
+            return new Response(null, 204);
+        }
 
         return new JsonResponse($response);
     }

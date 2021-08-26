@@ -4,7 +4,7 @@ import InteractiveMap from "./InteractiveMap";
 import {IntlProvider} from "react-intl";
 
 describe('Interactive Map', () => {
-    test('it displays the map creation modal button anyway', async () => {
+    test('it displays the map creation modal button', async () => {
         const onCreateMapDialogOpened = jest.fn();
         render(
             <IntlProvider locale='en' messages={{
@@ -15,7 +15,8 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isEditable={false}
+                    isMapPropertiesEditable={false}
+                    isOnlyModeEnable={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
                     onSearchResultSelected={jest.fn()}
@@ -42,7 +43,8 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isEditable={false}
+                    isMapPropertiesEditable={false}
+                    isOnlyModeEnable={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
                     onSearchResultSelected={jest.fn()}
@@ -69,7 +71,8 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isEditable={true}
+                    isMapPropertiesEditable={true}
+                    isOnlyModeEnable={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
                     onSearchResultSelected={jest.fn()}

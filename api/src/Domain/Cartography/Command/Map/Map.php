@@ -29,6 +29,7 @@ final class Map implements \Stringable
         private MapName $name,
         private Description $description,
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
+        private bool $accessibleThroughLink,
         Marker ...$markers
     ) {
         $this->markers = $markers;
@@ -49,7 +50,8 @@ final class Map implements \Stringable
         string $cartographer,
         string $name,
         string $description,
-        array $cartographerAllowedToEditMap
+        array $cartographerAllowedToEditMap,
+        bool $accessibleThroughLink
     ): self {
         return new self(
             new MapId($mapId),
@@ -57,6 +59,7 @@ final class Map implements \Stringable
             new MapName($name),
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
+            $accessibleThroughLink,
         );
     }
 
@@ -65,7 +68,7 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap']))
+        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap', 'accessibleThroughLink']))
             ->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
@@ -73,6 +76,7 @@ final class Map implements \Stringable
                     new MapName($state['name']),
                     new Description($state['description']),
                     new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
+                    $state['accessibleThroughLink'],
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -107,11 +111,16 @@ final class Map implements \Stringable
     /**
      * @param string[] $cartographerAllowedToEditMap
      */
-    public function edit(string $newName, string $description, array $cartographerAllowedToEditMap): void
-    {
+    public function edit(
+        string $newName,
+        string $description,
+        array $cartographerAllowedToEditMap,
+        bool $accessibleThroughLink
+    ): void {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
         $this->cartographersAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap);
+        $this->accessibleThroughLink = $accessibleThroughLink;
 
         $this->recordEvent(new MapEdited(
             $this->mapId,
@@ -247,6 +256,7 @@ final class Map implements \Stringable
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
+            'accessibleThroughLink' => $this->accessibleThroughLink,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
@@ -256,21 +266,15 @@ final class Map implements \Stringable
 
     public function hasSameState(Map $map): bool
     {
-        return md5(serialize([
-                'mapId' => (string) $this->mapId,
-                'cartographer' => (string) $this->owner,
-                'name' => (string) $this->name,
-                'description' => (string) $this->description,
-                'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
-                'markers' => serialize($this->markers),
-            ])) === md5(serialize([
-                'mapId' => (string) $map->mapId,
-                'cartographer' => (string) $map->owner,
-                'name' => (string) $map->name,
-                'description' => (string) $map->description,
-                'cartographersAllowedToEditMap' => (string) $map->cartographersAllowedToEditMap,
-                'markers' => serialize($map->markers),
-            ]));
+        return
+            $this->mapId == $map->mapId &&
+            $this->owner == $map->owner &&
+            $this->name == $map->name &&
+            $this->description == $map->description &&
+            $this->cartographersAllowedToEditMap == $map->cartographersAllowedToEditMap &&
+            $this->accessibleThroughLink == $map->accessibleThroughLink &&
+            $this->markers == $map->markers
+       ;
     }
 
     public function __toString(): string

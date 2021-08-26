@@ -4,7 +4,7 @@ import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {
     MapListDrawer,
-    CreateMapDialog,
+    MapDialog,
     InteractiveMap,
     MarkerDrawer
 } from "./layout";
@@ -23,6 +23,7 @@ import {
 } from "../domain";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
+import {Cartographer} from "../../cartographer";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -83,7 +84,12 @@ const MapEdition: React.FC = () => {
         if (!mapToEdit) return;
         await editMap(map);
         if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-            setSelectedMap(selectedMap.edit(map.name(), map.description()));
+            setSelectedMap(selectedMap.edit(
+                map.name(),
+                map.description(),
+                map.cartographersAllowedToEditMap().map((cartographer: Cartographer): string => cartographer.username),
+                map.accessibleThroughLink()
+            ));
         }
         setMapToEdit(undefined);
         toggleRefreshMapList(!refreshMapList);
@@ -193,7 +199,8 @@ const MapEdition: React.FC = () => {
                     markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
-                    isEditable={Boolean(mapId)}
+                    isMapPropertiesEditable={Boolean(mapId)}
+                    isOnlyModeEnable={false}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
                     onSearchResultCleared={hideSearchResultFromMap}
@@ -206,13 +213,13 @@ const MapEdition: React.FC = () => {
                 />
             </PageLayout>
 
-            <CreateMapDialog
+            <MapDialog
                 map={mapToCreate}
                 onFormSubmition={createMap}
                 onClose={() => setMapToCreate(undefined)}
             />
 
-            <CreateMapDialog
+            <MapDialog
                 map={mapToEdit}
                 onFormSubmition={editSelectedMap}
                 onClose={() => setMapToEdit(undefined)}

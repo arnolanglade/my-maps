@@ -19,7 +19,8 @@ final class EditMapHandler
         $map->edit(
             $command->name(),
             $command->description(),
-            $command->cartographersAllowedToEditMap()
+            $command->cartographersAllowedToEditMap(),
+            $command->accessibleThroughLink()
         );
 
         $this->maps->add($map);

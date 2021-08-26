@@ -34,7 +34,7 @@
   "identity.markerHasBeenAddedToMap": "The marker has been added.",
   "identity.markerHasBeenEdited": "The marker has been edited.",
   "identity.markerHasBeenDeletedFromMap": "The marker has been deleted.",
-  "cartography.createNewMap": "Create new map",
+  "cartography.createNewMap": "Create a new map",
   "cartography.mapHaveBeenCreated": "Your map has been created.",
   "cartography.editMap": "Edit this map",
   "cartography.mapHaveBeenEdited": "Your map has been edited.",
@@ -56,5 +56,7 @@
   "cartography.mapsSharedWithYou": "Maps shared with you",
   "cartography.mapListEmpty": "You have not created any map yet!",
   "cartography.sharedMapListEmpty": "No map has been shared with you!",
-  "cartography.createFirstMap": "Create your first map"
+  "cartography.createFirstMap": "Create your first map",
+  "cartography.accessibleThroughLink": "Accessible through a link",
+  "cartography.clickToCopyUrl": "Click to copy the url"
 }

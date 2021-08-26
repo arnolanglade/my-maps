@@ -83,16 +83,16 @@ const MarkerTitle: React.FC<{
     );
 };
 
-const MarkerDetail: React.FC<{
+export const MarkerDetail: React.FC<{
     marker: Marker,
     isMarkerActionsDisplayed: boolean
-    onDeleteMarkerFromMap: (marker: Marker) => void,
-    onSwitchToMarkerEditionButtonClick: () => void,
+    onDeleteMarkerFromMap?: (marker: Marker) => void,
+    onSwitchToMarkerEditionButtonClick?: () => void,
 }> = ({
           marker,
           isMarkerActionsDisplayed,
-          onDeleteMarkerFromMap,
-          onSwitchToMarkerEditionButtonClick
+          onDeleteMarkerFromMap = (marker: Marker) => {},
+          onSwitchToMarkerEditionButtonClick = () => {}
       }) => {
     const classes = useStyles();
 

@@ -67,7 +67,7 @@ map_list:
         _format: json
     methods: GET
 
-open_list:
+open_map:
     path: /maps/{mapId}
     defaults:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap
