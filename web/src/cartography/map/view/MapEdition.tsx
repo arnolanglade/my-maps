@@ -180,9 +180,9 @@ const MapEdition: React.FC = () => {
                 <MapListDrawer
                     isDrawerOpen={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
-                    openCreateMapDialog={() => setMapToCreate(Map.create())}
-                    selectMap={() => setMapViewportInitialized(false)}
-                    closeDrawer={() => setMapListDrawerState(false)}
+                    onCreateMapButtonClick={() => setMapToCreate(Map.create())}
+                    onMapSelected={() => setMapViewportInitialized(false)}
+                    onDrawerClosed={() => setMapListDrawerState(false)}
                 />
 
                 <MarkerDrawer

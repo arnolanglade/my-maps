@@ -33,9 +33,9 @@ describe('Map List Drawer', () => {
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
-                        openCreateMapDialog={jest.fn()}
-                        selectMap={jest.fn()}
-                        closeDrawer={jest.fn()}
+                        onCreateMapButtonClick={jest.fn()}
+                        onMapSelected={jest.fn()}
+                        onDrawerClosed={jest.fn()}
                     />
                 </MemoryRouter>
             </IntlProvider>
@@ -61,9 +61,9 @@ describe('Map List Drawer', () => {
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
-                        openCreateMapDialog={jest.fn()}
-                        selectMap={jest.fn()}
-                        closeDrawer={jest.fn()}
+                        onCreateMapButtonClick={jest.fn()}
+                        onMapSelected={jest.fn()}
+                        onDrawerClosed={jest.fn()}
                     />
                 </MemoryRouter>
             </IntlProvider>
@@ -103,9 +103,9 @@ describe('Map List Drawer', () => {
                     <MapListDrawer
                         isDrawerOpen={true}
                         refreshMapList={false}
-                        openCreateMapDialog={jest.fn()}
-                        selectMap={jest.fn()}
-                        closeDrawer={jest.fn()}
+                        onCreateMapButtonClick={jest.fn()}
+                        onMapSelected={jest.fn()}
+                        onDrawerClosed={jest.fn()}
                     />
                     <Route
                         path="*"
