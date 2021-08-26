@@ -115,7 +115,7 @@ const MapDialog: React.FC<{
                     label={formatMessage({id: 'cartography.accessibleThroughLink'})}
                 />
                 {
-                    map?.mapId() &&
+                    map?.mapId() && map?.accessibleThroughLink() &&
                     <CopyToClipboard
                         text={getReadOnlyMapUrl()}
                         onCopy={() => setUrlCopied(true)}
@@ -123,8 +123,7 @@ const MapDialog: React.FC<{
                         <TextField
                             fullWidth
                             value={getReadOnlyMapUrl()}
-                            label={formatMessage(
-                                    {id: 'cartography.clickToCopyUrl'})}
+                            label={formatMessage({id: 'cartography.clickToCopyUrl'})}
                             InputProps={{
                                 startAdornment: <InputAdornment position="start">
                                     {urlCopied ? <Done style={{color: green[500]}}/> : <FileCopy/>}

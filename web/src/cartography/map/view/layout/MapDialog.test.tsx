@@ -119,7 +119,7 @@ describe('Map dialog', () => {
         });
     });
 
-    test('it displays the model for creation purposes (title + map link should not be displayed)', async () => {
+    test('it displays the model for creation purposes: title + map link should not be displayed', async () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.createNewMap": "Create new map",
@@ -146,7 +146,44 @@ describe('Map dialog', () => {
         });
     });
 
-    test('it displays the model for update purposes (title + map link should be displayed)', async () => {
+    test('it displays the model for update purposes: title + map link should be displayed (the map is accessible through a link)', async () => {
+        const map = new Map({
+            mapId: 'mapId',
+            owner: 'arn0',
+            name: 'map name',
+            description: 'description',
+            cartographersAllowedToEditMap: ['billy'],
+            accessibleThroughLink: true,
+            markers: []
+        });
+
+        render(
+            <IntlProvider locale='en' messages={{
+                "cartography.editMap": "Edit this map",
+                "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
+                "cartography.addCartographer": "Add cartographer",
+                "cartography.accessibleThroughLink": "Accessible through a link",
+                "cartography.clickToCopyUrl": "Click to copy the url",
+                "name": "Name",
+                "description": "Description",
+                "validate": "Validate",
+                "cancel": "Cancel",
+            }}>
+                <MapDialog
+                    map={map}
+                    onFormSubmition={jest.fn()}
+                    onClose={jest.fn()}
+                />
+            </IntlProvider>
+        );
+
+        await waitFor(async () => {
+            expect(screen.getByText('Edit this map')).toBeTruthy();
+            expect(screen.getByText('Click to copy the url')).toBeTruthy();
+        });
+    });
+
+    test('it displays the model for update purposes: title + map link should be displayed (the map is not accessible through a link)', async () => {
         const map = new Map({
             mapId: 'mapId',
             owner: 'arn0',
@@ -178,8 +215,7 @@ describe('Map dialog', () => {
         );
 
         await waitFor(async () => {
-            expect(screen.getByText('Edit this map')).toBeTruthy();
-            expect(screen.getByText('Click to copy the url')).toBeTruthy();
+            expect(screen.queryByText('Click to copy the url')).toBeFalsy();
         });
     });
 });
