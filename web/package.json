@@ -23,6 +23,7 @@
     "react": "^17.0",
     "react-copy-to-clipboard": "^5.0.4",
     "react-dom": "^17.0",
+    "react-dropzone": "^11.3.4",
     "react-intl": "^5.20",
     "react-map-gl": "^6.1",
     "react-map-gl-geocoder": "^2.2",
