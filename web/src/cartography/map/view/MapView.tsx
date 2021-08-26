@@ -148,8 +148,8 @@ const MapView: React.FC = () => {
                 <InteractiveMap
                     markers={selectedMap?.markers()}
                     mapViewport={mapViewport}
-                    isMapPropertiesEditable={false}
-                    isOnlyModeEnable={true}
+                    isEditModeEnabled={false}
+                    isOnlyModeEnabled={true}
                     onViewportChange={setMapViewport}
                     onMarkerClick={openMarkerDrawer}
                 />

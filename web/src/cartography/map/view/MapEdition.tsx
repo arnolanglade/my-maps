@@ -178,10 +178,10 @@ const MapEdition: React.FC = () => {
                 }}
             >
                 <MapListDrawer
-                    isDrawerOpen={isMapListDrawerOpen}
+                    isDrawerOpened={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     onCreateMapButtonClick={() => setMapToCreate(Map.create())}
-                    onMapSelected={() => setMapViewportInitialized(false)}
+                    onMapSelect={() => setMapViewportInitialized(false)}
                     onDrawerClosed={() => setMapListDrawerState(false)}
                 />
 
@@ -199,17 +199,18 @@ const MapEdition: React.FC = () => {
                     markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
-                    isMapPropertiesEditable={Boolean(mapId)}
-                    isOnlyModeEnable={false}
+                    isEditModeEnabled={Boolean(mapId)}
+                    isOnlyModeEnabled={false}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
-                    onSearchResultCleared={hideSearchResultFromMap}
-                    onSearchResultSelected={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onSearchResultClear={hideSearchResultFromMap}
+                    onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onCreateMapDialogOpened={() => setMapToCreate(Map.create())}
-                    onEditMapDialogOpened={() => setMapToEdit(selectedMap)}
+                    onCreateMapDialogOpen={() => setMapToCreate(Map.create())}
+                    onEditMapDialogOpen={() => setMapToEdit(selectedMap)}
+                    onGalleryButtonClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')}
                 />
             </PageLayout>
 

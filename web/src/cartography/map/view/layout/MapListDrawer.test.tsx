@@ -31,10 +31,10 @@ describe('Map List Drawer', () => {
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
-                        isDrawerOpen={true}
+                        isDrawerOpened={true}
                         refreshMapList={false}
                         onCreateMapButtonClick={jest.fn()}
-                        onMapSelected={jest.fn()}
+                        onMapSelect={jest.fn()}
                         onDrawerClosed={jest.fn()}
                     />
                 </MemoryRouter>
@@ -59,10 +59,10 @@ describe('Map List Drawer', () => {
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
-                        isDrawerOpen={true}
+                        isDrawerOpened={true}
                         refreshMapList={false}
                         onCreateMapButtonClick={jest.fn()}
-                        onMapSelected={jest.fn()}
+                        onMapSelect={jest.fn()}
                         onDrawerClosed={jest.fn()}
                     />
                 </MemoryRouter>
@@ -101,10 +101,10 @@ describe('Map List Drawer', () => {
             }}>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
-                        isDrawerOpen={true}
+                        isDrawerOpened={true}
                         refreshMapList={false}
                         onCreateMapButtonClick={jest.fn()}
-                        onMapSelected={jest.fn()}
+                        onMapSelect={jest.fn()}
                         onDrawerClosed={jest.fn()}
                     />
                     <Route

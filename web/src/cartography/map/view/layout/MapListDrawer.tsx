@@ -113,15 +113,15 @@ const MapList: React.FC<{
 };
 
 const MapListDrawer: React.FC<{
-    isDrawerOpen: boolean,
-    refreshMapList: boolean,
-    onCreateMapButtonClick: () => void,
-    onMapSelected: () => void,
+    isDrawerOpened: boolean,
     onDrawerClosed: () => void,
+    refreshMapList?: boolean,
+    onCreateMapButtonClick?: () => void,
+    onMapSelect?: () => void,
 }> = ({
-    isDrawerOpen,
+    isDrawerOpened,
     refreshMapList,
-    onMapSelected,
+    onMapSelect,
     onDrawerClosed,
     onCreateMapButtonClick
 }) => {
@@ -139,12 +139,12 @@ const MapListDrawer: React.FC<{
         }
 
         getAndSetMapList();
-    }, [isDrawerOpen, refreshMapList]);
+    }, [isDrawerOpened, refreshMapList]);
 
     return (
         <Drawer
             variant="persistent" anchor={'left'}
-            open={isDrawerOpen}
+            open={isDrawerOpened}
             className={classes.drawer}
             classes={{
                 paper: classes.drawerPaper,
@@ -172,7 +172,7 @@ const MapListDrawer: React.FC<{
                     <MapList
                         maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
-                            onMapSelected();
+                            onMapSelect && onMapSelect();
                             onDrawerClosed();
                             history.push(`/maps/${map.mapId()}`);
                         }}
@@ -191,7 +191,7 @@ const MapListDrawer: React.FC<{
                     <MapList
                         maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
-                            onMapSelected();
+                            onMapSelect && onMapSelect();
                             onDrawerClosed();
                             history.push(`/maps/${map.mapId()}`);
                         }}

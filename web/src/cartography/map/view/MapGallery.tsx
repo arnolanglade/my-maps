@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {useParams} from 'react-router-dom';
-import {InteractiveMap,} from "./layout";
+import {InteractiveMap, MapListDrawer,} from "./layout";
 import {getMap,} from '../use-case';
 import {
     MapViewport,
@@ -19,6 +19,7 @@ import {
 } from "@material-ui/core";
 import {MarkerDetail} from "./layout/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
+import PageLayout from "../../PageLayout";
 
 const drawerWidth = 500;
 
@@ -29,6 +30,7 @@ const MapGallery: React.FC = () => {
     const classes = useStyles();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
+    const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
 
     useEffect(() => {
         if (!mapId) return;
@@ -43,16 +45,18 @@ const MapGallery: React.FC = () => {
 
     return (
         <>
-            <AppBar>
-                <Toolbar>
-                    <Typography
-                        variant="h6"
-                        noWrap
-                    >
-                        {selectedMap?.name()}
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+            <PageLayout
+                title={selectedMap?.name()}
+                onOpenMenu={() => {
+                    setMapListDrawerState(!isMapListDrawerOpen);
+                }}
+            >
+                <MapListDrawer
+                    isDrawerOpened={isMapListDrawerOpen}
+                    onDrawerClosed={() => setMapListDrawerState(false)}
+                />
+                Gallery
+            </PageLayout>
         </>
     );
 }
