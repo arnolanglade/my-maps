@@ -93,11 +93,12 @@ const CreateMapDialog: React.FC<{
                 />
                 <FormControlLabel
                     control={
-                        <Checkbox checked={workingMap?.accessibleThroughLink()||false}
-                                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                      setWorkingMap(workingMap?.editAccessibleThroughLink(event.target.checked));
-                                  }}
-                                  color="primary"
+                        <Checkbox
+                            checked={workingMap?.accessibleThroughLink()||false}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                              setWorkingMap(workingMap?.editAccessibleThroughLink(event.target.checked));
+                            }}
+                            color="primary"
                         />
                     }
                     label={formatMessage({id: 'cartography.accessibleThroughLink'})}

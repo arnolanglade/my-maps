@@ -91,8 +91,8 @@ export const MarkerDetail: React.FC<{
 }> = ({
           marker,
           isMarkerActionsDisplayed,
-          onDeleteMarkerFromMap= (marker: Marker) => {},
-          onSwitchToMarkerEditionButtonClick= () => {}
+          onDeleteMarkerFromMap = (marker: Marker) => {},
+          onSwitchToMarkerEditionButtonClick = () => {}
       }) => {
     const classes = useStyles();
 
