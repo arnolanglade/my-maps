@@ -18,7 +18,7 @@ import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
 import { green } from '@material-ui/core/colors';
 
-const CreateMapDialog: React.FC<{
+const MapDialog: React.FC<{
     map?: Map,
     onClose: () => void,
     onFormSubmition: (map: Map) => Promise<void>,
@@ -146,4 +146,4 @@ const CreateMapDialog: React.FC<{
     );
 };
 
-export default CreateMapDialog;
+export default MapDialog;

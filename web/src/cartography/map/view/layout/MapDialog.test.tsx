@@ -2,10 +2,10 @@ import React from 'react';
 import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
-import CreateMapDialog from "./CreateMapDialog";
+import MapDialog from "./MapDialog";
 import {Map} from "../../domain";
 
-describe('Create a map dialog', () => {
+describe('Map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
         HttpMock.onGet('/cartographers').reply(200, []);
         const onSuccess = jest.fn();
@@ -20,7 +20,7 @@ describe('Create a map dialog', () => {
                 "validate": "Validate",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog
+                <MapDialog
                     map={Map.create()}
                     onFormSubmition={onSuccess}
                     onClose={jest.fn()}
@@ -52,7 +52,7 @@ describe('Create a map dialog', () => {
                 "cancel": "Cancel",
                 "identity.formSubmissionError": "An error occurred, please try again.",
             }}>
-                <CreateMapDialog
+                <MapDialog
                     map={Map.create()}
                     onFormSubmition={(name: string, description: string) => {
                         throw {
@@ -89,7 +89,7 @@ describe('Create a map dialog', () => {
                 "validate": "Validate",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog
+                <MapDialog
                     map={Map.create()}
                     onFormSubmition={(name: string, description: string) => {
                         throw {
@@ -132,7 +132,7 @@ describe('Create a map dialog', () => {
                 "validate": "Validate",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog
+                <MapDialog
                     map={Map.create()}
                     onFormSubmition={jest.fn()}
                     onClose={jest.fn()}
@@ -169,7 +169,7 @@ describe('Create a map dialog', () => {
                 "validate": "Validate",
                 "cancel": "Cancel",
             }}>
-                <CreateMapDialog
+                <MapDialog
                     map={map}
                     onFormSubmition={jest.fn()}
                     onClose={jest.fn()}

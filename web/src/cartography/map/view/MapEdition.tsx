@@ -4,7 +4,7 @@ import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {
     MapListDrawer,
-    CreateMapDialog,
+    MapDialog,
     InteractiveMap,
     MarkerDrawer
 } from "./layout";
@@ -213,13 +213,13 @@ const MapEdition: React.FC = () => {
                 />
             </PageLayout>
 
-            <CreateMapDialog
+            <MapDialog
                 map={mapToCreate}
                 onFormSubmition={createMap}
                 onClose={() => setMapToCreate(undefined)}
             />
 
-            <CreateMapDialog
+            <MapDialog
                 map={mapToEdit}
                 onFormSubmition={editSelectedMap}
                 onClose={() => setMapToEdit(undefined)}
