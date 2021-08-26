@@ -113,16 +113,16 @@ const MapList: React.FC<{
 };
 
 const MapListDrawer: React.FC<{
-    isDrawerOpen: boolean,
-    refreshMapList: boolean,
-    onCreateMapButtonClick: () => void,
-    onMapSelected: () => void,
-    onDrawerClosed: () => void,
+    isDrawerOpened: boolean,
+    onDrawerClose: () => void,
+    refreshMapList?: boolean,
+    onCreateMapButtonClick?: () => void,
+    onMapSelect?: () => void,
 }> = ({
-    isDrawerOpen,
+    isDrawerOpened,
     refreshMapList,
-    onMapSelected,
-    onDrawerClosed,
+    onMapSelect,
+    onDrawerClose,
     onCreateMapButtonClick
 }) => {
     const classes = useStyles();
@@ -139,19 +139,19 @@ const MapListDrawer: React.FC<{
         }
 
         getAndSetMapList();
-    }, [isDrawerOpen, refreshMapList]);
+    }, [isDrawerOpened, refreshMapList]);
 
     return (
         <Drawer
             variant="persistent" anchor={'left'}
-            open={isDrawerOpen}
+            open={isDrawerOpened}
             className={classes.drawer}
             classes={{
                 paper: classes.drawerPaper,
             }}
         >
             <div className={classes.drawerHeader}>
-                <Icon onClick={onDrawerClosed}>
+                <Icon onClick={onDrawerClose}>
                     <ChevronLeft/>
                 </Icon>
             </div>
@@ -172,8 +172,8 @@ const MapListDrawer: React.FC<{
                     <MapList
                         maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
-                            onMapSelected();
-                            onDrawerClosed();
+                            onMapSelect && onMapSelect();
+                            onDrawerClose();
                             history.push(`/maps/${map.mapId()}`);
                         }}
                         extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
@@ -191,8 +191,8 @@ const MapListDrawer: React.FC<{
                     <MapList
                         maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
-                            onMapSelected();
-                            onDrawerClosed();
+                            onMapSelect && onMapSelect();
+                            onDrawerClose();
                             history.push(`/maps/${map.mapId()}`);
                         }}
                         extractCartographerFromMap={

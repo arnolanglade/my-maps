@@ -148,8 +148,8 @@ const MapAccessibleThroughLink: React.FC = () => {
                 <InteractiveMap
                     markers={selectedMap?.markers()}
                     mapViewport={mapViewport}
-                    isMapPropertiesEditable={false}
-                    isOnlyModeEnable={true}
+                    isEditModeEnabled={false}
+                    isReadOnlyModeEnabled={true}
                     onViewportChange={setMapViewport}
                     onMarkerClick={openMarkerDrawer}
                 />

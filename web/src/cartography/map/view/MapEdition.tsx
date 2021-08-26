@@ -178,11 +178,11 @@ const MapEdition: React.FC = () => {
                 }}
             >
                 <MapListDrawer
-                    isDrawerOpen={isMapListDrawerOpen}
+                    isDrawerOpened={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     onCreateMapButtonClick={() => setMapToCreate(Map.create())}
-                    onMapSelected={() => setMapViewportInitialized(false)}
-                    onDrawerClosed={() => setMapListDrawerState(false)}
+                    onMapSelect={() => setMapViewportInitialized(false)}
+                    onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
                 <MarkerDrawer
@@ -199,17 +199,17 @@ const MapEdition: React.FC = () => {
                     markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
-                    isMapPropertiesEditable={Boolean(mapId)}
-                    isOnlyModeEnable={false}
+                    isEditModeEnabled={Boolean(mapId)}
+                    isReadOnlyModeEnabled={false}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
-                    onSearchResultCleared={hideSearchResultFromMap}
-                    onSearchResultSelected={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onSearchResultClear={hideSearchResultFromMap}
+                    onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onCreateMapDialogOpened={() => setMapToCreate(Map.create())}
-                    onEditMapDialogOpened={() => setMapToEdit(selectedMap)}
+                    onCreateMapDialogOpen={() => setMapToCreate(Map.create())}
+                    onEditMapDialogOpen={() => setMapToEdit(selectedMap)}
                 />
             </PageLayout>
 
