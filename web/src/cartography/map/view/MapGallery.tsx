@@ -64,7 +64,7 @@ const MapGallery: React.FC = () => {
     const closeGallery = () => history.push(`/maps/${map?.mapId()}`)
 
     // specify upload params and url for your files
-    const getUploadParams = () => { return { url: 'https://httpbin.org/post' } }
+    const getUploadParams = () => { return { url: `/api/maps/${map?.mapId()}/add-photos` } }
 
     const [currentImage, setCurrentImage] = useState(0);
     const [viewerIsOpen, setViewerIsOpen] = useState('none');

@@ -66,6 +66,13 @@ services:
             - "traefik.http.routers.adminer.rule=Host(`adminer.localhost`)"
             - "traefik.http.services.adminer.loadbalancer.server.port=8080"
 
+    object-storage:
+        image: 'minio/minio'
+        #entrypoint: '/bin/sh -c "mkdir -p /data/asset /data/archive /data/catalog/ /data/jobs && minio server /data"'
+        environment:
+            MINIO_ACCESS_KEY: 'admin'
+            MINIO_SECRET_KEY: 'admin'
+
     reverse-proxy:
         depends_on:
             - 'web'

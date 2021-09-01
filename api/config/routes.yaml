@@ -81,6 +81,15 @@ delete_marker_from_map:
         _format: json
     methods: DELETE
 
+### Gallery
+
+add_photo_to_gallery:
+    path: /maps/{mapId}/add-photos
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Gallery\UserInterface\Web\AddPhoto
+        _format: json
+    methods: POST
+
 ### Cartographer
 open_profile:
     path: /cartographers/profile
