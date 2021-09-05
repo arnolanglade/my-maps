@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useCallback, createRef, useRef} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {InteractiveMap, MapListDrawer,} from "./layout";
-import {getMap,} from '../use-case';
+import {getGallery, getMap,} from '../use-case';
 import Dropzone from 'react-dropzone-uploader';
 import {
     MapViewport,
@@ -26,6 +26,7 @@ import 'react-dropzone-uploader/dist/styles.css'
 import Gallery from "react-photo-gallery";
 import ImageGallery from 'react-image-gallery';
 import "react-image-gallery/styles/css/image-gallery.css";
+import {indigo} from "@material-ui/core/colors";
 
 const drawerWidth = 500;
 
@@ -48,6 +49,12 @@ const MapGallery: React.FC = () => {
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
+    const [photos, setPhotos] = useState<{
+        src: string,
+        key: string,
+        width: number,
+        height: number
+    }[]>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
 
     useEffect(() => {
@@ -59,6 +66,17 @@ const MapGallery: React.FC = () => {
         }
 
         getAndSetMap();
+    }, [mapId]);
+
+    useEffect(() => {
+        if (!mapId) return;
+
+        const getAndSetPhotos = async (): Promise<void> => {
+            const photos = await getGallery(mapId);
+            setPhotos(photos);
+        }
+
+        getAndSetPhotos();
     }, [mapId]);
 
     const closeGallery = () => history.push(`/maps/${map?.mapId()}`)
@@ -117,28 +135,40 @@ const MapGallery: React.FC = () => {
                     accept="image/*"
                     styles={{ dropzone: { minHeight: 100, maxHeight: 250, width: '80%', marginTop:20, marginBottom: 20, } }}
                 />
-                <Box style={{display: viewerIsOpen}}>
-                        <ImageGallery
-                            ref={galleryRef}
-                            onScreenChange={(fullScreen: boolean) => {
-                                if (!fullScreen) {
-                                    closeLightbox()
-                                }
-                            }}
-                            showThumbnails={false}
-                            startIndex={currentImage}
-                            items={photos.map((photo: {src: string}) => { return {original: photo.src, thumbnail: photo.src} })}
-                        />
-                </Box>
-                <Gallery photos={photos} onClick={openLightbox}>
 
-                </Gallery>
+                {
+                    photos &&
+                    <>
+                        <Box style={{display: viewerIsOpen}}>
+                            <ImageGallery
+                                ref={galleryRef}
+                                onScreenChange={(fullScreen: boolean) => {
+                                    if (!fullScreen) {
+                                        closeLightbox()
+                                    }
+                                }}
+                                showThumbnails={false}
+                                startIndex={currentImage}
+                                items={photos?.map((photo: {
+                                    src: string,
+                                    key: string,
+                                    width: number,
+                                    height: number
+                                }) => {
+                                    return {original: photo.src, thumbnail: photo.src, /*originalHeight: photo.height, originalWidth: photo.width*/}
+                                })}
+                            />
+                        </Box>
+                        <Gallery photos={photos} onClick={openLightbox}/>
+                    </>
+                }
             </PageLayout>
         </>
     );
 }
 
 export default MapGallery;
+/*
 
 
 const photos = [
@@ -245,3 +275,4 @@ const photos = [
         height: 3
     },
 ];
+*/

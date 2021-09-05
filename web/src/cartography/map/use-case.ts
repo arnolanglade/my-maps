@@ -9,6 +9,17 @@ export const getMap = async (mapId: string): Promise<Map> => {
     return Map.fromState(response.data);
 }
 
+export const getGallery = async (mapId: string): Promise<{
+    src: string,
+    key: string,
+    width: number,
+    height: number
+}[]> => {
+    const response = await httpClient.get(`/maps/${mapId}/gallery`);
+
+    return response.data;
+}
+
 export const getMapList = async (): Promise<Map[]> => {
     const response = await httpClient.get(`/maps`);
 

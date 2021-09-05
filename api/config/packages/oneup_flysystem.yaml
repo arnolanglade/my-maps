@@ -1,0 +1,16 @@
+# Read the documentation: https://github.com/1up-lab/OneupFlysystemBundle
+oneup_flysystem:
+    adapters:
+        default_adapter:
+            local:
+                location: '%kernel.cache_dir%/flysystem'
+        cache_adapter:
+            local:
+                location: '%kernel.project_dir%/public'
+    filesystems:
+        gallery_filesystem:
+            adapter: default_adapter
+            alias: League\Flysystem\Filesystem
+        cache_filesystem:
+            adapter: cache_adapter
+            alias: League\Flysystem\Filesystem

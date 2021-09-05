@@ -90,6 +90,20 @@ add_photo_to_gallery:
         _format: json
     methods: POST
 
+get_photo_gallery:
+    path: /maps/{mapId}/gallery
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Gallery\UserInterface\Web\OpenGallery
+        _format: json
+    methods: get
+
+get_photo:
+    path: /gallery/{path}
+    defaults:
+        _controller: MyMaps\Infrastructure\Cartography\Gallery\UserInterface\Web\GetPhoto
+        _format: json
+    methods: get
+
 ### Cartographer
 open_profile:
     path: /cartographers/profile

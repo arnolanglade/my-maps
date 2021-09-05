@@ -1,0 +1,35 @@
+# See dos how to configure the bundle: https://symfony.com/doc/current/bundles/LiipImagineBundle/basic-usage.html
+liip_imagine:
+    # valid drivers options include "gd" or "gmagick" or "imagick"
+    driver: "imagick"
+
+    loaders:
+        gallery_photos:
+            flysystem:
+                filesystem_service: oneup_flysystem.gallery_filesystem_filesystem
+    data_loader: gallery_photos
+
+    resolvers:
+        gallery_photos:
+            flysystem:
+                filesystem_service: oneup_flysystem.cache_filesystem_filesystem
+                root_url: "http://localhost/api"
+                cache_prefix: media/cache
+                visibility: public
+    cache: gallery_photos
+
+    filter_sets :
+        cache : ~
+
+        # the name of the "filter set"
+        thumbnail :
+            cache: gallery_photos
+            # adjust the image quality to 75%
+            quality : 75
+
+            # list of transformations to apply (the "filters")
+            filters :
+
+                # create a thumbnail: set size to 120x90 and use the "outbound" mode
+                # to crop the image when the size ratio of the input differs
+                thumbnail  : { size : [120, 90], mode : outbound }

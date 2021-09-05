@@ -14,6 +14,8 @@ services:
             - '../src/Libraries/'
             - '../src/Infrastructure/Application/Fixture/'
 
+    Liip\ImagineBundle\Service\FilterService: "@liip_imagine.service.filter"
+
     # Library
     MyMaps\Libraries\MessageBus\Command\Middleware\WrapCommandHandlingIntoDatabaseTransaction: ~
     MyMaps\Libraries\MessageBus\Command\MessengerCommandBus: ~
