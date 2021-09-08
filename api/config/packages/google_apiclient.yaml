@@ -1,0 +1,17 @@
+services:
+    Google\Client:
+        calls:
+#            - [setAccessToken, ["ya29.a0ARrdaM9pMsZqVuKGMUIE7L2QlCG3EUnPKpm7STac4FhrEzJm3wTeGjxJp3MHnlyQ-XsDXO3e8mzMwPIybbnVs8tC17OEhUelOHhk_lDHAHNSzSqv_JA4UIFzwr68ccFz02OaDExTjaeRFB_v_pDGmiaHBQUC"]]
+            - [setClientId, ['685943195779-q4pdh9m4jaee2j86ho8g7h0viuqdm17i.apps.googleusercontent.com']]
+            - [setClientSecret, ['wMQoLh0Xh8AO5qO-Oy1Dry33']]
+            - [setApplicationName, ['My maps']]
+            - [refreshToken, ['1//04dchq90MVEYDCgYIARAAGAQSNwF-L9IrBFuw9p5HkS5vVMuElX2nz3HnGRothZvmqrfAxstdtxZAaBQMOWiFz6rOexpsESdAo4A']]
+#            - [setAuthConfig, ['%kernel.project_dir%/client_secret_685943195779-q4pdh9m4jaee2j86ho8g7h0viuqdm17i.apps.googleusercontent.com.json']]
+
+    Google\Service\Drive:
+        arguments:
+            - '@Google\Client'
+
+    Masbug\Flysystem\GoogleDriveAdapter:
+        arguments:
+            - '@Google\Service\Drive'

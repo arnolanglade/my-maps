@@ -2,8 +2,8 @@
 oneup_flysystem:
     adapters:
         default_adapter:
-            local:
-                location: '%kernel.cache_dir%/flysystem'
+            custom:
+                service: 'Masbug\Flysystem\GoogleDriveAdapter'
         cache_adapter:
             local:
                 location: '%kernel.project_dir%/public'

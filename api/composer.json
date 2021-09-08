@@ -8,6 +8,7 @@
         "doctrine/doctrine-bundle": "^2.2",
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "liip/imagine-bundle": "^2.6",
+        "masbug/flysystem-google-drive-ext": "2.x-dev",
         "oneup/flysystem-bundle": "^4.0",
         "ramsey/uuid": "^4.1",
         "symfony/console": "5.3.*",
