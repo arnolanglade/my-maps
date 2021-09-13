@@ -8,10 +8,12 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Command\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
+use MyMaps\Domain\Identity\Command\Account\Username;
 use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
@@ -77,12 +79,16 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @When Pepito wants to reset his password with his email
+     * @When Pepito asks for a new password with his email
      */
     public function pepitoWantsToResetHisPasswordWithTheEmail()
     {
-        $this->commandBus->handle(
-            new AskForNewPassword('pepito@gmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
+        $this->httpClient->post(
+            'ask_for_new_password',
+            [],
+            [
+                'email' => 'pepito@gmail.com',
+            ]
         );
     }
 
@@ -91,11 +97,19 @@ class ResetPasswordContext implements Context
      */
     public function pepitoChangesHisPassword()
     {
-        $this->commandBus->handle(new ResetMyPassword('newPassword1', 'newPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $this->httpClient->post(
+            'reset_password',
+            [],
+            [
+                'password' => 'newPassword1',
+                'secondPassword' => 'newPassword1',
+                'token' => 'c3f2783b-607b-4a21-aed3-c92104ea0b83',
+            ]
+        );
     }
 
     /**
-     * @When Pepito try to reset his password
+     * @When Pepito tries to reset his password
      */
     public function pepitoTryToChangesHisPassword()
     {
@@ -107,16 +121,23 @@ class ResetPasswordContext implements Context
      */
     public function aRenewalPasswordTokenIsGenerated()
     {
-        $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
+        $account = $this->accounts->getByUsername(new Username('Pepito'));
+        if (!$account->hasRenewalPasswordToken()) {
+            throw new \Exception('The token is not generated');
+        }
     }
 
     /**
-     * @When Pepito wants to reset his password with wrong email
+     * @When Pepito asks for a new password with wrong email
      */
-    public function pepitoWantsToResetHisPasswordWithWrongEmail()
+    public function pepitoTriesToResetHisPasswordWithWrongEmail()
     {
-        $this->commandBus->handle(
-            new AskForNewPassword('wrongPepito@gmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
+        $this->httpClient->post(
+            'ask_for_new_password',
+            [],
+            [
+                'email' => 'wrongPepito@gmail.com',
+            ]
         );
     }
 
@@ -125,11 +146,9 @@ class ResetPasswordContext implements Context
      */
     public function aRenewalPasswordTokenIsNotGenerated()
     {
-        try {
-            $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
-
-            throw new \Exception();
-        } catch (UnknownAccount $exception) {
+        $account = $this->accounts->getByUsername(new Username('Pepito'));
+        if ($account->hasRenewalPasswordToken()) {
+            throw new \Exception('The token is generated');
         }
     }
 
@@ -172,9 +191,9 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @When Pepito wants to ask for a new password with a invalid email
+     * @When Pepito tries to ask for a new password with a invalid email
      */
-    public function pepitoWantsToAskForANewPasswordWithAInvalidEmail()
+    public function pepitoTriesToAskForANewPasswordWithAInvalidEmail()
     {
         $this->validator->validateMessage(
             new AskForNewPassword('pepitogmail.com', 'c3f2783b-607b-4a21-aed3-c92104ea0b83')
@@ -182,17 +201,17 @@ class ResetPasswordContext implements Context
     }
 
     /**
-     * @When Pepito wants to reset his password with an account with a invalid password
+     * @When Pepito tries to reset his password with an account with a invalid password
      */
-    public function pepitoWantsToResetHisPasswordWithAnAccountWithAInvalidPassword()
+    public function pepitoTriesToResetHisPasswordWithAnAccountWithAInvalidPassword()
     {
         $this->validator->validateMessage(new ResetMyPassword('newpassword1', 'newpassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
 
     /**
-     * @When Pepito wants to reset his password with two different passwords
+     * @When Pepito tries to reset his password with two different passwords
      */
-    public function pepitoWantsToResetHisPasswordWithTwoDifferentPasswords()
+    public function pepitoTriesToResetHisPasswordWithTwoDifferentPasswords()
     {
         $this->validator->validateMessage(new ResetMyPassword('newPassword1', 'notheNewPassword1', 'c3f2783b-607b-4a21-aed3-c92104ea0b83'));
     }
