@@ -11,6 +11,7 @@ use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class WebAskForNewPassword implements Controller
@@ -21,6 +22,7 @@ final class WebAskForNewPassword implements Controller
     ) {
     }
 
+    #[Route('/accounts/ask-for-new-password', name: 'ask_for_new_password', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var AskForNewPassword $command */

@@ -9,6 +9,7 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Serializer\SerializerInterface;
 
 final class WebResetMyPassword implements Controller
@@ -19,6 +20,7 @@ final class WebResetMyPassword implements Controller
     ) {
     }
 
+    #[Route('/accounts/reset-password', name: 'reset_password', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var ResetMyPassword $command */

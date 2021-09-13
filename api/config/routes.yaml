@@ -1,33 +1,4 @@
-### Account
-create_an_account:
-    path: /accounts
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebCreateAccount
-        _format: json
-    methods: POST
-
-ask_for_new_password:
-    path: /accounts/ask-for-new-password
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebAskForNewPassword
-        _format: json
-    methods: POST
-
-reset_password:
-    path: /accounts/reset-password
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebResetMyPassword
-        _format: json
-    methods: POST
-
 ### Authentication
-login:
-    path: /login
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebLogin
-        _format: json
-    methods: POST
-
 logout:
     path: /logout
 
