@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap as Query;
+use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class OpenMap implements Controller
+final class WebOpenMap implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,
@@ -24,7 +24,7 @@ final class OpenMap implements Controller
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         try {
-            $response = $this->queryBus->handle(new Query($mapId, $cartographer))->normalize();
+            $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer))->normalize();
         } catch (HandlerFailedException $exception) {
             return new Response(null, 204);
         }

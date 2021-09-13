@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class ResetPassword implements Controller
+final class WebResetMyPassword implements Controller
 {
     public function __construct(
         private CommandBus $commandBus,

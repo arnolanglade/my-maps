@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap as Command;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
@@ -16,7 +16,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class AddMarkerToMap implements Controller
+final class WebAddMarkerToMap implements Controller
 {
     public function __construct(
         private SerializerInterface $serializer,
@@ -29,14 +29,14 @@ final class AddMarkerToMap implements Controller
 
     public function __invoke(Request $request): Response
     {
-        /** @var Command $command */
+        /** @var AddMarkerToMap $command */
         $command = $this->serializer->deserialize(
             $request->getContent(),
-            Command::class,
+            AddMarkerToMap::class,
             'json',
             [
                 AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
-                    Command::class => [
+                    AddMarkerToMap::class => [
                         'cartographer' => $this->tokenStorage->getToken()?->getUsername() ?? '',
                     ],
                 ],
@@ -51,7 +51,7 @@ final class AddMarkerToMap implements Controller
             throw new \RuntimeException('The request must not be empty');
         }
 
-        $attributes['_controller'] = OpenMap::class;
+        $attributes['_controller'] = WebOpenMap::class;
         $attributes['mapId'] = $command->mapId();
         $subRequest = $request->duplicate([], null, $attributes);
 

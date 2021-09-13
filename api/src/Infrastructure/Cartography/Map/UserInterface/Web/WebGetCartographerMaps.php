@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class MapList implements Controller
+final class WebGetCartographerMaps implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,

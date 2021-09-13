@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class CreateAccount implements Controller
+final class WebCreateAnAccount implements Controller
 {
     public function __construct(
         private SerializerInterface $serializer,

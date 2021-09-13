@@ -2,21 +2,21 @@
 create_an_account:
     path: /accounts
     defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebCreateAccount
         _format: json
     methods: POST
 
 ask_for_new_password:
     path: /accounts/ask-for-new-password
     defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebAskForNewPassword
         _format: json
     methods: POST
 
 reset_password:
     path: /accounts/reset-password
     defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebResetMyPassword
         _format: json
     methods: POST
 
@@ -24,7 +24,7 @@ reset_password:
 login:
     path: /login
     defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login
+        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\WebLogin
         _format: json
     methods: POST
 
@@ -35,49 +35,49 @@ logout:
 create_map:
     path: /maps
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebCreateMap
         _format: json
     methods: POST
 
 edit_map:
     path: /maps/edit-map
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebEditMap
         _format: json
     methods: POST
 
 add_marker_to_map:
     path: /maps/add-markers
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\AddMarkerToMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebAddMarkerToMap
         _format: json
     methods: POST
 
 edit_marker_on_map:
     path: /maps/edit-markers
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMarkerOnMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebEditMarkerOnMap
         _format: json
     methods: POST
 
 map_list:
     path: /maps
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebGetCartographerMaps
         _format: json
     methods: GET
 
 open_map:
     path: /maps/{mapId}
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebOpenMap
         _format: json
     methods: GET
 
 delete_marker_from_map:
     path: /maps/{mapId}/markers/{markerId}
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap
+        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebDeleteMarkerFromMap
         _format: json
     methods: DELETE
 
@@ -85,14 +85,14 @@ delete_marker_from_map:
 open_profile:
     path: /cartographers/profile
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile
+        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\WebOpenProfile
         _format: json
     methods: GET
 
 ask_for_all_cartographers:
     path: /cartographers
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\AskForAllCartographers
+        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\WebAskForAllCartographers
         _format: json
     methods: GET
 
@@ -100,13 +100,13 @@ ask_for_all_cartographers:
 ask_for_all_categories:
     path: /categories
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\AskForAllCategories
+        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\WebAskForAllCategories
         _format: json
     methods: GET
 
 change_icon_category:
     path: /settings/categories/change-icon
     defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\ChangeIcon
+        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\WebChangeCategoryIcon
         _format: json
     methods: POST
