@@ -14,6 +14,7 @@ use MyMaps\Domain\Identity\Command\Notification\AccountCreatedNotification;
 use MyMaps\Domain\Identity\Command\Notification\AskForNewPasswordNotification;
 use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 
 class CreateAnAccountContext implements Context
@@ -27,7 +28,8 @@ class CreateAnAccountContext implements Context
         CommandBus $commandBus,
         Accounts $accounts,
         MessageValidationContext $validator,
-        SendNotification $sendNotification
+        SendNotification $sendNotification,
+        private HttpClient $httpClient,
     ) {
         $this->commandBus = $commandBus;
         $this->accounts = $accounts;
@@ -37,25 +39,27 @@ class CreateAnAccountContext implements Context
 
     /**
      * @Given Pepito has already an account with the username pepito
-     * @When Pepito wants to creates an account with valid data
+     * @When Pepito creates an account with valid data
      */
     public function anUserWithoutAnAccountCreatesAnAccount(): void
     {
-        $this->commandBus->handle(
-            new CreateAnAccount(
-                'df0a103f-69c1-4753-89e1-503af0a12894',
-                'arn0',
-                'al@gmail.com',
-                'Password1',
-                'Password1'
-            )
+        $this->httpClient->post(
+            'create_an_account',
+            [],
+            [
+                'accountId' => 'df0a103f-69c1-4753-89e1-503af0a12894',
+                'username' => 'arn0',
+                'email' => 'al@gmail.com',
+                'password' => 'Password1',
+                'secondPassword' => 'Password1'
+            ]
         );
     }
 
     /**
-     * @When Pepito wants to creates an account with two different passwords
+     * @When Pepito tries to creates an account with two different passwords
      */
-    public function PepitoWantsToCreatesAnAccountWithAValidEmailAndTwoDifferentPasswords(): void
+    public function PepitoTriesToCreatesAnAccountWithAValidEmailAndTwoDifferentPasswords(): void
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
@@ -69,9 +73,9 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates an account with a invalid email
+     * @When Pepito tries to creates an account with a invalid email
      */
-    public function PepitoWantsToCreatesAnAccountWithAInvalidEmailAndValidPasswords()
+    public function PepitoTriesToCreatesAnAccountWithAInvalidEmailAndValidPasswords()
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
@@ -85,9 +89,9 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates an account with a invalid username
+     * @When Pepito tries to creates an account with a invalid username
      */
-    public function PepitoWantsToCreatesAnAccountWithAInvalidEmailAndValidUsername()
+    public function PepitoTriesToCreatesAnAccountWithAInvalidEmailAndValidUsername()
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
@@ -101,9 +105,9 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates an account with a invalid password
+     * @When Pepito tries to creates an account with a invalid password
      */
-    public function PepitoWantsToCreatesAnAccountWithAInvalidPassword()
+    public function PepitoTriesToCreatesAnAccountWithAInvalidPassword()
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
@@ -117,9 +121,9 @@ class CreateAnAccountContext implements Context
     }
 
     /**
-     * @When Pepito wants to creates another account with the same username
+     * @When Pepito tries to creates another account with the same username
      */
-    public function PepitoWantsToCreatesAnotherAccountWithTheSameEmail()
+    public function PepitoTriesToCreatesAnotherAccountWithTheSameEmail()
     {
         $this->validator->validateMessage(
             new CreateAnAccount(
