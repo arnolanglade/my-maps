@@ -10,6 +10,7 @@ use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class WebOpenMap implements Controller
@@ -20,6 +21,7 @@ final class WebOpenMap implements Controller
     ) {
     }
 
+    #[Route('/maps/{mapId}', name: 'open_map', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';

@@ -6,6 +6,10 @@ cartographer:
     resource: ../../src/Infrastructure/Cartography/Cartographer/UserInterface/Web
     type: annotation
 
-marker-category:
+marker_category:
     resource: ../../src/Infrastructure/Cartography/MarkerCategory/UserInterface/Web
+    type: annotation
+
+map:
+    resource: ../../src/Infrastructure/Cartography/Map/UserInterface/Web
     type: annotation

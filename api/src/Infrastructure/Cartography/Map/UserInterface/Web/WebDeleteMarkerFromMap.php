@@ -10,6 +10,7 @@ use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class WebDeleteMarkerFromMap implements Controller
@@ -22,6 +23,7 @@ final class WebDeleteMarkerFromMap implements Controller
     ) {
     }
 
+    #[Route('/maps/{mapId}/markers/{markerId}', name: 'delete_marker_from_map', format: 'json', methods: ['DELETE'])]
     public function __invoke(string $mapId, string $markerId): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';

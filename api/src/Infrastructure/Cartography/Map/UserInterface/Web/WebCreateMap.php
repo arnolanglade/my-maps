@@ -11,6 +11,7 @@ use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
@@ -24,6 +25,7 @@ final class WebCreateMap implements Controller
     ) {
     }
 
+    #[Route('/maps', name: 'create_map', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var CreateMap $command */

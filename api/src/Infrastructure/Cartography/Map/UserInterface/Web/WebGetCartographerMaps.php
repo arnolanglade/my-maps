@@ -10,6 +10,7 @@ use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class WebGetCartographerMaps implements Controller
@@ -20,6 +21,7 @@ final class WebGetCartographerMaps implements Controller
     ) {
     }
 
+    #[Route('/maps', name: 'map_list', format: 'json', methods: ['GET'])]
     public function __invoke(Request $request): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';

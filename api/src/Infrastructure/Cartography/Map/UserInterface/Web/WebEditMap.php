@@ -10,6 +10,7 @@ use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
@@ -22,6 +23,7 @@ final class WebEditMap implements Controller
     ) {
     }
 
+    #[Route('/maps/edit-map', name: 'edit_map', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var EditMap $command */
