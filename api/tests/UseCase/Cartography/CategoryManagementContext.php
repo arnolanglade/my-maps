@@ -6,11 +6,11 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon\ChangeCategoryIcon;
-use MyMaps\Domain\Cartography\Command\Category\Categories;
-use MyMaps\Domain\Cartography\Command\Category\Category;
-use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Category\Icon;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIcon;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Icon;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;

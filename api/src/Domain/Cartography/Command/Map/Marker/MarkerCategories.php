@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
 
 final class MarkerCategories
 {

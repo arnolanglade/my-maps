@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use PhpSpec\ObjectBehavior;
 

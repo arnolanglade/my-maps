@@ -7,5 +7,5 @@ cartographer:
     type: annotation
 
 marker-category:
-    resource: ../../src/Infrastructure/Cartography/Category/UserInterface/Web
+    resource: ../../src/Infrastructure/Cartography/MarkerCategory/UserInterface/Web
     type: annotation

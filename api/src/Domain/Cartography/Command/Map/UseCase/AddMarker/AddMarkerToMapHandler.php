@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker;
 
-use MyMaps\Domain\Cartography\Command\Category\Categories;
-use MyMaps\Domain\Cartography\Command\Category\Category;
-use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Category\UnknownCategory;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\UnknownCategory;
 
 final class AddMarkerToMapHandler
 {
