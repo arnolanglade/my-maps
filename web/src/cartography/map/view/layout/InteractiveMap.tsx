@@ -108,32 +108,32 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: MapViewport,
-    isOnlyModeEnable: boolean,
-    isMapPropertiesEditable: boolean,
+    isReadOnlyModeEnabled: boolean,
+    isEditModeEnabled: boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
     onMarkerClick: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
-    onSearchResultCleared?: () => void,
-    onSearchResultSelected?: (marker: Marker) => void,
+    onSearchResultClear?: () => void,
+    onSearchResultSelect?: (marker: Marker) => void,
     onMarkerDraggedToNewLocation?: (latitude: number, longitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
-    onCreateMapDialogOpened?: () => void,
-    onEditMapDialogOpened?: () => void,
+    onCreateMapDialogOpen?: () => void,
+    onEditMapDialogOpen?: () => void,
 }> = ({
     markers,
     searchResult,
     mapViewport,
     isDraggableMarker,
-    isOnlyModeEnable,
-    isMapPropertiesEditable,
+    isReadOnlyModeEnabled,
+    isEditModeEnabled,
     onViewportChange,
-    onSearchResultCleared,
-    onSearchResultSelected,
+    onSearchResultClear,
+    onSearchResultSelect,
     onMarkerClick,
     onMarkerDraggedToNewLocation,
     onManualMarkerAddition,
-    onCreateMapDialogOpened,
-    onEditMapDialogOpened,
+    onCreateMapDialogOpen,
+    onEditMapDialogOpen,
 }) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
@@ -159,7 +159,7 @@ const InteractiveMap: React.FC<{
     );
 
     const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
-        if (isMapPropertiesEditable) {
+        if (isEditModeEnabled) {
             event.preventDefault();
             setMapMenuPosition({
                 top: event.clientY - 4,
@@ -194,24 +194,24 @@ const InteractiveMap: React.FC<{
             />
 
             {
-                !isOnlyModeEnable &&
+                !isReadOnlyModeEnabled &&
                 <Box className={classes.mapAction}>
                     <IconButton
                         title="cartography.createMap"
                         placement="right"
                         id="create-map"
-                        onClick={onCreateMapDialogOpened}
+                        onClick={onCreateMapDialogOpen}
                     >
                         <Add/>
                     </IconButton>
 
                     {
-                        isMapPropertiesEditable &&
+                        isEditModeEnabled &&
                         <IconButton
                             title="cartography.editMap"
                             placement="right"
                             id="edit-map"
-                            onClick={onEditMapDialogOpened}
+                            onClick={onEditMapDialogOpen}
                         >
                             <Edit/>
                         </IconButton>
@@ -228,13 +228,13 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
-                    if (event.rightButton && isMapPropertiesEditable) {
+                    if (event.rightButton && isEditModeEnabled) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
             >
                 {
-                    !isOnlyModeEnable &&
+                    !isReadOnlyModeEnabled &&
                     <Geocoder
                         trackProximity={true}
                         language={locale}
@@ -245,11 +245,11 @@ const InteractiveMap: React.FC<{
                         zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
                         onResult={(event: { result: SearchResult }) => {
                             setSearchQuery('');
-                            onSearchResultSelected && onSearchResultSelected(
+                            onSearchResultSelect && onSearchResultSelect(
                                 Marker.fromSearchResult(event.result)
                             );
                         }}
-                        onClear={onSearchResultCleared}
+                        onClear={onSearchResultClear}
                         render={(searchResult: SearchResult) => {
                             const icon = new SearchResultProperties(searchResult.properties).extractIcon();
 

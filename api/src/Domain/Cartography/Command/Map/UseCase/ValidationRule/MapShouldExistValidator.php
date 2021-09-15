@@ -28,7 +28,7 @@ final class MapShouldExistValidator extends ConstraintValidator
 
         try {
             $this->maps->get(new MapId($mapId));
-        } catch (UnknownMap | \InvalidArgumentException) {
+        } catch (UnknownMap|\InvalidArgumentException) {
             $this->context->buildViolation('map.unknownMap')
                 ->addViolation();
         }

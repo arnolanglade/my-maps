@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
+
+use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
+use MyMaps\Infrastructure\Application\Controller;
+use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+
+final class WebOpenProfile implements Controller
+{
+    public function __construct(
+        private QueryBus $queryBus,
+        private TokenStorageInterface $tokenStorage
+    ) {
+    }
+
+    #[Route('/cartographers/profile', name: 'open_profile', format: 'json', methods: ['GET'])]
+    public function __invoke(): Response
+    {
+        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $response = $this->queryBus->handle(new OpenProfile($cartographer))->normalize();
+
+        return new JsonResponse($response);
+    }
+}

@@ -16,18 +16,12 @@ use Symfony\Component\Messenger\Exception\HandlerFailedException;
 final class CommandBusTest implements Context
 {
     private bool $validationFailed = false;
-    private \MyMaps\Libraries\MessageBus\Command\CommandBus $commandBus;
-    private DummySubscriber $dummySubscriber;
-    private ?Connection $connection;
 
     public function __construct(
-        CommandBus $commandBus,
-        DummySubscriber $dummySubscriber,
-        Connection $connection = null
+        private CommandBus $commandBus,
+        private DummySubscriber $dummySubscriber,
+        private ?Connection $connection = null
     ) {
-        $this->commandBus = $commandBus;
-        $this->dummySubscriber = $dummySubscriber;
-        $this->connection = $connection;
     }
 
     /**
@@ -45,7 +39,7 @@ final class CommandBusTest implements Context
     {
         try {
             $this->commandBus->handle(new DummyCommand());
-        } catch (InvalidFormException $commandException) {
+        } catch (InvalidFormException) {
             $this->validationFailed = true;
         }
     }
@@ -102,7 +96,7 @@ final class CommandBusTest implements Context
         $success = true;
         try {
             $this->commandBus->handle(new DatabaseTransactionCommand());
-        } catch (HandlerFailedException $e) {
+        } catch (HandlerFailedException) {
             $success = false;
         } finally {
             if ($success) {
@@ -116,12 +110,11 @@ final class CommandBusTest implements Context
      */
     public function allInsertedDataAreRollback()
     {
-        $toto = $this->connection->fetchArray("SELECT * FROM table_1");
-        if (0 !== $this->connection->fetchColumn("SELECT count(id) FROM table_1")) {
+        if (0 !== $this->connection->fetchOne("SELECT count(id) FROM table_1")) {
             throw new \Exception('All inserted data are not rollback');
         }
 
-        if (0 !== $this->connection->fetchColumn("SELECT count(id) FROM table_2")) {
+        if (0 !== $this->connection->fetchOne("SELECT count(id) FROM table_2")) {
             throw new \Exception('All inserted data are not rollback');
         }
     }

@@ -66,10 +66,13 @@ const MapList: React.FC<{
     maps: Map[]|undefined,
     emptyMapListMessage: ReactElement,
     extractCartographerFromMap: (map: Map) => Cartographer[]
-    selectMap: () => void,
-    closeDrawer: () => void,
-}> = ({maps, selectMap, closeDrawer, emptyMapListMessage, extractCartographerFromMap}) => {
-    const history = useHistory();
+    onMapItemClick: (map: Map) => void,
+}> = ({
+     maps,
+     onMapItemClick,
+     emptyMapListMessage,
+     extractCartographerFromMap
+}) => {
     const classes = useStyles();
 
     if (0 === maps?.length || undefined === maps) {
@@ -83,9 +86,7 @@ const MapList: React.FC<{
                     button
                     key={map.mapId()}
                     onClick={() => {
-                        selectMap()
-                        closeDrawer();
-                        history.push(`/maps/${map.mapId()}`);
+                        onMapItemClick(map);
                     }}
                 >
                     <ListItemText
@@ -112,14 +113,21 @@ const MapList: React.FC<{
 };
 
 const MapListDrawer: React.FC<{
-    isDrawerOpen: boolean,
-    refreshMapList: boolean,
-    openCreateMapDialog: () => void,
-    selectMap: () => void,
-    closeDrawer: () => void,
-}> = ({isDrawerOpen, refreshMapList, selectMap, closeDrawer, openCreateMapDialog}) => {
+    isDrawerOpened: boolean,
+    onDrawerClose: () => void,
+    refreshMapList?: boolean,
+    onCreateMapButtonClick?: () => void,
+    onMapSelect?: () => void,
+}> = ({
+    isDrawerOpened,
+    refreshMapList,
+    onMapSelect,
+    onDrawerClose,
+    onCreateMapButtonClick
+}) => {
     const classes = useStyles();
     const {formatMessage} = useIntl();
+    const history = useHistory();
     const authContext = useContext(AuthContext);
     const [maps, setMaps] = useState<Map[]>();
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
@@ -131,19 +139,19 @@ const MapListDrawer: React.FC<{
         }
 
         getAndSetMapList();
-    }, [isDrawerOpen, refreshMapList]);
+    }, [isDrawerOpened, refreshMapList]);
 
     return (
         <Drawer
             variant="persistent" anchor={'left'}
-            open={isDrawerOpen}
+            open={isDrawerOpened}
             className={classes.drawer}
             classes={{
                 paper: classes.drawerPaper,
             }}
         >
             <div className={classes.drawerHeader}>
-                <Icon onClick={closeDrawer}>
+                <Icon onClick={onDrawerClose}>
                     <ChevronLeft/>
                 </Icon>
             </div>
@@ -161,30 +169,40 @@ const MapListDrawer: React.FC<{
                     </Tabs>
                 </AppBar>
                 <TabPanel value="yourMapsTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
-                             closeDrawer={closeDrawer}
-                             selectMap={selectMap}
-                             extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
-                             emptyMapListMessage={
-                                 <Alert severity="info" className={classes.emptyMapListAlert}>
-                                     <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
-                                     <Button onClick={openCreateMapDialog} color="primary" variant="outlined">
-                                         {formatMessage({id: 'cartography.createFirstMap'})}
-                                     </Button>
-                                 </Alert>
-                             }
+                    <MapList
+                        maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
+                        onMapItemClick={(map: Map) => {
+                            onMapSelect && onMapSelect();
+                            onDrawerClose();
+                            history.push(`/maps/${map.mapId()}`);
+                        }}
+                        extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
+                        emptyMapListMessage={
+                            <Alert severity="info" className={classes.emptyMapListAlert}>
+                                <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
+                                <Button onClick={onCreateMapButtonClick} color="primary" variant="outlined">
+                                    {formatMessage({id: 'cartography.createFirstMap'})}
+                                </Button>
+                            </Alert>
+                        }
                      />
                 </TabPanel>
                 <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
-                    <MapList maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
-                             closeDrawer={closeDrawer}
-                             selectMap={selectMap}
-                             extractCartographerFromMap={(map) => map.extractCartographersWithout(authContext?.profile?.username)}
-                             emptyMapListMessage={
-                                 <Alert severity="info" className={classes.emptyMapListAlert}>
-                                     <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
-                                 </Alert>
-                             }
+                    <MapList
+                        maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
+                        onMapItemClick={(map: Map) => {
+                            onMapSelect && onMapSelect();
+                            onDrawerClose();
+                            history.push(`/maps/${map.mapId()}`);
+                        }}
+                        extractCartographerFromMap={
+                            (map) => map.extractCartographersWithout(authContext?.profile?.username)
+                        }
+                        emptyMapListMessage={
+                            <Alert severity="info" className={classes.emptyMapListAlert}>
+                                <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
+                            </Alert>
+                        }
                     />
                 </TabPanel>
             </TabContext>

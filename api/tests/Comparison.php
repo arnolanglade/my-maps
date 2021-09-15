@@ -23,5 +23,23 @@ trait Comparison
             $backtrace = (string)$matcher->backtrace();
             throw new \Exception("Expected data are not valid: {$matcher->error()} \n Backtrace: \n {$backtrace}");
         }
+
+    }
+    /**
+     * @throws \Exception
+     */
+    public function assertSameJsonResponse(string $actualJson, string $expectedJson): void
+    {
+        $matcher = new PHPMatcher();
+        $match = $matcher->match(
+            $actualJson,
+            $expectedJson
+        );
+
+        if (false === $match) {
+            throw new \Exception(
+                "Expected data are not valid: {$matcher->error()} \n Backtrace: \n {$matcher->backtrace()}"
+            );
+        }
     }
 }

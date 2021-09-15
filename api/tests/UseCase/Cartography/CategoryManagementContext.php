@@ -6,32 +6,27 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
-use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
-use MyMaps\Domain\Cartography\Command\Category\UseCase\ChangeIcon\ChangeCategoryIcon;
-use MyMaps\Domain\Cartography\Command\Category\Categories;
-use MyMaps\Domain\Cartography\Command\Category\Category;
-use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
-use MyMaps\Domain\Cartography\Command\Category\Icon;
-use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIcon;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\Icon;
+use MyMaps\Tests\HttpClient;
+use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
+use Symfony\Component\HttpFoundation\Response;
 
 class CategoryManagementContext implements Context
 {
-    private CommandBus $commandBus;
-    private Categories $categories;
-    private Cartographers $cartographers;
-    private MessageValidationContext $validator;
+    use AssertReadModelSet;
+
+    private Response $response;
 
     public function __construct(
-        CommandBus $commandBus,
-        Categories $categories,
-        Cartographers $cartographers,
-        MessageValidationContext $validator
+        private Categories $categories,
+        private MessageValidationContext $validator,
+        private HttpClient $httpClient
     ) {
-        $this->commandBus = $commandBus;
-        $this->categories = $categories;
-        $this->cartographers = $cartographers;
-        $this->validator = $validator;
     }
 
     /**
@@ -53,7 +48,10 @@ class CategoryManagementContext implements Context
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
-        $this->commandBus->handle(new ChangeCategoryIcon($categoryCode, $icon, $administrator));
+        $this->httpClient->login($administrator)->post(
+            route: 'change_icon_category',
+            body: ['categoryCode' => $categoryCode, 'icon' => $icon]
+        );
     }
 
     /**
@@ -74,6 +72,28 @@ class CategoryManagementContext implements Context
     public function pepitoTriesToChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
         $this->validator->validateMessage(new ChangeCategoryIcon($categoryCode, $icon, $administrator));
+    }
+
+    /**
+     * @When :username asks for all categories
+     */
+    public function petitoAsksForAllCategories($username)
+    {
+        $this->response = $this->httpClient->login($username)->get(
+            route: 'ask_for_all_categories',
+        );
+    }
+
+    /**
+     * @Then Petito gets the categories :categories
+     */
+    public function petitoGetsTheCategories($categories)
+    {
+        $this->assertResponseContainsElement(
+            'code',
+            \json_decode($this->response->getContent(), true),
+            $categories
+        );
     }
 
     /**

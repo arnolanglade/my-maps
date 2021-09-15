@@ -47,7 +47,7 @@ Feature: Map edition
     Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Nantes"
     When Arnaud opens the map "Bons plans Nantes"
-    Then Arnaud cannot open the map "Bons plans Nantes"
+    Then Arnaud cannot open the map
 
 # Map Accessible through a link
 
@@ -74,31 +74,31 @@ Feature: Map edition
     Then Pepito gets the error "The marker location is invalid"
 
   Scenario: Pepito cannot add marker if the marker have been already added to the map
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     When Pepito tries to add again the marker "Bubar" on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker have been already added to the map"
 
   Scenario: Unknown categories are created during marker addition
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito adds a marker "Bubar" on the map "Bons plans Nantes" with unknown categories "bar, pub"
     Then the categories "bar, pub" is created
 
   Scenario: Map owner and allowed cartographers can add markers on maps
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito adds a marker "Bubar" on the map "Bons plans Nantes"
     Then the marker "Bubar" has been added to "Bons plans Nantes"
 
   Scenario: A cartographer can add a marker on someone else's map if map owner allows him to edit the map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Bordeaux" shared with "Arnaud"
     When Arnaud adds a marker "Golden apple" on the map "Bons plans Bordeaux"
     Then the marker "Golden apple" has been added to "Bons plans Bordeaux"
 
   Scenario: A cartographer can't add a marker on someone else's map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Bordeaux"
     When Arnaud tries to add a marker on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
@@ -110,37 +110,37 @@ Feature: Map edition
     Then Pepito gets the error "The map does not exist"
 
   Scenario: A cartographer cannot edit a marker if the marker does not exist
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito tries to edit an unknown marker on the map "Bons plans Nantes"
     Then Pepito gets the error "The marker does not exist"
 
   Scenario: A cartographer cannot edit a marker with an invalid location
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     When Pepito tries to edit a marker "Bubar" on the map "Bons plans Nantes" with an invalid location
     Then Pepito gets the error "The marker location is invalid"
 
   Scenario: Unknown categories are created during marker edition
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     When Pepito edits a marker "Bubar" on the map "Bons plans Nantes" with unknown categories "bar, pub"
     Then the categories "bar, pub" are created
 
   Scenario: Map owner and allowed cartographers can edit markers on maps
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     When Pepito edits the marker "Bubar" on the map "Bons plans Nantes" with new properties
     Then the marker "Bubar" on "Bons plans Nantes" has been edited with those properties
 
   Scenario: A cartographer can edit a marker on someone else's map if map owner allows him to edit the map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Bordeaux" shared with "Arnaud" with a marker "Golden apple"
     When Arnaud edits the marker "Golden apple" on the map "Bons plans Bordeaux" with new properties
     Then the marker "Golden apple" on "Bons plans Bordeaux" has been edited with those properties
 
   Scenario: A cartographer can't edit a marker on someone else's map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bons plans Bordeaux" with a marker "Bubar"
     When Arnaud tries to edit "Bubar" on "Bons plans Bordeaux" map
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
@@ -148,19 +148,19 @@ Feature: Map edition
 # Marker deletion
 
   Scenario: Map owner and allowed cartographers can delete markers on maps
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     When Pepito deletes "Bubar" from "Bons plans Nantes"
-    Then the marker "Bubar" has been delete from "Bons plans Nantes"
+    Then the marker "Bubar" has been deleted from "Bons plans Nantes"
 
   Scenario: A cartographer can delete a marker on someone else's map if map owner allows him to edit the map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux" shared with "Pepito" with a marker "Golden apple"
     When Pepito deletes "Golden apple" from "Bons plans Bordeaux"
-    Then the marker "Golden apple" has been delete from "Bons plans Bordeaux"
+    Then the marker "Golden apple" has been deleted from "Bons plans Bordeaux"
 
   Scenario: A cartographer cannot delete a marker from someone else's map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux" with a marker "Golden Apple"
     When Pepito tries to delete "Golden Apple" from "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
@@ -168,33 +168,25 @@ Feature: Map edition
 # Map edition
 
   Scenario: A cartographer cannot edit a map if the given name is empty
-    Given the following cartographer "Pepito"
+    Given a cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"
     When Pepito tries to edit "Bon plan Bordeaux" with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
   Scenario: Map owner and allowed cartographers can edit markers on maps
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bon plan Nantes"
     When Pepito edits "Bon plan Nantes" with the new properties
     Then The map "Bon plan Nantes" has been edited
 
   Scenario: A cartographer can edit a map if map owner allows him to edit the map
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Pepito has created a map "Bon plan Nantes" shared with "Arnaud"
     When Arnaud edits "Bon plan Nantes" with the new properties
     Then The map "Bon plan Nantes" has been edited
 
   Scenario: A cartographer cannot edit a map from someone else's
-    Given the following cartographer "Pepito, Arnaud"
+    Given the following cartographers "Pepito, Arnaud"
     And Arnaud has created a map "Bons plans Bordeaux"
     When Pepito tries to edit "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
-
-# Marker categories
-
-  Scenario: Cartographer asks for all categories (to add them on a marker)
-    Given the following cartographer "Pepito"
-    And the following categories "bar, restaurant, music"
-    When Petito asks for all categories
-    Then Petito gets the categories "bar, restaurant, music"

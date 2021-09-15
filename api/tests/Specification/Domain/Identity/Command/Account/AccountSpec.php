@@ -98,9 +98,10 @@ class AccountSpec extends ObjectBehavior
 
     function it generates a renewal token if a user asks for a new password()
     {
+        $this->hasRenewalPasswordToken()->shouldReturn(false);
         $this->askForNewPassword(new RenewalPasswordToken('74591f44-cff4-4539-99db-d4af02c30896'))->shouldReturn(null);
         $this->hasRecordedEvent(RenewalPasswordTokenGenerated::class)->shouldReturn(true);
-
+        $this->hasRenewalPasswordToken()->shouldReturn(true);
     }
 
     function it checks if another account has the same state()

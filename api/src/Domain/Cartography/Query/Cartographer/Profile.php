@@ -45,6 +45,6 @@ final class Profile implements ReadModel
 
     public function hasSameState(Profile $profile): bool
     {
-        return md5(serialize($this)) === md5(serialize($profile));
+        return $this == $profile;
     }
 }

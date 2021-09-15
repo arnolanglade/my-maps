@@ -5,6 +5,7 @@
         "php": ">=8.0",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "doctrine/annotations": "^1.13",
         "doctrine/doctrine-bundle": "^2.2",
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "ramsey/uuid": "^4.1",
@@ -26,7 +27,7 @@
     },
     "require-dev": {
         "behat/behat": "^3.7",
-        "coduo/php-matcher": "^5.0",
+        "coduo/php-matcher": "^6.0",
         "friends-of-behat/symfony-extension": "^2.1",
         "friendsofphp/php-cs-fixer": "^3.0",
         "phpspec/phpspec": "^7.1",

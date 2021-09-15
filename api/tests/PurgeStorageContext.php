@@ -10,11 +10,8 @@ use MyMaps\Infrastructure\Application\Database\Database;
 
 final class PurgeStorageContext implements Context
 {
-    private Database $database;
-
-    public function __construct(Database $database)
+    public function __construct(private Database $database)
     {
-        $this->database = $database;
     }
 
     /**

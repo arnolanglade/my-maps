@@ -61,14 +61,10 @@ final class Cartographer
 
     public function hasSameState(Cartographer $cartographer): bool
     {
-        return md5(serialize([
-                'email' => (string) $this->email,
-                'username' => (string) $this->username,
-                'role' => (string) $this->role,
-            ])) === md5(serialize([
-                'email' => (string) $cartographer->email,
-                'username' => (string) $cartographer->username,
-                'role' => (string) $cartographer->role,
-            ]));
+        return
+            $this->email == $cartographer->email &&
+            $this->username == $cartographer->username &&
+            $this->role == $cartographer->role
+        ;
     }
 }

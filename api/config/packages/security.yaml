@@ -6,9 +6,6 @@ security:
         default_provider:
             id: MyMaps\Infrastructure\Application\Security\UserProvider
     firewalls:
-        dev:
-            pattern: ^/(_(profiler|wdt)|css|images|js)/
-            security: false
         main:
             pattern: ^/
             json_login:

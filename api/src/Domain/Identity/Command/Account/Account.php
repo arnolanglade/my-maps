@@ -127,14 +127,16 @@ final class Account
 
     public function hasSameState(Account $account): bool
     {
-        return md5(serialize([
-                'accountId' => (string) $this->accountId,
-                'email' => (string) $this->email,
-                'username' => (string) $this->username,
-            ])) === md5(serialize([
-            'accountId' => (string) $account->accountId,
-            'email' => (string) $account->email,
-            'username' => (string) $account->username,
-        ]));
+        return
+            $this->accountId == $account->accountId &&
+            $this->email == $account->email &&
+            $this->username == $account->username &&
+            $this->role == $account->role
+        ;
+    }
+
+    public function hasRenewalPasswordToken(): bool
+    {
+        return null !== $this->renewalPasswordToken;
     }
 }

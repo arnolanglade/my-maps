@@ -17,27 +17,23 @@ use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
-use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
+use Symfony\Component\HttpFoundation\Response;
+use Webmozart\Assert\Assert;
 
 class CartographerContext implements Context
 {
     use AssertReadModelSet;
-
-    private CommandBus $commandBus;
-    private Cartographers $cartographers;
-    private QueryBus $queryBus;
-    private ReadModel $profile;
     private array $cartographerSearchResult;
+    private Response $response;
 
     public function __construct(
-        CommandBus $commandBus,
-        QueryBus $queryBus,
-        Cartographers $cartographers
+        private CommandBus $commandBus,
+        private QueryBus $queryBus,
+        private Cartographers $cartographers,
+        private HttpClient $httpClient
     ) {
-        $this->commandBus = $commandBus;
-        $this->queryBus = $queryBus;
-        $this->cartographers = $cartographers;
     }
 
     /**
@@ -69,7 +65,7 @@ class CartographerContext implements Context
      */
     public function petitoOpensHisProfile($username)
     {
-        $this->profile = $this->queryBus->handle(new OpenProfile($username));
+        $this->response = $this->httpClient->login($username)->get('open_profile');
     }
 
     /**
@@ -77,9 +73,17 @@ class CartographerContext implements Context
      */
     public function pepitoGetsHisProfileInformation($username)
     {
-        if (!$this->profile->hasSameState(new Profile($username, "$username@gmail.com", false))) {
-            throw new \Exception('Cartographer cannot get his profile');
-        }
+        Assert::eq(
+            $this->response->getStatusCode(),
+            200
+        );
+
+        Assert::eq(
+            $this->response->getContent(),
+            <<<JSON
+            {"username":"$username","email":"$username@gmail.com","isAdmin":false}
+            JSON
+        );
     }
 
     /**
@@ -116,6 +120,26 @@ class CartographerContext implements Context
     }
 
     /**
+     * @When :username asks for all cartographers
+     */
+    public function pepitoSearchesForACartographerCalled($username)
+    {
+        $this->response = $this->httpClient->login($username)->get('ask_for_all_cartographers');
+    }
+
+    /**
+     * @Then Pepito gets the cartographers :cartographers
+     */
+    public function pepitoGetsCartographer($cartographers)
+    {
+        $this->assertResponseContainsElement(
+            'username',
+            \json_decode($this->response->getContent(), true),
+            $cartographers
+        );
+    }
+
+    /**
      * @Transform :cartographers
      * @Transform :cartographersAllowedToEditMap
      */
@@ -126,25 +150,5 @@ class CartographerContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfCartographers));
-    }
-
-    /**
-     * @When :username ask for all cartographers
-     */
-    public function pepitoSearchesForACartographerCalled($username)
-    {
-        $this->cartographerSearchResult = $this->queryBus->handle(new AskForAllCartographers($username))->normalize();
-    }
-
-    /**
-     * @Then Pepito gets the cartographers :cartographers
-     */
-    public function pepitoGetsCartographer($cartographers)
-    {
-        $this->assertReadModelSetContainsElement(
-            'username',
-            $this->cartographerSearchResult,
-            $cartographers
-        );
     }
 }

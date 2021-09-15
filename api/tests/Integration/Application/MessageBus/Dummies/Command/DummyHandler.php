@@ -10,11 +10,8 @@ use Symfony\Component\Messenger\Handler\MessageHandlerInterface;
 
 final class DummyHandler implements MessageHandlerInterface
 {
-    private EventBus $eventBus;
-
-    public function __construct(EventBus $eventBus)
+    public function __construct(private EventBus $eventBus)
     {
-        $this->eventBus = $eventBus;
     }
 
     public function __invoke(DummyCommand $command): void

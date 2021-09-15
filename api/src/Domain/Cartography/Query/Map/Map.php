@@ -80,6 +80,6 @@ final class Map implements ReadModel
 
     public function hasSameState(Map $map): bool
     {
-        return md5(serialize($this)) === md5(serialize($map));
+        return $this == $map;
     }
 }

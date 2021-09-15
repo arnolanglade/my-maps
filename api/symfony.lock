@@ -1,4 +1,7 @@
 {
+    "aeon-php/calendar": {
+        "version": "1.0.1"
+    },
     "behat/behat": {
         "version": "v3.7.0"
     },

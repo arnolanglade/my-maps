@@ -15,16 +15,16 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isMapPropertiesEditable={false}
-                    isOnlyModeEnable={false}
+                    isEditModeEnabled={false}
+                    isReadOnlyModeEnabled={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
-                    onSearchResultSelected={jest.fn()}
-                    onSearchResultCleared={jest.fn()}
+                    onSearchResultSelect={jest.fn()}
+                    onSearchResultClear={jest.fn()}
                     onViewportChange={jest.fn()}
                     isDraggableMarker={jest.fn()}
-                    onCreateMapDialogOpened={onCreateMapDialogOpened}
-                    onEditMapDialogOpened={jest.fn()}
+                    onCreateMapDialogOpen={onCreateMapDialogOpened}
+                    onEditMapDialogOpen={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -43,16 +43,16 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isMapPropertiesEditable={false}
-                    isOnlyModeEnable={false}
+                    isEditModeEnabled={false}
+                    isReadOnlyModeEnabled={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
-                    onSearchResultSelected={jest.fn()}
-                    onSearchResultCleared={jest.fn()}
+                    onSearchResultSelect={jest.fn()}
+                    onSearchResultClear={jest.fn()}
                     onViewportChange={jest.fn()}
                     isDraggableMarker={jest.fn()}
-                    onCreateMapDialogOpened={jest.fn()}
-                    onEditMapDialogOpened={jest.fn()}
+                    onCreateMapDialogOpen={jest.fn()}
+                    onEditMapDialogOpen={jest.fn()}
                 />
             </IntlProvider>
         );
@@ -71,16 +71,16 @@ describe('Interactive Map', () => {
             }}>
                 <InteractiveMap
                     mapViewport={{}}
-                    isMapPropertiesEditable={true}
-                    isOnlyModeEnable={false}
+                    isEditModeEnabled={true}
+                    isReadOnlyModeEnabled={false}
                     onMarkerDraggedToNewLocation={jest.fn()}
                     onMarkerClick={jest.fn()}
-                    onSearchResultSelected={jest.fn()}
-                    onSearchResultCleared={jest.fn()}
+                    onSearchResultSelect={jest.fn()}
+                    onSearchResultClear={jest.fn()}
                     onViewportChange={jest.fn()}
                     isDraggableMarker={jest.fn()}
-                    onCreateMapDialogOpened={jest.fn()}
-                    onEditMapDialogOpened={onEditMapDialogOpened}
+                    onCreateMapDialogOpen={jest.fn()}
+                    onEditMapDialogOpen={onEditMapDialogOpened}
                 />
             </IntlProvider>
         );

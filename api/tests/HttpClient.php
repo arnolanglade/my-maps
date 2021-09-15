@@ -5,25 +5,23 @@ declare(strict_types=1);
 namespace MyMaps\Tests;
 
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\RouterInterface;
-use Webmozart\Assert\Assert;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class HttpClient
 {
-    private RouterInterface $router;
-    private KernelBrowser $kernelBrowser;
     private ?string $username = null;
     private ?string $password = null;
 
-    public function __construct(RouterInterface $router, KernelBrowser $kernelBrowser)
-    {
-        $this->router = $router;
-        $this->kernelBrowser = $kernelBrowser;
+    public function __construct(
+        private RouterInterface $router,
+        private KernelBrowser $kernelBrowser
+    ) {
     }
 
-    public function authenticate(string $username, string $password)
+    public function setCredential(string $username, string $password)
     {
         $this->username = $username;
         $this->password = $password;
@@ -40,41 +38,7 @@ final class HttpClient
     /**
      * @throws \Exception
      */
-    public function getJson(string $route, array $routeParameters = []): array
-    {
-        $response = $this->get($route, $routeParameters);
-        Assert::eq($response->getStatusCode(), 200);
-
-        return json_decode($response->getContent(), true);
-    }
-
-    public function getFile(string $route, array $routeParameters = []): string
-    {
-        ob_start();
-
-        $response = $this->get($route, $routeParameters);
-        Assert::eq($response->getStatusCode(), 200);
-
-        // When the response is a StreamedResponse, the content is streamed to php://output
-        // but when it's running in a test, it's buffered to the cli output and $response->getContent() is empty.
-        // A quick workaround with ob_start/ob_get_contents let us catch the streamed content.
-        if ($response instanceof StreamedResponse) {
-            $content = ob_get_contents();
-        } else {
-            $content = $response->getContent();
-        }
-
-        Assert::notEmpty($content, 'Expected url to return a file, got nothing.');
-
-        ob_end_clean();
-
-        return $content;
-    }
-
-    /**
-     * @throws \Exception
-     */
-    public function post(string $route, array $routeParameters, array $body): Response
+    public function post(string $route, array $routeParameters = [], array $body = []): Response
     {
         return $this->request('POST', $route, $routeParameters, $body);
     }
@@ -82,12 +46,26 @@ final class HttpClient
     /**
      * @throws \Exception
      */
-    public function postJson(string $route, array $routeParameters, array $body): array
+    public function delete(string $route, array $routeParameters = [], array $body = []): Response
     {
-        $response = $this->post($route, $routeParameters, $body);
-        Assert::oneOf($response->getStatusCode(), [200, 201]);
+        return $this->request('DELETE', $route, $routeParameters, $body);
+    }
 
-        return json_decode($response->getContent(), true);
+    public function login(string $username)
+    {
+        $session = $this->kernelBrowser->getContainer()->get('session');
+
+        $firewallName = 'main';
+        $firewallContext = 'main';
+
+        $token = new UsernamePasswordToken($username, null, $firewallName, ['ROLE_USER']);
+        $session->set('_security_'.$firewallContext, serialize($token));
+        $session->save();
+
+        $cookie = new Cookie($session->getName(), $session->getId());
+        $this->kernelBrowser->getCookieJar()->set($cookie);
+
+        return $this;
     }
 
     /**

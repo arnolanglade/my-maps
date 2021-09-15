@@ -1,112 +1,19 @@
-### Account
-create_an_account:
-    path: /accounts
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\CreateAccount
-        _format: json
-    methods: POST
-
-ask_for_new_password:
-    path: /accounts/ask-for-new-password
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\AskForPassword
-        _format: json
-    methods: POST
-
-reset_password:
-    path: /accounts/reset-password
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\ResetPassword
-        _format: json
-    methods: POST
-
 ### Authentication
-login:
-    path: /login
-    defaults:
-        _controller: MyMaps\Infrastructure\Identity\Account\UserInterface\Web\Login
-        _format: json
-    methods: POST
-
 logout:
     path: /logout
 
-### Map
-create_map:
-    path: /maps
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\CreateMap
-        _format: json
-    methods: POST
+account:
+    resource: ../src/Infrastructure/Identity/Account/UserInterface/Web
+    type: annotation
 
-edit_map:
-    path: /maps/edit-map
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMap
-        _format: json
-    methods: POST
+cartographer:
+    resource: ../src/Infrastructure/Cartography/Cartographer/UserInterface/Web
+    type: annotation
 
-add_marker_to_map:
-    path: /maps/add-markers
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\AddMarkerToMap
-        _format: json
-    methods: POST
+marker_category:
+    resource: ../src/Infrastructure/Cartography/MarkerCategory/UserInterface/Web
+    type: annotation
 
-edit_marker_on_map:
-    path: /maps/edit-markers
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\EditMarkerOnMap
-        _format: json
-    methods: POST
-
-map_list:
-    path: /maps
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\MapList
-        _format: json
-    methods: GET
-
-open_map:
-    path: /maps/{mapId}
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\OpenMap
-        _format: json
-    methods: GET
-
-delete_marker_from_map:
-    path: /maps/{mapId}/markers/{markerId}
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\DeleteMarkerFromMap
-        _format: json
-    methods: DELETE
-
-### Cartographer
-open_profile:
-    path: /cartographers/profile
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\OpenProfile
-        _format: json
-    methods: GET
-
-ask_for_all_cartographers:
-    path: /cartographers
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\AskForAllCartographers
-        _format: json
-    methods: GET
-
-### Category
-ask_for_all_categories:
-    path: /categories
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\AskForAllCategories
-        _format: json
-    methods: GET
-
-change_icon_category:
-    path: /settings/categories/change-icon
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\ChangeIcon
-        _format: json
-    methods: POST
+map:
+    resource: ../src/Infrastructure/Cartography/Map/UserInterface/Web
+    type: annotation
