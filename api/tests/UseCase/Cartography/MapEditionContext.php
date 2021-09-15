@@ -8,7 +8,6 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Category\Categories;
-use MyMaps\Domain\Cartography\Command\Category\Category;
 use MyMaps\Domain\Cartography\Command\Category\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
@@ -21,7 +20,6 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
-use MyMaps\Domain\Cartography\Query\Category\UseCase\AskForAllCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
@@ -56,7 +54,6 @@ class MapEditionContext implements Context
     private array $createdMapIds;
     private array $addedMarkerIds;
     private $normalizedMap;
-    private array $normalizedMarkerCategories;
     private Response $httpResponse;
     private array $cartographersAllowedToEditMap = [];
 
@@ -753,27 +750,6 @@ class MapEditionContext implements Context
                 $username
             )
         );
-    }
-
-    /**
-     * @When :username asks for all categories
-     */
-    public function petitoAsksForAllCategories($username)
-    {
-        $this->normalizedMarkerCategories = $this->queryBus->handle(new AskForAllCategories($username))->normalize();
-    }
-
-    /**
-     * @Then Petito gets the categories :categories
-     */
-    public function petitoGetsTheCategories($categories)
-    {
-        if ($this->normalizedMarkerCategories === $categories) {
-            $expectedCategories = implode(',', $categories);
-            $categories = implode(',', $this->normalizedMarkerCategories);
-
-            throw new \Exception("Expected categories are '$expectedCategories' given '$categories'");
-        }
     }
 
     /**

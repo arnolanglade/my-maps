@@ -3,6 +3,8 @@ Feature: Category management
   As a administrator
   I need to edit category
 
+### Change marker category icon
+
   Scenario: An administrator can change the category icon
     Given an administrator "arn0"
     And the following categories "bar, restaurant, concert-hall"
@@ -14,3 +16,11 @@ Feature: Category management
     And the following categories "bar, restaurant, concert-hall"
     When Pepito tries to change the icon of "concert-hall" to "music"
     Then Pepito gets the error "You're not allowed to edit categories"
+
+### Ask for all marker categories
+
+  Scenario: Cartographer asks for all categories (to add them on a marker)
+    Given a cartographer "Pepito"
+    And the following categories "bar, restaurant, music"
+    When Petito asks for all categories
+    Then Petito gets the categories "bar, restaurant, music"

@@ -5,3 +5,7 @@ account:
 cartographer:
     resource: ../../src/Infrastructure/Cartography/Cartographer/UserInterface/Web
     type: annotation
+
+marker-category:
+    resource: ../../src/Infrastructure/Cartography/Category/UserInterface/Web
+    type: annotation

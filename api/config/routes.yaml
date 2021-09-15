@@ -51,18 +51,3 @@ delete_marker_from_map:
         _controller: MyMaps\Infrastructure\Cartography\Map\UserInterface\Web\WebDeleteMarkerFromMap
         _format: json
     methods: DELETE
-
-### Category
-ask_for_all_categories:
-    path: /categories
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\WebAskForAllCategories
-        _format: json
-    methods: GET
-
-change_icon_category:
-    path: /settings/categories/change-icon
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Category\UserInterface\Web\WebChangeCategoryIcon
-        _format: json
-    methods: POST

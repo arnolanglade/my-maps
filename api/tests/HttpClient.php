@@ -78,7 +78,7 @@ final class HttpClient
     /**
      * @throws \Exception
      */
-    public function post(string $route, array $routeParameters, array $body): Response
+    public function post(string $route, array $routeParameters = [], array $body = []): Response
     {
         return $this->request('POST', $route, $routeParameters, $body);
     }

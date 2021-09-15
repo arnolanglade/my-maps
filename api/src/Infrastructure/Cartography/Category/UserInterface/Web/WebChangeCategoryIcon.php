@@ -9,6 +9,7 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
@@ -21,6 +22,7 @@ final class WebChangeCategoryIcon implements Controller
     ) {
     }
 
+    #[Route('/settings/categories/change-icon', name: 'change_icon_category', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var ChangeCategoryIcon $command */
