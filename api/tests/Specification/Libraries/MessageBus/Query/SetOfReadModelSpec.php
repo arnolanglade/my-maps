@@ -24,7 +24,7 @@ class SetOfReadModelSpec extends ObjectBehavior
 
     function it is a read model()
     {
-        $this->shouldImplement(\MyMaps\Libraries\MessageBus\Query\ReadModel::class);
+        $this->shouldImplement(ReadModel::class);
     }
 
     function it normalizes an iterable result()
@@ -37,11 +37,8 @@ class SetOfReadModelSpec extends ObjectBehavior
 }
 class Model
 {
-    private string $name;
-
-    public function __construct(string $name)
+    public function __construct(private string $name)
     {
-        $this->name = $name;
     }
 
     public function normalize(): array

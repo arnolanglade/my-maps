@@ -25,23 +25,15 @@ use Webmozart\Assert\Assert;
 
 class AccountCreationContext implements Context
 {
-    private CommandBus $commandBus;
-    private Accounts $accounts;
-    private MessageValidationContext $validator;
-    private SendNotification $sendNotification;
     private Response $response;
 
     public function __construct(
-        CommandBus $commandBus,
-        Accounts $accounts,
-        MessageValidationContext $validator,
-        SendNotification $sendNotification,
-        private HttpClient $httpClient,
+        private CommandBus $commandBus,
+        private Accounts $accounts,
+        private MessageValidationContext $validator,
+        private SendNotification $sendNotification,
+        private HttpClient $httpClient
     ) {
-        $this->commandBus = $commandBus;
-        $this->accounts = $accounts;
-        $this->validator = $validator;
-        $this->sendNotification = $sendNotification;
     }
 
     /**
@@ -375,7 +367,7 @@ class AccountCreationContext implements Context
             $this->accounts->getByToken(new RenewalPasswordToken('c3f2783b-607b-4a21-aed3-c92104ea0b83'));
 
             throw new \Exception('The account still has a token');
-        } catch (UnknownAccount $e) {
+        } catch (UnknownAccount) {
         }
     }
 

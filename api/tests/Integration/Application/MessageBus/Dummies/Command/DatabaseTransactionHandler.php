@@ -9,11 +9,8 @@ use Ramsey\Uuid\Uuid;
 
 final class DatabaseTransactionHandler
 {
-    private Connection $connection;
-
-    public function __construct(Connection $connection)
+    public function __construct(private Connection $connection)
     {
-        $this->connection = $connection;
     }
 
     public function __invoke(DatabaseTransactionCommand $command): void

@@ -11,12 +11,10 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class MessageValidationContext implements Context
 {
-    private ValidatorInterface $validator;
     private ConstraintViolationListInterface $violations;
 
-    public function __construct(ValidatorInterface $validator)
+    public function __construct(private ValidatorInterface $validator)
     {
-        $this->validator = $validator;
         $this->violations = new ConstraintViolationList();
     }
 

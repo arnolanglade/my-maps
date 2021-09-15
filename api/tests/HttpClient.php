@@ -12,17 +12,13 @@ use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class HttpClient
 {
-    private RouterInterface $router;
-    private KernelBrowser $kernelBrowser;
     private ?string $username = null;
     private ?string $password = null;
 
     public function __construct(
-        RouterInterface $router,
-        KernelBrowser $kernelBrowser,
+        private RouterInterface $router,
+        private KernelBrowser $kernelBrowser
     ) {
-        $this->router = $router;
-        $this->kernelBrowser = $kernelBrowser;
     }
 
     public function setCredential(string $username, string $password)

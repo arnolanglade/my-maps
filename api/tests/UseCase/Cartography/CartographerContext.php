@@ -25,22 +25,15 @@ use Webmozart\Assert\Assert;
 class CartographerContext implements Context
 {
     use AssertReadModelSet;
-
-    private CommandBus $commandBus;
-    private Cartographers $cartographers;
-    private QueryBus $queryBus;
     private array $cartographerSearchResult;
     private Response $response;
 
     public function __construct(
-        CommandBus $commandBus,
-        QueryBus $queryBus,
-        Cartographers $cartographers,
-        private HttpClient $httpClient,
+        private CommandBus $commandBus,
+        private QueryBus $queryBus,
+        private Cartographers $cartographers,
+        private HttpClient $httpClient
     ) {
-        $this->commandBus = $commandBus;
-        $this->queryBus = $queryBus;
-        $this->cartographers = $cartographers;
     }
 
     /**

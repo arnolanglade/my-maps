@@ -20,17 +20,13 @@ class CategoryManagementContext implements Context
 {
     use AssertReadModelSet;
 
-    private Categories $categories;
-    private MessageValidationContext $validator;
     private Response $response;
 
     public function __construct(
-        Categories $categories,
-        MessageValidationContext $validator,
-        private HttpClient $httpClient,
+        private Categories $categories,
+        private MessageValidationContext $validator,
+        private HttpClient $httpClient
     ) {
-        $this->categories = $categories;
-        $this->validator = $validator;
     }
 
     /**

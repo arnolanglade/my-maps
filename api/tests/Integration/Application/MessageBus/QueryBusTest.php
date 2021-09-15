@@ -11,12 +11,10 @@ use Behat\Behat\Context\Context;
 
 final class QueryBusTest implements Context
 {
-    private QueryBus $queryBus;
     private array $queryBusResult = [];
 
-    public function __construct(QueryBus $queryBus)
+    public function __construct(private QueryBus $queryBus)
     {
-        $this->queryBus = $queryBus;
     }
 
     /**

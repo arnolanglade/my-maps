@@ -14,16 +14,12 @@ use Webmozart\Assert\Assert;
 
 final class SerializeErrorContext implements Context
 {
-    private HttpClient $httpClient;
-    private CommandBus $commandBus;
     private Response $response;
 
     public function __construct(
-        HttpClient $httpClient,
-        CommandBus $commandBus
+        private HttpClient $httpClient,
+        private CommandBus $commandBus
     ) {
-        $this->httpClient = $httpClient;
-        $this->commandBus = $commandBus;
     }
 
     /**

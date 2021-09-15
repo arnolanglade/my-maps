@@ -15,23 +15,12 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
-use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\EditMarkerOnMap;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
-use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker\DeleteMarkerFromMap;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Edition\EditMap;
-use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
-use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
-use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\Comparison;
@@ -40,39 +29,25 @@ use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Webmozart\Assert\Assert;
 
 class MapEditionContext implements Context
 {
     use AssertReadModelSet;
     use Comparison;
-
-    private CommandBus $commandBus;
-    private QueryBus $queryBus;
-    private MessageValidationContext $validator;
-    private Maps $maps;
-    private Categories $categories;
-    private array $normalizedMaps;
     private array $createdMapIds;
     private array $addedMarkerIds;
-    private $normalizedMap;
     private Response $httpResponse;
     private array $cartographersAllowedToEditMap = [];
 
     public function __construct(
-        CommandBus $commandBus,
-        QueryBus $queryBus,
-        MessageValidationContext $validator,
-        Maps $maps,
-        Categories $categories,
+        private CommandBus $commandBus,
+        private QueryBus $queryBus,
+        private MessageValidationContext $validator,
+        private Maps $maps,
+        private Categories $categories,
         private HttpClient $httpClient
     ) {
-        $this->commandBus = $commandBus;
-        $this->queryBus = $queryBus;
-        $this->validator = $validator;
-        $this->maps = $maps;
-        $this->categories = $categories;
     }
 
     /**
