@@ -43,6 +43,6 @@ final class Category implements ReadModel
 
     public function hasSameState(Category $category): bool
     {
-        return md5(serialize($this)) === md5(serialize($category));
+        return $this == $category;
     }
 }

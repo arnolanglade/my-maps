@@ -65,12 +65,9 @@ final class Category
 
     public function hasSameState(Category $category): bool
     {
-        return md5(serialize([
-                'code' => (string) $this->code,
-                'icon' => (string) $this->icon,
-            ])) === md5(serialize([
-                'code' => (string) $category->code,
-                'icon' => (string) $category->icon,
-            ]));
+        return
+            $this->code == $category->code &&
+            $this->icon == $category->icon
+        ;
     }
 }
