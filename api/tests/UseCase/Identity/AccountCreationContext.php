@@ -222,7 +222,7 @@ class AccountCreationContext implements Context
      */
     public function pepitoIsAuthenticated()
     {
-        $this->httpClient->authenticate('Petito', 'Password1');
+        $this->httpClient->setCredential('Petito', 'Password1');
     }
 
     /**
