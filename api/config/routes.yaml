@@ -52,21 +52,6 @@ delete_marker_from_map:
         _format: json
     methods: DELETE
 
-### Cartographer
-open_profile:
-    path: /cartographers/profile
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\WebOpenProfile
-        _format: json
-    methods: GET
-
-ask_for_all_cartographers:
-    path: /cartographers
-    defaults:
-        _controller: MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web\WebAskForAllCartographers
-        _format: json
-    methods: GET
-
 ### Category
 ask_for_all_categories:
     path: /categories

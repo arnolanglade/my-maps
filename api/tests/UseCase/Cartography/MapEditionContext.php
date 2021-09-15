@@ -222,7 +222,7 @@ class MapEditionContext implements Context
      */
     public function pepitoOnlyGetsTheMap($mapNames)
     {
-        $this->assertReadModelSetContainsElement(
+        $this->assertResponseContainsElement(
             'name',
             $this->normalizedMaps,
             $mapNames

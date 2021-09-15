@@ -9,6 +9,7 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class WebAskForAllCartographers implements Controller
@@ -19,6 +20,7 @@ final class WebAskForAllCartographers implements Controller
     ) {
     }
 
+    #[Route('/cartographers', name: 'ask_for_all_cartographers', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';

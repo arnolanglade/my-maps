@@ -6,7 +6,7 @@ namespace MyMaps\Tests\UseCase;
 
 trait AssertReadModelSet
 {
-    public function assertReadModelSetContainsElement(
+    public function assertResponseContainsElement(
         string $identifierColumn,
         array $readModelSet,
         array $expectedIdentifiers

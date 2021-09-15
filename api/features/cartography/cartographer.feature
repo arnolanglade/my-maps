@@ -3,22 +3,16 @@ Feature: Cartographer
   As cartographer
   I need to be registered as a cartographer
 
-#Rule: A cartographer is automatically registered after an account creation
-
-  Scenario: Register a new cartographer
+  Scenario: A cartographer is automatically registered after an account creation
     Given Pepito has created an account
     Then Pepito is registered as cartographer
 
-#Rule: Cartographer gets profile information
-
-  Scenario: Register a new cartographer
+  Scenario: A cartographer opens profile information
     Given the following cartographers "Pepito"
     When Pepito opens his profile
     Then Pepito gets his profile information
 
-#Rule: A cartographer asks for all other cartographers registered on the application
-
-  Scenario: Search a cartographer
+  Scenario: A cartographer asks for all registered cartographers
     Given the following cartographers "Pepito, Arnaud, Laure"
-    When Pepito ask for all cartographers
+    When Pepito asks for all cartographers
     Then Pepito gets the cartographers "Arnaud, Laure"

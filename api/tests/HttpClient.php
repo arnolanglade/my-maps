@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace MyMaps\Tests;
 
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Webmozart\Assert\Assert;
 
 final class HttpClient
@@ -17,8 +19,10 @@ final class HttpClient
     private ?string $username = null;
     private ?string $password = null;
 
-    public function __construct(RouterInterface $router, KernelBrowser $kernelBrowser)
-    {
+    public function __construct(
+        RouterInterface $router,
+        KernelBrowser $kernelBrowser,
+    ) {
         $this->router = $router;
         $this->kernelBrowser = $kernelBrowser;
     }
@@ -108,5 +112,22 @@ final class HttpClient
         $this->kernelBrowser->request($method, $uri, [], [], $server, json_encode($data));
 
         return $this->kernelBrowser->getResponse();
+    }
+
+    public function login(string $username)
+    {
+        $session = $this->kernelBrowser->getContainer()->get('session');
+
+        $firewallName = 'main';
+        $firewallContext = 'main';
+
+        $token = new UsernamePasswordToken($username, null, $firewallName, ['ROLE_USER']);
+        $session->set('_security_'.$firewallContext, serialize($token));
+        $session->save();
+
+        $cookie = new Cookie($session->getName(), $session->getId());
+        $this->kernelBrowser->getCookieJar()->set($cookie);
+
+        return $this;
     }
 }

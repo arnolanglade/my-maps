@@ -1,3 +1,7 @@
-controllers:
+account:
     resource: ../../src/Infrastructure/Identity/Account/UserInterface/Web
+    type: annotation
+
+cartographer:
+    resource: ../../src/Infrastructure/Cartography/Cartographer/UserInterface/Web
     type: annotation

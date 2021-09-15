@@ -8,7 +8,6 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
-use MyMaps\Domain\Identity\Command\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPassword;
