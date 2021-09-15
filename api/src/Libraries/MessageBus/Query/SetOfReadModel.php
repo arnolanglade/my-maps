@@ -6,15 +6,11 @@ namespace MyMaps\Libraries\MessageBus\Query;
 
 final class SetOfReadModel implements ReadModel
 {
-    /** @var \Generator<int,ReadModel, mixed, void> */
-    private $readModels;
-
     /**
      * @param \Generator<int,ReadModel, mixed, void> $readModels
      */
-    public function __construct(\Generator $readModels)
+    public function __construct(private \Generator $readModels)
     {
-        $this->readModels = $readModels;
     }
 
     /**

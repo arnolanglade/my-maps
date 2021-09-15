@@ -27,7 +27,7 @@ final class WebOpenMap implements Controller
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         try {
             $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer))->normalize();
-        } catch (HandlerFailedException $exception) {
+        } catch (HandlerFailedException) {
             return new Response(null, 204);
         }
 
