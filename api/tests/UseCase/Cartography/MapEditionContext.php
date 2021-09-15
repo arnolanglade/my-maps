@@ -34,16 +34,19 @@ use MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMaps;
 use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Tests\Comparison;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
+use Webmozart\Assert\Assert;
 
 class MapEditionContext implements Context
 {
     use AssertReadModelSet;
+    use Comparison;
 
     private CommandBus $commandBus;
     private QueryBus $queryBus;
@@ -94,16 +97,14 @@ class MapEditionContext implements Context
      */
     public function pepitoWantsToCreateAMap($username, $mapName, $cartographersAllowedToEditMap)
     {
-        $this->commandBus->handle(
-            new CreateMap(
-                $mapName,
-                'Map description',
-                $cartographersAllowedToEditMap,
-                false,
-                $username,
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                true
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'create_map',
+            body: [
+                'name' => $mapName,
+                'description' => 'Map description',
+                'cartographersAllowedToEditMap' => $cartographersAllowedToEditMap,
+                'accessibleThroughLink' => false,
+            ]
         );
     }
 
@@ -129,19 +130,22 @@ class MapEditionContext implements Context
      */
     public function pepitoCanEditTheMap($mapName, $username)
     {
-        $map = $this->maps->get(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
-        $mapExpected = new Map(
-            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-            new Username($username),
-            new MapName($mapName),
-            new Description('Map description'),
-            new CartographersAllowedToEditMap(['Arnaud']),
-            false
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+               "mapId":"@uuid@",
+               "name":"$mapName",
+               "description":"Map description",
+               "cartographersAllowedToEditMap":[
+                  "Arnaud"
+               ],
+               "accessibleThroughLink":false,
+               "owner":"$username",
+               "markers":[]
+            }
+            JSON
         );
-
-        if (!$map->hasSameState($mapExpected)) {
-            throw new \Exception('The map is not well created');
-        }
     }
 
     /**
@@ -211,7 +215,9 @@ class MapEditionContext implements Context
      */
     public function pepitoGetsHisMaps($username)
     {
-        $this->normalizedMaps = $this->queryBus->handle(new GetCartographerMaps($username))->normalize();
+        $this->httpResponse = $this->httpClient->login($username)->get(
+            route: 'map_list'
+        );
     }
 
     /**
@@ -221,7 +227,7 @@ class MapEditionContext implements Context
     {
         $this->assertResponseContainsElement(
             'name',
-            $this->normalizedMaps,
+            \json_decode($this->httpResponse->getContent(), true),
             $mapNames
         );
     }
@@ -233,85 +239,96 @@ class MapEditionContext implements Context
     {
         $this->assertReadModelSetDoNotContainElement(
             'name',
-            $this->normalizedMaps,
+            \json_decode($this->httpResponse->getContent(), true),
             $mapNames
         );
     }
 
     /**
-     * @When :username adds a marker :placeName on the map :mapName with the category :categories
-     * @When :username adds a marker :placeName on the map :mapName
+     * @When :username adds a marker :markerName on the map :mapName with the category :categories
+     * @When :username adds a marker :markerName on the map :mapName
      */
-    public function pepitoAddsAMarkerOnTheMap($username, $placeName, $mapName, $categories = ['bar'])
+    public function pepitoAddsAMarkerOnTheMap($username, $markerName, $mapName, $categories = ['bar'])
     {
-        $this->commandBus->handle(
-            new AddMarkerToMap(
-                $this->createdMapIds[$mapName],
-                '20f15f56-c401-48bf-a364-5c7e87a3039d',
-                34.42523532,
-                54.45234523,
-                $placeName,
-                '5 Rue Louis Blanc, 44200 Nantes',
-                'Super pub',
-                'http://url.com',
-                $categories,
-                'poi.543252345',
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'add_marker_to_map',
+            body: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'latitude' => 34.42523532,
+                'longitude' => 54.45234523,
+                'name' => $markerName,
+                'address' => '5 Rue Louis Blanc, 44200 Nantes',
+                'description' => 'description',
+                'link' => 'http://url.com',
+                'categories' => $categories,
+                'mapboxId' => 'poi.543252345',
+                'markerId' => '',
+            ]
         );
     }
 
     /**
-     * @When :username adds a marker :placeName on the map :mapName with unknown categories :categories
+     * @When :username adds a marker :markerName on the map :mapName with unknown categories :categories
      */
-    public function pepitoAddsAMarkerOnTheMapWithAnUnknownCategory($username, $placeName, $mapName, $categories)
+    public function pepitoAddsAMarkerOnTheMapWithAnUnknownCategory($username, $markerName, $mapName, $categories)
     {
-        $this->commandBus->handle(
-            new AddMarkerToMap(
-                $this->createdMapIds[$mapName],
-                '20f15f56-c401-48bf-a364-5c7e87a3039d',
-                34.42523532,
-                54.45234523,
-                $placeName,
-                '5 Rue Louis Blanc, 44200 Nantes',
-                'description',
-                'http://url.com',
-                $categories,
-                'poi.543252345',
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'add_marker_to_map',
+            body: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'latitude' => 34.42523532,
+                'longitude' => 54.45234523,
+                'name' => $markerName,
+                'address' => '5 Rue Louis Blanc, 44200 Nantes',
+                'description' => 'description',
+                'link' => 'http://url.com',
+                'categories' => $categories,
+                'mapboxId' => 'poi.543252345',
+                'markerId' => '',
+            ]
         );
     }
 
     /**
-     * @Then the marker :name has been added to :mapName
+     * @Then the marker :markerName has been added to :mapName
      */
-    public function theMarkerHasBeenAddedTo($placeName, $mapName)
+    public function theMarkerHasBeenAddedTo($markerName, $mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
-
-        $expectedMap = new Map(
-            new MapId($this->createdMapIds[$mapName]),
-            new Username('Pepito'),
-            new MapName($mapName),
-            new Description('Map description'),
-            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
-            false,
-            new Marker(
-                new MarkerId('20f15f56-c401-48bf-a364-5c7e87a3039d'),
-                new MapboxId('poi.543252345'),
-                new Location(34.42523532, 54.45234523),
-                new MarkerName($placeName),
-                new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('Super pub'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar')
-            )
+        $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+               "mapId":"{$this->createdMapIds[$mapName]}",
+               "name":"$mapName",
+               "description":"Map description",
+               "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
+               "accessibleThroughLink":false,
+               "owner":"Pepito",
+               "markers":[
+                  {
+                     "markerId":"@uuid@",
+                     "mapboxId":"poi.543252345",
+                     "latitude":34.42523532,
+                     "longitude":54.45234523,
+                     "name":"$markerName",
+                     "address":"5 Rue Louis Blanc, 44200 Nantes",
+                     "description":"description",
+                     "link":"http:\/\/url.com",
+                     "categories":[
+                        {
+                           "code":"bar",
+                           "icon":""
+                        }
+                     ],
+                     "addedToMap":true,
+                     "icon":"marker",
+                     "color":"#2196f3"
+                  }
+               ]
+            }
+            JSON
         );
-
-        if (!$map->hasSameState($expectedMap)) {
-            throw new \Exception('The marker has not been added to the map');
-        }
     }
 
     /**
@@ -442,62 +459,52 @@ class MapEditionContext implements Context
      */
     public function theUnregisteredCartographerCannotOpenTheMap($mapName)
     {
-        if (204 !== $this->httpResponse->getStatusCode()) {
-            throw new \Exception(
-                "The response should be empty (http code: {$this->httpResponse->getStatusCode()})"
-            );
-        }
+        Assert::eq(
+            $this->httpResponse->getStatusCode(),
+            204,
+            "The response should be empty (http code: {$this->httpResponse->getStatusCode()})"
+        );
     }
 
     /**
      * @When :username opens the map :mapName
      */
-    public function pepitoOpensTheMap($mapName, $username = '')
+    public function pepitoOpensTheMap($mapName, $username)
     {
-        try {
-            $this->normalizedMap = $this->queryBus->handle(new OpenMap($this->createdMapIds[$mapName], $username))
-                ->normalize();
-        } catch (HandlerFailedException $e) {
-            if ($e->getPrevious() instanceof UnknownMap) {
-                $this->normalizedMap = false;
-            }
-        }
+        $this->httpResponse = $this->httpClient->login($username)->get(
+            route: 'open_map',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+            ]
+        );
     }
 
     /**
      * @Then Pepito gets the map :mapName
+     * @Then the unregistered cartographer gets the map :mapName
      */
     public function pepitoGetsTheMap($mapName)
     {
-        if ($this->normalizedMap['name'] !== $mapName) {
+        $map = \json_decode($this->httpResponse->getContent(), true);
+        if ($map['name'] !== $mapName) {
             throw new \Exception("The map $mapName must not belong to result");
         }
     }
 
     /**
-     * @Then the unregistered cartographer gets the map :mapName
-     */
-    public function unregisteredCartographerGetsTheMap($mapName)
-    {
-        $this->normalizedMap = \json_decode($this->httpResponse->getContent(), true);
-
-        if ($this->normalizedMap['name'] !== $mapName) {
-            throw new \Exception("The map $mapName must not belong to result");
-        }
-    }
-
-    /**
-     * @Then :username cannot open the map :arg1
+     * @Then :username cannot open the map
      */
     public function arnaudCannotOpenTheMap($username)
     {
-        if (false !== $this->normalizedMap) {
-            throw new \Exception("$username can open the map but he/she should not");
-        }
+        Assert::eq(
+            $this->httpResponse->getStatusCode(),
+            204,
+            "$username can open the map but he/she should not"
+        );
     }
 
     /**
-     * @Then the marker :placeName has been delete from :mapName
+     * @Then the marker :placeName has been deleted from :mapName
      */
     public function theMarkerHasBeenDeleteFrom($placeName, $mapName)
     {
@@ -512,12 +519,12 @@ class MapEditionContext implements Context
      */
     public function petitoDeletesFrom($username, $placeName, $mapName)
     {
-        $this->commandBus->handle(
-            new DeleteMarkerFromMap(
-                $this->createdMapIds[$mapName],
-                $this->addedMarkerIds[$placeName],
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->delete(
+            route: 'delete_marker_from_map',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'markerId' => $this->addedMarkerIds[$placeName],
+            ],
         );
     }
 
@@ -540,15 +547,15 @@ class MapEditionContext implements Context
      */
     public function pepitoEditsTo($username, $mapName)
     {
-        $this->commandBus->handle(
-            new EditMap(
-                $this->createdMapIds[$mapName],
-                'Bons plans Bordeaux',
-                'Ma vie sur Bordeaux',
-                true,
-                ['Arnaud'],
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'edit_map',
+            body: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'name' => 'Bons plans Bordeaux',
+                'description' => 'Ma vie sur Bordeaux',
+                'accessibleThroughLink' => true,
+                'cartographersAllowedToEditMap' => ['Arnaud'],
+            ],
         );
     }
 
@@ -570,7 +577,6 @@ class MapEditionContext implements Context
         if (!$map->hasSameState($expectedMap)) {
             throw new \Exception('The map has not been edited');
         }
-
     }
 
     /**
@@ -622,19 +628,19 @@ class MapEditionContext implements Context
      */
     public function pepitoEditsTheMarkerOnTheMapWithNewProperties($username, $markerName, $mapName)
     {
-        $this->commandBus->handle(
-            new EditMarkerOnMap(
-                $this->createdMapIds[$mapName],
-                $this->addedMarkerIds[$markerName],
-                'Bubar pub',
-                'Pub Address',
-                'Super pub',
-                'http://url.com',
-                23.42424325,
-                34.235235235,
-                ['beer'],
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'edit_marker_on_map',
+            body: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'latitude' => 23.42424325,
+                'longitude' => 34.235235235,
+                'name' => 'Bubar pub',
+                'address' => 'Pub Address',
+                'description' => 'Super pub',
+                'link' => 'http://url.com',
+                'categories' => ['beer'],
+                'markerId' => $this->addedMarkerIds[$markerName],
+            ]
         );
     }
 
@@ -643,29 +649,41 @@ class MapEditionContext implements Context
      */
     public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
     {
-        $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
-        $expectedMap = new Map(
-            new MapId($this->createdMapIds[$mapName]),
-            new Username('Pepito'),
-            new MapName($mapName),
-            new Description('Map description'),
-            new CartographersAllowedToEditMap($this->cartographersAllowedToEditMap),
-            false,
-            new Marker(
-                new MarkerId($this->addedMarkerIds[$markerName]),
-                new MapboxId('poi.123456876'),
-                new Location(23.42424325, 34.235235235),
-                new MarkerName('Bubar pub'),
-                new Address('Pub Address'),
-                new MarkerDescription('Super pub'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('beer')
-            )
+        $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+               "mapId":"{$this->createdMapIds[$mapName]}",
+               "name":"$mapName",
+               "description":"Map description",
+               "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
+               "accessibleThroughLink":false,
+               "owner":"Pepito",
+               "markers":[
+                  {
+                     "markerId":"{$this->addedMarkerIds[$markerName]}",
+                     "mapboxId":"poi.123456876",
+                     "latitude":23.42424325,
+                     "longitude":34.235235235,
+                     "name":"Bubar pub",
+                     "address":"Pub Address",
+                     "description":"Super pub",
+                     "link":"http:\/\/url.com",
+                     "categories":[
+                        {
+                           "code":"beer",
+                           "icon":""
+                        }
+                     ],
+                     "addedToMap":true,
+                     "icon":"marker",
+                     "color":"#2196f3"
+                  }
+               ]
+            }
+            JSON
         );
-
-        if (!$map->hasSameState($expectedMap)) {
-            throw new \Exception('The marker has not been edited');
-        }
     }
 
     /**
@@ -757,19 +775,19 @@ class MapEditionContext implements Context
      */
     public function pepitoEditsAMarkerOnTheMapWithUnknownCategories($username, $markerName, $mapName, $categories)
     {
-        $this->commandBus->handle(
-            new EditMarkerOnMap(
-                $this->createdMapIds[$mapName],
-                $this->addedMarkerIds[$markerName],
-                'Bubar pub',
-                'Pub Address',
-                'Super pub',
-                'http://url.com',
-                23.42424325,
-                34.235235235,
-                $categories,
-                $username
-            )
+        $this->httpResponse = $this->httpClient->login($username)->post(
+            route: 'edit_marker_on_map',
+            body: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'latitude' => 23.42424325,
+                'longitude' => 34.235235235,
+                'name' => 'Bubar pub',
+                'address' => 'Pub Address',
+                'description' => 'Super pub',
+                'link' => 'http://url.com',
+                'categories' => $categories,
+                'markerId' => $this->addedMarkerIds[$markerName],
+            ]
         );
     }
 

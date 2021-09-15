@@ -86,6 +86,14 @@ final class HttpClient
     /**
      * @throws \Exception
      */
+    public function delete(string $route, array $routeParameters = [], array $body = []): Response
+    {
+        return $this->request('DELETE', $route, $routeParameters, $body);
+    }
+
+    /**
+     * @throws \Exception
+     */
     public function postJson(string $route, array $routeParameters, array $body): array
     {
         $response = $this->post($route, $routeParameters, $body);
