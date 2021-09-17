@@ -108,3 +108,9 @@ services:
 
     MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIconHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
+
+    ### Map Gallery
+    MyMaps\Domain\Cartography\Command\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command\GoogleDriveMapGallery'
+
+    MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGalleryHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]

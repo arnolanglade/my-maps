@@ -17,3 +17,7 @@ marker_category:
 map:
     resource: ../src/Infrastructure/Cartography/Map/UserInterface/Web
     type: annotation
+
+map_gallery:
+    resource: ../src/Infrastructure/Cartography/MapGallery/UserInterface/Web
+    type: annotation
