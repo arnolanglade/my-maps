@@ -9,11 +9,47 @@ class MediaSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('path');
+        $this->beConstructedWith(
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'photo.jpg',
+            200, 
+            300,
+            'content'
+        );
     }
 
     function it is initializable()
     {
         $this->shouldHaveType(Media::class);
+    }
+
+    function it has a path()
+    {
+        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/200x300-photo.jpg');
+    }
+
+    function it has a content()
+    {
+        $this->content()->shouldReturn('content');
+    }
+
+    function it check if the media has same state than other one()
+    {
+        $this->hasSameState(new Media(
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'photo.jpg', 
+            200, 
+            300,
+            'content'
+        ))->shouldReturn(true);
+
+
+        $this->hasSameState(new Media(
+            'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
+            'photo2.jpg', 
+            2200, 
+            3200,
+            'other content'
+        ))->shouldReturn(false);
     }
 }
