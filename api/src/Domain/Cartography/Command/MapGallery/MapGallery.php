@@ -10,10 +10,10 @@ interface MapGallery
      * @throws \LogicException
      * @throws UnknowMedia
      */
-    public function get($path);
+    public function get(string $path): Media;
 
     /**
      * @throws \LogicException
      */
-    public function add($media): void;
+    public function add(Media $media): void;
 }
