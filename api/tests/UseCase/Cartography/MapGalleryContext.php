@@ -30,10 +30,10 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Given a map :mapName created by :username without any media
-     * @Given a map :mapName created by :username with a media :photo
+     * @Given a map :mapName created by :cartographer without any media
+     * @Given a map :mapName created by :cartographer with a media :photo
      */
-    public function aMapWithoutAnyMedia($mapName, $username, $photo = null)
+    public function aMapWithoutAnyMedia($mapName, $cartographer, $photo = null)
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -43,13 +43,14 @@ class MapGalleryContext implements Context
                 'Map description',
                 [],
                 false,
-                $username,
+                $cartographer,
                 $this->createdMapIds[$mapName]
             )
         );
 
         if (null !== $photo) {
             $this->commandBus->handle(new AddMediaToGallery(
+                $cartographer,
                 $this->createdMapIds[$mapName],
                 $photo,
                 200,
@@ -60,11 +61,11 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :username adds a photo to the map :mapName
+     * @When :cartographer adds a photo to the map :mapName
      */
-    public function pepitoAddsAPhotoToTheMap($username, $mapName)
+    public function pepitoAddsAPhotoToTheMap($cartographer, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpResponse = $this->httpClient->login($cartographer)->post(
             route: 'add_media_to_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName]
@@ -84,12 +85,12 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :username opens :photo from the :mapName gallery
+     * @When :cartographer opens :photo from the :mapName gallery
      */
-    public function pepitoOpensAFromTheGallery($username, $photo, $mapName)
+    public function pepitoOpensAFromTheGallery($cartographer, $photo, $mapName)
     {
         ob_start();
-        $this->httpResponse = $this->httpClient->login($username)->get(
+        $this->httpResponse = $this->httpClient->login($cartographer)->get(
             route: 'open_media_from_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],

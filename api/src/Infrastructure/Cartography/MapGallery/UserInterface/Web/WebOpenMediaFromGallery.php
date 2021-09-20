@@ -16,7 +16,7 @@ final class WebOpenMediaFromGallery implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,
-        private TokenStorageInterface $tokenStorage
+        private TokenStorageInterface $tokenStorage,
     ) {
     }
 

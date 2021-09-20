@@ -9,6 +9,7 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 final class AddMediaToGallery implements Command
 {
     public function __construct(
+        private string $cartographer,
         private string $mapId,
         private string $filename,
         private int $width,
@@ -17,27 +18,32 @@ final class AddMediaToGallery implements Command
     ) {
     }
 
-    public function mapId()
+    public function cartographer(): string
+    {
+        return $this->cartographer;
+    }
+    
+    public function mapId(): string
     {
         return $this->mapId;
     }
 
-    public function filename()
+    public function filename(): string
     {
         return $this->filename;
     }
 
-    public function width()
+    public function width(): int
     {
         return $this->width;
     }
 
-    public function height()
+    public function height(): int
     {
         return $this->height;
     }
 
-    public function content()
+    public function content(): string
     {
         return $this->content;
     }
