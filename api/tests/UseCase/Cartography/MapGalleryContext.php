@@ -84,7 +84,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :username opens a :photo from the :mapName gallery
+     * @When :username opens :photo from the :mapName gallery
      */
     public function pepitoOpensAFromTheGallery($username, $photo, $mapName)
     {

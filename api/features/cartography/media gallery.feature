@@ -12,5 +12,5 @@ Feature: Media gallery
   Scenario: A cartographer opens a photo from the map gallery
     Given a cartographer "Pepito"
     And a map "Bons plans sur Nantes" created by "Pepito" with a media "photo.jpeg"
-    When Pepito opens a "photo.jpeg" from the "Bons plans sur Nantes" gallery 
+    When Pepito opens "photo.jpeg" from the "Bons plans sur Nantes" gallery 
     Then Pepito has the "photo.jpeg"
