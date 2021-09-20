@@ -50,7 +50,7 @@ class FlysystemMapGallery implements MapGallery
                     'open_media_from_map_gallery',
                     [
                         'mapId' => $mapId,
-                        'media' => $filename,
+                        'filename' => $filename,
                     ],
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );

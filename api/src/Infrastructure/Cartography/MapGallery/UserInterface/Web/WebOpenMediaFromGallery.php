@@ -20,14 +20,14 @@ final class WebOpenMediaFromGallery implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/gallery/{media}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
-    public function __invoke(string $mapId, string $media): Response
+    #[Route('/maps/{mapId}/gallery/{filename}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
+    public function __invoke(string $mapId, string $filename): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $media = $this->queryBus->handle(new OpenMediaFromGallery(
             $cartographer,
             $mapId,
-            $media,
+            $filename,
         ))->normalize();
 
         return new StreamedResponse(

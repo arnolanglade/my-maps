@@ -100,7 +100,7 @@ class MapGalleryContext implements Context
             route: 'open_media_from_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
-                'media' => "200x200-$photo",
+                'filename' => "200x200-$photo",
             ],
         );    
 
