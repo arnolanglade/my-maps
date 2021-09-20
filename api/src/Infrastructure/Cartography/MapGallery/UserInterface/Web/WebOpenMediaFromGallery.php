@@ -42,7 +42,7 @@ final class WebOpenMediaFromGallery implements Controller
             Response::HTTP_OK,
             [
                 'Content-Transfer-Encoding' => 'binary',
-                'Content-Type' => $media['type'],
+                'Content-Type' => $media['mimeType'],
                 'Content-Length' => $media['size'],
             ],
         );

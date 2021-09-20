@@ -16,12 +16,12 @@ final class Thumbnail implements ReadModel
     }
 
     /**
-     * @return array{src: string, width: int, height: int}
+     * @return array{url: string, width: int, height: int}
      */
     public function normalize(): array
     {
         return [
-            'src' => $this->url,
+            'url' => $this->url,
             'width' => $this->width,
             'height' => $this->height,
         ];

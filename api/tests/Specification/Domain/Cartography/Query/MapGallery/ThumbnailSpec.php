@@ -20,7 +20,7 @@ class ThumbnailSpec extends ObjectBehavior
     function it normalizes thumbnail()
     {
         $this->normalize()->shouldReturn([
-            'src' => 'http://localhost/map/photo.jpg',
+            'url' => 'http://localhost/map/photo.jpg',
             'width' => 200,
             'height' => 300,
         ]);

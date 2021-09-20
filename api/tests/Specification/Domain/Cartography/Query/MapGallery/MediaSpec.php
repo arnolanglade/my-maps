@@ -23,7 +23,7 @@ class MediaSpec extends ObjectBehavior
     function it normalizes a media()
     {
         $this->normalize()->shouldReturn([
-            'type' => 'image/jpeg',
+            'mimeType' => 'image/jpeg',
             'size' => 100,
             'content' => $this->content,
         ]);
