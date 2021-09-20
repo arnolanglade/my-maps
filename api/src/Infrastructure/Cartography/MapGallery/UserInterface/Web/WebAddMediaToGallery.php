@@ -27,7 +27,7 @@ final class WebAddMediaToGallery implements Controller
         $files = $request->files->all();
 
         foreach ($files as $file) {
-            list($width, $height) = getimagesize($file->getRealPath());
+            list($width, $height) = \Safe\getimagesize($file->getRealPath());
             $this->commandBus->handle(new AddMediaToGallery(
                 $cartographer,
                 $mapId,

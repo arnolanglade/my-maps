@@ -24,7 +24,6 @@ final class WebOpenMediaFromGallery implements Controller
     public function __invoke(string $mapId, string $media): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
-
         $media = $this->queryBus->handle(new OpenMediaFromGallery(
             $cartographer,
             $mapId,
@@ -33,12 +32,12 @@ final class WebOpenMediaFromGallery implements Controller
 
         return new StreamedResponse(
                 function () use ($media) {
-                    $out = fopen('php://output', 'wb');
+                    $out = \Safe\fopen('php://output', 'wb');
 
-                    stream_copy_to_stream($media['content'], $out);
+                    \Safe\stream_copy_to_stream($media['content'], $out);
 
-                    fclose($out);
-                    fclose($media['content']);
+                    \Safe\fclose($out);
+                    \Safe\fclose($media['content']);
                 },
             Response::HTTP_OK,
             [
