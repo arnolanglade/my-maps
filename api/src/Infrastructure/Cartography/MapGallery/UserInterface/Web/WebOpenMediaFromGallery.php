@@ -30,17 +30,17 @@ final class WebOpenMediaFromGallery implements Controller
             $mapId,
             $media,
         ))->normalize();
-        
+
         return new StreamedResponse(
                 function () use ($media) {
-                $out = fopen('php://output', 'wb');
+                    $out = fopen('php://output', 'wb');
 
-                stream_copy_to_stream($media['content'], $out);
+                    stream_copy_to_stream($media['content'], $out);
 
-                fclose($out);
-                fclose($media['content']);
-            }, 
-            Response::HTTP_OK, 
+                    fclose($out);
+                    fclose($media['content']);
+                },
+            Response::HTTP_OK,
             [
                 'Content-Transfer-Encoding' => 'binary',
                 'Content-Type' => $media['Content-Type'],

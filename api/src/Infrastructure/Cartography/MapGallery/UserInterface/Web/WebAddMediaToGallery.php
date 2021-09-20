@@ -33,7 +33,6 @@ final class WebAddMediaToGallery implements Controller
                 $file->getContent(),
             ));
         }
-        
 
         return new Response('', Response::HTTP_CREATED);
     }

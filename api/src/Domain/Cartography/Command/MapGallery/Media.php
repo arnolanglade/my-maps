@@ -23,7 +23,7 @@ final class Media
         $extension = $fileInfo->getExtension();
         $basename = $fileInfo->getBasename($fileInfo->getExtension());
         $fileName = (new AsciiSlugger())->slug("{$this->width}x{$this->height}-{$basename}");
-    
+
         return "maps/{$this->mapId}/{$fileName}.{$extension}";
     }
 

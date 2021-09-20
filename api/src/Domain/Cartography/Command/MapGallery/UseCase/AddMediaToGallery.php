@@ -13,7 +13,7 @@ final class AddMediaToGallery implements Command
         private string $filename,
         private int $width,
         private int $height,
-        private string $content, 
+        private string $content,
     ) {
     }
 
@@ -26,17 +26,17 @@ final class AddMediaToGallery implements Command
     {
         return $this->filename;
     }
-    
+
     public function width()
     {
         return $this->width;
     }
-    
+
     public function height()
     {
         return $this->height;
     }
-    
+
     public function content()
     {
         return $this->content;
