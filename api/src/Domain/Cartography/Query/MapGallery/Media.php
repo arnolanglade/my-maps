@@ -19,7 +19,7 @@ final class Media implements ReadModel
     }
 
     /**
-     * @return array{type: string, size: int, content: string}
+     * @return array{type: string, size: int, content: resource}
      */
     public function normalize(): array
     {

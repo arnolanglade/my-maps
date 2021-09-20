@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\MapGallery;
 
-final class Thumbnail
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
+
+final class Thumbnail implements ReadModel
 {
     public function __construct(
         private string $url,
