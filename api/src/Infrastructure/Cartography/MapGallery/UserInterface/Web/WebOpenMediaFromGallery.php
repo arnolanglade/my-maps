@@ -10,18 +10,23 @@ use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class WebOpenMediaFromGallery implements Controller
 {
     public function __construct(
-        private QueryBus $queryBus
+        private QueryBus $queryBus,
+        private TokenStorageInterface $tokenStorage
     ) {
     }
 
     #[Route('/maps/{mapId}/gallery/{media}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId, string $media): Response
     {
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
+
         $media = $this->queryBus->handle(new OpenMediaFromGallery(
+            $cartographer,
             $mapId,
             $media,
         ))->normalize();
