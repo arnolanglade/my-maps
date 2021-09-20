@@ -19,6 +19,7 @@ use Webmozart\Assert\Assert;
 class MediaGalleryContext implements Context
 {
     private array $createdMapIds;
+    private string $mediaContent;
     private Response $httpResponse;
 
     public function __construct(
@@ -87,13 +88,18 @@ class MediaGalleryContext implements Context
      */
     public function pepitoOpensAFromTheGallery($username, $photo, $mapName)
     {
+        ob_start();
         $this->httpResponse = $this->httpClient->login($username)->get(
             route: 'open_media_from_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
-                'media' => $photo,
+                'media' => "200x200-$photo",
             ],
         );    
+
+        $this->mediaContent = ob_get_contents();
+
+        ob_end_clean();
     }
 
     /**
@@ -101,7 +107,10 @@ class MediaGalleryContext implements Context
      */
     public function pepitoHasThe($photo)
     {
-        //echo $this->httpResponse->getContent();
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpResponse->headers->get('Content-Transfer-Encoding'), 'binary');
+        Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
+        Assert::eq($this->httpResponse->headers->get('Content-Length'), 79207);
+        Assert::eq($this->mediaContent, \Safe\file_get_contents(__DIR__.'/Fixtures/photo.jpeg'));
     }
 }

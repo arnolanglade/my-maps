@@ -8,6 +8,7 @@ use MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Annotation\Route;
 
 final class WebOpenMediaFromGallery implements Controller
@@ -20,12 +21,26 @@ final class WebOpenMediaFromGallery implements Controller
     #[Route('/maps/{mapId}/gallery/{media}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId, string $media): Response
     {
-        $this->queryBus->handle(new OpenMediaFromGallery(
+        $media = $this->queryBus->handle(new OpenMediaFromGallery(
             $mapId,
             $media,
-        ));
+        ))->normalize();
         
+        return new StreamedResponse(
+                function () use ($media) {
+                $out = fopen('php://output', 'wb');
 
-        return new Response('', Response::HTTP_CREATED);
+                stream_copy_to_stream($media['content'], $out);
+
+                fclose($out);
+                fclose($media['content']);
+            }, 
+            Response::HTTP_OK, 
+            [
+                'Content-Transfer-Encoding' => 'binary',
+                'Content-Type' => $media['Content-Type'],
+                'Content-Length' => $media['Content-Length'],
+            ],
+        );
     }
 }

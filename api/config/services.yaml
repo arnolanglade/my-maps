@@ -111,6 +111,7 @@ services:
 
     ### Map Gallery
     MyMaps\Domain\Cartography\Command\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command\FlysystemMapGallery'
+    MyMaps\Domain\Cartography\Query\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemMapGallery'
 
     MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
