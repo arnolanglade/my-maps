@@ -22,7 +22,7 @@ final class AddMediaToGallery implements Command
     {
         return $this->cartographer;
     }
-    
+
     public function mapId(): string
     {
         return $this->mapId;

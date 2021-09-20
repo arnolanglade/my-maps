@@ -36,7 +36,6 @@ class FlysystemMapGallery implements MapGallery
         );
     }
 
-
     public function openGallery(string $mapId): SetOfReadModel
     {
         $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");

@@ -7,8 +7,8 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 final class Thumbnail
 {
     public function __construct(
-        private string $url, 
-        private int $width, 
+        private string $url,
+        private int $width,
         private int $height
     ) {
     }
