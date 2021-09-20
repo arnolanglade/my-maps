@@ -5,14 +5,20 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FilesystemOperator;
+use League\Flysystem\StorageAttributes;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
+use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
+use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\RouterInterface;
 
 class FlysystemMapGallery implements MapGallery
 {
     public function __construct(
         private FilesystemOperator $mapGalleryFilesystem,
+        private RouterInterface $router,
     ) {
     }
 
@@ -28,5 +34,34 @@ class FlysystemMapGallery implements MapGallery
             $fileSize,
             $content,
         );
+    }
+
+
+    public function openGallery(string $mapId): SetOfReadModel
+    {
+        $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
+
+        $generator = (function (iterable $media) use ($mapId): \Generator {
+            /** @var StorageAttributes $medium */
+            foreach ($media as $medium) {
+                $fileInfo = new \SplFileInfo($medium->path());
+                $filename = $fileInfo->getBasename();
+
+                $url = $this->router->generate(
+                    'open_media_from_map_gallery',
+                    [
+                        'mapId' => $mapId,
+                        'media' => $filename,
+                    ],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                );
+
+                preg_match('/\/(\d+)x(\d+)\-/', $medium->path(), $matches);
+
+                yield new Thumbnail($url, (int) $matches[1], (int) $matches[2]);
+            }
+        })($media);
+
+        return new SetOfReadModel($generator);
     }
 }

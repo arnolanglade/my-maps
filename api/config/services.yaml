@@ -118,3 +118,6 @@ services:
 
     MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
+
+    MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]

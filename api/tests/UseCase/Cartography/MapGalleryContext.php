@@ -10,6 +10,7 @@ use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Tests\Comparison;
 use MyMaps\Tests\HttpClient;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -18,6 +19,8 @@ use Webmozart\Assert\Assert;
 
 class MapGalleryContext implements Context
 {
+    use Comparison;
+
     private array $createdMapIds;
     private string $mediaContent;
     private Response $httpResponse;
@@ -31,9 +34,9 @@ class MapGalleryContext implements Context
 
     /**
      * @Given a map :mapName created by :cartographer without any media
-     * @Given a map :mapName created by :cartographer with a media :photo
+     * @Given a map :mapName created by :cartographer with a/the medium/media :media
      */
-    public function aMapWithoutAnyMedia($mapName, $cartographer, $photo = null)
+    public function aMapWithoutAnyMedia($mapName, $cartographer, $media = null)
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -48,15 +51,18 @@ class MapGalleryContext implements Context
             )
         );
 
-        if (null !== $photo) {
-            $this->commandBus->handle(new AddMediaToGallery(
-                $cartographer,
-                $this->createdMapIds[$mapName],
-                $photo,
-                200,
-                200,
-                \file_get_contents(__DIR__.'/Fixtures/photo.jpeg'),
-            ));
+        if (null !== $media) {
+            foreach ($media as $medium) {
+                var_dump($medium);
+                $this->commandBus->handle(new AddMediaToGallery(
+                    $cartographer,
+                    $this->createdMapIds[$mapName],
+                    $medium,
+                    200,
+                    200,
+                    \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
+                ));
+            }
         }
     }
 
@@ -104,7 +110,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then Pepito has the :photo
+     * @Then :photo is opened
      */
     public function pepitoHasThe($photo)
     {
@@ -113,5 +119,61 @@ class MapGalleryContext implements Context
         Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
         Assert::eq($this->httpResponse->headers->get('Content-Length'), 79207);
         Assert::eq($this->mediaContent, \Safe\file_get_contents(__DIR__.'/Fixtures/photo.jpeg'));
+    }
+
+    /**
+     * @When :cartographer opens :mapName gallery
+     */
+    public function pepitoOpensGallery($cartographer, $mapName)
+    {
+        $this->httpResponse = $this->httpClient->login($cartographer)->get(
+            route: 'open_map_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+            ],
+        );    
+    }
+
+    /**
+     * @Then the :mapName gallery has the media :media
+     */
+    public function theMapGalleryHasTheMedia($mapName, $media)
+    {        
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            [
+                {
+                    "src":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo.jpeg",
+                    "width":200,
+                    "height":200
+                },
+                {
+                    "src":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo2.jpeg",
+                    "width":200,
+                    "height":200
+                },
+                {
+                    "src":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-another-photo.jpeg",
+                    "width":200,
+                    "height":200
+                }
+            ]
+            JSON
+        );
+
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+    }
+
+    /**
+     * @Transform :media
+     */
+    public function castMediaListToArray(string $listOfMedias)
+    {
+        if ('' === $listOfMedias) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfMedias));
     }
 }

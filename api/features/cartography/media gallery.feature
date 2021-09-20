@@ -3,14 +3,26 @@ Feature: Media gallery
   As cartographer
   I need to add media to the map gallery
 
+### Add a media
+
   Scenario: A cartographer adds a photo to the map gallery
     Given a cartographer "Pepito"
     And a map "Bons plans sur Nantes" created by "Pepito" without any media
     When Pepito adds a photo to the map "Bons plans sur Nantes" 
     Then the gallery of the map "Bons plans sur Nantes" has a new photo
 
+### Open a media
+
   Scenario: A cartographer opens a photo from the map gallery
     Given a cartographer "Pepito"
-    And a map "Bons plans sur Nantes" created by "Pepito" with a media "photo.jpeg"
+    And a map "Bons plans sur Nantes" created by "Pepito" with a medium "photo.jpeg"
     When Pepito opens "photo.jpeg" from the "Bons plans sur Nantes" gallery 
-    Then Pepito has the "photo.jpeg"
+    Then "photo.jpeg" is opened
+
+### Open map gallery
+
+  Scenario: A cartographer opens a map gallery
+    Given a cartographer "Pepito"
+    And a map "Bons plans sur Nantes" created by "Pepito" with the media "photo.jpeg, another-photo.jpeg, photo2.jpeg"
+    When Pepito opens "Bons plans sur Nantes" gallery 
+    Then the "Bons plans sur Nantes" gallery has the media "photo.jpeg, another-photo.jpeg, photo2.jpeg"
