@@ -55,9 +55,9 @@ class FlysystemMapGallery implements MapGallery
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );
 
-                \Safe\preg_match('/\/(\d+)x(\d+)\-/', $medium->path(), $matches);
+                \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium->path(), $matches);
 
-                yield new Thumbnail($url, (int) $matches[1], (int) $matches[2]);
+                yield new Thumbnail($url, (int) $matches['width'], (int) $matches['height']);
             }
         })($media);
 
