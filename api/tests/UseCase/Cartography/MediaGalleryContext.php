@@ -12,10 +12,13 @@ use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Response;
+use Webmozart\Assert\Assert;
 
 class MediaGalleryContext implements Context
 {
     private array $createdMapIds;
+    private Response $httpResponse;
 
     public function __construct(
         private CommandBus $commandBus,
@@ -64,6 +67,6 @@ class MediaGalleryContext implements Context
      */
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
-        $this->mapGallery->get($this->createdMapIds[$mapName].'/photo.jpeg');
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
     }
 }

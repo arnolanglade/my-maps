@@ -19,10 +19,22 @@ final class WebAddMediaToGallery implements Controller
     }
 
     #[Route('/maps/{mapId}/gallery', name: 'add_media_to_map_gallery', format: 'json', methods: ['POST'])]
-    public function __invoke(Request $request): Response
+    public function __invoke(string $mapId, Request $request): Response
     {
-        $this->commandBus->handle(new AddMediaToGallery());
+        $files = $request->files->all();
 
-        return new Response();
+        foreach ($files as $file) {
+            list($width, $height) = getimagesize($file->getRealPath());
+            $this->commandBus->handle(new AddMediaToGallery(
+                $mapId,
+                $file->getClientOriginalName(),
+                $width,
+                $height,
+                $file->getContent(),
+            ));
+        }
+        
+
+        return new Response('', Response::HTTP_CREATED);
     }
 }
