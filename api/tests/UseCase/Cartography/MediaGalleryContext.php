@@ -8,6 +8,7 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
+use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use Ramsey\Uuid\Uuid;
@@ -29,8 +30,9 @@ class MediaGalleryContext implements Context
 
     /**
      * @Given a map :mapName created by :username without any media
+     * @Given a map :mapName created by :username with a media :photo
      */
-    public function aMapWithoutAnyMedia($mapName, $username)
+    public function aMapWithoutAnyMedia($mapName, $username, $photo = null)
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -44,6 +46,16 @@ class MediaGalleryContext implements Context
                 $this->createdMapIds[$mapName]
             )
         );
+
+        if (null !== $photo) {
+            $this->commandBus->handle(new AddMediaToGallery(
+                $this->createdMapIds[$mapName],
+                $photo,
+                200,
+                200,
+                \file_get_contents(__DIR__.'/Fixtures/photo.jpeg'),
+            ));
+        }
     }
 
     /**
@@ -68,5 +80,28 @@ class MediaGalleryContext implements Context
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
+    }
+
+    /**
+     * @When :username opens a :photo from the :mapName gallery
+     */
+    public function pepitoOpensAFromTheGallery($username, $photo, $mapName)
+    {
+        $this->httpResponse = $this->httpClient->login($username)->get(
+            route: 'open_media_from_map_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'media' => $photo,
+            ],
+        );    
+    }
+
+    /**
+     * @Then Pepito has the :photo
+     */
+    public function pepitoHasThe($photo)
+    {
+        //echo $this->httpResponse->getContent();
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
     }
 }

@@ -114,3 +114,6 @@ services:
 
     MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
+
+    MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGalleryHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
