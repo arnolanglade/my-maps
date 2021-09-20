@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
-class MediaGalleryContext implements Context
+class MapGalleryContext implements Context
 {
     private array $createdMapIds;
     private string $mediaContent;
