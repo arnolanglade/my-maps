@@ -83,7 +83,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then the gallery of the map :mapName has a new photo
+     * @Then the gallery of :mapName has a new photo
      */
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
@@ -91,7 +91,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :cartographer opens :photo from the :mapName gallery
+     * @When :cartographer opens :photo from the gallery of :mapName
      */
     public function pepitoOpensAFromTheGallery($cartographer, $photo, $mapName)
     {
@@ -122,7 +122,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :cartographer opens :mapName gallery
+     * @When :cartographer opens the gallery of :mapName
      */
     public function pepitoOpensGallery($cartographer, $mapName)
     {
@@ -135,7 +135,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then the :mapName gallery has the media :media
+     * @Then the gallery of :mapName has the media :media
      */
     public function theMapGalleryHasTheMedia($mapName, $media)
     {        
