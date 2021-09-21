@@ -39,6 +39,8 @@ class FlysystemMapGallery implements MapGallery
     public function openGallery(string $mapId): SetOfReadModel
     {
         $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
+        $context = $this->router->getContext();
+        $context->setBaseUrl('/api');
 
         $generator = (function (iterable $media) use ($mapId): \Generator {
             /** @var StorageAttributes $medium */

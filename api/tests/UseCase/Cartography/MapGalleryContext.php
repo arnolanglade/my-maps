@@ -144,17 +144,17 @@ class MapGalleryContext implements Context
             <<<JSON
             [
                 {
-                    "url":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo.jpeg",
+                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo.jpeg",
                     "width":200,
                     "height":200
                 },
                 {
-                    "url":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo2.jpeg",
+                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo2.jpeg",
                     "width":200,
                     "height":200
                 },
                 {
-                    "url":"http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-another-photo.jpeg",
+                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-another-photo.jpeg",
                     "width":200,
                     "height":200
                 }
