@@ -1,32 +1,32 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
-import { toast } from "react-toastify";
 import {
     MapListDrawer,
 } from "./layout";
 import {
-    getMap, getMapGallery, sendMediaToMapGalleryConfig,
+    getMap, 
+    getMapGallery, 
+    sendMediaToMapGalleryConfig,
 } from '../use-case';
 import {
-    Map, Thumbnail,
+    Map, 
+    Thumbnail,
 } from "../domain";
 import PageLayout from "../../PageLayout";
 import {
     AppBar,
     Box,
     Button,
-    makeStyles,
     Tab,
     Tabs,
 } from '@material-ui/core';
 import { Close } from '@material-ui/icons';
 import { TabContext, TabPanel } from '@material-ui/lab';
 import Dropzone from 'react-dropzone-uploader';
-import 'react-dropzone-uploader/dist/styles.css'
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
-
+import 'react-dropzone-uploader/dist/styles.css'
 
 const MapEdition: React.FC = () => {
     const { formatMessage } = useIntl();
@@ -105,7 +105,7 @@ const MapEdition: React.FC = () => {
                             </Button>
                         </Box>
 
-                        <Dropzonekk
+                        <Dropzone
                             getUploadParams={() => sendMediaToMapGalleryConfig(map)}
                             accept="image/*"
                             styles={{ dropzone: { minHeight: 100, maxHeight: 250, width: '80%', marginTop: 20, marginBottom: 20, } }}
