@@ -37,6 +37,8 @@
   "cartography.createNewMap": "Créer une nouvelle carte",
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",
   "cartography.editMap": "Editer cette carte",
+  "cartography.mapProperties": "Propriétés de la carte",
+  "cartography.mapGallery": "Gallerie de la carte",
   "cartography.mapHaveBeenEdited": "Votre carte a été mise à jour.",
   "cartography.geocoderPlaceholder": "Chercher un lieu",
   "cartography.categories": "Catégories",
