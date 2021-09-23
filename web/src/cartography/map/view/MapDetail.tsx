@@ -26,7 +26,8 @@ import { TabContext, TabPanel } from '@material-ui/lab';
 import Dropzone from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
-import 'react-dropzone-uploader/dist/styles.css'
+import 'react-dropzone-uploader/dist/styles.css';
+import "react-image-gallery/styles/css/image-gallery.css";
 
 const MapEdition: React.FC = () => {
     const { formatMessage } = useIntl();
