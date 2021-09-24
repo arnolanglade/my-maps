@@ -59,6 +59,20 @@ const MapGallery: React.FC = () => {
         setViewerIsOpen('none');
     };
 
+    const closeAddMediaDialog = async () => {
+        const mapGallery = await getMapGallery(mapId);
+        setMapGallery(mapGallery);
+        setAddMediaDialogState(false);
+    };
+
+    const openAddMediaDialog = () => {
+        setAddMediaDialogState(true);
+    };
+
+    const closeMapListDrawer = () => {
+        setMapListDrawerState(false);
+    };
+
     return (
         <>
             <PageLayout
@@ -69,7 +83,7 @@ const MapGallery: React.FC = () => {
             >
                 <MapListDrawer
                     isDrawerOpened={isMapListDrawerOpen}
-                    onDrawerClose={() => setMapListDrawerState(false)}
+                    onDrawerClose={closeMapListDrawer}
                 />
 
                 <Box sx={{textAlign: 'right', margin: '20px 20px 20px 20px'}}>
@@ -78,7 +92,7 @@ const MapGallery: React.FC = () => {
                             variant="contained"
                             color="primary"
                             startIcon={<AddAPhoto />}
-                            onClick={() => {setAddMediaDialogState(true)}}
+                            onClick={openAddMediaDialog}
                         >
                             {formatMessage({id: 'cartography.addMedia'})}
                         </Button>
@@ -97,7 +111,9 @@ const MapGallery: React.FC = () => {
                     open={addMediaDialogState}
                     fullWidth={true}
                     maxWidth="lg"
+                    onBackdropClick={() => setAddMediaDialogState(false)}
                     aria-labelledby="form-dialog-title"
+                    onClose={closeAddMediaDialog}
                 >
                     <DialogTitle id="form-dialog-title">
                         {formatMessage({id: 'cartography.addMediaToGallery'})}
@@ -111,8 +127,8 @@ const MapGallery: React.FC = () => {
                         />
                     </DialogContent>
                     <DialogActions>
-                        <Button onClick={() => {setAddMediaDialogState(false)}} color="primary">
-                            {formatMessage({id: 'cancel'})}
+                        <Button onClick={closeAddMediaDialog} color="primary">
+                            {formatMessage({id: 'close'})}
                         </Button>
                     </DialogActions>
                 </Dialog>

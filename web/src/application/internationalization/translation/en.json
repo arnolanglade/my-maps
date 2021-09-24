@@ -1,6 +1,7 @@
 {
   "create": "Create",
   "cancel": "Cancel",
+  "close": "Close",
   "name": "Name",
   "description": "Description",
   "link": "Link",
