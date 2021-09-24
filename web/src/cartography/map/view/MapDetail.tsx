@@ -12,7 +12,7 @@ import {
     DialogContent,
     DialogTitle,
 } from '@material-ui/core';
-import { Close, Photo } from '@material-ui/icons';
+import { AddAPhoto, Close } from '@material-ui/icons';
 import { Alert } from '@material-ui/lab';
 import Dropzone from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
@@ -77,10 +77,10 @@ const MapGallery: React.FC = () => {
                         <Button
                             variant="contained"
                             color="primary"
-                            startIcon={<Photo />}
+                            startIcon={<AddAPhoto />}
                             onClick={() => {setAddMediaDialogState(true)}}
                         >
-                            {formatMessage({id: 'cartography.addMediaToGallery'})}
+                            {formatMessage({id: 'cartography.addMedia'})}
                         </Button>
                         <Button
                             variant="contained"
@@ -104,7 +104,7 @@ const MapGallery: React.FC = () => {
                     </DialogTitle>
                     <DialogContent>
                         <Dropzone
-                            inputContent={formatMessage({id: 'cartography.dropzoneI'})}
+                            inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
                             getUploadParams={() => sendMediaToMapGalleryConfig(map)}
                             accept="image/*"
                             styles={{ dropzone: { minHeight: 350, overflow: 'auto' } }}

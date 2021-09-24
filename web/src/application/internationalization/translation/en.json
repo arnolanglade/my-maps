@@ -61,7 +61,8 @@
   "cartography.createFirstMap": "Create your first map",
   "cartography.accessibleThroughLink": "Accessible through a link",
   "cartography.clickToCopyUrl": "Click to copy the url",
-  "cartography.addMediaToGallery": "Add photos",
+  "cartography.addMedia": "Add photos",
+  "cartography.addMediaToGallery": "Add new photos to the gallery",
   "cartography.backToTheMap": "Back to the map",
   "cartography.mediaGalleryEmpty": "Your gallery is empty",
   "cartography.dropzoneInput": "Drag Files or Click to Browse"
