@@ -1,21 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
-import {
-    MapListDrawer,
-} from "./layout";
-import {
-    getMap, 
-    getMapGallery, 
-    sendMediaToMapGalleryConfig,
-} from '../use-case';
-import {
-    Map, 
-    Thumbnail,
-} from "../domain";
+import { MapListDrawer} from "./layout";
 import PageLayout from "../../PageLayout";
 import {
-    AppBar,
     Box,
     Button,
     ButtonGroup,
@@ -23,25 +11,24 @@ import {
     DialogActions,
     DialogContent,
     DialogTitle,
-    Tab,
-    Tabs,
 } from '@material-ui/core';
 import { Close, Photo } from '@material-ui/icons';
-import { Alert, TabContext, TabPanel } from '@material-ui/lab';
+import { Alert } from '@material-ui/lab';
 import Dropzone from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
+import { Map, Thumbnail } from "../domain";
+import { getMap, getMapGallery, sendMediaToMapGalleryConfig } from '../use-case';
 import 'react-dropzone-uploader/dist/styles.css';
 import "react-image-gallery/styles/css/image-gallery.css";
 
-const MapEdition: React.FC = () => {
+const MapGallery: React.FC = () => {
     const { formatMessage } = useIntl();
     const history = useHistory();
     const { mapId } = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
     const [mapGallery, setMapGallery] = useState<Thumbnail[]>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [openedTabIndex, setOpenedTabIndex] = useState<string>('mapProperties');
     const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
     const [currentImage, setCurrentImage] = useState(0);
     const [viewerIsOpen, setViewerIsOpen] = useState('none');
@@ -85,99 +72,81 @@ const MapEdition: React.FC = () => {
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <TabContext value={openedTabIndex}>
-                    <AppBar position="static" color="transparent">
-                        <Tabs value={openedTabIndex}
-                            centered={true}
-                            onChange={(event: React.ChangeEvent<{}>, tabIndex: string) => setOpenedTabIndex(tabIndex)}
-                            indicatorColor="primary"
-                            textColor="primary"
+                <Box sx={{textAlign: 'right', margin: '20px 20px 20px 20px'}}>
+                    <ButtonGroup>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            startIcon={<Photo />}
+                            onClick={() => {setAddMediaDialogState(true)}}
                         >
-                            <Tab label={formatMessage({ id: 'cartography.mapProperties' })} value="mapProperties" />
-                            <Tab label={formatMessage({ id: 'cartography.mapGallery' })} value="mapGallery" />
-                        </Tabs>
-                    </AppBar>
-                    <TabPanel value="mapProperties">
-                        Form
-                    </TabPanel>
-                    <TabPanel value="mapGallery">
-                        <Box sx={{textAlign: 'right', marginBottom: '20px'}}>
-                            <ButtonGroup>
-                                <Button
-                                    variant="contained"
-                                    color="primary"
-                                    startIcon={<Photo />}
-                                    onClick={() => {setAddMediaDialogState(true)}}
-                                >
-                                    {formatMessage({id: 'cartography.addMediaToGallery'})}
-                                </Button>
-                                <Button
-                                    variant="contained"
-                                    color="default"
-                                    startIcon={<Close />}
-                                    onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
-                                >
-                                    {formatMessage({id: 'cartography.backToTheMap'})}
-                                </Button>
-                            </ButtonGroup>
+                            {formatMessage({id: 'cartography.addMediaToGallery'})}
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="default"
+                            startIcon={<Close />}
+                            onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
+                        >
+                            {formatMessage({id: 'cartography.backToTheMap'})}
+                        </Button>
+                    </ButtonGroup>
+                </Box>
+
+                <Dialog
+                    open={addMediaDialogState}
+                    fullWidth={true}
+                    maxWidth="lg"
+                    aria-labelledby="form-dialog-title"
+                >
+                    <DialogTitle id="form-dialog-title">
+                        {formatMessage({id: 'cartography.addMediaToGallery'})}
+                    </DialogTitle>
+                    <DialogContent>
+                        <Dropzone
+                            inputContent={formatMessage({id: 'cartography.dropzoneI'})}
+                            getUploadParams={() => sendMediaToMapGalleryConfig(map)}
+                            accept="image/*"
+                            styles={{ dropzone: { minHeight: 350, overflow: 'auto' } }}
+                        />
+                    </DialogContent>
+                    <DialogActions>
+                        <Button onClick={() => {setAddMediaDialogState(false)}} color="primary">
+                            {formatMessage({id: 'cancel'})}
+                        </Button>
+                    </DialogActions>
+                </Dialog>
+                
+                {
+                    mapGallery &&
+                    <>
+                        {
+                            mapGallery.length === 0 && 
+                            <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
+                        }
+                        <Box style={{ display: viewerIsOpen }}>
+                            <ReactImageGallery
+                                ref={galleryRef}
+                                onScreenChange={(fullScreen: boolean) => {
+                                    if (!fullScreen) {
+                                        closeLightbox()
+                                    }
+                                }}
+                                startIndex={currentImage}
+                                items={mapGallery?.map((thumbnail: Thumbnail) => thumbnail.toImageGalleryItem())}
+                            />
                         </Box>
 
-                        <Dialog
-                            open={addMediaDialogState}
-                            fullWidth={true}
-                            maxWidth="lg"
-                            aria-labelledby="form-dialog-title"
-                        >
-                            <DialogTitle id="form-dialog-title">
-                                {formatMessage({id: 'cartography.addMediaToGallery'})}
-                            </DialogTitle>
-                            <DialogContent>
-                                <Dropzone
-                                    inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
-                                    getUploadParams={() => sendMediaToMapGalleryConfig(map)}
-                                    accept="image/*"
-                                    styles={{ dropzone: { minHeight: 350, overflow: 'auto' } }}
-                                />
-                            </DialogContent>
-                            <DialogActions>
-                                <Button onClick={() => {setAddMediaDialogState(false)}} color="primary">
-                                    {formatMessage({id: 'cancel'})}
-                                </Button>
-                            </DialogActions>
-                        </Dialog>
-                        {
-                            mapGallery &&
-                            <>
-                                {
-                                    mapGallery.length === 0 && 
-                                    <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
-                                }
-                                <Box style={{ display: viewerIsOpen }}>
-                                    <ReactImageGallery
-                                        ref={galleryRef}
-                                        onScreenChange={(fullScreen: boolean) => {
-                                            if (!fullScreen) {
-                                                closeLightbox()
-                                            }
-                                        }}
-                                        startIndex={currentImage}
-                                        items={mapGallery?.map((thumbnail: Thumbnail) => thumbnail.toImageGalleryItem())}
-                                    />
-                                </Box>
-
-                                <Gallery
-                                    photos={mapGallery?.map((thumbnail: Thumbnail) => thumbnail.toPhotoProps())}
-                                    onClick={openLightbox}
-                                />
-                            </>
-                        }
-
-                    </TabPanel>
-                </TabContext>
+                        <Gallery
+                            photos={mapGallery?.map((thumbnail: Thumbnail) => thumbnail.toPhotoProps())}
+                            onClick={openLightbox}
+                        />
+                    </>
+                }
             </PageLayout>
         </>
     );
 }
 
-export default MapEdition;
+export default MapGallery;
 
