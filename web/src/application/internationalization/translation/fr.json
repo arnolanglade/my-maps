@@ -63,5 +63,6 @@
   "cartography.clickToCopyUrl": "Cliquer pour copier le lien",
   "cartography.addMediaToGallery": "Ajouter des photos",
   "cartography.backToTheMap": "Retour à la carte",
-  "cartography.mediaGalleryEmpty": "Votre gallery est vide"
+  "cartography.mediaGalleryEmpty": "Votre gallery est vide",
+  "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers"
 }

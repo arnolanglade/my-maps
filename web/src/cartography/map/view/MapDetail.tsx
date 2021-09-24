@@ -115,7 +115,7 @@ const MapEdition: React.FC = () => {
                                     variant="contained"
                                     color="default"
                                     startIcon={<Close />}
-                                    onClick={() => {history.push(`/maps/${map?.mapId}`) }}
+                                    onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
                                 >
                                     {formatMessage({id: 'cartography.backToTheMap'})}
                                 </Button>
@@ -133,6 +133,7 @@ const MapEdition: React.FC = () => {
                             </DialogTitle>
                             <DialogContent>
                                 <Dropzone
+                                    inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
                                     getUploadParams={() => sendMediaToMapGalleryConfig(map)}
                                     accept="image/*"
                                     styles={{ dropzone: { minHeight: 350, overflow: 'auto' } }}
