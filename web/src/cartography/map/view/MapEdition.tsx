@@ -210,6 +210,7 @@ const MapEdition: React.FC = () => {
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
                     onCreateMapDialogOpen={() => setMapToCreate(Map.create())}
                     onEditMapDialogOpen={() => setMapToEdit(selectedMap)}
+                    onGalleryButtonClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')}
                 />
             </PageLayout>
 
