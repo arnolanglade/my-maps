@@ -60,5 +60,8 @@
   "cartography.sharedMapListEmpty": "No map has been shared with you!",
   "cartography.createFirstMap": "Create your first map",
   "cartography.accessibleThroughLink": "Accessible through a link",
-  "cartography.clickToCopyUrl": "Click to copy the url"
+  "cartography.clickToCopyUrl": "Click to copy the url",
+  "cartography.addMediaToGallery": "Add photos",
+  "cartography.backToTheMap": "Back to the map",
+  "cartography.mediaGalleryEmpty": "Your gallery is empty"
 }

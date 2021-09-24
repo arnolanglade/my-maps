@@ -18,11 +18,16 @@ import {
     AppBar,
     Box,
     Button,
+    ButtonGroup,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
     Tab,
     Tabs,
 } from '@material-ui/core';
-import { Close } from '@material-ui/icons';
-import { TabContext, TabPanel } from '@material-ui/lab';
+import { Close, Photo } from '@material-ui/icons';
+import { Alert, TabContext, TabPanel } from '@material-ui/lab';
 import Dropzone from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
@@ -37,6 +42,7 @@ const MapEdition: React.FC = () => {
     const [mapGallery, setMapGallery] = useState<Thumbnail[]>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('mapProperties');
+    const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
     const [currentImage, setCurrentImage] = useState(0);
     const [viewerIsOpen, setViewerIsOpen] = useState('none');
     const galleryRef = useRef<ReactImageGallery | null>(null);
@@ -95,26 +101,56 @@ const MapEdition: React.FC = () => {
                         Form
                     </TabPanel>
                     <TabPanel value="mapGallery">
-                        <Box sx={{textAlign: 'right'}}>
-                            <Button
-                                variant="contained"
-                                color="default"
-                                startIcon={<Close />}
-                                onClick={() => { }}
-                            >
-                                Back to the map
-                            </Button>
+                        <Box sx={{textAlign: 'right', marginBottom: '20px'}}>
+                            <ButtonGroup>
+                                <Button
+                                    variant="contained"
+                                    color="primary"
+                                    startIcon={<Photo />}
+                                    onClick={() => {setAddMediaDialogState(true)}}
+                                >
+                                    {formatMessage({id: 'cartography.addMediaToGallery'})}
+                                </Button>
+                                <Button
+                                    variant="contained"
+                                    color="default"
+                                    startIcon={<Close />}
+                                    onClick={() => {history.push(`/maps/${map?.mapId}`) }}
+                                >
+                                    {formatMessage({id: 'cartography.backToTheMap'})}
+                                </Button>
+                            </ButtonGroup>
                         </Box>
 
-                        <Dropzone
-                            getUploadParams={() => sendMediaToMapGalleryConfig(map)}
-                            accept="image/*"
-                            styles={{ dropzone: { minHeight: 100, maxHeight: 250, width: '80%', marginTop: 20, marginBottom: 20, } }}
-                        />
-
+                        <Dialog
+                            open={addMediaDialogState}
+                            fullWidth={true}
+                            maxWidth="lg"
+                            aria-labelledby="form-dialog-title"
+                        >
+                            <DialogTitle id="form-dialog-title">
+                                {formatMessage({id: 'cartography.addMediaToGallery'})}
+                            </DialogTitle>
+                            <DialogContent>
+                                <Dropzone
+                                    getUploadParams={() => sendMediaToMapGalleryConfig(map)}
+                                    accept="image/*"
+                                    styles={{ dropzone: { minHeight: 350, overflow: 'auto' } }}
+                                />
+                            </DialogContent>
+                            <DialogActions>
+                                <Button onClick={() => {setAddMediaDialogState(false)}} color="primary">
+                                    {formatMessage({id: 'cancel'})}
+                                </Button>
+                            </DialogActions>
+                        </Dialog>
                         {
                             mapGallery &&
                             <>
+                                {
+                                    mapGallery.length === 0 && 
+                                    <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
+                                }
                                 <Box style={{ display: viewerIsOpen }}>
                                     <ReactImageGallery
                                         ref={galleryRef}
