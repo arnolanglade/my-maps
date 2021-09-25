@@ -90,19 +90,19 @@ const MapGallery: React.FC = () => {
                     <ButtonGroup>
                         <Button
                             variant="contained"
-                            color="primary"
-                            startIcon={<AddAPhoto />}
-                            onClick={openAddMediaDialog}
-                        >
-                            {formatMessage({id: 'cartography.addMedia'})}
-                        </Button>
-                        <Button
-                            variant="contained"
                             color="default"
                             startIcon={<Close />}
                             onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
                         >
                             {formatMessage({id: 'cartography.backToTheMap'})}
+                        </Button>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            startIcon={<AddAPhoto />}
+                            onClick={openAddMediaDialog}
+                        >
+                            {formatMessage({id: 'cartography.addMedia'})}
                         </Button>
                     </ButtonGroup>
                 </Box>
