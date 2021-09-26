@@ -121,3 +121,14 @@ services:
 
     MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
+
+    Aws\S3\S3Client:
+        arguments:
+            -
+                version: 'latest'
+                region: 'us-west-1'
+                endpoint: 'http://object-storage:9000'
+                use_path_style_endpoint: true
+                credentials:
+                    key: 'root'
+                    secret: 'Password1'

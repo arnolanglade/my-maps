@@ -1,0 +1,15 @@
+services:
+    Google\Client:
+        class: Google_Client
+        calls:
+            - [setClientId, ['685943195779-q4pdh9m4jaee2j86ho8g7h0viuqdm17i.apps.googleusercontent.com']]
+            - [setClientSecret, ['wMQoLh0Xh8AO5qO-Oy1Dry33']]
+            - [refreshToken, ['1//04dchq90MVEYDCgYIARAAGAQSNwF-L9IrBFuw9p5HkS5vVMuElX2nz3HnGRothZvmqrfAxstdtxZAaBQMOWiFz6rOexpsESdAo4A']]
+
+    Google\Service\Drive:
+        arguments:
+            - '@Google\Client'
+
+    Masbug\Flysystem\GoogleDriveAdapter:
+        arguments:
+            - '@Google\Service\Drive'

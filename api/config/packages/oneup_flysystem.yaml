@@ -2,8 +2,9 @@
 oneup_flysystem:
     adapters:
         map_gallery_adapter:
-            local:
-                location: '%kernel.cache_dir%/flysystem'
+            awss3v3:
+                client: Aws\S3\S3Client
+                bucket: 'my-maps'
     filesystems:
         map_gallery_filesystem:
             adapter: map_gallery_adapter
