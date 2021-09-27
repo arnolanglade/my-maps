@@ -6,7 +6,6 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FilesystemOperator;
 use League\Flysystem\StorageAttributes;
-use League\Flysystem\UnableToReadFile;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
@@ -41,7 +40,7 @@ class FlysystemMapGallery implements MapGallery
     {
         try {
             $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
-        } catch (UnableToReadFile) {
+        } catch (\Throwable) {
             return SetOfReadModel::empty(); 
         }
         
