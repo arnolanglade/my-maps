@@ -10,7 +10,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "guzzlehttp/psr7": "^1.7",
         "league/flysystem-aws-s3-v3": "^2.1",
-        "masbug/flysystem-google-drive-ext": "^2.0",
+        "masbug/flysystem-google-drive-ext": "2.x-dev",
         "oneup/flysystem-bundle": "^4.1",
         "ramsey/uuid": "^4.1",
         "symfony/console": "5.3.*",

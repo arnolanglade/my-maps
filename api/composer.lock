@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2cb286a0270224cdfa5c37f2f0588d72",
+    "content-hash": "7bc05323cbfb97d3fb52162d6ae979af",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2168,16 +2168,16 @@
         },
         {
             "name": "masbug/flysystem-google-drive-ext",
-            "version": "v2.0.0",
+            "version": "2.x-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/masbug/flysystem-google-drive-ext.git",
-                "reference": "237f5f3dac94c18652687a3c732aeb252c812778"
+                "reference": "dc492309648af243543478990f8088216b30fd50"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/masbug/flysystem-google-drive-ext/zipball/237f5f3dac94c18652687a3c732aeb252c812778",
-                "reference": "237f5f3dac94c18652687a3c732aeb252c812778",
+                "url": "https://api.github.com/repos/masbug/flysystem-google-drive-ext/zipball/dc492309648af243543478990f8088216b30fd50",
+                "reference": "dc492309648af243543478990f8088216b30fd50",
                 "shasum": ""
             },
             "require": {
@@ -2191,6 +2191,7 @@
                 "league/flysystem-adapter-test-utilities": "^2.0",
                 "phpunit/phpunit": "^8.0 | ^9.3"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -2221,9 +2222,9 @@
             ],
             "support": {
                 "issues": "https://github.com/masbug/flysystem-google-drive-ext/issues",
-                "source": "https://github.com/masbug/flysystem-google-drive-ext/tree/v2.0.0"
+                "source": "https://github.com/masbug/flysystem-google-drive-ext/tree/2.x"
             },
-            "time": "2021-07-13T19:10:48+00:00"
+            "time": "2021-08-14T14:27:52+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -9945,7 +9946,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {
+        "masbug/flysystem-google-drive-ext": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
