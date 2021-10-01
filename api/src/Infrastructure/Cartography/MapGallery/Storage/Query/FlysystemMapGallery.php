@@ -40,31 +40,34 @@ class FlysystemMapGallery implements MapGallery
     {
         try {
             $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
-        } catch (\Throwable) {
-            return SetOfReadModel::empty(); 
+        } catch (\Throwable $e) {
+            return SetOfReadModel::empty();
         }
-        
+
         $context = $this->router->getContext();
         $context->setBaseUrl('/api');
 
         $generator = (function (iterable $media) use ($mapId): \Generator {
-            /** @var StorageAttributes $medium */
-            foreach ($media as $medium) {
-                $fileInfo = new \SplFileInfo($medium->path());
-                $filename = $fileInfo->getBasename();
+            /* @var StorageAttributes $medium */
+            try {
+                foreach ($media as $medium) {
+                    $fileInfo = new \SplFileInfo($medium->path());
+                    $filename = $fileInfo->getBasename();
 
-                $url = $this->router->generate(
-                    'open_media_from_map_gallery',
-                    [
-                        'mapId' => $mapId,
-                        'filename' => $filename,
-                    ],
-                    UrlGeneratorInterface::ABSOLUTE_URL
-                );
+                    $url = $this->router->generate(
+                        'open_media_from_map_gallery',
+                        [
+                            'mapId' => $mapId,
+                            'filename' => $filename,
+                        ],
+                        UrlGeneratorInterface::ABSOLUTE_URL
+                    );
 
-                \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium->path(), $matches);
+                    \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium->path(), $matches);
 
-                yield new Thumbnail($url, (int) $matches['width'], (int) $matches['height']);
+                    yield new Thumbnail($url, (int) $matches['width'], (int) $matches['height']);
+                }
+            } catch (\Throwable) {
             }
         })($media);
 

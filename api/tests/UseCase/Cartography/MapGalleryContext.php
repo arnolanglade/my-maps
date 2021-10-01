@@ -53,7 +53,6 @@ class MapGalleryContext implements Context
 
         if (null !== $media) {
             foreach ($media as $medium) {
-                var_dump($medium);
                 $this->commandBus->handle(new AddMediaToGallery(
                     $cartographer,
                     $this->createdMapIds[$mapName],
@@ -138,27 +137,32 @@ class MapGalleryContext implements Context
      * @Then the gallery of :mapName has the media :media
      */
     public function theMapGalleryHasTheMedia($mapName, $media)
-    {        
+    {     
+        $media = implode('|', $media);   
+
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
-            [
-                {
-                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo.jpeg",
-                    "width":200,
-                    "height":200
-                },
-                {
-                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-photo2.jpeg",
-                    "width":200,
-                    "height":200
-                },
-                {
-                    "url":"http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-another-photo.jpeg",
-                    "width":200,
-                    "height":200
-                }
-            ]
+            "@array@.repeat({
+                \"url\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-({$media})$#')\",
+                \"width\":200,
+                \"height\":200
+            })"
+            JSON
+        );
+
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+    }
+
+    /**
+     * @Then the gallery of :mapName is empty
+     */
+    public function theGalleryOfIsEmpty($mapName)
+    {
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            []
             JSON
         );
 

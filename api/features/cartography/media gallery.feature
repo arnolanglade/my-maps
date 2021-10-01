@@ -26,3 +26,9 @@ Feature: Media gallery
     And a map "Bons plans sur Nantes" created by "Pepito" with the media "photo.jpeg, another-photo.jpeg, photo2.jpeg"
     When Pepito opens the gallery of "Bons plans sur Nantes" 
     Then the gallery of "Bons plans sur Nantes" has the media "photo.jpeg, another-photo.jpeg, photo2.jpeg"
+
+  Scenario: A cartographer opens an empty map gallery
+    Given a cartographer "Pepito"
+    And a map "Bons plans sur Nantes" created by "Pepito" without any media
+    When Pepito opens the gallery of "Bons plans sur Nantes" 
+    Then the gallery of "Bons plans sur Nantes" is empty
