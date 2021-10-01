@@ -19,6 +19,12 @@ Feature: Media gallery
     When Pepito opens "photo.jpeg" from the gallery of "Bons plans sur Nantes" 
     Then "photo.jpeg" is opened
 
+  Scenario: A cartographer opens a photo from the map gallery
+    Given a cartographer "Pepito"
+    And a map "Bons plans sur Nantes" created by "Pepito" with a medium "photo.jpeg"
+    When Pepito opens "photo2.jpeg" from the gallery of "Bons plans sur Nantes" 
+    Then Pepito cannot open the media
+
 ### Open map gallery
 
   Scenario: A cartographer opens a map gallery

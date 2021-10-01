@@ -170,6 +170,15 @@ class MapGalleryContext implements Context
     }
 
     /**
+     * @Then Pepito cannot open the media
+     */
+    public function pepitoCannotOpenTheMedia()
+    {
+        Assert::isEmpty($this->httpResponse->getContent());
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NO_CONTENT);
+    }
+
+    /**
      * @Transform :media
      */
     public function castMediaListToArray(string $listOfMedias)

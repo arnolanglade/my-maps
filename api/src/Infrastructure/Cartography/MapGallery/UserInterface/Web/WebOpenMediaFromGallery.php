@@ -9,6 +9,7 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
@@ -24,11 +25,16 @@ final class WebOpenMediaFromGallery implements Controller
     public function __invoke(string $mapId, string $filename): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
-        $media = $this->queryBus->handle(new OpenMediaFromGallery(
-            $cartographer,
-            $mapId,
-            $filename,
-        ))->normalize();
+
+        try {
+            $media = $this->queryBus->handle(new OpenMediaFromGallery(
+                $cartographer,
+                $mapId,
+                $filename,
+            ))->normalize();
+        } catch (HandlerFailedException) {
+            return new Response(null, 204);
+        }
 
         return new StreamedResponse(
                 function () use ($media) {
