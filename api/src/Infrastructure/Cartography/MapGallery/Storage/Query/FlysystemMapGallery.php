@@ -28,7 +28,7 @@ class FlysystemMapGallery implements MapGallery
         try {
             $content = $this->mapGalleryFilesystem->readStream($path);
             $mimeType = $this->mapGalleryFilesystem->mimeType($path);
-            $fileSize = $this->mapGalleryFilesystem->fileSize($path);    
+            $fileSize = $this->mapGalleryFilesystem->fileSize($path);
         } catch (\Throwable $e) {
             throw new \LogicException("You cannot open the medium {$path}", 0, $e);
         }
