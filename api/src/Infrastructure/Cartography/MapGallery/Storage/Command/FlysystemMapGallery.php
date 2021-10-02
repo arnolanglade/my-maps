@@ -19,9 +19,13 @@ class FlysystemMapGallery implements MapGallery
 
     public function add(Media $media): void
     {
-        $this->mapGalleryFilesystem->write(
-            $media->path(),
-            $media->content()
-        );
+        try {
+            $this->mapGalleryFilesystem->write(
+                $media->path(),
+                $media->content()
+            );
+        } catch (\Throwable $e) {
+            throw new \LogicException("You cannot add this medium {$media->path()} to the map gallery", 0, $e);
+        }
     }
 }

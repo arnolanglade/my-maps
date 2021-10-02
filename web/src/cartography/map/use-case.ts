@@ -55,6 +55,6 @@ export const getMapGallery = async (mapId: string): Promise<Thumbnail[]> => {
     return response.data.map((thumbnail: ThumbnailState) => Thumbnail.fromState(thumbnail));
 }
 
-export const sendMediaToMapGalleryConfig = (map?: Map) => { 
+export const sendMediaToMapGalleryConfig = (map?: Map): {url: string} => { 
     return { url: `/api/maps/${map?.mapId()}/gallery` } 
 }

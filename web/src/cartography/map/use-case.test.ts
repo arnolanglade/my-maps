@@ -74,7 +74,7 @@ describe('Map use cases', () => {
     });
 
 
-    test('it open the map gallery', async () => {
+    test('it opens the map gallery', async () => {
         HttpMock.onGet('/maps/97b64904-c7c7-48c9-8eb7-77ad72b6a380/gallery').reply(200, [
             {
                 url: 'http://localhost/map/photo.jpeg',

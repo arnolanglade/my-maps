@@ -14,8 +14,5 @@ interface MapGallery
      */
     public function open(string $mapId, string $fileName): ReadModel;
 
-    /**
-     * @throws \LogicException
-     */
     public function openGallery(string $mapId): SetOfReadModel;
 }

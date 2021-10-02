@@ -138,17 +138,17 @@ const MapGallery: React.FC = () => {
         getAndSetMap();
     }, [mapId]);
 
-    const closeAddMediaDialog = async () => {
+    const closeAddMediaDialog = async (): Promise<void> => {
         const mapGallery = await getMapGallery(mapId);
         setMedia(mapGallery);
         setAddMediaDialogState(false);
     };
 
-    const openAddMediaDialog = () => {
+    const openAddMediaDialog = (): void => {
         setAddMediaDialogState(true);
     };
 
-    const closeMapListDrawer = () => {
+    const closeMapListDrawer = (): void => {
         setMapListDrawerState(false);
     };
 

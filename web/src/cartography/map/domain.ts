@@ -572,6 +572,8 @@ export class Marker {
     }
 }
 
+// Map Gallery
+
 export type ThumbnailState = {
     url: string,
     width: number,

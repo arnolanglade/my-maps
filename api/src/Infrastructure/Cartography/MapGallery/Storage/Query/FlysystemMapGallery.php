@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FilesystemOperator;
-use League\Flysystem\StorageAttributes;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
@@ -25,9 +24,14 @@ class FlysystemMapGallery implements MapGallery
     public function open(string $mapId, string $fileName): ReadModel
     {
         $path = "maps/{$mapId}/{$fileName}";
-        $content = $this->mapGalleryFilesystem->readStream($path);
-        $mimeType = $this->mapGalleryFilesystem->mimeType($path);
-        $fileSize = $this->mapGalleryFilesystem->fileSize($path);
+
+        try {
+            $content = $this->mapGalleryFilesystem->readStream($path);
+            $mimeType = $this->mapGalleryFilesystem->mimeType($path);
+            $fileSize = $this->mapGalleryFilesystem->fileSize($path);    
+        } catch (\Throwable $e) {
+            throw new \LogicException("You cannot open the medium {$path}", 0, $e);
+        }
 
         return new Media(
             $mimeType,
