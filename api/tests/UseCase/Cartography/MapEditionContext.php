@@ -35,6 +35,7 @@ class MapEditionContext implements Context
 {
     use AssertReadModelSet;
     use Comparison;
+    
     private array $createdMapIds;
     private array $addedMarkerIds;
     private Response $httpResponse;

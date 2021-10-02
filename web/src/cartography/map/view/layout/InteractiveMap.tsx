@@ -15,7 +15,7 @@ import {
     MenuItem,
     PopoverPosition,
 } from "@material-ui/core";
-import {Add, Edit} from "@material-ui/icons";
+import {Add, Edit, Photo} from "@material-ui/icons";
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon, IconButton} from "../../../component";
 import {
@@ -119,6 +119,7 @@ const InteractiveMap: React.FC<{
     onManualMarkerAddition?: (marker: Marker) => void,
     onCreateMapDialogOpen?: () => void,
     onEditMapDialogOpen?: () => void,
+    onGalleryButtonClick?: () => void,
 }> = ({
     markers,
     searchResult,
@@ -134,6 +135,7 @@ const InteractiveMap: React.FC<{
     onManualMarkerAddition,
     onCreateMapDialogOpen,
     onEditMapDialogOpen,
+    onGalleryButtonClick,
 }) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
@@ -207,14 +209,25 @@ const InteractiveMap: React.FC<{
 
                     {
                         isEditModeEnabled &&
-                        <IconButton
-                            title="cartography.editMap"
-                            placement="right"
-                            id="edit-map"
-                            onClick={onEditMapDialogOpen}
-                        >
-                            <Edit/>
-                        </IconButton>
+                        <>
+                            <IconButton
+                                title="cartography.editMap"
+                                placement="right"
+                                id="edit-map"
+                                onClick={onEditMapDialogOpen}
+                            >
+                                <Edit/>
+                            </IconButton>
+                            <IconButton
+                                    title="cartography.editMap"
+                                    placement="right"
+                                    id="map-gallery"
+                                    onClick={onGalleryButtonClick}
+                                >
+                                    <Photo/>
+                            </IconButton>
+                        </>
+                        
                     }
                 </Box>
             }

@@ -1,0 +1,192 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Tests\UseCase\Cartography;
+
+use Behat\Behat\Tester\Exception\PendingException;
+use Behat\Behat\Context\Context;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
+use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
+use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use MyMaps\Tests\Comparison;
+use MyMaps\Tests\HttpClient;
+use Ramsey\Uuid\Uuid;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Response;
+use Webmozart\Assert\Assert;
+
+class MapGalleryContext implements Context
+{
+    use Comparison;
+
+    private array $createdMapIds;
+    private string $mediaContent;
+    private Response $httpResponse;
+
+    public function __construct(
+        private CommandBus $commandBus,
+        private HttpClient $httpClient,
+        private MapGallery $mapGallery,
+    ) {
+    }
+
+    /**
+     * @Given a map :mapName created by :cartographer without any media
+     * @Given a map :mapName created by :cartographer with a/the medium/media :media
+     */
+    public function aMapWithoutAnyMedia($mapName, $cartographer, $media = null)
+    {
+        $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
+
+        $this->commandBus->handle(
+            new CreateMap(
+                $mapName,
+                'Map description',
+                [],
+                false,
+                $cartographer,
+                $this->createdMapIds[$mapName]
+            )
+        );
+
+        if (null !== $media) {
+            foreach ($media as $medium) {
+                $this->commandBus->handle(new AddMediaToGallery(
+                    $cartographer,
+                    $this->createdMapIds[$mapName],
+                    $medium,
+                    200,
+                    200,
+                    \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
+                ));
+            }
+        }
+    }
+
+    /**
+     * @When :cartographer adds a photo to the map :mapName
+     */
+    public function pepitoAddsAPhotoToTheMap($cartographer, $mapName)
+    {
+        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+            route: 'add_media_to_map_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName]
+            ],
+            files: [
+                new UploadedFile(__DIR__.'/Fixtures/photo.jpeg', 'my super photo'),
+            ]
+        );
+    }
+
+    /**
+     * @Then the gallery of :mapName has a new photo
+     */
+    public function theGalleryOfTheMapHasANewPhoto($mapName)
+    {
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
+    }
+
+    /**
+     * @When :cartographer opens :photo from the gallery of :mapName
+     */
+    public function pepitoOpensAFromTheGallery($cartographer, $photo, $mapName)
+    {
+        ob_start();
+        $this->httpResponse = $this->httpClient->login($cartographer)->get(
+            route: 'open_media_from_map_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'filename' => "200x200-$photo",
+            ],
+        );    
+
+        $this->mediaContent = ob_get_contents();
+
+        ob_end_clean();
+    }
+
+    /**
+     * @Then :photo is opened
+     */
+    public function pepitoHasThe($photo)
+    {
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpResponse->headers->get('Content-Transfer-Encoding'), 'binary');
+        Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
+        Assert::eq($this->httpResponse->headers->get('Content-Length'), 79207);
+        Assert::eq($this->mediaContent, \Safe\file_get_contents(__DIR__.'/Fixtures/photo.jpeg'));
+    }
+
+    /**
+     * @When :cartographer opens the gallery of :mapName
+     */
+    public function pepitoOpensGallery($cartographer, $mapName)
+    {
+        $this->httpResponse = $this->httpClient->login($cartographer)->get(
+            route: 'open_map_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+            ],
+        );    
+    }
+
+    /**
+     * @Then the gallery of :mapName has the media :media
+     */
+    public function theMapGalleryHasTheMedia($mapName, $media)
+    {     
+        $media = implode('|', $media);   
+
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            "@array@.repeat({
+                \"url\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-({$media})$#')\",
+                \"width\":200,
+                \"height\":200
+            })"
+            JSON
+        );
+
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+    }
+
+    /**
+     * @Then the gallery of :mapName is empty
+     */
+    public function theGalleryOfIsEmpty($mapName)
+    {
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            []
+            JSON
+        );
+
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+    }
+
+    /**
+     * @Then Pepito cannot open the media
+     */
+    public function pepitoCannotOpenTheMedia()
+    {
+        Assert::isEmpty($this->httpResponse->getContent());
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * @Transform :media
+     */
+    public function castMediaListToArray(string $listOfMedias)
+    {
+        if ('' === $listOfMedias) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $listOfMedias));
+    }
+}

@@ -1,6 +1,7 @@
 {
   "create": "Créer",
   "cancel": "Annuler",
+  "close": "Fermer",
   "name": "Nom",
   "description": "Description",
   "link": "Lien",
@@ -37,6 +38,8 @@
   "cartography.createNewMap": "Créer une nouvelle carte",
   "cartography.mapHaveBeenCreated": "Votre carte a été créée.",
   "cartography.editMap": "Editer cette carte",
+  "cartography.mapProperties": "Propriétés de la carte",
+  "cartography.mapGallery": "Gallerie de la carte",
   "cartography.mapHaveBeenEdited": "Votre carte a été mise à jour.",
   "cartography.geocoderPlaceholder": "Chercher un lieu",
   "cartography.categories": "Catégories",
@@ -58,5 +61,10 @@
   "cartography.sharedMapListEmpty": "Aucune carte n'a été partagé avec vous !",
   "cartography.createFirstMap": "Créer votre première map",
   "cartography.accessibleThroughLink": "Accessible par un lien",
-  "cartography.clickToCopyUrl": "Cliquer pour copier le lien"
+  "cartography.clickToCopyUrl": "Cliquer pour copier le lien",
+  "cartography.addMedia": "Ajouter des photos",
+  "cartography.addMediaToGallery": "Ajouter de nouvelles photos à la gallery",
+  "cartography.backToTheMap": "Retour à la carte",
+  "cartography.mediaGalleryEmpty": "Votre gallery est vide",
+  "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers"
 }

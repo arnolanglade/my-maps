@@ -1,5 +1,5 @@
 import HttpClient from "../../application/HttpClient";
-import {Map, MapState, Marker} from "./domain";
+import {Map, MapState, Marker, Thumbnail, ThumbnailState} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
@@ -49,3 +49,12 @@ export const deleteMarkerFromMap = async (mapId: string, marker: Marker): Promis
     return Map.fromState(response.data);
 }
 
+export const getMapGallery = async (mapId: string): Promise<Thumbnail[]> => {
+    const response = await httpClient.get(`/maps/${mapId}/gallery`);
+
+    return response.data.map((thumbnail: ThumbnailState) => Thumbnail.fromState(thumbnail));
+}
+
+export const sendMediaToMapGalleryConfig = (map?: Map): {url: string} => { 
+    return { url: `/api/maps/${map?.mapId()}/gallery` } 
+}

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
+
+use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
+use MyMaps\Infrastructure\Application\Controller;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+
+final class WebAddMediaToGallery implements Controller
+{
+    public function __construct(
+        private CommandBus $commandBus,
+        private TokenStorageInterface $tokenStorage,
+    ) {
+    }
+
+    #[Route('/maps/{mapId}/gallery', name: 'add_media_to_map_gallery', format: 'json', methods: ['POST'])]
+    public function __invoke(string $mapId, Request $request): Response
+    {
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
+        $files = $request->files->all();
+
+        foreach ($files as $file) {
+            list($width, $height) = \Safe\getimagesize($file->getRealPath());
+            $this->commandBus->handle(new AddMediaToGallery(
+                $cartographer,
+                $mapId,
+                $file->getClientOriginalName(),
+                $width,
+                $height,
+                $file->getContent(),
+            ));
+        }
+
+        return new Response('', Response::HTTP_CREATED);
+    }
+}

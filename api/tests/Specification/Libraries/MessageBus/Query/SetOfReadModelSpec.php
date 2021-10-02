@@ -27,6 +27,12 @@ class SetOfReadModelSpec extends ObjectBehavior
         $this->shouldImplement(ReadModel::class);
     }
 
+    function it builds an empty set of read model()
+    {
+        $setOfReadtModel = $this::empty();
+        $setOfReadtModel->normalize()->shouldReturn([]);
+    }
+
     function it normalizes an iterable result()
     {
         $this->normalize()->shouldReturn([

@@ -2,6 +2,7 @@ import {
     Map,
     Marker,
     SearchResultProperties,
+    Thumbnail,
 } from "./domain";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Category} from "../category/domain";
@@ -1140,5 +1141,55 @@ describe('Marker model', () => {
         expect(marker.toLngLat()).toEqual(
             new LngLat(23.4321, 34.5423)
         );
+    });
+});
+
+describe('thumbnail domain', () => {
+    test('it builds a thumbnail from state', async () => {
+        expect(
+            Thumbnail.fromState({
+                url: 'http://localhost/map/photo.jpeg',
+                width: 100,
+                height: 200,
+            })
+        ).toEqual(
+            new Thumbnail({
+                url: 'http://localhost/map/photo.jpeg',
+                width: 100,
+                height: 200,
+            })
+        );
+    });
+
+    test('it turns a thumbnail into a photo props', async () => {
+        const thumbnail = new Thumbnail({
+            url: 'http://localhost/map/photo.jpeg',
+            width: 100,
+            height: 200,
+        });
+
+        expect(
+            thumbnail.toPhotoProps()
+        ).toEqual({
+            src: 'http://localhost/map/photo.jpeg',
+            key: 'http://localhost/map/photo.jpeg',
+            width: 100,
+            height: 200,
+        });
+    });
+
+    test('it turns a thumbnail into a image gallery item', async () => {
+        const thumbnail = new Thumbnail({
+            url: 'http://localhost/map/photo.jpeg',
+            width: 100,
+            height: 200,
+        });
+
+        expect(
+            thumbnail.toImageGalleryItem()
+        ).toEqual({
+            original: 'http://localhost/map/photo.jpeg',
+            thumbnail: 'http://localhost/map/photo.jpeg',
+        });
     });
 });

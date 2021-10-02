@@ -38,9 +38,9 @@ final class HttpClient
     /**
      * @throws \Exception
      */
-    public function post(string $route, array $routeParameters = [], array $body = []): Response
+    public function post(string $route, array $routeParameters = [], array $body = [], array $files = []): Response
     {
-        return $this->request('POST', $route, $routeParameters, $body);
+        return $this->request('POST', $route, $routeParameters, $body, $files);
     }
 
     /**
@@ -51,7 +51,7 @@ final class HttpClient
         return $this->request('DELETE', $route, $routeParameters, $body);
     }
 
-    public function login(string $username)
+    public function login(string $username): self
     {
         $session = $this->kernelBrowser->getContainer()->get('session');
 
@@ -71,8 +71,13 @@ final class HttpClient
     /**
      * @throws \Exception
      */
-    private function request(string $method, string $route, array $routeParameters = [], array $data = []): Response
-    {
+    private function request(
+        string $method, 
+        string $route,
+        array $routeParameters = [],
+        array $data = [], 
+        array $files = []
+    ): Response {
         $server = ['CONTENT_TYPE' => 'application/json'];
         if (null !== $this->username && null !== $this->password) {
             $server = $server + [
@@ -83,7 +88,7 @@ final class HttpClient
 
         $uri = $this->router->generate($route, $routeParameters);
         $this->kernelBrowser->disableReboot();
-        $this->kernelBrowser->request($method, $uri, [], [], $server, json_encode($data));
+        $this->kernelBrowser->request($method, $uri, [], $files, $server, json_encode($data));
 
         return $this->kernelBrowser->getResponse();
     }
