@@ -19,14 +19,22 @@ final class Media implements ReadModel
     }
 
     /**
-     * @return array{mimeType: string, size: int, content: resource}
+     * @return array{Content-Transfer-Encoding: string, Content-Type: string, Content-Length: int}
      */
     public function normalize(): array
     {
         return [
-            'mimeType' => $this->mimeType,
-            'size' => $this->size,
-            'content' => $this->content,
+            'Content-Transfer-Encoding' => 'binary',
+            'Content-Type' => $this->mimeType,
+            'Content-Length' => $this->size,
         ];
+    }
+
+    /**
+     * @return resource
+     */
+    public function content()
+    {
+        return $this->content;
     }
 }

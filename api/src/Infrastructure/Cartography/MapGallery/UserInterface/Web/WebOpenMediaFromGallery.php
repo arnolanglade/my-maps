@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
+use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
@@ -27,30 +28,27 @@ final class WebOpenMediaFromGallery implements Controller
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         try {
+            /** @var Media $media */
             $media = $this->queryBus->handle(new OpenMediaFromGallery(
                 $cartographer,
                 $mapId,
                 $filename,
-            ))->normalize();
+            ));
         } catch (HandlerFailedException) {
             return new Response(null, 204);
         }
 
         return new StreamedResponse(
-                function () use ($media) {
-                    $out = \Safe\fopen('php://output', 'wb');
+            function () use ($media) {
+                $out = \Safe\fopen('php://output', 'wb');
 
-                    \Safe\stream_copy_to_stream($media['content'], $out);
+                \Safe\stream_copy_to_stream($media->content(), $out);
 
-                    \Safe\fclose($out);
-                    \Safe\fclose($media['content']);
-                },
+                \Safe\fclose($out);
+                \Safe\fclose($media->content());
+            },
             Response::HTTP_OK,
-            [
-                'Content-Transfer-Encoding' => 'binary',
-                'Content-Type' => $media['mimeType'],
-                'Content-Length' => $media['size'],
-            ],
+            $media->normalize(),
         );
     }
 }
