@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Libraries\State;
 
 final class Marker
@@ -11,6 +12,7 @@ final class Marker
     public function __construct(
         private MarkerId $markerId,
         private MapboxId $mapboxId,
+        private Username $addedBy,
         private Location $location,
         private MarkerName $name,
         private Address $address,
@@ -25,11 +27,12 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address', 'description', 'link', 'categories']))
+        return (new State($state, ['markerId', 'mapboxId', 'addedBy', 'latitude', 'longitude', 'name', 'address', 'description', 'link', 'categories']))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
                     new MapboxId($state['mapboxId']),
+                    new Username($state['addedBy']),
                     new Location($state['latitude'], $state['longitude']),
                     new MarkerName($state['name']),
                     new Address($state['address']),
@@ -83,6 +86,6 @@ final class Marker
 
     public function hasSameState(Marker $marker): bool
     {
-        return md5(serialize($this)) === md5(serialize($marker));
+        return $this == $marker;
     }
 }

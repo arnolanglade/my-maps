@@ -2,6 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
@@ -20,6 +21,7 @@ class MarkerSpec extends ObjectBehavior
         $this->beConstructedWith(
             new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
             new MapboxId('poi.21344567'),
+            new Username("arn0"),
             new Location(23.252353245, 43.5432563457),
             new MarkerName('marker name'),
             new Address('marker address'),
@@ -39,6 +41,7 @@ class MarkerSpec extends ObjectBehavior
         $this::fromState([
             'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
             'mapboxId' => 'poi.21344567',
+            'addedBy' => 'arn0',
             'latitude' => 23.252353245,
             'longitude' => 43.5432563457,
             'name' => 'marker name',
@@ -50,6 +53,7 @@ class MarkerSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
+                new Username('arn0'),
                 new Location(23.252353245, 43.5432563457),
                 new MarkerName('marker name'),
                 new Address('marker address'),
@@ -83,6 +87,7 @@ class MarkerSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
+                new Username('arn0'),
                 new Location(25.536562543, 21.64365356),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -115,6 +120,7 @@ class MarkerSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
+                new Username('arn0'),
                 new Location(23.252353245, 43.5432563457),
                 new MarkerName('marker name'),
                 new Address('marker address'),
@@ -126,8 +132,9 @@ class MarkerSpec extends ObjectBehavior
 
         $this->hasSameState(
             new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
+                new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
+                new MapboxId('poi.42345'),
+                new Username('laure'),
                 new Location(12.2679890987, 87.213124322),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
