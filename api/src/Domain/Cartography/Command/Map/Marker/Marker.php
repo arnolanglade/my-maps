@@ -76,6 +76,7 @@ final class Marker
             'description' => (string) $this->description,
             'link' => (string) $this->link,
             'categories' => '{'.implode(',', $this->categories->toArray()).'}',
+            'addedBy' => (string) $this->addedBy,
         ];
     }
 

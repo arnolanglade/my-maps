@@ -69,8 +69,8 @@ class PostgreSqlMaps implements Maps
         $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
         foreach ($state['markers'] as $marker) {
             $sql = <<<SQL
-                INSERT INTO marker ("markerId", "mapId", "mapboxId", latitude, longitude, name, address, description, link, categories) 
-                VALUES (:markerId, :mapId, :mapboxId, :latitude, :longitude, :name, :address, :description, :link, :categories)
+                INSERT INTO marker ("markerId", "mapId", "mapboxId", latitude, longitude, name, address, description, link, categories, "addedBy") 
+                VALUES (:markerId, :mapId, :mapboxId, :latitude, :longitude, :name, :address, :description, :link, :categories, :addedBy)
                 ON CONFLICT ("markerId", "mapId")
                 DO UPDATE SET 
                     latitude = :latitude,

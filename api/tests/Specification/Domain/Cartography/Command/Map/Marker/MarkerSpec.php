@@ -111,6 +111,7 @@ class MarkerSpec extends ObjectBehavior
             'description' => 'marker description',
             'link' => 'http://url.com',
             'categories' => "{cat1,cat2}",
+            'addedBy' => "arn0",
         ]);
     }
 

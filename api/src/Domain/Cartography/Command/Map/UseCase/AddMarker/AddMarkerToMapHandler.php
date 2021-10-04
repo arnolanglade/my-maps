@@ -34,6 +34,7 @@ final class AddMarkerToMapHandler
         $map->addMarker(
             $command->markerId(),
             $command->mapboxId(),
+            $command->cartographer(),
             $command->latitude(),
             $command->longitude(),
             $command->name(),

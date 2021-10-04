@@ -315,6 +315,7 @@ class MapSpec extends ObjectBehavior
                     'description' => 'marker description',
                     'link' => 'http://url.com',
                     'categories' => "{bar}",
+                    'addedBy' => "Pepito",
                 ],
             ],
         ]);
