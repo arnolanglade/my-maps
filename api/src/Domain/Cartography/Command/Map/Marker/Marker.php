@@ -18,7 +18,8 @@ final class Marker
         private Address $address,
         private MarkerDescription $description,
         private Link $link,
-        private MarkerCategories $categories
+        private MarkerCategories $categories,
+        private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink
     ) {
     }
 
@@ -27,7 +28,22 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'addedBy', 'latitude', 'longitude', 'name', 'address', 'description', 'link', 'categories']))
+        return (new State(
+            $state, 
+            [
+                'markerId', 
+                'mapboxId', 
+                'addedBy', 
+                'latitude',
+                'longitude',
+                'name',
+                'address',
+                'description',
+                'link',
+                'categories',
+                'hideOnMapAccessibleThroughLink',
+            ]
+        ))
             ->toObject(function (array $state) {
                 return new self(
                     new MarkerId($state['markerId']),
@@ -38,7 +54,8 @@ final class Marker
                     new Address($state['address']),
                     new MarkerDescription($state['description']),
                     new Link($state['link']),
-                    MarkerCategories::fromCodes(...$state['categories'])
+                    MarkerCategories::fromCodes(...$state['categories']),
+                    new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink'])
                 );
             });
     }

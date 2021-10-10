@@ -239,6 +239,7 @@ class MapEditionContext implements Context
                 'categories' => $categories,
                 'mapboxId' => 'poi.543252345',
                 'markerId' => '',
+                'hideOnMapAccessibleThroughLink' => true,
             ]
         );
     }
@@ -261,6 +262,7 @@ class MapEditionContext implements Context
                 'categories' => $categories,
                 'mapboxId' => 'poi.543252345',
                 'markerId' => '',
+                'hideOnMapAccessibleThroughLink' => true,
             ]
         );
     }
@@ -300,6 +302,7 @@ class MapEditionContext implements Context
                      "addedToMap":true,
                      "icon":"marker",
                      "color":"#2196f3"
+                     "hideOnMapAccessibleThroughLink" => true,
                   }
                ]
             }
