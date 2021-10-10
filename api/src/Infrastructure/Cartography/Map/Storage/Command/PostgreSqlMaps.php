@@ -82,7 +82,9 @@ class PostgreSqlMaps implements Maps
                     categories = :categories,
                     "hideOnMapAccessibleThroughLink" = :hideOnMapAccessibleThroughLink
             SQL;
-            $this->executeQuery($sql, $marker + ['mapId' => (string) $map->id()]);
+            $this->executeQuery($sql, $marker + ['mapId' => (string) $map->id()], [
+                'hideOnMapAccessibleThroughLink' => \PDO::PARAM_BOOL,
+            ]);
         }
 
         foreach ($map->recordedMessages() as $event) {

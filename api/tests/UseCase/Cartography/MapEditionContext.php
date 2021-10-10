@@ -625,6 +625,7 @@ class MapEditionContext implements Context
                 'link' => 'http://url.com',
                 'categories' => ['beer'],
                 'markerId' => $this->addedMarkerIds[$markerName],
+                'hideOnMapAccessibleThroughLink' => false,
             ]
         );
     }
@@ -635,6 +636,7 @@ class MapEditionContext implements Context
     public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
     {
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
+        var_dump($this->httpResponse->getContent());
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
@@ -662,7 +664,7 @@ class MapEditionContext implements Context
                         }
                      ],
                      "addedToMap":true,
-                     "hideOnMapAccessibleThroughLink": true,
+                     "hideOnMapAccessibleThroughLink": false,
                      "icon":"marker",
                      "color":"#2196f3"
                   }
@@ -688,6 +690,7 @@ class MapEditionContext implements Context
                 23.42424325,
                 34.235235235,
                 ['beer'],
+                true,
                 $username
             )
         );
@@ -709,6 +712,7 @@ class MapEditionContext implements Context
                 23.42424325,
                 34.235235235,
                 ['beer'],
+                true,
                 $username
             )
         );
@@ -730,6 +734,7 @@ class MapEditionContext implements Context
                 23.42424325,
                 34.235235235,
                 ['beer'],
+                true,
                 $username
             )
         );
@@ -751,6 +756,7 @@ class MapEditionContext implements Context
                 230.42424325,
                 340.235235235,
                 ['beer'],
+                true,
                 $username
             )
         );
@@ -773,6 +779,7 @@ class MapEditionContext implements Context
                 'link' => 'http://url.com',
                 'categories' => $categories,
                 'markerId' => $this->addedMarkerIds[$markerName],
+                'hideOnMapAccessibleThroughLink' => true,
             ]
         );
     }

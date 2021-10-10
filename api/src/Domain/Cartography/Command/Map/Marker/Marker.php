@@ -29,11 +29,11 @@ final class Marker
     public static function fromState(array $state): self
     {
         return (new State(
-            $state, 
+            $state,
             [
-                'markerId', 
-                'mapboxId', 
-                'addedBy', 
+                'markerId',
+                'mapboxId',
+                'addedBy',
                 'latitude',
                 'longitude',
                 'name',
@@ -66,7 +66,8 @@ final class Marker
         MarkerDescription $description,
         Link $link,
         Location $location,
-        MarkerCategories $categories
+        MarkerCategories $categories,
+        HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
     ): void {
         $this->name = $name;
         $this->address = $address;
@@ -74,6 +75,7 @@ final class Marker
         $this->link = $link;
         $this->location = $location;
         $this->categories = $categories;
+        $this->hideOnMapAccessibleThroughLink = $hideOnMapAccessibleThroughLink;
     }
 
     /**

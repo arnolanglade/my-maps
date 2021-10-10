@@ -30,15 +30,15 @@ final class Map implements ReadModel
     public static function fromState($state): self
     {
         return (new State(
-            $state, 
+            $state,
             [
-                'mapId', 
-                'name', 
-                'description', 
-                'markers', 
-                'cartographersAllowedToEditMap', 
+                'mapId',
+                'name',
+                'description',
+                'markers',
+                'cartographersAllowedToEditMap',
                 'owner',
-                'accessibleThroughLink'
+                'accessibleThroughLink',
             ]
         ))
             ->toObject(function (array $state) {

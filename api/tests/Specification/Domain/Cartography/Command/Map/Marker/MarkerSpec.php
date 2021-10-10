@@ -84,7 +84,8 @@ class MarkerSpec extends ObjectBehavior
             new MarkerDescription('new marker description'),
             new Link('http://url.fr'),
             new Location(25.536562543, 21.64365356),
-            MarkerCategories::fromCodes('beer')
+            MarkerCategories::fromCodes('beer'),
+            new HideOnMapAccessibleThroughLink(false),
         )->shouldBeLike(null);
 
         $this->hasSameState(
@@ -98,7 +99,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('new marker description'),
                 new Link('http://url.fr'),
                 MarkerCategories::fromCodes('beer'),
-                new HideOnMapAccessibleThroughLink(true)
+                new HideOnMapAccessibleThroughLink(false)
             )
         )->shouldReturn(true);
     }

@@ -40,7 +40,8 @@ final class EditMarkerOnMapHandler
             $command->link(),
             $command->latitude(),
             $command->longitude(),
-            $command->categories()
+            $command->categories(),
+            $command->hideOnMapAccessibleThroughLink(),
         );
 
         $this->maps->add($map);

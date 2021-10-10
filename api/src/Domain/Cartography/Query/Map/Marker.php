@@ -35,17 +35,17 @@ final class Marker implements ReadModel
     public static function fromState(array $state): self
     {
         return (new State(
-            $state, 
+            $state,
             [
-                'markerId', 
-                'mapboxId', 
-                'latitude', 
-                'longitude', 
-                'name', 
-                'address', 
-                'description', 
+                'markerId',
+                'mapboxId',
+                'latitude',
+                'longitude',
+                'name',
+                'address',
+                'description',
                 'link',
-                'categoryOrder', 
+                'categoryOrder',
                 'categories',
                 'hideOnMapAccessibleThroughLink',
             ]

@@ -181,7 +181,8 @@ class MapSpec extends ObjectBehavior
             'http://url.fr',
             25.536562543,
             21.64365356,
-            ['beer']
+            ['beer'],
+            false,
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -202,7 +203,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('new marker description'),
                     new Link('http://url.fr'),
                     MarkerCategories::fromCodes('beer'),
-                    new HideOnMapAccessibleThroughLink(true),
+                    new HideOnMapAccessibleThroughLink(false),
                 ),
             )
         )->shouldReturn(true);
@@ -220,7 +221,8 @@ class MapSpec extends ObjectBehavior
             'http://url.fr',
             25.536562543,
             21.64365356,
-            ['beer']
+            ['beer'],
+            false,
         ]);
     }
 
