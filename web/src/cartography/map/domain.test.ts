@@ -7,7 +7,7 @@ import {
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Category} from "../category/domain";
 
-describe('map domain', () => {
+describe('SearchResultProperties model', () => {
     test('it extracts categories from search result', async () => {
         expect(new SearchResultProperties({
             category: 'cat1, cat2, cat3, historic site'
@@ -136,6 +136,7 @@ describe('Map model', () => {
                         link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
+                        hideOnMapAccessibleThroughLink: false
                     },
                 ]
             })).toEqual(
@@ -159,6 +160,7 @@ describe('Map model', () => {
                         link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
+                        hideOnMapAccessibleThroughLink: false
                     }),
                 ]
             }));
@@ -185,6 +187,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
             ]
         });
@@ -223,6 +226,7 @@ describe('Map model', () => {
                 link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
+                hideOnMapAccessibleThroughLink: false
             }),
         ]);
     });
@@ -264,10 +268,10 @@ describe('Map model', () => {
         }));
     });
 
-    test('it edit the "accessibleThroughLink" field', async () => {
+    test('it edits the "accessibleThroughLink" field', async () => {
         const map = new Map({
             mapId: 'mapId',
-            owner: {username: 'arn0'},
+            owner: 'arn0',
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -277,7 +281,7 @@ describe('Map model', () => {
 
         expect(map.editAccessibleThroughLink(true)).toEqual(new Map({
             mapId: 'mapId',
-            owner: {username: 'arn0'},
+            owner: 'arn0',
             name: 'map name',
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
@@ -380,6 +384,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
                 new Marker({
                     markerId: 'otherMarkerId',
@@ -393,6 +398,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
             ]
         });
@@ -420,6 +426,7 @@ describe('Map model', () => {
                         link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
+                        hideOnMapAccessibleThroughLink: false
                     }),
                     new Marker({
                         markerId: 'otherMarkerId',
@@ -433,6 +440,7 @@ describe('Map model', () => {
                         link: 'marker link',
                         color: '#FFF',
                         addedToMap: true,
+                        hideOnMapAccessibleThroughLink: false
                     }),
                 ]
             })
@@ -460,6 +468,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
                 new Marker({
                     markerId: 'otherMarkerId',
@@ -473,6 +482,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
             ]
         });
@@ -492,6 +502,7 @@ describe('Map model', () => {
                 link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
@@ -517,6 +528,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
                 new Marker({
                     markerId: 'otherMarkerId',
@@ -530,6 +542,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
             ]
         });
@@ -549,6 +562,7 @@ describe('Map model', () => {
                 link: 'marker link',
                 color: '#FFF',
                 addedToMap: true,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
@@ -589,6 +603,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
                 new Marker({
                     markerId: 'id',
@@ -602,6 +617,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
                 new Marker({
                     markerId: 'id',
@@ -614,7 +630,8 @@ describe('Map model', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true
+                    addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 })
             ]
         });
@@ -652,6 +669,7 @@ describe('Map model', () => {
                     link: 'marker link',
                     color: '#FFF',
                     addedToMap: true,
+                    hideOnMapAccessibleThroughLink: false
                 }),
             ]
         });
@@ -726,7 +744,8 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar'},
                 {code: 'cat1', icon: ''},
             ],
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         }));
     });
 
@@ -747,6 +766,7 @@ describe('Marker model', () => {
                 color: '#f34b21',
                 categories: [],
                 addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
@@ -767,7 +787,8 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -784,7 +805,7 @@ describe('Marker model', () => {
         ]);
     });
 
-    test('it edit marker categories and it update icon depending on new categories', async () => {
+    test('it edits marker categories and it update icon depending on new categories', async () => {
         const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
@@ -800,21 +821,20 @@ describe('Marker model', () => {
                 {code: 'restaurant', icon: 'restaurant-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editCategories([
-                {
+                new Category({
                     code: 'restaurant',
-                    label: 'Restaurant',
                     icon: 'restaurant-icon',
-                },
-                {
+                }),
+                new Category({
                     code: 'park',
-                    label: 'Park',
                     icon: 'park-icon',
-                },
+                }),
             ])
         ).toEqual(
             new Marker({
@@ -832,12 +852,13 @@ describe('Marker model', () => {
                     {code: 'restaurant', icon: 'restaurant-icon'},
                     {code: 'park', icon: 'park-icon'},
                 ],
-                addedToMap: false
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edit marker name', async () => {
+    test('it edits marker name', async () => {
         const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
@@ -849,7 +870,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -866,12 +888,13 @@ describe('Marker model', () => {
                 description: 'marker description',
                 link: 'marker link',
                 color: '#f34b21',
-                addedToMap: false
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edit marker description', async () => {
+    test('it edits marker description', async () => {
         const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
@@ -883,7 +906,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -900,12 +924,13 @@ describe('Marker model', () => {
                 description: 'new marker description',
                 link: 'marker link',
                 color: '#f34b21',
-                addedToMap: false
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edit marker link', async () => {
+    test('it edits marker link', async () => {
         const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
@@ -917,7 +942,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -934,12 +960,50 @@ describe('Marker model', () => {
                 description: 'marker description',
                 link: 'new marker link',
                 color: '#f34b21',
-                addedToMap: false
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edit marker address', async () => {
+
+    test('it edits the property hideOnMapAccessibleThroughLink', async () => {
+        const marker = new Marker({
+            markerId: 'markerId',
+            mapboxId: 'id',
+            latitude: 34.5423,
+            longitude: 23.4321,
+            icon: 'bar',
+            name: 'marker name',
+            address: 'place_name',
+            description: 'marker description',
+            link: 'marker link',
+            color: '#f34b21',
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
+        });
+
+        expect(
+            marker.editHideOnMapAccessibleThroughLink(true)
+        ).toEqual(
+            new Marker({
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 34.5423,
+                longitude: 23.4321,
+                icon: 'bar',
+                name: 'marker name',
+                address: 'place_name',
+                description: 'marker description',
+                link: 'marker link',
+                color: '#f34b21',
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: true
+            })
+        );
+    });
+
+    test('it edits marker address', async () => {
         const marker = new Marker({
             markerId: 'markerId',
             mapboxId: 'id',
@@ -951,7 +1015,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -968,7 +1033,8 @@ describe('Marker model', () => {
                 description: 'marker description',
                 link: 'marker link',
                 color: '#f34b21',
-                addedToMap: false
+                addedToMap: false,
+                hideOnMapAccessibleThroughLink: false
             })
         );
     });
@@ -985,7 +1051,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.move(44.5423, 53.4321)).toEqual(new Marker({
@@ -999,7 +1066,8 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         }));
     });
 
@@ -1015,46 +1083,12 @@ describe('Marker model', () => {
             description: 'marker description',
             link: 'marker link',
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.isIdentifiedBy('markerId')).toEqual(true);
         expect(marker.isIdentifiedBy('id')).toEqual(false);
-    });
-
-    test('it has properties', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'marker address',
-            description: 'marker description',
-            link: 'marker link',
-            categories: [
-                {code: 'restaurant', icon: 'restaurant-icon'},
-                {code: 'bar', icon: 'bar-icon'},
-            ],
-            color: '#f34b21',
-            addedToMap: false
-        });
-
-        expect(marker.markerId()).toEqual('markerId');
-        expect(marker.latitude()).toEqual(34.5423);
-        expect(marker.longitude()).toEqual(23.4321);
-        expect(marker.color()).toEqual('#f34b21');
-        expect(marker.address()).toEqual('marker address');
-        expect(marker.name()).toEqual('marker name');
-        expect(marker.description()).toEqual('marker description');
-        expect(marker.link()).toEqual('marker link');
-        expect(marker.isAddedToTheMap()).toEqual(false);
-        expect(marker.icon()).toEqual('bar');
-        expect(marker.categories()).toEqual([
-            {code: 'restaurant', icon: 'restaurant-icon'},
-            {code: 'bar', icon: 'bar-icon'},
-        ]);
     });
 
     test('it turns a marker into data to submit', async () => {
@@ -1073,7 +1107,8 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.toDataToSubmit()).toEqual({
@@ -1088,7 +1123,8 @@ describe('Marker model', () => {
             link: 'marker link',
             categories: ['restaurant', 'bar'],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
     });
 
@@ -1108,7 +1144,8 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.toLngLatBounds()).toEqual(
@@ -1135,7 +1172,8 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.toLngLat()).toEqual(
