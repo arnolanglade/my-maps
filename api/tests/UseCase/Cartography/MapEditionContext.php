@@ -238,9 +238,9 @@ class MapEditionContext implements Context
                 'description' => 'description',
                 'link' => 'http://url.com',
                 'categories' => $categories,
+                'hideOnMapAccessibleThroughLink' => true,
                 'mapboxId' => 'poi.543252345',
                 'markerId' => '',
-                'hideOnMapAccessibleThroughLink' => true,
             ]
         );
     }
@@ -261,9 +261,9 @@ class MapEditionContext implements Context
                 'description' => 'description',
                 'link' => 'http://url.com',
                 'categories' => $categories,
+                'hideOnMapAccessibleThroughLink' => true,
                 'mapboxId' => 'poi.543252345',
                 'markerId' => '',
-                'hideOnMapAccessibleThroughLink' => true,
             ]
         );
     }
@@ -301,9 +301,9 @@ class MapEditionContext implements Context
                         }
                      ],
                      "addedToMap":true,
+                     "hideOnMapAccessibleThroughLink": true,
                      "icon":"marker",
                      "color":"#2196f3"
-                     "hideOnMapAccessibleThroughLink" => true,
                   }
                ]
             }
@@ -662,6 +662,7 @@ class MapEditionContext implements Context
                         }
                      ],
                      "addedToMap":true,
+                     "hideOnMapAccessibleThroughLink": true,
                      "icon":"marker",
                      "color":"#2196f3"
                   }
