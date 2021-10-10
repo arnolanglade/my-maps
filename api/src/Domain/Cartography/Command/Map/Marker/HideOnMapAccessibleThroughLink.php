@@ -10,4 +10,9 @@ final class HideOnMapAccessibleThroughLink
         private bool $value,
     ) {
     }
+
+    public function toState(): bool
+    {
+        return $this->value;
+    }
 }

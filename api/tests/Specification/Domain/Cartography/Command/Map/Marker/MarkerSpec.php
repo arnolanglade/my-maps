@@ -117,6 +117,7 @@ class MarkerSpec extends ObjectBehavior
             'link' => 'http://url.com',
             'categories' => "{cat1,cat2}",
             'addedBy' => "arn0",
+            'hideOnMapAccessibleThroughLink' => true,
         ]);
     }
 

@@ -94,6 +94,7 @@ final class Marker
             'link' => (string) $this->link,
             'categories' => '{'.implode(',', $this->categories->toArray()).'}',
             'addedBy' => (string) $this->addedBy,
+            'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink->toState(),
         ];
     }
 

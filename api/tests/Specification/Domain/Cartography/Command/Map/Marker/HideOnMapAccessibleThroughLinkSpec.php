@@ -16,4 +16,9 @@ class HideOnMapAccessibleThroughLinkSpec extends ObjectBehavior
     {
         $this->shouldHaveType(HideOnMapAccessibleThroughLink::class);
     }
+
+    function its state representation is a boolean()
+    {
+        $this->toState()->shouldReturn(true);
+    }
 }
