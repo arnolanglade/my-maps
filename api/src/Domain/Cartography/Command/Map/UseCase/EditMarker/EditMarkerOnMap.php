@@ -86,7 +86,7 @@ final class EditMarkerOnMap implements Command
     {
         return $this->categories;
     }
-    
+
     public function hideOnMapAccessibleThroughLink(): bool
     {
         return $this->hideOnMapAccessibleThroughLink;

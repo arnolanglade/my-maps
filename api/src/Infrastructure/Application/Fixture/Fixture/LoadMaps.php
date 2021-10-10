@@ -39,7 +39,8 @@ final class LoadMaps implements Fixture
             'link',
             ['bar', 'pub', 'alcohol', 'liquor', 'beer'],
             'poi.841813657917',
-            'arn0'
+            'arn0',
+            false,
         ));
 
         $this->commandBus->handle(new AddMarkerToMap(
@@ -53,7 +54,8 @@ final class LoadMaps implements Fixture
             'link',
             ['french restaurant', 'french food', 'restaurant'],
             'poi.1125281439415',
-            'arn0'
+            'arn0',
+            false,
         ));
 
         $bordeauxMapId = Uuid::uuid4()->toString();
@@ -77,7 +79,8 @@ final class LoadMaps implements Fixture
             'link',
             ['bar', 'alcohol'],
             'poi.764504247319',
-            'arn0'
+            'arn0',
+            false,
         ));
     }
 }
