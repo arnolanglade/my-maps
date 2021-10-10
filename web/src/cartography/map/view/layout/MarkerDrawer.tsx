@@ -270,8 +270,9 @@ const MarkerEditionForm: React.FC<{
                 <FormControlLabel
                     control={
                         <Checkbox
-                            checked={false}
+                            checked={marker.hideOnMapAccessibleThroughLink()}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                onMarkerUpdate(marker.editHideOnMapAccessibleThroughLink(event.target.checked));
                             }}
                             color="primary"
                         />
