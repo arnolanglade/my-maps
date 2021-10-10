@@ -47,7 +47,7 @@ final class Map implements \Stringable
      */
     public static function create(
         string $mapId,
-        string $cartographer,
+        string $addedBy,
         string $name,
         string $description,
         array $cartographerAllowedToEditMap,
@@ -55,7 +55,7 @@ final class Map implements \Stringable
     ): self {
         return new self(
             new MapId($mapId),
-            new Username($cartographer),
+            new Username($addedBy),
             new MapName($name),
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
@@ -64,7 +64,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @param array{mapId: string, cartographer: string, name: string, markers: string} $state
+     * @param array{mapId: string, addedBy: string, name: string, markers: string} $state
      */
     public static function fromState(array $state): self
     {
@@ -95,19 +95,6 @@ final class Map implements \Stringable
         return $this->mapId;
     }
 
-    public function isEditabledBy(Username $cartographer): bool
-    {
-        if ($this->owner->equals($cartographer)) {
-            return true;
-        }
-
-        if ($this->cartographersAllowedToEditMap->contains($cartographer)) {
-            return true;
-        }
-
-        return false;
-    }
-
     /**
      * @param string[] $cartographerAllowedToEditMap
      */
@@ -135,6 +122,7 @@ final class Map implements \Stringable
      */
     public function addMarker(
         string $markerId,
+        string $addedBy,
         string $mapboxId,
         float $latitude,
         float $longitude,
@@ -146,6 +134,7 @@ final class Map implements \Stringable
     ): void {
         $markerId = new MarkerId($markerId);
         $mapboxId = new MapboxId($mapboxId);
+        $addedBy = new Username($addedBy);
         $location = new Location($latitude, $longitude);
         $name = new MarkerName($name);
         $address = new Address($address);
@@ -156,6 +145,7 @@ final class Map implements \Stringable
         $this->markers[] = new Marker(
             $markerId,
             $mapboxId,
+            $addedBy,
             $location,
             $name,
             $address,
@@ -243,6 +233,19 @@ final class Map implements \Stringable
         );
 
         return 1 === \count($foundMarker);
+    }
+
+    public function isEditabledBy(Username $addedBy): bool
+    {
+        if ($this->owner->equals($addedBy)) {
+            return true;
+        }
+
+        if ($this->cartographersAllowedToEditMap->contains($addedBy)) {
+            return true;
+        }
+
+        return false;
     }
 
     /**

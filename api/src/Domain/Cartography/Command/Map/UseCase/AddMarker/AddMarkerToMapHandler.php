@@ -33,6 +33,7 @@ final class AddMarkerToMapHandler
         $map = $this->maps->get(new MapId($command->mapId()));
         $map->addMarker(
             $command->markerId(),
+            $command->cartographer(),
             $command->mapboxId(),
             $command->latitude(),
             $command->longitude(),

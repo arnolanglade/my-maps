@@ -17,11 +17,9 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\MarkerEditedOnMap;
-use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
-use MyMaps\Domain\Cartography\Command\Map\Marker\Place;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
 use PhpSpec\ObjectBehavior;
@@ -40,6 +38,7 @@ class MapSpec extends ObjectBehavior
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
+                new Username('Pepito'),
                 new Location(12.2679890987, 87.213124322),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -88,7 +87,7 @@ class MapSpec extends ObjectBehavior
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"]}]',
+            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"]}]',
         ]);
 
         $map->hasSameState(
@@ -102,6 +101,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('arn0'),
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -110,7 +110,7 @@ class MapSpec extends ObjectBehavior
                     MarkerCategories::fromCodes('bar')
                 )
             )
-        );
+        )->shouldReturn(true);;
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 
@@ -118,6 +118,7 @@ class MapSpec extends ObjectBehavior
     {
         $this->addMarker(
             '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
+            'arn0',
             'poi.21344567',
             23.252353245,
             43.5432563457,
@@ -139,6 +140,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -149,6 +151,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
                     new MapboxId('poi.21344567'),
+                    new Username('arn0'),
                     new Location(23.252353245, 43.5432563457),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -186,6 +189,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
                     new Location(25.536562543, 21.64365356),
                     new MarkerName('Bubar pub'),
                     new Address('15 Rue Louis Blanc, 44200 Nantes'),
@@ -233,7 +237,12 @@ class MapSpec extends ObjectBehavior
 
     function it edits the map()
     {
-        $this->edit('Bons plans sur Bordeaux', 'Ma vie sur Bordeaux', ['Laure', 'Arnaud'], false)->shouldReturn(null);
+        $this->edit(
+            'Bons plans sur Bordeaux', 
+            'Ma vie sur Bordeaux', 
+            ['Laure', 'Arnaud'], 
+            false
+        )->shouldReturn(null);
 
         $this->hasSameState(
             new Map(
@@ -246,6 +255,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -305,6 +315,7 @@ class MapSpec extends ObjectBehavior
                     'description' => 'marker description',
                     'link' => 'http://url.com',
                     'categories' => "{bar}",
+                    'addedBy' => "Pepito",
                 ],
             ],
         ]);
@@ -323,6 +334,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
                     new Location(12.2679890987, 87.213124322),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
@@ -344,6 +356,7 @@ class MapSpec extends ObjectBehavior
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
                     new Location(23.252353245, 43.5432563457),
                     new MarkerName('Bubar'),
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),

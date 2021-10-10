@@ -13,7 +13,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
 #[MarkerValidationRule\MarkerShouldNotBeAddedToMap(groups: ['Business'])]
 #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MarkerLocationShouldBeValid", 'validate'])]
-
 final class AddMarkerToMap implements Command
 {
     /**
