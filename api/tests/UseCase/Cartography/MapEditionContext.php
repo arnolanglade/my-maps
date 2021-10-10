@@ -180,7 +180,8 @@ class MapEditionContext implements Context
                     'http://url.com',
                     ['bar'],
                     'poi.123456876',
-                    $username
+                    $username,
+                    true
                 )
             );
         }
@@ -327,7 +328,8 @@ class MapEditionContext implements Context
                 'http://url.com',
                 ['bar'],
                 'poi.543252345',
-                $username
+                $username,
+                true
             )
         );
     }
@@ -349,7 +351,8 @@ class MapEditionContext implements Context
                 'http://url.com',
                 ['bar'],
                 'poi.543252345',
-                'Pepito'
+                'Pepito',
+                true
             )
         );
     }
@@ -371,7 +374,8 @@ class MapEditionContext implements Context
                 'http://url.com',
                 ['bar'],
                 'poi.543252345',
-                'Pepito'
+                'Pepito',
+                true
             )
         );
     }
@@ -393,7 +397,8 @@ class MapEditionContext implements Context
                 'http://url.com',
                 ['bar'],
                 'poi.543252345',
-                'Pepito'
+                'Pepito',
+                true
             )
         );
     }
@@ -415,7 +420,8 @@ class MapEditionContext implements Context
                 'http://url.com',
                 ['bar'],
                 'poi.123456876',
-                'Pepito'
+                'Pepito',
+                true
             )
         );
     }
