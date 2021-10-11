@@ -175,7 +175,7 @@ class MapEditionContext implements Context
                     34.42523532,
                     54.45234523,
                     $placeName,
-                    '5 Rue Louis Blanc, 44200 Nantes',
+                    'address',
                     'description',
                     'http://url.com',
                     ['bar'],
@@ -185,6 +185,67 @@ class MapEditionContext implements Context
                 )
             );
         }
+    }
+
+    /**
+     * @Given :username has added a marker :markerName on :mapName
+     */
+    public function pepitoHasAddedAMarker($username, $markerName, $mapName)
+    {
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                $this->createdMapIds[$mapName],
+                'e25d1d24-9d13-4bf3-94ef-46eff1cee738',
+                34.42523532,
+                54.45234523,
+                $markerName,
+                'address',
+                'description',
+                'http://url.com',
+                ['bar'],
+                'poi.123456876',
+                $username,
+                false
+            )
+        );    
+    }
+
+    /**
+     * @Given :username has added a hidden marker :markerName on :mapName
+     */
+    public function pepitoHasAddedAMarkerHiddenOnTheMapAccessibleThroughALink($username, $markerName, $mapName)
+    {
+        $this->commandBus->handle(
+            new AddMarkerToMap(
+                $this->createdMapIds[$mapName],
+                'afee57d8-9602-429b-8e78-0241a744f5ac',
+                34.42523532,
+                54.45234523,
+                $markerName,
+                '5 Rue Louis Blanc, 44200 Nantes',
+                'description',
+                'http://url.com',
+                ['bar'],
+                'poi.123456876',
+                $username,
+                true
+            )
+        );      }
+
+    /**
+     * @Then Pepito gets the map :mapName without :markerName
+     */
+    public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerName)
+    {
+        $map = \json_decode($this->httpResponse->getContent(), true);
+        
+        Assert::eq($map['name'], $mapName);
+
+        $this->assertResponseContainsElement(
+            'name',
+            $map['markers'],
+            [$markerName]
+        );
     }
 
     /**
@@ -466,6 +527,7 @@ class MapEditionContext implements Context
 
     /**
      * @Then Pepito gets the map :mapName
+     * @Then Pepito gets the map :mapName with all markers
      * @Then the unregistered cartographer gets the map :mapName
      */
     public function pepitoGetsTheMap($mapName)
