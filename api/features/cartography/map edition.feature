@@ -37,7 +37,7 @@ Feature: Map edition
     When Pepito opens the map "Bons plans Nantes"
     Then Pepito gets the map "Bons plans Nantes" with all markers
   
-  Scenario: A cartographer can opens his maps
+  Scenario: Hidden markers are not displayed on map accessible through a link
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes" accessible through a link
     And Pepito has added a marker "Bubar" on "Bons plans Nantes"
