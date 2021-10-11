@@ -46,7 +46,7 @@ class MapSpec extends ObjectBehavior
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar'),
-                new HideOnMapAccessibleThroughLink(true),
+                HideOnMapAccessibleThroughLink::yes(),
             )
         );
     }
@@ -110,7 +110,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
-                    new HideOnMapAccessibleThroughLink(false),
+                    HideOnMapAccessibleThroughLink::no(),
                 )
             )
         )->shouldReturn(true);;
@@ -151,7 +151,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
-                    new HideOnMapAccessibleThroughLink(true),
+                    HideOnMapAccessibleThroughLink::yes(),
                 ),
                 new Marker(
                     new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
@@ -163,7 +163,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
-                    new HideOnMapAccessibleThroughLink(false),
+                    HideOnMapAccessibleThroughLink::no(),
                 )
             )
         )->shouldReturn(true);
@@ -271,7 +271,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
-                    new HideOnMapAccessibleThroughLink(true),
+                    HideOnMapAccessibleThroughLink::yes(),
                 )
             )
         )->shouldReturn(true);
@@ -352,7 +352,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
-                    new HideOnMapAccessibleThroughLink(true),
+                    HideOnMapAccessibleThroughLink::yes(),
                 ),
             )
         )->shouldReturn(true);
@@ -375,7 +375,7 @@ class MapSpec extends ObjectBehavior
                     new MarkerDescription('new marker description'),
                     new Link('http://new-url.com'),
                     MarkerCategories::fromCodes('pub'),
-                    new HideOnMapAccessibleThroughLink(false),
+                    HideOnMapAccessibleThroughLink::no(),
                 )
             )
         )->shouldReturn(false);

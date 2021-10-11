@@ -29,7 +29,7 @@ class MarkerSpec extends ObjectBehavior
             new MarkerDescription('marker description'),
             new Link('http://url.com'),
             MarkerCategories::fromCodes('cat1', 'cat2'),
-            new HideOnMapAccessibleThroughLink(true)
+            HideOnMapAccessibleThroughLink::yes()
         );
     }
 
@@ -85,7 +85,7 @@ class MarkerSpec extends ObjectBehavior
             new Link('http://url.fr'),
             new Location(25.536562543, 21.64365356),
             MarkerCategories::fromCodes('beer'),
-            new HideOnMapAccessibleThroughLink(false),
+            HideOnMapAccessibleThroughLink::no(),
         )->shouldBeLike(null);
 
         $this->hasSameState(
@@ -99,7 +99,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('new marker description'),
                 new Link('http://url.fr'),
                 MarkerCategories::fromCodes('beer'),
-                new HideOnMapAccessibleThroughLink(false)
+                HideOnMapAccessibleThroughLink::no()
             )
         )->shouldReturn(true);
     }
@@ -135,7 +135,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
-                new HideOnMapAccessibleThroughLink(true)
+                HideOnMapAccessibleThroughLink::yes()
             )
         )->shouldReturn(true);
 
@@ -150,7 +150,7 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('new marker description'),
                 new Link('http://new-url.com'),
                 MarkerCategories::fromCodes('bar'),
-                new HideOnMapAccessibleThroughLink(false)
+                HideOnMapAccessibleThroughLink::no()
             )
         )->shouldReturn(false);
     }
