@@ -6,6 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
@@ -130,7 +131,8 @@ final class Map implements \Stringable
         string $address,
         string $description,
         string $link,
-        array $categories
+        array $categories,
+        bool $hideOnMapAccessibleThroughLink,
     ): void {
         $markerId = new MarkerId($markerId);
         $mapboxId = new MapboxId($mapboxId);
@@ -141,6 +143,7 @@ final class Map implements \Stringable
         $description = new MarkerDescription($description);
         $link = new Link($link);
         $categories = MarkerCategories::fromCodes(...$categories);
+        $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
 
         $this->markers[] = new Marker(
             $markerId,
@@ -151,7 +154,8 @@ final class Map implements \Stringable
             $address,
             $description,
             $link,
-            $categories
+            $categories,
+            $hideOnMapAccessibleThroughLink,
         );
 
         $this->recordEvent(
@@ -164,7 +168,8 @@ final class Map implements \Stringable
                 $description,
                 $link,
                 $location,
-                $categories
+                $categories,
+                $hideOnMapAccessibleThroughLink,
             )
         );
     }
@@ -180,7 +185,8 @@ final class Map implements \Stringable
         string $link,
         float $latiude,
         float $longitude,
-        array $categories
+        array $categories,
+        bool $hideOnMapAccessibleThroughLink,
     ): void {
         $markerId = new MarkerId($markerId);
         $name = new MarkerName($name);
@@ -189,6 +195,7 @@ final class Map implements \Stringable
         $link = new Link($link);
         $location = new Location($latiude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
+        $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
 
         $marker = \current(
             \array_filter(
@@ -201,7 +208,15 @@ final class Map implements \Stringable
             throw new \InvalidArgumentException('The marker does not exist.');
         }
 
-        $marker->edit($name, $address, $description, $link, $location, $categories);
+        $marker->edit(
+            $name,
+            $address,
+            $description,
+            $link,
+            $location,
+            $categories,
+            $hideOnMapAccessibleThroughLink,
+        );
 
         $this->recordEvent(new MarkerEditedOnMap(
             $this->mapId,
@@ -211,7 +226,8 @@ final class Map implements \Stringable
             $description,
             $link,
             $location,
-            $categories
+            $categories,
+            $hideOnMapAccessibleThroughLink,
         ));
     }
 

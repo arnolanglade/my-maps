@@ -109,6 +109,7 @@ type MarkerState = {
     color: string,
     categories?: MarkerCategoryState[],
     addedToMap: boolean,
+    hideOnMapAccessibleThroughLink: false
 }
 
 export type MarkerCategoryState = {
@@ -386,6 +387,7 @@ export class Marker {
         color: string,
         categories?: MarkerCategoryState[],
         addedToMap: boolean,
+        hideOnMapAccessibleThroughLink: boolean,
     };
 
     constructor(
@@ -402,6 +404,7 @@ export class Marker {
             color: string,
             categories?: MarkerCategoryState[],
             addedToMap: boolean,
+            hideOnMapAccessibleThroughLink: boolean,
         }
     ) {
         this.state = state;
@@ -422,7 +425,8 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: searchResultProperties.extractMarkerCategory(),
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
     }
 
@@ -439,7 +443,8 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: [],
-            addedToMap: false
+            addedToMap: false,
+            hideOnMapAccessibleThroughLink: false
         });
     }
 
@@ -533,6 +538,17 @@ export class Marker {
         return new Marker({
             ...this.state,
             ...{link}
+        });
+    }
+
+    public hideOnMapAccessibleThroughLink(): boolean {
+        return this.state.hideOnMapAccessibleThroughLink;
+    }
+
+    public editHideOnMapAccessibleThroughLink(hideOnMapAccessibleThroughLink: boolean): Marker {
+        return new Marker({
+            ...this.state,
+            ...{hideOnMapAccessibleThroughLink: hideOnMapAccessibleThroughLink}
         });
     }
 

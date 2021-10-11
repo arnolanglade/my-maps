@@ -15,9 +15,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[MarkerValidationRule\MarkerShouldBeAddedToMap(groups: ['Business'])]
 final class EditMarkerOnMap implements Command
 {
-    /** @var string[] */
-    private array $categories;
-
     /**
      * @param string[] $categories
      */
@@ -31,10 +28,10 @@ final class EditMarkerOnMap implements Command
         private string $link,
         private float $latitude,
         private float $longitude,
-        array $categories,
+        private array $categories,
+        private bool $hideOnMapAccessibleThroughLink,
         public string $cartographer = ''
     ) {
-        $this->categories = $categories;
     }
 
     public function cartographer(): string
@@ -88,5 +85,10 @@ final class EditMarkerOnMap implements Command
     public function categories(): array
     {
         return $this->categories;
+    }
+
+    public function hideOnMapAccessibleThroughLink(): bool
+    {
+        return $this->hideOnMapAccessibleThroughLink;
     }
 }

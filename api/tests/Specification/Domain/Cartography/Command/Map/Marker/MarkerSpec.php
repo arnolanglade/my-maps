@@ -4,6 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -27,7 +28,8 @@ class MarkerSpec extends ObjectBehavior
             new Address('marker address'),
             new MarkerDescription('marker description'),
             new Link('http://url.com'),
-            MarkerCategories::fromCodes('cat1', 'cat2')
+            MarkerCategories::fromCodes('cat1', 'cat2'),
+            new HideOnMapAccessibleThroughLink(true)
         );
     }
 
@@ -49,6 +51,7 @@ class MarkerSpec extends ObjectBehavior
             'description' => 'marker description',
             'link' => 'http://url.com',
             'categories' => ['cat1', 'cat2'],
+            'hideOnMapAccessibleThroughLink' => false,
         ])->shouldBeLike(
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
@@ -59,7 +62,8 @@ class MarkerSpec extends ObjectBehavior
                 new Address('marker address'),
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
-                MarkerCategories::fromCodes('cat1', 'cat2')
+                MarkerCategories::fromCodes('cat1', 'cat2'),
+                new HideOnMapAccessibleThroughLink(false)
             )
         );
     }
@@ -80,7 +84,8 @@ class MarkerSpec extends ObjectBehavior
             new MarkerDescription('new marker description'),
             new Link('http://url.fr'),
             new Location(25.536562543, 21.64365356),
-            MarkerCategories::fromCodes('beer')
+            MarkerCategories::fromCodes('beer'),
+            new HideOnMapAccessibleThroughLink(false),
         )->shouldBeLike(null);
 
         $this->hasSameState(
@@ -93,7 +98,8 @@ class MarkerSpec extends ObjectBehavior
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 new MarkerDescription('new marker description'),
                 new Link('http://url.fr'),
-                MarkerCategories::fromCodes('beer')
+                MarkerCategories::fromCodes('beer'),
+                new HideOnMapAccessibleThroughLink(false)
             )
         )->shouldReturn(true);
     }
@@ -112,6 +118,7 @@ class MarkerSpec extends ObjectBehavior
             'link' => 'http://url.com',
             'categories' => "{cat1,cat2}",
             'addedBy' => "arn0",
+            'hideOnMapAccessibleThroughLink' => true,
         ]);
     }
 
@@ -127,7 +134,8 @@ class MarkerSpec extends ObjectBehavior
                 new Address('marker address'),
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
-                MarkerCategories::fromCodes('cat1', 'cat2')
+                MarkerCategories::fromCodes('cat1', 'cat2'),
+                new HideOnMapAccessibleThroughLink(true)
             )
         )->shouldReturn(true);
 
@@ -139,9 +147,10 @@ class MarkerSpec extends ObjectBehavior
                 new Location(12.2679890987, 87.213124322),
                 new MarkerName('Bubar'),
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar')
+                new MarkerDescription('new marker description'),
+                new Link('http://new-url.com'),
+                MarkerCategories::fromCodes('bar'),
+                new HideOnMapAccessibleThroughLink(false)
             )
         )->shouldReturn(false);
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -23,7 +24,8 @@ final class MarkerEditedOnMap implements Event
         private MarkerDescription $description,
         private Link $link,
         private Location $location,
-        private MarkerCategories $newCategories
+        private MarkerCategories $newCategories,
+        private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
     ) {
     }
 
@@ -65,5 +67,10 @@ final class MarkerEditedOnMap implements Event
     public function newCategories(): MarkerCategories
     {
         return $this->newCategories;
+    }
+
+    public function hideOnMapAccessibleThroughLink(): HideOnMapAccessibleThroughLink
+    {
+        return $this->hideOnMapAccessibleThroughLink;
     }
 }

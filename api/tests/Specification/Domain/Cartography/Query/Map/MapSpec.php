@@ -31,7 +31,8 @@ class MapSpec extends ObjectBehavior
                     [
                         ['code' => 'alcohol', 'icon' => ''],
                         ['code' => 'bar', 'icon' => 'bar'],
-                    ]
+                    ],
+                    false
                 )
             ]
         );
@@ -56,7 +57,7 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '["Pepito", "Arnaud"]',
             'accessibleThroughLink' => false,
             'owner' => 'arn0',
-            'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categoryOrder": ["bar"], "description": "Super pub", "link": "http://url.com", "categories": [{"code":"bar", "icon":"bar"}]}]',
+            'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categoryOrder": ["bar"], "description": "Super pub", "link": "http://url.com", "categories": [{"code":"bar", "icon":"bar"}], "hideOnMapAccessibleThroughLink": false}]',
         ]);
 
         $map->hasSameState(
@@ -79,7 +80,8 @@ class MapSpec extends ObjectBehavior
                         'http://url.com',
                         [
                             ['code' => 'bar', 'icon' => 'bar'],
-                        ]
+                        ],
+                        false
                     ),
                 ]
             )
@@ -116,7 +118,8 @@ class MapSpec extends ObjectBehavior
                         [
                             ['code' => 'alcohol', 'icon' => ''],
                             ['code' => 'bar', 'icon' => 'bar'],
-                        ]
+                        ],
+                        false
                     )
                 ]
             )
@@ -159,6 +162,7 @@ class MapSpec extends ObjectBehavior
                         ['code' => 'bar', 'icon' => 'bar'],
                     ],
                     'addedToMap' => true,
+                    'hideOnMapAccessibleThroughLink' => false,
                     'icon' => 'bar',
                     'color' => '#D4930C',
                 ],

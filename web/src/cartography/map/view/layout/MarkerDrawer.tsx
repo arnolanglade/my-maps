@@ -1,7 +1,7 @@
 import React, {ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
-import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText} from "@material-ui/core";
+import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {MarkerCategoryState, Marker} from "../../domain";
 import {CategoryAutocomplete, Category} from "../../../category";
@@ -266,6 +266,18 @@ const MarkerEditionForm: React.FC<{
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
                         onMarkerUpdate(marker.editLink(event.target.value));
                     }}
+                />
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                            checked={marker.hideOnMapAccessibleThroughLink()}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                onMarkerUpdate(marker.editHideOnMapAccessibleThroughLink(event.target.checked));
+                            }}
+                            color="primary"
+                        />
+                    }
+                    label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
                 />
             </div>
         </>

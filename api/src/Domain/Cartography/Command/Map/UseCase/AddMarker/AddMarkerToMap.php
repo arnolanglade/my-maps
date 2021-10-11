@@ -30,7 +30,8 @@ final class AddMarkerToMap implements Command
         private string $link,
         private array $categories,
         private string $mapboxId,
-        private string $cartographer
+        private string $cartographer,
+        private bool $hideOnMapAccessibleThroughLink,
     ) {
     }
 
@@ -90,5 +91,10 @@ final class AddMarkerToMap implements Command
     public function categories(): array
     {
         return $this->categories;
+    }
+
+    public function hideOnMapAccessibleThroughLink(): bool
+    {
+        return $this->hideOnMapAccessibleThroughLink;
     }
 }

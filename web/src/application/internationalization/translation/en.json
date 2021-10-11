@@ -61,6 +61,7 @@
   "cartography.sharedMapListEmpty": "No map has been shared with you!",
   "cartography.createFirstMap": "Create your first map",
   "cartography.accessibleThroughLink": "Accessible through a link",
+  "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
   "cartography.clickToCopyUrl": "Click to copy the url",
   "cartography.addMedia": "Add photos",
   "cartography.addMediaToGallery": "Add new photos to the gallery",

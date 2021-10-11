@@ -29,7 +29,18 @@ final class Map implements ReadModel
      */
     public static function fromState($state): self
     {
-        return (new State($state, ['mapId', 'name', 'description', 'markers', 'cartographersAllowedToEditMap', 'owner', 'accessibleThroughLink']))
+        return (new State(
+            $state,
+            [
+                'mapId',
+                'name',
+                'description',
+                'markers',
+                'cartographersAllowedToEditMap',
+                'owner',
+                'accessibleThroughLink',
+            ]
+        ))
             ->toObject(function (array $state) {
                 try {
                     $markers = \Safe\json_decode($state['markers'], true);
@@ -54,7 +65,7 @@ final class Map implements ReadModel
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
                         $markers
-                    )
+                    ),
                 );
             });
     }

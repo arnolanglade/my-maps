@@ -13,8 +13,9 @@ use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
 class PostgreSqlMaps implements Maps
 {
-    public function __construct(private Connection $connection)
-    {
+    public function __construct(
+        private Connection $connection
+    ) {
     }
 
     public function get(string $mapId, string $cartographer): ReadModel
@@ -42,9 +43,10 @@ class PostgreSqlMaps implements Maps
                                 'longitude', marker."longitude",
                                 'latitude', marker."latitude",
                                 'categoryOrder', marker.categories,
-                                'categories', markerCategories.category
+                                'categories', markerCategories.category,
+                                'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink"
                             )
-                        ) FILTER (WHERE marker."markerId" IS NOT NULL), 
+                        ) FILTER (WHERE marker."markerId" IS NOT NULL AND (marker."hideOnMapAccessibleThroughLink" = false AND map."accessibleThroughLink" = true OR map."accessibleThroughLink" = false)), 
                         '[]'
                     ) AS markers
                 FROM map

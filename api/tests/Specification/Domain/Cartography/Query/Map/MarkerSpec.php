@@ -23,7 +23,8 @@ class MarkerSpec extends ObjectBehavior
                 ['code' => 'alcohol', 'icon' => ''],
                 ['code' => 'bar', 'icon' => 'bar'],
                 ['code' => 'restaurant', 'icon' => 'restaurant'],
-            ]
+            ], 
+            false
         );
     }
 
@@ -54,6 +55,7 @@ class MarkerSpec extends ObjectBehavior
                 ['code' => 'bar', 'icon' => 'bar'],
                 ['code' => 'restaurant', 'icon' => 'restaurant'],
             ],
+            'hideOnMapAccessibleThroughLink' => false,
         ]);
 
         $marker->hasSameState(
@@ -70,7 +72,8 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'bar', 'icon' => 'bar'],
-                ]
+                ],
+                false
             )
         )->shouldReturn(true);
     }
@@ -99,6 +102,7 @@ class MarkerSpec extends ObjectBehavior
                 ['code' => 'restaurant', 'icon' => 'restaurant'],
             ],
             'addedToMap' => true,
+            'hideOnMapAccessibleThroughLink' => false,
             'icon' => 'bar',
             'color' => '#D4930C',
         ]);
@@ -115,7 +119,8 @@ class MarkerSpec extends ObjectBehavior
             '5 Rue Louis Blanc, 44200 Nantes',
             'Super pub',
             'http://url.com',
-            []
+            [],
+            false
         );
 
         $this->normalize()->shouldReturn([
@@ -129,6 +134,7 @@ class MarkerSpec extends ObjectBehavior
             'link' => 'http://url.com',
             'categories' => [],
             'addedToMap' => true,
+            'hideOnMapAccessibleThroughLink' => false,
             'icon' => 'marker',
             'color' => '#2196f3',
         ]);
@@ -150,7 +156,8 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'bar', 'icon' => 'bar'],
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
-                ]
+                ],
+                false,
             )
         )->shouldReturn(true);
 
@@ -168,7 +175,8 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'bar', 'icon' => 'bar'],
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
-                ]
+                ],
+                true
             )
         )->shouldReturn(false);
     }

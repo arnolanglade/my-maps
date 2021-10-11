@@ -14,6 +14,7 @@ describe('Marker Drawer', () => {
                 "cartography.addMarker": "Add this marker on the map",
                 "cartography.deleteMarker": "Delete this marker from the map",
                 "cartography.updateMarker": "Update marker",
+                "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
             }}>
                 <MarkerDrawer
                     marker={
@@ -32,7 +33,8 @@ describe('Marker Drawer', () => {
                                 {code: 'bar', icon: ''},
                                 {code: 'museum', icon: ''}
                             ],
-                            addedToMap: true
+                            addedToMap: true,
+                            hideOnMapAccessibleThroughLink: false
                         })
                     }
                     isMarkerEditionModeEnabled={false}
@@ -63,6 +65,7 @@ describe('Marker Drawer', () => {
                 "cartography.addMarker": "Add this marker on the map",
                 "cartography.deleteMarker": "Delete this marker from the map",
                 "cartography.updateMarker": "Update marker",
+                "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
             }}>
                 <MarkerDrawer
                     marker={
@@ -81,7 +84,8 @@ describe('Marker Drawer', () => {
                                 {code: 'bar', icon: ''},
                                 {code: 'museum', icon: ''}
                             ],
-                            addedToMap: false
+                            addedToMap: false,
+                            hideOnMapAccessibleThroughLink: false
                         })
                     }
                     isMarkerEditionModeEnabled={false}
@@ -112,6 +116,7 @@ describe('Marker Drawer', () => {
                     "cartography.addMarker": "Add this marker on the map",
                     "cartography.deleteMarker": "Delete this marker from the map",
                     "cartography.updateMarker": "Update marker",
+                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
                 }}>
                     <MarkerDrawer
                         marker={
@@ -130,7 +135,8 @@ describe('Marker Drawer', () => {
                                     {code: 'bar', icon: ''},
                                     {code: 'museum', icon: ''}
                                 ],
-                                addedToMap: false
+                                addedToMap: false,
+                                hideOnMapAccessibleThroughLink: false
                             })}
                         isMarkerEditionModeEnabled={true}
                         onSwitchMarkerEditionMode={jest.fn()}
@@ -165,6 +171,7 @@ describe('Marker Drawer', () => {
                     "cartography.addMarker": "Add this marker on the map",
                     "cartography.deleteMarker": "Delete this marker from the map",
                     "cartography.updateMarker": "Update marker",
+                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
                 }}>
                     <MarkerDrawer
                         marker={
@@ -183,7 +190,8 @@ describe('Marker Drawer', () => {
                                     {code: 'bar', icon: ''},
                                     {code: 'museum', icon: ''}
                                 ],
-                                addedToMap: false
+                                addedToMap: false,
+                                hideOnMapAccessibleThroughLink: false
                             })}
                         isMarkerEditionModeEnabled={true}
                         onSwitchMarkerEditionMode={jest.fn()}
@@ -213,6 +221,7 @@ describe('Marker Drawer', () => {
                     "cartography.addMarker": "Add this marker on the map",
                     "cartography.deleteMarker": "Delete this marker from the map",
                     "cartography.updateMarker": "Update marker",
+                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
                 }}>
                     <MarkerDrawer
                         marker={
@@ -231,7 +240,8 @@ describe('Marker Drawer', () => {
                                     {code: 'bar', icon: ''},
                                     {code: 'museum', icon: ''}
                                 ],
-                                addedToMap: true
+                                addedToMap: true,
+                                hideOnMapAccessibleThroughLink: false
                             })}
                         isMarkerEditionModeEnabled={true}
                         onSwitchMarkerEditionMode={jest.fn()}

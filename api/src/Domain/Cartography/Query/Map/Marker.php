@@ -22,7 +22,8 @@ final class Marker implements ReadModel
         private string $address,
         private string $description,
         private string $link,
-        private array $categories
+        private array $categories,
+        private bool $hideOnMapAccessibleThroughLink
     ) {
     }
 
@@ -33,7 +34,22 @@ final class Marker implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['markerId', 'mapboxId', 'latitude', 'longitude', 'name', 'address',  'description',  'link', 'categoryOrder', 'categories']))
+        return (new State(
+            $state,
+            [
+                'markerId',
+                'mapboxId',
+                'latitude',
+                'longitude',
+                'name',
+                'address',
+                'description',
+                'link',
+                'categoryOrder',
+                'categories',
+                'hideOnMapAccessibleThroughLink',
+            ]
+        ))
             ->toObject(function (array $state) {
                 $categoryOrder = $state['categoryOrder'];
                 \Safe\usort($state['categories'], function ($category, $nextCategory) use ($categoryOrder) {
@@ -49,7 +65,8 @@ final class Marker implements ReadModel
                     $state['address'],
                     $state['description'],
                     $state['link'],
-                    $state['categories']
+                    $state['categories'],
+                    $state['hideOnMapAccessibleThroughLink']
                 );
             });
     }
@@ -79,6 +96,7 @@ final class Marker implements ReadModel
             'link' => $this->link,
             'categories' => $this->categories,
             'addedToMap' => true,
+            'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
         ] + $icon->toArray();
     }
 

@@ -11,6 +11,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\MapEdited;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
+use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MapboxId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
@@ -44,7 +45,8 @@ class MapSpec extends ObjectBehavior
                 new Address('5 Rue Louis Blanc, 44200 Nantes'),
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar')
+                MarkerCategories::fromCodes('bar'),
+                new HideOnMapAccessibleThroughLink(true),
             )
         );
     }
@@ -87,7 +89,7 @@ class MapSpec extends ObjectBehavior
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"]}]',
+            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false}]',
         ]);
 
         $map->hasSameState(
@@ -107,7 +109,8 @@ class MapSpec extends ObjectBehavior
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar'),
+                    new HideOnMapAccessibleThroughLink(false),
                 )
             )
         )->shouldReturn(true);;
@@ -126,7 +129,8 @@ class MapSpec extends ObjectBehavior
             '5 Rue Louis Blanc, 44200 Nantes',
             'marker description',
             'http://url.com',
-            ['bar']
+            ['bar'],
+            false
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -146,7 +150,8 @@ class MapSpec extends ObjectBehavior
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar'),
+                    new HideOnMapAccessibleThroughLink(true),
                 ),
                 new Marker(
                     new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
@@ -157,7 +162,8 @@ class MapSpec extends ObjectBehavior
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar'),
+                    new HideOnMapAccessibleThroughLink(false),
                 )
             )
         )->shouldReturn(true);
@@ -175,7 +181,8 @@ class MapSpec extends ObjectBehavior
             'http://url.fr',
             25.536562543,
             21.64365356,
-            ['beer']
+            ['beer'],
+            false,
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -195,7 +202,8 @@ class MapSpec extends ObjectBehavior
                     new Address('15 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('new marker description'),
                     new Link('http://url.fr'),
-                    MarkerCategories::fromCodes('beer')
+                    MarkerCategories::fromCodes('beer'),
+                    new HideOnMapAccessibleThroughLink(false),
                 ),
             )
         )->shouldReturn(true);
@@ -213,7 +221,8 @@ class MapSpec extends ObjectBehavior
             'http://url.fr',
             25.536562543,
             21.64365356,
-            ['beer']
+            ['beer'],
+            false,
         ]);
     }
 
@@ -261,7 +270,8 @@ class MapSpec extends ObjectBehavior
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar'),
+                    new HideOnMapAccessibleThroughLink(true),
                 )
             )
         )->shouldReturn(true);
@@ -316,6 +326,7 @@ class MapSpec extends ObjectBehavior
                     'link' => 'http://url.com',
                     'categories' => "{bar}",
                     'addedBy' => "Pepito",
+                    'hideOnMapAccessibleThroughLink' => true,
                 ],
             ],
         ]);
@@ -340,29 +351,31 @@ class MapSpec extends ObjectBehavior
                     new Address('5 Rue Louis Blanc, 44200 Nantes'),
                     new MarkerDescription('marker description'),
                     new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    MarkerCategories::fromCodes('bar'),
+                    new HideOnMapAccessibleThroughLink(true),
                 ),
             )
         )->shouldReturn(true);
 
         $this->hasSameState(
             new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
+                new MapId('e9a01a8a-0000-0000-0000-06b159cd484a'),
+                new Username('arn0'),
+                new MapName('Bons plans sur Bordeaux'),
+                new Description('Ma vie sur Bordeaux'),
                 new CartographersAllowedToEditMap(['Laure']),
                 true,
                 new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.76574675'),
-                    new Username('Pepito'),
+                    new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
+                    new MapboxId('poi.123456789'),
+                    new Username('arn0'),
                     new Location(23.252353245, 43.5432563457),
-                    new MarkerName('Bubar'),
-                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar')
+                    new MarkerName('new Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Bordeaux'),
+                    new MarkerDescription('new marker description'),
+                    new Link('http://new-url.com'),
+                    MarkerCategories::fromCodes('pub'),
+                    new HideOnMapAccessibleThroughLink(false),
                 )
             )
         )->shouldReturn(false);

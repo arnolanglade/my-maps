@@ -35,7 +35,15 @@ Feature: Map edition
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"
-    Then Pepito gets the map "Bons plans Nantes"
+    Then Pepito gets the map "Bons plans Nantes" with all markers
+  
+  Scenario: Hidden markers are not displayed on map accessible through a link
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes" accessible through a link
+    And Pepito has added a marker "Bubar" on "Bons plans Nantes"
+    And Pepito has added a hidden marker "My home" on "Bons plans Nantes"
+    When Pepito opens the map "Bons plans Nantes"
+    Then Pepito gets the map "Bons plans Nantes" without "Bubar"
 
   Scenario: A cartographer can open maps shared with him
     Given the following cartographers "Pepito, Arnaud"
