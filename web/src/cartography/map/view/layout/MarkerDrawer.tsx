@@ -4,9 +4,10 @@ import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/ic
 import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
 import {MarkerCategoryState} from "../../domain/map";
-import {CategoryAutocomplete, Category} from "../../../admin/markerCategory";
+import {CategoryAutocomplete} from "../../../admin/markerCategory";
 import {useIntl} from "react-intl";
 import {Marker} from "../../domain/marker";
+import {Category} from "../../domain/marker-category";
 
 const drawerWidth = 500;
 

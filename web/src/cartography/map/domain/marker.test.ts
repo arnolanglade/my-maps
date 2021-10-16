@@ -1,6 +1,6 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Category} from "../../admin/markerCategory";
 import {Marker} from "./marker";
+import {Category} from "./marker-category";
 
 describe('Marker model', () => {
     test('it builds a marker from a search result', async () => {

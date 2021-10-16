@@ -1,8 +1,6 @@
-import {
-    Category
-} from "./domain";
+import {Category} from "./marker-category";
 
-describe('category domain', () => {
+describe('marker category model', () => {
     test('it turns a category into datagrid row model', async () => {
         expect(new Category({code: 'bar', icon: 'bar-icon'}).toDatagridRow()).toEqual({
             id: 'bar',

@@ -3,9 +3,9 @@ import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {Chip, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
-import {MarkerIcon} from "../../../../component";
-import {Category} from "../../domain";
-import {askForAllCategories} from "../../use-case";
+import {MarkerIcon} from "../../../component";
+import {Category} from "../../domain/marker-category";
+import {askForAllCategories} from "../../use-cases/marker-category";
 
 const useStyles = makeStyles((theme) => ({
     categoryOption: {
