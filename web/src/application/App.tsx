@@ -1,12 +1,12 @@
 import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
-import history from './application/history';
-import IntlProvider from './application/internationalization';
-import {MapEdition, MapAccessibleThroughLink, MapGallery} from './cartography/map';
-import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
-import {MarkerCategoryList} from './cartography/admin/markerCategory';
+import history from './history';
+import IntlProvider from './internationalization';
+import {MapEdition, MapAccessibleThroughLink, MapGallery} from '../cartography/map';
+import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity/account';
+import {MarkerCategoryList} from '../cartography/admin/markerCategory';
 import {ToastContainer} from "react-toastify";
-import AuthProvider from "./application/auth";
+import AuthProvider from "./auth";
 
 function App() {
     return (
