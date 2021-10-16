@@ -50,7 +50,7 @@
   "cartography.deleteMarker": "Supprimer ce marqueur de la carte",
   "cartography.updateMarker": "Mettre à jour le marqueur",
   "cartography.createMap": "Créer une nouvelle carte",
-  "cartography.categoryManagement": "Gestion des Categories",
+  "cartography.MarkerCategoryList": "Gestion des Categories",
   "cartography.mapEdition": "Editez vos cartes",
   "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",

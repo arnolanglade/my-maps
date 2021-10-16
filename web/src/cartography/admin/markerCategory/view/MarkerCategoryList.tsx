@@ -61,7 +61,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const CategoryManagement: React.FC = () => {
+const MarkerCategoryList: React.FC = () => {
     const classes = useStyles();
     const history = useHistory();
     const {formatMessage} = useIntl();
@@ -94,7 +94,7 @@ const CategoryManagement: React.FC = () => {
 
     return (
         <PageLayout
-            title={formatMessage({id: "cartography.categoryManagement"})}
+            title={formatMessage({id: "cartography.MarkerCategoryList"})}
             onOpenMenu={openDrawer}
         >
             <Drawer
@@ -124,7 +124,7 @@ const CategoryManagement: React.FC = () => {
                             }}
                         >
                             <ListItemText
-                                primary={formatMessage({id: "cartography.categoryManagement"})}
+                                primary={formatMessage({id: "cartography.MarkerCategoryList"})}
                             />
                         </ListItem>
                         <ListItem
@@ -171,5 +171,5 @@ const CategoryManagement: React.FC = () => {
     );
 }
 
-export default CategoryManagement;
+export default MarkerCategoryList;
 

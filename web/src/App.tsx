@@ -4,7 +4,7 @@ import history from './application/history';
 import IntlProvider from './application/internationalization';
 import {MapEdition, MapAccessibleThroughLink, MapGallery} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
-import {CategoryManagement} from './cartography/admin/markerCategory';
+import {MarkerCategoryList} from './cartography/admin/markerCategory';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./application/auth";
 
@@ -14,7 +14,7 @@ function App() {
             <AuthProvider>
                 <Router history={history}>
                     <Switch>
-                        <Route exact path="/categories" component={CategoryManagement}/>
+                        <Route exact path="/categories" component={MarkerCategoryList}/>
                         <Route exact path="/maps" component={MapEdition}/>
                         <Route exact path="/maps/:mapId" component={MapEdition}/>
                         <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
