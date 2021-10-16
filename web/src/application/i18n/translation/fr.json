@@ -8,11 +8,11 @@
   "edit": "Editer",
   "login": "Connexion",
   "logout": "Déconnexion",
-  "username": "Identifiant",
+  "username": "Nom d'utilisateur",
   "password": "Mot de passe",
   "secondPassword": "Confirmer votre mot de passe",
   "email": "Couriel",
-  "category": "Catégorie",
+  "code": "Code",
   "administration": "Administration",
   "address": "Adresse",
   "icon": "Icône",
@@ -50,7 +50,7 @@
   "cartography.deleteMarker": "Supprimer ce marqueur de la carte",
   "cartography.updateMarker": "Mettre à jour le marqueur",
   "cartography.createMap": "Créer une nouvelle carte",
-  "cartography.MarkerCategoryList": "Gestion des Categories",
+  "cartography.markerCategoryList": "Liste des categories de marqueurs",
   "cartography.mapEdition": "Editez vos cartes",
   "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
@@ -67,5 +67,6 @@
   "cartography.addMediaToGallery": "Ajouter de nouvelles photos à la gallery",
   "cartography.backToTheMap": "Retour à la carte",
   "cartography.mediaGalleryEmpty": "Votre gallery est vide",
-  "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers"
+  "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers",
+  "cartography.cartographerList": "Cartographer List"
 }

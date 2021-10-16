@@ -18,6 +18,7 @@ import {ChevronLeft} from "@material-ui/icons";
 import {useHistory} from "react-router-dom";
 import {toast} from "react-toastify";
 import PageLayout from "../../../PageLayout";
+import AdminMenuDrawer from "../../component/AdminMenuDrawer";
 
 const drawerWidth = 500;
 
@@ -94,52 +95,13 @@ const MarkerCategoryList: React.FC = () => {
 
     return (
         <PageLayout
-            title={formatMessage({id: "cartography.MarkerCategoryList"})}
+            title={formatMessage({id: "cartography.markerCategoryList"})}
             onOpenMenu={openDrawer}
         >
-            <Drawer
-                variant="persistent" anchor={'left'}
-                open={isDrawerOpen}
-                className={classes.drawer}
-                classes={{
-                    paper: classes.drawerPaper,
-                }}
-            >
-                <div className={classes.drawerHeader}>
-                    <Typography variant="h5" className={classes.drawerTitle}>
-                        {formatMessage({id: 'administration'})}
-                    </Typography>
-                    <Icon onClick={closeDrawer}>
-                        <ChevronLeft/>
-                    </Icon>
-                </div>
-
-                <Divider/>
-
-                <List>
-                        <ListItem
-                            button
-                            onClick={() => {
-                                history.push('/categories');
-                            }}
-                        >
-                            <ListItemText
-                                primary={formatMessage({id: "cartography.MarkerCategoryList"})}
-                            />
-                        </ListItem>
-                        <ListItem
-                            button
-                            onClick={() => {
-                                closeDrawer();
-                                history.push('/maps');
-                            }}
-                        >
-                            <ListItemText
-                                primary={formatMessage({id: 'cartography.mapEdition'})}
-                            />
-                        </ListItem>
-                </List>
-            </Drawer>
+            <AdminMenuDrawer
+                isDrawerOpen={isDrawerOpen}
+                onDrawerClose={closeDrawer}
+            />
 
             <DataGrid
                 pagination
@@ -147,7 +109,7 @@ const MarkerCategoryList: React.FC = () => {
                 columns={[
                     {
                         field: 'code',
-                        headerName: formatMessage({id: 'category'}),
+                        headerName: formatMessage({id: 'code'}),
                         flex: 1,
                     },
                     {
