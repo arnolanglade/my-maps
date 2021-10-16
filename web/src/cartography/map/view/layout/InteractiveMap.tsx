@@ -23,7 +23,7 @@ import {
     MapViewport,
     Marker,
     SearchResultProperties,
-} from "../../domain";
+} from "../../domain/map";
 
 const useStyles = makeStyles((theme) => ({
     geocoderContainer: {

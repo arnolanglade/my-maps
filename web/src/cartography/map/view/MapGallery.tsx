@@ -17,8 +17,8 @@ import { Alert } from '@material-ui/lab';
 import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
-import { Map, Thumbnail } from "../domain";
-import { getMap, getMapGallery, sendMediaToMapGalleryConfig } from '../use-case';
+import { Map, Thumbnail } from "../domain/map";
+import { getMap, getMapGallery, sendMediaToMapGalleryConfig } from '../use-cases/map';
 import 'react-dropzone-uploader/dist/styles.css';
 import "react-image-gallery/styles/css/image-gallery.css";
 

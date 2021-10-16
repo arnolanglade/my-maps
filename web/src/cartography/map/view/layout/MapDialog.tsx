@@ -1,6 +1,6 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {Map} from "../../domain";
+import {Map} from "../../domain/map";
 import {Cartographer} from "../../../cartographer";
 import {
     Button,

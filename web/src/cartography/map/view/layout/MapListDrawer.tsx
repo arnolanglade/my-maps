@@ -2,7 +2,7 @@ import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
-import {getMapList} from "../../use-case";
+import {getMapList} from "../../use-cases/map";
 import {
     AppBar,
     Button,
@@ -17,7 +17,7 @@ import {
     Typography,
 } from "@material-ui/core";
 import {ChevronLeft, Face} from "@material-ui/icons";
-import {Map} from "../../domain";
+import {Map} from "../../domain/map";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 import {Cartographer} from "../../../cartographer";
 import {AuthContext} from "../../../../application/auth";

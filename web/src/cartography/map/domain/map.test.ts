@@ -3,9 +3,9 @@ import {
     Marker,
     SearchResultProperties,
     Thumbnail,
-} from "./domain";
+} from "./map";
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Category} from "../admin/markerCategory/domain";
+import {Category} from "../../admin/markerCategory/domain";
 
 describe('SearchResultProperties model', () => {
     test('it extracts categories from search result', async () => {

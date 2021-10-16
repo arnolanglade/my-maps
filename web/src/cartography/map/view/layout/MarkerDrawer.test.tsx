@@ -2,7 +2,7 @@ import React from 'react';
 import {act, render, screen} from '@testing-library/react';
 import MarkerDrawer from "./MarkerDrawer";
 import {IntlProvider} from "react-intl";
-import {Marker} from "../../domain";
+import {Marker} from "../../domain/map";
 
 describe('Marker Drawer', () => {
     test('it displays marker information if marker edition mode is disabled', async () => {

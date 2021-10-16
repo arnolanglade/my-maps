@@ -15,12 +15,12 @@ import {
     getMap,
     editMap,
     createNewMap,
-} from '../use-case';
+} from '../use-cases/map';
 import {
     MapViewport,
     Map,
     Marker,
-} from "../domain";
+} from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
 import {Cartographer} from "../../cartographer";

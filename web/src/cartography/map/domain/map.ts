@@ -1,8 +1,8 @@
 import {LngLatBounds, LngLat} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
-import {iconSet} from "../component";
-import {Category} from "../admin/markerCategory";
-import {Cartographer} from "../cartographer";
+import {iconSet} from "../../component";
+import {Category} from "../../admin/markerCategory";
+import {Cartographer} from "../../cartographer";
 import { ReactImageGalleryItem } from "react-image-gallery";
 import { PhotoProps } from "react-photo-gallery";
 

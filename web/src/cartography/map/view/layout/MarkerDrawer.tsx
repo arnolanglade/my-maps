@@ -3,7 +3,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
-import {MarkerCategoryState, Marker} from "../../domain";
+import {MarkerCategoryState, Marker} from "../../domain/map";
 import {CategoryAutocomplete, Category} from "../../../admin/markerCategory";
 import {useIntl} from "react-intl";
 
