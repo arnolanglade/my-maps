@@ -3,7 +3,7 @@ import {toast} from 'react-toastify';
 import {makeStyles} from '@material-ui/core/styles';
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {createNewAccount} from "../account-service";
+import {createNewAccount} from "../use-cases";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import IdentityPage from "./layout/IdentityPage";
