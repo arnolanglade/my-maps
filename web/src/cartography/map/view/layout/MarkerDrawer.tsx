@@ -120,7 +120,7 @@ export const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={() => onDeleteMarkerFromMap(marker)}
+                            onClick={() => onDeleteMarkerFromMap && onDeleteMarkerFromMap(marker)}
                         >
                             <Delete/>
                         </IconButton>
