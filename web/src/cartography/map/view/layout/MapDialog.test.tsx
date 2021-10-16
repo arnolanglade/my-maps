@@ -50,7 +50,7 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
-                "identity.formSubmissionError": "An error occurred, please try again.",
+                "formSubmissionError": "An error occurred, please try again.",
             }}>
                 <MapDialog
                     map={Map.create()}

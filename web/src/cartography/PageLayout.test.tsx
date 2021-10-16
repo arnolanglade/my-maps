@@ -55,7 +55,7 @@ describe('Page layout', () => {
         render(
             <IntlProvider locale='en' messages={{
                 "logout": "Logout",
-                "identity.formSubmissionError": "An error occurred, please try again.",
+                "formSubmissionError": "An error occurred, please try again.",
             }}>
                 <AuthContext.Provider value={{
                     profile: {username: 'Pepito', email: 'pepito@gmail.com', isAdmin: false},

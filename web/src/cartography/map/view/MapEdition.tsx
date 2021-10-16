@@ -104,9 +104,9 @@ const MapEdition: React.FC = () => {
             setSelectedMap(newMap);
             setSelectedMarker(newMap.getLastAddedMarker());
             setMarkerEditionMode(false);
-            toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 
@@ -117,9 +117,9 @@ const MapEdition: React.FC = () => {
             setSelectedMap(newMap);
             setSelectedMarker(newMap.getMarkerById(selectedMarker.markerId()));
             setMarkerEditionMode(false);
-            toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 
@@ -129,9 +129,9 @@ const MapEdition: React.FC = () => {
             const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
             closeMarkerDrawer();
             setSelectedMap(newMap);
-            toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 

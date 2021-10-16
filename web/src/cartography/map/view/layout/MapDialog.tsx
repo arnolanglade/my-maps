@@ -44,7 +44,7 @@ const MapDialog: React.FC<{
             if (400 === response.status) {
                 setFormErrors(response.data.errors);
             } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+                toast.error(formatMessage({id: 'formSubmissionError'}));
             }
         }
     };

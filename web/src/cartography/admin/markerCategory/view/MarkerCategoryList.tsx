@@ -88,7 +88,7 @@ const MarkerCategoryList: React.FC = () => {
             await changeCategoryIcon(code, icon);
             toast.success(formatMessage({id: 'cartography.categoryIconHaveBeenChanged'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 

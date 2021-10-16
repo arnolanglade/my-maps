@@ -31,7 +31,7 @@ const AskForResetPassword: React.FC = () => {
             history.push(`/login`);
             toast.success(formatMessage({id: 'identity.passwordRenewalRequestHasBeenSent'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     };
 
