@@ -5,7 +5,7 @@ import {getMap,} from '../use-cases/map';
 import {
     MapViewport,
     Map,
-    Marker,
+
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import {makeStyles} from "@material-ui/core/styles";
@@ -19,6 +19,7 @@ import {
 } from "@material-ui/core";
 import {MarkerDetail} from "./layout/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
+import {Marker} from "../domain/marker";
 
 const drawerWidth = 500;
 

@@ -1,5 +1,7 @@
 import HttpClient from "../../../application/HttpClient";
-import {Map, MapState, Marker, Thumbnail, ThumbnailState} from "../domain/map";
+import {Map, MapState} from "../domain/map";
+import {Thumbnail, ThumbnailState} from "../domain/map-gallery";
+import {Marker} from "../domain/marker";
 
 const httpClient: HttpClient = new HttpClient();
 

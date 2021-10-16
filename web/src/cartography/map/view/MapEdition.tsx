@@ -19,11 +19,12 @@ import {
 import {
     MapViewport,
     Map,
-    Marker,
+
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
 import {Cartographer} from "../../cartographer";
+import {Marker} from "../domain/marker";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();

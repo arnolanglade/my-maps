@@ -1,5 +1,6 @@
 import {getMapList, getMap, getMapGallery} from "./map";
-import {Map, Thumbnail} from "../domain/map";
+import {Map} from "../domain/map";
+import {Thumbnail} from "../domain/map-gallery";
 
 describe('Map use cases', () => {
     test('it gets a map by its id', async () => {
