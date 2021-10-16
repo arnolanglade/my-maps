@@ -1,6 +1,6 @@
 import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
-import {Cartographer} from "../../cartographer";
+import {Cartographer} from "./cartographer";
 import {Marker} from "./marker";
 
 // Map

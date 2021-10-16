@@ -19,11 +19,10 @@ import {
 import {
     MapViewport,
     Map,
-
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
-import {Cartographer} from "../../cartographer";
+import {Cartographer} from "../domain/cartographer";
 import {Marker} from "../domain/marker";
 
 const MapEdition: React.FC = () => {

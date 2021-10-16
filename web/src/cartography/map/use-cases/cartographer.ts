@@ -1,5 +1,5 @@
-import HttpClient from "../../application/HttpClient";
-import {Cartographer, Profile} from "./domain";
+import HttpClient from "../../../application/HttpClient";
+import {Cartographer, Profile} from "../domain/cartographer";
 
 const httpClient: HttpClient = new HttpClient();
 
