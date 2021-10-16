@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {GridColDef, DataGrid, GridValueFormatterParams} from '@material-ui/data-grid';
-import {IconSetAutocomplete} from "../../component";
+import {IconSetAutocomplete} from "../../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 import {CategoryDatagridRow} from "../domain";
 import {
@@ -17,7 +17,7 @@ import {
 import {ChevronLeft} from "@material-ui/icons";
 import {useHistory} from "react-router-dom";
 import {toast} from "react-toastify";
-import PageLayout from "../../PageLayout";
+import PageLayout from "../../../PageLayout";
 
 const drawerWidth = 500;
 

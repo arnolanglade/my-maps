@@ -1,4 +1,4 @@
-import HttpClient from "../../application/HttpClient";
+import HttpClient from "../../../application/HttpClient";
 import {Category, CategoryDatagridRow} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();

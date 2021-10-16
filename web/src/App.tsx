@@ -4,7 +4,7 @@ import history from './application/history';
 import IntlProvider from './application/internationalization';
 import {MapEdition, MapAccessibleThroughLink, MapGallery} from './cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from './identity/account';
-import {CategoryManagement} from './cartography/markerCategory';
+import {CategoryManagement} from './cartography/admin/markerCategory';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./application/auth";
 
