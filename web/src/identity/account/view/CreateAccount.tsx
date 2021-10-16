@@ -3,7 +3,7 @@ import {toast} from 'react-toastify';
 import {makeStyles} from '@material-ui/core/styles';
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {createNewAccount} from "../account-service";
+import {createNewAccount} from "../use-cases";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import IdentityPage from "./layout/IdentityPage";
@@ -39,7 +39,7 @@ const CreateAccount: React.FC = () => {
             if (400 === response.status) {
                 setFormErrors(response.data.errors);
             } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+                toast.error(formatMessage({id: 'formSubmissionError'}));
             }
         }
     };

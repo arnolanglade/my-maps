@@ -18,12 +18,9 @@ import {
 import {Add, Edit, Photo} from "@material-ui/icons";
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon, IconButton} from "../../../component";
-import {
-    SearchResult,
-    MapViewport,
-    Marker,
-    SearchResultProperties,
-} from "../../domain";
+import {MapViewport} from "../../domain/map";
+import {SearchResult, SearchResultProperties} from "../../domain/search-result";
+import {Marker} from "../../domain/marker";
 
 const useStyles = makeStyles((theme) => ({
     geocoderContainer: {

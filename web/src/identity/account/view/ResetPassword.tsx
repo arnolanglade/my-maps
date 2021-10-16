@@ -2,7 +2,7 @@ import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
 import {makeStyles} from '@material-ui/core/styles';
 import {useHistory, useParams} from "react-router-dom";
-import {resetPassword} from "../account-service";
+import {resetPassword} from "../use-cases";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import Alert from '@material-ui/lab/Alert';
@@ -39,7 +39,7 @@ const ResetPassword: React.FC = () => {
             if (400 === response.status) {
                 setFormErrors(response.data.errors);
             } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+                toast.error(formatMessage({id: 'formSubmissionError'}));
             }
         }
     };

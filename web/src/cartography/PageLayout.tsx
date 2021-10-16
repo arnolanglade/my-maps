@@ -2,8 +2,8 @@ import React, {useContext, ReactNode, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {IntlContext} from '../application/internationalization';
-import {logout} from "../identity/account/account-service";
+import {IntlContext} from '../application/i18n';
+import {logout} from "../identity/account";
 import {AppBar} from "./component";
 import {useHistory} from "react-router-dom";
 import {AuthContext} from "../application/auth";
@@ -49,7 +49,7 @@ const PageLayout: React.FC<{
             authContext.logout();
             history.push(`/login`);
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     };
 

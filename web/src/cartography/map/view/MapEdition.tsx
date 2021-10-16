@@ -15,15 +15,15 @@ import {
     getMap,
     editMap,
     createNewMap,
-} from '../use-case';
+} from '../use-cases/map';
 import {
     MapViewport,
     Map,
-    Marker,
-} from "../domain";
+} from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
-import {Cartographer} from "../../cartographer";
+import {Cartographer} from "../domain/cartographer";
+import {Marker} from "../domain/marker";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -104,9 +104,9 @@ const MapEdition: React.FC = () => {
             setSelectedMap(newMap);
             setSelectedMarker(newMap.getLastAddedMarker());
             setMarkerEditionMode(false);
-            toast.success(formatMessage({id: 'identity.markerHasBeenAddedToMap'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 
@@ -117,9 +117,9 @@ const MapEdition: React.FC = () => {
             setSelectedMap(newMap);
             setSelectedMarker(newMap.getMarkerById(selectedMarker.markerId()));
             setMarkerEditionMode(false);
-            toast.success(formatMessage({id: 'identity.markerHasBeenEdited'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 
@@ -129,9 +129,9 @@ const MapEdition: React.FC = () => {
             const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
             closeMarkerDrawer();
             setSelectedMap(newMap);
-            toast.success(formatMessage({id: 'identity.markerHasBeenDeletedFromMap'}));
+            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
 

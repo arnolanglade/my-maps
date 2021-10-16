@@ -57,7 +57,7 @@ describe('Create an account', () => {
                 "email": "Email Address",
                 "identity.createAccount": "From Title",
                 "identity.buttonCreateAccount": "Create your account",
-                "identity.formSubmissionError": "An error occurred, please try again.",
+                "formSubmissionError": "An error occurred, please try again.",
             }}>
                 <MemoryRouter initialEntries={["/account/create"]}>
                     <CreateAccount />

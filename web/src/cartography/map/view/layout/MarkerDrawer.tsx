@@ -3,9 +3,11 @@ import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
 import {IconButton, MarkerIcon} from "../../../component";
-import {MarkerCategoryState, Marker} from "../../domain";
-import {CategoryAutocomplete, Category} from "../../../category";
+import {MarkerCategoryState} from "../../domain/map";
+import CategoryAutocomplete from "./CategoryAutocomplete";
 import {useIntl} from "react-intl";
+import {Marker} from "../../domain/marker";
+import {Category} from "../../domain/marker-category";
 
 const drawerWidth = 500;
 
@@ -118,7 +120,7 @@ export const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={() => onDeleteMarkerFromMap(marker)}
+                            onClick={() => onDeleteMarkerFromMap && onDeleteMarkerFromMap(marker)}
                         >
                             <Delete/>
                         </IconButton>

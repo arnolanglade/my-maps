@@ -49,7 +49,7 @@ describe('Ask for a new password', () => {
         render(
             <IntlProvider locale='en' messages={{
                 "email": "Email Address",
-                "identity.formSubmissionError": "An error occurred, please try again.",
+                "formSubmissionError": "An error occurred, please try again.",
                 "identity.askForResetPassword": "Ask for a new password",
                 "identity.buttonAskForNewPassword": "Reset password",
             }}>

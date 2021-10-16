@@ -53,7 +53,7 @@ describe('Reset Password', () => {
                 "secondPassword": "Confirm your password",
                 "identity.resetPassword": "From Title",
                 "identity.buttonResetPassword": "Reset password",
-                "identity.formSubmissionError": "An error occurred, please try again.",
+                "formSubmissionError": "An error occurred, please try again.",
             }}>
                 <MemoryRouter initialEntries={["/accounts/reset-password/a66db452-b0dd-4b00-b470-98d87beb74b4"]}>
                     <ResetPassword />

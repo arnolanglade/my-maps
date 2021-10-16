@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {Map} from "../../domain";
-import {Cartographer} from "../../../cartographer";
+import {Map} from "../../domain/map";
+import {Cartographer} from "../../domain/cartographer";
 import {
     Button,
     Checkbox,
@@ -12,7 +12,7 @@ import {
     FormControlLabel, InputAdornment,
     TextField,
 } from "@material-ui/core";
-import CartographerAutocomplete from "../../../cartographer/view/layout/CartographerAutocomplete";
+import CartographerAutocomplete from "./CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
@@ -44,7 +44,7 @@ const MapDialog: React.FC<{
             if (400 === response.status) {
                 setFormErrors(response.data.errors);
             } else {
-                toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+                toast.error(formatMessage({id: 'formSubmissionError'}));
             }
         }
     };

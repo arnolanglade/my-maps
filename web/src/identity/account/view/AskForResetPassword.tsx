@@ -3,7 +3,7 @@ import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
 import {makeStyles} from '@material-ui/core/styles';
 import {useHistory} from "react-router-dom";
-import {askForResetPassword} from "../account-service";
+import {askForResetPassword} from "../use-cases";
 import Button from '@material-ui/core/Button';
 import TextField from '@material-ui/core/TextField';
 import IdentityPage from "./layout/IdentityPage";
@@ -31,7 +31,7 @@ const AskForResetPassword: React.FC = () => {
             history.push(`/login`);
             toast.success(formatMessage({id: 'identity.passwordRenewalRequestHasBeenSent'}));
         } catch (e) {
-            toast.error(formatMessage({id: 'identity.formSubmissionError'}));
+            toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     };
 
