@@ -1,5 +1,5 @@
 import axios, {AxiosInstance, AxiosResponse} from 'axios';
-import history from './history';
+import history from '../history';
 
 type HTTPResponse<T> = AxiosResponse<T>;
 type HTTPRequest = AxiosInstance;

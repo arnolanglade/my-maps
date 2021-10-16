@@ -1,4 +1,4 @@
-import HttpClient from "../../../application/HttpClient";
+import HttpClient from "../../../application/http/HttpClient";
 import {CategoryDatagridRow} from "./domain";
 import {Category} from "../../map";
 

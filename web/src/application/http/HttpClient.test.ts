@@ -1,5 +1,5 @@
 import HttpClient from "./HttpClient";
-import history from './history';
+import history from '../history';
 import {waitFor} from '@testing-library/react';
 
 describe('HttpClient', () => {
