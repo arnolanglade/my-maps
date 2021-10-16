@@ -2,7 +2,7 @@ import React, {useContext, ReactNode, useEffect} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {IntlContext} from '../application/internationalization';
+import {IntlContext} from '../application/i18n';
 import {logout} from "../identity/account/account-service";
 import {AppBar} from "./component";
 import {useHistory} from "react-router-dom";
