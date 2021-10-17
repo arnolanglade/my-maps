@@ -21,7 +21,8 @@ const MarkerCategoryDataGrid: React.FC<{
     return (
         <DataGrid
             pagination
-            pageSize={20}
+            pageSize={25}
+            rowsPerPageOptions={[25]}
             columns={[
                 {
                     field: 'code',

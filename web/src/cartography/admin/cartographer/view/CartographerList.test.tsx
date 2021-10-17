@@ -24,28 +24,11 @@ describe('Cartographer list view', () => {
                     <CartographerList/>
                 </div>
             </IntlProvider>
-        )
+        );
 
         await waitFor(() => {
             expect(screen.getByText('arn0')).toBeInTheDocument();
             expect(screen.getByText('marie')).toBeInTheDocument();
-        })
-    });
-
-    test('opens and closes the admin menu drawer', async () => {
-        HttpMock.onGet('/admin/cartographers').reply(200, []);
-
-        render(
-            <IntlProvider>
-                <CartographerList/>
-            </IntlProvider>
-        )
-        await waitFor(() => {
-            fireEvent.click(screen.getByTestId('openDrawer'));
-            expect(screen.getByText('Administration')).toBeVisible();
-
-            fireEvent.click(screen.getByTestId('closeDrawer'));
-            expect(screen.queryByText('Administration')).not.toBeVisible();
         })
     });
 });
