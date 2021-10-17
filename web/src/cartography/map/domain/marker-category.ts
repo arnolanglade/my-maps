@@ -1,5 +1,3 @@
-import {MarkerCategoryDataGridRow} from "../../admin/markerCategory/domain";
-
 export class Category {
     public readonly code: string;
     public readonly label: string;
@@ -9,13 +7,5 @@ export class Category {
         this.code = state.code;
         this.label = state.code;
         this.icon = state.icon;
-    }
-
-    public toDatagridRow(): MarkerCategoryDataGridRow {
-        return {
-            id: this.code,
-            code: this.code,
-            icon: this.icon,
-        }
     }
 }
