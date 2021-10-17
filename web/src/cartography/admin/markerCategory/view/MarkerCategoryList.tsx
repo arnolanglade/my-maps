@@ -5,17 +5,6 @@ import {GridColDef, DataGrid, GridValueFormatterParams} from '@mui/x-data-grid';
 import {IconSetAutocomplete} from "../../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
 import {CategoryDatagridRow} from "../domain";
-import {
-    Divider,
-    Drawer,
-    IconButton as Icon,
-    List,
-    ListItem,
-    ListItemText,
-    Typography
-} from "@material-ui/core";
-import {ChevronLeft} from "@material-ui/icons";
-import {useHistory} from "react-router-dom";
 import {toast} from "react-toastify";
 import PageLayout from "../../../PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
@@ -64,7 +53,6 @@ const useStyles = makeStyles((theme) => ({
 
 const MarkerCategoryList: React.FC = () => {
     const classes = useStyles();
-    const history = useHistory();
     const {formatMessage} = useIntl();
     const [isDrawerOpen, setDrawerOpen] = useState<boolean>(false);
     const [categories, setCategories] = useState<CategoryDatagridRow[]>([]);
