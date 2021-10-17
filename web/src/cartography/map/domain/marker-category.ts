@@ -1,4 +1,4 @@
-import {CategoryDatagridRow} from "../../admin/markerCategory/domain";
+import {MarkerCategoryDataGridRow} from "../../admin/markerCategory/domain";
 
 export class Category {
     public readonly code: string;
@@ -11,7 +11,7 @@ export class Category {
         this.icon = state.icon;
     }
 
-    public toDatagridRow(): CategoryDatagridRow {
+    public toDatagridRow(): MarkerCategoryDataGridRow {
         return {
             id: this.code,
             code: this.code,

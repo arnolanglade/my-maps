@@ -1,0 +1,64 @@
+import React from 'react';
+import {useIntl} from "react-intl";
+import {DataGrid, GridRenderEditCellParams, GridValueFormatterParams} from "@mui/x-data-grid";
+import {MarkerCategoryDataGridRow} from "../../domain";
+import {IconSetAutocomplete, MarkerIcon} from "../../../../component";
+import {styled} from "@material-ui/core";
+
+const Icon = styled(MarkerIcon)(({ theme }) => ({
+    marginRight: theme.spacing(1),
+}));
+
+const MarkerCategoryDataGrid: React.FC<{
+    categories: MarkerCategoryDataGridRow[],
+    changeIcon: (code: string, icon: string) => void,
+}> = ({
+    categories,
+    changeIcon,
+}) => {
+    const {formatMessage} = useIntl();
+
+    return (
+        <DataGrid
+            pagination
+            pageSize={20}
+            columns={[
+                {
+                    field: 'code',
+                    headerName: formatMessage({id: 'code'}),
+                    flex: 1,
+                },
+                {
+                    field: 'icon',
+                    width: 300,
+                    headerName: formatMessage({id: 'icon'}),
+                    disableColumnMenu: true,
+                    editable: true,
+                    renderCell: (params: GridValueFormatterParams) => (
+                        <>
+                            <Icon icon={params.value as string} />
+                            {params.value}
+                        </>
+                    ),
+                    renderEditCell: (params: GridRenderEditCellParams) => (
+                        <IconSetAutocomplete
+                            value={params.value as string}
+                            onChange={async (selectedIcon: string) => {
+                                const {id, field, api} = params;
+                                await changeIcon(params.getValue(id, 'code') as string, selectedIcon);
+
+                                api.setEditCellValue({ id, field, value: selectedIcon });
+                                api.commitCellChange({ id, field });
+                                api.setCellMode(id, field, 'view');
+                            }}
+                        />
+                    )
+                }
+            ]}
+            rows={categories}
+        />
+    );
+}
+
+export default MarkerCategoryDataGrid;
+

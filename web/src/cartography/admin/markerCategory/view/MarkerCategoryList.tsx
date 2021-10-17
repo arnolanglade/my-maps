@@ -1,61 +1,16 @@
 import React, {useEffect, useState} from 'react';
-import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
-import {GridColDef, DataGrid, GridValueFormatterParams} from '@mui/x-data-grid';
-import {IconSetAutocomplete} from "../../../component";
 import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
-import {CategoryDatagridRow} from "../domain";
+import {MarkerCategoryDataGridRow} from "../domain";
 import {toast} from "react-toastify";
 import PageLayout from "../../../PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
-
-const drawerWidth = 500;
-
-const useStyles = makeStyles((theme) => ({
-    drawer: {
-        flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerTitle: {
-        padding: theme.spacing(1),
-        width: '100%'
-    },
-    drawerPaper: {
-        position: 'absolute',
-        zIndex: 1300,
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            height: 'calc(100vh - 56px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-            height: 'calc(100vh - 64px)',
-        },
-    },
-    drawerHeader: {
-        display: 'flex',
-        alignItems: 'center',
-        padding: theme.spacing(0, 1),
-        // necessary for content to be below app bar
-        ...theme.mixins.toolbar,
-        justifyContent: 'flex-end',
-    },
-    iconAutocomplete: {
-        lineHeight: '38px'
-    },
-}));
+import MarkerCategoryDataGrid from "./layout/MarkerCategoryDataGrid";
 
 const MarkerCategoryList: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const [isDrawerOpen, setDrawerOpen] = useState<boolean>(false);
-    const [categories, setCategories] = useState<CategoryDatagridRow[]>([]);
+    const [categories, setCategories] = useState<MarkerCategoryDataGridRow[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -91,31 +46,9 @@ const MarkerCategoryList: React.FC = () => {
                 onDrawerClose={closeDrawer}
             />
 
-            <DataGrid
-                pagination
-                pageSize={20}
-                columns={[
-                    {
-                        field: 'code',
-                        headerName: formatMessage({id: 'code'}),
-                        flex: 1,
-                    },
-                    {
-                        field: 'icon',
-                        width: 300,
-                        headerName: formatMessage({id: 'icon'}),
-                        renderCell: (params: GridValueFormatterParams) => (
-                            <IconSetAutocomplete
-                                value={params.value as string}
-                                className={classes.iconAutocomplete}
-                                onChange={async (selectedIcon: string) => {
-                                    await changeIcon(params.getValue(params.id, 'code') as string, selectedIcon)
-                                }}
-                            />
-                        )
-                    }
-                ] as GridColDef[]}
-                rows={categories}
+            <MarkerCategoryDataGrid
+                categories={categories}
+                changeIcon={changeIcon}
             />
         </PageLayout>
     );

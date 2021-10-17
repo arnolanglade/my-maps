@@ -1,3 +1,5 @@
-import {GridRowModel} from "@mui/x-data-grid";
-
-export type CategoryDatagridRow = GridRowModel;
+export type MarkerCategoryDataGridRow = {
+    id: string,
+    code: string,
+    icon: string,
+}

@@ -1,14 +1,16 @@
 import HttpClient from "../../../application/http/HttpClient";
-import {CategoryDatagridRow} from "./domain";
+import {MarkerCategoryDataGridRow} from "./domain";
 import {Category} from "../../map";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const getAllCategoriesToDisplayDatagrid = async (): Promise<CategoryDatagridRow[]> => {
+export const getAllCategoriesToDisplayDatagrid = async (): Promise<MarkerCategoryDataGridRow[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data.map(
-        (category: {code: string, icon: string}): CategoryDatagridRow => new Category(category).toDatagridRow()
+        (category: {code: string, icon: string}): MarkerCategoryDataGridRow => {
+            return {id: category.code, code: category.code, icon: category.icon}
+        }
     );
 }
 
