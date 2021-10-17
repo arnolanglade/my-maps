@@ -1,15 +1,21 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {GridColDef, DataGrid, GridValueFormatterParams} from '@mui/x-data-grid';
 import PageLayout from "../../../PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
+import CartographerDataGrid from "./layout/CartographerDataGrid";
+import {getAllCartographerDataGridRows} from "../use-cases";
+import {CartographerDataGridRow} from "../domain";
 
 const CartographerList: React.FC = () => {
     const {formatMessage} = useIntl();
     const [isDrawerOpen, setDrawerOpen] = useState<boolean>(false);
-    //const [categories, setCategories] = useState<CategoryDatagridRow[]>([]);
+    const [cartographers, setCartographers] = useState<CartographerDataGridRow[]>([]);
 
     useEffect(() => {
+        (async (): Promise<void> => {
+            const cartographers = await getAllCartographerDataGridRows();
+            setCartographers(cartographers);
+        })();
     }, []);
 
     const openDrawer = () => {
@@ -30,22 +36,8 @@ const CartographerList: React.FC = () => {
                 onDrawerClose={closeDrawer}
             />
 
-            <DataGrid
-                pagination
-                pageSize={20}
-                columns={[
-                    {
-                        field: 'username',
-                        headerName: formatMessage({id: 'username'}),
-                        flex: 1,
-                    },
-                    {
-                        field: 'isAdmin',
-                        width: 300,
-                        headerName: formatMessage({id: 'icon'}),
-                    }
-                ] as GridColDef[]}
-                rows={[]}
+            <CartographerDataGrid
+                cartographers={cartographers}
             />
         </PageLayout>
     );
