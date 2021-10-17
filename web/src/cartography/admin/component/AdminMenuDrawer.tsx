@@ -24,12 +24,12 @@ const MenuDrawer = styled(Drawer)(({ theme }) => ({
     },
 }));
 
-const DrawerTitle = styled('div')(({ theme }) => ({
+const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
     width: '100%',
 }));
 
-const DrawerHeader = styled(Typography)(({ theme }) => ({
+const DrawerHeader = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
