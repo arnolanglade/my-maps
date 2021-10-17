@@ -22,7 +22,7 @@ final class WebChangeCategoryIcon implements Controller
     ) {
     }
 
-    #[Route('/settings/categories/change-icon', name: 'change_icon_category', format: 'json', methods: ['POST'])]
+    #[Route('/admin/categories/change-icon', name: 'change_icon_category', format: 'json', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         /** @var ChangeCategoryIcon $command */

@@ -105,11 +105,11 @@ const AdminMenuDrawer: React.FC<{
 
             <List>
                 <MenuListItem
-                    path='/settings/categories'
+                    path='/admin/categories'
                     label='cartography.markerCategoryList'
                 />
                 <MenuListItem
-                    path='/settings/cartographers'
+                    path='/admin/cartographers'
                     label='cartography.cartographerList'
                 />
                 <MenuListItem

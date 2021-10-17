@@ -14,8 +14,8 @@ function App() {
             <AuthProvider>
                 <Router history={history}>
                     <Switch>
-                        <Route exact path="/settings/categories" component={MarkerCategoryList}/>
-                        <Route exact path="/settings/cartographers" component={CartographerList}/>
+                        <Route exact path="/admin/categories" component={MarkerCategoryList}/>
+                        <Route exact path="/admin/cartographers" component={CartographerList}/>
                         <Route exact path="/maps" component={MapEdition}/>
                         <Route exact path="/maps/:mapId" component={MapEdition}/>
                         <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>

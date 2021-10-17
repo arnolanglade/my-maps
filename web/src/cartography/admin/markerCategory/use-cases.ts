@@ -3,8 +3,8 @@ import {MarkerCategoryDataGridRow} from "./domain";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const getAllCategoriesToDisplayDatagrid = async (): Promise<MarkerCategoryDataGridRow[]> => {
-    const response = await httpClient.get(`/categories`);
+export const getAllCategoriesDataGridRows = async (): Promise<MarkerCategoryDataGridRow[]> => {
+    const response = await httpClient.get(`/admin/categories`);
 
     return response.data.map(
         (category: {code: string, icon: string}): MarkerCategoryDataGridRow => {
@@ -14,7 +14,7 @@ export const getAllCategoriesToDisplayDatagrid = async (): Promise<MarkerCategor
 }
 
 export const changeCategoryIcon = async (categoryCode: string, icon: string): Promise<void> => {
-    await httpClient.post(`/settings/categories/change-icon`, {
+    await httpClient.post(`/admin/categories/change-icon`, {
         categoryCode,
         icon
     });

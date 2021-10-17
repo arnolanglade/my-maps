@@ -1,8 +1,8 @@
-import {getAllCategoriesToDisplayDatagrid} from "./use-cases";
+import {getAllCategoriesDataGridRows} from "./use-cases";
 
 describe('marker category use cases', () => {
     test('it gets all categories to display them on a datagrid', async () => {
-        HttpMock.onGet('/categories').reply(200, [
+        HttpMock.onGet('/admin/categories').reply(200, [
             {
                 code: 'bar',
                 icon: 'bar-icon'
@@ -13,7 +13,7 @@ describe('marker category use cases', () => {
             },
         ]);
 
-        const categories = await getAllCategoriesToDisplayDatagrid();
+        const categories = await getAllCategoriesDataGridRows();
 
         expect(categories).toEqual([
             {

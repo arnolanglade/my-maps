@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-cases";
+import {changeCategoryIcon, getAllCategoriesDataGridRows} from "../use-cases";
 import {MarkerCategoryDataGridRow} from "../domain";
 import {toast} from "react-toastify";
 import PageLayout from "../../../PageLayout";
@@ -14,7 +14,7 @@ const MarkerCategoryList: React.FC = () => {
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const categories = await getAllCategoriesToDisplayDatagrid();
+            const categories = await getAllCategoriesDataGridRows();
             setCategories(categories);
         })();
     }, []);

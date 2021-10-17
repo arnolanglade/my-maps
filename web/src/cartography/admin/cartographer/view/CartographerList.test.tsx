@@ -5,7 +5,7 @@ import IntlProvider from "../../../../application/i18n";
 
 describe('Cartographer list view', () => {
     test('displays a data grid of a cartographer', async () => {
-        HttpMock.onGet('/settings/cartographers').reply(200, [
+        HttpMock.onGet('/admin/cartographers').reply(200, [
             {
                 id: 'ada9ff06-f513-4514-bb92-15e1422a72e2',
                 username: 'arn0',
@@ -33,7 +33,7 @@ describe('Cartographer list view', () => {
     });
 
     test('opens and closes the admin menu drawer', async () => {
-        HttpMock.onGet('/settings/cartographers').reply(200, []);
+        HttpMock.onGet('/admin/cartographers').reply(200, []);
 
         render(
             <IntlProvider>
