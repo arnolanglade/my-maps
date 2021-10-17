@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-case";
+import {changeCategoryIcon, getAllCategoriesToDisplayDatagrid} from "../use-cases";
 import {MarkerCategoryDataGridRow} from "../domain";
 import {toast} from "react-toastify";
 import PageLayout from "../../../PageLayout";

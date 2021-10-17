@@ -1,6 +1,5 @@
 import HttpClient from "../../../application/http/HttpClient";
 import {MarkerCategoryDataGridRow} from "./domain";
-import {Category} from "../../map";
 
 const httpClient: HttpClient = new HttpClient();
 
