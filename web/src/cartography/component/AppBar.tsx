@@ -63,7 +63,7 @@ const MapAppBar: React.FC<{
                 <Toolbar className={classes.menu}>
                     <>
                         <IconButton
-                            data-testid="openMapListDrawer"
+                            data-testid="openDrawer"
                             color="inherit"
                             aria-label="open drawer"
                             onClick={onOpenMenu}

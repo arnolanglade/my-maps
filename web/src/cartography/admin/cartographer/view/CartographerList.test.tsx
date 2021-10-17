@@ -1,5 +1,5 @@
 import React from 'react';
-import {render, screen, waitFor} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import CartographerList from "./CartographerList";
 import IntlProvider from "../../../../application/i18n";
 
@@ -20,13 +20,30 @@ describe('Cartographer list view', () => {
 
         render(
             <IntlProvider>
-                <CartographerList />
+                <CartographerList/>
             </IntlProvider>
         )
 
         await waitFor(() => {
             expect(screen.getByText('arn0')).toBeInTheDocument();
             expect(screen.getByText('marie')).toBeInTheDocument();
+        })
+    });
+
+    test('opens and closes the admin menu drawer', async () => {
+        HttpMock.onGet('/settings/cartographers').reply(200, []);
+
+        render(
+            <IntlProvider>
+                <CartographerList/>
+            </IntlProvider>
+        )
+        await waitFor(() => {
+            fireEvent.click(screen.getByTestId('openDrawer'));
+            expect(screen.getByText('Administration')).toBeVisible();
+
+            fireEvent.click(screen.getByTestId('closeDrawer'));
+            expect(screen.queryByText('Administration')).not.toBeVisible();
         })
     });
 });

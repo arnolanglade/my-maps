@@ -93,7 +93,10 @@ const AdminMenuDrawer: React.FC<{
                 <DrawerTitle>
                     {formatMessage({id: 'administration'})}
                 </DrawerTitle>
-                <IconButton onClick={onDrawerClose}>
+                <IconButton
+                    onClick={onDrawerClose}
+                    data-testid='closeDrawer'
+                >
                     <ChevronLeft/>
                 </IconButton>
             </DrawerHeader>
