@@ -13,7 +13,7 @@ const CartographerDataGrid: React.FC<{
     return (
         <DataGrid
             pagination
-            autoPageSize
+            pageSize={20}
             columns={[
                 {
                     field: 'username',

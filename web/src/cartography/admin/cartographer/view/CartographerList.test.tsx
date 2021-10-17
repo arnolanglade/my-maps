@@ -20,7 +20,9 @@ describe('Cartographer list view', () => {
 
         render(
             <IntlProvider>
-                <CartographerList/>
+                <div style={{ height: 400, width: '100%' }}>
+                    <CartographerList/>
+                </div>
             </IntlProvider>
         )
 
