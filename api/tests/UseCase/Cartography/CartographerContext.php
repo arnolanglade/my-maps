@@ -151,4 +151,23 @@ class CartographerContext implements Context
 
         return \array_map('trim', \explode(',', $listOfCartographers));
     }
+
+    /**
+     * @When :username gets all registered cartographers
+     */
+    public function pepitoGetsAllRegisteredCartographers($username)
+    {
+        $this->response = $this->httpClient->login($username)->get('get_all_registered_cartographers');
+    }
+
+    /**
+     * @Then Pepito does not get any cartographers
+     */
+    public function pepitoDoesNotGetAnyCartographers()
+    {
+        Assert::eq(
+            $this->response->getContent(),
+            '[]'
+        );
+    }
 }

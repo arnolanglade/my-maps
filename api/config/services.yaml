@@ -67,6 +67,10 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
+    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\GetAllCartographersDataGridRowsHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+        autoconfigure: false
+
     # Map
     MyMaps\Domain\Cartography\Command\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'
     MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'
