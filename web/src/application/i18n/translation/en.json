@@ -17,6 +17,7 @@
   "address": "Address",
   "icon": "Icon",
   "validate": "Validate",
+  "isAdmin": "Admin",
   "formSubmissionError": "An error occurred, please try again.",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",

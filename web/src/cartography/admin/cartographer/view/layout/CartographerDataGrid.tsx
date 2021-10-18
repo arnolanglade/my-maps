@@ -23,8 +23,10 @@ const CartographerDataGrid: React.FC<{
                 },
                 {
                     field: 'isAdmin',
-                    width: 300,
-                    headerName: formatMessage({id: 'icon'}),
+                    width: 150,
+                    type: 'boolean',
+                    disableColumnMenu: false,
+                    headerName: formatMessage({id: 'isAdmin'}),
                 }
             ]}
             rows={cartographers}
