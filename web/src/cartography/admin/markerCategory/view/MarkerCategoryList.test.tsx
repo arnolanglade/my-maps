@@ -4,8 +4,8 @@ import IntlProvider from "../../../../application/i18n";
 import MarkerCategoryList from "./MarkerCategoryList";
 
 describe('Marker category list view', () => {
-    test('displays a data grid of a marker categories', async () => {
-        HttpMock.onGet('/admin/categories').reply(200, [
+    test('should display a data grid of a marker categories', async () => {
+        HttpMock.onGet('/categories').reply(200, [
             {
                 code: 'pub',
                 icon: 'bar'

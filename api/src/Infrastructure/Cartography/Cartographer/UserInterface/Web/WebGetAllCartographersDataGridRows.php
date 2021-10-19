@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class WebGetAllRegisteredCartographers implements Controller
+final class WebGetAllCartographersDataGridRows implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,
@@ -20,7 +20,7 @@ final class WebGetAllRegisteredCartographers implements Controller
     ) {
     }
 
-    #[Route('/admin/cartographers', name: 'get_all_registered_cartographers', format: 'json', methods: ['GET'])]
+    #[Route('/admin/cartographers', name: 'get_all_cartographers_data_grid_rows', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';

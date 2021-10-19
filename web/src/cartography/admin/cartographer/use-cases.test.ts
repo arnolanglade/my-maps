@@ -1,7 +1,7 @@
 import {getAllCartographerDataGridRows} from "./use-cases";
 
 describe('cartographers use cases', () => {
-    test('it gets all cartographer datagrid rows', async () => {
+    test('should gets all cartographer datagrid rows', async () => {
         HttpMock.onGet('/admin/cartographers').reply(200, [
             {
                 id: 'ada9ff06-f513-4514-bb92-15e1422a72e2',

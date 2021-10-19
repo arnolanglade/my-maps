@@ -157,7 +157,7 @@ class CartographerContext implements Context
      */
     public function pepitoGetsAllRegisteredCartographers($username)
     {
-        $this->response = $this->httpClient->login($username)->get('get_all_registered_cartographers');
+        $this->response = $this->httpClient->login($username)->get('get_all_cartographers_data_grid_rows');
     }
 
     /**

@@ -10,12 +10,12 @@ import MarkerCategoryDataGrid from "./layout/MarkerCategoryDataGrid";
 const MarkerCategoryList: React.FC = () => {
     const {formatMessage} = useIntl();
     const [isDrawerOpen, setDrawerOpen] = useState<boolean>(false);
-    const [categories, setCategories] = useState<MarkerCategoryDataGridRow[]>([]);
+    const [markerCategories, setMarkerCategories] = useState<MarkerCategoryDataGridRow[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
             const categories = await getAllCategoriesDataGridRows();
-            setCategories(categories);
+            setMarkerCategories(categories);
         })();
     }, []);
 
@@ -47,7 +47,7 @@ const MarkerCategoryList: React.FC = () => {
             />
 
             <MarkerCategoryDataGrid
-                categories={categories}
+                markerCategories={markerCategories}
                 changeIcon={changeIcon}
             />
         </PageLayout>

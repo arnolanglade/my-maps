@@ -10,10 +10,10 @@ const Icon = styled(MarkerIcon)(({ theme }) => ({
 }));
 
 const MarkerCategoryDataGrid: React.FC<{
-    categories: MarkerCategoryDataGridRow[],
+    markerCategories: MarkerCategoryDataGridRow[],
     changeIcon: (code: string, icon: string) => void,
 }> = ({
-    categories,
+    markerCategories,
     changeIcon,
 }) => {
     const {formatMessage} = useIntl();
@@ -56,7 +56,7 @@ const MarkerCategoryDataGrid: React.FC<{
                     )
                 }
             ]}
-            rows={categories}
+            rows={markerCategories}
         />
     );
 }

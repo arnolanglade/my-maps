@@ -4,7 +4,7 @@ import CartographerList from "./CartographerList";
 import IntlProvider from "../../../../application/i18n";
 
 describe('Cartographer list view', () => {
-    test('displays a data grid of a cartographer', async () => {
+    test('should display a data grid of a cartographer', async () => {
         HttpMock.onGet('/admin/cartographers').reply(200, [
             {
                 id: 'ada9ff06-f513-4514-bb92-15e1422a72e2',

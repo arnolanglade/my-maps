@@ -2,7 +2,7 @@ import {getAllCategoriesDataGridRows} from "./use-cases";
 
 describe('marker category use cases', () => {
     test('it gets all categories to display them on a datagrid', async () => {
-        HttpMock.onGet('/admin/categories').reply(200, [
+        HttpMock.onGet('/categories').reply(200, [
             {
                 code: 'bar',
                 icon: 'bar-icon'

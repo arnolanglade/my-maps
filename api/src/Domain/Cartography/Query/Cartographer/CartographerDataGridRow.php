@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\Cartographer;
 
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 
-final class CartographerDataGridRow
+final class CartographerDataGridRow implements ReadModel
 {
     public function __construct(
         private string $username,
@@ -28,6 +29,9 @@ final class CartographerDataGridRow
             });
     }
 
+    /**
+     * @return array{id: string, username: string, isAdmin: bool}
+     */
     public function normalize(): array
     {
         return [
