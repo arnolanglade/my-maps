@@ -4,7 +4,7 @@ import {MarkerCategoryDataGridRow} from "./domain";
 const httpClient: HttpClient = new HttpClient();
 
 export const getAllCategoriesDataGridRows = async (): Promise<MarkerCategoryDataGridRow[]> => {
-    const response = await httpClient.get(`/admin/categories`);
+    const response = await httpClient.get(`/categories`);
 
     return response.data.map(
         (category: {code: string, icon: string}): MarkerCategoryDataGridRow => {

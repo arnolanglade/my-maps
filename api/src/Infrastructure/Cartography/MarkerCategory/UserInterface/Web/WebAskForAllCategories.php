@@ -18,7 +18,7 @@ final class WebAskForAllCategories implements Controller
     {
     }
 
-    #[Route('/admin/categories', name: 'ask_for_all_categories', format: 'json', methods: ['GET'])]
+    #[Route('   /categories', name: 'ask_for_all_categories', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
