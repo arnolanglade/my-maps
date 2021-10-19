@@ -42,7 +42,7 @@ class CartographerSpec extends ObjectBehavior
         ]);
     }
 
-    function it checks if another profile has the same state()
+    function it checks if another cartographer has the same state()
     {
         $this->hasSameState(new Cartographer('Pepito'))
             ->shouldReturn(true);

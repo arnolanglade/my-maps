@@ -1,4 +1,4 @@
-import {getAllCategoriesToDisplayDatagrid} from "./use-case";
+import {getAllCategoriesDataGridRows} from "./use-cases";
 
 describe('marker category use cases', () => {
     test('it gets all categories to display them on a datagrid', async () => {
@@ -13,7 +13,7 @@ describe('marker category use cases', () => {
             },
         ]);
 
-        const categories = await getAllCategoriesToDisplayDatagrid();
+        const categories = await getAllCategoriesDataGridRows();
 
         expect(categories).toEqual([
             {

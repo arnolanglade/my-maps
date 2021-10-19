@@ -7,12 +7,29 @@ Feature: Cartographer
     Given Pepito has created an account
     Then Pepito is registered as cartographer
 
+  ### Open profile
+
   Scenario: A cartographer opens profile information
     Given the following cartographers "Pepito"
     When Pepito opens his profile
     Then Pepito gets his profile information
 
+  ### Get all cartographers
+
   Scenario: A cartographer asks for all registered cartographers
     Given the following cartographers "Pepito, Arnaud, Laure"
     When Pepito asks for all cartographers
     Then Pepito gets the cartographers "Arnaud, Laure"
+
+  ### Get all cartographer data grid rows
+
+  Scenario: Only cartographers who are administrator can list all cartographers
+    Given an administrator "arn0"
+    And the following cartographers "Pepito, Laure"
+    When arn0 gets all registered cartographers
+    Then Pepito gets the cartographers "arn0, Pepito, Laure"
+
+  Scenario: A single cartographer cannot list all cartographers
+    And the following cartographers "Pepito"
+    When Pepito gets all registered cartographers
+    Then Pepito does not get any cartographers

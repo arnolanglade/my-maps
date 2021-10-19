@@ -17,5 +17,10 @@ interface Cartographers
     /**
      * @throws \LogicException
      */
-    public function all(string $cartographer): ReadModel;
+    public function askForAllCartographers(string $cartographer): ReadModel;
+
+    /**
+     * @throws \LogicException
+     */
+    public function getAllCartographersDataGridRows(string $username): ReadModel;
 }

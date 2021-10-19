@@ -12,11 +12,12 @@
   "password": "Password",
   "secondPassword": "Confirm your password",
   "email": "Email Address",
-  "category": "Category",
+  "code": "Code",
   "administration": "Administration",
   "address": "Address",
   "icon": "Icon",
   "validate": "Validate",
+  "isAdmin": "Admin",
   "formSubmissionError": "An error occurred, please try again.",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
@@ -50,7 +51,7 @@
   "cartography.deleteMarker": "Delete this marker from the map",
   "cartography.updateMarker": "Update marker",
   "cartography.createMap": "Create a new map",
-  "cartography.MarkerCategoryList": "Category Management",
+  "cartography.markerCategoryList": "Marker category list",
   "cartography.mapEdition": "Edit your maps",
   "cartography.categoryIconHaveBeenChanged": "The category icon has been changed",
   "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
@@ -67,5 +68,6 @@
   "cartography.addMediaToGallery": "Add new photos to the gallery",
   "cartography.backToTheMap": "Back to the map",
   "cartography.mediaGalleryEmpty": "Your gallery is empty",
-  "cartography.dropzoneInput": "Drag Files or Click to Browse"
+  "cartography.dropzoneInput": "Drag Files or Click to Browse",
+  "cartography.cartographerList": "Cartographer list"
 }

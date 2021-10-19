@@ -56,7 +56,7 @@ const PageLayout: React.FC<{
     let openSettings;
     if (authContext?.profile?.isAdmin) {
         openSettings = () => {
-            history.push(`/categories`);
+            history.push(`/admin/categories`);
         }
     }
 

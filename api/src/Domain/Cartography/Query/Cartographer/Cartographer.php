@@ -35,6 +35,6 @@ final class Cartographer implements ReadModel
 
     public function hasSameState(Cartographer $cartographer): bool
     {
-        return md5(serialize($this)) === md5(serialize($cartographer));
+        return $this == $cartographer;
     }
 }

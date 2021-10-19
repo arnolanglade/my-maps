@@ -7,6 +7,7 @@ namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query;
 use Doctrine\DBAL\Driver\Connection;
 use Doctrine\DBAL\Driver\Result;
 use MyMaps\Domain\Cartography\Query\Cartographer\Cartographer;
+use MyMaps\Domain\Cartography\Query\Cartographer\CartographerDataGridRow;
 use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
 use MyMaps\Domain\Cartography\Query\Cartographer\UnknownProfile;
@@ -38,7 +39,7 @@ class PostgreSqlCartographers implements Cartographers
         return Profile::fromState($profile);
     }
 
-    public function all(string $cartographer): SetOfReadModel
+    public function askForAllCartographers(string $cartographer): SetOfReadModel
     {
         $executeQuery = function (string $cartographer): \Generator {
             try {
@@ -59,5 +60,31 @@ class PostgreSqlCartographers implements Cartographers
         };
 
         return new SetOfReadModel($executeQuery($cartographer));
+    }
+
+    public function getAllCartographersDataGridRows(string $username): SetOfReadModel
+    {
+        $executeQuery = function ($username): \Generator {
+            try {
+                /** @var Result $statement */
+                /* @phpstan-ignore-next-line */
+                $statement = $this->connection->executeQuery(<<<SQL
+                    SELECT username, "isAdmin" FROM cartographer
+                    WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username) 
+                    ORDER BY username ASC
+                    SQL,
+                    ['username' => $username]
+                );
+
+                while ($category = $statement->fetchAssociative()) {
+                    /* @phpstan-ignore-next-line */
+                    yield CartographerDataGridRow::fromState($category);
+                }
+            } catch (\Exception $e) {
+                throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+            }
+        };
+
+        return new SetOfReadModel($executeQuery($username));
     }
 }
