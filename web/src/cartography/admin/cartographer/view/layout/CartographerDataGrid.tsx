@@ -25,7 +25,7 @@ const CartographerDataGrid: React.FC<{
                     field: 'isAdmin',
                     width: 150,
                     type: 'boolean',
-                    disableColumnMenu: false,
+                    disableColumnMenu: true,
                     headerName: formatMessage({id: 'isAdmin'}),
                 }
             ]}

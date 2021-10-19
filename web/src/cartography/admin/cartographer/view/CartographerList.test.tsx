@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import CartographerList from "./CartographerList";
 import IntlProvider from "../../../../application/i18n";
 
