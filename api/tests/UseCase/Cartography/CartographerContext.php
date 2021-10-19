@@ -157,7 +157,9 @@ class CartographerContext implements Context
      */
     public function pepitoGetsAllRegisteredCartographers($username)
     {
-        $this->response = $this->httpClient->login($username)->get('get_all_cartographers_data_grid_rows');
+        $this->response = $this->httpClient
+            ->login($username)
+            ->get('get_all_cartographers_data_grid_rows');
     }
 
     /**
@@ -169,5 +171,34 @@ class CartographerContext implements Context
             $this->response->getContent(),
             '[]'
         );
+    }
+
+    /**
+     * @When :administrator grants :cartographer to premium cartographer
+     */
+    public function arnGrantPepitoToPremiumCartographer($administrator, $cartographer)
+    {
+        $this->response = $this->httpClient
+            ->login($administrator)
+            ->post(
+                'grant_to_premium_cartographer',
+                [
+                    'administrator' => $administrator,
+                    'cartographer' => $cartographer,
+                    'isPremium' => true,
+                ]
+            );
+    }
+
+    /**
+     * @Then :username is a premium cartographer
+     */
+    public function pepitoIsAPremiumCartographer($username)
+    {
+        Assert::eq( $this->response->getStatusCode(), 200);
+
+        $cartographer = $this->cartographers->get(new Username($username));
+
+        Assert::true($cartographer->isPremium());
     }
 }

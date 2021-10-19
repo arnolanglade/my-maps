@@ -47,6 +47,11 @@ final class Cartographer
         return (bool) ((string) $this->role);
     }
 
+    public function isPremium(): bool
+    {
+        // TODO: write logic here
+    }
+
     /**
      * @return array{username: string, email: string}
      */

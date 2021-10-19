@@ -30,6 +30,14 @@ Feature: Cartographer
     Then Pepito gets the cartographers "arn0, Pepito, Laure"
 
   Scenario: A single cartographer cannot list all cartographers
-    And the following cartographers "Pepito"
+    Given the following cartographers "Pepito"
     When Pepito gets all registered cartographers
     Then Pepito does not get any cartographers
+
+  ### Grant to premium cartographer
+
+  Scenario:
+    Given an administrator "arn0"
+    And the following cartographers "Pepito, Laure"
+    When arn0 grants Pepito to premium cartographer
+    Then Pepito is a premium cartographer

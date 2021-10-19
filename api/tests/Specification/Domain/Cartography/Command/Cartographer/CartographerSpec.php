@@ -67,6 +67,11 @@ class CartographerSpec extends ObjectBehavior
         $this->isAdmin()->shouldReturn(true);
     }
 
+    function it checks if cartographer is a premium cartographer()
+    {
+        $this->isPremium()->shouldReturn(true);
+    }
+
     function it raises an error if the given state do not has expected keys()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[]]);
