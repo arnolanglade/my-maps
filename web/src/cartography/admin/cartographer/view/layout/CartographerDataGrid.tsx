@@ -39,7 +39,7 @@ const CartographerDataGrid: React.FC<{
                                 const {id, field, api} = params;
                                 await onGrantToPremiumCartographer(params.getValue(id, 'username') as string, value);
 
-                                api.setEditCellValue({ id, field, value: event.target.checked});
+                                api.setEditCellValue({ id, field, value});
                                 api.commitCellChange({ id, field });
                                 api.setCellMode(id, field, 'view');
                             }}
