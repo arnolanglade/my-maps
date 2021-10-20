@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\GrantToPremiumCartographer;
+use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatus;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -15,7 +15,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class WebGrantToPremiumCartographer implements Controller
+final class WebToggleCartographerPremiumStatus implements Controller
 {
     public function __construct(
         private TokenStorageInterface $tokenStorage,
@@ -25,21 +25,21 @@ final class WebGrantToPremiumCartographer implements Controller
     }
 
     #[Route(
-        '/admin/cartographer/grant-to-premium-cartographer',
-        name: 'grant_to_premium_cartographer',
+        '/admin/cartographer/toggleCartographerPremiumStatus',
+        name: 'toggle_cartographer_premium_status',
         methods: ['POST'],
         format: 'json'
     )]
     public function __invoke(Request $request): Response
     {
-        /** @var GrantToPremiumCartographer $command */
+        /** @var ToggleCartographerPremiumStatus $command */
         $command = $this->serializer->deserialize(
             $request->getContent(),
-            GrantToPremiumCartographer::class,
+            ToggleCartographerPremiumStatus::class,
             'json',
             [
                 AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
-                    GrantToPremiumCartographer::class => [
+                    ToggleCartographerPremiumStatus::class => [
                         'administrator' => $this->tokenStorage->getToken()?->getUsername() ?? '',
                     ],
                 ],

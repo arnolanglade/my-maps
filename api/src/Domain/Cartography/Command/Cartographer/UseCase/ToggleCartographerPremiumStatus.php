@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Cartographer\UseCase;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 
-final class GrantToPremiumCartographer implements Command
+final class ToggleCartographerPremiumStatus implements Command
 {
     public function __construct(
         private string $administrator,

@@ -49,7 +49,7 @@ final class Cartographer
         );
     }
 
-    public function grantToPremiumCartographer(bool $isPremium): void
+    public function toggleCartographerPremiumStatus(bool $isPremium): void
     {
         $this->isPremium = new IsPremium($isPremium);
     }

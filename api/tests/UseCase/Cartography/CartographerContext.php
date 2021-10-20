@@ -181,7 +181,7 @@ class CartographerContext implements Context
         $this->response = $this->httpClient
             ->login($administrator)
             ->post(
-                route: 'grant_to_premium_cartographer',
+                route: 'toggle_cartographer_premium_status',
                 body: [
                     'administrator' => $administrator,
                     'cartographer' => $cartographer,
