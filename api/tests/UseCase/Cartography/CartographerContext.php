@@ -9,11 +9,9 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
 use MyMaps\Domain\Cartography\Command\Cartographer\Role;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographers;
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
@@ -97,7 +95,8 @@ class CartographerContext implements Context
             $this->cartographers->add(new Cartographer(
                 new Username($cartographer),
                 new Email("$cartographer@gmail.com"),
-                Role::cartographer()
+                IsPremium::no(),
+                Role::cartographer(),
             ));
         }
     }
@@ -113,6 +112,7 @@ class CartographerContext implements Context
                 new Cartographer(
                     new Username($cartographer),
                     new Email("$cartographer@email.com"),
+                    IsPremium::no(),
                     Role::administrator()
                 )
             );
@@ -183,9 +183,7 @@ class CartographerContext implements Context
             ->post(
                 'grant_to_premium_cartographer',
                 [
-                    'administrator' => $administrator,
                     'cartographer' => $cartographer,
-                    'isPremium' => true,
                 ]
             );
     }

@@ -25,13 +25,13 @@ final class Cartographer
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['username', 'email', 'isAdmin']))
+        return (new State($state, ['username', 'email', 'isAdmin', 'isPremium']))
             ->toObject(function (array $state) {
                 $cartographer = new self(
                     new Username($state['username']),
                     new Email($state['email']),
-                    IsPremium::no(),
-                    new Role((bool) $state['isAdmin'])
+                    new IsPremium($state['isPremium']),
+                    new Role((bool) $state['isAdmin']),
                 );
                 $cartographer->eraseRecordedEvents();
 
@@ -47,6 +47,11 @@ final class Cartographer
             IsPremium::no(),
             new Role($isAdmin),
         );
+    }
+
+    public function grantToPremiumCartographer(): void
+    {
+        $this->isPremium = IsPremium::yes();
     }
 
     public function isAdmin(): bool
@@ -67,6 +72,7 @@ final class Cartographer
         return [
             'username' => (string) $this->username,
             'email' => (string) $this->email,
+            'isPremium' => $this->isPremium->toState(),
             'isAdmin' => (string) $this->role,
         ];
     }

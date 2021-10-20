@@ -45,6 +45,7 @@ class CartographerSpec extends ObjectBehavior
         $this->toState()->shouldReturn([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
+            'isPremium' => true,
             'isAdmin' => '1',
         ]);
     }
@@ -54,13 +55,14 @@ class CartographerSpec extends ObjectBehavior
         $account = $this::fromState([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
+            'isPremium' => true,
             'isAdmin' => '1',
         ]);
 
         $account->hasSameState(new Cartographer(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            IsPremium::no(),
+            IsPremium::yes(),
             Role::administrator(),
         ))->shouldReturn(true);
         $account->areRecordedEventsEmpties()->shouldReturn(true);
@@ -69,6 +71,12 @@ class CartographerSpec extends ObjectBehavior
     function it checks if cartographer is an admin()
     {
         $this->isAdmin()->shouldReturn(true);
+    }
+
+    function it grant a premium cartographer()
+    {
+        $this->grantToPremiumCartographer();
+        $this->isPremium()->shouldReturn(true);
     }
 
     function it checks if cartographer is a premium cartographer()

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\GrantToPremiumCartographer;
 use MyMaps\Infrastructure\Application\Controller;
-use MyMaps\Libraries\MessageBus\Query\QueryBus;
+use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -15,21 +15,22 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 final class WebGrantToPremiumCartographer implements Controller
 {
     public function __construct(
-        private TokenStorageInterface $tokenStorage
+        private TokenStorageInterface $tokenStorage,
+        private CommandBus $commandBus
     ) {
     }
 
     #[Route(
-        '/admin/cartographer/grant-to-premium-cartographer',
+        '/admin/cartographer/{cartographer}/grant-to-premium-cartographer',
         name: 'grant_to_premium_cartographer',
         methods: ['POST'],
         format: 'json'
     )]
-    public function __invoke(): Response
+    public function __invoke(string $cartographer): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
-//        $response = $this->queryBus->handle(new AskForAllCartographers($cartographer))->normalize();
+        $administrator = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $this->commandBus->handle(new GrantToPremiumCartographer($administrator, $cartographer));
 
-        return new JsonResponse([]);
+        return new JsonResponse();
     }
 }

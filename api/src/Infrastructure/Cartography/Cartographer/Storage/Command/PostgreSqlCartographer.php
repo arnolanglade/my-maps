@@ -23,8 +23,12 @@ class PostgreSqlCartographer implements Cartographers
     public function get(Username $username): Cartographer
     {
         $statement = $this->executeQuery(
-            'SELECT username, email, "isAdmin" FROM cartographer WHERE username = :username',
-            ['username' => (string) $username]
+            'SELECT username, email, "isAdmin", "isPremium" FROM cartographer WHERE username = :username',
+            ['username' => (string) $username],
+            [
+                'isAdmin' => \PDO::PARAM_BOOL,
+                'isPremium' => \PDO::PARAM_BOOL,
+            ]
         );
 
         if (false === $cartographer = $statement->fetchAssociative()) {
@@ -37,9 +41,19 @@ class PostgreSqlCartographer implements Cartographers
 
     public function add(Cartographer $cartographer): void
     {
-        $this->executeQuery(
-            'INSERT INTO cartographer (username, email, "isAdmin") VALUES (:username, :email, :isAdmin)',
-            $cartographer->toState()
+        $this->executeQuery(<<<SQL
+            INSERT INTO cartographer (username, email, "isAdmin", "isPremium") 
+            VALUES (:username, :email, :isAdmin, :isPremium)
+            ON CONFLICT (username)
+            DO UPDATE SET 
+                "isAdmin" = :isAdmin,
+                "isPremium" = :isPremium
+            SQL,
+            $cartographer->toState(),
+            [
+                'isAdmin' => \PDO::PARAM_BOOL,
+                'isPremium' => \PDO::PARAM_BOOL,
+            ]
         );
 
         foreach ($cartographer->recordedMessages() as $event) {
@@ -49,11 +63,12 @@ class PostgreSqlCartographer implements Cartographers
 
     /**
      * @param array<string, string|null> $data
+     * @param array<string, int>         $types
      */
-    private function executeQuery(string $sql, array $data): Result
+    private function executeQuery(string $sql, array $data, array $types = []): Result
     {
         try {
-            return $this->connection->executeQuery($sql, $data);
+            return $this->connection->executeQuery($sql, $data, $types);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }

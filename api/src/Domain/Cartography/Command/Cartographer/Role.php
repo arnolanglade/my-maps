@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
-use JetBrains\PhpStorm\Pure;
-
 final class Role implements \Stringable
 {
     public function __construct(private bool $isAdmin)
@@ -17,7 +15,7 @@ final class Role implements \Stringable
         return new self(true);
     }
 
-    static function cartographer(): self
+    public static function cartographer(): self
     {
         return new self(false);
     }
