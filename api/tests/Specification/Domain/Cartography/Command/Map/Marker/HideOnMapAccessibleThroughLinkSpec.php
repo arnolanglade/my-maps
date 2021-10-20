@@ -17,6 +17,16 @@ class HideOnMapAccessibleThroughLinkSpec extends ObjectBehavior
         $this->shouldHaveType(HideOnMapAccessibleThroughLink::class);
     }
 
+    function it hides a marker accesible through link()
+    {
+        $this::no()->shouldBeLike(new HideOnMapAccessibleThroughLink(false));
+    }
+
+    function it displayed a marker accesible through link()
+    {
+        $this::yes()->shouldBeLike(new HideOnMapAccessibleThroughLink(true));
+    }
+
     function its state representation is a boolean()
     {
         $this->toState()->shouldReturn(true);

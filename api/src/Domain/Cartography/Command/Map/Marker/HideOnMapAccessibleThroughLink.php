@@ -15,4 +15,14 @@ final class HideOnMapAccessibleThroughLink
     {
         return $this->value;
     }
+
+    public static function no(): self
+    {
+        return new self(false);
+    }
+
+    public static function yes(): self
+    {
+        return new self(true);
+    }
 }
