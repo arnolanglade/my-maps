@@ -49,9 +49,9 @@ final class Cartographer
         );
     }
 
-    public function grantToPremiumCartographer(): void
+    public function grantToPremiumCartographer(bool $isPremium): void
     {
-        $this->isPremium = IsPremium::yes();
+        $this->isPremium = new IsPremium($isPremium);
     }
 
     public function isAdmin(): bool

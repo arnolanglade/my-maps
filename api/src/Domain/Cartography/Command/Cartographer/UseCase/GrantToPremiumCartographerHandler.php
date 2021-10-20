@@ -17,7 +17,7 @@ final class GrantToPremiumCartographerHandler
     public function __invoke(GrantToPremiumCartographer $command): void
     {
         $cartographer = $this->cartographers->get(new Username($command->cartographer()));
-        $cartographer->grantToPremiumCartographer();
+        $cartographer->grantToPremiumCartographer($command->isPremium());
 
         $this->cartographers->add($cartographer);
     }

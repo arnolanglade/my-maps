@@ -75,8 +75,8 @@ class CartographerSpec extends ObjectBehavior
 
     function it grant a premium cartographer()
     {
-        $this->grantToPremiumCartographer();
-        $this->isPremium()->shouldReturn(true);
+        $this->grantToPremiumCartographer(false);
+        $this->isPremium()->shouldReturn(false);
     }
 
     function it checks if cartographer is a premium cartographer()

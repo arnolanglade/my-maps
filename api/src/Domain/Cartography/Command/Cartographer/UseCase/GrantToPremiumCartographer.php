@@ -11,6 +11,7 @@ final class GrantToPremiumCartographer implements Command
     public function __construct(
         private string $administrator,
         private string $cartographer,
+        private bool $isPremium,
     ) {
     }
 
@@ -22,5 +23,10 @@ final class GrantToPremiumCartographer implements Command
     public function administrator(): string
     {
         return $this->administrator;
+    }
+
+    public function isPremium(): bool
+    {
+        return $this->isPremium;
     }
 }
