@@ -14,6 +14,7 @@ final class Cartographer
     public function __construct(
         private Username $username,
         private Email $email,
+        private IsPremium $isPremium,
         private Role $role
     ) {
         $this->recordEvent(new CartographerRegistered($username, $email, $role));
@@ -29,6 +30,7 @@ final class Cartographer
                 $cartographer = new self(
                     new Username($state['username']),
                     new Email($state['email']),
+                    IsPremium::no(),
                     new Role((bool) $state['isAdmin'])
                 );
                 $cartographer->eraseRecordedEvents();
@@ -39,7 +41,12 @@ final class Cartographer
 
     public static function register(string $username, string $email, bool $isAdmin): self
     {
-        return new self(new Username($username), new Email($email), new Role($isAdmin));
+        return new self(
+            new Username($username),
+            new Email($email),
+            IsPremium::no(),
+            new Role($isAdmin),
+        );
     }
 
     public function isAdmin(): bool
@@ -49,7 +56,7 @@ final class Cartographer
 
     public function isPremium(): bool
     {
-        // TODO: write logic here
+        return $this->isPremium->toState();
     }
 
     /**
@@ -69,7 +76,8 @@ final class Cartographer
         return
             $this->email == $cartographer->email &&
             $this->username == $cartographer->username &&
-            $this->role == $cartographer->role
+            $this->role == $cartographer->role &&
+            $this->isPremium == $cartographer->isPremium
         ;
     }
 }
