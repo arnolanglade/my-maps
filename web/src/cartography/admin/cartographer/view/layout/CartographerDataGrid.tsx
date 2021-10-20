@@ -3,12 +3,13 @@ import {useIntl} from "react-intl";
 import {DataGrid, GridRenderEditCellParams} from "@mui/x-data-grid";
 import {CartographerDataGridRow} from "../../domain";
 import {Switch} from "@material-ui/core";
-import {grantToPremiumCartographer} from "../../use-cases";
 
 const CartographerDataGrid: React.FC<{
-    cartographers: CartographerDataGridRow[]
+    cartographers: CartographerDataGridRow[],
+    onGrantToPremiumCartographer: (username: string, isPremium: boolean) => void,
 }> = ({
-    cartographers
+    cartographers,
+    onGrantToPremiumCartographer,
 }) => {
     const {formatMessage} = useIntl();
 
@@ -36,7 +37,7 @@ const CartographerDataGrid: React.FC<{
                             onChange={async (event) => {
                                 const value = event.target.checked;
                                 const {id, field, api} = params;
-                                await grantToPremiumCartographer(params.getValue(id, 'username') as string, value);
+                                await onGrantToPremiumCartographer(params.getValue(id, 'username') as string, value);
 
                                 api.setEditCellValue({ id, field, value: event.target.checked});
                                 api.commitCellChange({ id, field });
