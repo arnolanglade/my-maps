@@ -15,9 +15,9 @@ final class Cartographer
         private Username $username,
         private Email $email,
         private IsPremium $isPremium,
-        private Role $role
+        private IsAdmin $isAdmin
     ) {
-        $this->recordEvent(new CartographerRegistered($username, $email, $role));
+        $this->recordEvent(new CartographerRegistered($username, $email, $isAdmin));
     }
 
     /**
@@ -31,7 +31,7 @@ final class Cartographer
                     new Username($state['username']),
                     new Email($state['email']),
                     new IsPremium($state['isPremium']),
-                    new Role((bool) $state['isAdmin']),
+                    new IsAdmin($state['isAdmin']),
                 );
                 $cartographer->eraseRecordedEvents();
 
@@ -45,7 +45,7 @@ final class Cartographer
             new Username($username),
             new Email($email),
             IsPremium::no(),
-            new Role($isAdmin),
+            new IsAdmin($isAdmin),
         );
     }
 
@@ -56,7 +56,7 @@ final class Cartographer
 
     public function isAdmin(): bool
     {
-        return (bool) ((string) $this->role);
+        return $this->isAdmin->toState();
     }
 
     public function isPremium(): bool
@@ -73,7 +73,7 @@ final class Cartographer
             'username' => (string) $this->username,
             'email' => (string) $this->email,
             'isPremium' => $this->isPremium->toState(),
-            'isAdmin' => (string) $this->role,
+            'isAdmin' => $this->isAdmin->toState(),
         ];
     }
 
@@ -82,7 +82,7 @@ final class Cartographer
         return
             $this->email == $cartographer->email &&
             $this->username == $cartographer->username &&
-            $this->role == $cartographer->role &&
+            $this->isAdmin == $cartographer->isAdmin &&
             $this->isPremium == $cartographer->isPremium
         ;
     }

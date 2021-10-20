@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Cartographer;
 
-final class Role implements \Stringable
+final class IsAdmin
 {
     public function __construct(private bool $isAdmin)
     {
     }
 
-    public static function administrator(): self
+    public static function yes(): self
     {
         return new self(true);
     }
 
-    public static function cartographer(): self
+    public static function no(): self
     {
         return new self(false);
     }
 
-    public function __toString(): string
+    public function toState(): bool
     {
-        return $this->isAdmin ? '1' : '0';
+        return $this->isAdmin;
     }
 }

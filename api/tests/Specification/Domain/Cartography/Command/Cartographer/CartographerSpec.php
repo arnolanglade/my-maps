@@ -6,7 +6,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use PhpSpec\ObjectBehavior;
 
@@ -18,7 +18,7 @@ class CartographerSpec extends ObjectBehavior
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
             IsPremium::yes(),
-            Role::administrator()
+            IsAdmin::yes()
         );
 
         $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
@@ -36,7 +36,7 @@ class CartographerSpec extends ObjectBehavior
                 new Username('Pepito'),
                 new Email('pepito@gmail.com'),
                 IsPremium::no(),
-                Role::administrator()
+                IsAdmin::yes()
             ));
     }
 
@@ -46,7 +46,7 @@ class CartographerSpec extends ObjectBehavior
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
             'isPremium' => true,
-            'isAdmin' => '1',
+            'isAdmin' => true,
         ]);
     }
 
@@ -56,14 +56,14 @@ class CartographerSpec extends ObjectBehavior
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
             'isPremium' => true,
-            'isAdmin' => '1',
+            'isAdmin' => true,
         ]);
 
         $account->hasSameState(new Cartographer(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
             IsPremium::yes(),
-            Role::administrator(),
+            IsAdmin::yes(),
         ))->shouldReturn(true);
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
@@ -95,14 +95,14 @@ class CartographerSpec extends ObjectBehavior
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
             IsPremium::yes(),
-            Role::administrator()
+            IsAdmin::yes()
         ))->shouldReturn(true);
 
         $this->hasSameState(new Cartographer(
             new Username('arn0'),
             new Email('arn0@gmail.com'),
             IsPremium::no(),
-            Role::cartographer()
+            IsAdmin::no()
         ))->shouldReturn(false);
     }
 }

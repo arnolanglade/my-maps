@@ -11,7 +11,7 @@ final class CartographerRegistered implements Event
     public function __construct(
         private Username $username,
         private Email $email,
-        private Role $role
+        private IsAdmin $role
     ) {
     }
 
@@ -25,7 +25,7 @@ final class CartographerRegistered implements Event
         return $this->email;
     }
 
-    public function role(): Role
+    public function role(): IsAdmin
     {
         return $this->role;
     }

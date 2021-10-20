@@ -10,7 +10,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
@@ -96,7 +96,7 @@ class CartographerContext implements Context
                 new Username($cartographer),
                 new Email("$cartographer@gmail.com"),
                 IsPremium::no(),
-                Role::cartographer(),
+                IsAdmin::no(),
             ));
         }
     }
@@ -113,7 +113,7 @@ class CartographerContext implements Context
                     new Username($cartographer),
                     new Email("$cartographer@email.com"),
                     IsPremium::no(),
-                    Role::administrator()
+                    IsAdmin::yes()
                 )
             );
         }
