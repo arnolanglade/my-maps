@@ -12,6 +12,7 @@ final class CartographerDataGridRow implements ReadModel
     public function __construct(
         private string $username,
         private bool $isAdmin,
+        private bool $isPremium,
     ) {
     }
 
@@ -20,11 +21,12 @@ final class CartographerDataGridRow implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['username', 'isAdmin']))
+        return (new State($state, ['username', 'isAdmin', 'isPremium']))
             ->toObject(function (array $state) {
                 return new self(
                     $state['username'],
                     $state['isAdmin'],
+                    $state['isPremium'],
                 );
             });
     }
@@ -38,6 +40,7 @@ final class CartographerDataGridRow implements ReadModel
             'id' => $this->username,
             'username' => $this->username,
             'isAdmin' => $this->isAdmin,
+            'isPremium' => $this->isPremium,
         ];
     }
 
