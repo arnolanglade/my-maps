@@ -55,6 +55,7 @@
   "cartography.markerCategoryList": "Marker category list",
   "cartography.mapEdition": "Edit your maps",
   "cartography.categoryIconHaveBeenChanged": "The category icon has been changed",
+  "cartography.cartographerHasBeenChanged": "The cartographer has been changed",
   "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
   "cartography.addCartographer": "Add cartographer",
   "cartography.yourMaps": "Your maps",

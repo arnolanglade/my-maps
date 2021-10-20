@@ -56,6 +56,7 @@
   "cartography.mapEdition": "Editez vos cartes",
   "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
+  "cartography.cartographerHasBeenChanged": "Le cartographer a été mis à jour",
   "cartography.addCartographer": "Ajouter un cartographe",
   "cartography.yourMaps": "Vos cartes",
   "cartography.mapsSharedWithYou": "Les cartes partagées avec vous",

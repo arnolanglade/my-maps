@@ -3,7 +3,7 @@ import {useIntl} from "react-intl";
 import PageLayout from "../../../PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
 import CartographerDataGrid from "./layout/CartographerDataGrid";
-import {getAllCartographerDataGridRows, grantToPremiumCartographer} from "../use-cases";
+import {getAllCartographerDataGridRows, toggleCartographerPremiumStatus} from "../use-cases";
 import {CartographerDataGridRow} from "../domain";
 import {toast} from "react-toastify";
 
@@ -29,9 +29,8 @@ const CartographerList: React.FC = () => {
 
     const togglePremiumStatus = async (username: string, isPremium: boolean) => {
         try {
-            //toggleCartographerPremiumStatus
-            await grantToPremiumCartographer(username, isPremium);
-            toast.success(formatMessage({id: 'cartography.toggleCartographerPremiumStatus'}));
+            await toggleCartographerPremiumStatus(username, isPremium);
+            toast.success(formatMessage({id: 'cartography.cartographerHasBeenChanged'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
