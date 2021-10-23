@@ -42,7 +42,7 @@ const useStyles = makeStyles((theme) => ({
 const MapMarker: React.FC<{
     marker: Marker,
     draggable?: boolean,
-    onClick: (marker: Marker) => void,
+    onClick?: (marker: Marker) => void,
     onDraggedToNewLocation?: (latitude: number, longitude: number) => void
 }> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
     const classes = useStyles();
@@ -77,7 +77,7 @@ const MapMarker: React.FC<{
                     className={classes.marker}
                     onClick={() => {
                         if (!draggable) {
-                            onClick(marker);
+                            onClick && onClick(marker);
                         }
                     }}
                 />
@@ -93,7 +93,7 @@ const InteractiveMap: React.FC<{
     isReadOnlyModeEnabled: boolean,
     isEditModeEnabled: boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
-    onMarkerClick: (marker: Marker) => void,
+    onMarkerClick?: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear?: () => void,
     onSearchResultSelect?: (marker: Marker) => void,
