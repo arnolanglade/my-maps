@@ -27,8 +27,7 @@ const MapWithoutAnyMarker: React.FC = () => {
 
             <InteractiveMap
                 mapViewport={mapViewport}
-                isEditModeEnabled={true}
-                isReadOnlyModeEnabled={true}
+                isReadOnlyMap={true}
                 onViewportChange={setMapViewport}
             />
         </PageLayout>

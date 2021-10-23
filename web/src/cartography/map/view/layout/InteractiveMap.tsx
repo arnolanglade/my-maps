@@ -90,8 +90,7 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: MapViewport,
-    isReadOnlyModeEnabled: boolean,
-    isEditModeEnabled: boolean,
+    isReadOnlyMap: boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
     onMarkerClick?: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
@@ -104,8 +103,7 @@ const InteractiveMap: React.FC<{
     searchResult,
     mapViewport,
     isDraggableMarker,
-    isReadOnlyModeEnabled,
-    isEditModeEnabled,
+    isReadOnlyMap,
     onViewportChange,
     onSearchResultClear,
     onSearchResultSelect,
@@ -137,7 +135,7 @@ const InteractiveMap: React.FC<{
     );
 
     const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
-        if (isEditModeEnabled) {
+        if (!isReadOnlyMap) {
             event.preventDefault();
             setMapMenuPosition({
                 top: event.clientY - 4,
@@ -180,13 +178,13 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
-                    if (event.rightButton && isEditModeEnabled) {
+                    if (event.rightButton && !isReadOnlyMap) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
             >
                 {
-                    !isReadOnlyModeEnabled &&
+                    !isReadOnlyMap &&
                     <Geocoder
                         trackProximity={true}
                         language={locale}
