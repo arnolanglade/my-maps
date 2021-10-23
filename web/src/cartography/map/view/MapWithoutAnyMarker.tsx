@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
 import {MapListDrawer, InteractiveMap} from "./layout";
-import {MapViewport,} from "../domain/map";
-import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
+import {MapViewport} from "../domain/map";
 import PageLayout from "../../PageLayout";
 
 const MapWithoutAnyMarker: React.FC = () => {
