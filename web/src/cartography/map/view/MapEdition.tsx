@@ -213,7 +213,7 @@ const MapEdition: React.FC = () => {
 
                 <MapActions
                     hideAllActions={false}
-                    hideUpdateActions={Boolean(mapId)}
+                    hideUpdateActions={!Boolean(mapId)}
                     onCreateMapClick={() => setMapToCreate(Map.create())}
                     onEditMapClick={() => setMapToEdit(selectedMap)}
                     onOpenMapGalleryClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')}
