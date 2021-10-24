@@ -2,12 +2,11 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import history from './history';
 import IntlProvider from './i18n';
-import {MapEdition, MapAccessibleThroughLink, MapGallery} from '../cartography/map';
+import {MapEdition, MapAccessibleThroughLink, MapGallery, MapWithoutAnyMarker} from '../cartography/map';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity/account';
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./auth";
-import MapWithoutAnyMarker from "../cartography/map/view/MapWithoutAnyMarker";
 
 function App() {
     return (
