@@ -1,5 +1,5 @@
-import {askForAllCategories} from "./marker-category";
-import {Category} from "../domain/marker-category";
+import {askForAllCategories} from "./use-cases";
+import {Category} from "./domain";
 
 describe('Marker category use cases', () => {
 

@@ -1,4 +1,4 @@
-import {Category} from "../domain/marker-category";
+import {Category} from "./domain";
 import HttpClient from "../../../application/http/HttpClient";
 
 const httpClient: HttpClient = new HttpClient();
