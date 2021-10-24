@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon;
 
-use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ValidationRule;
+use MyMaps\Domain\Cartography\Command\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 

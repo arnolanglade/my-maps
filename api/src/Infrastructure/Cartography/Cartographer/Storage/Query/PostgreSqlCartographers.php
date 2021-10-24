@@ -25,7 +25,7 @@ class PostgreSqlCartographers implements Cartographers
         try {
             /* @phpstan-ignore-next-line */
             $statement = $this->connection->executeQuery(
-                'SELECT username, email, "isAdmin" FROM cartographer WHERE username = :username',
+                'SELECT username, email, "isAdmin", "isPremium" FROM cartographer WHERE username = :username',
                 ['username' => $username]
             );
         } catch (\Exception $e) {
@@ -69,7 +69,7 @@ class PostgreSqlCartographers implements Cartographers
                 /** @var Result $statement */
                 /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(<<<SQL
-                    SELECT username, "isAdmin" FROM cartographer
+                    SELECT username, "isAdmin", "isPremium" FROM cartographer
                     WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username) 
                     ORDER BY username ASC
                     SQL,

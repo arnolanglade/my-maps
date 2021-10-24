@@ -11,11 +11,6 @@ final class HideOnMapAccessibleThroughLink
     ) {
     }
 
-    public function toState(): bool
-    {
-        return $this->value;
-    }
-
     public static function no(): self
     {
         return new self(false);
@@ -24,5 +19,10 @@ final class HideOnMapAccessibleThroughLink
     public static function yes(): self
     {
         return new self(true);
+    }
+
+    public function toState(): bool
+    {
+        return $this->value;
     }
 }

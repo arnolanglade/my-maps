@@ -6,10 +6,12 @@ export const AuthContext = React.createContext<{
     profile?: Profile,
     login: () => void
     logout: () => void
+    isPremiumCartographer: () => boolean
 }>({
     profile: undefined,
     login: () => {},
     logout: () => {},
+    isPremiumCartographer: () => false,
 });
 
 const AuthProvider: React.FC = ({children}) => {
@@ -19,10 +21,13 @@ const AuthProvider: React.FC = ({children}) => {
         const profile = await getProfile();
         setProfile(profile);
     };
+
     const logout = () => setProfile(undefined);
 
+    const isPremiumCartographer = () => profile?.isPremium||false;
+
     return (
-        <AuthContext.Provider value={{profile, login, logout}}>
+        <AuthContext.Provider value={{profile, login, logout, isPremiumCartographer}}>
             {children}
         </AuthContext.Provider>
     );

@@ -1,37 +1,39 @@
 import React, {MouseEvent, useState} from "react";
-import {useIntl} from "react-intl";
-import {makeStyles} from "@material-ui/core/styles";
-import {AppBar, Button, Hidden, IconButton, Popover, Toolbar, Typography} from "@material-ui/core";
+import {FormattedMessage} from "react-intl";
+import {AppBar, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@material-ui/core";
 import {Menu, ExitToApp, AccountCircle} from "@material-ui/icons";
 import SettingsIcon from '@material-ui/icons/Settings';
 import Flag from "react-world-flags";
 
-const useStyles = makeStyles((theme) => ({
-    menuAction: {
-        color: '#FFFFFF',
-    },
-    menu: {
-        flexGrow: 1,
-    },
-    menuTitle: {
-        flexGrow: 1,
-        cursor: 'pointer',
-    },
-    profilePopoverLogoutButton: {
-        marginTop: 30,
-        textAlign: 'center'
-    },
-    profilePopoverLanguageButton: {
-        marginTop: 20,
-        marginLeft: 10,
-        marginRight: 10,
-        textAlign: 'center'
-    },
-    profilePopover: {
-        padding: theme.spacing(2),
-        width: 250,
-        textAlign: 'center'
-    },
+export const AppMenu = styled(Toolbar)({
+    flexGrow: 1,
+});
+
+export const MenuTitle = styled(Typography)({
+    flexGrow: 1,
+    cursor: 'pointer',
+});
+
+export const MenuAction = styled(IconButton)({
+    color: '#FFFFFF',
+});
+
+export const LogoutButton = styled(Button)({
+    marginTop: 30,
+    textAlign: 'center',
+});
+
+export const LanguageButton = styled(Button)({
+    marginTop: 20,
+    marginLeft: 10,
+    marginRight: 10,
+    textAlign: 'center',
+});
+
+export const ProfilePopoverContainer = styled('div')(({ theme }) => ({
+    padding: theme.spacing(2),
+    width: 250,
+    textAlign: 'center'
 }));
 
 const MapAppBar: React.FC<{
@@ -44,63 +46,56 @@ const MapAppBar: React.FC<{
     onLogout: () => void,
     onLanguageSwitch: (language: string) => void,
 }> = ({
-          username,
-          email,
-          locale,
-          title,
-          onOpenSettings,
-          onOpenMenu,
-          onLogout,
-          onLanguageSwitch
-      }) => {
-    const classes = useStyles();
-    const {formatMessage} = useIntl();
+    username,
+    email,
+    locale,
+    title,
+    onOpenSettings,
+    onOpenMenu,
+    onLogout,
+    onLanguageSwitch
+}) => {
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
 
     return (
         <>
             <AppBar>
-                <Toolbar className={classes.menu}>
-                    <>
-                        <IconButton
-                            data-testid="openDrawer"
-                            color="inherit"
-                            aria-label="open drawer"
-                            onClick={onOpenMenu}
-                            edge="start"
-                        >
-                            <Menu/>
-                        </IconButton>
-                        <Typography
-                            variant="h6"
-                            noWrap
-                            onClick={onOpenMenu}
-                            className={classes.menuTitle}
-                        >
-                            {title}
-                        </Typography>
-                    </>
+                <AppMenu>
+                    <IconButton
+                        data-testid="openDrawer"
+                        color="inherit"
+                        aria-label="open drawer"
+                        onClick={onOpenMenu}
+                        edge="start"
+                    >
+                        <Menu/>
+                    </IconButton>
+                    <MenuTitle
+                        variant="h6"
+                        noWrap
+                        onClick={onOpenMenu}
+                    >
+                        {title}
+                    </MenuTitle>
                     {
                         onOpenSettings &&
                         <Hidden xsDown>
-                            <IconButton
-                                className={classes.menuAction}
+                            <MenuAction
                                 data-testid="open-settings"
                                 onClick={onOpenSettings}
                             >
                                 <SettingsIcon fontSize={"large"}/>
-                            </IconButton>
+                            </MenuAction>
                         </Hidden>
                     }
-                    <IconButton
+                    <MenuAction
                         edge="end"
                         data-testid="open-profile"
                         onClick={(event: MouseEvent<HTMLButtonElement>) => setProfilePopoverAnchor(event.currentTarget)}
-                        className={classes.menuAction}
                     >
                         <AccountCircle fontSize={"large"}/>
-                    </IconButton>
-                </Toolbar>
+                    </MenuAction>
+                </AppMenu>
             </AppBar>
 
             <Popover
@@ -116,42 +111,39 @@ const MapAppBar: React.FC<{
                     horizontal: 'center',
                 }}
             >
-                <div className={classes.profilePopover}>
+                <ProfilePopoverContainer>
                     <AccountCircle fontSize={"large"} color={"primary"}/>
                     <Typography variant={"h5"}>{username}</Typography>
                     <Typography variant={"subtitle1"}>{email}</Typography>
 
-                    <Button
+                    <LanguageButton
                         variant="contained"
                         data-testid={'en' === locale ? 'switch-locale-en-primary' : 'witch-locale-en-default'}
                         color={'en' === locale ? 'primary' : 'default'}
-                        className={classes.profilePopoverLanguageButton}
                         onClick={() => onLanguageSwitch('en')}
                     >
                         <Flag code="gb" height="20"/>
-                    </Button>
+                    </LanguageButton>
 
-                    <Button
+                    <LanguageButton
                         variant="contained"
                         data-testid={'fr' === locale ? 'switch-locale-fr-primary' : 'witch-locale-fr-default'}
                         color={'fr' === locale ? 'primary' : 'default'}
-                        className={classes.profilePopoverLanguageButton}
                         onClick={() => onLanguageSwitch('fr')}
                     >
                         <Flag code="fr" height="20"/>
-                    </Button>
+                    </LanguageButton>
 
-                    <Button
+                    <LogoutButton
                         variant="contained"
                         color="primary"
                         fullWidth={true}
-                        className={classes.profilePopoverLogoutButton}
                         startIcon={<ExitToApp/>}
                         onClick={onLogout}
                     >
-                        {formatMessage({id: 'logout'})}
-                    </Button>
-                </div>
+                        <FormattedMessage id="logout" />
+                    </LogoutButton>
+                </ProfilePopoverContainer>
             </Popover>
         </>
     );

@@ -10,14 +10,12 @@ import ReactMapGL, {
     ScaleControl
 } from "react-map-gl";
 import {
-    Box,
     Menu,
     MenuItem,
     PopoverPosition,
 } from "@material-ui/core";
-import {Add, Edit, Photo} from "@material-ui/icons";
 import Geocoder from "react-map-gl-geocoder";
-import {MarkerIcon, IconButton} from "../../../component";
+import {MarkerIcon} from "../../../component";
 import {MapViewport} from "../../domain/map";
 import {SearchResult, SearchResultProperties} from "../../domain/search-result";
 import {Marker} from "../../domain/marker";
@@ -35,19 +33,6 @@ const useStyles = makeStyles((theme) => ({
             width: 480,
         },
     },
-    mapAction: {
-        position: 'absolute',
-        zIndex: 1000,
-        width: 52,
-        [theme.breakpoints.down('sm')]: {
-            top: 60,
-            right: 0,
-        },
-        [theme.breakpoints.up('sm')]: {
-            top: 10,
-            right: 10,
-        },
-    },
     marker: {
         cursor: 'pointer',
         fill: theme.palette.info.main,
@@ -57,7 +42,7 @@ const useStyles = makeStyles((theme) => ({
 const MapMarker: React.FC<{
     marker: Marker,
     draggable?: boolean,
-    onClick: (marker: Marker) => void,
+    onClick?: (marker: Marker) => void,
     onDraggedToNewLocation?: (latitude: number, longitude: number) => void
 }> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
     const classes = useStyles();
@@ -92,7 +77,7 @@ const MapMarker: React.FC<{
                     className={classes.marker}
                     onClick={() => {
                         if (!draggable) {
-                            onClick(marker);
+                            onClick && onClick(marker);
                         }
                     }}
                 />
@@ -105,34 +90,26 @@ const InteractiveMap: React.FC<{
     markers?: Marker[],
     searchResult?: Marker,
     mapViewport: MapViewport,
-    isReadOnlyModeEnabled: boolean,
-    isEditModeEnabled: boolean,
+    isReadOnlyMap: boolean,
     onViewportChange: (mapViewport: MapViewport) => void,
-    onMarkerClick: (marker: Marker) => void,
+    onMarkerClick?: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear?: () => void,
     onSearchResultSelect?: (marker: Marker) => void,
     onMarkerDraggedToNewLocation?: (latitude: number, longitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
-    onCreateMapDialogOpen?: () => void,
-    onEditMapDialogOpen?: () => void,
-    onGalleryButtonClick?: () => void,
 }> = ({
     markers,
     searchResult,
     mapViewport,
     isDraggableMarker,
-    isReadOnlyModeEnabled,
-    isEditModeEnabled,
+    isReadOnlyMap,
     onViewportChange,
     onSearchResultClear,
     onSearchResultSelect,
     onMarkerClick,
     onMarkerDraggedToNewLocation,
     onManualMarkerAddition,
-    onCreateMapDialogOpen,
-    onEditMapDialogOpen,
-    onGalleryButtonClick,
 }) => {
     const classes = useStyles();
     const {formatMessage, locale} = useIntl();
@@ -158,7 +135,7 @@ const InteractiveMap: React.FC<{
     );
 
     const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
-        if (isEditModeEnabled) {
+        if (!isReadOnlyMap) {
             event.preventDefault();
             setMapMenuPosition({
                 top: event.clientY - 4,
@@ -192,43 +169,6 @@ const InteractiveMap: React.FC<{
                 className={classes.geocoderContainer}
             />
 
-            {
-                !isReadOnlyModeEnabled &&
-                <Box className={classes.mapAction}>
-                    <IconButton
-                        title="cartography.createMap"
-                        placement="right"
-                        id="create-map"
-                        onClick={onCreateMapDialogOpen}
-                    >
-                        <Add/>
-                    </IconButton>
-
-                    {
-                        isEditModeEnabled &&
-                        <>
-                            <IconButton
-                                title="cartography.editMap"
-                                placement="right"
-                                id="edit-map"
-                                onClick={onEditMapDialogOpen}
-                            >
-                                <Edit/>
-                            </IconButton>
-                            <IconButton
-                                    title="cartography.editMap"
-                                    placement="right"
-                                    id="map-gallery"
-                                    onClick={onGalleryButtonClick}
-                                >
-                                    <Photo/>
-                            </IconButton>
-                        </>
-                        
-                    }
-                </Box>
-            }
-
             <ReactMapGL
                 ref={mapReference}
                 {...mapViewport}
@@ -238,13 +178,13 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
-                    if (event.rightButton && isEditModeEnabled) {
+                    if (event.rightButton && !isReadOnlyMap) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
             >
                 {
-                    !isReadOnlyModeEnabled &&
+                    !isReadOnlyMap &&
                     <Geocoder
                         trackProximity={true}
                         language={locale}

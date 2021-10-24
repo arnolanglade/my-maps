@@ -9,7 +9,7 @@ class CartographerDataGridRowSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('Pepito', true);
+        $this->beConstructedWith('Pepito', true, false);
     }
 
     function it is initializable()
@@ -22,10 +22,11 @@ class CartographerDataGridRowSpec extends ObjectBehavior
         $map = $this::fromState([
             'username' => 'Pepito',
             'isAdmin' => false,
+            'isPremium' => true,
         ]);
 
         $map->hasSameState(
-            new CartographerDataGridRow('Pepito', false)
+            new CartographerDataGridRow('Pepito', false, true)
         );
     }
 
@@ -35,15 +36,16 @@ class CartographerDataGridRowSpec extends ObjectBehavior
             'id' => 'Pepito',
             'username' => 'Pepito',
             'isAdmin' => true,
+            'isPremium' => false,
         ]);
     }
 
     function it checks if another cartographer datagrid row has the same state()
     {
-        $this->hasSameState(new CartographerDataGridRow('Pepito', true))
+        $this->hasSameState(new CartographerDataGridRow('Pepito', true, false))
             ->shouldReturn(true);
 
-        $this->hasSameState(new CartographerDataGridRow('Pepita', false))
+        $this->hasSameState(new CartographerDataGridRow('Pepita', false, true))
             ->shouldReturn(false);
     }
 }

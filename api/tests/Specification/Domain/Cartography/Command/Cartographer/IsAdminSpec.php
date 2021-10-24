@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
 
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use PhpSpec\ObjectBehavior;
 
-class RoleSpec extends ObjectBehavior
+class IsAdminSpec extends ObjectBehavior
 {
     function let()
     {
@@ -14,21 +14,21 @@ class RoleSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Role::class);
+        $this->shouldHaveType(IsAdmin::class);
     }
 
     function it build an administrator role()
     {
-        $this::administrator()->shouldBeLike(new Role(true));
+        $this::yes()->shouldBeLike(new IsAdmin(true));
     }
 
     function it build an cartographer role()
     {
-        $this::cartographer()->shouldBeLike(new Role(false));
+        $this::no()->shouldBeLike(new IsAdmin(false));
     }
 
     function it turns a role into a string()
     {
-        $this->__toString()->shouldReturn('0');
+        $this->toState()->shouldReturn(false);
     }
 }

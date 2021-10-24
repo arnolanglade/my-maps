@@ -4,7 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use PhpSpec\ObjectBehavior;
 
@@ -15,7 +15,7 @@ class CartographerRegisteredSpec extends ObjectBehavior
         $this->beConstructedWith(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            Role::administrator()
+            IsAdmin::yes()
         );
     }
 

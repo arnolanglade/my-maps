@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback, useContext} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
@@ -24,9 +24,17 @@ import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
 import {Cartographer} from "../domain/cartographer";
 import {Marker} from "../domain/marker";
+import {
+    CreateMapAction,
+    EditMapAction,
+    MapActionsContainer,
+    OpenMapGalleryAction
+} from "./layout/MapActions";
+import {AuthContext} from "../../../application/auth";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
+    const authContext = useContext(AuthContext);
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
@@ -199,8 +207,7 @@ const MapEdition: React.FC = () => {
                     markers={selectedMap?.markers()}
                     searchResult={searchResult}
                     mapViewport={mapViewport}
-                    isEditModeEnabled={Boolean(mapId)}
-                    isReadOnlyModeEnabled={false}
+                    isReadOnlyMap={false}
                     isDraggableMarker={isDraggableMarker}
                     onViewportChange={setMapViewport}
                     onSearchResultClear={hideSearchResultFromMap}
@@ -208,10 +215,16 @@ const MapEdition: React.FC = () => {
                     onMarkerClick={openMarkerDrawer}
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onCreateMapDialogOpen={() => setMapToCreate(Map.create())}
-                    onEditMapDialogOpen={() => setMapToEdit(selectedMap)}
-                    onGalleryButtonClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')}
                 />
+
+                <MapActionsContainer>
+                    <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
+                    <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
+                    {
+                        authContext.isPremiumCartographer() &&
+                        <OpenMapGalleryAction onClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')} />
+                    }
+                </MapActionsContainer>
             </PageLayout>
 
             <MapDialog

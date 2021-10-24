@@ -1,12 +1,15 @@
 import React from 'react';
 import {useIntl} from "react-intl";
-import {DataGrid} from "@mui/x-data-grid";
+import {DataGrid, GridRenderEditCellParams} from "@mui/x-data-grid";
 import {CartographerDataGridRow} from "../../domain";
+import {Switch} from "@material-ui/core";
 
 const CartographerDataGrid: React.FC<{
-    cartographers: CartographerDataGridRow[]
+    cartographers: CartographerDataGridRow[],
+    onGrantToPremiumCartographer: (username: string, isPremium: boolean) => void,
 }> = ({
-    cartographers
+    cartographers,
+    onGrantToPremiumCartographer,
 }) => {
     const {formatMessage} = useIntl();
 
@@ -22,12 +25,35 @@ const CartographerDataGrid: React.FC<{
                     flex: 1,
                 },
                 {
+                    field: 'isPremium',
+                    width: 150,
+                    type: 'boolean',
+                    disableColumnMenu: true,
+                    editable: true,
+                    headerName: formatMessage({id: 'isPremium'}),
+                    renderEditCell: (params: GridRenderEditCellParams) => (
+                        <Switch
+                            checked={params.value as boolean}
+                            onChange={async (event) => {
+                                const value = event.target.checked;
+                                const {id, field, api} = params;
+                                await onGrantToPremiumCartographer(params.getValue(id, 'username') as string, value);
+
+                                api.setEditCellValue({ id, field, value});
+                                api.commitCellChange({ id, field });
+                                api.setCellMode(id, field, 'view');
+                            }}
+                            inputProps={{ 'aria-label': 'controlled' }}
+                        />
+                    )
+                },
+                {
                     field: 'isAdmin',
                     width: 150,
                     type: 'boolean',
                     disableColumnMenu: true,
                     headerName: formatMessage({id: 'isAdmin'}),
-                }
+                },
             ]}
             rows={cartographers}
         />

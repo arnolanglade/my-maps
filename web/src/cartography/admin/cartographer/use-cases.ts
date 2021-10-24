@@ -9,3 +9,9 @@ export const getAllCartographerDataGridRows = async (): Promise<CartographerData
     return response.data;
 }
 
+export const toggleCartographerPremiumStatus = async (cartographer: string, isPremium: boolean): Promise<void> => {
+    await httpClient.post(`/admin/cartographer/toggleCartographerPremiumStatus`, {
+        cartographer,
+        isPremium,
+    });
+}

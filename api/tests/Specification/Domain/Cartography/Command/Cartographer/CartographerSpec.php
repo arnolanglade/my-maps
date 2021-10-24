@@ -5,7 +5,8 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\CartographerRegistered;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use PhpSpec\ObjectBehavior;
 
@@ -16,7 +17,8 @@ class CartographerSpec extends ObjectBehavior
         $this->beConstructedWith(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            Role::administrator()
+            IsPremium::yes(),
+            IsAdmin::yes()
         );
 
         $this->hasRecordedEvent(CartographerRegistered::class)->shouldReturn(true);
@@ -33,7 +35,8 @@ class CartographerSpec extends ObjectBehavior
             ->shouldBeLike(new Cartographer(
                 new Username('Pepito'),
                 new Email('pepito@gmail.com'),
-                Role::administrator()
+                IsPremium::no(),
+                IsAdmin::yes()
             ));
     }
 
@@ -42,7 +45,8 @@ class CartographerSpec extends ObjectBehavior
         $this->toState()->shouldReturn([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
-            'isAdmin' => '1',
+            'isPremium' => true,
+            'isAdmin' => true,
         ]);
     }
 
@@ -51,13 +55,15 @@ class CartographerSpec extends ObjectBehavior
         $account = $this::fromState([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
-            'isAdmin' => '1@gmail.com',
+            'isPremium' => true,
+            'isAdmin' => true,
         ]);
 
         $account->hasSameState(new Cartographer(
             new Username('Pepito'),
             new Email('pepito@gmail.com'),
-            Role::administrator()
+            IsPremium::yes(),
+            IsAdmin::yes(),
         ))->shouldReturn(true);
         $account->areRecordedEventsEmpties()->shouldReturn(true);
     }
@@ -67,6 +73,17 @@ class CartographerSpec extends ObjectBehavior
         $this->isAdmin()->shouldReturn(true);
     }
 
+    function it grant a premium cartographer()
+    {
+        $this->toggleCartographerPremiumStatus(false);
+        $this->isPremium()->shouldReturn(false);
+    }
+
+    function it checks if cartographer is a premium cartographer()
+    {
+        $this->isPremium()->shouldReturn(true);
+    }
+
     function it raises an error if the given state do not has expected keys()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[]]);
@@ -74,7 +91,18 @@ class CartographerSpec extends ObjectBehavior
 
     function it checks if another account has the same state()
     {
-        $this->hasSameState(Cartographer::register('Pepito', 'pepito@gmail.com', true))->shouldReturn(true);
-        $this->hasSameState(Cartographer::register('Pepi', 'pepito@gmail.com', true))->shouldReturn(false);
+        $this->hasSameState(new Cartographer(
+            new Username('Pepito'),
+            new Email('pepito@gmail.com'),
+            IsPremium::yes(),
+            IsAdmin::yes()
+        ))->shouldReturn(true);
+
+        $this->hasSameState(new Cartographer(
+            new Username('arn0'),
+            new Email('arn0@gmail.com'),
+            IsPremium::no(),
+            IsAdmin::no()
+        ))->shouldReturn(false);
     }
 }

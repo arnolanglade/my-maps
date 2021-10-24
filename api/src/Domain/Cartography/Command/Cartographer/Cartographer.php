@@ -14,9 +14,10 @@ final class Cartographer
     public function __construct(
         private Username $username,
         private Email $email,
-        private Role $role
+        private IsPremium $isPremium,
+        private IsAdmin $isAdmin
     ) {
-        $this->recordEvent(new CartographerRegistered($username, $email, $role));
+        $this->recordEvent(new CartographerRegistered($username, $email, $isAdmin));
     }
 
     /**
@@ -24,12 +25,13 @@ final class Cartographer
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['username', 'email', 'isAdmin']))
+        return (new State($state, ['username', 'email', 'isAdmin', 'isPremium']))
             ->toObject(function (array $state) {
                 $cartographer = new self(
                     new Username($state['username']),
                     new Email($state['email']),
-                    new Role((bool) $state['isAdmin'])
+                    new IsPremium($state['isPremium']),
+                    new IsAdmin($state['isAdmin']),
                 );
                 $cartographer->eraseRecordedEvents();
 
@@ -39,12 +41,27 @@ final class Cartographer
 
     public static function register(string $username, string $email, bool $isAdmin): self
     {
-        return new self(new Username($username), new Email($email), new Role($isAdmin));
+        return new self(
+            new Username($username),
+            new Email($email),
+            IsPremium::no(),
+            new IsAdmin($isAdmin),
+        );
+    }
+
+    public function toggleCartographerPremiumStatus(bool $isPremium): void
+    {
+        $this->isPremium = new IsPremium($isPremium);
     }
 
     public function isAdmin(): bool
     {
-        return (bool) ((string) $this->role);
+        return $this->isAdmin->toState();
+    }
+
+    public function isPremium(): bool
+    {
+        return $this->isPremium->toState();
     }
 
     /**
@@ -55,7 +72,8 @@ final class Cartographer
         return [
             'username' => (string) $this->username,
             'email' => (string) $this->email,
-            'isAdmin' => (string) $this->role,
+            'isPremium' => $this->isPremium->toState(),
+            'isAdmin' => $this->isAdmin->toState(),
         ];
     }
 
@@ -64,7 +82,8 @@ final class Cartographer
         return
             $this->email == $cartographer->email &&
             $this->username == $cartographer->username &&
-            $this->role == $cartographer->role
+            $this->isAdmin == $cartographer->isAdmin &&
+            $this->isPremium == $cartographer->isPremium
         ;
     }
 }

@@ -9,16 +9,16 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
-use MyMaps\Domain\Cartography\Command\Cartographer\Role;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
+use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
+use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatus;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Query\Cartographer\Profile;
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographers;
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfile;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
+use MyMaps\Tests\UseCase\MessageValidationContext;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
@@ -32,7 +32,8 @@ class CartographerContext implements Context
         private CommandBus $commandBus,
         private QueryBus $queryBus,
         private Cartographers $cartographers,
-        private HttpClient $httpClient
+        private HttpClient $httpClient,
+        private MessageValidationContext $validator,
     ) {
     }
 
@@ -81,7 +82,7 @@ class CartographerContext implements Context
         Assert::eq(
             $this->response->getContent(),
             <<<JSON
-            {"username":"$username","email":"$username@gmail.com","isAdmin":false}
+            {"username":"$username","email":"$username@gmail.com","isAdmin":false,"isPremium":false}
             JSON
         );
     }
@@ -97,7 +98,8 @@ class CartographerContext implements Context
             $this->cartographers->add(new Cartographer(
                 new Username($cartographer),
                 new Email("$cartographer@gmail.com"),
-                Role::cartographer()
+                IsPremium::no(),
+                IsAdmin::no(),
             ));
         }
     }
@@ -113,7 +115,8 @@ class CartographerContext implements Context
                 new Cartographer(
                     new Username($cartographer),
                     new Email("$cartographer@email.com"),
-                    Role::administrator()
+                    IsPremium::no(),
+                    IsAdmin::yes()
                 )
             );
         }
@@ -157,7 +160,9 @@ class CartographerContext implements Context
      */
     public function pepitoGetsAllRegisteredCartographers($username)
     {
-        $this->response = $this->httpClient->login($username)->get('get_all_cartographers_data_grid_rows');
+        $this->response = $this->httpClient
+            ->login($username)
+            ->get('get_all_cartographers_data_grid_rows');
     }
 
     /**
@@ -169,5 +174,46 @@ class CartographerContext implements Context
             $this->response->getContent(),
             '[]'
         );
+    }
+
+    /**
+     * @When :administrator grants :cartographer to premium cartographer
+     */
+    public function arnGrantPepitoToPremiumCartographer($administrator, $cartographer)
+    {
+        $this->response = $this->httpClient
+            ->login($administrator)
+            ->post(
+                route: 'toggle_cartographer_premium_status',
+                body: [
+                    'administrator' => $administrator,
+                    'cartographer' => $cartographer,
+                    'isPremium' => true,
+                ]
+            );
+    }
+
+    /**
+     * @Then :username is a premium cartographer
+     */
+    public function pepitoIsAPremiumCartographer($username)
+    {
+        Assert::eq( $this->response->getStatusCode(), 200);
+
+        $cartographer = $this->cartographers->get(new Username($username));
+
+        Assert::true($cartographer->isPremium());
+    }
+
+    /**
+     * @When :administrator tries to grant :cartographer to premium cartographer
+     */
+    public function laureTriesToGrantPepitoToPremiumCartographer($administrator, $cartographer)
+    {
+        $this->validator->validateMessage(new ToggleCartographerPremiumStatus(
+            $administrator,
+            $cartographer,
+            true,
+        ));
     }
 }
