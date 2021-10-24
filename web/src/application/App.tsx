@@ -2,7 +2,7 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import history from './history';
 import IntlProvider from './i18n';
-import {MapEdition, MapAccessibleThroughLink, MapGallery, MapWithoutAnyMarker} from '../cartography/map';
+import {MapEdition, MapAccessibleThroughLink, MapGallery, MapWithoutAnyMarker} from '../cartography/map-creation';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity/account';
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
 import {ToastContainer} from "react-toastify";
