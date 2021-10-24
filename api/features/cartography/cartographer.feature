@@ -34,9 +34,9 @@ Feature: Cartographer
     When Pepito gets all registered cartographers
     Then Pepito does not get any cartographers
 
-  ### Grant to premium cartographer
+  ### Toggle cartographer premium status
 
-  Scenario:
+  Scenario: Administrators toggles cartographer premium status
     Given an administrator "arn0"
     And the following cartographers "Pepito, Laure"
     When arn0 grants Pepito to premium cartographer
