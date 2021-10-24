@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect, useCallback, useContext} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
@@ -30,9 +30,11 @@ import {
     MapActionsContainer,
     OpenMapGalleryAction
 } from "./layout/MapActions";
+import {AuthContext} from "../../../application/auth";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
+    const authContext = useContext(AuthContext);
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
@@ -214,10 +216,14 @@ const MapEdition: React.FC = () => {
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
                 />
+
                 <MapActionsContainer>
                     <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
                     <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
-                    <OpenMapGalleryAction onClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')} />
+                    {
+                        authContext.isPremiumCartographer() &&
+                        <OpenMapGalleryAction onClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')} />
+                    }
                 </MapActionsContainer>
             </PageLayout>
 
