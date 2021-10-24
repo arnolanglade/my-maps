@@ -1,4 +1,4 @@
-import {iconSet} from "../../../component";
+import {iconSet} from "../../../common";
 import {MarkerCategoryState} from "./map";
 
 export type SearchResult = {

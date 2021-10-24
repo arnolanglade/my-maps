@@ -3,7 +3,7 @@ import {useIntl} from "react-intl";
 import {changeCategoryIcon, getAllCategoriesDataGridRows} from "../use-cases";
 import {MarkerCategoryDataGridRow} from "../domain";
 import {toast} from "react-toastify";
-import PageLayout from "../../../PageLayout";
+import PageLayout from "../../../common/PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
 import MarkerCategoryDataGrid from "./layout/MarkerCategoryDataGrid";
 

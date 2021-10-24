@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import PageLayout from "../../../PageLayout";
+import PageLayout from "../../../common/PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
 import CartographerDataGrid from "./layout/CartographerDataGrid";
 import {getAllCartographerDataGridRows, toggleCartographerPremiumStatus} from "../use-cases";

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {MapListDrawer, InteractiveMap, MapDialog} from "./layout";
 import {Map, MapViewport} from "../domain/map";
-import PageLayout from "../../../PageLayout";
+import PageLayout from "../../../common/PageLayout";
 import {CreateMapAction, MapActionsContainer} from "./layout/MapActions";
 import {createNewMap} from "../use-cases/map";
 import {toast} from "react-toastify";

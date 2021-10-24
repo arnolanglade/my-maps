@@ -2,7 +2,7 @@ import React from 'react';
 import {useIntl} from "react-intl";
 import {DataGrid, GridRenderEditCellParams, GridValueFormatterParams} from "@mui/x-data-grid";
 import {MarkerCategoryDataGridRow} from "../../domain";
-import {IconSetAutocomplete, MarkerIcon} from "../../../../component";
+import {IconSetAutocomplete, MarkerIcon} from "../../../../common";
 import {styled} from "@material-ui/core";
 
 const Icon = styled(MarkerIcon)(({ theme }) => ({

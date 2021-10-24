@@ -1,5 +1,5 @@
 import {SearchResult, SearchResultProperties} from "./search-result";
-import {iconSet} from "../../../component";
+import {iconSet} from "../../../common";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategoryState} from "./map";
 import {Category} from "../../marker-category/domain";

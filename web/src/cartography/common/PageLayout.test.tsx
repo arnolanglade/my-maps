@@ -4,7 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import PageLayout from "./PageLayout";
-import {AuthContext} from "../application/auth";
+import {AuthContext} from "../../application/auth";
 
 describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {

@@ -2,7 +2,7 @@ import React, {useState, useEffect, useCallback, useRef, useContext} from 'react
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
 import { MapListDrawer} from "../map/view/layout";
-import PageLayout from "../../PageLayout";
+import PageLayout from "../../common/PageLayout";
 import {
     Box,
     Button,
