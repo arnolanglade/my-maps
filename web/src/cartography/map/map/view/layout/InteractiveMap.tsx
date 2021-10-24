@@ -15,7 +15,7 @@ import {
     PopoverPosition,
 } from "@material-ui/core";
 import Geocoder from "react-map-gl-geocoder";
-import {MarkerIcon} from "../../../component";
+import {MarkerIcon} from "../../../../component";
 import {MapViewport} from "../../domain/map";
 import {SearchResult, SearchResultProperties} from "../../domain/search-result";
 import {Marker} from "../../domain/marker";

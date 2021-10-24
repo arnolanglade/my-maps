@@ -2,12 +2,12 @@ import React, {ReactNode} from "react";
 import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
 import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
-import {IconButton, MarkerIcon} from "../../../component";
+import {IconButton, MarkerIcon} from "../../../../component";
 import {MarkerCategoryState} from "../../domain/map";
-import CategoryAutocomplete from "../../marker-category/CategoryAutocomplete";
+import CategoryAutocomplete from "../../../marker-category/CategoryAutocomplete";
 import {useIntl} from "react-intl";
 import {Marker} from "../../domain/marker";
-import {Category} from "../../marker-category/domain";
+import {Category} from "../../../marker-category/domain";
 
 const drawerWidth = 500;
 

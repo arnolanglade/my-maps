@@ -1,4 +1,4 @@
-import {Map} from "../domain/map";
+import {Map} from "../map/domain/map";
 import {Thumbnail, ThumbnailState} from "./domain";
 import HttpClient from "../../../application/http/HttpClient";
 

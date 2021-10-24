@@ -21,8 +21,8 @@ import {
     Map,
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import PageLayout from "../../PageLayout";
-import {Cartographer} from "../cartographer/domain";
+import PageLayout from "../../../PageLayout";
+import {Cartographer} from "../../cartographer/domain";
 import {Marker} from "../domain/marker";
 import {
     CreateMapAction,
@@ -30,7 +30,7 @@ import {
     MapActionsContainer,
     OpenMapGalleryAction
 } from "./layout/MapActions";
-import {AuthContext} from "../../../application/auth";
+import {AuthContext} from "../../../../application/auth";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();

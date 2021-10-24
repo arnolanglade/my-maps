@@ -1,8 +1,8 @@
 import React from 'react';
 import {act, render, screen} from '@testing-library/react';
 import MapEdition from "./MapEdition";
-import IntlProvider from "../../../application/i18n";
-import {AuthContext} from "../../../application/auth";
+import IntlProvider from "../../../../application/i18n";
+import {AuthContext} from "../../../../application/auth";
 import {MemoryRouter} from "react-router-dom";
 
 describe('Map edition view', () => {
