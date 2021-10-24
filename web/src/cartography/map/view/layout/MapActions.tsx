@@ -1,12 +1,9 @@
 import React from "react";
-import {
-    Box,
-    styled,
-} from "@material-ui/core";
+import {Box, styled} from "@material-ui/core";
 import {Add, Edit, Photo} from "@material-ui/icons";
 import {IconButton} from "../../../component";
 
-const MapActionsContainer = styled(Box)(({ theme }) => ({
+export const MapActionsContainer = styled(Box)(({ theme }) => ({
     position: 'absolute',
     zIndex: 1000,
     width: 52,
@@ -20,59 +17,36 @@ const MapActionsContainer = styled(Box)(({ theme }) => ({
     },
 }));
 
-const MapActions: React.FC<{
-    hideAllActions: boolean,
-    hideUpdateActions: boolean,
-    onCreateMapClick: () => void,
-    onEditMapClick: () => void,
-    onOpenMapGalleryClick: () => void,
-}> = ({
-    hideAllActions,
-    hideUpdateActions,
-    onCreateMapClick,
-    onEditMapClick,
-    onOpenMapGalleryClick,
-}) => {
+export const CreateMapAction: React.FC<{onClick: () => void}> = ({onClick}) => (
+    <IconButton
+        title="cartography.createMap"
+        placement="right"
+        id="create-map"
+        onClick={onClick}
+    >
+        <Add/>
+    </IconButton>
+);
 
-    if (hideAllActions) {
-        return null;
-    }
+export const EditMapAction: React.FC<{onClick: () => void}> = ({onClick}) => (
+    <IconButton
+        title="cartography.editMap"
+        placement="right"
+        id="edit-map"
+        onClick={onClick}
+    >
+        <Edit/>
+    </IconButton>
+);
 
-    return (
-        <MapActionsContainer>
-            <IconButton
-                title="cartography.createMap"
-                placement="right"
-                id="create-map"
-                onClick={onCreateMapClick}
-            >
-                <Add/>
-            </IconButton>
+export const OpenMapGalleryAction: React.FC<{onClick: () => void}> = ({onClick}) => (
+    <IconButton
+        title="cartography.editMap"
+        placement="right"
+        id="map-gallery"
+        onClick={onClick}
+    >
+        <Photo/>
+    </IconButton>
+);
 
-            {
-                !hideUpdateActions &&
-                <>
-                    <IconButton
-                        title="cartography.editMap"
-                        placement="right"
-                        id="edit-map"
-                        onClick={onEditMapClick}
-                    >
-                        <Edit/>
-                    </IconButton>
-                    <IconButton
-                        title="cartography.editMap"
-                        placement="right"
-                        id="map-gallery"
-                        onClick={onOpenMapGalleryClick}
-                    >
-                        <Photo/>
-                    </IconButton>
-                </>
-
-            }
-        </MapActionsContainer>
-    );
-};
-
-export default MapActions;

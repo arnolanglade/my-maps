@@ -24,7 +24,12 @@ import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
 import {Cartographer} from "../domain/cartographer";
 import {Marker} from "../domain/marker";
-import MapActions from "./layout/MapActions";
+import {
+    CreateMapAction,
+    EditMapAction,
+    MapActionsContainer,
+    OpenMapGalleryAction
+} from "./layout/MapActions";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -209,14 +214,11 @@ const MapEdition: React.FC = () => {
                     onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
                 />
-
-                <MapActions
-                    hideAllActions={false}
-                    hideUpdateActions={!Boolean(mapId)}
-                    onCreateMapClick={() => setMapToCreate(Map.create())}
-                    onEditMapClick={() => setMapToEdit(selectedMap)}
-                    onOpenMapGalleryClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')}
-                />
+                <MapActionsContainer>
+                    <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
+                    <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
+                    <OpenMapGalleryAction onClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')} />
+                </MapActionsContainer>
             </PageLayout>
 
             <MapDialog
