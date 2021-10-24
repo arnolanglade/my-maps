@@ -1,8 +1,8 @@
 import React, {useState, useEffect, useCallback, useRef, useContext} from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
-import { MapListDrawer} from "../map/view/layout";
-import PageLayout from "../../common/PageLayout";
+import { MapListDrawer} from "../../map/view/layout";
+import PageLayout from "../../../common/PageLayout";
 import {
     Box,
     Button,
@@ -17,13 +17,13 @@ import { Alert } from '@material-ui/lab';
 import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
-import { Map} from "../map/domain/map";
-import { getMap } from '../map/use-cases/map';
+import { Map} from "../../map/domain/map";
+import { getMap } from '../../map/use-cases/map';
 import 'react-dropzone-uploader/dist/styles.css';
 import "react-image-gallery/styles/css/image-gallery.css";
-import {Thumbnail} from "./domain";
-import {AuthContext} from "../../../application/auth";
-import {getMapGallery, sendMediaToMapGalleryConfig} from "./use-cases";
+import {Thumbnail} from "../domain";
+import {AuthContext} from "../../../../application/auth";
+import {getMapGallery, sendMediaToMapGalleryConfig} from "../use-cases";
 
 export const MediaGallery: React.FC<{
     media: Thumbnail[]|undefined

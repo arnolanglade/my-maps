@@ -2,8 +2,8 @@ import React from 'react';
 import {act, render, screen, waitFor} from '@testing-library/react';
 import MapGallery, {MediaGallery} from "./MapGallery";
 import {MemoryRouter, Route} from "react-router-dom";
-import IntlProvider from "../../../application/i18n";
-import {AuthContext} from "../../../application/auth";
+import IntlProvider from "../../../../application/i18n";
+import {AuthContext} from "../../../../application/auth";
 
 describe('Media gallery', () => {
     test('it displays a message when there is no media', () => {

@@ -12,7 +12,7 @@ import {
     FormControlLabel, InputAdornment,
     TextField,
 } from "@material-ui/core";
-import CartographerAutocomplete from "../../../cartographer/CartographerAutocomplete";
+import CartographerAutocomplete from "../../../cartographer/view/CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
