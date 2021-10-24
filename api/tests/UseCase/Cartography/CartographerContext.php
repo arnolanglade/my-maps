@@ -11,12 +11,14 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
+use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatus;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
+use MyMaps\Tests\UseCase\MessageValidationContext;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
@@ -30,7 +32,8 @@ class CartographerContext implements Context
         private CommandBus $commandBus,
         private QueryBus $queryBus,
         private Cartographers $cartographers,
-        private HttpClient $httpClient
+        private HttpClient $httpClient,
+        private MessageValidationContext $validator,
     ) {
     }
 
@@ -200,5 +203,17 @@ class CartographerContext implements Context
         $cartographer = $this->cartographers->get(new Username($username));
 
         Assert::true($cartographer->isPremium());
+    }
+
+    /**
+     * @When :administrator tries to grant :cartographer to premium cartographer
+     */
+    public function laureTriesToGrantPepitoToPremiumCartographer($administrator, $cartographer)
+    {
+        $this->validator->validateMessage(new ToggleCartographerPremiumStatus(
+            $administrator,
+            $cartographer,
+            true,
+        ));
     }
 }

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Cartographer\UseCase;
 
+use MyMaps\Domain\Cartography\Command\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 
+#[ValidationRule\OnlyAdministratorCanEditCategories()]
 final class ToggleCartographerPremiumStatus implements Command
 {
     public function __construct(
