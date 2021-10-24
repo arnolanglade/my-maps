@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, {useState, useEffect, useCallback, useRef, useContext} from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
 import { MapListDrawer} from "./layout";
@@ -22,6 +22,7 @@ import { getMap, getMapGallery, sendMediaToMapGalleryConfig } from '../use-cases
 import 'react-dropzone-uploader/dist/styles.css';
 import "react-image-gallery/styles/css/image-gallery.css";
 import {Thumbnail} from "../domain/map-gallery";
+import {AuthContext} from "../../../application/auth";
 
 export const MediaGallery: React.FC<{
     media: Thumbnail[]|undefined
@@ -43,7 +44,7 @@ export const MediaGallery: React.FC<{
         setCurrentImage(0);
         setViewerIsOpen('none');
     };
-    
+
     if (undefined === media) {
         return null;
     }
@@ -77,7 +78,7 @@ export const MediaGallery: React.FC<{
     )
 };
 
-export const DropzoneDialog: React.FC<{
+const DropzoneDialog: React.FC<{
     open: boolean,
     closeAddMediaDialog: () => void
     getUploadParams: () => IUploadParams
@@ -93,7 +94,7 @@ export const DropzoneDialog: React.FC<{
             open={open}
             fullWidth={true}
             maxWidth="lg"
-            onBackdropClick={closeAddMediaDialog}
+            onClose={closeAddMediaDialog}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">
@@ -118,6 +119,7 @@ export const DropzoneDialog: React.FC<{
 
 const MapGallery: React.FC = () => {
     const { formatMessage } = useIntl();
+    const authContext = useContext(AuthContext);
     const history = useHistory();
     const { mapId } = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
@@ -126,8 +128,12 @@ const MapGallery: React.FC = () => {
     const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
 
     useEffect(() => {
-        if (!mapId) return;
+        if (!authContext.isPremiumCartographer()) {
+            history.push('/maps')
+            return;
+        }
 
+        if (!mapId) return;
         const getAndSetMap = async (): Promise<void> => {
             const map = await getMap(mapId);
             setMap(map);
