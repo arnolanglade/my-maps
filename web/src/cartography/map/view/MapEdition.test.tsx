@@ -1,5 +1,5 @@
 import React from 'react';
-import {render, screen} from '@testing-library/react';
+import {act, render, screen} from '@testing-library/react';
 import MapEdition from "./MapEdition";
 import IntlProvider from "../../../application/i18n";
 import {AuthContext} from "../../../application/auth";
@@ -7,41 +7,47 @@ import {MemoryRouter} from "react-router-dom";
 
 describe('Map edition view', () => {
     test('should display the map gallery button to premium cartographer', async () => {
-        HttpMock.onPost('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200);
+        HttpMock.onGet('/maps').reply(200, []);
+        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200);
 
-        render(
-            <IntlProvider>
-                <AuthContext.Provider value={{
-                    logout: jest.fn(),
-                    login: jest.fn(),
-                    isPremiumCartographer: () => true,
-                }}>
-                    <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                        <MapEdition />
-                    </MemoryRouter>
-                </AuthContext.Provider>
-            </IntlProvider>
-        );
+        await act(async () => {
+            render(
+                <IntlProvider>
+                    <AuthContext.Provider value={{
+                        logout: jest.fn(),
+                        login: jest.fn(),
+                        isPremiumCartographer: () => true,
+                    }}>
+                        <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
+                            <MapEdition/>
+                        </MemoryRouter>
+                    </AuthContext.Provider>
+                </IntlProvider>
+            )
+        });
 
         expect(screen.getByTestId('map-gallery')).toBeInTheDocument();
     });
 
     test('should not display the map gallery button to simple cartographer', async () => {
-        HttpMock.onPost('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200);
+        HttpMock.onGet('/maps').reply(200, []);
+        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200);
 
-        render(
-            <IntlProvider>
-                <AuthContext.Provider value={{
-                    logout: jest.fn(),
-                    login: jest.fn(),
-                    isPremiumCartographer: () => false,
-                }}>
-                    <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                        <MapEdition />
-                    </MemoryRouter>
-                </AuthContext.Provider>
-            </IntlProvider>
-        );
+        await act(async () => {
+            render(
+                <IntlProvider>
+                    <AuthContext.Provider value={{
+                        logout: jest.fn(),
+                        login: jest.fn(),
+                        isPremiumCartographer: () => false,
+                    }}>
+                        <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
+                            <MapEdition/>
+                        </MemoryRouter>
+                    </AuthContext.Provider>
+                </IntlProvider>
+            )
+        });
 
         expect(screen.queryByTestId('map-gallery')).not.toBeInTheDocument();
     });
