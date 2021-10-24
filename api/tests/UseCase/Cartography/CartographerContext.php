@@ -79,7 +79,7 @@ class CartographerContext implements Context
         Assert::eq(
             $this->response->getContent(),
             <<<JSON
-            {"username":"$username","email":"$username@gmail.com","isAdmin":false}
+            {"username":"$username","email":"$username@gmail.com","isAdmin":false,"isPremium":false}
             JSON
         );
     }

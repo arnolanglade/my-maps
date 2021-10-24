@@ -10,7 +10,7 @@ class ProfileSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('Pepito', 'pepito@gmail.com', true);
+        $this->beConstructedWith('Pepito', 'pepito@gmail.com', true, false);
     }
 
     function it is initializable()
@@ -28,11 +28,12 @@ class ProfileSpec extends ObjectBehavior
         $map = $this::fromState([
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
-            'isAdmin' => '0',
+            'isAdmin' => true,
+            'isPremium' => false,
         ]);
 
         $map->hasSameState(
-            new Profile('Pepito', 'pepito@gmail.com', true)
+            new Profile('Pepito', 'pepito@gmail.com', true, false)
         );
     }
 
@@ -42,14 +43,15 @@ class ProfileSpec extends ObjectBehavior
             'username' => 'Pepito',
             'email' => 'pepito@gmail.com',
             'isAdmin' => true,
+            'isPremium' => false,
         ]);
     }
 
     function it checks if another profile has the same state()
     {
-        $this->hasSameState(new Profile('Pepito', 'pepito@gmail.com', true))
+        $this->hasSameState(new Profile('Pepito', 'pepito@gmail.com', true, false))
             ->shouldReturn(true);
-        $this->hasSameState(new Profile('Pepita', 'pepito@gmail.com', false))
+        $this->hasSameState(new Profile('Pepita', 'pepito@gmail.com', false, true))
             ->shouldReturn(false);
     }
 }

@@ -12,7 +12,8 @@ final class Profile implements ReadModel
     public function __construct(
         private string $username,
         private string $email,
-        private bool $isAdmin
+        private bool $isAdmin,
+        private bool $isPremium,
     ) {
     }
 
@@ -26,7 +27,8 @@ final class Profile implements ReadModel
                 return new self(
                     $state['username'],
                     $state['email'],
-                    (bool) $state['isAdmin']
+                    $state['isAdmin'],
+                    $state['isPremium'],
                 );
             });
     }
@@ -40,6 +42,7 @@ final class Profile implements ReadModel
             'username' => $this->username,
             'email' => $this->email,
             'isAdmin' => $this->isAdmin,
+            'isPremium' => $this->isPremium,
         ];
     }
 
