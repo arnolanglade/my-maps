@@ -1,12 +1,14 @@
 import React, {useState} from 'react';
-import {MapListDrawer, InteractiveMap, MapDialog} from "./layout";
 import {Map, MapViewport} from "../domain/map";
 import PageLayout from "../../../common/PageLayout";
-import {CreateMapAction, MapActionsContainer} from "./layout/MapActions";
+import {CreateMapAction, MapActionsContainer} from "./MapActions";
 import {createNewMap} from "../use-cases/map";
 import {toast} from "react-toastify";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
+import MapListDrawer from "./map-list/MapListDrawer";
+import InteractiveMap from "./InteractiveMap";
+import MapDialog from "./MapDialog";
 
 const MapWithoutAnyMarker: React.FC = () => {
     const history = useHistory();

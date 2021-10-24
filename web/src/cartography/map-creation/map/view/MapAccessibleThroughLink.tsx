@@ -1,11 +1,9 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import {useParams} from 'react-router-dom';
-import {InteractiveMap,} from "./layout";
 import {getMap,} from '../use-cases/map';
 import {
     MapViewport,
     Map,
-
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import {makeStyles} from "@material-ui/core/styles";
@@ -17,9 +15,10 @@ import {
     Toolbar,
     Typography
 } from "@material-ui/core";
-import {MarkerDetail} from "./layout/MarkerDrawer";
+import {MarkerDetail} from "./marker/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "../domain/marker";
+import InteractiveMap from "./InteractiveMap";
 
 const drawerWidth = 500;
 

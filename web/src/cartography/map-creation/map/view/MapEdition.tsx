@@ -3,12 +3,6 @@ import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {
-    MapListDrawer,
-    MapDialog,
-    InteractiveMap,
-    MarkerDrawer
-} from "./layout";
-import {
     addMarkerToMap,
     editMarkerOnMap,
     deleteMarkerFromMap,
@@ -29,8 +23,12 @@ import {
     EditMapAction,
     MapActionsContainer,
     OpenMapGalleryAction
-} from "./layout/MapActions";
+} from "./MapActions";
 import {AuthContext} from "../../../../application/auth";
+import MapListDrawer from "./map-list/MapListDrawer";
+import MarkerDrawer from "./marker/MarkerDrawer";
+import InteractiveMap from "./InteractiveMap";
+import MapDialog from "./MapDialog";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();

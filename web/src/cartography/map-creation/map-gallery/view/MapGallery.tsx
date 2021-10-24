@@ -1,7 +1,6 @@
 import React, {useState, useEffect, useCallback, useRef, useContext} from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
-import { MapListDrawer} from "../../map/view/layout";
 import PageLayout from "../../../common/PageLayout";
 import {
     Box,
@@ -24,6 +23,7 @@ import "react-image-gallery/styles/css/image-gallery.css";
 import {Thumbnail} from "../domain";
 import {AuthContext} from "../../../../application/auth";
 import {getMapGallery, sendMediaToMapGalleryConfig} from "../use-cases";
+import MapListDrawer from "../../map/view/map-list/MapListDrawer";
 
 export const MediaGallery: React.FC<{
     media: Thumbnail[]|undefined

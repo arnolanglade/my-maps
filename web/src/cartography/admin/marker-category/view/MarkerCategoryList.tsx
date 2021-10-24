@@ -5,7 +5,7 @@ import {MarkerCategoryDataGridRow} from "../domain";
 import {toast} from "react-toastify";
 import PageLayout from "../../../common/PageLayout";
 import AdminMenuDrawer from "../../component/AdminMenuDrawer";
-import MarkerCategoryDataGrid from "./layout/MarkerCategoryDataGrid";
+import MarkerCategoryDataGrid from "./MarkerCategoryDataGrid";
 
 const MarkerCategoryList: React.FC = () => {
     const {formatMessage} = useIntl();
