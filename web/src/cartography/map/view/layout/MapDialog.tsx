@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {Map} from "../../domain/map";
-import {Cartographer} from "../../domain/cartographer";
+import {Cartographer} from "../../cartographer/domain";
 import {
     Button,
     Checkbox,
@@ -12,7 +12,7 @@ import {
     FormControlLabel, InputAdornment,
     TextField,
 } from "@material-ui/core";
-import CartographerAutocomplete from "./CartographerAutocomplete";
+import CartographerAutocomplete from "../../cartographer/CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';

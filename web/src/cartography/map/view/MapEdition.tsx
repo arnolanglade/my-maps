@@ -22,7 +22,7 @@ import {
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../../PageLayout";
-import {Cartographer} from "../domain/cartographer";
+import {Cartographer} from "../cartographer/domain";
 import {Marker} from "../domain/marker";
 import {
     CreateMapAction,

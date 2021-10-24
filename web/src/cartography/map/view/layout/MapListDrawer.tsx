@@ -19,7 +19,7 @@ import {
 import {ChevronLeft, Face} from "@material-ui/icons";
 import {Map} from "../../domain/map";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
-import {Cartographer} from "../../domain/cartographer";
+import {Cartographer} from "../../cartographer/domain";
 import {AuthContext} from "../../../../application/auth";
 
 const drawerWidth = 500;

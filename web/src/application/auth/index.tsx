@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
-import {Profile} from "../../cartography/map/domain/cartographer";
-import {getProfile} from "../../cartography/map/use-cases/cartographer";
+import {Profile} from "../../cartography/map/cartographer/domain";
+import {getProfile} from "../../cartography/map/cartographer/use-cases";
 
 export const AuthContext = React.createContext<{
     profile?: Profile,
