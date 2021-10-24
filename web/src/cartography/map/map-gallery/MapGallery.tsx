@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useCallback, useRef, useContext} from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
-import { MapListDrawer} from "./layout";
+import { MapListDrawer} from "../view/layout";
 import PageLayout from "../../PageLayout";
 import {
     Box,
@@ -18,11 +18,12 @@ import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
 import { Map} from "../domain/map";
-import { getMap, getMapGallery, sendMediaToMapGalleryConfig } from '../use-cases/map';
+import { getMap } from '../use-cases/map';
 import 'react-dropzone-uploader/dist/styles.css';
 import "react-image-gallery/styles/css/image-gallery.css";
-import {Thumbnail} from "../domain/map-gallery";
+import {Thumbnail} from "./domain";
 import {AuthContext} from "../../../application/auth";
+import {getMapGallery, sendMediaToMapGalleryConfig} from "./use-cases";
 
 export const MediaGallery: React.FC<{
     media: Thumbnail[]|undefined
