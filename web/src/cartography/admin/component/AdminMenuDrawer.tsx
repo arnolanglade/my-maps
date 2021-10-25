@@ -9,8 +9,8 @@ import {
     Paper,
     styled,
     Typography
-} from "@material-ui/core";
-import {ChevronLeft} from "@material-ui/icons";
+} from "@mui/material";
+import {ChevronLeft} from "@mui/icons-material";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
 
@@ -33,8 +33,6 @@ const DrawerHeader = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
-    // necessary for content to be below app bar
-    ...theme.mixins.toolbar,
     justifyContent: 'flex-end',
 }));
 
@@ -73,6 +71,7 @@ const MenuListItem: React.FC<{
         </ListItem>
     );
 }
+
 const AdminMenuDrawer: React.FC<{
     isDrawerOpen: boolean,
     onDrawerClose: () => void,
@@ -87,7 +86,7 @@ const AdminMenuDrawer: React.FC<{
             variant="persistent"
             anchor={'left'}
             open={isDrawerOpen}
-            PaperProps={{ component : DrawerPaper }}
+            // PaperProps={{ component : DrawerPaper }} // TODO
         >
             <DrawerHeader>
                 <DrawerTitle>

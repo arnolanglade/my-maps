@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {TextField} from "@material-ui/core";
-import Autocomplete from "@material-ui/lab/Autocomplete";
+import {TextField} from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import {Cartographer} from "../domain";
 import {askForAllCartographers} from "../use-cases";
 
@@ -33,10 +33,10 @@ const CartographerAutocomplete: React.FC<{
             aria-label="cartographers-autocomplete"
             value={value||[]}
             getOptionLabel={(option: Cartographer) => option.username}
-            getOptionSelected={(option: Cartographer, value: Cartographer): boolean => {
+            isOptionEqualToValue={(option: Cartographer, value: Cartographer): boolean => {
                 return option.username === value.username;
             }}
-            renderOption={(cartographer: Cartographer) => cartographer.username}
+            renderOption={(props, cartographer: Cartographer) => <li {...props}>{cartographer.username}</li>}
             renderInput={(params) => (
                 <TextField
                     {...params}

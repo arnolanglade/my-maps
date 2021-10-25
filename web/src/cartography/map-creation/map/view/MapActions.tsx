@@ -1,6 +1,6 @@
 import React from "react";
-import {Box, styled} from "@material-ui/core";
-import {Add, Edit, Photo} from "@material-ui/icons";
+import {Box, styled} from "@mui/material";
+import {Add, Edit, Photo} from "@mui/icons-material";
 import {IconButton} from "../../../common";
 
 export const MapActionsContainer = styled(Box)(({ theme }) => ({

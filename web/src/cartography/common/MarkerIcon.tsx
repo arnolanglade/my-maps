@@ -1,8 +1,9 @@
 import React from "react";
 import icons from "./marker.svg";
-import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
-import {TextField} from "@material-ui/core";
-import {makeStyles} from "@material-ui/core/styles";
+import Autocomplete, {AutocompleteRenderInputParams} from "@mui/material/Autocomplete";
+import {TextField} from "@mui/material";
+import { makeStyles } from '@mui/styles';
+import {Theme} from "@mui/material/styles";
 
 export class IconSet {
     private icons: string[] = [
@@ -201,7 +202,7 @@ export class IconSet {
 
 const iconSet = new IconSet();
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     iconOption: {
         margin: theme.spacing(0, 1),
     },
@@ -224,11 +225,11 @@ const IconSetAutocomplete: React.FC<{
             className={className}
             defaultValue={value}
             fullWidth
-            renderOption={(icon: string) => (
-                <>
+            renderOption={(props, icon: string) => (
+                <li {...props}>
                     <MarkerIcon icon={icon}/>
                     <span className={classes.iconOption}>{icon}</span>
-                </>
+                </li>
             )}
             renderInput={(params: AutocompleteRenderInputParams) => {
                 const inputProps = params.inputProps as { value?: string }

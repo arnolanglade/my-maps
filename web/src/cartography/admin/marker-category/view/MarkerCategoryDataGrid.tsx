@@ -3,7 +3,7 @@ import {useIntl} from "react-intl";
 import {DataGrid, GridRenderEditCellParams, GridValueFormatterParams} from "@mui/x-data-grid";
 import {MarkerCategoryDataGridRow} from "../domain";
 import {IconSetAutocomplete, MarkerIcon} from "../../../common";
-import {styled} from "@material-ui/core";
+import {styled} from "@mui/material";
 
 const Icon = styled(MarkerIcon)(({ theme }) => ({
     marginRight: theme.spacing(1),

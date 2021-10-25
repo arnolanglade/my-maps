@@ -1,9 +1,10 @@
 import React, {ReactNode} from "react";
 import {useIntl} from "react-intl";
-import {Avatar, IconButton as Button, Tooltip} from "@material-ui/core";
-import {makeStyles} from "@material-ui/core/styles";
+import {Avatar, IconButton as Button, Tooltip} from "@mui/material";
+import { makeStyles } from '@mui/styles';
+import {Theme} from "@mui/material/styles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     avatar: {
         background: theme.palette.primary.main,
     },

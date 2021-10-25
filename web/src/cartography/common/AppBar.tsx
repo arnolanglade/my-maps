@@ -1,8 +1,8 @@
 import React, {MouseEvent, useState} from "react";
 import {FormattedMessage} from "react-intl";
-import {AppBar, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@material-ui/core";
-import {Menu, ExitToApp, AccountCircle} from "@material-ui/icons";
-import SettingsIcon from '@material-ui/icons/Settings';
+import {AppBar, Box, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@mui/material";
+import {Menu, ExitToApp, AccountCircle} from "@mui/icons-material";
+import SettingsIcon from '@mui/icons-material/Settings';
 import Flag from "react-world-flags";
 
 export const AppMenu = styled(Toolbar)({
@@ -79,14 +79,14 @@ const MapAppBar: React.FC<{
                     </MenuTitle>
                     {
                         onOpenSettings &&
-                        <Hidden xsDown>
+                        <Box sx={{ display: { xl: 'none', xs: 'block' } }} >
                             <MenuAction
                                 data-testid="open-settings"
                                 onClick={onOpenSettings}
                             >
                                 <SettingsIcon fontSize={"large"}/>
                             </MenuAction>
-                        </Hidden>
+                        </Box>
                     }
                     <MenuAction
                         edge="end"
@@ -119,7 +119,7 @@ const MapAppBar: React.FC<{
                     <LanguageButton
                         variant="contained"
                         data-testid={'en' === locale ? 'switch-locale-en-primary' : 'witch-locale-en-default'}
-                        color={'en' === locale ? 'primary' : 'default'}
+                        color={'en' === locale ? 'primary' : 'info'}
                         onClick={() => onLanguageSwitch('en')}
                     >
                         <Flag code="gb" height="20"/>
@@ -128,7 +128,7 @@ const MapAppBar: React.FC<{
                     <LanguageButton
                         variant="contained"
                         data-testid={'fr' === locale ? 'switch-locale-fr-primary' : 'witch-locale-fr-default'}
-                        color={'fr' === locale ? 'primary' : 'default'}
+                        color={'fr' === locale ? 'primary' : 'info'}
                         onClick={() => onLanguageSwitch('fr')}
                     >
                         <Flag code="fr" height="20"/>

@@ -1,7 +1,7 @@
 import React, {ReactNode} from "react";
-import {makeStyles} from "@material-ui/core/styles";
-import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
-import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
+import { makeStyles } from '@mui/styles';
+import {Add, Delete, Edit, Check, Description, Link, Room} from "@mui/icons-material";
+import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@mui/material";
 import {IconButton, MarkerIcon} from "../../../../common";
 import {MarkerCategoryState} from "../../domain/map";
 import CategoryAutocomplete from "../../../marker-category/view/CategoryAutocomplete";
@@ -254,7 +254,7 @@ const MarkerEditionForm: React.FC<{
                     label={formatMessage({id: 'description'})}
                     aria-label="marker-description"
                     multiline
-                    rows={8}
+                    minRows={8}
                     fullWidth={true}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
                         onMarkerUpdate(marker.editDescription(event.target.value));

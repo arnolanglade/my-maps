@@ -1,5 +1,5 @@
 import React, {useContext, ReactNode, useEffect} from "react";
-import {makeStyles} from "@material-ui/core/styles";
+import { makeStyles } from '@mui/styles';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../../application/i18n';
@@ -7,8 +7,9 @@ import {logout} from "../../identity/account";
 import {AppBar} from "./index";
 import {useHistory} from "react-router-dom";
 import {AuthContext} from "../../application/auth";
+import {Theme} from "@mui/material/styles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     appContent: {
         width: '100%',
         position: 'absolute',

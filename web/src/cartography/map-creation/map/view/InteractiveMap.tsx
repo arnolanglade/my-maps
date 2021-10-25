@@ -1,6 +1,6 @@
 import React, {useCallback, useRef, useState, MouseEvent} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles} from "@material-ui/core/styles";
+import { makeStyles } from '@mui/styles';
 import ReactMapGL, {
     MapRef,
     MapEvent,
@@ -13,14 +13,15 @@ import {
     Menu,
     MenuItem,
     PopoverPosition,
-} from "@material-ui/core";
+} from "@mui/material";
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon} from "../../../common";
 import {MapViewport} from "../domain/map";
 import {SearchResult, SearchResultProperties} from "../domain/search-result";
 import {Marker} from "../domain/marker";
+import {Theme} from "@mui/material/styles";
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles((theme: Theme) => ({
     geocoderContainer: {
         position: 'absolute',
         left: 10,

@@ -1,10 +1,12 @@
 import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles, Theme} from "@material-ui/core/styles";
+import {makeStyles, Theme} from "@mui/material/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-cases/map";
 import {
     AppBar,
+    Alert,
+    AlertTitle,
     Button,
     Chip,
     Drawer,
@@ -15,12 +17,12 @@ import {
     Tab,
     Tabs,
     Typography,
-} from "@material-ui/core";
-import {ChevronLeft, Face} from "@material-ui/icons";
+} from "@mui/material";
+import {ChevronLeft, Face} from "@mui/icons-material";
 import {Map} from "../../domain/map";
-import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 import {Cartographer} from "../../../cartographer/domain";
 import {AuthContext} from "../../../../../application/auth";
+import {TabContext, TabPanel} from "@mui/lab";
 
 const drawerWidth = 500;
 
@@ -160,7 +162,7 @@ const MapListDrawer: React.FC<{
                 <AppBar position="static" color="transparent">
                     <Tabs value={openedTabIndex}
                           centered={true}
-                          onChange={(event: React.ChangeEvent<{}>, tabIndex: string) => setOpenedTabIndex(tabIndex)}
+                          onChange={(event: React.SyntheticEvent, tabIndex: string) => setOpenedTabIndex(tabIndex)}
                           indicatorColor="primary"
                           textColor="primary"
                     >

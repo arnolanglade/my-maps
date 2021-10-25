@@ -6,7 +6,7 @@ import {
     Map,
 } from "../domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import {makeStyles} from "@material-ui/core/styles";
+import { makeStyles } from '@mui/styles';
 import {
     AppBar,
     Divider,
@@ -14,9 +14,9 @@ import {
     IconButton as Icon,
     Toolbar,
     Typography
-} from "@material-ui/core";
+} from "@mui/material";
 import {MarkerDetail} from "./marker/MarkerDrawer";
-import {ChevronLeft} from "@material-ui/icons";
+import {ChevronLeft} from "@mui/icons-material";
 import {Marker} from "../domain/marker";
 import InteractiveMap from "./InteractiveMap";
 

@@ -11,12 +11,12 @@ import {
     DialogTitle,
     FormControlLabel, InputAdornment,
     TextField,
-} from "@material-ui/core";
+} from "@mui/material";
 import CartographerAutocomplete from "../../cartographer/view/CartographerAutocomplete";
-import {Done, FileCopy} from '@material-ui/icons';
+import {Done, FileCopy} from '@mui/icons-material';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
-import { green } from '@material-ui/core/colors';
+import { green } from '@mui/material/colors';
 
 const MapDialog: React.FC<{
     map?: Map,
@@ -87,7 +87,7 @@ const MapDialog: React.FC<{
                     helperText={formErrors?.description}
                     margin="dense"
                     multiline
-                    rows={4}
+                    minRows={4}
                     id="description"
                     label={formatMessage({id: 'description'})}
                     fullWidth

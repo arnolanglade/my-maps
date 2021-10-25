@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from 'react';
-import {makeStyles} from "@material-ui/core/styles";
+import { makeStyles } from '@mui/styles';
 import {useIntl} from "react-intl";
-import {Chip, TextField} from "@material-ui/core";
-import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
+import {Chip, TextField} from "@mui/material";
+import Autocomplete, {AutocompleteRenderGetTagProps} from "@mui/material/Autocomplete";
 import {MarkerIcon} from "../../../common";
 import {Category} from "../domain";
 import {askForAllCategories} from "../use-cases";
@@ -42,7 +42,7 @@ const CategoryAutocomplete: React.FC<{
             getOptionSelected={(option: Category, value: Category): boolean => {
                 return option.code === value.code;
             }}
-            renderTags={(categories: Category[], getTagProps: AutocompleteGetTagProps) => {
+            renderTags={(categories: Category[], getTagProps: AutocompleteRenderGetTagProps) => {
                 return categories.map((category: Category, index: number) => (
                     <Chip
                         {...getTagProps({index})}
@@ -54,10 +54,10 @@ const CategoryAutocomplete: React.FC<{
                 ))
             }}
             renderOption={(category: Category) => (
-                <>
+                <li>
                     <MarkerIcon icon={category.icon}/>
                     <span className={classes.categoryOption}>{category.label}</span>
-                </>
+                </li>
             )}
             renderInput={(params) => (
                 <TextField

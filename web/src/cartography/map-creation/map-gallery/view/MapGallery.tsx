@@ -3,6 +3,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useIntl } from "react-intl";
 import PageLayout from "../../../common/PageLayout";
 import {
+    Alert,
     Box,
     Button,
     ButtonGroup,
@@ -10,9 +11,8 @@ import {
     DialogActions,
     DialogContent,
     DialogTitle,
-} from '@material-ui/core';
-import { AddAPhoto, Close } from '@material-ui/icons';
-import { Alert } from '@material-ui/lab';
+} from '@mui/material';
+import { AddAPhoto, Close } from '@mui/icons-material';
 import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
@@ -177,7 +177,6 @@ const MapGallery: React.FC = () => {
                     <ButtonGroup>
                         <Button
                             variant="contained"
-                            color="default"
                             startIcon={<Close />}
                             onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
                         >
