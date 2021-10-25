@@ -1,89 +1,80 @@
 import React, {ReactNode} from "react";
-import {makeStyles} from "@material-ui/core/styles";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
-import {Divider, Drawer, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel, Checkbox} from "@material-ui/core";
-import {IconButton, MarkerIcon} from "../../../../common";
+import {
+    Divider,
+    Grid,
+    TextField,
+    Chip,
+    List,
+    ListItem,
+    ListItemIcon,
+    ListItemText,
+    FormControlLabel,
+    Checkbox,
+    styled, Paper
+} from "@material-ui/core";
+import {IconButton, MarkerIcon, MenuDrawer} from "../../../../common";
 import {MarkerCategoryState} from "../../domain/map";
 import CategoryAutocomplete from "../../../marker-category/view/CategoryAutocomplete";
 import {useIntl} from "react-intl";
 import {Marker} from "../../domain/marker";
 import {Category} from "../../../marker-category/domain";
 
-const drawerWidth = 500;
+export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
+    minWidth: 34,
+}));
 
-const useStyles = makeStyles((theme) => ({
-    drawer: {
-        flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerPaper: {
-        position: 'absolute',
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            height: 'calc(100vh - 307px)',
-            top: 250,
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-            paddingTop: 55,
-            height: 'calc(100vh - 119px)',
-        },
-    },
-    markerAction: {
-        textAlign: 'center',
-    },
-    markerName: {
-        display: 'flex',
-        alignItems: 'center',
-        padding: theme.spacing(0, 1),
-        // necessary for content to be below app bar
-        ...theme.mixins.toolbar,
-        justifyContent: 'flex-end',
-    },
-    markerInformation: {
-        padding: theme.spacing(1),
-        '& .MuiTextField-root': {
-            marginTop: theme.spacing(2),
-        },
-    },
-    markerCategory: {
-        margin: theme.spacing(0.5, 0.5),
-    },
-    categoryOption: {
-        margin: theme.spacing(0, 1),
-    },
-    textAlignCenter: {
-        textAlign: 'center',
-    },
-    listItemIcon: {
-        minWidth: 34,
+export const MarkerCategory = styled(Chip)(({theme}) => ({
+    margin: theme.spacing(0.5, 0.5),
+}));
+
+export const MarkerInformation = styled("div")(({theme}) => ({
+    padding: theme.spacing(1),
+    '& .MuiTextField-root': {
+        marginTop: theme.spacing(2),
     },
 }));
 
-const MarkerTitle: React.FC<{
-    icon: string,
-}> = ({icon, children}) => {
-    const classes = useStyles();
+export const MarkerTitleContainer = styled("div")(({theme}) => ({
+    display: 'flex',
+    alignItems: 'center',
+    padding: theme.spacing(0, 1),
+    // necessary for content to be below app bar
+    ...theme.mixins.toolbar,
+    justifyContent: 'flex-end',
+}));
 
-    return (
-        <div className={classes.markerName}>
-            <Grid container alignItems="stretch">
-                <Grid item xs={1} className={classes.textAlignCenter}>
-                    <MarkerIcon icon={icon}/>
-                </Grid>
-                <Grid item xs={11}>
-                    {children}
-                </Grid>
+export const MarkerAction = styled("div")(({theme}) => ({
+    textAlign: 'center',
+}));
+
+export const DrawerPaper = styled(Paper)(({theme}) => ({
+    position: 'absolute',
+    bottom: 0,
+    [theme.breakpoints.down('sm')]: {
+        width: '100%',
+        height: 'calc(100vh - 307px)',
+        top: 250,
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 500,
+        paddingTop: 55,
+        height: 'calc(100vh - 119px)',
+    },
+}));
+
+const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
+    <MarkerTitleContainer>
+        <Grid container alignItems="stretch">
+            <Grid item xs={1} style={{textAlign: 'center'}}>
+                <MarkerIcon icon={icon}/>
             </Grid>
-        </div>
-    );
-};
+            <Grid item xs={11}>
+                {children}
+            </Grid>
+        </Grid>
+    </MarkerTitleContainer>
+);
 
 export const MarkerDetail: React.FC<{
     marker: Marker,
@@ -91,13 +82,11 @@ export const MarkerDetail: React.FC<{
     onDeleteMarkerFromMap?: (marker: Marker) => void,
     onSwitchToMarkerEditionButtonClick?: () => void,
 }> = ({
-          marker,
-          isMarkerActionsDisplayed,
-          onDeleteMarkerFromMap = (marker: Marker) => {},
-          onSwitchToMarkerEditionButtonClick = () => {}
-      }) => {
-    const classes = useStyles();
-
+    marker,
+    isMarkerActionsDisplayed,
+    onDeleteMarkerFromMap = (marker: Marker) => {},
+    onSwitchToMarkerEditionButtonClick = () => {}
+}) => {
     return (
         <>
             <MarkerTitle icon={marker.icon()}>
@@ -107,7 +96,7 @@ export const MarkerDetail: React.FC<{
             {
                 isMarkerActionsDisplayed &&
                 <>
-                    <div className={classes.markerAction} data-testid="marker-action">
+                    <MarkerAction data-testid="marker-action">
                         <IconButton
                             id="update-action"
                             title="cartography.updateMarker"
@@ -124,22 +113,21 @@ export const MarkerDetail: React.FC<{
                         >
                             <Delete/>
                         </IconButton>
-                    </div>
+                    </MarkerAction>
                     <Divider/>
                 </>
             }
 
-            <div className={classes.markerInformation}>
+            <MarkerInformation>
                 {
                     marker.categories().map(
                         (category: MarkerCategoryState): ReactNode => {
-                            return <Chip
-                                key={category.code}
-                                icon={<MarkerIcon icon={category.icon}/>}
-                                className={classes.markerCategory}
-                                label={category.code}
-                                variant="outlined"
-                            />
+                            return <MarkerCategory
+                                        key={category.code}
+                                        icon={<MarkerIcon icon={category.icon}/>}
+                                        label={category.code}
+                                        variant="outlined"
+                                    />
                         }
                     )
                 }
@@ -147,32 +135,32 @@ export const MarkerDetail: React.FC<{
                     {
                         marker.address() &&
                         <ListItem disableGutters>
-                            <ListItemIcon className={classes.listItemIcon}>
+                            <MarkerPropertyIcon>
                                 <Room />
-                            </ListItemIcon>
+                            </MarkerPropertyIcon>
                             <ListItemText primary={marker.address()} />
                         </ListItem>
                     }
                     {
                         marker.description() &&
                         <ListItem disableGutters>
-                            <ListItemIcon className={classes.listItemIcon}>
+                            <MarkerPropertyIcon>
                                 <Description />
-                            </ListItemIcon>
+                            </MarkerPropertyIcon>
                             <ListItemText primary={marker.description()} />
                         </ListItem>
                     }
                     {
                         marker.link() &&
                         <ListItem disableGutters>
-                            <ListItemIcon className={classes.listItemIcon}>
+                            <MarkerPropertyIcon>
                                 <Link />
-                            </ListItemIcon>
+                            </MarkerPropertyIcon>
                             <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
                         </ListItem>
                     }
                 </List>
-            </div>
+            </MarkerInformation>
         </>
     );
 };
@@ -183,12 +171,11 @@ const MarkerEditionForm: React.FC<{
     onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
-          marker,
-          onMarkerUpdate,
-          onAddMarkerToMap,
-          onEditMarkerOnMap
-      }) => {
-    const classes = useStyles();
+    marker,
+    onMarkerUpdate,
+    onAddMarkerToMap,
+    onEditMarkerOnMap
+}) => {
     const {formatMessage} = useIntl();
 
     return (
@@ -204,7 +191,7 @@ const MarkerEditionForm: React.FC<{
                 />
             </MarkerTitle>
             <Divider/>
-            <div className={classes.markerAction} data-testid="marker-action">
+            <MarkerAction data-testid="marker-action">
                 {
                     marker.isAddedToTheMap() ?
                         <IconButton
@@ -230,9 +217,9 @@ const MarkerEditionForm: React.FC<{
                         </IconButton>
                 }
 
-            </div>
+            </MarkerAction>
             <Divider/>
-            <div className={classes.markerInformation}>
+            <MarkerInformation>
                 <CategoryAutocomplete
                     value={marker.turnMarkerCategoriesToCategories()}
                     onChange={(selectedCategories: Category[]): void => {
@@ -281,7 +268,7 @@ const MarkerEditionForm: React.FC<{
                     }
                     label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
                 />
-            </div>
+            </MarkerInformation>
         </>
     );
 };
@@ -303,17 +290,12 @@ const MarkerDrawer: React.FC<{
           onEditMarkerOnMap,
           onDeleteMarkerFromMap
       }) => {
-    const classes = useStyles();
-
     return (
-        <Drawer
+        <MenuDrawer
             variant="persistent"
             anchor={'left'}
             open={Boolean(marker)}
-            className={classes.drawer}
-            classes={{
-                paper: classes.drawerPaper,
-            }}
+            PaperProps={{ component : DrawerPaper }}
         >
             {
                 !isMarkerEditionModeEnabled && marker &&
@@ -333,7 +315,7 @@ const MarkerDrawer: React.FC<{
                     onEditMarkerOnMap={onEditMarkerOnMap}
                 />
             }
-        </Drawer>
+        </MenuDrawer>
     );
 };
 

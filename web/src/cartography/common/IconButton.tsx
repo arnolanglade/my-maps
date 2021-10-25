@@ -1,15 +1,13 @@
 import React, {ReactNode} from "react";
 import {useIntl} from "react-intl";
-import {Avatar, IconButton as Button, Tooltip} from "@material-ui/core";
-import {makeStyles} from "@material-ui/core/styles";
+import {Avatar, IconButton as Button, styled, Tooltip} from "@material-ui/core";
 
-const useStyles = makeStyles((theme) => ({
-    avatar: {
-        background: theme.palette.primary.main,
-    },
-    button: {
-        padding: 6
-    },
+const IconAvatar = styled(Avatar)(({ theme }) => ({
+    background: theme.palette.primary.main,
+}));
+
+const AvatarButton = styled(Button)(({ theme }) => ({
+    padding: theme.spacing(1)
 }));
 
 const IconButton: React.FC<{
@@ -21,7 +19,6 @@ const IconButton: React.FC<{
     onClick?: () => void
 }> = ({title, children, placement= 'bottom', edge, id= '', onClick}) => {
     const {formatMessage} = useIntl();
-    const classes = useStyles();
 
     return (
         <Tooltip
@@ -29,16 +26,15 @@ const IconButton: React.FC<{
             placement={placement}
             arrow
         >
-            <Button
+            <AvatarButton
                 edge={edge||false}
                 onClick={onClick}
                 data-testid={id}
-                className={classes.button}
             >
-                <Avatar className={classes.avatar}>
+                <IconAvatar>
                     {children}
-                </Avatar>
-            </Button>
+                </IconAvatar>
+            </AvatarButton>
         </Tooltip>
     );
 };

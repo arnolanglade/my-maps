@@ -1,69 +1,30 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {getMap,} from '../use-cases/map';
-import {
-    MapViewport,
-    Map,
-} from "../domain/map";
-import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import {makeStyles} from "@material-ui/core/styles";
-import {
-    AppBar,
-    Divider,
-    Drawer,
-    IconButton as Icon,
-    Toolbar,
-    Typography
-} from "@material-ui/core";
+import {Map, MapViewport} from "../domain/map";
+import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography} from "@material-ui/core";
 import {MarkerDetail} from "./marker/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "../domain/marker";
 import InteractiveMap from "./InteractiveMap";
+import {AppContent, MenuDrawer} from "../../../common";
+import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
+import {DrawerHeaderWithTitle} from "../../../common/Drawer";
 
-const drawerWidth = 500;
-
-const useStyles = makeStyles((theme) => ({
-    appContent: {
+const DrawerPaper = styled(Paper)(({theme}) => ({
+    position: 'absolute',
+    bottom: 0,
+    [theme.breakpoints.down('sm')]: {
         width: '100%',
-        position: 'absolute',
-        [theme.breakpoints.down('sm')]: {
-            height: 'calc(100vh - 56px)',
-            top: 56,
-        },
-        [theme.breakpoints.up('sm')]: {
-            height: 'calc(100vh - 64px)',
-            top: 64,
-        },
+        height: 'calc(100vh - 307px)',
+        top: 250,
     },
-    drawer: {
-        flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerPaper: {
-        position: 'absolute',
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            height: 'calc(100vh - 307px)',
-            top: 250,
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerHeader: {
-        display: 'flex',
-        justifyContent: 'flex-end',
+    [theme.breakpoints.up('sm')]: {
+        width: 500,
     },
 }));
 
 const MapAccessibleThroughLink: React.FC = () => {
-    const classes = useStyles();
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
@@ -121,21 +82,18 @@ const MapAccessibleThroughLink: React.FC = () => {
                     </Typography>
                 </Toolbar>
             </AppBar>
-            <div className={classes.appContent}>
-                <Drawer
+            <AppContent>
+                <MenuDrawer
                     variant="persistent"
                     anchor={'left'}
                     open={Boolean(selectedMarker)}
-                    className={classes.drawer}
-                    classes={{
-                        paper: classes.drawerPaper,
-                    }}
+                    PaperProps={{ component : DrawerPaper }}
                 >
-                    <div className={classes.drawerHeader}>
+                    <DrawerHeaderWithTitle>
                         <Icon onClick={closeMarkerDrawer}>
                             <ChevronLeft/>
                         </Icon>
-                    </div>
+                    </DrawerHeaderWithTitle>
                 <Divider />
                     {
                         selectedMarker &&
@@ -144,7 +102,7 @@ const MapAccessibleThroughLink: React.FC = () => {
                             isMarkerActionsDisplayed={false}
                         />
                     }
-                </Drawer>
+                </MenuDrawer>
                 <InteractiveMap
                     markers={selectedMap?.markers()}
                     mapViewport={mapViewport}
@@ -152,7 +110,7 @@ const MapAccessibleThroughLink: React.FC = () => {
                     onViewportChange={setMapViewport}
                     onMarkerClick={openMarkerDrawer}
                 />
-            </div>
+            </AppContent>
         </>
     );
 }

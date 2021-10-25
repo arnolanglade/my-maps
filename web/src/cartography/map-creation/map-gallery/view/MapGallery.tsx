@@ -18,12 +18,12 @@ import ReactImageGallery from 'react-image-gallery';
 import Gallery from 'react-photo-gallery';
 import { Map} from "../../map/domain/map";
 import { getMap } from '../../map/use-cases/map';
-import 'react-dropzone-uploader/dist/styles.css';
-import "react-image-gallery/styles/css/image-gallery.css";
 import {Thumbnail} from "../domain";
 import {AuthContext} from "../../../../application/auth";
 import {getMapGallery, sendMediaToMapGalleryConfig} from "../use-cases";
 import MapListDrawer from "../../map/view/map-list/MapListDrawer";
+import 'react-dropzone-uploader/dist/styles.css';
+import "react-image-gallery/styles/css/image-gallery.css";
 
 export const MediaGallery: React.FC<{
     media: Thumbnail[]|undefined

@@ -1,26 +1,22 @@
 import React, {useEffect, useState} from 'react';
-import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
-import {Chip, TextField} from "@material-ui/core";
+import {Chip, styled, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
 import {MarkerIcon} from "../../../common";
 import {Category} from "../domain";
 import {askForAllCategories} from "../use-cases";
 
-const useStyles = makeStyles((theme) => ({
-    categoryOption: {
-        margin: theme.spacing(0, 1),
-    },
+export const CategoryOption = styled("span")(({theme}) => ({
+    margin: theme.spacing(0, 1),
 }));
 
 const CategoryAutocomplete: React.FC<{
     value: Category[],
     onChange: (category: Category[]) => void,
 }> = ({
-          value,
-          onChange
-      }) => {
-    const classes = useStyles();
+    value,
+    onChange,
+}) => {
     const {formatMessage} = useIntl();
     const [categories, setCategories] = useState<Category[]>([]);
 
@@ -56,7 +52,7 @@ const CategoryAutocomplete: React.FC<{
             renderOption={(category: Category) => (
                 <>
                     <MarkerIcon icon={category.icon}/>
-                    <span className={classes.categoryOption}>{category.label}</span>
+                    <CategoryOption>{category.label}</CategoryOption>
                 </>
             )}
             renderInput={(params) => (

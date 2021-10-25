@@ -1,17 +1,16 @@
 import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles, Theme} from "@material-ui/core/styles";
 import {useHistory} from "react-router-dom";
 import {getMapList} from "../../use-cases/map";
 import {
     AppBar,
     Button,
     Chip,
-    Drawer,
     IconButton as Icon,
     List,
     ListItem,
     ListItemText,
+    styled,
     Tab,
     Tabs,
     Typography,
@@ -21,45 +20,18 @@ import {Map} from "../../domain/map";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
 import {Cartographer} from "../../../cartographer/domain";
 import {AuthContext} from "../../../../../application/auth";
+import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle} from "../../../../common";
 
-const drawerWidth = 500;
+export const MapTabPanel = styled(TabPanel)(({theme}) => ({
+    padding: theme.spacing(0),
+}));
 
-const useStyles = makeStyles((theme: Theme) => ({
-    drawer: {
-        flexShrink: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-        },
-    },
-    drawerPaper: {
-        position: 'absolute',
-        zIndex: 1300,
-        bottom: 0,
-        [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            height: 'calc(100vh - 56px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: drawerWidth,
-            height: 'calc(100vh - 64px)',
-        },
-    },
-    drawerHeader: {
-        display: 'flex',
-        justifyContent: 'flex-end',
-    },
-    tabPanel: {
-        padding: 0,
-    },
-    emptyMapListAlert: {
-        margin: theme.spacing(2)
-    },
-    cartographersChip: {
-        marginRight: theme.spacing(0.5)
-    },
+export const NoMapMessage = styled(Alert)(({theme}) => ({
+    margin: theme.spacing(2)
+}));
+
+export const CartographersChip = styled(Chip)(({theme}) => ({
+    marginRight: theme.spacing(0.5)
 }));
 
 const MapList: React.FC<{
@@ -73,8 +45,6 @@ const MapList: React.FC<{
      emptyMapListMessage,
      extractCartographerFromMap
 }) => {
-    const classes = useStyles();
-
     if (0 === maps?.length || undefined === maps) {
         return emptyMapListMessage;
     }
@@ -85,9 +55,7 @@ const MapList: React.FC<{
                 <ListItem
                     button
                     key={map.mapId()}
-                    onClick={() => {
-                        onMapItemClick(map);
-                    }}
+                    onClick={() => onMapItemClick(map)}
                 >
                     <ListItemText
                         primary={<Typography color={"textPrimary"}>{map.name()}</Typography>}
@@ -97,10 +65,9 @@ const MapList: React.FC<{
                                 <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
                                 {
                                     extractCartographerFromMap(map).map(
-                                        (cartographer: Cartographer): ReactElement => <Chip label={cartographer.username}
-                                                                                            icon={<Face />}
-                                                                                            variant="outlined"
-                                                                                            className={classes.cartographersChip}/>
+                                        (cartographer: Cartographer): ReactElement => <CartographersChip label={cartographer.username}
+                                                                                                         icon={<Face />}
+                                                                                                         variant="outlined" />
                                     )
                                 }
                             </>
@@ -125,7 +92,6 @@ const MapListDrawer: React.FC<{
     onDrawerClose,
     onCreateMapButtonClick
 }) => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
     const authContext = useContext(AuthContext);
@@ -142,19 +108,16 @@ const MapListDrawer: React.FC<{
     }, [isDrawerOpened, refreshMapList]);
 
     return (
-        <Drawer
+        <MenuDrawer
             variant="persistent" anchor={'left'}
             open={isDrawerOpened}
-            className={classes.drawer}
-            classes={{
-                paper: classes.drawerPaper,
-            }}
+            PaperProps={{ component : DrawerPaper }}
         >
-            <div className={classes.drawerHeader}>
+            <DrawerHeaderWithTitle>
                 <Icon onClick={onDrawerClose}>
                     <ChevronLeft/>
                 </Icon>
-            </div>
+            </DrawerHeaderWithTitle>
 
             <TabContext value={openedTabIndex}>
                 <AppBar position="static" color="transparent">
@@ -168,7 +131,7 @@ const MapListDrawer: React.FC<{
                         <Tab label={formatMessage({id: 'cartography.mapsSharedWithYou'})} value="mapsSharedWithYouTab" />
                     </Tabs>
                 </AppBar>
-                <TabPanel value="yourMapsTab" className={classes.tabPanel}>
+                <MapTabPanel value="yourMapsTab">
                     <MapList
                         maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
@@ -178,16 +141,16 @@ const MapListDrawer: React.FC<{
                         }}
                         extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
                         emptyMapListMessage={
-                            <Alert severity="info" className={classes.emptyMapListAlert}>
+                            <NoMapMessage severity="info">
                                 <AlertTitle>{formatMessage({id: 'cartography.mapListEmpty'})}</AlertTitle>
                                 <Button onClick={onCreateMapButtonClick} color="primary" variant="outlined">
                                     {formatMessage({id: 'cartography.createFirstMap'})}
                                 </Button>
-                            </Alert>
+                            </NoMapMessage>
                         }
                      />
-                </TabPanel>
-                <TabPanel value="mapsSharedWithYouTab" className={classes.tabPanel}>
+                </MapTabPanel>
+                <MapTabPanel value="mapsSharedWithYouTab">
                     <MapList
                         maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
@@ -199,14 +162,14 @@ const MapListDrawer: React.FC<{
                             (map) => map.extractCartographersWithout(authContext?.profile?.username)
                         }
                         emptyMapListMessage={
-                            <Alert severity="info" className={classes.emptyMapListAlert}>
+                            <NoMapMessage severity="info">
                                 <AlertTitle>{formatMessage({id: 'cartography.sharedMapListEmpty'})}</AlertTitle>
-                            </Alert>
+                            </NoMapMessage>
                         }
                     />
-                </TabPanel>
+                </MapTabPanel>
             </TabContext>
-        </Drawer>
+        </MenuDrawer>
     );
 };
 

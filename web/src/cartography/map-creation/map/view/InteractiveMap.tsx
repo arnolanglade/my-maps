@@ -1,6 +1,5 @@
 import React, {useCallback, useRef, useState, MouseEvent} from "react";
 import {useIntl} from "react-intl";
-import {makeStyles} from "@material-ui/core/styles";
 import ReactMapGL, {
     MapRef,
     MapEvent,
@@ -13,6 +12,7 @@ import {
     Menu,
     MenuItem,
     PopoverPosition,
+    styled,
 } from "@material-ui/core";
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon} from "../../../common";
@@ -20,23 +20,9 @@ import {MapViewport} from "../domain/map";
 import {SearchResult, SearchResultProperties} from "../domain/search-result";
 import {Marker} from "../domain/marker";
 
-const useStyles = makeStyles((theme) => ({
-    geocoderContainer: {
-        position: 'absolute',
-        left: 10,
-        top: 10,
-        zIndex: 1200,
-        [theme.breakpoints.down('sm')]: {
-            width: 'calc(100% - 20px)',
-        },
-        [theme.breakpoints.up('sm')]: {
-            width: 480,
-        },
-    },
-    marker: {
-        cursor: 'pointer',
-        fill: theme.palette.info.main,
-    },
+const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
+    cursor: 'pointer',
+    fill: theme.palette.info.main,
 }));
 
 const MapMarker: React.FC<{
@@ -45,7 +31,6 @@ const MapMarker: React.FC<{
     onClick?: (marker: Marker) => void,
     onDraggedToNewLocation?: (latitude: number, longitude: number) => void
 }> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
-    const classes = useStyles();
     const iconSize = 16;
 
     return (
@@ -70,11 +55,10 @@ const MapMarker: React.FC<{
                 padding: '4px',
                 border: "2px solid #FFF"
             }}>
-                <MarkerIcon
+                <MapMarkerIcon
                     icon={marker.icon()}
                     color="#FFFFFF"
                     size={iconSize}
-                    className={classes.marker}
                     onClick={() => {
                         if (!draggable) {
                             onClick && onClick(marker);
@@ -85,6 +69,19 @@ const MapMarker: React.FC<{
         </MapboxMarker>
     );
 };
+
+const GeocoderContainer = styled("div")(({ theme }) => ({
+    position: 'absolute',
+    left: 10,
+    top: 10,
+    zIndex: 1200,
+    [theme.breakpoints.down('sm')]: {
+        width: 'calc(100% - 20px)',
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 480,
+    },
+}));
 
 const InteractiveMap: React.FC<{
     markers?: Marker[],
@@ -111,7 +108,6 @@ const InteractiveMap: React.FC<{
     onMarkerDraggedToNewLocation,
     onManualMarkerAddition,
 }) => {
-    const classes = useStyles();
     const {formatMessage, locale} = useIntl();
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement>(null);
@@ -164,10 +160,7 @@ const InteractiveMap: React.FC<{
                 <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
             </Menu>
 
-            <div
-                ref={geocoderContainerReference}
-                className={classes.geocoderContainer}
-            />
+            <GeocoderContainer ref={geocoderContainerReference} />
 
             <ReactMapGL
                 ref={mapReference}

@@ -1,5 +1,4 @@
 import React, {useContext, ReactNode, useEffect} from "react";
-import {makeStyles} from "@material-ui/core/styles";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../../application/i18n';
@@ -7,19 +6,18 @@ import {logout} from "../../identity/account";
 import {AppBar} from "./index";
 import {useHistory} from "react-router-dom";
 import {AuthContext} from "../../application/auth";
+import {styled} from "@material-ui/core";
 
-const useStyles = makeStyles((theme) => ({
-    appContent: {
-        width: '100%',
-        position: 'absolute',
-        [theme.breakpoints.down('sm')]: {
-            height: 'calc(100vh - 56px)',
-            top: 56,
-        },
-        [theme.breakpoints.up('sm')]: {
-            height: 'calc(100vh - 64px)',
-            top: 64,
-        },
+export const AppContent = styled("div")(({ theme }) => ({
+    width: '100%',
+    position: 'absolute',
+    [theme.breakpoints.down('sm')]: {
+        height: 'calc(100vh - 56px)',
+        top: 56,
+    },
+    [theme.breakpoints.up('sm')]: {
+        height: 'calc(100vh - 64px)',
+        top: 64,
     },
 }));
 
@@ -28,11 +26,10 @@ const PageLayout: React.FC<{
     children: ReactNode | ReactNode[],
     onOpenMenu: () => void,
 }> = ({
-          title,
-          children,
-          onOpenMenu
-      }) => {
-    const classes = useStyles();
+    title,
+    children,
+    onOpenMenu
+}) => {
     const {formatMessage} = useIntl();
     const history = useHistory();
     const intlContext = useContext(IntlContext);
@@ -61,7 +58,7 @@ const PageLayout: React.FC<{
     }
 
     return (
-        <div>
+        <>
             <AppBar
                 username={authContext?.profile?.username}
                 email={authContext?.profile?.email}
@@ -74,10 +71,10 @@ const PageLayout: React.FC<{
                     intlContext.selectLanguage(language)
                 }}
             />
-            <div className={classes.appContent}>
+            <AppContent>
                 {children}
-            </div>
-        </div>
+            </AppContent>
+        </>
     );
 };
 
