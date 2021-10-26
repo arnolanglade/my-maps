@@ -34,7 +34,7 @@ const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
     const history = useHistory();
-    const {mapId} = useParams<{ mapId: string }>()
+    const {mapId} = useParams<{ mapId: string }>();
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
@@ -53,14 +53,10 @@ const MapEdition: React.FC = () => {
     });
 
     useEffect(() => {
-        if (!mapId) return;
-
-        const getAndSetMap = async (): Promise<void> => {
+        (async (): Promise<void> => {
             const map = await getMap(mapId);
             setSelectedMap(map);
-        }
-
-        getAndSetMap();
+        })();
     }, [mapId]);
 
     const refreshMapViewportFrom = useCallback((mapToDisplay) => {

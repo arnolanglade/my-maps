@@ -99,12 +99,10 @@ const MapListDrawer: React.FC<{
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
     useEffect(() => {
-        const getAndSetMapList = async (): Promise<void> => {
+        (async (): Promise<void> => {
             const maps = await getMapList();
             setMaps(maps);
-        }
-
-        getAndSetMapList();
+        })();
     }, [isDrawerOpened, refreshMapList]);
 
     return (

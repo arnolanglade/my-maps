@@ -134,16 +134,13 @@ const MapGallery: React.FC = () => {
             return;
         }
 
-        if (!mapId) return;
-        const getAndSetMap = async (): Promise<void> => {
+        (async (): Promise<void> => {
             const map = await getMap(mapId);
             setMap(map);
 
             const mapGallery = await getMapGallery(mapId);
             setMedia(mapGallery);
-        }
-
-        getAndSetMap();
+        })();
     }, [mapId, authContext, history]);
 
     const closeAddMediaDialog = async (): Promise<void> => {
