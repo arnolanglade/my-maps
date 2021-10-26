@@ -7,9 +7,8 @@ import {MarkerDetail} from "./marker/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "../domain/marker";
 import InteractiveMap from "./InteractiveMap";
-import {AppContent, MenuDrawer} from "../../../common";
+import {AppContent, MenuDrawer, DrawerHeaderWithTitle} from "../../../common";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import {DrawerHeaderWithTitle} from "../../../common/Drawer";
 
 const DrawerPaper = styled(Paper)(({theme}) => ({
     position: 'absolute',

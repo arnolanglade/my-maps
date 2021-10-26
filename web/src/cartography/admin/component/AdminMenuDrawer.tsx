@@ -3,7 +3,7 @@ import {Divider, IconButton, List, ListItem, ListItemText, styled, Typography} f
 import {ChevronLeft} from "@material-ui/icons";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {DrawerPaper, MenuDrawer} from "../../common/Drawer";
+import {DrawerPaper, MenuDrawer} from "../../common";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
