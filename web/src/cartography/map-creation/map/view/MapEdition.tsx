@@ -227,13 +227,13 @@ const MapEdition: React.FC = () => {
 
             <MapDialog
                 map={mapToCreate}
-                onFormSubmition={createMap}
+                onFormSubmission={createMap}
                 onClose={() => setMapToCreate(undefined)}
             />
 
             <MapDialog
                 map={mapToEdit}
-                onFormSubmition={editSelectedMap}
+                onFormSubmission={editSelectedMap}
                 onClose={() => setMapToEdit(undefined)}
             />
         </>

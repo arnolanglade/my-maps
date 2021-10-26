@@ -21,8 +21,8 @@ import { green } from '@material-ui/core/colors';
 const MapDialog: React.FC<{
     map?: Map,
     onClose: () => void,
-    onFormSubmition: (map: Map) => Promise<void>,
-}> = ({map, onClose, onFormSubmition}) => {
+    onFormSubmission: (map: Map) => Promise<void>,
+}> = ({map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
     const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
@@ -35,7 +35,7 @@ const MapDialog: React.FC<{
     const submitForm = async () => {
         try {
             if (workingMap) {
-                await onFormSubmition(workingMap);
+                await onFormSubmission(workingMap);
             }
             setWorkingMap(undefined)
             setFormErrors({});

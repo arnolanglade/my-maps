@@ -53,7 +53,7 @@ const MapWithoutAnyMarker: React.FC = () => {
 
             <MapDialog
                 map={mapToCreate}
-                onFormSubmition={createMap}
+                onFormSubmission={createMap}
                 onClose={() => setMapToCreate(undefined)}
             />
         </PageLayout>

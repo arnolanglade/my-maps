@@ -22,7 +22,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmition={onSuccess}
+                    onFormSubmission={onSuccess}
                     onClose={jest.fn()}
                 />
                 <ToastContainer
@@ -54,7 +54,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmition={(name: string, description: string) => {
+                    onFormSubmission={(name: string, description: string) => {
                         throw {
                             response: {
                                 status: 500,
@@ -91,7 +91,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmition={(name: string, description: string) => {
+                    onFormSubmission={(name: string, description: string) => {
                         throw {
                             response: {
                                 status: 400,
@@ -134,7 +134,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmition={jest.fn()}
+                    onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
                 />
             </IntlProvider>
@@ -171,7 +171,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={map}
-                    onFormSubmition={jest.fn()}
+                    onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
                 />
             </IntlProvider>
@@ -208,7 +208,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={map}
-                    onFormSubmition={jest.fn()}
+                    onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
                 />
             </IntlProvider>
