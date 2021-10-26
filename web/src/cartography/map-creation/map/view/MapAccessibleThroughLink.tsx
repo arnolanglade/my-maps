@@ -84,8 +84,6 @@ const MapAccessibleThroughLink: React.FC = () => {
             </AppBar>
             <AppContent>
                 <MenuDrawer
-                    variant="persistent"
-                    anchor={'left'}
                     open={Boolean(selectedMarker)}
                     PaperProps={{ component : DrawerPaper }}
                 >

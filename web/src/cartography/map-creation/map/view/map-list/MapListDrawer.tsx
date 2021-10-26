@@ -109,7 +109,6 @@ const MapListDrawer: React.FC<{
 
     return (
         <MenuDrawer
-            variant="persistent" anchor={'left'}
             open={isDrawerOpened}
             PaperProps={{ component : DrawerPaper }}
         >

@@ -292,8 +292,6 @@ const MarkerDrawer: React.FC<{
       }) => {
     return (
         <MenuDrawer
-            variant="persistent"
-            anchor={'left'}
             open={Boolean(marker)}
             PaperProps={{ component : DrawerPaper }}
         >

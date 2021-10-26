@@ -1,6 +1,7 @@
+import React from "react"
 import {Drawer, Paper, styled} from "@material-ui/core";
 
-export const MenuDrawer = styled(Drawer)(({theme}) => ({
+export const MenuDrawer = styled((props) => <Drawer {...props} variant="persistent" anchor={'left'} />)(({theme}) => ({
     flexShrink: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',

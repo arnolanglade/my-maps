@@ -51,8 +51,6 @@ const AdminMenuDrawer: React.FC<{
 
     return (
         <MenuDrawer
-            variant="persistent"
-            anchor={'left'}
             open={isDrawerOpen}
             PaperProps={{ component : DrawerPaper }}
         >
