@@ -24,7 +24,7 @@ function App() {
                         <Route exact path="/accounts/create" component={CreateAccount}/>
                         <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>
                         <Route exact path="/accounts/ask-for-reset-password" component={AskForResetPassword}/>
-                        <Route exact path="/" render={() => <Redirect to="/login"/>}/>
+                        <Route exact path="*" render={() => <Redirect to="/maps"/>}/>
                     </Switch>
                 </Router>
                 <ToastContainer
