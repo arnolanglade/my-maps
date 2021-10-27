@@ -1,7 +1,7 @@
 import React from 'react';
 import {render, screen, waitFor} from '@testing-library/react';
 import CartographerList from "./CartographerList";
-import IntlProvider from "../../../../application/i18n";
+import IntlProvider from "../../../application/i18n";
 
 describe('Cartographer list view', () => {
     test('should display a data grid of a cartographer', async () => {

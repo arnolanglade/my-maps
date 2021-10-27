@@ -1,13 +1,13 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
-import {getMap,} from '../use-cases/map';
-import {Map, MapViewport} from "../domain/map";
+import {getMap,} from './map/use-cases/map';
+import {Map, MapViewport} from "./map/domain/map";
 import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography} from "@material-ui/core";
-import {MarkerDetail} from "./marker/MarkerDrawer";
+import {MarkerDetail} from "./map/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
-import {Marker} from "../domain/marker";
-import InteractiveMap from "./InteractiveMap";
-import {AppContent, MenuDrawer, DrawerHeaderWithTitle} from "../../../common";
+import {Marker} from "./map/domain/marker";
+import InteractiveMap from "./map/InteractiveMap";
+import {AppContent, MenuDrawer, DrawerHeaderWithTitle} from "../common";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
 const DrawerPaper = styled(Paper)(({theme}) => ({

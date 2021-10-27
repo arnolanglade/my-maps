@@ -13,12 +13,12 @@ import {
     Checkbox,
     styled, Paper
 } from "@material-ui/core";
-import {IconButton, MarkerIcon, MenuDrawer} from "../../../../common";
-import {MarkerCategoryState} from "../../domain/map";
-import CategoryAutocomplete from "../../../marker-category/view/CategoryAutocomplete";
+import {IconButton, MarkerIcon, MenuDrawer} from "../../common";
+import {MarkerCategoryState} from "./domain/map";
+import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {useIntl} from "react-intl";
-import {Marker} from "../../domain/marker";
-import {Category} from "../../../marker-category/domain";
+import {Marker} from "./domain/marker";
+import {Category} from "../marker-category/domain";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
     minWidth: 34,

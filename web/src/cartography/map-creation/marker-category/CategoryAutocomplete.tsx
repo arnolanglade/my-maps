@@ -2,9 +2,9 @@ import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
 import {Chip, styled, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
-import {MarkerIcon} from "../../../common";
-import {Category} from "../domain";
-import {askForAllCategories} from "../use-cases";
+import {MarkerIcon} from "../../common";
+import {Category} from "./domain";
+import {askForAllCategories} from "./use-cases";
 
 export const CategoryOption = styled("span")(({theme}) => ({
     margin: theme.spacing(0, 1),

@@ -1,23 +1,9 @@
 import React from 'react';
-import {act, render, screen, waitFor} from '@testing-library/react';
-import MapGallery, {MediaGallery} from "./MapGallery";
+import {render, waitFor} from '@testing-library/react';
+import MapGallery from "./MapGallery";
 import {MemoryRouter, Route} from "react-router-dom";
-import IntlProvider from "../../../../application/i18n";
-import {AuthContext} from "../../../../application/auth";
-
-describe('Media gallery', () => {
-    test('it displays a message when there is no media', () => {
-        render(
-            <IntlProvider locale='en' messages={{
-                "cartography.mediaGalleryEmpty": "Your gallery is empty",
-            }}>
-                <MediaGallery media={[]} />
-            </IntlProvider>
-        );
-
-        screen.getByText('Your gallery is empty');
-    });
-});
+import IntlProvider from "../../application/i18n";
+import {AuthContext} from "../../application/auth";
 
 describe('Map gallery',() => {
     test('should not display the map gallery to simple cartographer', async () => {

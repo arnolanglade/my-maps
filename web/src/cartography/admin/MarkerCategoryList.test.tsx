@@ -1,6 +1,6 @@
 import React from 'react';
 import {render, screen, waitFor} from '@testing-library/react';
-import IntlProvider from "../../../../application/i18n";
+import IntlProvider from "../../application/i18n";
 import MarkerCategoryList from "./MarkerCategoryList";
 
 describe('Marker category list view', () => {

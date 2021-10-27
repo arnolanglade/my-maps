@@ -9,26 +9,26 @@ import {
     getMap,
     editMap,
     createNewMap,
-} from '../use-cases/map';
+} from './map/use-cases/map';
 import {
     MapViewport,
     Map,
-} from "../domain/map";
+} from "./map/domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import PageLayout from "../../../common/PageLayout";
-import {Cartographer} from "../../cartographer/domain";
-import {Marker} from "../domain/marker";
+import PageLayout from "../common/PageLayout";
+import {Cartographer} from "./cartographer/domain";
+import {Marker} from "./map/domain/marker";
 import {
     CreateMapAction,
     EditMapAction,
     MapActionsContainer,
     OpenMapGalleryAction
-} from "./MapActions";
-import {AuthContext} from "../../../../application/auth";
-import MapListDrawer from "./map-list/MapListDrawer";
-import MarkerDrawer from "./marker/MarkerDrawer";
-import InteractiveMap from "./InteractiveMap";
-import MapDialog from "./MapDialog";
+} from "./map/MapActions";
+import {AuthContext} from "../../application/auth";
+import MapListDrawer from "./map/MapListDrawer";
+import MarkerDrawer from "./map/MarkerDrawer";
+import InteractiveMap from "./map/InteractiveMap";
+import MapDialog from "./map/MapDialog";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();

@@ -1,2 +1,2 @@
-export {default as MarkerCategoryList} from './marker-category/view/MarkerCategoryList';
-export {default as CartographerList} from './cartographer/view/CartographerList';
+export {default as MarkerCategoryList} from './MarkerCategoryList';
+export {default as CartographerList} from './cartographer/CartographerList';

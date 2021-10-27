@@ -1,7 +1,7 @@
 import React, {ReactElement, useContext, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {getMapList} from "../../use-cases/map";
+import {getMapList} from "./use-cases/map";
 import {
     AppBar,
     Button,
@@ -16,11 +16,11 @@ import {
     Typography,
 } from "@material-ui/core";
 import {ChevronLeft, Face} from "@material-ui/icons";
-import {Map} from "../../domain/map";
+import {Map} from "./domain/map";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
-import {Cartographer} from "../../../cartographer/domain";
-import {AuthContext} from "../../../../../application/auth";
-import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle} from "../../../../common";
+import {Cartographer} from "../cartographer/domain";
+import {AuthContext} from "../../../application/auth";
+import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle} from "../../common";
 
 export const MapTabPanel = styled(TabPanel)(({theme}) => ({
     padding: theme.spacing(0),

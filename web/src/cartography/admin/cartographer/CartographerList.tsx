@@ -1,10 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import PageLayout from "../../../common/PageLayout";
-import AdminMenuDrawer from "../../component/AdminMenuDrawer";
+import PageLayout from "../../common/PageLayout";
+import AdminMenuDrawer from "../component/AdminMenuDrawer";
 import CartographerDataGrid from "./CartographerDataGrid";
-import {getAllCartographerDataGridRows, toggleCartographerPremiumStatus} from "../use-cases";
-import {CartographerDataGridRow} from "../domain";
+import {getAllCartographerDataGridRows, toggleCartographerPremiumStatus} from "./use-cases";
+import {CartographerDataGridRow} from "./domain";
 import {toast} from "react-toastify";
 
 const CartographerList: React.FC = () => {

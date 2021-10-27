@@ -15,10 +15,10 @@ import {
     styled,
 } from "@material-ui/core";
 import Geocoder from "react-map-gl-geocoder";
-import {MarkerIcon} from "../../../common";
-import {MapViewport} from "../domain/map";
-import {SearchResult, SearchResultProperties} from "../domain/search-result";
-import {Marker} from "../domain/marker";
+import {MarkerIcon} from "../../common";
+import {MapViewport} from "./domain/map";
+import {SearchResult, SearchResultProperties} from "./domain/search-result";
+import {Marker} from "./domain/marker";
 
 const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     cursor: 'pointer',

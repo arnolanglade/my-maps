@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {changeCategoryIcon, getAllCategoriesDataGridRows} from "../use-cases";
-import {MarkerCategoryDataGridRow} from "../domain";
+import {changeCategoryIcon, getAllCategoriesDataGridRows} from "./marker-category/use-cases";
+import {MarkerCategoryDataGridRow} from "./marker-category/domain";
 import {toast} from "react-toastify";
-import PageLayout from "../../../common/PageLayout";
-import AdminMenuDrawer from "../../component/AdminMenuDrawer";
-import MarkerCategoryDataGrid from "./MarkerCategoryDataGrid";
+import PageLayout from "../common/PageLayout";
+import AdminMenuDrawer from "./component/AdminMenuDrawer";
+import MarkerCategoryDataGrid from "./marker-category/MarkerCategoryDataGrid";
 
 const MarkerCategoryList: React.FC = () => {
     const {formatMessage} = useIntl();
