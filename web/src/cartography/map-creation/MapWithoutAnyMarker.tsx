@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Map, MapViewport} from "./map/domain/map";
+import {Map} from "./map/domain/map";
 import PageLayout from "../common/PageLayout";
 import {CreateMapAction, MapActionsContainer} from "./map/MapActions";
 import {createNewMap} from "./map/use-cases/map";

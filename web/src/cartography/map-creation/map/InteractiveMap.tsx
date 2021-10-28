@@ -122,6 +122,7 @@ const InteractiveMap: React.FC<{
         if (map) {
             setMapViewport(map.refreshViewport(mapViewport))
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [map]);
 
     const handleViewportChange = useCallback(

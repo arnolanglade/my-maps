@@ -1,7 +1,7 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {getMap,} from './map/use-cases/map';
-import {Map, MapViewport} from "./map/domain/map";
+import {Map} from "./map/domain/map";
 import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography} from "@material-ui/core";
 import {MarkerDetail} from "./map/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";

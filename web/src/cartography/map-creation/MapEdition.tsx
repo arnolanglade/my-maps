@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback, useContext} from 'react';
+import React, {useState, useEffect, useContext} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
@@ -11,7 +11,6 @@ import {
     createNewMap,
 } from './map/use-cases/map';
 import {
-    MapViewport,
     Map,
 } from "./map/domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
