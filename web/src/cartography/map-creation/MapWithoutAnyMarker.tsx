@@ -15,13 +15,6 @@ const MapWithoutAnyMarker: React.FC = () => {
     const {formatMessage} = useIntl();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [mapToCreate, setMapToCreate] = useState<Map>();
-    const [mapViewport, setMapViewport] = useState<MapViewport>({
-        width: 500,
-        height: 500,
-        latitude: 46.2276,
-        longitude: 2.2137,
-        zoom: 5,
-    });
 
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
@@ -41,11 +34,7 @@ const MapWithoutAnyMarker: React.FC = () => {
                 onDrawerClose={() => setMapListDrawerState(false)}
             />
 
-            <InteractiveMap
-                mapViewport={mapViewport}
-                isReadOnlyMap={true}
-                onViewportChange={setMapViewport}
-            />
+            <InteractiveMap isReadOnlyMap={true} />
 
             <MapActionsContainer>
                 <CreateMapAction onClick={() => setMapToCreate(Map.create())} />

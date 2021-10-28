@@ -27,14 +27,6 @@ const MapAccessibleThroughLink: React.FC = () => {
     const {mapId} = useParams<{ mapId: string }>()
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
-    const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
-    const [mapViewport, setMapViewport] = useState<MapViewport>({
-        width: 500,
-        height: 500,
-        latitude: 46.2276,
-        longitude: 2.2137,
-        zoom: 5,
-    });
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -42,20 +34,6 @@ const MapAccessibleThroughLink: React.FC = () => {
             setSelectedMap(map);
         })();
     }, [mapId]);
-
-    const refreshMapViewportFrom = useCallback((mapToDisplay) => {
-        if (mapToDisplay) {
-            setMapViewport(mapToDisplay.refreshViewport(mapViewport));
-            setMapViewportInitialized(true);
-        }
-    }, [mapViewport]);
-
-    useEffect(() => {
-        if (!isMapViewportInitialized) {
-            refreshMapViewportFrom(selectedMap);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedMap, refreshMapViewportFrom]);
 
     const closeMarkerDrawer = (): void => {
         setSelectedMarker(undefined);
@@ -97,10 +75,8 @@ const MapAccessibleThroughLink: React.FC = () => {
                     }
                 </MenuDrawer>
                 <InteractiveMap
-                    markers={selectedMap?.markers()}
-                    mapViewport={mapViewport}
+                    map={selectedMap}
                     isReadOnlyMap={true}
-                    onViewportChange={setMapViewport}
                     onMarkerClick={openMarkerDrawer}
                 />
             </AppContent>

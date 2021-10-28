@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState, MouseEvent} from "react";
+import React, {useCallback, useRef, useState, MouseEvent, useEffect} from "react";
 import {useIntl} from "react-intl";
 import ReactMapGL, {
     MapRef,
@@ -16,7 +16,7 @@ import {
 } from "@material-ui/core";
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon} from "../../common";
-import {MapViewport} from "./domain/map";
+import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 
@@ -84,11 +84,9 @@ const GeocoderContainer = styled("div")(({ theme }) => ({
 }));
 
 const InteractiveMap: React.FC<{
-    markers?: Marker[],
+    map?: Map,
     searchResult?: Marker,
-    mapViewport: MapViewport,
     isReadOnlyMap: boolean,
-    onViewportChange: (mapViewport: MapViewport) => void,
     onMarkerClick?: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear?: () => void,
@@ -96,12 +94,10 @@ const InteractiveMap: React.FC<{
     onMarkerDraggedToNewLocation?: (latitude: number, longitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
 }> = ({
-    markers,
+    map,
     searchResult,
-    mapViewport,
     isDraggableMarker,
     isReadOnlyMap,
-    onViewportChange,
     onSearchResultClear,
     onSearchResultSelect,
     onMarkerClick,
@@ -114,10 +110,23 @@ const InteractiveMap: React.FC<{
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
+        width: 500,
+        height: 500,
+        latitude: 46.2276,
+        longitude: 2.2137,
+        zoom: 5,
+    });
+
+    useEffect(() => {
+        if (map) {
+            setMapViewport(map.refreshViewport(mapViewport))
+        }
+    }, [map]);
 
     const handleViewportChange = useCallback(
-        (newMapViewport) => onViewportChange(newMapViewport),
-        [onViewportChange]
+        (newMapViewport) => setMapViewport(newMapViewport),
+        [setMapViewport]
     );
 
     const handleGeocoderViewportChange = useCallback(
@@ -226,7 +235,7 @@ const InteractiveMap: React.FC<{
                 }
 
                 {
-                    markers?.map((marker: Marker) => {
+                    map?.markers().map((marker: Marker) => {
                         return (
                             <MapMarker
                                 key={marker.markerId()}

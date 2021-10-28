@@ -42,15 +42,7 @@ const MapEdition: React.FC = () => {
     const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
-    const [isMapViewportInitialized, setMapViewportInitialized] = useState<boolean>(false);
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
-    const [mapViewport, setMapViewport] = useState<MapViewport>({
-        width: 500,
-        height: 500,
-        latitude: 46.2276,
-        longitude: 2.2137,
-        zoom: 5,
-    });
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -59,23 +51,8 @@ const MapEdition: React.FC = () => {
         })();
     }, [mapId]);
 
-    const refreshMapViewportFrom = useCallback((mapToDisplay) => {
-        if (mapToDisplay) {
-            setMapViewport(mapToDisplay.refreshViewport(mapViewport));
-            setMapViewportInitialized(true);
-        }
-    }, [mapViewport]);
-
-    useEffect(() => {
-        if (!isMapViewportInitialized) {
-            refreshMapViewportFrom(selectedMap);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedMap, refreshMapViewportFrom]);
-
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
-        setMapViewportInitialized(false);
         setMapToCreate(undefined);
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
@@ -183,7 +160,6 @@ const MapEdition: React.FC = () => {
                     isDrawerOpened={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
                     onCreateMapButtonClick={() => setMapToCreate(Map.create())}
-                    onMapSelect={() => setMapViewportInitialized(false)}
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
@@ -198,12 +174,10 @@ const MapEdition: React.FC = () => {
                 />
 
                 <InteractiveMap
-                    markers={selectedMap?.markers()}
+                    map={selectedMap}
                     searchResult={searchResult}
-                    mapViewport={mapViewport}
                     isReadOnlyMap={false}
                     isDraggableMarker={isDraggableMarker}
-                    onViewportChange={setMapViewport}
                     onSearchResultClear={hideSearchResultFromMap}
                     onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                     onMarkerClick={openMarkerDrawer}
