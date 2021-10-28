@@ -1,26 +1,14 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
-import {makeStyles} from '@material-ui/core/styles';
 import {useHistory, useParams} from "react-router-dom";
-import {resetPassword} from "../use-cases";
-import Button from '@material-ui/core/Button';
+import {resetPassword} from "./account/use-cases";
 import TextField from '@material-ui/core/TextField';
 import Alert from '@material-ui/lab/Alert';
-import IdentityPage from "./layout/IdentityPage";
+import IdentityPage from "./component/IdentityPage";
 import {toast} from "react-toastify";
-
-const useStyles = makeStyles((theme) => ({
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing(1),
-    },
-    submit: {
-        margin: theme.spacing(3, 0, 2),
-    },
-}));
+import {Form, SubmitButton} from "./component/Form";
 
 const ResetPassword: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
     const {token} = useParams<{token: string}>();
@@ -46,8 +34,7 @@ const ResetPassword: React.FC = () => {
 
     return (
         <IdentityPage title={formatMessage({id: 'identity.resetPassword'})}>
-            <form
-                className={classes.form}
+            <Form
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
@@ -85,18 +72,17 @@ const ResetPassword: React.FC = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirmed(e.target.value)}
                     value={passwordConfirmed}
                 />
-                <Button
+                <SubmitButton
                     type="submit"
                     fullWidth
                     variant="contained"
                     color="primary"
-                    className={classes.submit}
                     onClick={onSubmit}
                 >
                     {formatMessage({id: 'identity.buttonResetPassword'})}
-                </Button>
+                </SubmitButton>
 
-            </form>
+            </Form>
         </IdentityPage>
     );
 }

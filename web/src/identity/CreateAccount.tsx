@@ -1,25 +1,13 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
-import {makeStyles} from '@material-ui/core/styles';
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {createNewAccount} from "../use-cases";
-import Button from '@material-ui/core/Button';
+import {createNewAccount} from "./account/use-cases";
 import TextField from '@material-ui/core/TextField';
-import IdentityPage from "./layout/IdentityPage";
-
-const useStyles = makeStyles((theme) => ({
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing(1),
-    },
-    submit: {
-        margin: theme.spacing(3, 0, 2),
-    },
-}));
+import IdentityPage from "./component/IdentityPage";
+import {Form, SubmitButton} from "./component/Form";
 
 const CreateAccount: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
 
@@ -46,8 +34,7 @@ const CreateAccount: React.FC = () => {
 
     return (
         <IdentityPage title={formatMessage({id: 'identity.createAccount'})}>
-            <form
-                className={classes.form}
+            <Form
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
@@ -110,17 +97,16 @@ const CreateAccount: React.FC = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordConfirm(e.target.value)}
                     value={passwordConfirm}
                 />
-                <Button
+                <SubmitButton
                     type="submit"
                     fullWidth
                     variant="contained"
                     color="primary"
-                    className={classes.submit}
                     onClick={onSubmit}
                 >
                     {formatMessage({id: 'identity.buttonCreateAccount'})}
-                </Button>
-            </form>
+                </SubmitButton>
+            </Form>
         </IdentityPage>
     );
 }

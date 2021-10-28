@@ -2,26 +2,14 @@ import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
 import {useHistory} from 'react-router-dom';
-import {makeStyles} from '@material-ui/core/styles';
-import {login} from '../use-cases';
-import Button from '@material-ui/core/Button';
+import {login} from './account/use-cases';
 import TextField from '@material-ui/core/TextField';
 import Grid from '@material-ui/core/Grid';
 import {Link} from "react-router-dom";
-import IdentityPage from "./layout/IdentityPage";
-
-const useStyles = makeStyles((theme) => ({
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing(1),
-    },
-    submit: {
-        margin: theme.spacing(3, 0, 2),
-    },
-}));
+import IdentityPage from "./component/IdentityPage";
+import {Form, SubmitButton} from "./component/Form";
 
 const Login: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
 
@@ -39,8 +27,7 @@ const Login: React.FC = () => {
 
     return (
         <IdentityPage title={formatMessage({id: 'login'})}>
-            <form
-                className={classes.form}
+            <Form
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
@@ -70,16 +57,15 @@ const Login: React.FC = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                     value={password}
                 />
-                <Button
+                <SubmitButton
                     type="submit"
                     fullWidth
                     variant="contained"
                     color="primary"
-                    className={classes.submit}
                     onClick={onSubmit}
                 >
                     {formatMessage({id: 'identity.buttonLogin'})}
-                </Button>
+                </SubmitButton>
                 <Grid container>
                     <Grid item xs>
                         <Link to={'/accounts/ask-for-reset-password'}>
@@ -92,7 +78,7 @@ const Login: React.FC = () => {
                         </Link>
                     </Grid>
                 </Grid>
-            </form>
+            </Form>
         </IdentityPage>
     );
 }

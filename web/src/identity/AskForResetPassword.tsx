@@ -1,25 +1,13 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
-import {makeStyles} from '@material-ui/core/styles';
 import {useHistory} from "react-router-dom";
-import {askForResetPassword} from "../use-cases";
-import Button from '@material-ui/core/Button';
+import {askForResetPassword} from "./account/use-cases";
 import TextField from '@material-ui/core/TextField';
-import IdentityPage from "./layout/IdentityPage";
-
-const useStyles = makeStyles((theme) => ({
-    form: {
-        width: '100%', // Fix IE 11 issue.
-        marginTop: theme.spacing(1),
-    },
-    submit: {
-        margin: theme.spacing(3, 0, 2),
-    },
-}));
+import IdentityPage from "./component/IdentityPage";
+import {Form, SubmitButton} from "./component/Form";
 
 const AskForResetPassword: React.FC = () => {
-    const classes = useStyles();
     const {formatMessage} = useIntl();
     const history = useHistory();
 
@@ -37,8 +25,7 @@ const AskForResetPassword: React.FC = () => {
 
     return (
         <IdentityPage title={formatMessage({id: 'identity.askForResetPassword'})}>
-            <form
-                className={classes.form}
+            <Form
                 noValidate
                 onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
             >
@@ -55,18 +42,17 @@ const AskForResetPassword: React.FC = () => {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                     value={email}
                 />
-                <Button
+                <SubmitButton
                     type="submit"
                     fullWidth
                     variant="contained"
                     color="primary"
-                    className={classes.submit}
                     onClick={onSubmit}
                 >
                     {formatMessage({id: 'identity.buttonAskForNewPassword'})}
-                </Button>
+                </SubmitButton>
 
-            </form>
+            </Form>
         </IdentityPage>
     );
 }

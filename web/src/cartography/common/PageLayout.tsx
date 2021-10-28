@@ -2,7 +2,7 @@ import React, {useContext, ReactNode, useEffect} from "react";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../../application/i18n';
-import {logout} from "../../identity/account";
+import {logout} from "../../identity";
 import {AppBar} from "./index";
 import {useHistory} from "react-router-dom";
 import {AuthContext} from "../../application/auth";
