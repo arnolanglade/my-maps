@@ -2,12 +2,11 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import history from './history';
 import IntlProvider from './i18n';
-import {MapEdition, MapAccessibleThroughLink, MapGallery} from '../cartography/map';
-import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity/account';
+import {MapEdition, MapAccessibleThroughLink, MapGallery, MapWithoutAnyMarker} from '../cartography/map-creation';
+import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity';
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./auth";
-import MapWithoutAnyMarker from "../cartography/map/view/MapWithoutAnyMarker";
 
 function App() {
     return (
@@ -25,7 +24,7 @@ function App() {
                         <Route exact path="/accounts/create" component={CreateAccount}/>
                         <Route exact path="/accounts/reset-password/:token" component={ResetPassword}/>
                         <Route exact path="/accounts/ask-for-reset-password" component={AskForResetPassword}/>
-                        <Route exact path="/" render={() => <Redirect to="/login"/>}/>
+                        <Route exact path="*" render={() => <Redirect to="/maps"/>}/>
                     </Switch>
                 </Router>
                 <ToastContainer

@@ -1,28 +1,9 @@
 import React from "react";
-import {
-    Divider,
-    Drawer,
-    IconButton,
-    List,
-    ListItem,
-    ListItemText,
-    Paper,
-    styled,
-    Typography
-} from "@material-ui/core";
+import {Divider, IconButton, List, ListItem, ListItemText, styled, Typography} from "@material-ui/core";
 import {ChevronLeft} from "@material-ui/icons";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-
-const MenuDrawer = styled(Drawer)(({ theme }) => ({
-    flexShrink: 0,
-    [theme.breakpoints.down('sm')]: {
-        width: '100%',
-    },
-    [theme.breakpoints.up('sm')]: {
-        width: 500,
-    },
-}));
+import {DrawerPaper, MenuDrawer} from "../../common";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
@@ -36,20 +17,6 @@ const DrawerHeader = styled('div')(({ theme }) => ({
     // necessary for content to be below app bar
     ...theme.mixins.toolbar,
     justifyContent: 'flex-end',
-}));
-
-const DrawerPaper = styled(Paper)(({ theme }) => ({
-    position: 'absolute',
-    zIndex: 1300,
-    bottom: 0,
-    [theme.breakpoints.down('sm')]: {
-        width: '100%',
-        height: 'calc(100vh - 56px)',
-    },
-    [theme.breakpoints.up('sm')]: {
-        width: 500,
-        height: 'calc(100vh - 64px)',
-    },
 }));
 
 const MenuListItem: React.FC<{
@@ -84,8 +51,6 @@ const AdminMenuDrawer: React.FC<{
 
     return (
         <MenuDrawer
-            variant="persistent"
-            anchor={'left'}
             open={isDrawerOpen}
             PaperProps={{ component : DrawerPaper }}
         >
