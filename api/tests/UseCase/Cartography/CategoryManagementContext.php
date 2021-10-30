@@ -31,12 +31,31 @@ class CategoryManagementContext implements Context
 
     /**
      * @Given the following categories :categories
+     * @Given the following categories :categories without any icon
      * @Given the following category :categories
+     * @Given the following category :categories without any icon
      */
     public function theFollowingCategories($categories)
     {
         $categories = \array_map(
             fn (string $categoryCode) => Category::fromCode($categoryCode),
+            $categories
+        );
+
+        $this->categories->add(...$categories);
+    }
+
+    /**
+     * @Given the following categories :categories with an icon
+     * @Given the following category :categories with an icon
+     */
+    public function theFollowingCategoriesWithIcon($categories)
+    {
+        $categories = \array_map(
+            fn (string $categoryCode) => new Category(
+                new CategoryCode($categoryCode),
+                new Icon($categoryCode),
+            ),
             $categories
         );
 

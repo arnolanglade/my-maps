@@ -19,8 +19,9 @@ Feature: Category management
 
 ### Ask for all marker categories
 
-  Scenario: Cartographer asks for all categories (to add them on a marker)
+  Scenario: Cartographer gets only marker categories with an icon
     Given a cartographer "Pepito"
-    And the following categories "bar, restaurant, music"
+    And the following categories "music" without any icon
+    And the following categories "bar, restaurant" with an icon
     When Petito asks for all categories
-    Then Petito gets the categories "bar, restaurant, music"
+    Then Petito gets the categories "bar, restaurant"

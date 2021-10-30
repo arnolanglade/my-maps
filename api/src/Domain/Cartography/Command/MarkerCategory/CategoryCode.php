@@ -19,6 +19,6 @@ final class CategoryCode implements \Stringable
 
     public function __toString(): string
     {
-        return $this->code;
+        return \strtolower(\str_replace(' ', '-', $this->code));
     }
 }

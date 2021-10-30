@@ -22,7 +22,12 @@ class PostgreSqlCategories implements Categories
         $executeQuery = function (): \Generator {
             try {
                 /** @var Result $statement */
-                $statement = $this->connection->executeQuery('SELECT code, icon FROM category ORDER BY code ASC');
+                $statement = $this->connection->executeQuery(<<<SQL
+                SELECT code, icon 
+                FROM category 
+                WHERE icon <> ''
+                ORDER BY code ASC                
+                SQL);
 
                 while ($category = $statement->fetchAssociative()) {
                     /* @phpstan-ignore-next-line */
