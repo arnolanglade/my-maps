@@ -110,6 +110,7 @@ const InteractiveMap: React.FC<{
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
+    const [mapId, setMapId] = useState<string>('');
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -118,17 +119,17 @@ const InteractiveMap: React.FC<{
         zoom: 5,
     });
 
-    useEffect(() => {
-        if (map) {
-            setMapViewport(map.refreshViewport(mapViewport))
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [map]);
-
     const handleViewportChange = useCallback(
         (newMapViewport) => setMapViewport(newMapViewport),
         [setMapViewport]
     );
+
+    useEffect(() => {
+        if (map && mapId !== map.mapId()) {
+            handleViewportChange(map.refreshViewport(mapViewport))
+            setMapId(map.mapId())
+        }
+    }, [map, mapId, handleViewportChange, mapViewport]);
 
     const handleGeocoderViewportChange = useCallback(
         (newViewport) => {
