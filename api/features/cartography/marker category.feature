@@ -25,3 +25,18 @@ Feature: Category management
     And the following categories "bar, restaurant" with an icon
     When Petito asks for all categories
     Then Petito gets the categories "bar, restaurant"
+
+### Get all marker category data grid rows
+
+  Scenario: Only cartographers who are administrator can list all marker categories
+    Given an administrator "arn0"
+    And the following categories "music" without any icon
+    And the following categories "bar, restaurant" with an icon
+    When arn0 get all marker category data grid rows
+    Then arn0 gets the categories "bar, music, restaurant"
+
+  Scenario: A single cartographer cannot list all marker categories
+    Given a cartographer "Pepito"
+    And the following categories "bar, restaurant" with an icon
+    When Pepito get all marker category data grid rows
+    Then Pepito does not get any marker categories

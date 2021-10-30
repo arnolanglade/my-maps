@@ -15,6 +15,7 @@ use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
 use MyMaps\Tests\UseCase\MessageValidationContext;
 use Symfony\Component\HttpFoundation\Response;
+use Webmozart\Assert\Assert;
 
 class CategoryManagementContext implements Context
 {
@@ -102,9 +103,18 @@ class CategoryManagementContext implements Context
             route: 'ask_for_all_categories',
         );
     }
+    /**
+     * @When :username get all marker category data grid rows
+     */
+    public function arn0GetAllCategories($username)
+    {
+        $this->response = $this->httpClient->login($username)->get(
+            route: 'get_all_marker_category_data_grid_rows',
+        );
+    }
 
     /**
-     * @Then Petito gets the categories :categories
+     * @Then :username gets the categories :categories
      */
     public function petitoGetsTheCategories($categories)
     {
@@ -125,5 +135,16 @@ class CategoryManagementContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfCategories));
+    }
+
+    /**
+     * @Then Pepito does not get any marker categories
+     */
+    public function pepitoDoesNotGetAnyMarkerCategories()
+    {
+        Assert::eq(
+            $this->response->getContent(),
+            '[]'
+        );
     }
 }

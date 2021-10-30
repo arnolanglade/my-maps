@@ -114,6 +114,9 @@ services:
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
+    MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\GetAllMarkerCategoryDataGridRowsHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+
     MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIconHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 

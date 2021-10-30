@@ -1,7 +1,5 @@
 import React from "react";
 import icons from "./marker.svg";
-import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
-import {styled, TextField} from "@material-ui/core";
 
 export class IconSet {
     private icons: string[] = [
@@ -200,50 +198,6 @@ export class IconSet {
 
 const iconSet = new IconSet();
 
-const Option = styled("span")(({ theme }) => ({
-    margin: theme.spacing(0, 1),
-}));
-
-const IconSetAutocomplete: React.FC<{
-    value: string,
-    className?: string,
-    onChange: (selectedIcon: string) => void,
-}> = ({
-    value,
-    className,
-    onChange
-}) => (
-    <Autocomplete
-        options={iconSet.toArray()}
-        className={className}
-        defaultValue={value}
-        fullWidth
-        renderOption={(icon: string) => (
-            <>
-                <MarkerIcon icon={icon}/>
-                <Option>{icon}</Option>
-            </>
-        )}
-        renderInput={(params: AutocompleteRenderInputParams) => {
-            const inputProps = params.inputProps as { value?: string }
-            return <TextField
-                {...params}
-                variant="outlined"
-                InputProps={{
-                    ...params.InputProps,
-                    startAdornment: <MarkerIcon icon={inputProps.value || ''}/>,
-                }}
-            />
-        }}
-        onChange={async (event: any, selectedIcon: string | null): Promise<void> => {
-            if (null !== selectedIcon) {
-                onChange(selectedIcon)
-            }
-        }}
-    />
-);
-
-
 const MarkerIcon: React.FC<{
     icon: string,
     color?: string,
@@ -280,6 +234,5 @@ const MarkerIcon: React.FC<{
 
 export {
     MarkerIcon,
-    IconSetAutocomplete,
     iconSet
 };

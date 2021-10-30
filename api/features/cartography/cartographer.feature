@@ -30,7 +30,7 @@ Feature: Cartographer
     Then Pepito gets the cartographers "arn0, Pepito, Laure"
 
   Scenario: A single cartographer cannot list all cartographers
-    Given the following cartographers "Pepito"
+    Given the following cartographer "Pepito"
     When Pepito gets all registered cartographers
     Then Pepito does not get any cartographers
 

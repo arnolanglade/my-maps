@@ -17,7 +17,7 @@ class PostgreSqlCategories implements Categories
     {
     }
 
-    public function all(): ReadModel
+    public function askForAllCategories(): ReadModel
     {
         $executeQuery = function (): \Generator {
             try {
@@ -39,5 +39,31 @@ class PostgreSqlCategories implements Categories
         };
 
         return new SetOfReadModel($executeQuery());
+    }
+
+    public function getAllMarkerCategoryDataGridRows(string $username): ReadModel
+    {
+        $executeQuery = function ($username): \Generator {
+            try {
+                /** @var Result $statement */
+                $statement = $this->connection->executeQuery(<<<SQL
+                    SELECT code, icon 
+                    FROM category
+                    WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username)
+                    ORDER BY code ASC                
+                    SQL,
+                    ['username' => $username]
+                );
+
+                while ($category = $statement->fetchAssociative()) {
+                    /* @phpstan-ignore-next-line */
+                    yield Category::fromState($category);
+                }
+            } catch (\Exception $e) {
+                throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+            }
+        };
+
+        return new SetOfReadModel($executeQuery($username));
     }
 }
