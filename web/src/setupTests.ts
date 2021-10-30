@@ -19,3 +19,4 @@ function createMatchMedia(width) {
     });
 }
 window.matchMedia = createMatchMedia(window.innerWidth);
+window.prompt = jest.fn();
