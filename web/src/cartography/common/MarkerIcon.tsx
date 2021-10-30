@@ -1,6 +1,5 @@
 import React from "react";
 import icons from "./marker.svg";
-import {styled} from "@material-ui/core";
 
 export class IconSet {
     private icons: string[] = [

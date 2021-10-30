@@ -5,7 +5,7 @@ import MarkerCategoryList from "./MarkerCategoryList";
 
 describe('Marker category list view', () => {
     test('should display a data grid of a marker categories', async () => {
-        HttpMock.onGet('/categories').reply(200, [
+        HttpMock.onGet('/admin/categories').reply(200, [
             {
                 code: 'pub',
                 icon: 'bar'

@@ -8,5 +8,13 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 interface Categories
 {
-    public function all(): ReadModel;
+    /**
+     * @throws \LogicException
+     */
+    public function askForAllCategories(): ReadModel;
+
+    /**
+     * @throws \LogicException
+     */
+    public function getAllMarkerCategoryDataGridRows(string $username): ReadModel;
 }

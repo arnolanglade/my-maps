@@ -15,6 +15,6 @@ final class AskForAllCategoriesHandler
 
     public function __invoke(AskForAllCategories $query): ReadModel
     {
-        return $this->categories->all();
+        return $this->categories->askForAllCategories();
     }
 }
