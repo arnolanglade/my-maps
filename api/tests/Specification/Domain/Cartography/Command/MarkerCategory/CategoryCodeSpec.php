@@ -26,4 +26,16 @@ class CategoryCodeSpec extends ObjectBehavior
     {
         $this->__toString()->shouldReturn('bar');
     }
+
+    function it turns any spaces into a dash()
+    {
+        $this->beConstructedWith('bar restaurant');
+        $this->__toString()->shouldReturn('bar-restaurant');
+    }
+
+    function it turns any uppercase letters into a lowercase letters()
+    {
+        $this->beConstructedWith('Bar');
+        $this->__toString()->shouldReturn('bar');
+    }
 }
