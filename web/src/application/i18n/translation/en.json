@@ -19,6 +19,7 @@
   "validate": "Validate",
   "isAdmin": "Admin",
   "isPremium": "Premium",
+  "copied": "Copied",
   "formSubmissionError": "An error occurred, please try again.",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",

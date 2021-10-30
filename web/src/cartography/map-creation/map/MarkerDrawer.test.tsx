@@ -1,259 +1,177 @@
 import React from 'react';
-import {act, render, screen} from '@testing-library/react';
-import MarkerDrawer from "./MarkerDrawer";
-import {IntlProvider} from "react-intl";
+import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
+import MarkerDrawer, {MarkerDetail} from "./MarkerDrawer";
 import {Marker} from "./domain/marker";
+import IntlProvider from "../../../application/i18n";
+import {ToastContainer} from "react-toastify";
 
-describe('Marker Drawer', () => {
-    test('it displays marker information if marker edition mode is disabled', async () => {
-        render(
-            <IntlProvider locale='en' messages={{
-                "cartography.categories": "Categories",
-                "cartography.addCategoriesToMarker": "Add categories to your marker",
-                "cartography.sendForm": "Validate your changes",
-                "cartography.addMarker": "Add this marker on the map",
-                "cartography.deleteMarker": "Delete this marker from the map",
-                "cartography.updateMarker": "Update marker",
-                "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
-            }}>
-                <MarkerDrawer
-                    marker={
-                        new Marker({
-                            markerId: 'markerId',
-                            mapboxId: 'poi.432565463563',
-                            icon: 'marker',
-                            latitude: 23.43212,
-                            longitude: 43.45432,
+const aMarker = (state = {}) => new Marker({
+    ...{
+        markerId: 'markerId',
+        mapboxId: 'poi.432565463563',
+        icon: 'marker',
+        latitude: 23.43212,
+        longitude: 43.45432,
+        name: 'Marker name',
+        address: 'Marker address',
+        description: 'marker description',
+        link: 'marker link',
+        color: '#FFF',
+        categories: [
+            {code: 'bar', icon: ''},
+            {code: 'museum', icon: ''}
+        ],
+        addedToMap: true,
+        hideOnMapAccessibleThroughLink: false
+    },
+    ...state
+});
+
+describe('Marker drawer', () => {
+    describe('Marker details', () => {
+        test('should display marker detail if edition mode is disabled', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerDrawer
+                        marker={aMarker({
                             name: 'Marker name',
                             address: 'Marker address',
-                            description: 'marker description',
-                            link: 'marker link',
-                            color: '#FFF',
+                            description: 'Marker description',
                             categories: [
                                 {code: 'bar', icon: ''},
                                 {code: 'museum', icon: ''}
                             ],
-                            addedToMap: true,
-                            hideOnMapAccessibleThroughLink: false
-                        })
-                    }
-                    isMarkerEditionModeEnabled={false}
-                    onAddMarkerToMap={jest.fn()}
-                    onSwitchMarkerEditionMode={jest.fn()}
-                    onDeleteMarkerFromMap={jest.fn()}
-                    onEditMarkerOnMap={jest.fn()}
-                    onMarkerUpdate={jest.fn()}
-                />
-            </IntlProvider>
-        );
+                            link: 'http://url.com',
+                        })}
+                        isMarkerEditionModeEnabled={false}
+                        onAddMarkerToMap={jest.fn()}
+                        onSwitchMarkerEditionMode={jest.fn()}
+                        onDeleteMarkerFromMap={jest.fn()}
+                        onEditMarkerOnMap={jest.fn()}
+                        onMarkerUpdate={jest.fn()}
+                    />
+                </IntlProvider>
+            );
 
-        expect(screen.queryByText('Marker name')).toBeTruthy();
-        expect(screen.queryByText('bar')).toBeTruthy();
-        expect(screen.queryByText('museum')).toBeTruthy();
-        expect(screen.queryByText('Marker address')).toBeTruthy();
+            expect(screen.getByText('Marker name')).toBeInTheDocument();
+            expect(screen.getByText('Marker description')).toBeInTheDocument();
+            expect(screen.getByText('Marker address')).toBeInTheDocument();
+            expect(screen.getByText('bar')).toBeInTheDocument();
+            expect(screen.getByText('museum')).toBeInTheDocument();
+            expect(screen.getByText('http://url.com')).toBeInTheDocument();
 
-        expect(screen.queryByTestId('delete-action')).toBeTruthy();
-        expect(screen.queryByTestId('update-action')).toBeTruthy();
-    });
+            expect(screen.getByTestId('delete-action')).toBeInTheDocument();
+            expect(screen.getByTestId('update-action')).toBeInTheDocument();
+        });
 
-    test('it hides marker action if marker edition mode is disabled and the marker is not added to the map', async () => {
-        render(
-            <IntlProvider locale='en' messages={{
-                "cartography.categories": "Categories",
-                "cartography.addCategoriesToMarker": "Add categories to your marker",
-                "cartography.sendForm": "Validate your changes",
-                "cartography.addMarker": "Add this marker on the map",
-                "cartography.deleteMarker": "Delete this marker from the map",
-                "cartography.updateMarker": "Update marker",
-                "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
-            }}>
-                <MarkerDrawer
-                    marker={
-                        new Marker({
-                            markerId: 'markerId',
-                            mapboxId: 'poi.432565463563',
-                            icon: 'marker',
-                            latitude: 23.43212,
-                            longitude: 43.45432,
-                            name: 'Marker name',
-                            address: 'Marker address',
-                            description: 'marker description',
-                            link: 'marker link',
-                            color: '#FFF',
-                            categories: [
-                                {code: 'bar', icon: ''},
-                                {code: 'museum', icon: ''}
-                            ],
+        test('should hide marker actions', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerDetail
+                        marker={aMarker({
                             addedToMap: false,
-                            hideOnMapAccessibleThroughLink: false
-                        })
-                    }
-                    isMarkerEditionModeEnabled={false}
-                    onAddMarkerToMap={jest.fn()}
-                    onSwitchMarkerEditionMode={jest.fn()}
-                    onDeleteMarkerFromMap={jest.fn()}
-                    onEditMarkerOnMap={jest.fn()}
-                    onMarkerUpdate={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument()
-    });
-
-    test('it displays the marker form if marker edition mode is enabled', async () => {
-        HttpMock.onGet('/categories').reply(200, []);
-
-        await act(async () => {
-            render(
-                <IntlProvider locale='en' messages={{
-                    "address": "Address",
-                    "link": "Link",
-                    "description": "Description",
-                    "cartography.categories": "Categories",
-                    "cartography.addCategoriesToMarker": "Add categories to your marker",
-                    "cartography.sendForm": "Validate your changes",
-                    "cartography.addMarker": "Add this marker on the map",
-                    "cartography.deleteMarker": "Delete this marker from the map",
-                    "cartography.updateMarker": "Update marker",
-                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
-                }}>
-                    <MarkerDrawer
-                        marker={
-                            new Marker({
-                                markerId: 'markerId',
-                                mapboxId: 'poi.432565463563',
-                                icon: 'marker',
-                                latitude: 23.43212,
-                                longitude: 43.45432,
-                                name: 'Marker name',
-                                address: 'Marker address',
-                                description: 'Marker description',
-                                link: 'http://url.com',
-                                color: '#FFF',
-                                categories: [
-                                    {code: 'bar', icon: ''},
-                                    {code: 'museum', icon: ''}
-                                ],
-                                addedToMap: false,
-                                hideOnMapAccessibleThroughLink: false
-                            })}
-                        isMarkerEditionModeEnabled={true}
-                        onSwitchMarkerEditionMode={jest.fn()}
-                        onAddMarkerToMap={jest.fn()}
-                        onDeleteMarkerFromMap={jest.fn()}
-                        onEditMarkerOnMap={jest.fn()}
-                        onMarkerUpdate={jest.fn()}
+                        })}
+                        isMarkerActionsDisplayed={false}
                     />
                 </IntlProvider>
             );
+
+            expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument()
         });
 
-        expect(screen.queryByLabelText('marker-name')).toBeTruthy();
-        expect(screen.queryByText('Marker address')).toBeTruthy();
-        expect(screen.queryByText('Marker description')).toBeTruthy();
-        expect(screen.queryByLabelText('marker-link')).toBeTruthy();
-        expect(screen.queryByLabelText('categories-autocomplete')).toBeTruthy();
-    });
-
-    test('it displays the add button if the marker is not added to the map', async () => {
-        HttpMock.onGet('/categories').reply(200, []);
-
-        await act(async () => {
+        test('should copy the marker description when cartographer click on it', async () => {
             render(
-                <IntlProvider locale='en' messages={{
-                    "address": "Address",
-                    "link": "Link",
-                    "description": "Description",
-                    "cartography.categories": "Categories",
-                    "cartography.addCategoriesToMarker": "Add categories to your marker",
-                    "cartography.sendForm": "Validate your changes",
-                    "cartography.addMarker": "Add this marker on the map",
-                    "cartography.deleteMarker": "Delete this marker from the map",
-                    "cartography.updateMarker": "Update marker",
-                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
-                }}>
-                    <MarkerDrawer
-                        marker={
-                            new Marker({
-                                markerId: 'markerId',
-                                mapboxId: 'poi.432565463563',
-                                icon: 'marker',
-                                latitude: 23.43212,
-                                longitude: 43.45432,
-                                name: 'Marker name',
-                                address: 'Marker address',
-                                description: 'Marker description',
-                                link: 'http://url.com',
-                                color: '#FFF',
-                                categories: [
-                                    {code: 'bar', icon: ''},
-                                    {code: 'museum', icon: ''}
-                                ],
-                                addedToMap: false,
-                                hideOnMapAccessibleThroughLink: false
-                            })}
-                        isMarkerEditionModeEnabled={true}
-                        onSwitchMarkerEditionMode={jest.fn()}
-                        onAddMarkerToMap={jest.fn()}
-                        onDeleteMarkerFromMap={jest.fn()}
-                        onEditMarkerOnMap={jest.fn()}
-                        onMarkerUpdate={jest.fn()}
+                <IntlProvider>
+                    <MarkerDetail
+                        marker={aMarker({
+                            address: 'Marker address',
+                        })}
+                        isMarkerActionsDisplayed={false}
+                    />
+                    <ToastContainer
+                        position="bottom-right"
+                        pauseOnFocusLoss
                     />
                 </IntlProvider>
             );
-        });
 
-        expect(screen.queryByTestId('add-action')).toBeTruthy();
+            fireEvent.click(screen.getByText('Marker address'));
+
+            await waitFor(() => {
+                expect(screen.queryByText('Copied')).toBeInTheDocument()
+            })
+        });
     });
 
-    test('it displays the update button if the marker is added to the map', async () => {
-        HttpMock.onGet('/categories').reply(200, []);
-        await act(async () => {
-            render(
-                <IntlProvider locale='en' messages={{
-                    "address": "Address",
-                    "link": "Link",
-                    "description": "Description",
-                    "cartography.categories": "Categories",
-                    "cartography.addCategoriesToMarker": "Add categories to your marker",
-                    "cartography.sendForm": "Validate your changes",
-                    "cartography.addMarker": "Add this marker on the map",
-                    "cartography.deleteMarker": "Delete this marker from the map",
-                    "cartography.updateMarker": "Update marker",
-                    "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
-                }}>
-                    <MarkerDrawer
-                        marker={
-                            new Marker({
-                                markerId: 'markerId',
-                                mapboxId: 'poi.432565463563',
-                                icon: 'marker',
-                                latitude: 23.43212,
-                                longitude: 43.45432,
-                                name: 'Marker name',
-                                address: 'Marker address',
-                                description: 'Marker description',
-                                link: 'http://url.com',
-                                color: '#FFF',
-                                categories: [
-                                    {code: 'bar', icon: ''},
-                                    {code: 'museum', icon: ''}
-                                ],
+    describe('Marker edition form', () => {
+        test('should displays the marker form if marker edition mode is enabled', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MarkerDrawer
+                            marker={aMarker()}
+                            isMarkerEditionModeEnabled={true}
+                            onSwitchMarkerEditionMode={jest.fn()}
+                            onAddMarkerToMap={jest.fn()}
+                            onDeleteMarkerFromMap={jest.fn()}
+                            onEditMarkerOnMap={jest.fn()}
+                            onMarkerUpdate={jest.fn()}
+                        />
+                    </IntlProvider>
+                );
+            });
+
+            expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument();
+        });
+
+        test('should display the add button if the marker is not added to the map', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MarkerDrawer
+                            marker={aMarker({
+                                addedToMap: false,
+                            })}
+                            isMarkerEditionModeEnabled={true}
+                            onSwitchMarkerEditionMode={jest.fn()}
+                            onAddMarkerToMap={jest.fn()}
+                            onDeleteMarkerFromMap={jest.fn()}
+                            onEditMarkerOnMap={jest.fn()}
+                            onMarkerUpdate={jest.fn()}
+                        />
+                    </IntlProvider>
+                );
+            });
+
+            expect(screen.getByTestId('add-action')).toBeInTheDocument();
+        });
+
+        test('should display the update button if the marker is added to the map', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MarkerDrawer
+                            marker={aMarker({
                                 addedToMap: true,
-                                hideOnMapAccessibleThroughLink: false
                             })}
-                        isMarkerEditionModeEnabled={true}
-                        onSwitchMarkerEditionMode={jest.fn()}
-                        onAddMarkerToMap={jest.fn()}
-                        onDeleteMarkerFromMap={jest.fn()}
-                        onEditMarkerOnMap={jest.fn()}
-                        onMarkerUpdate={jest.fn()}
-                    />
-                </IntlProvider>
-            );
-        });
+                            isMarkerEditionModeEnabled={true}
+                            onSwitchMarkerEditionMode={jest.fn()}
+                            onAddMarkerToMap={jest.fn()}
+                            onDeleteMarkerFromMap={jest.fn()}
+                            onEditMarkerOnMap={jest.fn()}
+                            onMarkerUpdate={jest.fn()}
+                        />
+                    </IntlProvider>
+                );
+            });
 
-        expect(screen.queryByTestId('update-action')).toBeTruthy();
+            expect(screen.getByTestId('update-action')).toBeInTheDocument();
+        });
     });
 });

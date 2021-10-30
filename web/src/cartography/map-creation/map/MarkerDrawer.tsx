@@ -19,6 +19,8 @@ import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {useIntl} from "react-intl";
 import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
+import CopyToClipboard from "react-copy-to-clipboard";
+import {toast} from "react-toastify";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
     minWidth: 34,
@@ -87,6 +89,8 @@ export const MarkerDetail: React.FC<{
     onDeleteMarkerFromMap = (marker: Marker) => {},
     onSwitchToMarkerEditionButtonClick = () => {}
 }) => {
+    const {formatMessage} = useIntl();
+
     return (
         <>
             <MarkerTitle icon={marker.icon()}>
@@ -138,7 +142,12 @@ export const MarkerDetail: React.FC<{
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={marker.address()} />
+                            <CopyToClipboard
+                                text={marker.address()}
+                                onCopy={() => toast.success(formatMessage({id: 'copied'}))}
+                            >
+                                <ListItemText primary={marker.address()} />
+                            </CopyToClipboard>
                         </ListItem>
                     }
                     {
@@ -165,7 +174,7 @@ export const MarkerDetail: React.FC<{
     );
 };
 
-const MarkerEditionForm: React.FC<{
+export const MarkerEditionForm: React.FC<{
     marker: Marker,
     onMarkerUpdate: (marker: Marker) => void,
     onAddMarkerToMap: (marker: Marker) => void,
@@ -219,7 +228,7 @@ const MarkerEditionForm: React.FC<{
 
             </MarkerAction>
             <Divider/>
-            <MarkerInformation>
+            <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
                     value={marker.turnMarkerCategoriesToCategories()}
                     onChange={(selectedCategories: Category[]): void => {
@@ -296,22 +305,22 @@ const MarkerDrawer: React.FC<{
             PaperProps={{ component : DrawerPaper }}
         >
             {
-                !isMarkerEditionModeEnabled && marker &&
-                <MarkerDetail
-                    marker={marker}
-                    isMarkerActionsDisplayed={marker?.isAddedToTheMap() || false}
-                    onDeleteMarkerFromMap={onDeleteMarkerFromMap}
-                    onSwitchToMarkerEditionButtonClick={() => onSwitchMarkerEditionMode(true)}
-                />
-            }
-            {
-                isMarkerEditionModeEnabled && marker &&
-                <MarkerEditionForm
-                    marker={marker}
-                    onMarkerUpdate={onMarkerUpdate}
-                    onAddMarkerToMap={onAddMarkerToMap}
-                    onEditMarkerOnMap={onEditMarkerOnMap}
-                />
+                marker && (
+                    isMarkerEditionModeEnabled ?
+                    <MarkerEditionForm
+                        marker={marker}
+                        onMarkerUpdate={onMarkerUpdate}
+                        onAddMarkerToMap={onAddMarkerToMap}
+                        onEditMarkerOnMap={onEditMarkerOnMap}
+                    />
+                    :
+                    <MarkerDetail
+                        marker={marker}
+                        onDeleteMarkerFromMap={onDeleteMarkerFromMap}
+                        isMarkerActionsDisplayed={true}
+                        onSwitchToMarkerEditionButtonClick={() => onSwitchMarkerEditionMode(true)}
+                    />
+                )
             }
         </MenuDrawer>
     );
