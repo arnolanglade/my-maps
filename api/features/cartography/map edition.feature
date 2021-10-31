@@ -179,6 +179,12 @@ Feature: Map edition
 
 # Map edition
 
+  Scenario: The name of the map should not be empty
+    Given a cartographer "Pepito"
+    And Pepito has created a map "Bon plan Bordeaux"
+    When Pepito tries to edit "Bon plan Bordeaux" with an invalid tag
+    Then Pepito gets the error "The tag of the map should not be city or travel"
+
   Scenario: A cartographer cannot edit a map if the given name is empty
     Given a cartographer "Pepito"
     And Pepito has created a map "Bon plan Bordeaux"

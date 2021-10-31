@@ -648,6 +648,7 @@ class MapEditionContext implements Context
                 'map description',
                 true,
                 [],
+                'city',
                 $username
             )
         );
@@ -883,6 +884,24 @@ class MapEditionContext implements Context
                 'wrong',
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit :mapName with an invalid tag
+     */
+    public function pepitoTriesToEditAMapWithAnEmptyName2($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new EditMap(
+                $this->createdMapIds[$mapName],
+                'name',
+                '',
+                true,
+                [],
+                'wrong',
+                $username
             )
         );
     }
