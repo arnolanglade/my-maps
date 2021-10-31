@@ -119,7 +119,7 @@ class MapEditionContext implements Context
                ],
                "accessibleThroughLink":false,
                "owner":"$username",
-               "tag": "city"
+               "tag":"city",
                "markers":[]
             }
             JSON
