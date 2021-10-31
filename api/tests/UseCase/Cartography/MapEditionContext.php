@@ -868,4 +868,22 @@ class MapEditionContext implements Context
 
         return \array_map('trim', \explode(',', $mapNames));
     }
+
+    /**
+     * @When :username tries to create a map with an invalid tag
+     */
+    public function pepitoTriesToCreateAMapWithAnInvalidTag($username)
+    {
+        $this->validator->validateMessage(
+            new CreateMap(
+                '',
+                'Map description',
+                [],
+                false,
+                'wrong',
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+    }
 }

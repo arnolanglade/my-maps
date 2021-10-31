@@ -9,7 +9,7 @@ final class Tag
     public function __construct(private string $tag)
     {
         if (!\in_array($this->tag, ['city', 'travel'])) {
-            throw new \InvalidArgumentException("The given tage $tag is not valid");
+            throw new \InvalidArgumentException("The given tag $tag is not valid");
         }
     }
 
