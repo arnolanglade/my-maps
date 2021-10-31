@@ -1,13 +1,16 @@
-import React from "react";
-import {Divider, IconButton, List, ListItem, ListItemText, styled, Typography} from "@material-ui/core";
-import {ChevronLeft} from "@material-ui/icons";
+import React, {ReactElement} from "react";
+import {Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Typography} from "@material-ui/core";
+import {ChevronLeft, Map, Person, Room, Settings} from "@material-ui/icons";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
 import {DrawerPaper, MenuDrawer} from "../../common";
 
+
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
     width: '100%',
+    display: 'flex',
+    alignItems: 'center',
 }));
 
 const DrawerHeader = styled('div')(({ theme }) => ({
@@ -22,9 +25,11 @@ const DrawerHeader = styled('div')(({ theme }) => ({
 const MenuListItem: React.FC<{
     path: string,
     label: string,
+    icon: ReactElement,
 }> = ({
     path,
     label,
+    icon,
 }) => {
     const {formatMessage} = useIntl();
     const history = useHistory();
@@ -34,6 +39,9 @@ const MenuListItem: React.FC<{
             button
             onClick={() => history.push(path)}
         >
+            <ListItemIcon>
+                {icon}
+            </ListItemIcon>
             <ListItemText
                 primary={formatMessage({id: label})}
             />
@@ -55,8 +63,9 @@ const AdminMenuDrawer: React.FC<{
             PaperProps={{ component : DrawerPaper }}
         >
             <DrawerHeader>
+                <Settings />
                 <DrawerTitle>
-                    {formatMessage({id: 'administration'})}
+                     {formatMessage({id: 'administration'})}
                 </DrawerTitle>
                 <IconButton
                     onClick={onDrawerClose}
@@ -72,14 +81,17 @@ const AdminMenuDrawer: React.FC<{
                 <MenuListItem
                     path='/admin/categories'
                     label='cartography.markerCategoryList'
+                    icon={<Room />}
                 />
                 <MenuListItem
                     path='/admin/cartographers'
                     label='cartography.cartographerList'
+                    icon={<Person />}
                 />
                 <MenuListItem
                     path='/maps'
                     label='cartography.mapEdition'
+                    icon={<Map />}
                 />
             </List>
         </MenuDrawer>
