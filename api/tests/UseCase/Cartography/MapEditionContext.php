@@ -610,6 +610,7 @@ class MapEditionContext implements Context
                 'description' => 'Ma vie sur Bordeaux',
                 'accessibleThroughLink' => true,
                 'cartographersAllowedToEditMap' => ['Arnaud'],
+                'tag' => 'travel',
             ],
         );
     }
@@ -627,7 +628,7 @@ class MapEditionContext implements Context
             new Description('Ma vie sur Bordeaux'),
             new CartographersAllowedToEditMap(['Arnaud']),
             true,
-            Tag::city(),
+            Tag::travel(),
         );
 
         if (!$map->hasSameState($expectedMap)) {

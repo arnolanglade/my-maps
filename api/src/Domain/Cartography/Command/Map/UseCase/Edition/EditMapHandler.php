@@ -20,7 +20,8 @@ final class EditMapHandler
             $command->name(),
             $command->description(),
             $command->cartographersAllowedToEditMap(),
-            $command->accessibleThroughLink()
+            $command->accessibleThroughLink(),
+            $command->tag()
         );
 
         $this->maps->add($map);

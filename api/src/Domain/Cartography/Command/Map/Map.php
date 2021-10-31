@@ -117,11 +117,13 @@ final class Map implements \Stringable
         string $newName,
         string $description,
         array $cartographerAllowedToEditMap,
-        bool $accessibleThroughLink
+        bool $accessibleThroughLink,
+        string $tag,
     ): void {
         $this->name = new MapName($newName);
         $this->description = new Description($description);
         $this->cartographersAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap);
+        $this->tag = new Tag($tag);
         $this->accessibleThroughLink = $accessibleThroughLink;
 
         $this->recordEvent(new MapEdited(
@@ -305,6 +307,7 @@ final class Map implements \Stringable
             $this->owner == $map->owner &&
             $this->name == $map->name &&
             $this->description == $map->description &&
+            $this->tag == $map->tag &&
             $this->cartographersAllowedToEditMap == $map->cartographersAllowedToEditMap &&
             $this->accessibleThroughLink == $map->accessibleThroughLink &&
             $this->markers == $map->markers

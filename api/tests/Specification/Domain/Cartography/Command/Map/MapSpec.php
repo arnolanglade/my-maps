@@ -259,7 +259,8 @@ class MapSpec extends ObjectBehavior
             'Bons plans sur Bordeaux', 
             'Ma vie sur Bordeaux', 
             ['Laure', 'Arnaud'], 
-            false
+            false,
+            'travel',
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -270,7 +271,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Bordeaux'),
                 new CartographersAllowedToEditMap(['Laure', 'Arnaud']),
                 false,
-                Tag::city(),
+                Tag::travel(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
