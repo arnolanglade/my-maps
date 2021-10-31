@@ -29,6 +29,7 @@ class PostgreSqlMaps implements Maps
                 map.name, 
                 map.description,
                 map."accessibleThroughLink",
+                map.tag,
                 array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                 COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
             FROM map
