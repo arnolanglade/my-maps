@@ -53,7 +53,7 @@
   "cartography.deleteMarker": "Delete this marker from the map",
   "cartography.updateMarker": "Update marker",
   "cartography.createMap": "Create a new map",
-  "cartography.markerCategoryList": "Marker category list",
+  "cartography.markerCategoryList": "Marker categories",
   "cartography.mapEdition": "Edit your maps",
   "cartography.categoryIconHaveBeenChanged": "The category icon has been changed",
   "cartography.cartographerHasBeenChanged": "The cartographer has been changed",
@@ -72,5 +72,5 @@
   "cartography.backToTheMap": "Back to the map",
   "cartography.mediaGalleryEmpty": "Your gallery is empty",
   "cartography.dropzoneInput": "Drag Files or Click to Browse",
-  "cartography.cartographerList": "Cartographer list"
+  "cartography.cartographerList": "Cartographers"
 }

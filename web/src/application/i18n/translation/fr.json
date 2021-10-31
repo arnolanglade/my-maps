@@ -53,7 +53,7 @@
   "cartography.deleteMarker": "Supprimer ce marqueur de la carte",
   "cartography.updateMarker": "Mettre à jour le marqueur",
   "cartography.createMap": "Créer une nouvelle carte",
-  "cartography.markerCategoryList": "Liste des categories de marqueurs",
+  "cartography.markerCategoryList": "Categories des marqueurs",
   "cartography.mapEdition": "Editez vos cartes",
   "cartography.categoryIconHaveBeenChanged": "L'icône de la catégorie a été changée.",
   "cartography.cartographersAllowedToEditMap": "Cartographes autorisés à éditer la carte",
@@ -72,5 +72,5 @@
   "cartography.backToTheMap": "Retour à la carte",
   "cartography.mediaGalleryEmpty": "Votre gallery est vide",
   "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers",
-  "cartography.cartographerList": "Cartographer List"
+  "cartography.cartographerList": "Cartographes"
 }
