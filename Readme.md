@@ -3,3 +3,9 @@
 ```
 make app-dev
 ```
+
+### PSQL
+
+```
+PGPASSWORD=$POSTGRES_PASSWORD psql -U $POSTGRES_USER $POSTGRES_DB
+```
