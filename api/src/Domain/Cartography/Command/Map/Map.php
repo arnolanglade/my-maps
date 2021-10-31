@@ -31,6 +31,7 @@ final class Map implements \Stringable
         private Description $description,
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
+        private Tag $tag,
         Marker ...$markers
     ) {
         $this->markers = $markers;
@@ -52,7 +53,8 @@ final class Map implements \Stringable
         string $name,
         string $description,
         array $cartographerAllowedToEditMap,
-        bool $accessibleThroughLink
+        bool $accessibleThroughLink,
+        string $tag,
     ): self {
         return new self(
             new MapId($mapId),
@@ -61,6 +63,7 @@ final class Map implements \Stringable
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             $accessibleThroughLink,
+            new Tag($tag),
         );
     }
 
@@ -69,8 +72,18 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['mapId', 'owner',  'description', 'name', 'cartographersAllowedToEditMap', 'accessibleThroughLink']))
-            ->toObject(function (array $state) {
+        return (new State(
+                $state,
+                [
+                    'mapId',
+                    'owner',
+                    'description',
+                    'name',
+                    'cartographersAllowedToEditMap',
+                    'accessibleThroughLink',
+                    'tag',
+                ]
+            ))->toObject(function (array $state) {
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['owner']),
@@ -78,6 +91,7 @@ final class Map implements \Stringable
                     new Description($state['description']),
                     new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
                     $state['accessibleThroughLink'],
+                    new Tag($state['tag']),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -276,6 +290,7 @@ final class Map implements \Stringable
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
             'accessibleThroughLink' => $this->accessibleThroughLink,
+            'tag' => $this->tag->toState(),
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
