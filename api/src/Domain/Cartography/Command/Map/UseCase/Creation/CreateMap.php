@@ -19,6 +19,7 @@ final class CreateMap implements Command
         private string $description,
         private array $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
+        private string $tag,
         #[ValidationRule\OnlyCartographyCanCreateMap(groups: ['Business'])]
         public string $cartographer = '',
         public string $mapId = '',
@@ -48,6 +49,11 @@ final class CreateMap implements Command
     public function accessibleThroughLink(): bool
     {
         return $this->accessibleThroughLink;
+    }
+
+    public function tag(): string
+    {
+        return $this->tag;
     }
 
     /**

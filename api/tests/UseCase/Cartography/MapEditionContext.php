@@ -80,6 +80,7 @@ class MapEditionContext implements Context
                 'description' => 'Map description',
                 'cartographersAllowedToEditMap' => $cartographersAllowedToEditMap,
                 'accessibleThroughLink' => false,
+                'tag' => 'city',
             ]
         );
     }
@@ -118,6 +119,7 @@ class MapEditionContext implements Context
                ],
                "accessibleThroughLink":false,
                "owner":"$username",
+               "tag": "city"
                "markers":[]
             }
             JSON
