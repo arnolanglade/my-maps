@@ -17,6 +17,11 @@ class TagSpec extends ObjectBehavior
         $this->shouldHaveType(Tag::class);
     }
 
+    function it raises an error if the given does not exist()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['wrong-tag']);
+    }
+
     function it builds a city()
     {
         $this::city()->shouldBeLike(new Tag('city'));
