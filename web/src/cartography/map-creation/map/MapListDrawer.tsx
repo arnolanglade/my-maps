@@ -35,7 +35,7 @@ export const CartographersChip = styled(Chip)(({theme}) => ({
 }));
 
 const MapList: React.FC<{
-    maps: Map[]|undefined,
+    maps: Map[],
     emptyMapListMessage: ReactElement,
     extractCartographerFromMap: (map: Map) => Cartographer[]
     onMapItemClick: (map: Map) => void,
@@ -45,20 +45,29 @@ const MapList: React.FC<{
      emptyMapListMessage,
      extractCartographerFromMap
 }) => {
-    if (0 === maps?.length || undefined === maps) {
+    const {formatMessage} = useIntl();
+
+    if (0 ===  maps.length) {
         return emptyMapListMessage;
     }
 
     return (
         <List>
-            {maps?.map((map: Map) => (
+            { maps.map((map: Map) => (
                 <ListItem
                     button
                     key={map.mapId()}
                     onClick={() => onMapItemClick(map)}
                 >
                     <ListItemText
-                        primary={<Typography color={"textPrimary"}>{map.name()}</Typography>}
+                        primary={
+                            <>
+                                {map.tag() !== 'none' && <Chip label={formatMessage({id: map.tag()})} />}
+                                <Typography color={"textPrimary"}>
+                                    {map.name()}
+                                </Typography>
+                            </>
+                        }
                         disableTypography={true}
                         secondary={
                             <>
@@ -66,6 +75,7 @@ const MapList: React.FC<{
                                 {
                                     extractCartographerFromMap(map).map(
                                         (cartographer: Cartographer): ReactElement => <CartographersChip label={cartographer.username}
+                                                                                                         key={cartographer.username}
                                                                                                          icon={<Face />}
                                                                                                          variant="outlined" />
                                     )
@@ -105,6 +115,10 @@ const MapListDrawer: React.FC<{
         })();
     }, [isDrawerOpened, refreshMapList]);
 
+    if (!maps) {
+        return null;
+    }
+
     return (
         <MenuDrawer
             open={isDrawerOpened}
@@ -128,9 +142,9 @@ const MapListDrawer: React.FC<{
                         <Tab label={formatMessage({id: 'cartography.mapsSharedWithYou'})} value="mapsSharedWithYouTab" />
                     </Tabs>
                 </AppBar>
-                <MapTabPanel value="yourMapsTab">
+                <MapTabPanel value="yourMapsTab" data-testid="yourMapsTab">
                     <MapList
-                        maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
+                        maps={maps.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();
@@ -147,9 +161,9 @@ const MapListDrawer: React.FC<{
                         }
                      />
                 </MapTabPanel>
-                <MapTabPanel value="mapsSharedWithYouTab">
+                <MapTabPanel value="mapsSharedWithYouTab" data-testid="mapsSharedWithYouTab">
                     <MapList
-                        maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
+                        maps={maps.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();
