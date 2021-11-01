@@ -32,6 +32,11 @@ class TagSpec extends ObjectBehavior
         $this::travel()->shouldBeLike(new Tag('travel'));
     }
 
+    function it builds an empty tag()
+    {
+        $this::none()->shouldBeLike(new Tag('none'));
+    }
+
     function its state representation is a string()
     {
         $this->toState()->shouldReturn('city');

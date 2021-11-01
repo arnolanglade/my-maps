@@ -16,7 +16,7 @@ final class Version20211031103616 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql("ALTER TABLE map ADD tag text DEFAULT ''");
+        $this->addSql("ALTER TABLE map ADD tag text DEFAULT 'none'");
     }
 
     public function down(Schema $schema): void
