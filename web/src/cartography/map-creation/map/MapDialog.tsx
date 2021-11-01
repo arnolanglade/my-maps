@@ -8,8 +8,8 @@ import {
     Dialog,
     DialogActions,
     DialogContent,
-    DialogTitle,
-    FormControlLabel, InputAdornment,
+    DialogTitle, FormControl,
+    FormControlLabel, InputAdornment, Radio, RadioGroup,
     TextField,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
@@ -102,6 +102,18 @@ const MapDialog: React.FC<{
                         setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
                     }}
                 />
+                <FormControl component="fieldset">
+                    <RadioGroup
+                        row
+                        aria-label="tag"
+                        value={workingMap?.tag()}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editTag(e.target.value))}
+                    >
+                        <FormControlLabel value="travel" control={<Radio />} label={formatMessage({id: 'travel'})} />
+                        <FormControlLabel value="city" control={<Radio />} label={formatMessage({id: 'city'})} />
+                        <FormControlLabel value="none" control={<Radio />} label={formatMessage({id: 'none'})} />
+                    </RadioGroup>
+                </FormControl>
                 <FormControlLabel
                     control={
                         <Checkbox

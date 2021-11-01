@@ -116,6 +116,17 @@ export class Map {
         });
     }
 
+    public tag(): string {
+        return this.state.tag;
+    }
+
+    public editTag(tag: string): Map {
+        return new Map({
+            ...this.state,
+            ...{tag},
+        });
+    }
+
     public description(): string {
         return this.state.description;
     }

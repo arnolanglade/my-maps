@@ -122,6 +122,16 @@ describe('Map', () => {
         }));
     });
 
+    test('should edit the map name', () => {
+        const map = aMap({
+            tag: 'none',
+        });
+
+        expect(map.editTag('city')).toEqual(aMap({
+            tag: 'city',
+        }));
+    });
+
     test('should edit the accessibleThroughLink field', () => {
         const map = aMap({
             accessibleThroughLink: false,
