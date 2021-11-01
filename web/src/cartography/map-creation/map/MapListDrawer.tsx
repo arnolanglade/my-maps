@@ -5,7 +5,7 @@ import {getMapList} from "./use-cases/map";
 import {
     AppBar,
     Button,
-    Chip,
+    Chip, Divider,
     IconButton as Icon,
     List,
     ListItem,
@@ -34,12 +34,17 @@ export const CartographersChip = styled(Chip)(({theme}) => ({
     marginRight: theme.spacing(0.5),
 }));
 
-export const MapItem = styled("div")(({theme}) => ({
+export const MapNameContainer = styled("div")(() => ({
     display: 'flex',
     alignItems: 'center',
 }));
+
 export const MapName = styled(Typography)(({theme}) => ({
     marginLeft: theme.spacing(1),
+}));
+
+export const MapDescription = styled(Typography)(({theme}) => ({
+    padding: theme.spacing(1, 0),
 }));
 
 const MapList: React.FC<{
@@ -61,39 +66,48 @@ const MapList: React.FC<{
 
     return (
         <List>
-            { maps.map((map: Map) => (
-                <ListItem
-                    button
-                    key={map.mapId()}
-                    onClick={() => onMapItemClick(map)}
-                >
-                    <ListItemText
-                        primary={
-                            <MapItem>
-                                {map.tag() !== 'none' && <Chip color={map.tag() === 'city' ? 'primary' : 'secondary'} label={formatMessage({id: map.tag()})} />}
-                                <MapName color={"textPrimary"}>
-                                    {map.name()}
-                                </MapName>
-                            </MapItem>
-                        }
-                        disableTypography={true}
-                        secondary={
-                            <>
-                                <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
-                                {
-                                    extractCartographerFromMap(map).map((cartographer: Cartographer): ReactElement => (
+            {maps.map((map: Map) => (
+                <React.Fragment key={map.mapId()}>
+                    <ListItem
+                        button
+                        key={map.mapId()}
+                        onClick={() => onMapItemClick(map)}
+                    >
+                        <ListItemText
+                            disableTypography={true}
+                            primary={
+                                <MapNameContainer>
+                                    {
+                                        map.tag() !== 'none' &&
+                                        <Chip
+                                            color={map.tag() === 'city' ? 'primary' : 'secondary'}
+                                            label={formatMessage({id: map.tag()})}
+                                        />
+                                    }
+                                    <MapName color={"textPrimary"}>
+                                        {map.name()}
+                                    </MapName>
+                                </MapNameContainer>
+                            }
+                            secondary={
+                                <>
+                                    <MapDescription variant={"body2"} color={"textSecondary"}>
+                                        {map.description()}
+                                    </MapDescription>
+                                    {extractCartographerFromMap(map).map((cartographer: Cartographer): ReactElement => (
                                         <CartographersChip
                                             label={cartographer.username}
                                             key={cartographer.username}
                                             icon={<Face />}
                                             variant="outlined"
                                         />
-                                    ))
-                                }
-                            </>
-                        }
-                    />
-                </ListItem>
+                                    ))}
+                                </>
+                            }
+                        />
+                    </ListItem>
+                    <Divider />
+                </React.Fragment>
             ))}
         </List>
     );
@@ -142,11 +156,12 @@ const MapListDrawer: React.FC<{
 
             <TabContext value={openedTabIndex}>
                 <AppBar position="static" color="transparent">
-                    <Tabs value={openedTabIndex}
-                          centered={true}
-                          onChange={(event: React.ChangeEvent<{}>, tabIndex: string) => setOpenedTabIndex(tabIndex)}
-                          indicatorColor="primary"
-                          textColor="primary"
+                    <Tabs
+                        value={openedTabIndex}
+                        centered={true}
+                        onChange={(event: React.ChangeEvent<{}>, tabIndex: string) => setOpenedTabIndex(tabIndex)}
+                        indicatorColor="primary"
+                        textColor="primary"
                     >
                         <Tab label={formatMessage({id: 'cartography.yourMaps'})} value="yourMapsTab" />
                         <Tab label={formatMessage({id: 'cartography.mapsSharedWithYou'})} value="mapsSharedWithYouTab" />
