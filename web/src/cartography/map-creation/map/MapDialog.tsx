@@ -9,7 +9,7 @@ import {
     DialogActions,
     DialogContent,
     DialogTitle, FormControl,
-    FormControlLabel, InputAdornment, Radio, RadioGroup,
+    FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup,
     TextField,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
@@ -94,15 +94,10 @@ const MapDialog: React.FC<{
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editDescription(e.target.value))}
                     value={workingMap?.description()||''}
                 />
-                <CartographerAutocomplete
-                    value={workingMap?.cartographersAllowedToEditMap()||[]}
-                    label="cartography.cartographersAllowedToEditMap"
-                    placeholder="cartography.addCartographer"
-                    onChange={(cartographers: Cartographer[]) => {
-                        setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
-                    }}
-                />
                 <FormControl component="fieldset">
+                    <FormLabel component="legend">
+                        {formatMessage({id: 'tags'})}
+                    </FormLabel>
                     <RadioGroup
                         row
                         aria-label="tag"
@@ -114,6 +109,14 @@ const MapDialog: React.FC<{
                         <FormControlLabel value="none" control={<Radio />} label={formatMessage({id: 'none'})} />
                     </RadioGroup>
                 </FormControl>
+                <CartographerAutocomplete
+                    value={workingMap?.cartographersAllowedToEditMap()||[]}
+                    label="cartography.cartographersAllowedToEditMap"
+                    placeholder="cartography.addCartographer"
+                    onChange={(cartographers: Cartographer[]) => {
+                        setWorkingMap(workingMap?.editCartographersAllowedToEditMap(cartographers))
+                    }}
+                />
                 <FormControlLabel
                     control={
                         <Checkbox
