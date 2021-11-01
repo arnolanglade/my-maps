@@ -51,7 +51,8 @@ const MapEdition: React.FC = () => {
 
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
-        setMapToCreate(undefined);
+        closeCreateMapDialog();
+        closeMarkerDrawer();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         history.push(`/maps/${createdMap.mapId()}`)
@@ -63,7 +64,7 @@ const MapEdition: React.FC = () => {
         if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
             setSelectedMap(map);
         }
-        setMapToEdit(undefined);
+        closeEditMapDialog();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
@@ -136,6 +137,14 @@ const MapEdition: React.FC = () => {
         setSearchResult(searchResult?.move(latitude, longitude))
     }
 
+    const closeCreateMapDialog = (): void => {
+        setMapToCreate(undefined);
+    }
+
+    const closeEditMapDialog = (): void => {
+        setMapToEdit(undefined);
+    }
+
     const isDraggableMarker = (marker: Marker): boolean => {
         return selectedMarker?.markerId() === marker.markerId() && isMarkerEditionModeEnabled;
     }
@@ -191,13 +200,13 @@ const MapEdition: React.FC = () => {
             <MapDialog
                 map={mapToCreate}
                 onFormSubmission={createMap}
-                onClose={() => setMapToCreate(undefined)}
+                onClose={closeCreateMapDialog}
             />
 
             <MapDialog
                 map={mapToEdit}
                 onFormSubmission={editSelectedMap}
-                onClose={() => setMapToEdit(undefined)}
+                onClose={closeEditMapDialog}
             />
         </>
     );
