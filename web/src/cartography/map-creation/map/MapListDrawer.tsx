@@ -27,11 +27,19 @@ export const MapTabPanel = styled(TabPanel)(({theme}) => ({
 }));
 
 export const NoMapMessage = styled(Alert)(({theme}) => ({
-    margin: theme.spacing(2)
+    margin: theme.spacing(2),
 }));
 
 export const CartographersChip = styled(Chip)(({theme}) => ({
-    marginRight: theme.spacing(0.5)
+    marginRight: theme.spacing(0.5),
+}));
+
+export const MapItem = styled("div")(({theme}) => ({
+    display: 'flex',
+    alignItems: 'center',
+}));
+export const MapName = styled(Typography)(({theme}) => ({
+    marginLeft: theme.spacing(1),
 }));
 
 const MapList: React.FC<{
@@ -61,24 +69,26 @@ const MapList: React.FC<{
                 >
                     <ListItemText
                         primary={
-                            <>
-                                {map.tag() !== 'none' && <Chip label={formatMessage({id: map.tag()})} />}
-                                <Typography color={"textPrimary"}>
+                            <MapItem>
+                                {map.tag() !== 'none' && <Chip color={map.tag() === 'city' ? 'primary' : 'secondary'} label={formatMessage({id: map.tag()})} />}
+                                <MapName color={"textPrimary"}>
                                     {map.name()}
-                                </Typography>
-                            </>
+                                </MapName>
+                            </MapItem>
                         }
                         disableTypography={true}
                         secondary={
                             <>
                                 <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
                                 {
-                                    extractCartographerFromMap(map).map(
-                                        (cartographer: Cartographer): ReactElement => <CartographersChip label={cartographer.username}
-                                                                                                         key={cartographer.username}
-                                                                                                         icon={<Face />}
-                                                                                                         variant="outlined" />
-                                    )
+                                    extractCartographerFromMap(map).map((cartographer: Cartographer): ReactElement => (
+                                        <CartographersChip
+                                            label={cartographer.username}
+                                            key={cartographer.username}
+                                            icon={<Face />}
+                                            variant="outlined"
+                                        />
+                                    ))
                                 }
                             </>
                         }
