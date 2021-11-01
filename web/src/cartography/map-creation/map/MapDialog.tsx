@@ -101,7 +101,7 @@ const MapDialog: React.FC<{
                     <RadioGroup
                         row
                         aria-label="tag"
-                        value={workingMap?.tag()}
+                        value={workingMap?.tag()||''}
                         onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editTag(e.target.value))}
                     >
                         <FormControlLabel value="travel" control={<Radio />} label={formatMessage({id: 'travel'})} />

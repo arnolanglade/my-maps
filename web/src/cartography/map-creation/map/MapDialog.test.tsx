@@ -19,6 +19,10 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={Map.create()}
@@ -51,6 +55,10 @@ describe('Map dialog', () => {
                 "validate": "Validate",
                 "cancel": "Cancel",
                 "formSubmissionError": "An error occurred, please try again.",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={Map.create()}
@@ -88,6 +96,10 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={Map.create()}
@@ -131,6 +143,10 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={Map.create()}
@@ -154,7 +170,8 @@ describe('Map dialog', () => {
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
             accessibleThroughLink: true,
-            markers: []
+            markers: [],
+            tag: 'city'
         });
 
         render(
@@ -168,6 +185,10 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={map}
@@ -191,7 +212,8 @@ describe('Map dialog', () => {
             description: 'description',
             cartographersAllowedToEditMap: ['billy'],
             accessibleThroughLink: false,
-            markers: []
+            markers: [],
+            tag: 'city'
         });
 
         render(
@@ -205,6 +227,10 @@ describe('Map dialog', () => {
                 "description": "Description",
                 "validate": "Validate",
                 "cancel": "Cancel",
+                "tags": "Tags",
+                "travel": "Travel",
+                "city": "City",
+                "none": "None",
             }}>
                 <MapDialog
                     map={map}
