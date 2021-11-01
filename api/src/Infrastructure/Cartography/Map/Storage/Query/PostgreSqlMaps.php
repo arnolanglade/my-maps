@@ -30,6 +30,7 @@ class PostgreSqlMaps implements Maps
                     map."accessibleThroughLink", 
                     array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
                     map.owner,
+                    map.tag,
                     COALESCE(
                         json_agg(
                             json_build_object(
@@ -91,6 +92,7 @@ class PostgreSqlMaps implements Maps
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
                            owner,
+                           tag,
                            "accessibleThroughLink"
                     FROM map 
                     WHERE owner = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")

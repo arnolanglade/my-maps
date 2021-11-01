@@ -27,6 +27,7 @@ export type MapState = {
     description: string,
     cartographersAllowedToEditMap: string[],
     accessibleThroughLink: boolean,
+    tag: string,
     markers: MarkerState[]
 }
 
@@ -43,7 +44,7 @@ type MarkerState = {
     color: string,
     categories?: MarkerCategoryState[],
     addedToMap: boolean,
-    hideOnMapAccessibleThroughLink: false
+    hideOnMapAccessibleThroughLink: boolean
 }
 
 export type MarkerCategoryState = {
@@ -59,6 +60,7 @@ export class Map {
         description: string,
         cartographersAllowedToEditMap: string[],
         accessibleThroughLink: boolean,
+        tag: string,
         markers: Marker[]
     };
 
@@ -69,6 +71,7 @@ export class Map {
         description: string,
         cartographersAllowedToEditMap: string[],
         accessibleThroughLink: boolean,
+        tag: string,
         markers: Marker[]
     }) {
         this.state = state;
@@ -82,6 +85,7 @@ export class Map {
             description: '',
             cartographersAllowedToEditMap: [],
             accessibleThroughLink: false,
+            tag: 'none',
             markers: []
         });
     }
@@ -109,6 +113,17 @@ export class Map {
         return new Map({
             ...this.state,
             ...{name},
+        });
+    }
+
+    public tag(): string {
+        return this.state.tag;
+    }
+
+    public editTag(tag: string): Map {
+        return new Map({
+            ...this.state,
+            ...{tag},
         });
     }
 
@@ -172,19 +187,6 @@ export class Map {
         return this.state.markers;
     }
 
-    public edit(
-        name: string,
-        description: string,
-        cartographersAllowedToEditMap: string[],
-        accessibleThroughLink: boolean,
-
-    ): Map {
-        return new Map({
-            ...this.state,
-            ...{name, description, cartographersAllowedToEditMap, accessibleThroughLink},
-        });
-    }
-
     public moveMarkerToNewLocation(markerId: string, latitude: number, longitude: number): Map {
         return new Map({
             ...this.state,
@@ -201,16 +203,14 @@ export class Map {
     }
 
     public getMarkerById(markerId: string): Marker {
-        const markers = this.state.markers
-            .filter((marker: Marker): boolean => marker.markerId() === markerId);
-        const numberOfMaker = markers.length;
-        const marker = markers.shift();
+        const marker = this.state.markers
+            .find((marker: Marker): boolean => marker.markerId() === markerId);
 
-        if (marker && 1 === numberOfMaker) {
-            return marker;
+        if (!marker) {
+            throw new Error(`The marker ${markerId} does not exist`);
         }
 
-        throw new Error(`The marker ${markerId} does not exist`);
+        return marker
     }
 
     public getLastAddedMarker(): Marker {
@@ -218,11 +218,11 @@ export class Map {
             .slice(-1)
             .pop();
 
-        if (marker) {
-            return marker;
+        if (!marker) {
+            throw new Error('Impossible to get the last marker');
         }
 
-        throw new Error('Impossible to get the last marker');
+        return marker;
     }
 
     public refreshViewport(mapViewPort: MapViewport): MapViewport {
@@ -271,6 +271,7 @@ export class Map {
         description: string,
         cartographersAllowedToEditMap: string[],
         accessibleThroughLink: boolean,
+        tag: string,
     } {
         return {
             mapId: this.state.mapId,
@@ -278,6 +279,7 @@ export class Map {
             description: this.state.description,
             cartographersAllowedToEditMap: this.state.cartographersAllowedToEditMap,
             accessibleThroughLink: this.state.accessibleThroughLink,
+            tag: this.state.tag,
         };
     }
 

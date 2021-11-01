@@ -7,6 +7,7 @@ namespace MyMaps\Tests\UseCase\Cartography;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Tag;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
@@ -62,6 +63,7 @@ class MapEditionContext implements Context
                 'Map description',
                 [],
                 false,
+                'city',
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -80,6 +82,7 @@ class MapEditionContext implements Context
                 'description' => 'Map description',
                 'cartographersAllowedToEditMap' => $cartographersAllowedToEditMap,
                 'accessibleThroughLink' => false,
+                'tag' => 'city',
             ]
         );
     }
@@ -95,6 +98,7 @@ class MapEditionContext implements Context
                 'Map description',
                 ['billy'],
                 false,
+                'city',
                 $username,
                 'e9a01a8a-9d40-476e-a946-06b159cd484a'
             )
@@ -118,6 +122,7 @@ class MapEditionContext implements Context
                ],
                "accessibleThroughLink":false,
                "owner":"$username",
+               "tag":"city",
                "markers":[]
             }
             JSON
@@ -137,6 +142,7 @@ class MapEditionContext implements Context
                 'Map description',
                 [],
                 true,
+                'city',
                 $username,
                 $this->createdMapIds[$mapName]
             )
@@ -160,8 +166,9 @@ class MapEditionContext implements Context
                 'Map description',
                 $cartographersAllowedToEditMap,
                 false,
+                'city',
                 $username,
-                $this->createdMapIds[$mapName]
+                $this->createdMapIds[$mapName],
             )
         );
 
@@ -345,6 +352,7 @@ class MapEditionContext implements Context
                "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
                "accessibleThroughLink":false,
                "owner":"Pepito",
+               "tag":"city",
                "markers":[
                   {
                      "markerId":"@uuid@",
@@ -602,6 +610,7 @@ class MapEditionContext implements Context
                 'description' => 'Ma vie sur Bordeaux',
                 'accessibleThroughLink' => true,
                 'cartographersAllowedToEditMap' => ['Arnaud'],
+                'tag' => 'travel',
             ],
         );
     }
@@ -618,7 +627,8 @@ class MapEditionContext implements Context
             new MapName('Bons plans Bordeaux'),
             new Description('Ma vie sur Bordeaux'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            true
+            true,
+            Tag::travel(),
         );
 
         if (!$map->hasSameState($expectedMap)) {
@@ -638,6 +648,7 @@ class MapEditionContext implements Context
                 'map description',
                 true,
                 [],
+                'city',
                 $username
             )
         );
@@ -709,6 +720,7 @@ class MapEditionContext implements Context
                "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
                "accessibleThroughLink":false,
                "owner":"Pepito",
+               "tag":"city",
                "markers":[
                   {
                      "markerId":"{$this->addedMarkerIds[$markerName]}",
@@ -856,5 +868,41 @@ class MapEditionContext implements Context
         }
 
         return \array_map('trim', \explode(',', $mapNames));
+    }
+
+    /**
+     * @When :username tries to create a map with an invalid tag
+     */
+    public function pepitoTriesToCreateAMapWithAnInvalidTag($username)
+    {
+        $this->validator->validateMessage(
+            new CreateMap(
+                '',
+                'Map description',
+                [],
+                false,
+                'wrong',
+                $username,
+                'e9a01a8a-9d40-476e-a946-06b159cd484a'
+            )
+        );
+    }
+
+    /**
+     * @When :username tries to edit :mapName with an invalid tag
+     */
+    public function pepitoTriesToEditAMapWithAnEmptyName2($username, $mapName)
+    {
+        $this->validator->validateMessage(
+            new EditMap(
+                $this->createdMapIds[$mapName],
+                'name',
+                '',
+                true,
+                [],
+                'wrong',
+                $username
+            )
+        );
     }
 }

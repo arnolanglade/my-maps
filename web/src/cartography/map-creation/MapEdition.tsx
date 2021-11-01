@@ -15,7 +15,6 @@ import {
 } from "./map/domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../common/PageLayout";
-import {Cartographer} from "./cartographer/domain";
 import {Marker} from "./map/domain/marker";
 import {
     CreateMapAction,
@@ -62,12 +61,7 @@ const MapEdition: React.FC = () => {
         if (!mapToEdit) return;
         await editMap(map);
         if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-            setSelectedMap(selectedMap.edit(
-                map.name(),
-                map.description(),
-                map.cartographersAllowedToEditMap().map((cartographer: Cartographer): string => cartographer.username),
-                map.accessibleThroughLink()
-            ));
+            setSelectedMap(map);
         }
         setMapToEdit(undefined);
         toggleRefreshMapList(!refreshMapList);

@@ -27,15 +27,23 @@ export const MapTabPanel = styled(TabPanel)(({theme}) => ({
 }));
 
 export const NoMapMessage = styled(Alert)(({theme}) => ({
-    margin: theme.spacing(2)
+    margin: theme.spacing(2),
 }));
 
 export const CartographersChip = styled(Chip)(({theme}) => ({
-    marginRight: theme.spacing(0.5)
+    marginRight: theme.spacing(0.5),
+}));
+
+export const MapItem = styled("div")(({theme}) => ({
+    display: 'flex',
+    alignItems: 'center',
+}));
+export const MapName = styled(Typography)(({theme}) => ({
+    marginLeft: theme.spacing(1),
 }));
 
 const MapList: React.FC<{
-    maps: Map[]|undefined,
+    maps: Map[],
     emptyMapListMessage: ReactElement,
     extractCartographerFromMap: (map: Map) => Cartographer[]
     onMapItemClick: (map: Map) => void,
@@ -45,30 +53,42 @@ const MapList: React.FC<{
      emptyMapListMessage,
      extractCartographerFromMap
 }) => {
-    if (0 === maps?.length || undefined === maps) {
+    const {formatMessage} = useIntl();
+
+    if (0 ===  maps.length) {
         return emptyMapListMessage;
     }
 
     return (
         <List>
-            {maps?.map((map: Map) => (
+            { maps.map((map: Map) => (
                 <ListItem
                     button
                     key={map.mapId()}
                     onClick={() => onMapItemClick(map)}
                 >
                     <ListItemText
-                        primary={<Typography color={"textPrimary"}>{map.name()}</Typography>}
+                        primary={
+                            <MapItem>
+                                {map.tag() !== 'none' && <Chip color={map.tag() === 'city' ? 'primary' : 'secondary'} label={formatMessage({id: map.tag()})} />}
+                                <MapName color={"textPrimary"}>
+                                    {map.name()}
+                                </MapName>
+                            </MapItem>
+                        }
                         disableTypography={true}
                         secondary={
                             <>
                                 <Typography variant={"body2"} color={"textSecondary"}>{map.description()}</Typography>
                                 {
-                                    extractCartographerFromMap(map).map(
-                                        (cartographer: Cartographer): ReactElement => <CartographersChip label={cartographer.username}
-                                                                                                         icon={<Face />}
-                                                                                                         variant="outlined" />
-                                    )
+                                    extractCartographerFromMap(map).map((cartographer: Cartographer): ReactElement => (
+                                        <CartographersChip
+                                            label={cartographer.username}
+                                            key={cartographer.username}
+                                            icon={<Face />}
+                                            variant="outlined"
+                                        />
+                                    ))
                                 }
                             </>
                         }
@@ -105,6 +125,10 @@ const MapListDrawer: React.FC<{
         })();
     }, [isDrawerOpened, refreshMapList]);
 
+    if (!maps) {
+        return null;
+    }
+
     return (
         <MenuDrawer
             open={isDrawerOpened}
@@ -128,9 +152,9 @@ const MapListDrawer: React.FC<{
                         <Tab label={formatMessage({id: 'cartography.mapsSharedWithYou'})} value="mapsSharedWithYouTab" />
                     </Tabs>
                 </AppBar>
-                <MapTabPanel value="yourMapsTab">
+                <MapTabPanel value="yourMapsTab" data-testid="yourMapsTab">
                     <MapList
-                        maps={maps?.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
+                        maps={maps.filter((map: Map): boolean => map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();
@@ -147,9 +171,9 @@ const MapListDrawer: React.FC<{
                         }
                      />
                 </MapTabPanel>
-                <MapTabPanel value="mapsSharedWithYouTab">
+                <MapTabPanel value="mapsSharedWithYouTab" data-testid="mapsSharedWithYouTab">
                     <MapList
-                        maps={maps?.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
+                        maps={maps.filter((map: Map): boolean => !map.isOwnedBy(authContext?.profile?.username))}
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();

@@ -23,6 +23,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
+use MyMaps\Domain\Cartography\Command\Map\Tag;
 use PhpSpec\ObjectBehavior;
 
 class MapSpec extends ObjectBehavior
@@ -36,6 +37,7 @@ class MapSpec extends ObjectBehavior
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
             true,
+            Tag::city(),
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -64,7 +66,8 @@ class MapSpec extends ObjectBehavior
             'Bons plans sur Nantes',
             'Ma vie sur Nantes',
             ['Arnaud'],
-            true
+            true,
+            'travel',
         );
 
         $map->hasSameState(
@@ -74,7 +77,8 @@ class MapSpec extends ObjectBehavior
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
-                true
+                true,
+                Tag::travel(),
             )
         )->shouldReturn(true);
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
@@ -89,6 +93,7 @@ class MapSpec extends ObjectBehavior
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
+            'tag' => 'city',
             'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false}]',
         ]);
 
@@ -100,6 +105,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud', 'Laure']),
                 false,
+                Tag::city(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -141,6 +147,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
+                Tag::city(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -193,6 +200,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
+                Tag::city(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -238,6 +246,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
+                Tag::city(),
             )
         )->shouldReturn(true);
 
@@ -250,7 +259,8 @@ class MapSpec extends ObjectBehavior
             'Bons plans sur Bordeaux', 
             'Ma vie sur Bordeaux', 
             ['Laure', 'Arnaud'], 
-            false
+            false,
+            'travel',
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -261,6 +271,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Bordeaux'),
                 new CartographersAllowedToEditMap(['Laure', 'Arnaud']),
                 false,
+                Tag::travel(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -313,6 +324,7 @@ class MapSpec extends ObjectBehavior
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '{Arnaud}',
             'accessibleThroughLink' => true,
+            'tag' => 'city',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
@@ -342,6 +354,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
+                Tag::city(),
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -365,6 +378,7 @@ class MapSpec extends ObjectBehavior
                 new Description('Ma vie sur Bordeaux'),
                 new CartographersAllowedToEditMap(['Laure']),
                 true,
+                Tag::travel(),
                 new Marker(
                     new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
                     new MapboxId('poi.123456789'),

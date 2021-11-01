@@ -9,6 +9,10 @@ Feature: Map edition
     When Pepito tries to create a map with an empty name
     Then Pepito gets the error "The name of the map should not be empty"
 
+  Scenario: The tag of a map should be city or travel
+    When Pepito tries to create a map with an invalid tag
+    Then Pepito gets the error "The tag of the map should not be city or travel"
+
   Scenario: Only registered cartographers can create map
     Given the following cartographers "Pepito, Arnaud"
     When Pepito creates a map "Bons plan sur Nantes" shared with "Arnaud"
@@ -174,6 +178,12 @@ Feature: Map edition
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
 
 # Map edition
+
+  Scenario: The name of the map should not be empty
+    Given a cartographer "Pepito"
+    And Pepito has created a map "Bon plan Bordeaux"
+    When Pepito tries to edit "Bon plan Bordeaux" with an invalid tag
+    Then Pepito gets the error "The tag of the map should not be city or travel"
 
   Scenario: A cartographer cannot edit a map if the given name is empty
     Given a cartographer "Pepito"

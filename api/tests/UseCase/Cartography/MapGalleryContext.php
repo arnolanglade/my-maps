@@ -46,6 +46,7 @@ class MapGalleryContext implements Context
                 'Map description',
                 [],
                 false,
+                'city',
                 $cartographer,
                 $this->createdMapIds[$mapName]
             )

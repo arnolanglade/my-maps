@@ -22,6 +22,8 @@ final class EditMap implements Command
         private string $description,
         private bool $accessibleThroughLink,
         private array $cartographersAllowedToEditMap,
+        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapTagShouldBeValid", 'validate'])]
+        private string $tag,
         public string $cartographer = ''
     ) {
     }
@@ -49,6 +51,11 @@ final class EditMap implements Command
     public function accessibleThroughLink(): bool
     {
         return $this->accessibleThroughLink;
+    }
+
+    public function tag(): string
+    {
+        return $this->tag;
     }
 
     /**

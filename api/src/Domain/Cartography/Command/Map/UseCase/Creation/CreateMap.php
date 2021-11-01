@@ -19,6 +19,8 @@ final class CreateMap implements Command
         private string $description,
         private array $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
+        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapTagShouldBeValid", 'validate'])]
+        private string $tag,
         #[ValidationRule\OnlyCartographyCanCreateMap(groups: ['Business'])]
         public string $cartographer = '',
         public string $mapId = '',
@@ -48,6 +50,11 @@ final class CreateMap implements Command
     public function accessibleThroughLink(): bool
     {
         return $this->accessibleThroughLink;
+    }
+
+    public function tag(): string
+    {
+        return $this->tag;
     }
 
     /**

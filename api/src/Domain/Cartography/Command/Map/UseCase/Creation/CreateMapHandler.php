@@ -21,7 +21,8 @@ final class CreateMapHandler
             $command->mane(),
             $command->description(),
             $command->cartographersAllowedToEditMap(),
-            $command->accessibleThroughLink()
+            $command->accessibleThroughLink(),
+            $command->tag(),
         );
 
         $this->maps->add($map);
