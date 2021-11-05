@@ -76,7 +76,6 @@ const MapEdition: React.FC = () => {
             const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
             hideSearchResultFromMap();
             setSelectedMap(newMap);
-            openMarkerDrawer(marker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
