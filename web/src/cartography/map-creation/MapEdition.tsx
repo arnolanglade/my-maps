@@ -128,10 +128,10 @@ const MapEdition: React.FC = () => {
         setMarkerEditionMode(false);
     }
 
-    const dragMarkerToNewLocationOnSelectedMap = (latitude: number, longitude: number) => {
-        setSelectedMap(selectedMap?.moveMarkerToNewLocation(selectedMarker?.markerId()||'', latitude, longitude));
-        setSelectedMarker(selectedMarker?.move(latitude, longitude));
-        setSearchResult(searchResult?.move(latitude, longitude))
+    const dragMarkerToNewLocationOnSelectedMap = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setSelectedMap(selectedMap.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        setSelectedMarker(marker.move(newLatitude, newLongitude));
+        setSearchResult(searchResult?.move(newLatitude, newLongitude))
     }
 
     const closeCreateMapDialog = (): void => {
