@@ -4,14 +4,16 @@ import {getProfile} from "../../cartography/map-creation/cartographer/use-cases"
 
 export const AuthContext = React.createContext<{
     profile?: Profile,
-    login: () => void
-    logout: () => void
-    isPremiumCartographer: () => boolean
+    login: () => void,
+    logout: () => void,
+    isPremiumCartographer: () => boolean,
+    isAdmin: () => boolean,
 }>({
     profile: undefined,
     login: () => {},
     logout: () => {},
     isPremiumCartographer: () => false,
+    isAdmin: () => false,
 });
 
 const AuthProvider: React.FC = ({children}) => {
@@ -26,8 +28,10 @@ const AuthProvider: React.FC = ({children}) => {
 
     const isPremiumCartographer = () => profile?.isPremium||false;
 
+    const isAdmin = () => profile?.isAdmin||false;
+
     return (
-        <AuthContext.Provider value={{profile, login, logout, isPremiumCartographer}}>
+        <AuthContext.Provider value={{profile, login, logout, isPremiumCartographer, isAdmin}}>
             {children}
         </AuthContext.Provider>
     );
