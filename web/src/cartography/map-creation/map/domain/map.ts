@@ -261,10 +261,6 @@ export class Map {
         };
     }
 
-    public isIdentifiedBy(mapId: string): boolean {
-        return mapId === this.state.mapId;
-    }
-
     public toDataToSubmit(): {
         mapId: string,
         name: string,

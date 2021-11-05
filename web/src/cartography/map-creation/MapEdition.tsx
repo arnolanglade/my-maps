@@ -65,9 +65,7 @@ const MapEdition: React.FC = () => {
     const editSelectedMap = async (map: Map): Promise<void> => {
         if (!mapToEdit) return;
         await editMap(map);
-        if (selectedMap && mapToEdit.isIdentifiedBy(selectedMap?.mapId()||'')) {
-            setSelectedMap(map);
-        }
+        setSelectedMap(map);
         closeEditMapDialog();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
@@ -75,7 +73,7 @@ const MapEdition: React.FC = () => {
 
     const addMarkerOnSelectedMap = async (marker: Marker) => {
         try {
-            const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
+            const newMap = await addMarkerToMap(selectedMap.mapId(), marker);k
             hideSearchResultFromMap();
             setSelectedMap(newMap);
             setSelectedMarker(newMap.getLastAddedMarker());

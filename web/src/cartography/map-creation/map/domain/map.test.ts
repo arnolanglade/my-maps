@@ -256,15 +256,6 @@ describe('Map', () => {
         );
     });
 
-    test('should check if a map is identified by the given id', () => {
-        const map = aMap({
-            mapId: 'mapId',
-        });
-
-        expect(map.isIdentifiedBy('mapId')).toEqual(true);
-        expect(map.isIdentifiedBy('id')).toEqual(false);
-    });
-
     test('should refresh map viewport when the map has markers added on it', () => {
         const mapWithMarkers = aMap({
             markers: [
