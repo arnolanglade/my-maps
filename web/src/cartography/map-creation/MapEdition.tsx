@@ -72,7 +72,7 @@ const MapEdition: React.FC = () => {
 
     const addMarkerOnSelectedMap = async (marker: Marker) => {
         try {
-            const newMap = await addMarkerToMap(selectedMap.mapId(), marker);k
+            const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
             hideSearchResultFromMap();
             setSelectedMap(newMap);
             console.log(newMap)
