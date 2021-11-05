@@ -49,6 +49,10 @@ const MapEdition: React.FC = () => {
         })();
     }, [mapId]);
 
+    if (!selectedMap) {
+        return null;
+    }
+
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
         closeCreateMapDialog();
@@ -70,7 +74,6 @@ const MapEdition: React.FC = () => {
     }
 
     const addMarkerOnSelectedMap = async (marker: Marker) => {
-        if (!selectedMap) return;
         try {
             const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
             hideSearchResultFromMap();
@@ -84,7 +87,7 @@ const MapEdition: React.FC = () => {
     }
 
     const editMarkerOnSelectedMap = async (marker: Marker) => {
-        if (!selectedMap || !selectedMarker) return;
+        if (!selectedMarker) return;
         try {
             const newMap = await editMarkerOnMap(selectedMap.mapId(), marker);
             setSelectedMap(newMap);
@@ -97,7 +100,6 @@ const MapEdition: React.FC = () => {
     }
 
     const deleteMarkerFromSelectedMap = async (marker: Marker) => {
-        if (!selectedMap) return;
         try {
             const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
             closeMarkerDrawer();
@@ -152,7 +154,7 @@ const MapEdition: React.FC = () => {
     return (
         <>
             <PageLayout
-                title={selectedMap?.name()}
+                title={selectedMap.name()}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                     closeMarkerDrawer();
@@ -192,7 +194,7 @@ const MapEdition: React.FC = () => {
                     <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
                     {
                         authContext.isPremiumCartographer() &&
-                        <OpenMapGalleryAction onClick={() => history.push('/maps/'+selectedMap?.mapId()+'/gallery')} />
+                        <OpenMapGalleryAction onClick={() => history.push(`/maps/${selectedMap.mapId()}/gallery`)} />
                     }
                 </MapActionsContainer>
             </PageLayout>

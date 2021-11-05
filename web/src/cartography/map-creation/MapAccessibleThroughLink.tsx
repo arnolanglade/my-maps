@@ -35,6 +35,10 @@ const MapAccessibleThroughLink: React.FC = () => {
         })();
     }, [mapId]);
 
+    if (!selectedMap) {
+        return null;
+    }
+
     const closeMarkerDrawer = (): void => {
         setSelectedMarker(undefined);
     }
@@ -51,7 +55,7 @@ const MapAccessibleThroughLink: React.FC = () => {
                         variant="h6"
                         noWrap
                     >
-                        {selectedMap?.name()}
+                        {selectedMap.name()}
                     </Typography>
                 </Toolbar>
             </AppBar>
