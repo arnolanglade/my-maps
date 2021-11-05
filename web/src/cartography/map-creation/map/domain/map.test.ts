@@ -1,5 +1,4 @@
 import {Map} from "./map";
-import {Marker} from "./marker";
 
 const aMap = (state = {}): Map => Map.fromState({
     ...{
@@ -172,88 +171,6 @@ describe('Map', () => {
         ).toEqual(aMap({
             markers: [{markerId: 'markerId', latitude: 57.206724, longitude: -15.554783}],
         }));
-    });
-
-    test('should get a marker by its id', () => {
-        const map = aMap({
-            markers: [
-                {markerId: 'markerId'},
-                {
-                    markerId: 'otherMarkerId',
-                    mapboxId: 'id',
-                    icon: 'bar',
-                    latitude: 47.206724,
-                    longitude: -1.554783,
-                    name: 'name',
-                    address: 'address',
-                    description: 'marker description',
-                    link: 'marker link',
-                    color: '#FFF',
-                    addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
-                },
-            ],
-        });
-
-        expect(
-            map.getMarkerById('otherMarkerId')
-        ).toEqual(
-            new Marker({
-                markerId: 'otherMarkerId',
-                mapboxId: 'id',
-                icon: 'bar',
-                latitude: 47.206724,
-                longitude: -1.554783,
-                name: 'name',
-                address: 'address',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#FFF',
-                addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
-            })
-        );
-    });
-
-    test('should get the last added marker', () => {
-        const map = aMap({
-            markers: [
-                {markerId: 'markerId'},
-                {
-                    markerId: 'otherMarkerId',
-                    mapboxId: 'id',
-                    icon: 'bar',
-                    latitude: 47.206724,
-                    longitude: -1.554783,
-                    name: 'name',
-                    address: 'address',
-                    description: 'marker description',
-                    link: 'marker link',
-                    color: '#FFF',
-                    addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
-                },
-            ],
-        });
-
-        expect(
-            map.getLastAddedMarker()
-        ).toEqual(
-            new Marker({
-                markerId: 'otherMarkerId',
-                mapboxId: 'id',
-                icon: 'bar',
-                latitude: 47.206724,
-                longitude: -1.554783,
-                name: 'name',
-                address: 'address',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#FFF',
-                addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
-            })
-        );
     });
 
     test('should refresh map viewport when the map has markers added on it', () => {

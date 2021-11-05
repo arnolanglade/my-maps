@@ -202,29 +202,6 @@ export class Map {
         });
     }
 
-    public getMarkerById(markerId: string): Marker {
-        const marker = this.state.markers
-            .find((marker: Marker): boolean => marker.markerId() === markerId);
-
-        if (!marker) {
-            throw new Error(`The marker ${markerId} does not exist`);
-        }
-
-        return marker
-    }
-
-    public getLastAddedMarker(): Marker {
-        const marker = this.state.markers
-            .slice(-1)
-            .pop();
-
-        if (!marker) {
-            throw new Error('Impossible to get the last marker');
-        }
-
-        return marker;
-    }
-
     public refreshViewport(mapViewPort: MapViewport): MapViewport {
         if (!this.hasMarker()) {
             return {
