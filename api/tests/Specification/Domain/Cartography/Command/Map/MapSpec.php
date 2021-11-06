@@ -49,6 +49,7 @@ class MapSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar'),
                 HideOnMapAccessibleThroughLink::yes(),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
     }
@@ -94,7 +95,7 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
             'tag' => 'city',
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false}]',
+            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false, "addedAt": "2021-11-06 14:33:03.262470+0000"}]',
         ]);
 
         $map->hasSameState(
@@ -117,6 +118,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::no(),
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 )
             )
         )->shouldReturn(true);;
@@ -136,7 +138,8 @@ class MapSpec extends ObjectBehavior
             'marker description',
             'http://url.com',
             ['bar'],
-            false
+            false,
+            '2021-12-06 14:33:03.262470+0000',
         )->shouldReturn(null);
 
         $this->hasSameState(
@@ -159,6 +162,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
                 new Marker(
                     new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
@@ -171,6 +175,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::no(),
+                    new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
                 )
             )
         )->shouldReturn(true);
@@ -212,6 +217,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.fr'),
                     MarkerCategories::fromCodes('beer'),
                     new HideOnMapAccessibleThroughLink(false),
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
             )
         )->shouldReturn(true);
@@ -283,6 +289,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 )
             )
         )->shouldReturn(true);
@@ -339,6 +346,7 @@ class MapSpec extends ObjectBehavior
                     'categories' => "{bar}",
                     'addedBy' => "Pepito",
                     'hideOnMapAccessibleThroughLink' => true,
+                    'addedAt' => '2021-11-06 14:33:03.262470+0000',
                 ],
             ],
         ]);
@@ -366,6 +374,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
             )
         )->shouldReturn(true);
@@ -390,6 +399,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://new-url.com'),
                     MarkerCategories::fromCodes('pub'),
                     HideOnMapAccessibleThroughLink::no(),
+                    new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
                 )
             )
         )->shouldReturn(false);

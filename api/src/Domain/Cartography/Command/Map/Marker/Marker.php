@@ -19,7 +19,8 @@ final class Marker
         private MarkerDescription $description,
         private Link $link,
         private MarkerCategories $categories,
-        private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink
+        private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
+        private \DateTimeImmutable $addedAt,
     ) {
     }
 
@@ -42,6 +43,7 @@ final class Marker
                 'link',
                 'categories',
                 'hideOnMapAccessibleThroughLink',
+                'addedAt',
             ]
         ))
             ->toObject(function (array $state) {
@@ -55,7 +57,8 @@ final class Marker
                     new MarkerDescription($state['description']),
                     new Link($state['link']),
                     MarkerCategories::fromCodes(...$state['categories']),
-                    new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink'])
+                    new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink']),
+                    new \Safe\DateTimeImmutable($state['addedAt']),
                 );
             });
     }
@@ -97,6 +100,7 @@ final class Marker
             'categories' => '{'.implode(',', $this->categories->toArray()).'}',
             'addedBy' => (string) $this->addedBy,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink->toState(),
+            'addedAt' => $this->addedAt->format('Y-m-d H:i:s.uO'),
         ];
     }
 

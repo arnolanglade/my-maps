@@ -63,7 +63,6 @@ const MapEdition: React.FC = () => {
     }
 
     const editSelectedMap = async (map: Map): Promise<void> => {
-        if (!mapToEdit) return;
         await editMap(map);
         setSelectedMap(map);
         closeEditMapDialog();
@@ -76,6 +75,9 @@ const MapEdition: React.FC = () => {
             const newMap = await addMarkerToMap(selectedMap.mapId(), marker);
             hideSearchResultFromMap();
             setSelectedMap(newMap);
+            console.log(newMap)
+            console.log(newMap.getLastAddedMarker())
+            openMarkerDrawer(newMap.getLastAddedMarker());
             toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
@@ -121,7 +123,7 @@ const MapEdition: React.FC = () => {
         setMarkerEditionMode(false);
     }
 
-    const openMarkerDrawer = (marker: Marker): void => {
+    const openMarkerDrawer = (marker: Marker | undefined): void => {
         setSelectedMarker(marker);
         setMapListDrawerState(false);
         setMarkerEditionMode(false);

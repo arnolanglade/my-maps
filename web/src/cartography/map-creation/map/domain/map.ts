@@ -45,6 +45,7 @@ type MarkerState = {
     categories?: MarkerCategoryState[],
     addedToMap: boolean,
     hideOnMapAccessibleThroughLink: boolean
+    addedAt: string
 }
 
 export type MarkerCategoryState = {
@@ -200,6 +201,13 @@ export class Map {
                 })
             }
         });
+    }
+
+    public getLastAddedMarker(): Marker | undefined {
+        return this.state.markers
+            .slice()
+            .sort((a: Marker, b: Marker) => b.addedAt().valueOf() - a.addedAt().valueOf())
+            .shift();
     }
 
     public refreshViewport(mapViewPort: MapViewport): MapViewport {

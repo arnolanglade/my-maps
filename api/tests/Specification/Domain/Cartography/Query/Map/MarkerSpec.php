@@ -24,7 +24,8 @@ class MarkerSpec extends ObjectBehavior
                 ['code' => 'bar', 'icon' => 'bar'],
                 ['code' => 'restaurant', 'icon' => 'restaurant'],
             ], 
-            false
+            false,
+            '2021-11-06 10:29:02.112856+00'
         );
     }
 
@@ -56,6 +57,7 @@ class MarkerSpec extends ObjectBehavior
                 ['code' => 'restaurant', 'icon' => 'restaurant'],
             ],
             'hideOnMapAccessibleThroughLink' => false,
+            'addedAt' => '2021-11-06 10:29:02.112856+00',
         ]);
 
         $marker->hasSameState(
@@ -73,7 +75,8 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'bar', 'icon' => 'bar'],
                 ],
-                false
+                false,
+                '2021-11-06 10:29:02.112856+00'
             )
         )->shouldReturn(true);
     }
@@ -103,6 +106,7 @@ class MarkerSpec extends ObjectBehavior
             ],
             'addedToMap' => true,
             'hideOnMapAccessibleThroughLink' => false,
+            'addedAt' => '2021-11-06 10:29:02.112856+00',
             'icon' => 'bar',
             'color' => '#D4930C',
         ]);
@@ -120,7 +124,8 @@ class MarkerSpec extends ObjectBehavior
             'Super pub',
             'http://url.com',
             [],
-            false
+            false,
+            '2021-11-06 10:29:02.112856+00',
         );
 
         $this->normalize()->shouldReturn([
@@ -135,6 +140,7 @@ class MarkerSpec extends ObjectBehavior
             'categories' => [],
             'addedToMap' => true,
             'hideOnMapAccessibleThroughLink' => false,
+            'addedAt' => '2021-11-06 10:29:02.112856+00',
             'icon' => 'marker',
             'color' => '#2196f3',
         ]);
@@ -158,6 +164,7 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
                 ],
                 false,
+                '2021-11-06 10:29:02.112856+00',
             )
         )->shouldReturn(true);
 
@@ -176,7 +183,8 @@ class MarkerSpec extends ObjectBehavior
                     ['code' => 'alcohol', 'icon' => ''],
                     ['code' => 'restaurant', 'icon' => 'restaurant'],
                 ],
-                true
+                true,
+                '2021-10-06 10:29:02.112856+00',
             )
         )->shouldReturn(false);
     }

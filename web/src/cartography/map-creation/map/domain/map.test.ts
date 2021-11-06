@@ -28,7 +28,8 @@ const aMap = (state = {}): Map => Map.fromState({
                     },
                 ],
                 addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
+                hideOnMapAccessibleThroughLink: false,
+                addedAt: '2021-11-06 10:29:02.112856+00',
             },
         ]
     },
@@ -80,7 +81,8 @@ describe('Map', () => {
                         },
                     ],
                     addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
+                    hideOnMapAccessibleThroughLink: false,
+                    addedAt: '2021-11-06 10:29:02.112856+00',
                 },
             ]
         })).toEqual(aMap());
@@ -286,5 +288,32 @@ describe('Map', () => {
             accessibleThroughLink: false,
             tag: 'city'
         });
+    });
+
+    test('should get the last added marker', () => {
+        const map = aMap({
+            markers: [
+                {
+                    markerId: '1',
+                    addedAt: '2021-11-09 10:29:02.112856+00',
+                },
+                {
+                    markerId: '2',
+                    addedAt: '2021-11-03 10:29:02.112856+00',
+                },
+                {
+                    markerId: '3',
+                    addedAt: '2021-11-06 10:29:02.112856+00',
+                },
+                {
+                    markerId: '4',
+                    addedAt: '2021-11-09 10:00:02.112856+00',
+                },
+            ],
+        });
+
+        expect(
+            map.getLastAddedMarker()?.markerId()
+        ).toEqual('1');
     });
 });

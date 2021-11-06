@@ -29,7 +29,8 @@ class MarkerSpec extends ObjectBehavior
             new MarkerDescription('marker description'),
             new Link('http://url.com'),
             MarkerCategories::fromCodes('cat1', 'cat2'),
-            HideOnMapAccessibleThroughLink::yes()
+            HideOnMapAccessibleThroughLink::yes(),
+            new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
         );
     }
 
@@ -52,6 +53,7 @@ class MarkerSpec extends ObjectBehavior
             'link' => 'http://url.com',
             'categories' => ['cat1', 'cat2'],
             'hideOnMapAccessibleThroughLink' => false,
+            'addedAt' => '2021-11-06 14:33:03.262470+0000',
         ])->shouldBeLike(
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
@@ -63,7 +65,8 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
-                new HideOnMapAccessibleThroughLink(false)
+                new HideOnMapAccessibleThroughLink(false),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
     }
@@ -99,7 +102,8 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('new marker description'),
                 new Link('http://url.fr'),
                 MarkerCategories::fromCodes('beer'),
-                HideOnMapAccessibleThroughLink::no()
+                HideOnMapAccessibleThroughLink::no(),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(true);
     }
@@ -119,6 +123,7 @@ class MarkerSpec extends ObjectBehavior
             'categories' => "{cat1,cat2}",
             'addedBy' => "arn0",
             'hideOnMapAccessibleThroughLink' => true,
+            'addedAt' => '2021-11-06 14:33:03.262470+0000',
         ]);
     }
 
@@ -135,7 +140,8 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('marker description'),
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
-                HideOnMapAccessibleThroughLink::yes()
+                HideOnMapAccessibleThroughLink::yes(),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(true);
 
@@ -150,7 +156,8 @@ class MarkerSpec extends ObjectBehavior
                 new MarkerDescription('new marker description'),
                 new Link('http://new-url.com'),
                 MarkerCategories::fromCodes('bar'),
-                HideOnMapAccessibleThroughLink::no()
+                HideOnMapAccessibleThroughLink::no(),
+                new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(false);
     }
