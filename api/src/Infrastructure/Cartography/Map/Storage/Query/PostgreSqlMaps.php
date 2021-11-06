@@ -45,7 +45,8 @@ class PostgreSqlMaps implements Maps
                                 'latitude', marker."latitude",
                                 'categoryOrder', marker.categories,
                                 'categories', markerCategories.category,
-                                'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink"
+                                'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink",
+                                'addedAt', marker."addedAt"
                             )
                         ) FILTER (WHERE marker."markerId" IS NOT NULL AND (marker."hideOnMapAccessibleThroughLink" = false AND map."accessibleThroughLink" = true OR map."accessibleThroughLink" = false)), 
                         '[]'

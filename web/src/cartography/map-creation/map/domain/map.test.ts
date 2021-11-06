@@ -1,5 +1,4 @@
 import {Map} from "./map";
-import {Marker} from "./marker";
 
 const aMap = (state = {}): Map => Map.fromState({
     ...{
@@ -29,7 +28,8 @@ const aMap = (state = {}): Map => Map.fromState({
                     },
                 ],
                 addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
+                hideOnMapAccessibleThroughLink: false,
+                addedAt: '2021-11-06 10:29:02.112856+00',
             },
         ]
     },
@@ -81,7 +81,8 @@ describe('Map', () => {
                         },
                     ],
                     addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
+                    hideOnMapAccessibleThroughLink: false,
+                    addedAt: '2021-11-06 10:29:02.112856+00',
                 },
             ]
         })).toEqual(aMap());
@@ -172,97 +173,6 @@ describe('Map', () => {
         ).toEqual(aMap({
             markers: [{markerId: 'markerId', latitude: 57.206724, longitude: -15.554783}],
         }));
-    });
-
-    test('should get a marker by its id', () => {
-        const map = aMap({
-            markers: [
-                {markerId: 'markerId'},
-                {
-                    markerId: 'otherMarkerId',
-                    mapboxId: 'id',
-                    icon: 'bar',
-                    latitude: 47.206724,
-                    longitude: -1.554783,
-                    name: 'name',
-                    address: 'address',
-                    description: 'marker description',
-                    link: 'marker link',
-                    color: '#FFF',
-                    addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
-                },
-            ],
-        });
-
-        expect(
-            map.getMarkerById('otherMarkerId')
-        ).toEqual(
-            new Marker({
-                markerId: 'otherMarkerId',
-                mapboxId: 'id',
-                icon: 'bar',
-                latitude: 47.206724,
-                longitude: -1.554783,
-                name: 'name',
-                address: 'address',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#FFF',
-                addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
-            })
-        );
-    });
-
-    test('should get the last added marker', () => {
-        const map = aMap({
-            markers: [
-                {markerId: 'markerId'},
-                {
-                    markerId: 'otherMarkerId',
-                    mapboxId: 'id',
-                    icon: 'bar',
-                    latitude: 47.206724,
-                    longitude: -1.554783,
-                    name: 'name',
-                    address: 'address',
-                    description: 'marker description',
-                    link: 'marker link',
-                    color: '#FFF',
-                    addedToMap: true,
-                    hideOnMapAccessibleThroughLink: false
-                },
-            ],
-        });
-
-        expect(
-            map.getLastAddedMarker()
-        ).toEqual(
-            new Marker({
-                markerId: 'otherMarkerId',
-                mapboxId: 'id',
-                icon: 'bar',
-                latitude: 47.206724,
-                longitude: -1.554783,
-                name: 'name',
-                address: 'address',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#FFF',
-                addedToMap: true,
-                hideOnMapAccessibleThroughLink: false
-            })
-        );
-    });
-
-    test('should check if a map is identified by the given id', () => {
-        const map = aMap({
-            mapId: 'mapId',
-        });
-
-        expect(map.isIdentifiedBy('mapId')).toEqual(true);
-        expect(map.isIdentifiedBy('id')).toEqual(false);
     });
 
     test('should refresh map viewport when the map has markers added on it', () => {
@@ -378,5 +288,32 @@ describe('Map', () => {
             accessibleThroughLink: false,
             tag: 'city'
         });
+    });
+
+    test('should get the last added marker', () => {
+        const map = aMap({
+            markers: [
+                {
+                    markerId: '1',
+                    addedAt: '2021-11-09 10:29:02.112856+00',
+                },
+                {
+                    markerId: '2',
+                    addedAt: '2021-11-03 10:29:02.112856+00',
+                },
+                {
+                    markerId: '3',
+                    addedAt: '2021-11-06 10:29:02.112856+00',
+                },
+                {
+                    markerId: '4',
+                    addedAt: '2021-11-09 10:00:02.112856+00',
+                },
+            ],
+        });
+
+        expect(
+            map.getLastAddedMarker()?.markerId()
+        ).toEqual('1');
     });
 });

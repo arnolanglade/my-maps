@@ -149,6 +149,7 @@ final class Map implements \Stringable
         string $link,
         array $categories,
         bool $hideOnMapAccessibleThroughLink,
+        string $addedAt,
     ): void {
         $markerId = new MarkerId($markerId);
         $mapboxId = new MapboxId($mapboxId);
@@ -160,6 +161,7 @@ final class Map implements \Stringable
         $link = new Link($link);
         $categories = MarkerCategories::fromCodes(...$categories);
         $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
+        $addedAt = new \Safe\DateTimeImmutable($addedAt);
 
         $this->markers[] = new Marker(
             $markerId,
@@ -172,6 +174,7 @@ final class Map implements \Stringable
             $link,
             $categories,
             $hideOnMapAccessibleThroughLink,
+            $addedAt,
         );
 
         $this->recordEvent(

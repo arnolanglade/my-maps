@@ -371,6 +371,7 @@ class MapEditionContext implements Context
                      ],
                      "addedToMap":true,
                      "hideOnMapAccessibleThroughLink": true,
+                     "addedAt": "@datetime@",
                      "icon":"marker",
                      "color":"#2196f3"
                   }
@@ -739,6 +740,7 @@ class MapEditionContext implements Context
                      ],
                      "addedToMap":true,
                      "hideOnMapAccessibleThroughLink": false,
+                     "addedAt": "@datetime@",
                      "icon":"marker",
                      "color":"#2196f3"
                   }

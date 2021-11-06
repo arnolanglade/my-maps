@@ -42,7 +42,8 @@ final class AddMarkerToMapHandler
             $command->description(),
             $command->link(),
             $command->categories(),
-            $command->hideOnMapAccessibleThroughLink()
+            $command->hideOnMapAccessibleThroughLink(),
+            'now',
         );
 
         $this->maps->add($map);

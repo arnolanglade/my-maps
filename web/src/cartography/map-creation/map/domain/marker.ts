@@ -19,6 +19,7 @@ export class Marker {
         categories?: MarkerCategoryState[],
         addedToMap: boolean,
         hideOnMapAccessibleThroughLink: boolean,
+        addedAt: string,
     };
 
     constructor(
@@ -36,6 +37,7 @@ export class Marker {
             categories?: MarkerCategoryState[],
             addedToMap: boolean,
             hideOnMapAccessibleThroughLink: boolean,
+            addedAt: string,
         }
     ) {
         this.state = state;
@@ -57,7 +59,8 @@ export class Marker {
             color: '#f34b21',
             categories: searchResultProperties.extractMarkerCategory(),
             addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
+            hideOnMapAccessibleThroughLink: false,
+            addedAt: '',
         });
     }
 
@@ -75,7 +78,8 @@ export class Marker {
             color: '#f34b21',
             categories: [],
             addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
+            hideOnMapAccessibleThroughLink: false,
+            addedAt: '',
         });
     }
 
@@ -215,10 +219,14 @@ export class Marker {
     } {
         const categories = this.state.categories?.map((category: MarkerCategoryState): string => category.code) || [];
 
-        return {
+        const toDataToSubmit = {
             ...this.state,
             ...{categories: categories}
         };
+
+        delete toDataToSubmit.addedAt;
+
+        return toDataToSubmit;
     }
 
     public toLngLatBounds(): LngLatBounds {
@@ -230,5 +238,9 @@ export class Marker {
 
     public toLngLat(): LngLat {
         return new LngLat(this.state.longitude, this.state.latitude);
+    }
+
+    public addedAt(): Date {
+        return new Date(this.state.addedAt);
     }
 }

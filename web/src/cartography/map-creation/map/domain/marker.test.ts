@@ -2,8 +2,31 @@ import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Marker} from "./marker";
 import {Category} from "../../marker-category/domain";
 
+export const aMarker = (state = {}) => new Marker({
+    ...{
+        markerId: 'markerId',
+        mapboxId: 'poi.432565463563',
+        icon: 'marker',
+        latitude: 23.43212,
+        longitude: 43.45432,
+        name: 'Marker name',
+        address: 'Marker address',
+        description: 'marker description',
+        link: 'marker link',
+        color: '#FFF',
+        categories: [
+            {code: 'bar', icon: ''},
+            {code: 'museum', icon: ''}
+        ],
+        addedToMap: true,
+        hideOnMapAccessibleThroughLink: false,
+        addedAt: '',
+    },
+    ...state
+});
+
 describe('Marker model', () => {
-    test('it builds a marker from a search result', async () => {
+    test('should build a marker from a search result', async () => {
         expect(
             Marker.fromSearchResult({
                 center: [23.4321, 34.5423],
@@ -16,7 +39,7 @@ describe('Marker model', () => {
                     category: 'cat1,bar'
                 }
             })
-        ).toEqual(new Marker({
+        ).toEqual(aMarker({
             markerId: '',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -32,15 +55,16 @@ describe('Marker model', () => {
                 {code: 'cat1', icon: ''},
             ],
             addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
+            hideOnMapAccessibleThroughLink: false,
+            addedAt: '',
         }));
     });
 
-    test('it builds a marker from a location', async () => {
+    test('should build a marker from a location', async () => {
         expect(
             Marker.fromLocation(12.12354, 32.123568)
         ).toEqual(
-            new Marker({
+            aMarker({
                 markerId: '',
                 mapboxId: '',
                 icon: 'marker',
@@ -53,29 +77,18 @@ describe('Marker model', () => {
                 color: '#f34b21',
                 categories: [],
                 addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
+                hideOnMapAccessibleThroughLink: false,
+                addedAt: '',
             })
         );
     });
 
-    test('it turns marker categories into category option', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
+    test('should turn marker categories into category option', async () => {
+        const marker = aMarker({
             categories: [
                 {code: 'restaurant', icon: 'restaurant-icon'},
                 {code: 'bar', icon: 'bar-icon'},
             ],
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -92,24 +105,12 @@ describe('Marker model', () => {
         ]);
     });
 
-    test('it edits marker categories and it updates icon depending on new categories', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
+    test('should edit marker categories and it updates icon depending on new categories', async () => {
+        const marker = aMarker({
             categories: [
                 {code: 'bar', icon: 'bar-icon'},
                 {code: 'restaurant', icon: 'restaurant-icon'},
             ],
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
@@ -124,262 +125,113 @@ describe('Marker model', () => {
                 }),
             ])
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
+            aMarker({
                 icon: 'restaurant',
-                name: 'marker name',
-                address: 'place_name',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#f34b21',
                 categories: [
                     {code: 'restaurant', icon: 'restaurant-icon'},
                     {code: 'park', icon: 'park-icon'},
                 ],
-                addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edits marker name', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
+    test('should edit marker name', async () => {
+        const marker = aMarker({
             name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editName('new marker name')
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
+            aMarker({
                 name: 'new marker name',
-                address: 'place_name',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#f34b21',
-                addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edits marker description', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
+    test('should edit marker description', async () => {
+        const marker = aMarker({
             description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editDescription('new marker description')
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
-                name: 'marker name',
-                address: 'place_name',
+            aMarker({
                 description: 'new marker description',
-                link: 'marker link',
-                color: '#f34b21',
-                addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it edits marker link', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
+    test('should edit marker link', async () => {
+        const marker = aMarker({
             link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editLink('new marker link')
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
-                name: 'marker name',
-                address: 'place_name',
-                description: 'marker description',
+            aMarker({
                 link: 'new marker link',
-                color: '#f34b21',
-                addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-
-    test('it edits the property hideOnMapAccessibleThroughLink', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
+    test('should edit the property hideOnMapAccessibleThroughLink', async () => {
+        const marker = aMarker({
             hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editHideOnMapAccessibleThroughLink(true)
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
-                name: 'marker name',
-                address: 'place_name',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#f34b21',
-                addedToMap: false,
+            aMarker({
                 hideOnMapAccessibleThroughLink: true
             })
         );
     });
 
-    test('it edits marker address', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
+    test('should edit marker address', async () => {
+        const marker = aMarker({
             address: 'marker address',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(
             marker.editAddress('new marker address')
         ).toEqual(
-            new Marker({
-                markerId: 'markerId',
-                mapboxId: 'id',
-                latitude: 34.5423,
-                longitude: 23.4321,
-                icon: 'bar',
-                name: 'marker name',
+            aMarker({
                 address: 'new marker address',
-                description: 'marker description',
-                link: 'marker link',
-                color: '#f34b21',
-                addedToMap: false,
-                hideOnMapAccessibleThroughLink: false
             })
         );
     });
 
-    test('it moves a marker to a new location', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
+    test('should move a marker to a new location', async () => {
+        const marker = aMarker({
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
-        expect(marker.move(44.5423, 53.4321)).toEqual(new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 44.5423,
-            longitude: 53.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
-        }));
+        expect(
+            marker.move(44.5423, 53.4321)
+        ).toEqual(
+            aMarker({
+                latitude: 44.5423,
+                longitude: 53.4321,
+            })
+        );
     });
 
-    test('it checks if a marker is identified by the given id', async () => {
-        const marker = new Marker({
+    test('should check if a marker is identified by the given id', async () => {
+        const marker = aMarker({
             markerId: 'markerId',
-            mapboxId: 'id',
-            latitude: 34.5423,
-            longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'place_name',
-            description: 'marker description',
-            link: 'marker link',
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.isIdentifiedBy('markerId')).toEqual(true);
         expect(marker.isIdentifiedBy('id')).toEqual(false);
     });
 
-    test('it turns a marker into data to submit', async () => {
-        const marker = new Marker({
+    test('should turn a marker into data to submit', async () => {
+        const marker = aMarker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -415,8 +267,8 @@ describe('Marker model', () => {
         });
     });
 
-    test('it turns a marker into a LnglatBounds', async () => {
-        const marker = new Marker({
+    test('should turn a marker into a LnglatBounds', async () => {
+        const marker = aMarker({
             markerId: 'markerId',
             mapboxId: 'id',
             latitude: 34.5423,
@@ -443,24 +295,10 @@ describe('Marker model', () => {
         );
     });
 
-    test('it turns a marker into a LngLat', async () => {
-        const marker = new Marker({
-            markerId: 'markerId',
-            mapboxId: 'id',
+    test('should turn a marker into a LngLat', async () => {
+        const marker = aMarker({
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
-            name: 'marker name',
-            address: 'marker address',
-            description: 'marker description',
-            link: 'marker link',
-            categories: [
-                {code: 'restaurant', icon: 'restaurant-icon'},
-                {code: 'bar', icon: 'bar-icon'},
-            ],
-            color: '#f34b21',
-            addedToMap: false,
-            hideOnMapAccessibleThroughLink: false
         });
 
         expect(marker.toLngLat()).toEqual(

@@ -23,7 +23,8 @@ final class Marker implements ReadModel
         private string $description,
         private string $link,
         private array $categories,
-        private bool $hideOnMapAccessibleThroughLink
+        private bool $hideOnMapAccessibleThroughLink,
+        private string $addedAt,
     ) {
     }
 
@@ -48,6 +49,7 @@ final class Marker implements ReadModel
                 'categoryOrder',
                 'categories',
                 'hideOnMapAccessibleThroughLink',
+                'addedAt',
             ]
         ))
             ->toObject(function (array $state) {
@@ -66,7 +68,8 @@ final class Marker implements ReadModel
                     $state['description'],
                     $state['link'],
                     $state['categories'],
-                    $state['hideOnMapAccessibleThroughLink']
+                    $state['hideOnMapAccessibleThroughLink'],
+                    $state['addedAt'],
                 );
             });
     }
@@ -97,11 +100,12 @@ final class Marker implements ReadModel
             'categories' => $this->categories,
             'addedToMap' => true,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
+            'addedAt' => $this->addedAt,
         ] + $icon->toArray();
     }
 
     public function hasSameState(Marker $marker): bool
     {
-        return md5(serialize($this)) === md5(serialize($marker));
+        return $this == $marker;
     }
 }

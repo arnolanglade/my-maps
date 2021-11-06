@@ -29,8 +29,13 @@ const MapMarker: React.FC<{
     marker: Marker,
     draggable?: boolean,
     onClick?: (marker: Marker) => void,
-    onDraggedToNewLocation?: (latitude: number, longitude: number) => void
-}> = ({marker, draggable = false, onClick, onDraggedToNewLocation}) => {
+    onDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void
+}> = ({
+    marker,
+    draggable = false,
+    onClick,
+    onDraggedToNewLocation
+}) => {
     const iconSize = 16;
 
     return (
@@ -40,9 +45,7 @@ const MapMarker: React.FC<{
             latitude={marker.latitude()}
             draggable={draggable}
             onDragEnd={(event: { lngLat: [number, number]}) => {
-                if (onDraggedToNewLocation) {
-                    onDraggedToNewLocation(event.lngLat[1], event.lngLat[0])
-                }
+                onDraggedToNewLocation && onDraggedToNewLocation(marker, event.lngLat[1], event.lngLat[0])
             }}
             offsetLeft={-iconSize}
             offsetTop={-iconSize}
@@ -91,7 +94,7 @@ const InteractiveMap: React.FC<{
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear?: () => void,
     onSearchResultSelect?: (marker: Marker) => void,
-    onMarkerDraggedToNewLocation?: (latitude: number, longitude: number) => void,
+    onMarkerDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
 }> = ({
     map,

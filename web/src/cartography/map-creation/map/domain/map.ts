@@ -45,6 +45,7 @@ type MarkerState = {
     categories?: MarkerCategoryState[],
     addedToMap: boolean,
     hideOnMapAccessibleThroughLink: boolean
+    addedAt: string
 }
 
 export type MarkerCategoryState = {
@@ -202,27 +203,11 @@ export class Map {
         });
     }
 
-    public getMarkerById(markerId: string): Marker {
-        const marker = this.state.markers
-            .find((marker: Marker): boolean => marker.markerId() === markerId);
-
-        if (!marker) {
-            throw new Error(`The marker ${markerId} does not exist`);
-        }
-
-        return marker
-    }
-
-    public getLastAddedMarker(): Marker {
-        const marker = this.state.markers
-            .slice(-1)
-            .pop();
-
-        if (!marker) {
-            throw new Error('Impossible to get the last marker');
-        }
-
-        return marker;
+    public getLastAddedMarker(): Marker | undefined {
+        return this.state.markers
+            .slice()
+            .sort((a: Marker, b: Marker) => b.addedAt().valueOf() - a.addedAt().valueOf())
+            .shift();
     }
 
     public refreshViewport(mapViewPort: MapViewport): MapViewport {
@@ -259,10 +244,6 @@ export class Map {
             width: viewport.width,
             height: viewport.height,
         };
-    }
-
-    public isIdentifiedBy(mapId: string): boolean {
-        return mapId === this.state.mapId;
     }
 
     public toDataToSubmit(): {

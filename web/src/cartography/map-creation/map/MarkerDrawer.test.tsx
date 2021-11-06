@@ -1,31 +1,9 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import MarkerDrawer, {MarkerDetail} from "./MarkerDrawer";
-import {Marker} from "./domain/marker";
 import IntlProvider from "../../../application/i18n";
 import {ToastContainer} from "react-toastify";
-
-const aMarker = (state = {}) => new Marker({
-    ...{
-        markerId: 'markerId',
-        mapboxId: 'poi.432565463563',
-        icon: 'marker',
-        latitude: 23.43212,
-        longitude: 43.45432,
-        name: 'Marker name',
-        address: 'Marker address',
-        description: 'marker description',
-        link: 'marker link',
-        color: '#FFF',
-        categories: [
-            {code: 'bar', icon: ''},
-            {code: 'museum', icon: ''}
-        ],
-        addedToMap: true,
-        hideOnMapAccessibleThroughLink: false
-    },
-    ...state
-});
+import {aMarker} from "./domain/marker.test";
 
 describe('Marker drawer', () => {
     describe('Marker details', () => {
