@@ -41,6 +41,7 @@ class MapEditionContext implements Context
     private array $addedMarkerIds;
     private Response $httpResponse;
     private array $cartographersAllowedToEditMap = [];
+    private array $markerCategories = [];
 
     public function __construct(
         private CommandBus $commandBus,
@@ -196,20 +197,23 @@ class MapEditionContext implements Context
 
     /**
      * @Given :username has added a marker :markerName on :mapName
+     * @Given :username has added a marker :markerName with the category/categories :categories on :mapName
      */
-    public function pepitoHasAddedAMarker($username, $markerName, $mapName)
+    public function pepitoHasAddedAMarker($username, $markerName, $mapName, $categories = ['bar'])
     {
+        $this->markerCategories[$markerName] = $categories;
+
         $this->commandBus->handle(
             new AddMarkerToMap(
                 $this->createdMapIds[$mapName],
-                'e25d1d24-9d13-4bf3-94ef-46eff1cee738',
+                Uuid::uuid4()->toString(),
                 34.42523532,
                 54.45234523,
                 $markerName,
                 'address',
                 'description',
                 'http://url.com',
-                ['bar'],
+                $categories,
                 'poi.123456876',
                 $username,
                 false
@@ -237,7 +241,8 @@ class MapEditionContext implements Context
                 $username,
                 true
             )
-        );      }
+        );
+    }
 
     /**
      * @Then Pepito gets the map :mapName without :markerName
@@ -295,6 +300,7 @@ class MapEditionContext implements Context
      */
     public function pepitoAddsAMarkerOnTheMap($username, $markerName, $mapName, $categories = ['bar'])
     {
+        $this->markerCategories[$markerName] = $categories;
         $this->httpResponse = $this->httpClient->login($username)->post(
             route: 'add_marker_to_map',
             body: [
@@ -302,12 +308,12 @@ class MapEditionContext implements Context
                 'latitude' => 34.42523532,
                 'longitude' => 54.45234523,
                 'name' => $markerName,
-                'address' => '5 Rue Louis Blanc, 44200 Nantes',
+                'address' => 'address',
                 'description' => 'description',
                 'link' => 'http://url.com',
                 'categories' => $categories,
-                'hideOnMapAccessibleThroughLink' => true,
-                'mapboxId' => 'poi.543252345',
+                'hideOnMapAccessibleThroughLink' => false,
+                'mapboxId' => 'poi.123456876',
                 'markerId' => '',
             ]
         );
@@ -333,51 +339,6 @@ class MapEditionContext implements Context
                 'mapboxId' => 'poi.543252345',
                 'markerId' => '',
             ]
-        );
-    }
-
-    /**
-     * @Then the marker :markerName has been added to :mapName
-     */
-    public function theMarkerHasBeenAddedTo($markerName, $mapName)
-    {
-        $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
-        $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
-            <<<JSON
-            {
-               "mapId":"{$this->createdMapIds[$mapName]}",
-               "name":"$mapName",
-               "description":"Map description",
-               "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
-               "accessibleThroughLink":false,
-               "owner":"Pepito",
-               "tag":"city",
-               "markers":[
-                  {
-                     "markerId":"@uuid@",
-                     "mapboxId":"poi.543252345",
-                     "latitude":34.42523532,
-                     "longitude":54.45234523,
-                     "name":"$markerName",
-                     "address":"5 Rue Louis Blanc, 44200 Nantes",
-                     "description":"description",
-                     "link":"http:\/\/url.com",
-                     "categories":[
-                        {
-                           "code":"bar",
-                           "icon":""
-                        }
-                     ],
-                     "addedToMap":true,
-                     "hideOnMapAccessibleThroughLink": true,
-                     "addedAt": "@datetime@",
-                     "icon":"marker",
-                     "color":"#2196f3"
-                  }
-               ]
-            }
-            JSON
         );
     }
 
@@ -545,6 +506,72 @@ class MapEditionContext implements Context
         if ($map['name'] !== $mapName) {
             throw new \Exception("The map $mapName must not belong to result");
         }
+    }
+
+    /**
+     * @Then the marker :markerNames has been added to :mapName
+     * @Then Pepito gets the map :mapName with markers :markerNames and the categories :markerCategoriesCodes
+     */
+    public function pepitoGetsTheMapWithMarkers($mapName, $markerNames, $markerCategoriesCodes = [])
+    {
+        $markers = \implode(
+            ',',
+            \array_map(
+                function (string $markerName) {
+                    $categoryMarkers = \implode(
+                        ',',
+                            array_map(
+                            function (string $markerCategory) {
+                                return <<<JSON
+                                {
+                                   "code":"$markerCategory",
+                                   "icon":""
+                                }
+                                JSON;
+                            },
+                            $this->markerCategories[$markerName]
+                        )
+                    );
+
+                    return <<<JSON
+                    {
+                         "markerId":"@uuid@",
+                         "mapboxId":"poi.123456876",
+                         "latitude":34.42523532,
+                         "longitude":54.45234523,
+                         "name":"$markerName",
+                         "address":"address",
+                         "description":"description",
+                         "link":"http:\/\/url.com",
+                         "categories":[$categoryMarkers],
+                         "addedToMap":true,
+                         "hideOnMapAccessibleThroughLink": false,
+                         "addedAt": @datetime@,
+                         "icon":"marker",
+                         "color":"#2196f3"
+                    }
+                    JSON;
+                },
+                $markerNames
+            )
+        );
+        $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
+
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+               "mapId":"{$this->createdMapIds[$mapName]}",
+               "name":"$mapName",
+               "description":"Map description",
+               "cartographersAllowedToEditMap": $cartographersAllowedToEditMap,
+               "accessibleThroughLink":false,
+               "owner":"Pepito",
+               "tag":"city",
+               "markers":[$markers]
+            }
+            JSON
+        );
     }
 
     /**
@@ -861,18 +888,6 @@ class MapEditionContext implements Context
     }
 
     /**
-     * @Transform :mapNames
-     */
-    public function castMapListToArray(string $mapNames)
-    {
-        if ('' === $mapNames) {
-            return [];
-        }
-
-        return \array_map('trim', \explode(',', $mapNames));
-    }
-
-    /**
      * @When :username tries to create a map with an invalid tag
      */
     public function pepitoTriesToCreateAMapWithAnInvalidTag($username)
@@ -906,5 +921,39 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @Transform :mapNames
+     */
+    public function castMapListToArray(string $mapNames)
+    {
+        return $this->castListToArray($mapNames);
+
+    }
+
+    /**
+     * @Transform :markerNames
+     */
+    public function castMarkerToArray(string $markerNames)
+    {
+        return $this->castListToArray($markerNames);
+    }
+    /**
+     *
+     * @Transform :markerCategoriesCodes
+     */
+    public function castMarkerCategoriesToArray(string $markerCategoriesCodes)
+    {
+        return $this->castListToArray($markerCategoriesCodes);
+    }
+
+    private function castListToArray(string $list): array
+    {
+        if ('' === $list) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $list));
     }
 }
