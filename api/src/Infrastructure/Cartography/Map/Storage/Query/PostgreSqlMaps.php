@@ -47,10 +47,19 @@ class PostgreSqlMaps implements Maps
                                 'categories', markerCategories.category,
                                 'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink",
                                 'addedAt', marker."addedAt"
-                            )
+                            ) ORDER BY marker."name"
                         ) FILTER (WHERE marker."markerId" IS NOT NULL AND (marker."hideOnMapAccessibleThroughLink" = false AND map."accessibleThroughLink" = true OR map."accessibleThroughLink" = false)), 
                         '[]'
-                    ) AS markers
+                    ) AS markers,
+                    (
+                        SELECT json_agg(categories.code)
+                        FROM (
+                            SELECT distinct unnest(marker.categories) as code
+                            FROM map
+                            LEFT JOIN marker ON map."mapId" = marker."mapId"
+                            WHERE map."mapId" = :mapId
+                        ) as categories
+                   ) as "markerCategories"
                 FROM map
                 LEFT JOIN marker ON map."mapId" = marker."mapId"
                 LEFT JOIN (
@@ -94,7 +103,8 @@ class PostgreSqlMaps implements Maps
                            null as markers,
                            owner,
                            tag,
-                           "accessibleThroughLink"
+                           "accessibleThroughLink",
+                            null as "markerCategories"
                     FROM map 
                     WHERE owner = :cartographer OR :cartographer = ANY("cartographersAllowedToEditMap")
                     ORDER BY name ASC 

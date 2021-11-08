@@ -38,10 +38,10 @@ Feature: Map edition
   Scenario: A cartographer can opens his maps
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes"
-    And Pepito has added a marker "Chez ta mère" with the categories "bar, restaurant" on "Bons plans Nantes"
-    And Pepito has added a marker "Bubar" with the category "pub" on "Bons plans Nantes"
+    And Pepito has added a marker "Chez ta mère" with the categories "bar, restaurant, favorite" on "Bons plans Nantes"
+    And Pepito has added a marker "Bubar" with the category "pub, bar" on "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"
-    Then Pepito gets the map "Bons plans Nantes" with markers "Chez ta mère, Bubar" and the categories "bar, restaurant, pub"
+    Then Pepito gets the map "Bons plans Nantes" with markers "Bubar,Chez ta mère" and the categories "restaurant, bar, pub"
   
   Scenario: Hidden markers are not displayed on map accessible through a link
     Given the following cartographers "Pepito"

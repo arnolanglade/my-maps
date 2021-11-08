@@ -36,7 +36,8 @@ class MapSpec extends ObjectBehavior
                     false,
                     '2021-11-06 10:29:02.112856+00',
                 )
-            ]
+            ],
+            ['pub', 'bar']
         );
     }
 
@@ -61,6 +62,7 @@ class MapSpec extends ObjectBehavior
             'owner' => 'arn0',
             'tag' => 'city',
             'markers' => '[{"markerId":"2e22839b-1917-4609-8a33-9edf7c70ed6e","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "categoryOrder": ["bar"], "description": "Super pub", "link": "http://url.com", "categories": [{"code":"bar", "icon":"bar"}], "hideOnMapAccessibleThroughLink": false, "addedAt": "2021-11-06 10:29:02.112856+00"}]',
+            'markerCategories' => '["bar", "restaurant"]'
         ]);
 
         $map->hasSameState(
@@ -88,7 +90,8 @@ class MapSpec extends ObjectBehavior
                         false,
                         '2021-11-06 10:29:02.112856+00',
                     ),
-                ]
+                ],
+                ['bar', 'restaurant'],
             )
         )->shouldReturn(true);
     }
@@ -128,7 +131,8 @@ class MapSpec extends ObjectBehavior
                         false,
                         '2021-11-06 10:29:02.112856+00',
                     )
-                ]
+                ],
+                ['pub', 'bar']
             )
         )->shouldReturn(true);
 
@@ -141,7 +145,8 @@ class MapSpec extends ObjectBehavior
                 false,
                 'arn0',
                 'travel',
-                []
+                [],
+                [],
             )
         )->shouldReturn(false);
     }
@@ -177,6 +182,7 @@ class MapSpec extends ObjectBehavior
                     'color' => '#D4930C',
                 ],
             ],
+            'markerCategories' => ['pub', 'bar']
         ]);
     }
 }

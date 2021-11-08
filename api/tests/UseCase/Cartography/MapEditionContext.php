@@ -556,6 +556,7 @@ class MapEditionContext implements Context
             )
         );
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
+        $markerCategoriesCodes = \json_encode($markerCategoriesCodes);
 
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
@@ -568,7 +569,8 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"Pepito",
                "tag":"city",
-               "markers":[$markers]
+               "markers":[$markers],
+               "markerCategories": $markerCategoriesCodes
             }
             JSON
         );

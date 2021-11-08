@@ -1,6 +1,6 @@
 import React from "react";
 import {Box, styled} from "@material-ui/core";
-import {Add, Edit, Photo} from "@material-ui/icons";
+import {Add, Edit, FilterList, Photo} from "@material-ui/icons";
 import {IconButton} from "../../common";
 
 export const MapActionsContainer = styled(Box)(({ theme }) => ({
@@ -50,3 +50,13 @@ export const OpenMapGalleryAction: React.FC<{onClick: () => void}> = ({onClick})
     </IconButton>
 );
 
+export const FilterMarkerAction: React.FC<{onClick: () => void}> = ({onClick}) => (
+    <IconButton
+        title="cartography.filterMarker"
+        placement="right"
+        id="filter-marker   "
+        onClick={onClick}
+    >
+        <FilterList/>
+    </IconButton>
+);

@@ -12,6 +12,7 @@ final class Map implements ReadModel
     /**
      * @param Marker[] $markers
      * @param string[] $cartographersAllowedToEditMap
+     * @param string[] $markerCategories
      */
     public function __construct(
         private string $mapId,
@@ -21,12 +22,13 @@ final class Map implements ReadModel
         private bool $accessibleThroughLink,
         private string $owner,
         private string $tag,
-        private array $markers
+        private array $markers,
+        private array $markerCategories,
     ) {
     }
 
     /**
-     * @param array{mapId: string, name: string, description: string, cartographersAllowedToEditMap: string, markers: string, tag: string} $state
+     * @param array{mapId: string, name: string, description: string, cartographersAllowedToEditMap: string, markers: string, tag: string, markerCategories: string} $state
      */
     public static function fromState($state): self
     {
@@ -41,6 +43,7 @@ final class Map implements ReadModel
                 'owner',
                 'accessibleThroughLink',
                 'tag',
+                'markerCategories',
             ]
         ))
             ->toObject(function (array $state) {
@@ -56,6 +59,12 @@ final class Map implements ReadModel
                     $cartographersAllowedToEditMap = [];
                 }
 
+                try {
+                    $mapMarkerCategories = \Safe\json_decode($state['markerCategories'], true);
+                } catch (\Throwable) {
+                    $mapMarkerCategories = [];
+                }
+
                 return new self(
                     $state['mapId'],
                     $state['name'],
@@ -69,6 +78,7 @@ final class Map implements ReadModel
                         fn (array $marker): Marker => Marker::fromState($marker),
                         $markers
                     ),
+                    $mapMarkerCategories
                 );
             });
     }
@@ -90,6 +100,7 @@ final class Map implements ReadModel
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers
             ),
+            'markerCategories' => $this->markerCategories
         ];
     }
 
