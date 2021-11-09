@@ -41,7 +41,7 @@ Feature: Map edition
     And Pepito has added a marker "Chez ta mère" with the categories "bar, restaurant, favorite" on "Bons plans Nantes"
     And Pepito has added a marker "Bubar" with the category "pub, bar" on "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"
-    Then Pepito gets the map "Bons plans Nantes" with markers "Bubar,Chez ta mère" and the categories "restaurant, bar, pub"
+    Then Pepito gets the map "Bons plans Nantes" with markers "Bubar,Chez ta mère" and the categories "bar, restaurant, favorite, pub"
   
   Scenario: Hidden markers are not displayed on map accessible through a link
     Given the following cartographers "Pepito"

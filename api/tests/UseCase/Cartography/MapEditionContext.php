@@ -514,25 +514,23 @@ class MapEditionContext implements Context
      */
     public function pepitoGetsTheMapWithMarkers($mapName, $markerNames, $markerCategoriesCodes = [])
     {
-        $markers = \implode(
-            ',',
-            \array_map(
-                function (string $markerName) {
-                    $categoryMarkers = \implode(
-                        ',',
-                            array_map(
-                            function (string $markerCategory) {
-                                return <<<JSON
-                                {
-                                   "code":"$markerCategory",
-                                   "icon":""
-                                }
-                                JSON;
-                            },
-                            $this->markerCategories[$markerName]
-                        )
-                    );
+        $generateMarkerCategoriesJson = function (array $markerCategories): string {
+            return \implode(',', \array_map(
+                function (string $markerCategory): string {
+                    return <<<JSON
+                    {
+                       "code":"$markerCategory",
+                       "icon":""
+                    }
+                    JSON;
+                },
+                $markerCategories
+            ));
+        };
 
+        $generateMarkersJson = function (array $markers) use ($generateMarkerCategoriesJson): string {
+            return \implode(',', \array_map(
+                function (string $markerName) use ($generateMarkerCategoriesJson): string {
                     return <<<JSON
                     {
                          "markerId":"@uuid@",
@@ -543,7 +541,7 @@ class MapEditionContext implements Context
                          "address":"address",
                          "description":"description",
                          "link":"http:\/\/url.com",
-                         "categories":[$categoryMarkers],
+                         "categories":[{$generateMarkerCategoriesJson($this->markerCategories[$markerName])}],
                          "addedToMap":true,
                          "hideOnMapAccessibleThroughLink": false,
                          "addedAt": @datetime@,
@@ -552,11 +550,10 @@ class MapEditionContext implements Context
                     }
                     JSON;
                 },
-                $markerNames
-            )
-        );
+                $markers
+            ));
+        };
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
-        $markerCategoriesCodes = \json_encode($markerCategoriesCodes);
 
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
@@ -569,8 +566,8 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"Pepito",
                "tag":"city",
-               "markers":[$markers],
-               "markerCategories": $markerCategoriesCodes
+               "markers":[{$generateMarkersJson($markerNames)}],
+               "markerCategories": [{$generateMarkerCategoriesJson($markerCategoriesCodes)}]
             }
             JSON
         );

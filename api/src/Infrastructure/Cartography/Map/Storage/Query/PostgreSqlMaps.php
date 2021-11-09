@@ -52,13 +52,19 @@ class PostgreSqlMaps implements Maps
                         '[]'
                     ) AS markers,
                     (
-                        SELECT json_agg(categories.code)
+                        SELECT json_agg( 
+                            json_build_object(
+                                'code', category.code, 
+                                'icon', category.icon
+                            )
+                        )
                         FROM (
                             SELECT distinct unnest(marker.categories) as code
                             FROM map
                             LEFT JOIN marker ON map."mapId" = marker."mapId"
                             WHERE map."mapId" = :mapId
-                        ) as categories
+                        ) as "mapMarkerCategories"
+                        INNER JOIN category ON "mapMarkerCategories".code = category.code
                    ) as "markerCategories"
                 FROM map
                 LEFT JOIN marker ON map."mapId" = marker."mapId"
