@@ -13,7 +13,7 @@ describe('Marker Icon commponent', () => {
             />
         );
 
-        expect(screen.getByTestId('icon')).toBeTruthy()
+        expect(screen.getByTestId('icon-bar')).toBeTruthy()
     });
 
     test('it displays nothing if the icon does not belong to the icon set', async () => {

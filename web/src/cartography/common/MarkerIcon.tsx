@@ -217,7 +217,7 @@ const MarkerIcon: React.FC<{
 
     return (
         <svg
-            data-testid="icon"
+            data-testid={`icon-${icon}`}
             className={className}
             style={{
                 fill: color,
