@@ -31,7 +31,13 @@ export const aMap = (state = {}): Map => Map.fromState({
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
-        ]
+        ],
+        markerCategories: [
+            {
+                code: 'restaurant',
+                icon: 'restaurant',
+            },
+        ],
     },
     ...state
 });
@@ -47,7 +53,8 @@ describe('Map', () => {
                 cartographersAllowedToEditMap: [],
                 accessibleThroughLink: false,
                 tag: 'none',
-                markers: []
+                markers: [],
+                markerCategories: [],
             })
         );
     });
@@ -83,7 +90,13 @@ describe('Map', () => {
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
                 },
-            ]
+            ],
+            markerCategories: [
+                {
+                    code: 'restaurant',
+                    icon: 'restaurant',
+                },
+            ],
         })).toEqual(aMap());
     });
 
