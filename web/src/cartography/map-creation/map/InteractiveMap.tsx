@@ -181,7 +181,7 @@ const InteractiveMap: React.FC<{
                 {...mapViewport}
                 width="100%"
                 height="100%"
-                mapStyle="mapbox://styles/mapbox/streets-v9"
+                mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
