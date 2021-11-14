@@ -18,7 +18,7 @@ import PageLayout from "../common/PageLayout";
 import {Marker} from "./map/domain/marker";
 import {
     CreateMapAction,
-    EditMapAction,
+    EditMapAction, FilterMarkerAction,
     MapActionsContainer,
     OpenMapGalleryAction
 } from "./map/MapActions";
@@ -27,12 +27,14 @@ import MapListDrawer from "./map/MapListDrawer";
 import MarkerDrawer from "./map/MarkerDrawer";
 import InteractiveMap from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
+import MarkerCategoryFilterDrawer from "./marker-category/MarkerCategoryFilterDrawer";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
+    const [isFilterMarkerDrawerOpen, setFilterMarkerDrawerState] = useState<boolean>(false);
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
@@ -154,6 +156,7 @@ const MapEdition: React.FC = () => {
                     closeMarkerDrawer();
                 }}
             >
+
                 <MapListDrawer
                     isDrawerOpened={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
@@ -186,6 +189,7 @@ const MapEdition: React.FC = () => {
                 <MapActionsContainer>
                     <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
                     <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
+                    <FilterMarkerAction onClick={() => setFilterMarkerDrawerState(!isFilterMarkerDrawerOpen)}  />
                     {
                         authContext.isPremiumCartographer() &&
                         <OpenMapGalleryAction onClick={() => history.push(`/maps/${selectedMap.mapId()}/gallery`)} />

@@ -19,6 +19,7 @@ import {MarkerIcon} from "../../common";
 import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
+import MarkerCategoryFilterDrawer from "../marker-category/MarkerCategoryFilterDrawer";
 
 const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     cursor: 'pointer',
@@ -114,6 +115,7 @@ const InteractiveMap: React.FC<{
     const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
+    const [filterByMarkerCategories, setFilterByMarkerCategories] = useState<string[]>([]);
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -163,7 +165,7 @@ const InteractiveMap: React.FC<{
     };
 
     const markersOnTheMap = map?.markers() || []
-    const markers = useMemo(() => markersOnTheMap.map(
+    const markers = useMemo(() => markersOnTheMap.filter((marker: Marker) => marker.categories().some(cat => filterByMarkerCategories.includes(cat.code))).map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}
@@ -177,6 +179,14 @@ const InteractiveMap: React.FC<{
 
     return (
         <span onContextMenu={openMapMenu}>
+            <MarkerCategoryFilterDrawer
+                isDrawerOpened={true}
+                markerCategories={map?.markerCategories()||[]}
+                onDrawerClose={() => {
+                }}
+                onChange={(markercategories) => {setFilterByMarkerCategories(markercategories)}}
+            />
+
             <Menu
                 keepMounted
                 open={Boolean(mapMenuPosition)}
