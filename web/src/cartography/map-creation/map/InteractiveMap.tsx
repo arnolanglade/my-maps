@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState, MouseEvent, useEffect} from "react";
+import React, {useCallback, useRef, useState, MouseEvent, useEffect, useMemo} from "react";
 import {useIntl} from "react-intl";
 import ReactMapGL, {
     MapRef,
@@ -162,6 +162,19 @@ const InteractiveMap: React.FC<{
         setMarkerPosition(undefined);
     };
 
+    const markersOnTheMap = map?.markers() || []
+    const markers = useMemo(() => markersOnTheMap.map(
+        (marker: Marker) => (
+            <MapMarker
+                key={marker.markerId()}
+                marker={marker}
+                onClick={onMarkerClick}
+                draggable={isDraggableMarker && isDraggableMarker(marker)}
+                onDraggedToNewLocation={onMarkerDraggedToNewLocation}
+            />
+        )
+    ), [markersOnTheMap]);
+
     return (
         <span onContextMenu={openMapMenu}>
             <Menu
@@ -181,7 +194,7 @@ const InteractiveMap: React.FC<{
                 {...mapViewport}
                 width="100%"
                 height="100%"
-                mapStyle="mapbox://styles/mapbox/streets-v9"
+                mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
@@ -239,19 +252,7 @@ const InteractiveMap: React.FC<{
                     />
                 }
 
-                {
-                    map?.markers().map((marker: Marker) => {
-                        return (
-                            <MapMarker
-                                key={marker.markerId()}
-                                marker={marker}
-                                onClick={onMarkerClick}
-                                draggable={isDraggableMarker && isDraggableMarker(marker)}
-                                onDraggedToNewLocation={onMarkerDraggedToNewLocation}
-                            />
-                        );
-                    })
-                }
+                {markers}
 
                 <GeolocateControl
                     positionOptions={{enableHighAccuracy: true}}
