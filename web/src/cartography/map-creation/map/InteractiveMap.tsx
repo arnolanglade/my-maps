@@ -173,9 +173,8 @@ const GeocoderContainer = styled("div")(({ theme }) => ({
 }));
 
 const InteractiveMap: React.FC<{
-    map?: Map,
+    map: Map,
     searchResult?: Marker,
-    isReadOnlyMap: boolean,
     onMarkerClick?: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear?: () => void,
@@ -186,7 +185,6 @@ const InteractiveMap: React.FC<{
     map,
     searchResult,
     isDraggableMarker,
-    isReadOnlyMap,
     onSearchResultClear,
     onSearchResultSelect,
     onMarkerClick,
@@ -231,13 +229,11 @@ const InteractiveMap: React.FC<{
     );
 
     const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
-        if (!isReadOnlyMap) {
-            event.preventDefault();
-            setMapMenuPosition({
-                top: event.clientY - 4,
-                left: event.clientX - 2,
-            });
-        }
+        event.preventDefault();
+        setMapMenuPosition({
+            top: event.clientY - 4,
+            left: event.clientX - 2,
+        });
     };
 
     const addMarkerManually = () => {
@@ -248,8 +244,7 @@ const InteractiveMap: React.FC<{
         setMarkerPosition(undefined);
     };
 
-    const markersOnTheMap = map?.markers() || []
-    const markers = useMemo(() => markersOnTheMap.map(
+    const markers = useMemo(() => map.markers().map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}
@@ -259,7 +254,7 @@ const InteractiveMap: React.FC<{
                 onDraggedToNewLocation={onMarkerDraggedToNewLocation}
             />
         )
-    ), [markersOnTheMap]);
+    ), [map.markers()]);
 
     return (
         <span onContextMenu={openMapMenu}>
@@ -284,13 +279,12 @@ const InteractiveMap: React.FC<{
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
-                    if (event.rightButton && !isReadOnlyMap) {
+                    if (event.rightButton) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
             >
                 {
-                    !isReadOnlyMap &&
                     <Geocoder
                         trackProximity={true}
                         language={locale}

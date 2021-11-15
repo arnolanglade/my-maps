@@ -176,7 +176,6 @@ const MapEdition: React.FC = () => {
                 <InteractiveMap
                     map={selectedMap}
                     searchResult={searchResult}
-                    isReadOnlyMap={false}
                     isDraggableMarker={isDraggableMarker}
                     onSearchResultClear={hideSearchResultFromMap}
                     onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
