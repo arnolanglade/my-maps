@@ -19,6 +19,7 @@ import {MarkerIcon} from "../../common";
 import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
+import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
 
 const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     cursor: 'pointer',
@@ -72,6 +73,74 @@ const MapMarker: React.FC<{
         </MapboxMarker>
     );
 };
+
+export const MapGL: React.FC<InteractiveMapProps> = (props) => {
+    return (
+        <ReactMapGL
+            {...props}
+            width="100%"
+            height="100%"
+            mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
+            mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+        >
+            {props.children}
+
+            <GeolocateControl
+                positionOptions={{enableHighAccuracy: true}}
+                style={{right: 10, bottom: 30}}
+                trackUserLocation={true}
+            />
+
+            <NavigationControl style={{right: 10, bottom: 64}}/>
+
+            <ScaleControl
+                maxWidth={100}
+                style={{left: 100, bottom: 10}}
+                unit="metric"
+            />
+        </ReactMapGL>
+    )
+}
+
+export const SimpleMap: React.FC = () => {
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
+        width: 500,
+        height: 500,
+        latitude: 46.2276,
+        longitude: 2.2137,
+        zoom: 5,
+    });
+
+    const handleViewportChange = useCallback(
+        (newMapViewport) => setMapViewport(newMapViewport),
+        [setMapViewport]
+    );
+
+    return (
+        <MapGL
+            {...mapViewport}
+            onViewportChange={handleViewportChange}
+            width="100%"
+            height="100%"
+            mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
+            mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+        >
+            <GeolocateControl
+                positionOptions={{enableHighAccuracy: true}}
+                style={{right: 10, bottom: 30}}
+                trackUserLocation={true}
+            />
+
+            <NavigationControl style={{right: 10, bottom: 64}}/>
+
+            <ScaleControl
+                maxWidth={100}
+                style={{left: 100, bottom: 10}}
+                unit="metric"
+            />
+        </MapGL>
+    )
+}
 
 const GeocoderContainer = styled("div")(({ theme }) => ({
     position: 'absolute',

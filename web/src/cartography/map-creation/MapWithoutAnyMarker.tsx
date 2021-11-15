@@ -7,7 +7,7 @@ import {toast} from "react-toastify";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
 import MapListDrawer from "./map/MapListDrawer";
-import InteractiveMap from "./map/InteractiveMap";
+import {SimpleMap} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
 const MapWithoutAnyMarker: React.FC = () => {
@@ -34,7 +34,7 @@ const MapWithoutAnyMarker: React.FC = () => {
                 onDrawerClose={() => setMapListDrawerState(false)}
             />
 
-            <InteractiveMap isReadOnlyMap={true} />
+            <SimpleMap />
 
             <MapActionsContainer>
                 <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
