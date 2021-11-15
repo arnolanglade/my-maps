@@ -6,7 +6,7 @@ import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography}
 import {MarkerDetail} from "./map/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "./map/domain/marker";
-import InteractiveMap from "./map/InteractiveMap";
+import InteractiveMap, {MapWithMarker} from "./map/InteractiveMap";
 import {AppContent, MenuDrawer, DrawerHeaderWithTitle} from "../common";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
@@ -78,9 +78,8 @@ const MapAccessibleThroughLink: React.FC = () => {
                         />
                     }
                 </MenuDrawer>
-                <InteractiveMap
+                <MapWithMarker
                     map={selectedMap}
-                    isReadOnlyMap={true}
                     onMarkerClick={openMarkerDrawer}
                 />
             </AppContent>

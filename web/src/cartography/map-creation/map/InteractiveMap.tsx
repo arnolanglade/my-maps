@@ -74,7 +74,7 @@ const MapMarker: React.FC<{
     );
 };
 
-export const MapGL: React.FC<InteractiveMapProps> = (props) => {
+const MapGL: React.FC<InteractiveMapProps> = (props) => {
     return (
         <ReactMapGL
             {...props}
@@ -120,24 +120,41 @@ export const SimpleMap: React.FC = () => {
         <MapGL
             {...mapViewport}
             onViewportChange={handleViewportChange}
-            width="100%"
-            height="100%"
-            mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
-            mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+        />
+    )
+}
+
+export const MapWithMarker: React.FC<{map: Map, onMarkerClick: (marker: Marker) => void}> = ({map, onMarkerClick}) => {
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
+        width: 500,
+        height: 500,
+    });
+
+    const handleViewportChange = useCallback(
+        (newMapViewport) => setMapViewport(newMapViewport),
+        [setMapViewport]
+    );
+
+    useEffect(() => {
+        handleViewportChange(map.refreshViewport(mapViewport))
+    }, [map, mapViewport, handleViewportChange]);
+
+    const markers = useMemo(() => map.markers().map(
+        (marker: Marker) => (
+            <MapMarker
+                key={marker.markerId()}
+                marker={marker}
+                onClick={onMarkerClick}
+            />
+        )
+    ), [map.markers()]);
+
+    return (
+        <MapGL
+            {...mapViewport}
+            onViewportChange={handleViewportChange}
         >
-            <GeolocateControl
-                positionOptions={{enableHighAccuracy: true}}
-                style={{right: 10, bottom: 30}}
-                trackUserLocation={true}
-            />
-
-            <NavigationControl style={{right: 10, bottom: 64}}/>
-
-            <ScaleControl
-                maxWidth={100}
-                style={{left: 100, bottom: 10}}
-                unit="metric"
-            />
+            {markers}
         </MapGL>
     )
 }
