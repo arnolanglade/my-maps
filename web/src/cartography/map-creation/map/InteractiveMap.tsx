@@ -233,13 +233,18 @@ export const MapWithMarker: React.FC<{
         [setMapViewport]
     );
 
+    const refreshViewport = useCallback(
+        () => handleViewportChange(map.refreshViewport(mapViewport)),
+        [map, mapViewport, handleViewportChange]
+    );
+
     useEffect(() => {
-        handleViewportChange(map.refreshViewport(mapViewport))
-    }, [map, mapViewport, handleViewportChange]);
+        refreshViewport();
+    }, []);
 
     const markers = useMemo(() => map.markers().map(
         (marker: Marker) => renderMarker(marker)
-    ), [map]);
+    ), [map, renderMarker]);
 
     return (
         <MapGL
