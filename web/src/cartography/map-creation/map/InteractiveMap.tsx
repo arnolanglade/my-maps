@@ -242,7 +242,7 @@ export const MapWithMarker: React.FC<{map: Map, onMarkerClick: (marker: Marker) 
                 onClick={onMarkerClick}
             />
         )
-    ), [map.markers()]);
+    ), [map]);
 
     return (
         <MapGL
