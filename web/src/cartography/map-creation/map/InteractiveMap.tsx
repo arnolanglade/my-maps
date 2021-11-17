@@ -1,4 +1,13 @@
-import React, {useCallback, useRef, useState, MouseEvent, useEffect, useMemo} from "react";
+import React, {
+    useCallback,
+    useRef,
+    useState,
+    MouseEvent,
+    useEffect,
+    useMemo,
+    useContext,
+    Ref,
+} from "react";
 import {useIntl} from "react-intl";
 import ReactMapGL, {
     MapRef,
@@ -6,7 +15,8 @@ import ReactMapGL, {
     GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
-    ScaleControl
+    ScaleControl,
+    MapContext
 } from "react-map-gl";
 import {
     Menu,
@@ -102,6 +112,63 @@ const MapGL: React.FC<InteractiveMapProps> = (props) => {
     )
 }
 
+const MapGeocoder: React.FC<{
+    geocoderContainerReference: Ref<HTMLDivElement>,
+    mapReference: Ref<MapRef | null>,
+    onSearchResultSelect: (marker: Marker) => void,
+    onSearchResultClear: () => void,
+    onViewportChange: (mapViewport: MapViewport) => void,
+}> = ({
+    geocoderContainerReference,
+    mapReference,
+    onSearchResultSelect,
+    onSearchResultClear,
+    onViewportChange,
+}) => {
+    const {formatMessage, locale} = useIntl();
+    const [searchQuery, setSearchQuery] = useState<string>('');
+    const {viewport} = useContext(MapContext);
+
+    return (
+        <Geocoder
+            trackProximity={true}
+            language={locale}
+            inputValue={searchQuery}
+            placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
+            marker={false}
+            zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
+            onResult={(event: { result: SearchResult }) => {
+                setSearchQuery('');
+                onSearchResultSelect(
+                    Marker.fromSearchResult(event.result)
+                );
+            }}
+            onClear={onSearchResultClear}
+            render={(searchResult: SearchResult) => {
+                const icon = new SearchResultProperties(searchResult.properties).extractIcon();
+
+                return (
+                    `<div class='geocoder-dropdown-item'>
+                        <img class='geocoder-dropdown-icon'
+                             alt="${icon}"
+                             src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
+                        <span class='geocoder-dropdown-text'>
+                            <strong>${searchResult.text}</strong>
+                        </span>
+                    </div>
+                    <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                        ${searchResult.place_name}
+                    </div>`
+                );
+            }}
+            containerRef={geocoderContainerReference}
+            mapRef={mapReference}
+            onViewportChange={onViewportChange}
+            mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+        />
+    )
+}
+
 export const SimpleMap: React.FC = () => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
@@ -175,10 +242,10 @@ const GeocoderContainer = styled("div")(({ theme }) => ({
 const InteractiveMap: React.FC<{
     map: Map,
     searchResult?: Marker,
-    onMarkerClick?: (marker: Marker) => void,
+    onMarkerClick: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
-    onSearchResultClear?: () => void,
-    onSearchResultSelect?: (marker: Marker) => void,
+    onSearchResultClear: () => void,
+    onSearchResultSelect: (marker: Marker) => void,
     onMarkerDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     onManualMarkerAddition?: (marker: Marker) => void,
 }> = ({
@@ -191,10 +258,9 @@ const InteractiveMap: React.FC<{
     onMarkerDraggedToNewLocation,
     onManualMarkerAddition,
 }) => {
-    const {formatMessage, locale} = useIntl();
+    const {formatMessage} = useIntl();
     const mapReference = useRef<MapRef|null>(null);
-    const geocoderContainerReference = useRef<HTMLDivElement>(null);
-    const [searchQuery, setSearchQuery] = useState<string>('');
+    const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
     const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
@@ -284,44 +350,14 @@ const InteractiveMap: React.FC<{
                     }
                 }}
             >
-                {
-                    <Geocoder
-                        trackProximity={true}
-                        language={locale}
-                        inputValue={searchQuery}
-                        containerRef={geocoderContainerReference}
-                        placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
-                        marker={false}
-                        zoom={mapViewport.zoom && 16 < mapViewport.zoom ? mapViewport.zoom : 16}
-                        onResult={(event: { result: SearchResult }) => {
-                            setSearchQuery('');
-                            onSearchResultSelect && onSearchResultSelect(
-                                Marker.fromSearchResult(event.result)
-                            );
-                        }}
-                        onClear={onSearchResultClear}
-                        render={(searchResult: SearchResult) => {
-                            const icon = new SearchResultProperties(searchResult.properties).extractIcon();
+                <MapGeocoder
+                    onViewportChange={handleGeocoderViewportChange}
+                    onSearchResultClear={onSearchResultClear}
+                    onSearchResultSelect={onSearchResultSelect}
+                    geocoderContainerReference={geocoderContainerReference}
+                    mapReference={mapReference}
+                />
 
-                            return (
-                                `<div class='geocoder-dropdown-item'>
-                                <img class='geocoder-dropdown-icon'
-                                     alt="${icon}"
-                                     src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
-                                <span class='geocoder-dropdown-text'>
-                                    <strong>${searchResult.text}</strong>
-                                </span>
-                            </div>
-                            <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                                ${searchResult.place_name}
-                            </div>`
-                            );
-                        }}
-                        mapRef={mapReference}
-                        onViewportChange={handleGeocoderViewportChange}
-                        mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-                    />
-                }
                 {
                     searchResult &&
                     <MapMarker
