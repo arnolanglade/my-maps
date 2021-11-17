@@ -84,31 +84,59 @@ const MapMarker: React.FC<{
     );
 };
 
-const MapGL: React.FC<InteractiveMapProps> = (props) => {
+const MapGL: React.FC<InteractiveMapProps&{
+    onSearchResultSelect?: (marker: Marker) => void,
+    onSearchResultClear?: () => void,
+    handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
+}> = ({
+    onSearchResultSelect,
+    onSearchResultClear,
+    handleGeocoderViewportChange,
+    children,
+    ...props
+}) => {
+    const mapReference = useRef<MapRef|null>(null);
+    const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
+
     return (
-        <ReactMapGL
-            {...props}
-            width="100%"
-            height="100%"
-            mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
-            mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
-        >
-            {props.children}
+        <>
+            <GeocoderContainer ref={geocoderContainerReference} />
+            <ReactMapGL
+                {...props}
+                ref={mapReference}
+                width="100%"
+                height="100%"
+                mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
+                mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
+            >
+                {
+                    onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange &&
+                    <MapGeocoder
+                        onViewportChange={handleGeocoderViewportChange}
+                        onSearchResultClear={onSearchResultClear}
+                        onSearchResultSelect={onSearchResultSelect}
+                        geocoderContainerReference={geocoderContainerReference}
+                        mapReference={mapReference}
+                    />
+                }
 
-            <GeolocateControl
-                positionOptions={{enableHighAccuracy: true}}
-                style={{right: 10, bottom: 30}}
-                trackUserLocation={true}
-            />
+                {children}
 
-            <NavigationControl style={{right: 10, bottom: 64}}/>
+                <GeolocateControl
+                    positionOptions={{enableHighAccuracy: true}}
+                    style={{right: 10, bottom: 30}}
+                    trackUserLocation={true}
+                />
 
-            <ScaleControl
-                maxWidth={100}
-                style={{left: 100, bottom: 10}}
-                unit="metric"
-            />
-        </ReactMapGL>
+                <NavigationControl style={{right: 10, bottom: 64}}/>
+
+                <ScaleControl
+                    maxWidth={100}
+                    style={{left: 100, bottom: 10}}
+                    unit="metric"
+                />
+            </ReactMapGL>
+        </>
     )
 }
 
@@ -259,8 +287,6 @@ const InteractiveMap: React.FC<{
     onManualMarkerAddition,
 }) => {
     const {formatMessage} = useIntl();
-    const mapReference = useRef<MapRef|null>(null);
-    const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
@@ -338,15 +364,11 @@ const InteractiveMap: React.FC<{
                 <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
             </Menu>
 
-            <GeocoderContainer ref={geocoderContainerReference} />
-
-            <ReactMapGL
-                ref={mapReference}
+            <MapGL
+                handleGeocoderViewportChange={handleGeocoderViewportChange}
+                onSearchResultClear={onSearchResultClear}
+                onSearchResultSelect={onSearchResultSelect}
                 {...mapViewport}
-                width="100%"
-                height="100%"
-                mapStyle="mapbox://styles/mapbox/streets-v11?optimize=true"
-                mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
                 onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
                     if (event.rightButton) {
@@ -354,14 +376,6 @@ const InteractiveMap: React.FC<{
                     }
                 }}
             >
-                <MapGeocoder
-                    onViewportChange={handleGeocoderViewportChange}
-                    onSearchResultClear={onSearchResultClear}
-                    onSearchResultSelect={onSearchResultSelect}
-                    geocoderContainerReference={geocoderContainerReference}
-                    mapReference={mapReference}
-                />
-
                 {
                     searchResult &&
                     <MapMarker
@@ -374,20 +388,7 @@ const InteractiveMap: React.FC<{
 
                 {markers}
 
-                <GeolocateControl
-                    positionOptions={{enableHighAccuracy: true}}
-                    style={{right: 10, bottom: 30}}
-                    trackUserLocation={true}
-                />
-
-                <NavigationControl style={{right: 10, bottom: 64}}/>
-
-                <ScaleControl
-                    maxWidth={100}
-                    style={{left: 100, bottom: 10}}
-                    unit="metric"
-                />
-            </ReactMapGL>
+            </MapGL>
         </span>
     );
 };
