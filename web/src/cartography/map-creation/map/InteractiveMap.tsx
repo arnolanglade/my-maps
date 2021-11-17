@@ -6,7 +6,7 @@ import React, {
     useEffect,
     useMemo,
     useContext,
-    Ref,
+    Ref, ReactElement,
 } from "react";
 import {useIntl} from "react-intl";
 import ReactMapGL, {
@@ -36,7 +36,7 @@ const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     fill: theme.palette.info.main,
 }));
 
-const MapMarker: React.FC<{
+export const MapMarker: React.FC<{
     marker: Marker,
     draggable?: boolean,
     onClick?: (marker: Marker) => void,
@@ -219,7 +219,10 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-export const MapWithMarker: React.FC<{map: Map, onMarkerClick: (marker: Marker) => void}> = ({map, onMarkerClick}) => {
+export const MapWithMarker: React.FC<{
+    map: Map,
+    renderMarker: (marker: Marker) => ReactElement
+}> = ({map, renderMarker}) => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -235,13 +238,7 @@ export const MapWithMarker: React.FC<{map: Map, onMarkerClick: (marker: Marker) 
     }, [map, mapViewport, handleViewportChange]);
 
     const markers = useMemo(() => map.markers().map(
-        (marker: Marker) => (
-            <MapMarker
-                key={marker.markerId()}
-                marker={marker}
-                onClick={onMarkerClick}
-            />
-        )
+        (marker: Marker) => renderMarker(marker)
     ), [map]);
 
     return (
