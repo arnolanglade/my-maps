@@ -169,7 +169,7 @@ const MapGeocoder: React.FC<{
     )
 }
 
-export const SimpleMap: React.FC = () => {
+export const MapWithoutMarker: React.FC = () => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
