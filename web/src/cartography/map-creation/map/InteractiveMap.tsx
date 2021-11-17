@@ -261,7 +261,7 @@ const InteractiveMap: React.FC<{
     const {formatMessage} = useIntl();
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
-    const [mapMenuPosition, setMapMenuPosition] = useState<PopoverPosition>();
+    const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
     const [mapViewport, setMapViewport] = useState<MapViewport>({
@@ -294,19 +294,23 @@ const InteractiveMap: React.FC<{
         [handleViewportChange]
     );
 
-    const openMapMenu = (event: MouseEvent<HTMLDivElement>) => {
+    const openRightClickMenu = (event: MouseEvent<HTMLDivElement>) => {
         event.preventDefault();
-        setMapMenuPosition({
+        setRightClickMenuPosition({
             top: event.clientY - 4,
             left: event.clientX - 2,
         });
+    };
+
+    const closeRightClickMenu = () => {
+        setRightClickMenuPosition(undefined);
     };
 
     const addMarkerManually = () => {
         if (markerPosition && onManualMarkerAddition) {
             onManualMarkerAddition(Marker.fromLocation(markerPosition.latitude, markerPosition.longitude));
         }
-        setMapMenuPosition(undefined);
+        closeRightClickMenu();
         setMarkerPosition(undefined);
     };
 
@@ -323,13 +327,13 @@ const InteractiveMap: React.FC<{
     ), [map.markers()]);
 
     return (
-        <span onContextMenu={openMapMenu}>
+        <span onContextMenu={openRightClickMenu}>
             <Menu
                 keepMounted
-                open={Boolean(mapMenuPosition)}
+                open={Boolean(rightClickMenuPosition)}
                 onClose={addMarkerManually}
                 anchorReference="anchorPosition"
-                anchorPosition={mapMenuPosition}
+                anchorPosition={rightClickMenuPosition}
             >
                 <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
             </Menu>
