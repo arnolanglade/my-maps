@@ -84,11 +84,13 @@ export const MapMarker: React.FC<{
     );
 };
 
-const MapGL: React.FC<InteractiveMapProps&{
+type MapGlProps = InteractiveMapProps & {
     onSearchResultSelect?: (marker: Marker) => void,
     onSearchResultClear?: () => void,
     handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
-}> = ({
+}
+
+const MapGL: React.FC<MapGlProps> = ({
     onSearchResultSelect,
     onSearchResultClear,
     handleGeocoderViewportChange,
@@ -219,10 +221,17 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-export const MapWithMarker: React.FC<{
+export const MapWithMarker: React.FC<MapGlProps & {
     map: Map,
-    renderMarker: (marker: Marker) => ReactElement
-}> = ({map, renderMarker}) => {
+    renderMarker: (marker: Marker) => ReactElement,
+}> = ({
+    map,
+    renderMarker,
+    onSearchResultSelect,
+    onSearchResultClear,
+    children,
+    ...props
+}) => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -248,9 +257,14 @@ export const MapWithMarker: React.FC<{
 
     return (
         <MapGL
+            {...props}
             {...mapViewport}
             onViewportChange={handleViewportChange}
+            onSearchResultSelect={onSearchResultSelect}
+            onSearchResultClear={onSearchResultClear}
+            handleGeocoderViewportChange={handleViewportChange}
         >
+            {children}
             {markers}
         </MapGL>
     )
@@ -292,35 +306,12 @@ const InteractiveMap: React.FC<{
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
-    const [mapViewport, setMapViewport] = useState<MapViewport>({
-        width: 500,
-        height: 500,
-        latitude: 46.2276,
-        longitude: 2.2137,
-        zoom: 5,
-    });
-
-    const handleViewportChange = useCallback(
-        (newMapViewport) => setMapViewport(newMapViewport),
-        [setMapViewport]
-    );
 
     useEffect(() => {
-        if (map && mapId !== map.mapId()) {
-            handleViewportChange(map.refreshViewport(mapViewport))
+        if (mapId !== map.mapId()) {
             setMapId(map.mapId())
         }
-    }, [map, mapId, handleViewportChange, mapViewport]);
-
-    const handleGeocoderViewportChange = useCallback(
-        (newViewport) => {
-            return handleViewportChange({
-                ...newViewport,
-                ...{transitionDuration: 1000}
-            });
-        },
-        [handleViewportChange]
-    );
+    }, [map, mapId]);
 
     const openRightClickMenu = (event: MouseEvent<HTMLDivElement>) => {
         event.preventDefault();
@@ -342,18 +333,6 @@ const InteractiveMap: React.FC<{
         setMarkerPosition(undefined);
     };
 
-    const markers = useMemo(() => map.markers().map(
-        (marker: Marker) => (
-            <MapMarker
-                key={marker.markerId()}
-                marker={marker}
-                onClick={onMarkerClick}
-                draggable={isDraggableMarker && isDraggableMarker(marker)}
-                onDraggedToNewLocation={onMarkerDraggedToNewLocation}
-            />
-        )
-    ), [map.markers()]);
-
     return (
         <span onContextMenu={openRightClickMenu}>
             <Menu
@@ -366,17 +345,26 @@ const InteractiveMap: React.FC<{
                 <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
             </Menu>
 
-            <MapGL
-                handleGeocoderViewportChange={handleGeocoderViewportChange}
+            <MapWithMarker
+                map={map}
                 onSearchResultClear={onSearchResultClear}
                 onSearchResultSelect={onSearchResultSelect}
-                {...mapViewport}
-                onViewportChange={handleViewportChange}
                 onClick={(event: MapEvent) => {
                     if (event.rightButton) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
+                renderMarker={
+                    (marker: Marker) => (
+                        <MapMarker
+                            key={marker.markerId()}
+                            marker={marker}
+                            onClick={onMarkerClick}
+                            draggable={isDraggableMarker && isDraggableMarker(marker)}
+                            onDraggedToNewLocation={onMarkerDraggedToNewLocation}
+                        />
+                    )
+                }
             >
                 {
                     searchResult &&
@@ -387,10 +375,7 @@ const InteractiveMap: React.FC<{
                         onDraggedToNewLocation={onMarkerDraggedToNewLocation}
                     />
                 }
-
-                {markers}
-
-            </MapGL>
+            </MapWithMarker>
         </span>
     );
 };
