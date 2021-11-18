@@ -88,17 +88,39 @@ type MapGlProps = InteractiveMapProps & {
     onSearchResultSelect?: (marker: Marker) => void,
     onSearchResultClear?: () => void,
     handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
+    onSearchResultDrag?:  (marker: Marker, newLatitude: number, newLongitude: number) => void,
 }
+
+const GeocoderContainer = styled("div")(({ theme }) => ({
+    position: 'absolute',
+    left: 10,
+    top: 10,
+    zIndex: 1200,
+    [theme.breakpoints.down('sm')]: {
+        width: 'calc(100% - 20px)',
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 480,
+    },
+}));
 
 const MapGL: React.FC<MapGlProps> = ({
     onSearchResultSelect,
     onSearchResultClear,
     handleGeocoderViewportChange,
     children,
+    onSearchResultDrag,
     ...props
 }) => {
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
+    const [searchResult, setSearchResult] = useState<Marker>();
+
+    const moveSearchResultMarker = (newLatitude: number, newLongitude: number) => setSearchResult(
+        searchResult?.move(newLatitude, newLongitude)
+    );
+    const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
+    const hideSearchResultMarker = () => setSearchResult(undefined);
 
     return (
         <>
@@ -112,14 +134,34 @@ const MapGL: React.FC<MapGlProps> = ({
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
             >
                 {
-                    onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange &&
-                    <MapGeocoder
-                        onViewportChange={handleGeocoderViewportChange}
-                        onSearchResultClear={onSearchResultClear}
-                        onSearchResultSelect={onSearchResultSelect}
-                        geocoderContainerReference={geocoderContainerReference}
-                        mapReference={mapReference}
-                    />
+                    onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
+                    <>
+                        <MapGeocoder
+                            onViewportChange={handleGeocoderViewportChange}
+                            onSearchResultClear={() => {
+                                onSearchResultClear();
+                                hideSearchResultMarker();
+                            }}
+                            onSearchResultSelect={(marker: Marker): void => {
+                                onSearchResultSelect(marker);
+                                displaySearchResultMarker(marker);
+                            }}
+                            geocoderContainerReference={geocoderContainerReference}
+                            mapReference={mapReference}
+                        />
+
+                        {
+                            searchResult &&
+                            <MapMarker
+                                marker={searchResult}
+                                draggable={true}
+                                onDraggedToNewLocation={(marker: Marker, newLatitude: number, newLongitude: number) => {
+                                    moveSearchResultMarker(newLatitude, newLongitude);
+                                    onSearchResultDrag(marker, newLatitude, newLongitude);
+                                }}
+                            />
+                        }
+                    </>
                 }
 
                 {children}
@@ -270,22 +312,8 @@ export const MapWithMarker: React.FC<MapGlProps & {
     )
 }
 
-const GeocoderContainer = styled("div")(({ theme }) => ({
-    position: 'absolute',
-    left: 10,
-    top: 10,
-    zIndex: 1200,
-    [theme.breakpoints.down('sm')]: {
-        width: 'calc(100% - 20px)',
-    },
-    [theme.breakpoints.up('sm')]: {
-        width: 480,
-    },
-}));
-
 const InteractiveMap: React.FC<{
     map: Map,
-    searchResult?: Marker,
     onMarkerClick: (marker: Marker) => void,
     isDraggableMarker?: (marker: Marker) => boolean,
     onSearchResultClear: () => void,
@@ -294,7 +322,6 @@ const InteractiveMap: React.FC<{
     onManualMarkerAddition?: (marker: Marker) => void,
 }> = ({
     map,
-    searchResult,
     isDraggableMarker,
     onSearchResultClear,
     onSearchResultSelect,
@@ -349,6 +376,7 @@ const InteractiveMap: React.FC<{
                 map={map}
                 onSearchResultClear={onSearchResultClear}
                 onSearchResultSelect={onSearchResultSelect}
+                onSearchResultDrag={onMarkerDraggedToNewLocation}
                 onClick={(event: MapEvent) => {
                     if (event.rightButton) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
@@ -366,15 +394,6 @@ const InteractiveMap: React.FC<{
                     )
                 }
             >
-                {
-                    searchResult &&
-                    <MapMarker
-                        marker={searchResult}
-                        draggable={true}
-                        onClick={onMarkerClick}
-                        onDraggedToNewLocation={onMarkerDraggedToNewLocation}
-                    />
-                }
             </MapWithMarker>
         </span>
     );

@@ -37,7 +37,6 @@ const MapEdition: React.FC = () => {
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
     const [selectedMarker, setSelectedMarker] = useState<Marker>();
-    const [searchResult, setSearchResult] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
     const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
@@ -107,13 +106,11 @@ const MapEdition: React.FC = () => {
     }
 
     const hideSearchResultFromMap = (): void => {
-        setSearchResult(undefined);
         setSelectedMarker(undefined);
         setMarkerEditionMode(false);
     }
 
     const displaySearchResultOnMap = (marker: Marker): void => {
-        setSearchResult(marker);
         setSelectedMarker(marker);
         setMarkerEditionMode(true);
     }
@@ -132,7 +129,6 @@ const MapEdition: React.FC = () => {
     const dragMarkerToNewLocationOnSelectedMap = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSelectedMap(selectedMap.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
         setSelectedMarker(marker.move(newLatitude, newLongitude));
-        setSearchResult(searchResult?.move(newLatitude, newLongitude))
     }
 
     const closeCreateMapDialog = (): void => {
@@ -175,7 +171,6 @@ const MapEdition: React.FC = () => {
 
                 <InteractiveMap
                     map={selectedMap}
-                    searchResult={searchResult}
                     isDraggableMarker={isDraggableMarker}
                     onSearchResultClear={hideSearchResultFromMap}
                     onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
