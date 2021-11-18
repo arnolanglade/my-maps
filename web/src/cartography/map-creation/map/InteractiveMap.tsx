@@ -8,7 +8,7 @@ import React, {
     useContext,
     Ref, ReactElement,
 } from "react";
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import ReactMapGL, {
     MapRef,
     MapEvent,
@@ -318,11 +318,11 @@ export const MapWithMarker: React.FC<MapGlProps & {
 const InteractiveMap: React.FC<{
     map: Map,
     onMarkerClick: (marker: Marker) => void,
-    isDraggableMarker?: (marker: Marker) => boolean,
+    isDraggableMarker: (marker: Marker) => boolean,
     onSearchResultClear: () => void,
     onSearchResultSelect: (marker: Marker) => void,
     onMarkerDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void,
-    onManualMarkerAddition?: (marker: Marker) => void,
+    onManualMarkerAddition: (marker: Marker) => void,
 }> = ({
     map,
     isDraggableMarker,
@@ -332,7 +332,6 @@ const InteractiveMap: React.FC<{
     onMarkerDraggedToNewLocation,
     onManualMarkerAddition,
 }) => {
-    const {formatMessage} = useIntl();
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
     const [mapId, setMapId] = useState<string>('');
@@ -351,14 +350,12 @@ const InteractiveMap: React.FC<{
         });
     };
 
-    const closeRightClickMenu = () => {
-        setRightClickMenuPosition(undefined);
-    };
+    const closeRightClickMenu = () => setRightClickMenuPosition(undefined);
 
     const addMarkerManually = () => {
-        if (markerPosition && onManualMarkerAddition) {
-            onManualMarkerAddition(Marker.fromLocation(markerPosition.latitude, markerPosition.longitude));
-        }
+        markerPosition && onManualMarkerAddition(
+            Marker.fromLocation(markerPosition.latitude, markerPosition.longitude)
+        );
         closeRightClickMenu();
         setMarkerPosition(undefined);
     };
@@ -368,11 +365,12 @@ const InteractiveMap: React.FC<{
             <Menu
                 keepMounted
                 open={Boolean(rightClickMenuPosition)}
-                onClose={addMarkerManually}
                 anchorReference="anchorPosition"
                 anchorPosition={rightClickMenuPosition}
             >
-                <MenuItem onClick={addMarkerManually}>{formatMessage({id: 'cartography.addMarker'})}</MenuItem>
+                <MenuItem onClick={addMarkerManually}>
+                    <FormattedMessage id="cartography.addMarker" />
+                </MenuItem>
             </Menu>
 
             <MapWithMarker
