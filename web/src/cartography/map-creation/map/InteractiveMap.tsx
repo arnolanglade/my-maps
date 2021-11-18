@@ -280,7 +280,10 @@ export const MapWithMarker: React.FC<MapGlProps & {
     });
 
     const handleViewportChange = useCallback(
-        (newMapViewport) => setMapViewport(newMapViewport),
+        (newMapViewport) => setMapViewport({
+            ...newMapViewport,
+            ...{transitionDuration: 0}
+        }),
         [setMapViewport]
     );
 
@@ -299,8 +302,8 @@ export const MapWithMarker: React.FC<MapGlProps & {
 
     return (
         <MapGL
-            {...props}
             {...mapViewport}
+            {...props}
             onViewportChange={handleViewportChange}
             onSearchResultSelect={onSearchResultSelect}
             onSearchResultClear={onSearchResultClear}
