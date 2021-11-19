@@ -294,7 +294,7 @@ export const MapWithMarker: React.FC<MapGlProps & {
 
     useEffect(() => {
         refreshViewport();
-    }, []);
+    }, [map.mapId()]);
 
     const markers = useMemo(() => map.markers().map(
         (marker: Marker) => renderMarker(marker)
