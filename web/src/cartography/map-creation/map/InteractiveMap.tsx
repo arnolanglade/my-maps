@@ -100,6 +100,10 @@ const MapGeocoder: React.FC<{
     const {formatMessage, locale} = useIntl();
     const [searchQuery, setSearchQuery] = useState<string>('');
     const {viewport} = useContext(MapContext);
+    const onResult = useCallback((event: { result: SearchResult }) => {
+        setSearchQuery('');
+        onSearchResultSelect( Marker.fromSearchResult(event.result));
+    }, [setSearchQuery, onSearchResultSelect]);
 
     return (
         <Geocoder
@@ -109,12 +113,7 @@ const MapGeocoder: React.FC<{
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
-            onResult={(event: { result: SearchResult }) => {
-                setSearchQuery('');
-                onSearchResultSelect(
-                    Marker.fromSearchResult(event.result)
-                );
-            }}
+            onResult={onResult}
             onClear={onSearchResultClear}
             render={(searchResult: SearchResult) => {
                 const icon = new SearchResultProperties(searchResult.properties).extractIcon();
