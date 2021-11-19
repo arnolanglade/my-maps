@@ -275,6 +275,7 @@ export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
     children,
     ...props
 }) => {
+    const mapId = map.mapId();
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -295,7 +296,7 @@ export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
 
     useEffect(() => {
         refreshViewport();
-    }, [map.mapId()]);
+    }, [mapId]);
 
     const markers = useMemo(() => map.markers().map(
         (marker: Marker) => renderMarker(marker)
