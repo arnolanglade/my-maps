@@ -25,7 +25,7 @@ import {
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import MarkerDrawer from "./map/MarkerDrawer";
-import InteractiveMap from "./map/InteractiveMap";
+import InteractiveMap, {MapMarker} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
 const MapEdition: React.FC = () => {
@@ -171,12 +171,21 @@ const MapEdition: React.FC = () => {
 
                 <InteractiveMap
                     map={selectedMap}
-                    isDraggableMarker={isDraggableMarker}
                     onSearchResultClear={hideSearchResultFromMap}
                     onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onMarkerClick={openMarkerDrawer}
-                    onMarkerDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
                     onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
+                    onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
+                    renderMarker={
+                        (marker: Marker) => (
+                            <MapMarker
+                                key={marker.markerId()}
+                                marker={marker}
+                                onClick={openMarkerDrawer}
+                                draggable={isDraggableMarker(marker)}
+                                onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
+                            />
+                        )
+                    }
                 />
 
                 <MapActionsContainer>

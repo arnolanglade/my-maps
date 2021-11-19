@@ -262,11 +262,12 @@ export const MapWithoutMarker: React.FC = () => {
         />
     )
 }
-
-export const MapWithMarker: React.FC<MapGlProps & {
+type MapWithMarkerPros = MapGlProps & {
     map: Map,
     renderMarker: (marker: Marker) => ReactElement,
-}> = ({
+};
+
+export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
     map,
     renderMarker,
     onSearchResultSelect,
@@ -315,22 +316,14 @@ export const MapWithMarker: React.FC<MapGlProps & {
     )
 }
 
-const InteractiveMap: React.FC<{
-    map: Map,
-    onMarkerClick: (marker: Marker) => void,
-    isDraggableMarker: (marker: Marker) => boolean,
-    onSearchResultClear: () => void,
-    onSearchResultSelect: (marker: Marker) => void,
-    onMarkerDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void,
-    onManualMarkerAddition: (marker: Marker) => void,
-}> = ({
+const InteractiveMap: React.FC<MapWithMarkerPros&{onManualMarkerAddition: (marker: Marker) => void}> = ({
     map,
-    isDraggableMarker,
     onSearchResultClear,
     onSearchResultSelect,
-    onMarkerClick,
-    onMarkerDraggedToNewLocation,
+    onSearchResultDrag,
     onManualMarkerAddition,
+    renderMarker,
+    ...props
 }) => {
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
@@ -374,26 +367,17 @@ const InteractiveMap: React.FC<{
             </Menu>
 
             <MapWithMarker
+                {...props}
                 map={map}
                 onSearchResultClear={onSearchResultClear}
                 onSearchResultSelect={onSearchResultSelect}
-                onSearchResultDrag={onMarkerDraggedToNewLocation}
+                onSearchResultDrag={onSearchResultDrag}
                 onClick={(event: MapEvent) => {
                     if (event.rightButton) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
                     }
                 }}
-                renderMarker={
-                    (marker: Marker) => (
-                        <MapMarker
-                            key={marker.markerId()}
-                            marker={marker}
-                            onClick={onMarkerClick}
-                            draggable={isDraggableMarker && isDraggableMarker(marker)}
-                            onDraggedToNewLocation={onMarkerDraggedToNewLocation}
-                        />
-                    )
-                }
+                renderMarker={renderMarker}
             >
             </MapWithMarker>
         </span>
