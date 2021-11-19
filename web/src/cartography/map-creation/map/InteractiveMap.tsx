@@ -327,13 +327,6 @@ const InteractiveMap: React.FC<MapWithMarkerPros&{onManualMarkerAddition: (marke
 }) => {
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
     const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
-    const [mapId, setMapId] = useState<string>('');
-
-    useEffect(() => {
-        if (mapId !== map.mapId()) {
-            setMapId(map.mapId())
-        }
-    }, [map, mapId]);
 
     const openRightClickMenu = (event: MouseEvent<HTMLDivElement>) => {
         event.preventDefault();
