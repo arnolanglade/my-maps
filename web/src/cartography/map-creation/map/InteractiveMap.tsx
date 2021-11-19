@@ -84,14 +84,7 @@ export const MapMarker: React.FC<{
     );
 };
 
-type MapGlProps = InteractiveMapProps & {
-    onSearchResultSelect?: (marker: Marker) => void,
-    onSearchResultClear?: () => void,
-    handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
-    onSearchResultDrag?:  (marker: Marker, newLatitude: number, newLongitude: number) => void,
-}
-
-const GeocoderContainer = styled("div")(({ theme }) => ({
+const MapGeocoderContainer = styled("div")(({ theme }) => ({
     position: 'absolute',
     left: 10,
     top: 10,
@@ -103,6 +96,13 @@ const GeocoderContainer = styled("div")(({ theme }) => ({
         width: 480,
     },
 }));
+
+type MapGlProps = InteractiveMapProps & {
+    onSearchResultSelect?: (marker: Marker) => void,
+    onSearchResultClear?: () => void,
+    handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
+    onSearchResultDrag?:  (marker: Marker, newLatitude: number, newLongitude: number) => void,
+}
 
 const MapGL: React.FC<MapGlProps> = ({
     onSearchResultSelect,
@@ -124,7 +124,7 @@ const MapGL: React.FC<MapGlProps> = ({
 
     return (
         <>
-            <GeocoderContainer ref={geocoderContainerReference} />
+            <MapGeocoderContainer ref={geocoderContainerReference} />
             <ReactMapGL
                 {...props}
                 ref={mapReference}
