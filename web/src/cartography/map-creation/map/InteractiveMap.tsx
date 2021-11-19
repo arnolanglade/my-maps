@@ -261,6 +261,7 @@ export const MapWithoutMarker: React.FC = () => {
         />
     )
 }
+
 type MapWithMarkerPros = MapGlProps & {
     map: Map,
     renderMarker: (marker: Marker) => ReactElement,
