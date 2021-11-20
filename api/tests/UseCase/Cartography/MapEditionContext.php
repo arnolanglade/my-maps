@@ -124,7 +124,8 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"$username",
                "tag":"city",
-               "markers":[]
+               "markers":[],
+               "markerCategories":[]
             }
             JSON
         );
@@ -512,7 +513,7 @@ class MapEditionContext implements Context
      * @Then the marker :markerNames has been added to :mapName
      * @Then Pepito gets the map :mapName with markers :markerNames and the categories :markerCategoriesCodes
      */
-    public function pepitoGetsTheMapWithMarkers($mapName, $markerNames, $markerCategoriesCodes = [])
+    public function pepitoGetsTheMapWithMarkers($mapName, $markerNames, $markerCategoriesCodes = ['bar'])
     {
         $generateMarkerCategoriesJson = function (array $markerCategories): string {
             return \implode(',', \array_map(
@@ -769,6 +770,12 @@ class MapEditionContext implements Context
                      "addedAt": "@datetime@",
                      "icon":"marker",
                      "color":"#2196f3"
+                  }
+               ],
+               "markerCategories":[
+                  {
+                     "code":"beer",
+                     "icon":""
                   }
                ]
             }
