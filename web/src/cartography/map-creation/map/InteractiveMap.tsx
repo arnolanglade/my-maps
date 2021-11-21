@@ -102,7 +102,7 @@ const MapGeocoder: React.FC<{
     const {viewport} = useContext(MapContext);
     const onResult = useCallback((event: { result: SearchResult }) => {
         setSearchQuery('');
-        onSearchResultSelect( Marker.fromSearchResult(event.result));
+        onSearchResultSelect(Marker.fromSearchResult(event.result));
     }, [setSearchQuery, onSearchResultSelect]);
 
     return (
