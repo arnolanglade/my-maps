@@ -69,17 +69,6 @@ const MapEdition: React.FC = () => {
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
-    const deleteMarkerFromSelectedMap = async (marker: Marker) => {
-        try {
-            const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
-            closeMarkerDrawer();
-            setSelectedMap(newMap);
-            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
-        } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
-    }
-
     const hideSearchResultFromMap = (): void => {
         setSelectedMarker(undefined);
         setMarkerEditionMode(false);
@@ -140,7 +129,6 @@ const MapEdition: React.FC = () => {
                         onMarkerUpdate={setSelectedMarker}
                         isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
                         onSwitchMarkerEditionMode={setMarkerEditionMode}
-                        onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
                     />
 
                     <InteractiveMap

@@ -21,7 +21,7 @@ import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
-import {addMarkerToMap, editMarkerOnMap} from "./use-cases/map";
+import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
@@ -83,15 +83,25 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 export const MarkerDetail: React.FC<{
     marker: Marker,
     isMarkerActionsDisplayed: boolean
-    onDeleteMarkerFromMap?: (marker: Marker) => void,
     onSwitchToMarkerEditionButtonClick?: () => void,
 }> = ({
     marker,
     isMarkerActionsDisplayed,
-    onDeleteMarkerFromMap = (marker: Marker) => {},
     onSwitchToMarkerEditionButtonClick = () => {}
 }) => {
     const {formatMessage} = useIntl();
+    const context = useContext(InteractiveMapContext);
+
+    const deleteMarkerFromSelectedMap = async (mapId: string, marker: Marker) => {
+        try {
+            const newMap = await deleteMarkerFromMap(mapId, marker);
+            context.refreshMap(newMap);
+            context.closeMarkerDrawer();
+            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
 
     return (
         <>
@@ -115,7 +125,7 @@ export const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={() => onDeleteMarkerFromMap && onDeleteMarkerFromMap(marker)}
+                            onClick={() => deleteMarkerFromSelectedMap(context.map?.mapId()||'', marker)}
                         >
                             <Delete/>
                         </IconButton>
@@ -309,13 +319,11 @@ const MarkerDrawer: React.FC<{
     isMarkerEditionModeEnabled: boolean,
     onMarkerUpdate: (marker: Marker) => void,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
-    onDeleteMarkerFromMap: (marker: Marker) => void,
 }> = ({
           marker,
           isMarkerEditionModeEnabled,
           onMarkerUpdate,
           onSwitchMarkerEditionMode,
-          onDeleteMarkerFromMap
       }) => {
     return (
         <MenuDrawer
@@ -332,7 +340,6 @@ const MarkerDrawer: React.FC<{
                     :
                     <MarkerDetail
                         marker={marker}
-                        onDeleteMarkerFromMap={onDeleteMarkerFromMap}
                         isMarkerActionsDisplayed={true}
                         onSwitchToMarkerEditionButtonClick={() => onSwitchMarkerEditionMode(true)}
                     />
