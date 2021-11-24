@@ -6,7 +6,7 @@ import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography}
 import {MarkerDetail} from "./map/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "./map/domain/marker";
-import {MapMarker, MapWithMarker} from "./map/InteractiveMap";
+import {InteractiveMapProvider, MapMarker, MapWithMarker} from "./map/InteractiveMap";
 import {AppContent, MenuDrawer, DrawerHeaderWithTitle} from "../common";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 
@@ -60,34 +60,35 @@ const MapAccessibleThroughLink: React.FC = () => {
                 </Toolbar>
             </AppBar>
             <AppContent>
-                <MenuDrawer
-                    open={Boolean(selectedMarker)}
-                    PaperProps={{ component : DrawerPaper }}
-                >
-                    <DrawerHeaderWithTitle>
-                        <Icon onClick={closeMarkerDrawer}>
-                            <ChevronLeft/>
-                        </Icon>
-                    </DrawerHeaderWithTitle>
-                <Divider />
-                    {
-                        selectedMarker &&
-                        <MarkerDetail
-                            marker={selectedMarker}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    }
-                </MenuDrawer>
-                <MapWithMarker
-                    map={selectedMap}
-                    renderMarker={(marker: Marker) => (
-                        <MapMarker
-                            key={marker.markerId()}
-                            marker={marker}
-                            onClick={openMarkerDrawer}
-                        />
-                    )}
-                />
+                <InteractiveMapProvider>
+                    <MenuDrawer
+                        open={Boolean(selectedMarker)}
+                        PaperProps={{ component : DrawerPaper }}
+                    >
+                        <DrawerHeaderWithTitle>
+                            <Icon onClick={closeMarkerDrawer}>
+                                <ChevronLeft/>
+                            </Icon>
+                        </DrawerHeaderWithTitle>
+                    <Divider />
+                        {
+                            selectedMarker &&
+                            <MarkerDetail
+                                marker={selectedMarker}
+                                isMarkerActionsDisplayed={false}
+                            />
+                        }
+                    </MenuDrawer>
+                    <MapWithMarker
+                        renderMarker={(marker: Marker) => (
+                            <MapMarker
+                                key={marker.markerId()}
+                                marker={marker}
+                                onClick={openMarkerDrawer}
+                            />
+                        )}
+                    />
+                </InteractiveMapProvider>
             </AppContent>
         </>
     );

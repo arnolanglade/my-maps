@@ -30,6 +30,8 @@ import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
+import {getMap} from "./use-cases/map";
+import {useParams} from "react-router-dom";
 
 const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     cursor: 'pointer',
@@ -263,19 +265,20 @@ export const MapWithoutMarker: React.FC = () => {
 }
 
 type MapWithMarkerPros = MapGlProps & {
-    map: Map,
     renderMarker: (marker: Marker) => ReactElement,
 };
 
 export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
-    map,
     renderMarker,
     onSearchResultSelect,
     onSearchResultClear,
     children,
     ...props
 }) => {
-    const mapId = map.mapId();
+    const context = useContext(InteractiveMapContext);
+    const map = context.map;
+    const mapId = map?.mapId();
+
     const [mapViewport, setMapViewport] = useState<MapViewport>({
         width: 500,
         height: 500,
@@ -290,7 +293,7 @@ export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
     );
 
     const refreshViewport = useCallback(
-        () => handleViewportChange(map.refreshViewport(mapViewport)),
+        () => handleViewportChange(map?.refreshViewport(mapViewport)),
         [map, mapViewport, handleViewportChange]
     );
 
@@ -298,7 +301,7 @@ export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
         refreshViewport();
     }, [mapId]);
 
-    const markers = useMemo(() => map.markers().map(
+    const markers = useMemo(() => map?.markers().map(
         (marker: Marker) => renderMarker(marker)
     ), [map, renderMarker]);
 
@@ -318,7 +321,6 @@ export const MapWithMarker: React.FC<MapWithMarkerPros> = ({
 }
 
 const InteractiveMap: React.FC<MapWithMarkerPros&{onManualMarkerAddition: (marker: Marker) => void}> = ({
-    map,
     onSearchResultClear,
     onSearchResultSelect,
     onSearchResultDrag,
@@ -362,7 +364,6 @@ const InteractiveMap: React.FC<MapWithMarkerPros&{onManualMarkerAddition: (marke
 
             <MapWithMarker
                 {...props}
-                map={map}
                 onSearchResultClear={onSearchResultClear}
                 onSearchResultSelect={onSearchResultSelect}
                 onSearchResultDrag={onSearchResultDrag}
@@ -375,6 +376,74 @@ const InteractiveMap: React.FC<MapWithMarkerPros&{onManualMarkerAddition: (marke
             >
             </MapWithMarker>
         </span>
+    );
+};
+
+
+export const InteractiveMapContext = React.createContext<{
+    map?: Map,
+    openedMarker?: Marker,
+    isMarkerEditionModeEnabled: boolean,
+    refreshMap: (map: Map) => void,
+    openMarkerDrawer: (markerId: string) => void,
+    closeMarkerDrawer: () => void,
+    openSearchResultDrawer: (marker: Marker) => void,
+    closeSearchResultDrawer: () => void,
+    enableMarkerEdition: () => void,
+    disableMarkerEdition: () => void,
+}>({
+    map: undefined,
+    openedMarker: undefined,
+    isMarkerEditionModeEnabled: false,
+    refreshMap: (map: Map) => {},
+    openMarkerDrawer: (markerId: string) => {},
+    closeMarkerDrawer: () => {},
+    openSearchResultDrawer: (marker: Marker) => {},
+    closeSearchResultDrawer: () => {},
+    enableMarkerEdition: () => {},
+    disableMarkerEdition: () => {},
+});
+
+export const InteractiveMapProvider: React.FC = ({children}) => {
+    const {mapId} = useParams<{ mapId: string }>()
+    const [map, setMap] = useState<Map>();
+    const [openedMarker, setOpenedMarker] = useState<Marker>();
+    const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const map = await getMap(mapId);
+            setMap(map);
+        })();
+    }, [mapId]);
+
+    if (!map) {
+        return null;
+    }
+
+    const refreshMap = (map: Map) => {setMap(map)};
+    const openMarkerDrawer = (markerId: string) => {setOpenedMarker(map.getMarkerById(markerId))};
+    const closeMarkerDrawer = () => {setOpenedMarker(undefined)};
+    const openSearchResultDrawer = (marker: Marker) => {map.addMarker(marker)};
+    const closeSearchResultDrawer = () => {map.removeSearchResultMarker()};
+    const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
+    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
+
+    return (
+        <InteractiveMapContext.Provider value={{
+            map,
+            openedMarker,
+            isMarkerEditionModeEnabled,
+            refreshMap,
+            openMarkerDrawer,
+            closeMarkerDrawer,
+            openSearchResultDrawer,
+            closeSearchResultDrawer,
+            enableMarkerEdition,
+            disableMarkerEdition
+        }}>
+            {children}
+        </InteractiveMapContext.Provider>
     );
 };
 

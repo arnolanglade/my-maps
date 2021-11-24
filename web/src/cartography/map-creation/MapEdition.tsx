@@ -25,7 +25,7 @@ import {
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import MarkerDrawer from "./map/MarkerDrawer";
-import InteractiveMap, {MapMarker} from "./map/InteractiveMap";
+import InteractiveMap, {InteractiveMapProvider, MapMarker} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
 const MapEdition: React.FC = () => {
@@ -157,34 +157,35 @@ const MapEdition: React.FC = () => {
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <MarkerDrawer
-                    marker={selectedMarker}
-                    onMarkerUpdate={setSelectedMarker}
-                    isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
-                    onSwitchMarkerEditionMode={setMarkerEditionMode}
-                    onAddMarkerToMap={addMarkerOnSelectedMap}
-                    onEditMarkerOnMap={editMarkerOnSelectedMap}
-                    onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
-                />
+                <InteractiveMapProvider>
+                    <MarkerDrawer
+                        marker={selectedMarker}
+                        onMarkerUpdate={setSelectedMarker}
+                        isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
+                        onSwitchMarkerEditionMode={setMarkerEditionMode}
+                        onAddMarkerToMap={addMarkerOnSelectedMap}
+                        onEditMarkerOnMap={editMarkerOnSelectedMap}
+                        onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
+                    />
 
-                <InteractiveMap
-                    map={selectedMap}
-                    onSearchResultClear={hideSearchResultFromMap}
-                    onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onManualMarkerAddition={(marker: Marker) => displaySearchResultOnMap(marker)}
-                    onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
-                    renderMarker={
-                        (marker: Marker) => (
-                            <MapMarker
-                                key={marker.markerId()}
-                                marker={marker}
-                                onClick={openMarkerDrawer}
-                                draggable={isDraggableMarker(marker)}
-                                onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
-                            />
-                        )
-                    }
-                />
+                    <InteractiveMap
+                        onSearchResultClear={hideSearchResultFromMap}
+                        onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
+                        onManualMarkerAddition={(marker: Marker) => openMarkerDrawer(marker)}
+                        onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
+                        renderMarker={
+                            (marker: Marker) => (
+                                <MapMarker
+                                    key={marker.markerId()}
+                                    marker={marker}
+                                    onClick={openMarkerDrawer}
+                                    draggable={isDraggableMarker(marker)}
+                                    onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
+                                />
+                            )
+                        }
+                    />
+                </InteractiveMapProvider>
 
                 <MapActionsContainer>
                     <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
