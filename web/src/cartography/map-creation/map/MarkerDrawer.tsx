@@ -1,4 +1,4 @@
-import React, {ReactNode} from "react";
+import React, {ReactNode, useContext} from "react";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
 import {
     Divider,
@@ -21,6 +21,8 @@ import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
+import {addMarkerToMap} from "./use-cases/map";
+import {InteractiveMapContext} from "./InteractiveMap";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
     minWidth: 34,
@@ -177,15 +179,26 @@ export const MarkerDetail: React.FC<{
 export const MarkerEditionForm: React.FC<{
     marker: Marker,
     onMarkerUpdate: (marker: Marker) => void,
-    onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
 }> = ({
     marker,
     onMarkerUpdate,
-    onAddMarkerToMap,
     onEditMarkerOnMap
 }) => {
     const {formatMessage} = useIntl();
+    const context = useContext(InteractiveMapContext);
+
+    const addMarkerOnSelectedMap = async (mapId: string, marker: Marker) => {
+        try {
+            const newMap = await addMarkerToMap(mapId, marker);
+            context.refreshMap(newMap);
+            context.closeSearchResultDrawer();
+            context.openMarkerDrawer(newMap.getLastAddedMarker()?.markerId()||'');
+            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
 
     return (
         <>
@@ -219,7 +232,7 @@ export const MarkerEditionForm: React.FC<{
                             title="cartography.addMarker"
                             placement="right"
                             onClick={() => {
-                                onAddMarkerToMap(marker);
+                                addMarkerOnSelectedMap(context.map?.mapId()||'', marker);
                             }}
                         >
                             <Add/>
@@ -287,7 +300,6 @@ const MarkerDrawer: React.FC<{
     isMarkerEditionModeEnabled: boolean,
     onMarkerUpdate: (marker: Marker) => void,
     onSwitchMarkerEditionMode: (editionMode: boolean) => void,
-    onAddMarkerToMap: (marker: Marker) => void,
     onEditMarkerOnMap: (marker: Marker) => void,
     onDeleteMarkerFromMap: (marker: Marker) => void,
 }> = ({
@@ -295,7 +307,6 @@ const MarkerDrawer: React.FC<{
           isMarkerEditionModeEnabled,
           onMarkerUpdate,
           onSwitchMarkerEditionMode,
-          onAddMarkerToMap,
           onEditMarkerOnMap,
           onDeleteMarkerFromMap
       }) => {
@@ -310,7 +321,6 @@ const MarkerDrawer: React.FC<{
                     <MarkerEditionForm
                         marker={marker}
                         onMarkerUpdate={onMarkerUpdate}
-                        onAddMarkerToMap={onAddMarkerToMap}
                         onEditMarkerOnMap={onEditMarkerOnMap}
                     />
                     :
