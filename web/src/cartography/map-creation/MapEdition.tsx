@@ -69,17 +69,6 @@ const MapEdition: React.FC = () => {
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
-    const editMarkerOnSelectedMap = async (marker: Marker) => {
-        try {
-            const newMap = await editMarkerOnMap(selectedMap.mapId(), marker);
-            setSelectedMap(newMap);
-            setMarkerEditionMode(false);
-            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
-        } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
-    }
-
     const deleteMarkerFromSelectedMap = async (marker: Marker) => {
         try {
             const newMap = await deleteMarkerFromMap(selectedMap.mapId(), marker);
@@ -151,7 +140,6 @@ const MapEdition: React.FC = () => {
                         onMarkerUpdate={setSelectedMarker}
                         isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
                         onSwitchMarkerEditionMode={setMarkerEditionMode}
-                        onEditMarkerOnMap={editMarkerOnSelectedMap}
                         onDeleteMarkerFromMap={deleteMarkerFromSelectedMap}
                     />
 
