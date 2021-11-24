@@ -124,29 +124,13 @@ const MapEdition: React.FC = () => {
                 />
 
                 <InteractiveMapProvider>
-                    <MarkerDrawer
-                        marker={selectedMarker}
-                        onMarkerUpdate={setSelectedMarker}
-                        isMarkerEditionModeEnabled={isMarkerEditionModeEnabled}
-                        onSwitchMarkerEditionMode={setMarkerEditionMode}
-                    />
+                    <MarkerDrawer />
 
                     <InteractiveMap
                         onSearchResultClear={hideSearchResultFromMap}
                         onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                         onManualMarkerAddition={(marker: Marker) => openMarkerDrawer(marker)}
                         onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
-                        renderMarker={
-                            (marker: Marker) => (
-                                <MapMarker
-                                    key={marker.markerId()}
-                                    marker={marker}
-                                    onClick={openMarkerDrawer}
-                                    draggable={isDraggableMarker(marker)}
-                                    onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
-                                />
-                            )
-                        }
                     />
                 </InteractiveMapProvider>
 

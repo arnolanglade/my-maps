@@ -198,7 +198,7 @@ export class Marker {
         });
     }
 
-    public isIdentifiedBy(markerId: string): boolean {
+    public isIdentifiedBy(markerId?: string): boolean {
         return markerId === this.state.markerId;
     }
 

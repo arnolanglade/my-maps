@@ -1,4 +1,4 @@
-import React, {ReactNode, useContext} from "react";
+import React, {ReactNode, useContext, useEffect, useState} from "react";
 import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
 import {
     Divider,
@@ -21,7 +21,7 @@ import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
-import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
+import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap, getMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
@@ -81,18 +81,17 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 );
 
 export const MarkerDetail: React.FC<{
-    marker: Marker,
     isMarkerActionsDisplayed: boolean
     onSwitchToMarkerEditionButtonClick?: () => void,
 }> = ({
-    marker,
     isMarkerActionsDisplayed,
     onSwitchToMarkerEditionButtonClick = () => {}
 }) => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
 
-    const deleteMarkerFromSelectedMap = async (mapId: string, marker: Marker) => {
+    const deleteMarkerFromSelectedMap = async (mapId: string, marker?: Marker) => {
+        if (!marker) return;
         try {
             const newMap = await deleteMarkerFromMap(mapId, marker);
             context.refreshMap(newMap);
@@ -105,8 +104,8 @@ export const MarkerDetail: React.FC<{
 
     return (
         <>
-            <MarkerTitle icon={marker.icon()}>
-                {marker.name()}
+            <MarkerTitle icon={context?.openedMarker?.icon()||''}>
+                {context?.openedMarker?.name()}
             </MarkerTitle>
             <Divider/>
             {
@@ -117,7 +116,7 @@ export const MarkerDetail: React.FC<{
                             id="update-action"
                             title="cartography.updateMarker"
                             placement="left"
-                            onClick={onSwitchToMarkerEditionButtonClick}
+                            onClick={() => context?.enableMarkerEdition()}
                         >
                             <Edit/>
                         </IconButton>
@@ -125,7 +124,7 @@ export const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={() => deleteMarkerFromSelectedMap(context.map?.mapId()||'', marker)}
+                            onClick={() => deleteMarkerFromSelectedMap(context.map?.mapId()||'', context?.openedMarker)}
                         >
                             <Delete/>
                         </IconButton>
@@ -136,7 +135,7 @@ export const MarkerDetail: React.FC<{
 
             <MarkerInformation>
                 {
-                    marker.categories().map(
+                    context?.openedMarker?.categories().map(
                         (category: MarkerCategoryState): ReactNode => {
                             return <MarkerCategory
                                         key={category.code}
@@ -149,35 +148,35 @@ export const MarkerDetail: React.FC<{
                 }
                 <List dense>
                     {
-                        marker.address() &&
+                        context?.openedMarker?.address() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
                             <CopyToClipboard
-                                text={marker.address()}
+                                text={context?.openedMarker?.address()}
                                 onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                             >
-                                <ListItemText primary={marker.address()} />
+                                <ListItemText primary={context?.openedMarker?.address()} />
                             </CopyToClipboard>
                         </ListItem>
                     }
                     {
-                        marker.description() &&
+                        context?.openedMarker?.description() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Description />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={marker.description()} />
+                            <ListItemText primary={context?.openedMarker?.description()} />
                         </ListItem>
                     }
                     {
-                        marker.link() &&
+                        context?.openedMarker?.link() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Link />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
+                            <ListItemText primary={<a href={context?.openedMarker?.link()}>{context?.openedMarker?.link()}</a>}/>
                         </ListItem>
                     }
                 </List>
@@ -186,22 +185,21 @@ export const MarkerDetail: React.FC<{
     );
 };
 
-export const MarkerEditionForm: React.FC<{
-    marker: Marker,
-    onMarkerUpdate: (marker: Marker) => void,
-}> = ({
-    marker,
-    onMarkerUpdate,
-}) => {
+export const MarkerEditionForm: React.FC = () => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
+    const [marker, setMarker] = useState<Marker>();
+
+    useEffect(() => {
+        setMarker(context.openedMarker)
+    }, [context]);
 
     const addMarkerOnSelectedMap = async (mapId: string, marker: Marker) => {
         try {
             const newMap = await addMarkerToMap(mapId, marker);
-            context.refreshMap(newMap);
             context.closeSearchResultDrawer();
-            context.openMarkerDrawer(newMap.getLastAddedMarker()?.markerId()||'');
+            context.refreshMap(newMap);
+            context.openMarkerDrawer(newMap.getLastAddedMarker());
             toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
@@ -212,12 +210,18 @@ export const MarkerEditionForm: React.FC<{
         try {
             const newMap = await editMarkerOnMap(mapId, marker);
             context.refreshMap(newMap);
-            context.disableMarkerEdition();
+            context.openMarkerDrawer(marker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
+
+    if (!context || !context.map || !marker) {
+        return null;
+    }
+
+    const mapId = context.map.mapId();
 
     return (
         <>
@@ -227,7 +231,7 @@ export const MarkerEditionForm: React.FC<{
                     aria-label="marker-name"
                     fullWidth={true}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        onMarkerUpdate(marker.editName(event.target.value));
+                        setMarker(marker.editName(event.target.value));
                     }}
                 />
             </MarkerTitle>
@@ -240,7 +244,7 @@ export const MarkerEditionForm: React.FC<{
                             title="cartography.sendForm"
                             placement="right"
                             onClick={() => {
-                                editMarkerOnSelectedMap(context.map?.mapId()||'', marker);
+                                editMarkerOnSelectedMap(mapId, marker);
                             }}
                         >
                             <Check/>
@@ -251,7 +255,7 @@ export const MarkerEditionForm: React.FC<{
                             title="cartography.addMarker"
                             placement="right"
                             onClick={() => {
-                                addMarkerOnSelectedMap(context.map?.mapId()||'', marker);
+                                addMarkerOnSelectedMap(mapId, marker);
                             }}
                         >
                             <Add/>
@@ -264,7 +268,7 @@ export const MarkerEditionForm: React.FC<{
                 <CategoryAutocomplete
                     value={marker.turnMarkerCategoriesToCategories()}
                     onChange={(selectedCategories: Category[]): void => {
-                        onMarkerUpdate(marker.editCategories(selectedCategories));
+                        setMarker(marker.editCategories(selectedCategories));
                     }}
                 />
                 <TextField
@@ -274,7 +278,7 @@ export const MarkerEditionForm: React.FC<{
                     multiline
                     fullWidth={true}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        onMarkerUpdate(marker.editAddress(event.target.value));
+                        setMarker(marker.editAddress(event.target.value));
                     }}
                 />
                 <TextField
@@ -285,7 +289,7 @@ export const MarkerEditionForm: React.FC<{
                     rows={8}
                     fullWidth={true}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        onMarkerUpdate(marker.editDescription(event.target.value));
+                        setMarker(marker.editDescription(event.target.value));
                     }}
                 />
                 <TextField
@@ -294,7 +298,7 @@ export const MarkerEditionForm: React.FC<{
                     aria-label="marker-link"
                     fullWidth={true}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        onMarkerUpdate(marker.editLink(event.target.value));
+                        setMarker(marker.editLink(event.target.value));
                     }}
                 />
                 <FormControlLabel
@@ -302,7 +306,7 @@ export const MarkerEditionForm: React.FC<{
                         <Checkbox
                             checked={marker.hideOnMapAccessibleThroughLink()}
                             onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                onMarkerUpdate(marker.editHideOnMapAccessibleThroughLink(event.target.checked));
+                                setMarker(marker.editHideOnMapAccessibleThroughLink(event.target.checked));
                             }}
                             color="primary"
                         />
@@ -314,37 +318,15 @@ export const MarkerEditionForm: React.FC<{
     );
 };
 
-const MarkerDrawer: React.FC<{
-    marker?: Marker,
-    isMarkerEditionModeEnabled: boolean,
-    onMarkerUpdate: (marker: Marker) => void,
-    onSwitchMarkerEditionMode: (editionMode: boolean) => void,
-}> = ({
-          marker,
-          isMarkerEditionModeEnabled,
-          onMarkerUpdate,
-          onSwitchMarkerEditionMode,
-      }) => {
+const MarkerDrawer: React.FC= () => {
+    const context = useContext(InteractiveMapContext);
+
     return (
         <MenuDrawer
-            open={Boolean(marker)}
+            open={Boolean(context?.openedMarker)}
             PaperProps={{ component : DrawerPaper }}
         >
-            {
-                marker && (
-                    isMarkerEditionModeEnabled ?
-                    <MarkerEditionForm
-                        marker={marker}
-                        onMarkerUpdate={onMarkerUpdate}
-                    />
-                    :
-                    <MarkerDetail
-                        marker={marker}
-                        isMarkerActionsDisplayed={true}
-                        onSwitchToMarkerEditionButtonClick={() => onSwitchMarkerEditionMode(true)}
-                    />
-                )
-            }
+        {context?.isMarkerEditionModeEnabled ? <MarkerEditionForm /> : <MarkerDetail isMarkerActionsDisplayed={true}/>}
         </MenuDrawer>
     );
 };

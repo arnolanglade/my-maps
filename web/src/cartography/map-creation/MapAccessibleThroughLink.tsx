@@ -73,21 +73,10 @@ const MapAccessibleThroughLink: React.FC = () => {
                     <Divider />
                         {
                             selectedMarker &&
-                            <MarkerDetail
-                                marker={selectedMarker}
-                                isMarkerActionsDisplayed={false}
-                            />
+                            <MarkerDetail isMarkerActionsDisplayed={false} />
                         }
                     </MenuDrawer>
-                    <MapWithMarker
-                        renderMarker={(marker: Marker) => (
-                            <MapMarker
-                                key={marker.markerId()}
-                                marker={marker}
-                                onClick={openMarkerDrawer}
-                            />
-                        )}
-                    />
+                    <MapWithMarker />
                 </InteractiveMapProvider>
             </AppContent>
         </>
