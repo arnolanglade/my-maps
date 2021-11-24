@@ -184,8 +184,36 @@ export class Map {
         });
     }
 
+    public addMarker(marker: Marker): Map {
+        return new Map({
+            ...this.state,
+            ...{markers: [...this.state.markers, marker]}
+        });
+    }
+
+    public removeSearchResultMarker(): Map {
+        const markers = this.state.markers
+            .filter((marker: Marker) => !marker.isIdentifiedBy(''));
+
+        return new Map({
+            ...this.state,
+            ...{markers: markers}
+        });
+    }
+
     public markers(): Marker[] {
         return this.state.markers;
+    }
+
+    public getMarkerById(markerId: string): Marker {
+        const marker = this.state.markers
+            .find((marker: Marker): boolean => marker.markerId() === markerId);
+
+        if (!marker) {
+            throw new Error(`The marker ${markerId} does not exist`);
+        }
+
+        return marker
     }
 
     public moveMarkerToNewLocation(markerId: string, latitude: number, longitude: number): Map {

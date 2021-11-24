@@ -1,4 +1,5 @@
 import {Map} from "./map";
+import {aMarker} from "./marker.test";
 
 const aMap = (state = {}): Map => Map.fromState({
     ...{
@@ -173,6 +174,44 @@ describe('Map', () => {
         ).toEqual(aMap({
             markers: [{markerId: 'markerId', latitude: 57.206724, longitude: -15.554783}],
         }));
+    });
+
+    test('should add a marker to the map', () => {
+        const map = aMap({
+            markers: [],
+        });
+
+        const marker = aMarker();
+
+        const newMap = map.addMarker(marker);
+
+        expect(newMap.markers()).toEqual([marker]);
+    });
+
+    test('should remove search result from the markers', () => {
+        const map = aMap({
+            markers: [
+                {markerId: 'markerId'},
+                {markerId: 'otherMarkerId'},
+                {markerId: ''},
+            ],
+        });
+        const newMap = map.removeSearchResultMarker();
+
+        expect(newMap.markers()).toHaveLength(2);
+    });
+
+    test('should get a marker by its id', () => {
+        const map = aMap({
+            markers: [
+                {markerId: 'markerId'},
+                {markerId: 'otherMarkerId'},
+            ],
+        });
+
+        expect(
+            map.getMarkerById('otherMarkerId').markerId()
+        ).toEqual('otherMarkerId');
     });
 
     test('should refresh map viewport when the map has markers added on it', () => {
