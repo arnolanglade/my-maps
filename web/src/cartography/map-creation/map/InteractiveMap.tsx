@@ -280,6 +280,7 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => void,
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
+    isMarkerDrawerOpened: () => boolean,
 }>({
     map: Map.create(),
     openedMarker: undefined,
@@ -293,6 +294,7 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => {},
     disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
+    isMarkerDrawerOpened: () => false,
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {
@@ -317,6 +319,9 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
+    };
+    const isMarkerDrawerOpened = (): boolean => {
+        return Boolean(openedMarker);
     };
     const closeMarkerDrawer = () => {
         setOpenedMarker(undefined);
@@ -357,7 +362,8 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             closeSearchResultDrawer,
             enableMarkerEdition,
             disableMarkerEdition,
-            moveMarker
+            moveMarker,
+            isMarkerDrawerOpened,
         }}>
             {children}
         </InteractiveMapContext.Provider>

@@ -67,10 +67,8 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 
 export const MarkerDetail: React.FC<{
     isMarkerActionsDisplayed: boolean
-    onSwitchToMarkerEditionButtonClick?: () => void,
 }> = ({
     isMarkerActionsDisplayed,
-    onSwitchToMarkerEditionButtonClick = () => {}
 }) => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
@@ -323,7 +321,7 @@ export const EditionMarkerDrawer: React.FC = () => {
 
     return (
         <MenuDrawer
-            open={Boolean(context.openedMarker)}
+            open={context.isMarkerDrawerOpened()}
             PaperProps={{ component : EditionDrawerPaper }}
         >
         {context.isMarkerEditionModeEnabled ? <MarkerEditionForm /> : <MarkerDetail isMarkerActionsDisplayed={true}/>}
@@ -349,7 +347,7 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
 
     return (
         <MenuDrawer
-            open={Boolean(context.openedMarker)}
+            open={context.isMarkerDrawerOpened()}
             PaperProps={{ component : ReadOnlyDrawerPaper }}
         >
             <DrawerHeaderWithTitle>
