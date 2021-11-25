@@ -367,13 +367,13 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
     );
 
     const refreshViewport = useCallback(
-        () => handleViewportChange(context?.map?.refreshViewport(mapViewport)),
-        [context?.map, mapViewport, handleViewportChange]
+        () => handleViewportChange(context.map?.refreshViewport(mapViewport)),
+        [context.map, mapViewport, handleViewportChange]
     );
 
     useEffect(() => {
         refreshViewport();
-    }, [context?.map?.mapId()||'']);
+    }, [context.map?.mapId()||'']);
 
     const openMarkerDrawer = (marker: Marker): void => {
         context.openMarkerDrawer(marker);
@@ -399,7 +399,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
         context.closeMarkerDrawer();
     }
 
-    const markers = useMemo(() => context?.map?.markers().map(
+    const markers = useMemo(() => context.map?.markers().map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}
@@ -409,7 +409,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
                 onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
             />
         )
-    ), [context?.map]);
+    ), [context.map]);
 
     return (
         <MapGL
