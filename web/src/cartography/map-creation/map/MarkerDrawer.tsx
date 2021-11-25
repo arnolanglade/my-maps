@@ -93,7 +93,7 @@ export const MarkerDetail: React.FC<{
 
     return (
         <>
-            <MarkerTitle icon={marker.icon()    }>
+            <MarkerTitle icon={marker.icon()}>
                 {marker.name()}
             </MarkerTitle>
             <Divider/>
@@ -125,14 +125,14 @@ export const MarkerDetail: React.FC<{
             <MarkerInformation>
                 {
                     marker.categories().map(
-                        (category: MarkerCategoryState): ReactNode => {
-                            return <MarkerCategory
-                                        key={category.code}
-                                        icon={<MarkerIcon icon={category.icon}/>}
-                                        label={category.code}
-                                        variant="outlined"
-                                    />
-                        }
+                        (category: MarkerCategoryState): ReactNode => (
+                            <MarkerCategory
+                                key={category.code}
+                                icon={<MarkerIcon icon={category.icon}/>}
+                                label={category.code}
+                                variant="outlined"
+                            />
+                        )
                     )
                 }
                 <List dense>
