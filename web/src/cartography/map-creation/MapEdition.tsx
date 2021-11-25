@@ -3,9 +3,6 @@ import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {
-    addMarkerToMap,
-    editMarkerOnMap,
-    deleteMarkerFromMap,
     getMap,
     editMap,
     createNewMap,
@@ -15,7 +12,6 @@ import {
 } from "./map/domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../common/PageLayout";
-import {Marker} from "./map/domain/marker";
 import {
     CreateMapAction,
     EditMapAction,
@@ -36,10 +32,8 @@ const MapEdition: React.FC = () => {
     const [selectedMap, setSelectedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
-    const [selectedMarker, setSelectedMarker] = useState<Marker>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
-    const [isMarkerEditionModeEnabled, setMarkerEditionMode] = React.useState<boolean>(false);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -66,12 +60,6 @@ const MapEdition: React.FC = () => {
         closeEditMapDialog();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
-    }
-
-    const openMarkerDrawer = (marker: Marker | undefined): void => {
-        setSelectedMarker(marker);
-        setMapListDrawerState(false);
-        setMarkerEditionMode(false);
     }
 
     const closeCreateMapDialog = (): void => {
