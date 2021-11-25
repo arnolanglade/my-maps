@@ -38,14 +38,14 @@ const MapMarkerIcon = styled(MarkerIcon)(({ theme }) => ({
     fill: theme.palette.info.main,
 }));
 
-export const MapMarker: React.FC<{
+const MapMarker: React.FC<{
     marker: Marker,
-    draggable?: boolean,
+    draggable: boolean,
     onClick?: (marker: Marker) => void,
-    onDraggedToNewLocation?: (marker: Marker, newLatitude: number, newLongitude: number) => void
+    onDraggedToNewLocation: (marker: Marker, newLatitude: number, newLongitude: number) => void
 }> = ({
     marker,
-    draggable = false,
+    draggable,
     onClick,
     onDraggedToNewLocation
 }) => {
@@ -58,7 +58,7 @@ export const MapMarker: React.FC<{
             latitude={marker.latitude()}
             draggable={draggable}
             onDragEnd={(event: { lngLat: [number, number]}) => {
-                onDraggedToNewLocation && onDraggedToNewLocation(marker, event.lngLat[1], event.lngLat[0])
+                onDraggedToNewLocation(marker, event.lngLat[1], event.lngLat[0])
             }}
             offsetLeft={-iconSize}
             offsetTop={-iconSize}
