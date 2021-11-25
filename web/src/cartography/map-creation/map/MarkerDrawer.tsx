@@ -24,7 +24,7 @@ import {toast} from "react-toastify";
 import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
-export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({
+export const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
 }));
 
@@ -48,7 +48,7 @@ export const MarkerTitleContainer = styled("div")(({theme}) => ({
     justifyContent: 'flex-end',
 }));
 
-export const MarkerAction = styled("div")(({theme}) => ({
+export const MarkerAction = styled("div")(() => ({
     textAlign: 'center',
 }));
 
