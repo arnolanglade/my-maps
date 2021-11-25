@@ -318,7 +318,7 @@ export const MarkerEditionForm: React.FC = () => {
     );
 };
 
-const MarkerDrawer: React.FC= () => {
+export const MarkerDrawer: React.FC= () => {
     const context = useContext(InteractiveMapContext);
 
     return (
@@ -330,5 +330,3 @@ const MarkerDrawer: React.FC= () => {
         </MenuDrawer>
     );
 };
-
-export default MarkerDrawer;
