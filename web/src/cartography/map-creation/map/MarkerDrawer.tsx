@@ -180,7 +180,7 @@ export const MarkerEditionForm: React.FC = () => {
     const addMarkerOnSelectedMap = async (mapId: string, marker: Marker) => {
         try {
             const newMap = await addMarkerToMap(mapId, marker);
-            context.closeSearchResultDrawer();
+            context.closeMarkerDrawer();
             context.refreshMap(newMap);
             context.openMarkerDrawer(newMap.getLastAddedMarker());
             toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));

@@ -276,7 +276,6 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerManually: (marker: Marker) => void,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
-    closeSearchResultDrawer: () => void,
     enableMarkerEdition: () => void,
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
@@ -290,7 +289,6 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerManually: (marker: Marker) => {},
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
-    closeSearchResultDrawer: () => {},
     enableMarkerEdition: () => {},
     disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
@@ -341,10 +339,6 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-    const closeSearchResultDrawer = () => {
-        setMap(map.removeSearchResultMarker());
-        closeMarkerDrawer();
-    };
 
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
@@ -359,7 +353,6 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             addMarkerManually,
             closeMarkerDrawer,
             openSearchResultDrawer,
-            closeSearchResultDrawer,
             enableMarkerEdition,
             disableMarkerEdition,
             moveMarker,
