@@ -265,7 +265,7 @@ export const MapWithoutMarker: React.FC = () => {
 }
 
 export const InteractiveMapContext = React.createContext<{
-    map?: Map,
+    map: Map,
     openedMarker?: Marker,
     isMarkerEditionModeEnabled: boolean,
     refreshMap: (map?: Map) => void,
@@ -277,7 +277,7 @@ export const InteractiveMapContext = React.createContext<{
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
 }>({
-    map: undefined,
+    map: Map.create(),
     openedMarker: undefined,
     isMarkerEditionModeEnabled: false,
     refreshMap: (map?: Map) => {},
@@ -373,14 +373,14 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
     );
 
     const refreshViewport = useCallback(
-        () => handleViewportChange(context.map?.refreshViewport(mapViewport)),
+        () => handleViewportChange(context.map.refreshViewport(mapViewport)),
         [context.map, mapViewport, handleViewportChange]
     );
 
     useEffect(() => {
         context.closeMarkerDrawer();
         refreshViewport();
-    }, [context.map?.mapId()||'']);
+    }, [context.map.mapId()]);
 
     const openMarkerDrawer = (marker: Marker): void => {
         context.openMarkerDrawer(marker);
@@ -396,7 +396,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
         newLongitude: number
     ) => {
         context.moveMarker(marker, newLatitude, newLongitude);
-        context.refreshMap(context.map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        context.refreshMap(context.map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     }
 
     const displaySearchResultOnMap = (marker: Marker): void => {
@@ -407,7 +407,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
         context.closeMarkerDrawer();
     }
 
-    const markers = useMemo(() => context.map?.markers().map(
+    const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}

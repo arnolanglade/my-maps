@@ -9,7 +9,7 @@ const MapName: React.FC = () => {
 
     return (
         <Typography variant="h6" noWrap>
-            {context.map?.name()}
+            {context.map.name()}
         </Typography>
     );
 };
