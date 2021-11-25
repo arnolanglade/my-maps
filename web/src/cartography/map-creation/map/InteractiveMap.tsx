@@ -308,18 +308,20 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     }
 
     const refreshMap = (map?: Map) => {setMap(map)};
+
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
+        disableMarkerEdition();
+    };
+    const closeMarkerDrawer = () => {
+        setOpenedMarker(undefined);
         disableMarkerEdition();
     };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setOpenedMarker(marker.move(newLatitude, newLongitude));
         setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
-    const closeMarkerDrawer = () => {
-        setOpenedMarker(undefined);
-        disableMarkerEdition();
-    };
+
     const openSearchResultDrawer = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
@@ -328,6 +330,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setMap(map.removeSearchResultMarker());
         closeMarkerDrawer();
     };
+
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
@@ -375,6 +378,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
     );
 
     useEffect(() => {
+        context.closeMarkerDrawer();
         refreshViewport();
     }, [context.map?.mapId()||'']);
 
