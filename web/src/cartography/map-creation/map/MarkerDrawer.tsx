@@ -85,10 +85,16 @@ export const MarkerDetail: React.FC<{
         }
     }
 
+    const marker = context.openedMarker;
+
+    if (!marker) {
+        return null;
+    }
+
     return (
         <>
-            <MarkerTitle icon={context.openedMarker?.icon()||''}>
-                {context.openedMarker?.name()}
+            <MarkerTitle icon={marker.icon()    }>
+                {marker.name()}
             </MarkerTitle>
             <Divider/>
             {
@@ -99,7 +105,7 @@ export const MarkerDetail: React.FC<{
                             id="update-action"
                             title="cartography.updateMarker"
                             placement="left"
-                            onClick={() => context.enableMarkerEdition()}
+                            onClick={context.enableMarkerEdition}
                         >
                             <Edit/>
                         </IconButton>
@@ -118,7 +124,7 @@ export const MarkerDetail: React.FC<{
 
             <MarkerInformation>
                 {
-                    context.openedMarker?.categories().map(
+                    marker.categories().map(
                         (category: MarkerCategoryState): ReactNode => {
                             return <MarkerCategory
                                         key={category.code}
@@ -131,35 +137,35 @@ export const MarkerDetail: React.FC<{
                 }
                 <List dense>
                     {
-                        context.openedMarker?.address() &&
+                        marker.address() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
                             <CopyToClipboard
-                                text={context.openedMarker?.address()}
+                                text={marker.address()}
                                 onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                             >
-                                <ListItemText primary={context.openedMarker?.address()} />
+                                <ListItemText primary={marker.address()} />
                             </CopyToClipboard>
                         </ListItem>
                     }
                     {
-                        context.openedMarker?.description() &&
+                        marker.description() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Description />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={context.openedMarker?.description()} />
+                            <ListItemText primary={marker.description()} />
                         </ListItem>
                     }
                     {
-                        context.openedMarker?.link() &&
+                        marker.link() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Link />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={<a href={context.openedMarker?.link()}>{context.openedMarker?.link()}</a>}/>
+                            <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
                         </ListItem>
                     }
                 </List>
@@ -200,7 +206,7 @@ export const MarkerEditionForm: React.FC = () => {
         }
     }
 
-    if (!context || !context.map || !marker) {
+    if (!marker) {
         return null;
     }
 
