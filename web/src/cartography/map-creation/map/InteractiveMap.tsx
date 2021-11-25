@@ -275,6 +275,7 @@ export const InteractiveMapContext = React.createContext<{
     closeSearchResultDrawer: () => void,
     enableMarkerEdition: () => void,
     disableMarkerEdition: () => void,
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
 }>({
     map: undefined,
     openedMarker: undefined,
@@ -286,6 +287,7 @@ export const InteractiveMapContext = React.createContext<{
     closeSearchResultDrawer: () => {},
     enableMarkerEdition: () => {},
     disableMarkerEdition: () => {},
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {
@@ -310,12 +312,15 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
     };
+    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setOpenedMarker(marker.move(newLatitude, newLongitude));
+        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+    };
     const closeMarkerDrawer = () => {
         setOpenedMarker(undefined);
         disableMarkerEdition();
     };
     const openSearchResultDrawer = (marker: Marker) => {
-        setMap(map.addMarker(marker));
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
@@ -337,7 +342,8 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             openSearchResultDrawer,
             closeSearchResultDrawer,
             enableMarkerEdition,
-            disableMarkerEdition
+            disableMarkerEdition,
+            moveMarker
         }}>
             {children}
         </InteractiveMapContext.Provider>
@@ -385,6 +391,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
         newLatitude: number,
         newLongitude: number
     ) => {
+        context.moveMarker(marker, newLatitude, newLongitude);
         context.refreshMap(context.map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     }
 
@@ -406,7 +413,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
                 onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
             />
         )
-    ), [context.map, context.openedMarker, context.isMarkerEditionModeEnabled]);
+    ), [context.map, context.moveMarker, context.isMarkerEditionModeEnabled]);
 
     return (
         <MapGL
@@ -415,7 +422,7 @@ export const MapWithMarker: React.FC<InteractiveMapProps> = ({
             onViewportChange={handleViewportChange}
             onSearchResultSelect={displaySearchResultOnMap}
             onSearchResultClear={hideSearchResultFromMap}
-            onSearchResultDrag={() => {}}
+            onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
             handleGeocoderViewportChange={handleViewportChange}
         >
             {children}

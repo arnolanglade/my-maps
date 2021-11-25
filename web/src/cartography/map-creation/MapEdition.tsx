@@ -103,10 +103,6 @@ const MapEdition: React.FC = () => {
         setMapToEdit(undefined);
     }
 
-    const isDraggableMarker = (marker: Marker): boolean => {
-        return selectedMarker?.markerId() === marker.markerId() && isMarkerEditionModeEnabled;
-    }
-
     return (
         <>
             <PageLayout
