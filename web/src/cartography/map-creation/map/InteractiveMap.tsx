@@ -393,10 +393,6 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
         refreshViewport();
     }, [context.map.mapId()]);
 
-    const openMarkerDrawer = (marker: Marker): void => {
-        context.openMarkerDrawer(marker);
-    }
-
     const isDraggableMarker = (marker: Marker): boolean => {
         return marker.isIdentifiedBy(context.openedMarker?.markerId()) && context.isMarkerEditionModeEnabled;
     }
@@ -410,20 +406,12 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
         context.refreshMap(context.map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     }
 
-    const displaySearchResultOnMap = (marker: Marker): void => {
-        context.openSearchResultDrawer(marker);
-    }
-
-    const hideSearchResultFromMap = (): void => {
-        context.closeMarkerDrawer();
-    }
-
     const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}
                 marker={marker}
-                onClick={openMarkerDrawer}
+                onClick={context.openMarkerDrawer}
                 draggable={isDraggableMarker(marker)}
                 onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
             />
@@ -435,8 +423,8 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
             {...mapViewport}
             {...props}
             onViewportChange={handleViewportChange}
-            onSearchResultSelect={displaySearchResultOnMap}
-            onSearchResultClear={hideSearchResultFromMap}
+            onSearchResultSelect={context.openSearchResultDrawer}
+            onSearchResultClear={context.closeMarkerDrawer}
             onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
             handleGeocoderViewportChange={handleViewportChange}
         >
