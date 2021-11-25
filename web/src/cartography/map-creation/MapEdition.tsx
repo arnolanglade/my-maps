@@ -55,7 +55,6 @@ const MapEdition: React.FC = () => {
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
         closeCreateMapDialog();
-        closeMarkerDrawer();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         history.push(`/maps/${createdMap.mapId()}`)
@@ -69,30 +68,10 @@ const MapEdition: React.FC = () => {
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
-    const hideSearchResultFromMap = (): void => {
-        setSelectedMarker(undefined);
-        setMarkerEditionMode(false);
-    }
-
-    const displaySearchResultOnMap = (marker: Marker): void => {
-        setSelectedMarker(marker);
-        setMarkerEditionMode(true);
-    }
-
-    const closeMarkerDrawer = (): void => {
-        setSelectedMarker(undefined);
-        setMarkerEditionMode(false);
-    }
-
     const openMarkerDrawer = (marker: Marker | undefined): void => {
         setSelectedMarker(marker);
         setMapListDrawerState(false);
         setMarkerEditionMode(false);
-    }
-
-    const dragMarkerToNewLocationOnSelectedMap = (marker: Marker, newLatitude: number, newLongitude: number) => {
-        setSelectedMap(selectedMap.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
-        setSelectedMarker(marker.move(newLatitude, newLongitude));
     }
 
     const closeCreateMapDialog = (): void => {
@@ -109,7 +88,6 @@ const MapEdition: React.FC = () => {
                 title={selectedMap.name()}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
-                    closeMarkerDrawer();
                 }}
             >
                 <MapListDrawer
@@ -123,11 +101,7 @@ const MapEdition: React.FC = () => {
                     <EditionMarkerDrawer />
 
                     <InteractiveMap
-                        hideMapGeocode={false}
-                        onSearchResultClear={hideSearchResultFromMap}
-                        onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                         onManualMarkerAddition={(marker: Marker) => openMarkerDrawer(marker)}
-                        onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
                     />
                 </InteractiveMapProvider>
 

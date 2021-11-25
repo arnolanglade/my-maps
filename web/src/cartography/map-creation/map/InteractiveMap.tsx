@@ -439,9 +439,6 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
 }
 
 const InteractiveMap: React.FC<MapGlProps&{onManualMarkerAddition: (marker: Marker) => void}> = ({
-    onSearchResultClear,
-    onSearchResultSelect,
-    onSearchResultDrag,
     onManualMarkerAddition,
     ...props
 }) => {
