@@ -156,6 +156,7 @@ const MapGeocoderContainer = styled("div")(({ theme }) => ({
 }));
 
 type MapGlProps = InteractiveMapProps & {
+    hideMapGeocode?: boolean,
     onSearchResultSelect?: (marker: Marker) => void,
     onSearchResultClear?: () => void,
     handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
@@ -163,6 +164,7 @@ type MapGlProps = InteractiveMapProps & {
 }
 
 const MapGL: React.FC<MapGlProps> = ({
+    hideMapGeocode,
     onSearchResultSelect,
     onSearchResultClear,
     handleGeocoderViewportChange,
@@ -192,7 +194,7 @@ const MapGL: React.FC<MapGlProps> = ({
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
             >
                 {
-                    onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
+                    !hideMapGeocode && onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
                     <>
                         <MapGeocoder
                             onViewportChange={handleGeocoderViewportChange}
@@ -259,6 +261,7 @@ export const MapWithoutMarker: React.FC = () => {
     return (
         <MapGL
             {...mapViewport}
+            hideMapGeocode={false}
             onViewportChange={handleViewportChange}
         />
     )
@@ -353,7 +356,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     );
 };
 
-export const MapWithMarker: React.FC<InteractiveMapProps> = ({
+export const MapWithMarker: React.FC<MapGlProps> = ({
     children,
     ...props
 }) => {

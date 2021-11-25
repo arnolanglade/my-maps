@@ -123,6 +123,7 @@ const MapEdition: React.FC = () => {
                     <EditionMarkerDrawer />
 
                     <InteractiveMap
+                        hideMapGeocode={false}
                         onSearchResultClear={hideSearchResultFromMap}
                         onSearchResultSelect={(marker: Marker) => displaySearchResultOnMap(marker)}
                         onManualMarkerAddition={(marker: Marker) => openMarkerDrawer(marker)}
