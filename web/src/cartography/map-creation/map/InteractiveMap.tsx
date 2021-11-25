@@ -264,7 +264,6 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-
 export const InteractiveMapContext = React.createContext<{
     map?: Map,
     openedMarker?: Marker,
@@ -345,9 +344,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     );
 };
 
-export const MapWithMarker: React.FC<MapGlProps> = ({
-    onSearchResultSelect,
-    onSearchResultClear,
+export const MapWithMarker: React.FC<InteractiveMapProps> = ({
     children,
     ...props
 }) => {
@@ -409,7 +406,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
                 onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
             />
         )
-    ), [context.map]);
+    ), [context.map, context.openedMarker, context.isMarkerEditionModeEnabled]);
 
     return (
         <MapGL
@@ -418,6 +415,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
             onViewportChange={handleViewportChange}
             onSearchResultSelect={displaySearchResultOnMap}
             onSearchResultClear={hideSearchResultFromMap}
+            onSearchResultDrag={() => {}}
             handleGeocoderViewportChange={handleViewportChange}
         >
             {children}
@@ -469,9 +467,6 @@ const InteractiveMap: React.FC<MapGlProps&{onManualMarkerAddition: (marker: Mark
 
             <MapWithMarker
                 {...props}
-                onSearchResultClear={onSearchResultClear}
-                onSearchResultSelect={onSearchResultSelect}
-                onSearchResultDrag={onSearchResultDrag}
                 onClick={(event: MapEvent) => {
                     if (event.rightButton) {
                         setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
