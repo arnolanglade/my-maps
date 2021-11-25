@@ -100,9 +100,7 @@ const MapEdition: React.FC = () => {
                 <InteractiveMapProvider>
                     <EditionMarkerDrawer />
 
-                    <InteractiveMap
-                        onManualMarkerAddition={(marker: Marker) => openMarkerDrawer(marker)}
-                    />
+                    <InteractiveMap />
                 </InteractiveMapProvider>
 
                 <MapActionsContainer>

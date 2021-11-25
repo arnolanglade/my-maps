@@ -273,6 +273,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerEditionModeEnabled: boolean,
     refreshMap: (map?: Map) => void,
     openMarkerDrawer: (marker?: Marker) => void,
+    addMarkerManually: (marker: Marker) => void,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
     closeSearchResultDrawer: () => void,
@@ -285,6 +286,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerEditionModeEnabled: false,
     refreshMap: (map?: Map) => {},
     openMarkerDrawer: (marker?: Marker) => {},
+    addMarkerManually: (marker: Marker) => {},
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
     closeSearchResultDrawer: () => {},
@@ -324,6 +326,11 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(marker.move(newLatitude, newLongitude));
         setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
+    const addMarkerManually = (marker: Marker) => {
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+        setMap(map.addMarker(marker));
+    };
 
     const openSearchResultDrawer = (marker: Marker) => {
         setOpenedMarker(marker);
@@ -344,6 +351,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             isMarkerEditionModeEnabled,
             refreshMap,
             openMarkerDrawer,
+            addMarkerManually,
             closeMarkerDrawer,
             openSearchResultDrawer,
             closeSearchResultDrawer,
@@ -438,12 +446,14 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
     )
 }
 
-const InteractiveMap: React.FC<MapGlProps&{onManualMarkerAddition: (marker: Marker) => void}> = ({
-    onManualMarkerAddition,
+type MarkerPosition = { latitude: number, longitude: number };
+
+const InteractiveMap: React.FC<MapGlProps> = ({
     ...props
 }) => {
+    const context = useContext(InteractiveMapContext);
     const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
-    const [markerPosition, setMarkerPosition] = useState<{ latitude: number, longitude: number }>();
+    const [markerPosition, setMarkerPosition] = useState<MarkerPosition>();
 
     const openRightClickMenu = (event: MouseEvent<HTMLDivElement>) => {
         event.preventDefault();
@@ -453,14 +463,14 @@ const InteractiveMap: React.FC<MapGlProps&{onManualMarkerAddition: (marker: Mark
         });
     };
 
-    const closeRightClickMenu = () => setRightClickMenuPosition(undefined);
-
-    const addMarkerManually = () => {
-        markerPosition && onManualMarkerAddition(
-            Marker.fromLocation(markerPosition.latitude, markerPosition.longitude)
-        );
-        closeRightClickMenu();
+    const closeRightClickMenu = () => {
+        setRightClickMenuPosition(undefined);
         setMarkerPosition(undefined);
+    };
+
+    const addMarkerManually = (markerPosition: MarkerPosition) => {
+        context.addMarkerManually(Marker.fromLocation(markerPosition.latitude, markerPosition.longitude))
+        closeRightClickMenu();
     };
 
     return (
@@ -471,7 +481,7 @@ const InteractiveMap: React.FC<MapGlProps&{onManualMarkerAddition: (marker: Mark
                 anchorReference="anchorPosition"
                 anchorPosition={rightClickMenuPosition}
             >
-                <MenuItem onClick={addMarkerManually}>
+                <MenuItem onClick={() => markerPosition && addMarkerManually(markerPosition)}>
                     <FormattedMessage id="cartography.addMarker" />
                 </MenuItem>
             </Menu>
