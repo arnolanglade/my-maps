@@ -21,7 +21,7 @@ import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
-import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap, getMap} from "./use-cases/map";
+import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
 export const MarkerPropertyIcon = styled(ListItemIcon)(({theme}) => ({

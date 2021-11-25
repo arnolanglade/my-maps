@@ -6,7 +6,7 @@ import React, {
     useEffect,
     useMemo,
     useContext,
-    Ref, ReactElement,
+    Ref,
 } from "react";
 import {FormattedMessage, useIntl} from "react-intl";
 import ReactMapGL, {

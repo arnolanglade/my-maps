@@ -21,7 +21,7 @@ import {
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import {EditionMarkerDrawer} from "./map/MarkerDrawer";
-import InteractiveMap, {InteractiveMapProvider, MapMarker} from "./map/InteractiveMap";
+import InteractiveMap, {InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
 const MapEdition: React.FC = () => {
