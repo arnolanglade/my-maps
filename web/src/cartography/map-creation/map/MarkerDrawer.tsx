@@ -351,7 +351,7 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
             PaperProps={{ component : ReadOnlyDrawerPaper }}
         >
             <DrawerHeaderWithTitle>
-                <Icon onClick={() => context.closeMarkerDrawer()}>
+                <Icon onClick={context.closeMarkerDrawer}>
                     <ChevronLeft/>
                 </Icon>
             </DrawerHeaderWithTitle>
