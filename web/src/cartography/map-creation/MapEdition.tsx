@@ -24,7 +24,7 @@ import {
 } from "./map/MapActions";
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
-import {MarkerDrawer} from "./map/MarkerDrawer";
+import {EditionMarkerDrawer} from "./map/MarkerDrawer";
 import InteractiveMap, {InteractiveMapProvider, MapMarker} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
@@ -124,7 +124,7 @@ const MapEdition: React.FC = () => {
                 />
 
                 <InteractiveMapProvider>
-                    <MarkerDrawer />
+                    <EditionMarkerDrawer />
 
                     <InteractiveMap
                         onSearchResultClear={hideSearchResultFromMap}
