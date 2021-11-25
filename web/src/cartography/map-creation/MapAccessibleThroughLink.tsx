@@ -3,7 +3,7 @@ import {useParams} from 'react-router-dom';
 import {getMap,} from './map/use-cases/map';
 import {Map} from "./map/domain/map";
 import {AppBar, Divider, IconButton as Icon, Paper, styled, Toolbar, Typography} from "@material-ui/core";
-import {MarkerDetail} from "./map/MarkerDrawer";
+import {MarkerDetail, ReadOnlyMarkerDrawer} from "./map/MarkerDrawer";
 import {ChevronLeft} from "@material-ui/icons";
 import {Marker} from "./map/domain/marker";
 import {InteractiveMapProvider, MapMarker, MapWithMarker} from "./map/InteractiveMap";
@@ -61,21 +61,7 @@ const MapAccessibleThroughLink: React.FC = () => {
             </AppBar>
             <AppContent>
                 <InteractiveMapProvider>
-                    <MenuDrawer
-                        open={Boolean(selectedMarker)}
-                        PaperProps={{ component : DrawerPaper }}
-                    >
-                        <DrawerHeaderWithTitle>
-                            <Icon onClick={closeMarkerDrawer}>
-                                <ChevronLeft/>
-                            </Icon>
-                        </DrawerHeaderWithTitle>
-                    <Divider />
-                        {
-                            selectedMarker &&
-                            <MarkerDetail isMarkerActionsDisplayed={false} />
-                        }
-                    </MenuDrawer>
+                    <ReadOnlyMarkerDrawer />
                     <MapWithMarker />
                 </InteractiveMapProvider>
             </AppContent>

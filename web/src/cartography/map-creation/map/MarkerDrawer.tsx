@@ -1,5 +1,5 @@
 import React, {ReactNode, useContext, useEffect, useState} from "react";
-import {Add, Delete, Edit, Check, Description, Link, Room} from "@material-ui/icons";
+import {Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft} from "@material-ui/icons";
 import {
     Divider,
     Grid,
@@ -11,9 +11,9 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper
+    styled, Paper, IconButton as Icon
 } from "@material-ui/core";
-import {IconButton, MarkerIcon, MenuDrawer} from "../../common";
+import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {useIntl} from "react-intl";
@@ -303,7 +303,7 @@ export const MarkerEditionForm: React.FC = () => {
     );
 };
 
-export const EditionDrawerPaper = styled(Paper)(({theme}) => ({
+const EditionDrawerPaper = styled(Paper)(({theme}) => ({
     position: 'absolute',
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
@@ -318,7 +318,7 @@ export const EditionDrawerPaper = styled(Paper)(({theme}) => ({
     },
 }));
 
-export const EditionMarkerDrawer: React.FC= () => {
+export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
 
     return (
@@ -327,6 +327,39 @@ export const EditionMarkerDrawer: React.FC= () => {
             PaperProps={{ component : EditionDrawerPaper }}
         >
         {context.isMarkerEditionModeEnabled ? <MarkerEditionForm /> : <MarkerDetail isMarkerActionsDisplayed={true}/>}
+        </MenuDrawer>
+    );
+};
+
+const ReadOnlyDrawerPaper = styled(Paper)(({theme}) => ({
+    position: 'absolute',
+    bottom: 0,
+    [theme.breakpoints.down('sm')]: {
+        width: '100%',
+        height: 'calc(100vh - 307px)',
+        top: 250,
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 500,
+    },
+}));
+
+export const ReadOnlyMarkerDrawer: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <MenuDrawer
+            open={Boolean(context.openedMarker)}
+            PaperProps={{ component : ReadOnlyDrawerPaper }}
+        >
+            <DrawerHeaderWithTitle>
+                <Icon onClick={() => context.closeMarkerDrawer()}>
+                    <ChevronLeft/>
+                </Icon>
+            </DrawerHeaderWithTitle>
+            <Divider />
+
+            <MarkerDetail isMarkerActionsDisplayed={false} />
         </MenuDrawer>
     );
 };
