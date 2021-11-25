@@ -397,15 +397,6 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
         return marker.isIdentifiedBy(context.openedMarker?.markerId()) && context.isMarkerEditionModeEnabled;
     }
 
-    const dragMarkerToNewLocationOnSelectedMap = (
-        marker: Marker,
-        newLatitude: number,
-        newLongitude: number
-    ) => {
-        context.moveMarker(marker, newLatitude, newLongitude);
-        context.refreshMap(context.map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
-    }
-
     const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
             <MapMarker
@@ -413,7 +404,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
                 marker={marker}
                 onClick={context.openMarkerDrawer}
                 draggable={isDraggableMarker(marker)}
-                onDraggedToNewLocation={dragMarkerToNewLocationOnSelectedMap}
+                onDraggedToNewLocation={context.moveMarker}
             />
         )
     ), [context.map, context.moveMarker, context.isMarkerEditionModeEnabled]);
@@ -425,7 +416,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
             onViewportChange={handleViewportChange}
             onSearchResultSelect={context.openSearchResultDrawer}
             onSearchResultClear={context.closeMarkerDrawer}
-            onSearchResultDrag={dragMarkerToNewLocationOnSelectedMap}
+            onSearchResultDrag={context.moveMarker}
             handleGeocoderViewportChange={handleViewportChange}
         >
             {children}
