@@ -426,7 +426,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
 
 type MarkerPosition = { latitude: number, longitude: number };
 
-const InteractiveMap: React.FC<MapGlProps> = ({
+export const InteractiveMap: React.FC<MapGlProps> = ({
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
@@ -476,5 +476,3 @@ const InteractiveMap: React.FC<MapGlProps> = ({
         </span>
     );
 };
-
-export default InteractiveMap;
