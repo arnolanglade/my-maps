@@ -73,18 +73,6 @@ const MarkerDetail: React.FC<{
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
 
-    const deleteMarkerFromSelectedMap = async (mapId: string, marker?: Marker) => {
-        if (!marker) return;
-        try {
-            const newMap = await deleteMarkerFromMap(mapId, marker);
-            context.refreshMap(newMap);
-            context.closeMarkerDrawer();
-            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
-        } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
-    }
-
     const marker = context.openedMarker;
 
     if (!marker) {
@@ -113,7 +101,7 @@ const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={() => deleteMarkerFromSelectedMap(context.map.mapId(), context.openedMarker)}
+                            onClick={context.deleteMarkerFromSelectedMap}
                         >
                             <Delete/>
                         </IconButton>

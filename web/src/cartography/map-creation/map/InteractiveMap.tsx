@@ -30,7 +30,7 @@ import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
-import {addMarkerToMap, editMarkerOnMap, getMap} from "./use-cases/map";
+import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap, getMap} from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
@@ -50,6 +50,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerDrawerOpened: () => boolean,
     addMarkerOnSelectedMap: () => void,
     editMarkerOnSelectedMap: () => void,
+    deleteMarkerFromSelectedMap: () => void,
     editMarker: (key: string, value: string|Category[]) => void,
 }>({
     map: Map.create(),
@@ -66,6 +67,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerDrawerOpened: () => false,
     addMarkerOnSelectedMap: () => false,
     editMarkerOnSelectedMap: () => false,
+    deleteMarkerFromSelectedMap: () => false,
     editMarker: (key: string, value: string|Category[]) => {},
 });
 
@@ -124,7 +126,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const addMarkerOnSelectedMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await addMarkerToMap(map.mapId(), openedMarker);
+            const newMap = await addMarkerToMap(mapId, openedMarker);
             closeMarkerDrawer();
             refreshMap(newMap);
             openMarkerDrawer(newMap.getLastAddedMarker());
@@ -136,9 +138,21 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const editMarkerOnSelectedMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await editMarkerOnMap(map.mapId(), openedMarker);
+            const newMap = await editMarkerOnMap(mapId, openedMarker);
             refreshMap(newMap);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
+    const deleteMarkerFromSelectedMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await deleteMarkerFromMap(mapId, openedMarker);
+            refreshMap(newMap);
+            closeMarkerDrawer();
+            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
@@ -160,6 +174,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             isMarkerDrawerOpened,
             addMarkerOnSelectedMap,
             editMarkerOnSelectedMap,
+            deleteMarkerFromSelectedMap,
             editMarker,
         }}>
             {children}
