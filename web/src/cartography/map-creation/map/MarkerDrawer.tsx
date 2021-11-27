@@ -168,7 +168,7 @@ export const MarkerDetail: React.FC<{
     );
 };
 
-const MarkerEditionForm: React.FC = () => {
+export const MarkerEditionForm: React.FC = () => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
 

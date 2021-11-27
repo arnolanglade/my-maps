@@ -1,6 +1,6 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {MarkerDetail} from "./MarkerDrawer";
+import {MarkerDetail, MarkerEditionForm} from "./MarkerDrawer";
 import IntlProvider from "../../../application/i18n";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "./domain/marker.test";
@@ -146,6 +146,36 @@ describe('Marker drawer', () => {
             fireEvent.click(screen.getByTestId('delete-action'));
 
             expect(deleteMarkerFromSelectedMap).toHaveBeenCalled();
+        });
+    });
+
+    describe('Marker Edition Form', () => {
+        test('should display the update button if the marker is already added on the map', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({markerId:'markerId'}),
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('update-action')).toBeInTheDocument();
+        });
+
+        test('should display the update add if the marker is not added on the map', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({markerId:''}),
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('add-action')).toBeInTheDocument();
         });
     });
 });
