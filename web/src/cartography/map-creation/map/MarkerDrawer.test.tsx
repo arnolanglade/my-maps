@@ -1,6 +1,6 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {MarkerDetail, MarkerEditionForm} from "./MarkerDrawer";
+import {MarkerDetail, MarkerEditionForm, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../application/i18n";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "./domain/marker.test";
@@ -374,6 +374,26 @@ describe('Marker drawer', () => {
             await waitFor(() => {
                 expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false);
             })
+        });
+    });
+    describe('Marker details', () => {
+        test('should close the drawer', async () => {
+            const closeMarkerDrawer = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        closeMarkerDrawer: closeMarkerDrawer,
+                        isMarkerDrawerOpened: () => true,
+                    }}>
+                        <ReadOnlyMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            fireEvent.click(screen.getByTestId('close-drawer'))
+
+            expect(closeMarkerDrawer).toHaveBeenCalled();
         });
     });
 });
