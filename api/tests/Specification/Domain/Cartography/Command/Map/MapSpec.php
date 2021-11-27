@@ -336,7 +336,6 @@ class MapSpec extends ObjectBehavior
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
                     'mapboxId' => 'poi.76574675',
-                    'addedToMap' => true,
                     'latitude' => 12.2679890987,
                     'longitude' => 87.213124322,
                     'name' => 'Bubar',

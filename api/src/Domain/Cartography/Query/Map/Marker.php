@@ -75,7 +75,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, addedToMap: bool, icon: string, color: string}
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, icon: string, color: string}
      */
     public function normalize(): array
     {
@@ -98,7 +98,6 @@ final class Marker implements ReadModel
             'description' => $this->description,
             'link' => $this->link,
             'categories' => $this->categories,
-            'addedToMap' => true,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
             'addedAt' => $this->addedAt,
         ] + $icon->toArray();

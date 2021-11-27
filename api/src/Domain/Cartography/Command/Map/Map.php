@@ -284,7 +284,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, addedToMap: bool, latitude: float, longitude: float, name: string, address: string, categories: string}>}
+     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
     {

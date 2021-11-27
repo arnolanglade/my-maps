@@ -18,7 +18,6 @@ export const aMarker = (state = {}) => new Marker({
             {code: 'bar', icon: ''},
             {code: 'museum', icon: ''}
         ],
-        addedToMap: true,
         hideOnMapAccessibleThroughLink: false,
         addedAt: '',
     },
@@ -54,7 +53,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar'},
                 {code: 'cat1', icon: ''},
             ],
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         }));
@@ -76,7 +74,6 @@ describe('Marker model', () => {
                 link: '',
                 color: '#f34b21',
                 categories: [],
-                addedToMap: false,
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '',
             })
@@ -117,6 +114,22 @@ describe('Marker model', () => {
                 name: 'new marker name',
             })
         );
+    });
+
+    test('should true if the marker is added on the map', async () => {
+        const marker = aMarker({
+            markerId: '',
+        });
+
+        expect(marker.isAddedToTheMap()).toBeTruthy();
+    });
+
+    test('should false if the marker is not added on the map', async () => {
+        const marker = aMarker({
+            markerId: 'markerId',
+        });
+
+        expect(marker.isAddedToTheMap()).toBeFalsy();
     });
 
     test('should edit marker categories and it updates icon depending on new categories', async () => {
@@ -190,7 +203,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
 
@@ -206,7 +218,6 @@ describe('Marker model', () => {
             link: 'marker link',
             categories: ['restaurant', 'bar'],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
     });
@@ -227,7 +238,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
 

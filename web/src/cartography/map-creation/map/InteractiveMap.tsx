@@ -140,6 +140,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         try {
             const newMap = await editMarkerOnMap(mapId, openedMarker);
             refreshMap(newMap);
+            openMarkerDrawer(openedMarker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));

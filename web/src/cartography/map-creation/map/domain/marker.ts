@@ -17,7 +17,6 @@ export class Marker {
         link: string,
         color: string,
         categories?: MarkerCategoryState[],
-        addedToMap: boolean,
         hideOnMapAccessibleThroughLink: boolean,
         addedAt: string,
     };
@@ -35,7 +34,6 @@ export class Marker {
             link: string,
             color: string,
             categories?: MarkerCategoryState[],
-            addedToMap: boolean,
             hideOnMapAccessibleThroughLink: boolean,
             addedAt: string,
         }
@@ -58,7 +56,6 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: searchResultProperties.extractMarkerCategory(),
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         });
@@ -77,7 +74,6 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: [],
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         });
@@ -128,7 +124,7 @@ export class Marker {
     }
 
     public isAddedToTheMap(): boolean {
-        return this.state.addedToMap;
+        return this.state.markerId !== '';
     }
 
     public isIdentifiedBy(markerId?: string): boolean {
@@ -184,7 +180,6 @@ export class Marker {
         link: string
         color: string,
         categories: string[],
-        addedToMap: boolean,
         hideOnMapAccessibleThroughLink: boolean,
     } {
         const categories = this.state.categories?.map((category: MarkerCategoryState): string => category.code) || [];

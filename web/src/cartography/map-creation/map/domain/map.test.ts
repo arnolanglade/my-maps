@@ -28,7 +28,6 @@ const aMap = (state = {}): Map => Map.fromState({
                         icon: 'bar',
                     },
                 ],
-                addedToMap: true,
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
@@ -81,7 +80,6 @@ describe('Map', () => {
                             icon: 'bar',
                         },
                     ],
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
                 },
@@ -228,7 +226,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
@@ -242,7 +239,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
@@ -256,7 +252,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 }
             ],
@@ -288,7 +283,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
             ],

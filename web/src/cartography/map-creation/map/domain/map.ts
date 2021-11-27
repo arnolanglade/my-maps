@@ -43,7 +43,6 @@ type MarkerState = {
     link: string
     color: string,
     categories?: MarkerCategoryState[],
-    addedToMap: boolean,
     hideOnMapAccessibleThroughLink: boolean
     addedAt: string
 }
