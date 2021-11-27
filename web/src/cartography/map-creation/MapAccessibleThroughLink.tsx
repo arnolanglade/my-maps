@@ -22,9 +22,8 @@ const MapAccessibleThroughLink: React.FC = () => (
             </Toolbar>
         </AppBar>
         <AppContent>
-                <ReadOnlyMarkerDrawer />
-                <MapWithMarker hideMapGeocode={true} />
-
+            <ReadOnlyMarkerDrawer />
+            <MapWithMarker hideMapGeocode={true} />
         </AppContent>
     </InteractiveMapProvider>
 );
