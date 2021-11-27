@@ -395,6 +395,55 @@ describe('Marker drawer', () => {
 
             expect(closeMarkerDrawer).toHaveBeenCalled();
         });
+
+        test('should hide marker information when the drawer is closed', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: jest.fn(),
+                        isMarkerDrawerOpened: () => false,
+                    }}>
+                        <ReadOnlyMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.getByText('marker name')).not.toBeVisible();
+        });
+
+        test('should display marker information when the drawer is opened', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: jest.fn(),
+                        isMarkerDrawerOpened: () => true,
+                    }}>
+                        <ReadOnlyMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.getByText('marker name')).toBeVisible();
+        });
+
+        test('should not display marker action', async () => {
+            const closeMarkerDrawer = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: closeMarkerDrawer,
+                        isMarkerDrawerOpened: () => true,
+                    }}>
+                        <ReadOnlyMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument();
+        });
     });
 });
 // describe('Marker drawer', () => {
