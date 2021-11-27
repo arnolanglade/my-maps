@@ -105,21 +105,6 @@ describe('Marker model', () => {
         ]);
     });
 
-
-    test('should edit marker name', async () => {
-        const marker = aMarker({
-            name: 'marker name',
-        });
-
-        expect(
-            marker.editName('new marker name')
-        ).toEqual(
-            aMarker({
-                name: 'new marker name',
-            })
-        );
-    });
-
     test('should edit marker property', async () => {
         const marker = aMarker({
             name: 'marker name',
@@ -160,62 +145,6 @@ describe('Marker model', () => {
                     {code: 'restaurant', icon: 'restaurant-icon'},
                     {code: 'park', icon: 'park-icon'},
                 ],
-            })
-        );
-    });
-
-    test('should edit marker description', async () => {
-        const marker = aMarker({
-            description: 'marker description',
-        });
-
-        expect(
-            marker.editDescription('new marker description')
-        ).toEqual(
-            aMarker({
-                description: 'new marker description',
-            })
-        );
-    });
-
-    test('should edit marker link', async () => {
-        const marker = aMarker({
-            link: 'marker link',
-        });
-
-        expect(
-            marker.editLink('new marker link')
-        ).toEqual(
-            aMarker({
-                link: 'new marker link',
-            })
-        );
-    });
-
-    test('should edit the property hideOnMapAccessibleThroughLink', async () => {
-        const marker = aMarker({
-            hideOnMapAccessibleThroughLink: false
-        });
-
-        expect(
-            marker.editHideOnMapAccessibleThroughLink(true)
-        ).toEqual(
-            aMarker({
-                hideOnMapAccessibleThroughLink: true
-            })
-        );
-    });
-
-    test('should edit marker address', async () => {
-        const marker = aMarker({
-            address: 'marker address',
-        });
-
-        expect(
-            marker.editAddress('new marker address')
-        ).toEqual(
-            aMarker({
-                address: 'new marker address',
             })
         );
     });
