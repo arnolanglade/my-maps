@@ -223,6 +223,7 @@ export const MarkerEditionForm: React.FC = () => {
                     value={context.openedMarker.address()}
                     label={formatMessage({id: 'address'})}
                     aria-label="marker-address"
+                    inputProps={{ "data-testid": "marker-address" }}
                     multiline
                     fullWidth={true}
                     onChange={
@@ -233,6 +234,7 @@ export const MarkerEditionForm: React.FC = () => {
                     value={context.openedMarker.description()}
                     label={formatMessage({id: 'description'})}
                     aria-label="marker-description"
+                    inputProps={{ "data-testid": "marker-description" }}
                     multiline
                     rows={8}
                     fullWidth={true}
@@ -244,6 +246,7 @@ export const MarkerEditionForm: React.FC = () => {
                     value={context.openedMarker.link()}
                     label={formatMessage({id: 'link'})}
                     aria-label="marker-link"
+                    inputProps={{ "data-testid": "marker-link" }}
                     fullWidth={true}
                     onChange={
                         (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('link', event.target.value)

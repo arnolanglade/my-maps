@@ -234,6 +234,74 @@ describe('Marker drawer', () => {
 
             expect(editMarker).toHaveBeenCalledWith('name', 'marker name');
         });
+
+        test('should edit the address of the marker', async () => {
+            const editMarker = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        editMarker: editMarker,
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.change(
+                screen.getByTestId('marker-address'),
+                {target: {value: 'marker address'}}
+            )
+
+            expect(editMarker).toHaveBeenCalledWith('address', 'marker address');
+        });
+
+        test.skip('should edit the description of the marker', async () => {
+            const editMarker = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        editMarker: editMarker,
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.change(
+                screen.getByTestId('marker-description'),
+                {target: {value: 'marker description'}}
+            )
+
+            expect(editMarker).toHaveBeenCalledWith('description', 'marker description');
+        });
+
+        test.skip('should edit the link of the marker', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const editMarker = jest.fn()
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker(),
+                            editMarker: editMarker,
+                        }}>
+                            <MarkerEditionForm />
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                )
+            })
+
+
+            fireEvent.change(
+                screen.getByTestId('marker-link'),
+                {target: {value: 'marker link'}}
+            )
+
+            expect(editMarker).toHaveBeenCalledWith('link', 'marker link');
+        });
     });
 });
 // describe('Marker drawer', () => {
