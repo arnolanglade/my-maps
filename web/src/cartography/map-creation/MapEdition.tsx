@@ -87,7 +87,7 @@ const MapEdition: React.FC = () => {
 
                 <InteractiveMapProvider>
                     <EditionMarkerDrawer />
-                    <InteractiveMap />
+                    <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
                 </InteractiveMapProvider>
 
                 <MapActionsContainer>

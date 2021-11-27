@@ -417,8 +417,11 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-export const MapWithMarker: React.FC<MapGlProps> = ({
+type MapWithMarker = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
+
+export const MapWithMarker: React.FC<MapWithMarker> = ({
     children,
+    onMarkerClick,
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
@@ -455,7 +458,10 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
             <MapMarker
                 key={marker.markerId()}
                 marker={marker}
-                onClick={context.openMarkerDrawer}
+                onClick={(marker: Marker) => {
+                    onMarkerClick && onMarkerClick(marker);
+                    context.openMarkerDrawer(marker);
+                }}
                 draggable={isDraggableMarker(marker)}
                 onDraggedToNewLocation={context.moveMarker}
             />
@@ -480,7 +486,7 @@ export const MapWithMarker: React.FC<MapGlProps> = ({
 
 type MarkerPosition = { latitude: number, longitude: number };
 
-export const InteractiveMap: React.FC<MapGlProps> = ({
+export const InteractiveMap: React.FC<MapWithMarker> = ({
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
