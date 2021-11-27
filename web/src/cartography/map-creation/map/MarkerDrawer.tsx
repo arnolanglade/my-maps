@@ -186,7 +186,7 @@ const MarkerEditionForm: React.FC = () => {
                             id="update-action"
                             title="cartography.sendForm"
                             placement="right"
-                            onClick={context.addMarkerOnSelectedMap}
+                            onClick={context.editMarkerOnSelectedMap}
                         >
                             <Check/>
                         </IconButton>
