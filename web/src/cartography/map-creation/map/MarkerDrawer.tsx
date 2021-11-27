@@ -24,22 +24,22 @@ import {toast} from "react-toastify";
 import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
-export const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
+const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
 }));
 
-export const MarkerCategory = styled(Chip)(({theme}) => ({
+const MarkerCategory = styled(Chip)(({theme}) => ({
     margin: theme.spacing(0.5, 0.5),
 }));
 
-export const MarkerInformation = styled("div")(({theme}) => ({
+const MarkerInformation = styled("div")(({theme}) => ({
     padding: theme.spacing(1),
     '& .MuiTextField-root': {
         marginTop: theme.spacing(2),
     },
 }));
 
-export const MarkerTitleContainer = styled("div")(({theme}) => ({
+const MarkerTitleContainer = styled("div")(({theme}) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
@@ -48,7 +48,7 @@ export const MarkerTitleContainer = styled("div")(({theme}) => ({
     justifyContent: 'flex-end',
 }));
 
-export const MarkerAction = styled("div")(() => ({
+const MarkerAction = styled("div")(() => ({
     textAlign: 'center',
 }));
 
@@ -65,7 +65,7 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
     </MarkerTitleContainer>
 );
 
-export const MarkerDetail: React.FC<{
+const MarkerDetail: React.FC<{
     isMarkerActionsDisplayed: boolean
 }> = ({
     isMarkerActionsDisplayed,
@@ -174,7 +174,7 @@ export const MarkerDetail: React.FC<{
     );
 };
 
-export const MarkerEditionForm: React.FC = () => {
+const MarkerEditionForm: React.FC = () => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [marker, setMarker] = useState<Marker>();
