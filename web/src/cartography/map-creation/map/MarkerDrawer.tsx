@@ -1,4 +1,4 @@
-import React, {ReactNode, useContext, useEffect, useState} from "react";
+import React, {ReactNode, useContext} from "react";
 import {Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft} from "@material-ui/icons";
 import {
     Divider,
@@ -17,11 +17,9 @@ import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../c
 import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {useIntl} from "react-intl";
-import {Marker} from "./domain/marker";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
-import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap} from "./use-cases/map";
 import {InteractiveMapContext} from "./InteractiveMap";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
