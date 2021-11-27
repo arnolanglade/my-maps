@@ -182,6 +182,7 @@ export const MarkerEditionForm: React.FC = () => {
                 <TextField
                     value={context.openedMarker.name()}
                     aria-label="marker-name"
+                    inputProps={{ "data-testid": "marker-name" }}
                     fullWidth={true}
                     onChange={
                         (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('name', event.target.value)

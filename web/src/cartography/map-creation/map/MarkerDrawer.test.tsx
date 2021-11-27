@@ -196,7 +196,6 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('add-action')).toBeInTheDocument();
         });
 
-
         test('should add the marker on the map', async () => {
             const addMarkerOnSelectedMap = jest.fn()
             render(
@@ -213,6 +212,27 @@ describe('Marker drawer', () => {
             fireEvent.click(screen.getByTestId('add-action'));
 
             expect(addMarkerOnSelectedMap).toHaveBeenCalled();
+        });
+
+        test('should edit the name of the marker', async () => {
+            const editMarker = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        editMarker: editMarker,
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.change(
+                screen.getByTestId('marker-name'),
+                {target: {value: 'marker name'}}
+            )
+
+            expect(editMarker).toHaveBeenCalledWith('name', 'marker name');
         });
     });
 });
