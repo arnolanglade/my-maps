@@ -63,7 +63,7 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
     </MarkerTitleContainer>
 );
 
-const MarkerDetail: React.FC<{
+export const MarkerDetail: React.FC<{
     isMarkerActionsDisplayed: boolean
 }> = ({
     isMarkerActionsDisplayed,
@@ -111,6 +111,7 @@ const MarkerDetail: React.FC<{
                     context.openedMarker.categories().map(
                         (category: MarkerCategoryState): ReactNode => (
                             <MarkerCategory
+                                data-testid="marker-categories"
                                 key={category.code}
                                 icon={<MarkerIcon icon={category.icon}/>}
                                 label={category.code}
@@ -122,7 +123,10 @@ const MarkerDetail: React.FC<{
                 <List dense>
                     {
                         context.openedMarker.address() &&
-                        <ListItem disableGutters>
+                        <ListItem
+                            disableGutters
+                            data-testid="marker-address"
+                        >
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
@@ -136,7 +140,10 @@ const MarkerDetail: React.FC<{
                     }
                     {
                         context.openedMarker.description() &&
-                        <ListItem disableGutters>
+                        <ListItem
+                            disableGutters
+                            data-testid="marker-description"
+                        >
                             <MarkerPropertyIcon>
                                 <Description />
                             </MarkerPropertyIcon>
@@ -145,7 +152,10 @@ const MarkerDetail: React.FC<{
                     }
                     {
                         context.openedMarker.link() &&
-                        <ListItem disableGutters>
+                        <ListItem
+                            disableGutters
+                            data-testid="marker-link"
+                        >
                             <MarkerPropertyIcon>
                                 <Link />
                             </MarkerPropertyIcon>

@@ -1,7 +1,7 @@
 import {Map} from "./map";
 import {aMarker} from "./marker.test";
 
-const aMap = (state = {}): Map => Map.fromState({
+export const aMap = (state = {}): Map => Map.fromState({
     ...{
         mapId: 'mapId',
         owner: 'arn0',

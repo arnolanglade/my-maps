@@ -1,155 +1,299 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
-import MarkerDrawer, {MarkerDetail} from "./MarkerDrawer";
+import {MarkerDetail} from "./MarkerDrawer";
 import IntlProvider from "../../../application/i18n";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "./domain/marker.test";
+import {InteractiveMapContext, InteractiveMapProvider} from "./InteractiveMap";
+import {AuthContext} from "../../../application/auth";
+import {aMap} from "./domain/map.test";
 
 describe('Marker drawer', () => {
     describe('Marker details', () => {
-        test('should display marker detail if edition mode is disabled', async () => {
+        test('should display the name of the marker', async () => {
             render(
                 <IntlProvider>
-                    <MarkerDrawer
-                        marker={aMarker({
-                            name: 'Marker name',
-                            address: 'Marker address',
-                            description: 'Marker description',
-                            categories: [
-                                {code: 'bar', icon: ''},
-                                {code: 'museum', icon: ''}
-                            ],
-                            link: 'http://url.com',
-                        })}
-                        isMarkerEditionModeEnabled={false}
-                        onAddMarkerToMap={jest.fn()}
-                        onSwitchMarkerEditionMode={jest.fn()}
-                        onDeleteMarkerFromMap={jest.fn()}
-                        onEditMarkerOnMap={jest.fn()}
-                        onMarkerUpdate={jest.fn()}
-                    />
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker()}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
 
             expect(screen.getByText('Marker name')).toBeInTheDocument();
-            expect(screen.getByText('Marker description')).toBeInTheDocument();
-            expect(screen.getByText('Marker address')).toBeInTheDocument();
-            expect(screen.getByText('bar')).toBeInTheDocument();
-            expect(screen.getByText('museum')).toBeInTheDocument();
-            expect(screen.getByText('http://url.com')).toBeInTheDocument();
-
-            expect(screen.getByTestId('delete-action')).toBeInTheDocument();
-            expect(screen.getByTestId('update-action')).toBeInTheDocument();
         });
 
-        test('should hide marker actions', async () => {
+        test('should hide the categories if the marker does have any marker categories', async () => {
             render(
                 <IntlProvider>
-                    <MarkerDetail
-                        marker={aMarker({
-                            addedToMap: false,
-                        })}
-                        isMarkerActionsDisplayed={false}
-                    />
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({categories: []})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
 
-            expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument()
+            expect(screen.queryByTestId('marker-categories')).not.toBeInTheDocument();
         });
 
-        test('should copy the marker description when cartographer click on it', async () => {
+        test('should hide the description if the marker does have any address', async () => {
             render(
                 <IntlProvider>
-                    <MarkerDetail
-                        marker={aMarker({
-                            address: 'Marker address',
-                        })}
-                        isMarkerActionsDisplayed={false}
-                    />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({address: ''})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
 
-            fireEvent.click(screen.getByText('Marker address'));
-
-            await waitFor(() => {
-                expect(screen.queryByText('Copied')).toBeInTheDocument()
-            })
-        });
-    });
-
-    describe('Marker edition form', () => {
-        test('should displays the marker form if marker edition mode is enabled', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
-            await act(async () => {
-                render(
-                    <IntlProvider>
-                        <MarkerDrawer
-                            marker={aMarker()}
-                            isMarkerEditionModeEnabled={true}
-                            onSwitchMarkerEditionMode={jest.fn()}
-                            onAddMarkerToMap={jest.fn()}
-                            onDeleteMarkerFromMap={jest.fn()}
-                            onEditMarkerOnMap={jest.fn()}
-                            onMarkerUpdate={jest.fn()}
-                        />
-                    </IntlProvider>
-                );
-            });
-
-            expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument();
+            expect(screen.queryByTestId('marker-address')).not.toBeInTheDocument();
         });
 
-        test('should display the add button if the marker is not added to the map', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
-            await act(async () => {
-                render(
-                    <IntlProvider>
-                        <MarkerDrawer
-                            marker={aMarker({
-                                addedToMap: false,
-                            })}
-                            isMarkerEditionModeEnabled={true}
-                            onSwitchMarkerEditionMode={jest.fn()}
-                            onAddMarkerToMap={jest.fn()}
-                            onDeleteMarkerFromMap={jest.fn()}
-                            onEditMarkerOnMap={jest.fn()}
-                            onMarkerUpdate={jest.fn()}
+        test('should hide the description if the marker does have any description', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({description: ''})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
                         />
-                    </IntlProvider>
-                );
-            });
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
 
-            expect(screen.getByTestId('add-action')).toBeInTheDocument();
+            expect(screen.queryByTestId('marker-description')).not.toBeInTheDocument();
         });
 
-        test('should display the update button if the marker is added to the map', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
-            await act(async () => {
-                render(
-                    <IntlProvider>
-                        <MarkerDrawer
-                            marker={aMarker({
-                                addedToMap: true,
-                            })}
-                            isMarkerEditionModeEnabled={true}
-                            onSwitchMarkerEditionMode={jest.fn()}
-                            onAddMarkerToMap={jest.fn()}
-                            onDeleteMarkerFromMap={jest.fn()}
-                            onEditMarkerOnMap={jest.fn()}
-                            onMarkerUpdate={jest.fn()}
+        test('should hide the description if the marker does have any link', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
                         />
-                    </IntlProvider>
-                );
-            });
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
 
-            expect(screen.getByTestId('update-action')).toBeInTheDocument();
+            expect(screen.queryByTestId('marker-link')).not.toBeInTheDocument();
+        });
+
+        test('should hide the marker action', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument();
+        });
+
+        test('should display the marker action', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={true}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-action')).toBeInTheDocument();
+        });
+
+        test('should enable the edition mode', async () => {
+            const enableMarkerEdition = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        enableMarkerEdition: enableMarkerEdition
+                    }}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={true}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.click(screen.getByTestId('update-action'));
+
+            expect(enableMarkerEdition).toHaveBeenCalled();
+        });
+
+        test('should delete the marker', async () => {
+            const deleteMarkerFromSelectedMap = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker(),
+                        deleteMarkerFromSelectedMap: deleteMarkerFromSelectedMap
+                    }}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={true}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.click(screen.getByTestId('delete-action'));
+
+            expect(deleteMarkerFromSelectedMap).toHaveBeenCalled();
         });
     });
 });
+// describe('Marker drawer', () => {
+//     describe('Marker details', () => {
+//         test('should display marker detail if edition mode is disabled', async () => {
+//             render(
+//                 <IntlProvider>
+//                     <MarkerDrawer
+//                         marker={aMarker({
+//                             name: 'Marker name',
+//                             address: 'Marker address',
+//                             description: 'Marker description',
+//                             categories: [
+//                                 {code: 'bar', icon: ''},
+//                                 {code: 'museum', icon: ''}
+//                             ],
+//                             link: 'http://url.com',
+//                         })}
+//                         isMarkerEditionModeEnabled={false}
+//                         onAddMarkerToMap={jest.fn()}
+//                         onSwitchMarkerEditionMode={jest.fn()}
+//                         onDeleteMarkerFromMap={jest.fn()}
+//                         onEditMarkerOnMap={jest.fn()}
+//                         onMarkerUpdate={jest.fn()}
+//                     />
+//                 </IntlProvider>
+//             );
+//
+//             expect(screen.getByText('Marker name')).toBeInTheDocument();
+//             expect(screen.getByText('Marker description')).toBeInTheDocument();
+//             expect(screen.getByText('Marker address')).toBeInTheDocument();
+//             expect(screen.getByText('bar')).toBeInTheDocument();
+//             expect(screen.getByText('museum')).toBeInTheDocument();
+//             expect(screen.getByText('http://url.com')).toBeInTheDocument();
+//
+//             expect(screen.getByTestId('delete-action')).toBeInTheDocument();
+//             expect(screen.getByTestId('update-action')).toBeInTheDocument();
+//         });
+//
+//         test('should hide marker actions', async () => {
+//             render(
+//                 <IntlProvider>
+//                     <MarkerDetail
+//                         marker={aMarker({
+//                             addedToMap: false,
+//                         })}
+//                         isMarkerActionsDisplayed={false}
+//                     />
+//                 </IntlProvider>
+//             );
+//
+//             expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument()
+//         });
+//
+//         test('should copy the marker description when cartographer click on it', async () => {
+//             render(
+//                 <IntlProvider>
+//                     <MarkerDetail
+//                         marker={aMarker({
+//                             address: 'Marker address',
+//                         })}
+//                         isMarkerActionsDisplayed={false}
+//                     />
+//                     <ToastContainer
+//                         position="bottom-right"
+//                         pauseOnFocusLoss
+//                     />
+//                 </IntlProvider>
+//             );
+//
+//             fireEvent.click(screen.getByText('Marker address'));
+//
+//             await waitFor(() => {
+//                 expect(screen.queryByText('Copied')).toBeInTheDocument()
+//             })
+//         });
+//     });
+//
+//     describe('Marker edition form', () => {
+//         test('should displays the marker form if marker edition mode is enabled', async () => {
+//             HttpMock.onGet('/categories').reply(200, []);
+//
+//             await act(async () => {
+//                 render(
+//                     <IntlProvider>
+//                         <MarkerDrawer
+//                             marker={aMarker()}
+//                             isMarkerEditionModeEnabled={true}
+//                             onSwitchMarkerEditionMode={jest.fn()}
+//                             onAddMarkerToMap={jest.fn()}
+//                             onDeleteMarkerFromMap={jest.fn()}
+//                             onEditMarkerOnMap={jest.fn()}
+//                             onMarkerUpdate={jest.fn()}
+//                         />
+//                     </IntlProvider>
+//                 );
+//             });
+//
+//             expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument();
+//         });
+//
+//         test('should display the add button if the marker is not added to the map', async () => {
+//             HttpMock.onGet('/categories').reply(200, []);
+//
+//             await act(async () => {
+//                 render(
+//                     <IntlProvider>
+//                         <MarkerDrawer
+//                             marker={aMarker({
+//                                 addedToMap: false,
+//                             })}
+//                             isMarkerEditionModeEnabled={true}
+//                             onSwitchMarkerEditionMode={jest.fn()}
+//                             onAddMarkerToMap={jest.fn()}
+//                             onDeleteMarkerFromMap={jest.fn()}
+//                             onEditMarkerOnMap={jest.fn()}
+//                             onMarkerUpdate={jest.fn()}
+//                         />
+//                     </IntlProvider>
+//                 );
+//             });
+//
+//             expect(screen.getByTestId('add-action')).toBeInTheDocument();
+//         });
+//
+//         test('should display the update button if the marker is added to the map', async () => {
+//             HttpMock.onGet('/categories').reply(200, []);
+//
+//             await act(async () => {
+//                 render(
+//                     <IntlProvider>
+//                         <MarkerDrawer
+//                             marker={aMarker({
+//                                 addedToMap: true,
+//                             })}
+//                             isMarkerEditionModeEnabled={true}
+//                             onSwitchMarkerEditionMode={jest.fn()}
+//                             onAddMarkerToMap={jest.fn()}
+//                             onDeleteMarkerFromMap={jest.fn()}
+//                             onEditMarkerOnMap={jest.fn()}
+//                             onMarkerUpdate={jest.fn()}
+//                         />
+//                     </IntlProvider>
+//                 );
+//             });
+//
+//             expect(screen.getByTestId('update-action')).toBeInTheDocument();
+//         });
+//     });
+// });

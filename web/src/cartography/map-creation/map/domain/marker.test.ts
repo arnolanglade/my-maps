@@ -118,7 +118,7 @@ describe('Marker model', () => {
 
     test('should true if the marker is added on the map', async () => {
         const marker = aMarker({
-            markerId: '',
+            markerId: 'markerId',
         });
 
         expect(marker.isAddedToTheMap()).toBeTruthy();
@@ -126,7 +126,7 @@ describe('Marker model', () => {
 
     test('should false if the marker is not added on the map', async () => {
         const marker = aMarker({
-            markerId: 'markerId',
+            markerId: '',
         });
 
         expect(marker.isAddedToTheMap()).toBeFalsy();
