@@ -164,6 +164,24 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('update-action')).toBeInTheDocument();
         });
 
+        test('should edit the marker properties', async () => {
+            const editMarkerOnSelectedMap = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({markerId:'markerId'}),
+                        editMarkerOnSelectedMap: editMarkerOnSelectedMap
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.click(screen.getByTestId('update-action'));
+
+            expect(editMarkerOnSelectedMap).toHaveBeenCalled();
+        });
+
         test('should display the update add if the marker is not added on the map', async () => {
             render(
                 <IntlProvider>
@@ -176,6 +194,25 @@ describe('Marker drawer', () => {
             );
 
             expect(screen.queryByTestId('add-action')).toBeInTheDocument();
+        });
+
+
+        test('should add the marker on the map', async () => {
+            const addMarkerOnSelectedMap = jest.fn()
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({markerId:''}),
+                        addMarkerOnSelectedMap: addMarkerOnSelectedMap
+                    }}>
+                        <MarkerEditionForm />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.click(screen.getByTestId('add-action'));
+
+            expect(addMarkerOnSelectedMap).toHaveBeenCalled();
         });
     });
 });
