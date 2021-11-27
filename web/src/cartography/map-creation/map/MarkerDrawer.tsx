@@ -293,7 +293,11 @@ export const EditionMarkerDrawer: React.FC = () => {
             open={context.isMarkerDrawerOpened()}
             PaperProps={{ component : EditionDrawerPaper }}
         >
-        {context.isMarkerEditionModeEnabled ? <MarkerEditionForm /> : <MarkerDetail isMarkerActionsDisplayed={true}/>}
+        {
+            context.isMarkerEditionModeEnabled ?
+            <MarkerEditionForm data-testid="marker-edition-form" /> :
+            <MarkerDetail data-testid="marker-detail" isMarkerActionsDisplayed={true} />
+        }
         </MenuDrawer>
     );
 };

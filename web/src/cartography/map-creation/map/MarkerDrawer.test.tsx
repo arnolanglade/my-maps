@@ -1,6 +1,6 @@
 import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {MarkerDetail, MarkerEditionForm, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
+import {EditionMarkerDrawer, MarkerDetail, MarkerEditionForm, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../application/i18n";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "./domain/marker.test";
@@ -375,8 +375,9 @@ describe('Marker drawer', () => {
                 expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false);
             })
         });
-    });
-    describe('Marker details', () => {
+    })
+
+    describe('Read Only Marker Drawer', () => {
         test('should close the drawer', async () => {
             const closeMarkerDrawer = jest.fn()
             render(
@@ -429,12 +430,11 @@ describe('Marker drawer', () => {
         });
 
         test('should not display marker action', async () => {
-            const closeMarkerDrawer = jest.fn()
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
                         openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: closeMarkerDrawer,
+                        closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
                     }}>
                         <ReadOnlyMarkerDrawer />
@@ -443,6 +443,65 @@ describe('Marker drawer', () => {
             )
 
             expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('Edition Marker Drawer', () => {
+        test('should display the marker edition form when the edition mode is enabled', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker({name: 'marker name'}),
+                            closeMarkerDrawer: jest.fn(),
+                            isMarkerDrawerOpened: () => true,
+                            isMarkerEditionModeEnabled: true,
+                        }}>
+                            <EditionMarkerDrawer />
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                )
+            });
+
+            await waitFor(() => {
+                expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument();
+            })
+        });
+
+        test.skip('should display the marker details form when the edition mode is disabled', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: jest.fn(),
+                        isMarkerDrawerOpened: () => true,
+                        isMarkerEditionModeEnabled: false,
+                    }}>
+                        <EditionMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.getByTestId('marker-detail')).toBeInTheDocument();
+        });
+
+        test('should display marker action when the marker details are deisplay', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: jest.fn(),
+                        isMarkerDrawerOpened: () => true,
+                        isMarkerEditionModeEnabled: false,
+                    }}>
+                        <EditionMarkerDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.getByTestId('marker-action')).toBeInTheDocument();
         });
     });
 });
