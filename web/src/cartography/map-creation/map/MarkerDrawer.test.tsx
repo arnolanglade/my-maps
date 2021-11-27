@@ -151,130 +151,173 @@ describe('Marker drawer', () => {
 
     describe('Marker Edition Form', () => {
         test('should display the update button if the marker is already added on the map', async () => {
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker({markerId:'markerId'}),
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            HttpMock.onGet('/categories').reply(200, []);
 
-            expect(screen.queryByTestId('update-action')).toBeInTheDocument();
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker({markerId: 'markerId'}),
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
+
+            await waitFor(() => {
+                expect(screen.queryByTestId('update-action')).toBeInTheDocument();
+            })
         });
 
         test('should edit the marker properties', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const editMarkerOnSelectedMap = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker({markerId:'markerId'}),
-                        editMarkerOnSelectedMap: editMarkerOnSelectedMap
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker({markerId: 'markerId'}),
+                            editMarkerOnSelectedMap: editMarkerOnSelectedMap
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
 
             fireEvent.click(screen.getByTestId('update-action'));
 
-            expect(editMarkerOnSelectedMap).toHaveBeenCalled();
+            await waitFor(() => {
+                expect(editMarkerOnSelectedMap).toHaveBeenCalled();
+            })
         });
 
         test('should display the update add if the marker is not added on the map', async () => {
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker({markerId:''}),
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            HttpMock.onGet('/categories').reply(200, []);
 
-            expect(screen.queryByTestId('add-action')).toBeInTheDocument();
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker({markerId: ''}),
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
+
+            await waitFor(() => {
+                expect(screen.queryByTestId('add-action')).toBeInTheDocument();
+            })
         });
 
         test('should add the marker on the map', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const addMarkerOnSelectedMap = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker({markerId:''}),
-                        addMarkerOnSelectedMap: addMarkerOnSelectedMap
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker({markerId: ''}),
+                            addMarkerOnSelectedMap: addMarkerOnSelectedMap
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
 
             fireEvent.click(screen.getByTestId('add-action'));
 
-            expect(addMarkerOnSelectedMap).toHaveBeenCalled();
+            await waitFor(() => {
+                expect(addMarkerOnSelectedMap).toHaveBeenCalled();
+            })
         });
 
         test('should edit the name of the marker', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker(),
-                        editMarker: editMarker,
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker(),
+                            editMarker: editMarker,
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                )
+            });
 
             fireEvent.change(
                 screen.getByTestId('marker-name'),
                 {target: {value: 'marker name'}}
             )
 
-            expect(editMarker).toHaveBeenCalledWith('name', 'marker name');
+            await waitFor(() => {
+                expect(editMarker).toHaveBeenCalledWith('name', 'marker name');
+            })
         });
 
         test('should edit the address of the marker', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker(),
-                        editMarker: editMarker,
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker(),
+                            editMarker: editMarker,
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
 
             fireEvent.change(
                 screen.getByTestId('marker-address'),
                 {target: {value: 'marker address'}}
             )
 
-            expect(editMarker).toHaveBeenCalledWith('address', 'marker address');
+            await waitFor(() => {
+                expect(editMarker).toHaveBeenCalledWith('address', 'marker address');
+            })
         });
 
         test.skip('should edit the description of the marker', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        openedMarker: aMarker(),
-                        editMarker: editMarker,
-                    }}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
+            act(() => {
+
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker(),
+                            editMarker: editMarker,
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
 
             fireEvent.change(
                 screen.getByTestId('marker-description'),
                 {target: {value: 'marker description'}}
             )
 
-            expect(editMarker).toHaveBeenCalledWith('description', 'marker description');
+            await waitFor(() => {
+                expect(editMarker).toHaveBeenCalledWith('description', 'marker description');
+            })
         });
 
         test.skip('should edit the link of the marker', async () => {
@@ -300,7 +343,37 @@ describe('Marker drawer', () => {
                 {target: {value: 'marker link'}}
             )
 
-            expect(editMarker).toHaveBeenCalledWith('link', 'marker link');
+            await waitFor(() => {
+                expect(editMarker).toHaveBeenCalledWith('link', 'marker link');
+            })
+        });
+
+        test.skip('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const editMarker = jest.fn()
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            openedMarker: aMarker(),
+                            editMarker: editMarker,
+                        }}>
+                            <MarkerEditionForm />
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                )
+            })
+
+
+            fireEvent.change(
+                screen.getByTestId('marker-hideOnMapAccessibleThroughLink'),
+                {target: {value: false}}
+            )
+
+            await waitFor(() => {
+                expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false);
+            })
         });
     });
 });
