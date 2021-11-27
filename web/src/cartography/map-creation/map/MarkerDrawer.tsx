@@ -177,64 +177,32 @@ const MarkerDetail: React.FC<{
 const MarkerEditionForm: React.FC = () => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
-    const [marker, setMarker] = useState<Marker>();
 
-    useEffect(() => {
-        setMarker(context.openedMarker)
-    }, [context]);
-
-    const addMarkerOnSelectedMap = async (mapId: string, marker: Marker) => {
-        try {
-            const newMap = await addMarkerToMap(mapId, marker);
-            context.closeMarkerDrawer();
-            context.refreshMap(newMap);
-            context.openMarkerDrawer(newMap.getLastAddedMarker());
-            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
-        } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
-    }
-
-    const editMarkerOnSelectedMap = async (mapId: string, marker: Marker) => {
-        try {
-            const newMap = await editMarkerOnMap(mapId, marker);
-            context.refreshMap(newMap);
-            context.openMarkerDrawer(marker);
-            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
-        } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
-    }
-
-    if (!marker) {
+    if (!context.openedMarker) {
         return null;
     }
 
-    const mapId = context.map.mapId();
-
     return (
         <>
-            <MarkerTitle icon={marker.icon()}>
+            <MarkerTitle icon={context.openedMarker.icon()}>
                 <TextField
-                    value={marker.name()}
+                    value={context.openedMarker.name()}
                     aria-label="marker-name"
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        setMarker(marker.editName(event.target.value));
-                    }}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('name', event.target.value)
+                    }
                 />
             </MarkerTitle>
             <Divider/>
             <MarkerAction data-testid="marker-action">
                 {
-                    marker.isAddedToTheMap() ?
+                    context.openedMarker.isAddedToTheMap() ?
                         <IconButton
                             id="update-action"
                             title="cartography.sendForm"
                             placement="right"
-                            onClick={() => {
-                                editMarkerOnSelectedMap(mapId, marker);
-                            }}
+                            onClick={context.addMarkerOnSelectedMap}
                         >
                             <Check/>
                         </IconButton>
@@ -243,9 +211,7 @@ const MarkerEditionForm: React.FC = () => {
                             id="add-action"
                             title="cartography.addMarker"
                             placement="right"
-                            onClick={() => {
-                                addMarkerOnSelectedMap(mapId, marker);
-                            }}
+                            onClick={context.addMarkerOnSelectedMap}
                         >
                             <Add/>
                         </IconButton>
@@ -255,48 +221,46 @@ const MarkerEditionForm: React.FC = () => {
             <Divider/>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
-                    value={marker.turnMarkerCategoriesToCategories()}
-                    onChange={(selectedCategories: Category[]): void => {
-                        setMarker(marker.editCategories(selectedCategories));
-                    }}
+                    value={context.openedMarker.turnMarkerCategoriesToCategories()}
+                    onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
                 />
                 <TextField
-                    value={marker.address()}
+                    value={context.openedMarker.address()}
                     label={formatMessage({id: 'address'})}
                     aria-label="marker-address"
                     multiline
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        setMarker(marker.editAddress(event.target.value));
-                    }}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('address', event.target.value)
+                    }
                 />
                 <TextField
-                    value={marker.description()}
+                    value={context.openedMarker.description()}
                     label={formatMessage({id: 'description'})}
                     aria-label="marker-description"
                     multiline
                     rows={8}
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        setMarker(marker.editDescription(event.target.value));
-                    }}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('description', event.target.value)
+                    }
                 />
                 <TextField
-                    value={marker.link()}
+                    value={context.openedMarker.link()}
                     label={formatMessage({id: 'link'})}
                     aria-label="marker-link"
                     fullWidth={true}
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>): void => {
-                        setMarker(marker.editLink(event.target.value));
-                    }}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('link', event.target.value)
+                    }
                 />
                 <FormControlLabel
                     control={
                         <Checkbox
-                            checked={marker.hideOnMapAccessibleThroughLink()}
-                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                setMarker(marker.editHideOnMapAccessibleThroughLink(event.target.checked));
-                            }}
+                            checked={context.openedMarker.hideOnMapAccessibleThroughLink()}
+                            onChange={
+                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.value)
+                            }
                             color="primary"
                         />
                     }

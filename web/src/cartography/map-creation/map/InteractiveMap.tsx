@@ -30,8 +30,10 @@ import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
-import {getMap} from "./use-cases/map";
+import {addMarkerToMap, editMarkerOnMap, getMap} from "./use-cases/map";
 import {useParams} from "react-router-dom";
+import {toast} from "react-toastify";
+import {Category} from "../marker-category/domain";
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
@@ -46,6 +48,9 @@ export const InteractiveMapContext = React.createContext<{
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
+    addMarkerOnSelectedMap: () => void,
+    editMarkerOnSelectedMap: () => void,
+    editMarker: (key: string, value: string|Category[]) => void,
 }>({
     map: Map.create(),
     openedMarker: undefined,
@@ -59,9 +64,13 @@ export const InteractiveMapContext = React.createContext<{
     disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
+    addMarkerOnSelectedMap: () => false,
+    editMarkerOnSelectedMap: () => false,
+    editMarker: (key: string, value: string|Category[]) => {},
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {
+    const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
     const [openedMarker, setOpenedMarker] = useState<Marker>();
@@ -91,9 +100,12 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(undefined);
         disableMarkerEdition();
     };
+    const editMarker = (key: string, value: string|Category[]) => {
+        setOpenedMarker(openedMarker?.editMarker(key, value));
+    };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
     const addMarkerManually = (marker: Marker) => {
         setOpenedMarker(marker);
@@ -109,6 +121,29 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
+    const addMarkerOnSelectedMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await addMarkerToMap(map.mapId(), openedMarker);
+            closeMarkerDrawer();
+            refreshMap(newMap);
+            openMarkerDrawer(newMap.getLastAddedMarker());
+            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+    const editMarkerOnSelectedMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await editMarkerOnMap(map.mapId(), openedMarker);
+            refreshMap(newMap);
+            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
     return (
         <InteractiveMapContext.Provider value={{
             map,
@@ -123,6 +158,9 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             disableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
+            addMarkerOnSelectedMap,
+            editMarkerOnSelectedMap,
+            editMarker,
         }}>
             {children}
         </InteractiveMapContext.Provider>

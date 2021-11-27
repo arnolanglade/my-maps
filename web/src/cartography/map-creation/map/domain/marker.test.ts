@@ -105,6 +105,35 @@ describe('Marker model', () => {
         ]);
     });
 
+
+    test('should edit marker name', async () => {
+        const marker = aMarker({
+            name: 'marker name',
+        });
+
+        expect(
+            marker.editName('new marker name')
+        ).toEqual(
+            aMarker({
+                name: 'new marker name',
+            })
+        );
+    });
+
+    test('should edit marker property', async () => {
+        const marker = aMarker({
+            name: 'marker name',
+        });
+
+        expect(
+            marker.editMarker('name', 'new marker name')
+        ).toEqual(
+            aMarker({
+                name: 'new marker name',
+            })
+        );
+    });
+
     test('should edit marker categories and it updates icon depending on new categories', async () => {
         const marker = aMarker({
             categories: [
@@ -114,7 +143,7 @@ describe('Marker model', () => {
         });
 
         expect(
-            marker.editCategories([
+            marker.editMarker('categories', [
                 new Category({
                     code: 'restaurant',
                     icon: 'restaurant-icon',
@@ -131,20 +160,6 @@ describe('Marker model', () => {
                     {code: 'restaurant', icon: 'restaurant-icon'},
                     {code: 'park', icon: 'park-icon'},
                 ],
-            })
-        );
-    });
-
-    test('should edit marker name', async () => {
-        const marker = aMarker({
-            name: 'marker name',
-        });
-
-        expect(
-            marker.editName('new marker name')
-        ).toEqual(
-            aMarker({
-                name: 'new marker name',
             })
         );
     });

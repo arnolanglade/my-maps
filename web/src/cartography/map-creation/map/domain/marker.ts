@@ -110,6 +110,27 @@ export class Marker {
         });
     }
 
+    public editMarker(key: string, value: string|Category[]): Marker {
+        let propertyValue;
+        if (key === 'categories') {
+            propertyValue = (value as Category[]).map((category: Category) => {
+                return {
+                    code: category.code,
+                    icon: category.icon
+                }
+            });
+
+            this.state.icon = iconSet.matchFirstIconCode(propertyValue.map((category: MarkerCategoryState): string => category.code));
+        } else {
+            propertyValue = value
+        }
+
+        return new Marker({
+            ...this.state,
+            ...{[key]: propertyValue}
+        });
+    }
+
     public color(): string {
         return this.state.color;
     }
