@@ -71,16 +71,14 @@ const MarkerDetail: React.FC<{
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
 
-    const marker = context.openedMarker;
-
-    if (!marker) {
+    if (!context.openedMarker) {
         return null;
     }
 
     return (
         <>
-            <MarkerTitle icon={marker.icon()}>
-                {marker.name()}
+            <MarkerTitle icon={context.openedMarker.icon()}>
+                {context.openedMarker.name()}
             </MarkerTitle>
             <Divider/>
             {
@@ -110,7 +108,7 @@ const MarkerDetail: React.FC<{
 
             <MarkerInformation>
                 {
-                    marker.categories().map(
+                    context.openedMarker.categories().map(
                         (category: MarkerCategoryState): ReactNode => (
                             <MarkerCategory
                                 key={category.code}
@@ -123,35 +121,35 @@ const MarkerDetail: React.FC<{
                 }
                 <List dense>
                     {
-                        marker.address() &&
+                        context.openedMarker.address() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
                             <CopyToClipboard
-                                text={marker.address()}
+                                text={context.openedMarker.address()}
                                 onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                             >
-                                <ListItemText primary={marker.address()} />
+                                <ListItemText primary={context.openedMarker.address()} />
                             </CopyToClipboard>
                         </ListItem>
                     }
                     {
-                        marker.description() &&
+                        context.openedMarker.description() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Description />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={marker.description()} />
+                            <ListItemText primary={context.openedMarker.description()} />
                         </ListItem>
                     }
                     {
-                        marker.link() &&
+                        context.openedMarker.link() &&
                         <ListItem disableGutters>
                             <MarkerPropertyIcon>
                                 <Link />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
+                            <ListItemText primary={<a href={context.openedMarker.link()}>{context.openedMarker.link()}</a>}/>
                         </ListItem>
                     }
                 </List>
