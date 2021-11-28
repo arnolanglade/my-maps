@@ -97,7 +97,7 @@ export const MarkerDetail: React.FC<{
                             id="delete-action"
                             title="cartography.deleteMarker"
                             placement="right"
-                            onClick={context.deleteMarkerFromSelectedMap}
+                            onClick={context.deleteMarkerFromTheMap}
                         >
                             <Delete/>
                         </IconButton>
@@ -197,7 +197,7 @@ export const MarkerEditionForm: React.FC = () => {
                             id="update-action"
                             title="cartography.sendForm"
                             placement="right"
-                            onClick={context.editMarkerOnSelectedMap}
+                            onClick={context.editMarkerOnTheMap}
                         >
                             <Check/>
                         </IconButton>
@@ -206,7 +206,7 @@ export const MarkerEditionForm: React.FC = () => {
                             id="add-action"
                             title="cartography.addMarker"
                             placement="right"
-                            onClick={context.addMarkerOnMap}
+                            onClick={context.addMarkerToTheMap}
                         >
                             <Add/>
                         </IconButton>

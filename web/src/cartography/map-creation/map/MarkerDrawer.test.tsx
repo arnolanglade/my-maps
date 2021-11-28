@@ -131,7 +131,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
                         openedMarker: aMarker(),
-                        deleteMarkerFromSelectedMap: deleteMarkerFromSelectedMap
+                        deleteMarkerFromTheMap: deleteMarkerFromSelectedMap
                     }}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={true}
@@ -176,7 +176,7 @@ describe('Marker drawer', () => {
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             openedMarker: aMarker({markerId: 'markerId'}),
-                            editMarkerOnSelectedMap: editMarkerOnSelectedMap
+                            editMarkerOnTheMap: editMarkerOnSelectedMap
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
@@ -220,7 +220,7 @@ describe('Marker drawer', () => {
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             openedMarker: aMarker({markerId: ''}),
-                            addMarkerOnMap: addMarkerOnSelectedMap
+                            addMarkerToTheMap: addMarkerOnSelectedMap
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>

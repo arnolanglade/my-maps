@@ -30,7 +30,7 @@ import {MapViewport,Map} from "./domain/map";
 import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
-import {addMarkerToMap, deleteMarkerFromMap, editMarkerOnMap, getMap} from "./use-cases/map";
+import * as usecase from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
@@ -46,9 +46,9 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
-    addMarkerOnMap: () => void,
-    editMarkerOnSelectedMap: () => void,
-    deleteMarkerFromSelectedMap: () => void,
+    addMarkerToTheMap: () => void,
+    editMarkerOnTheMap: () => void,
+    deleteMarkerFromTheMap: () => void,
     editMarker: (key: string, value: string|Category[]) => void,
 }>({
     map: Map.create(),
@@ -61,9 +61,9 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
-    addMarkerOnMap: () => false,
-    editMarkerOnSelectedMap: () => false,
-    deleteMarkerFromSelectedMap: () => false,
+    addMarkerToTheMap: () => false,
+    editMarkerOnTheMap: () => false,
+    deleteMarkerFromTheMap: () => false,
     editMarker: (key: string, value: string|Category[]) => {},
 });
 
@@ -76,7 +76,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const map = await getMap(mapId);
+            const map = await usecase.getMap(mapId);
             setMap(map);
         })();
     }, [mapId]);
@@ -119,10 +119,10 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
-    const addMarkerOnMap = async () => {
+    const addMarkerToTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await addMarkerToMap(mapId, openedMarker);
+            const newMap = await usecase.addMarkerToMap(mapId, openedMarker);
             closeMarkerDrawer();
             refreshMap(newMap);
             openMarkerDrawer(newMap.getLastAddedMarker());
@@ -131,10 +131,11 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
-    const editMarkerOnSelectedMap = async () => {
+
+    const editMarkerOnTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await editMarkerOnMap(mapId, openedMarker);
+            const newMap = await usecase.editMarkerOnMap(mapId, openedMarker);
             refreshMap(newMap);
             openMarkerDrawer(openedMarker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
@@ -143,10 +144,10 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         }
     }
 
-    const deleteMarkerFromSelectedMap = async () => {
+    const deleteMarkerFromTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await deleteMarkerFromMap(mapId, openedMarker);
+            const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
             refreshMap(newMap);
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
@@ -167,9 +168,9 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             enableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
-            addMarkerOnMap: addMarkerOnMap,
-            editMarkerOnSelectedMap,
-            deleteMarkerFromSelectedMap,
+            addMarkerToTheMap,
+            editMarkerOnTheMap,
+            deleteMarkerFromTheMap,
             editMarker,
         }}>
             {children}
