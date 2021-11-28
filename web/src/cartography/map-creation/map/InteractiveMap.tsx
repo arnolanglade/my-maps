@@ -86,6 +86,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     }
 
     const refreshMap = (map?: Map) => {setMap(map)};
+    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
@@ -110,14 +111,11 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         enableMarkerEdition();
         setMap(map.addMarker(marker));
     };
-
     const openSearchResultDrawer = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
-    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
     const addMarkerToTheMap = async () => {
         if (!openedMarker) return;
