@@ -206,7 +206,7 @@ export const MarkerEditionForm: React.FC = () => {
                             id="add-action"
                             title="cartography.addMarker"
                             placement="right"
-                            onClick={context.addMarkerOnSelectedMap}
+                            onClick={context.addMarkerOnMap}
                         >
                             <Add/>
                         </IconButton>

@@ -220,7 +220,7 @@ describe('Marker drawer', () => {
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             openedMarker: aMarker({markerId: ''}),
-                            addMarkerOnSelectedMap: addMarkerOnSelectedMap
+                            addMarkerOnMap: addMarkerOnSelectedMap
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>

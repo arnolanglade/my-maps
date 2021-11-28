@@ -46,7 +46,7 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
-    addMarkerOnSelectedMap: () => void,
+    addMarkerOnMap: () => void,
     editMarkerOnSelectedMap: () => void,
     deleteMarkerFromSelectedMap: () => void,
     editMarker: (key: string, value: string|Category[]) => void,
@@ -54,14 +54,14 @@ export const InteractiveMapContext = React.createContext<{
     map: Map.create(),
     openedMarker: undefined,
     isMarkerEditionModeEnabled: false,
-    openMarkerDrawer: (marker?: Marker) => {},
     addMarkerManually: (marker: Marker) => {},
+    openMarkerDrawer: (marker?: Marker) => {},
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
-    addMarkerOnSelectedMap: () => false,
+    addMarkerOnMap: () => false,
     editMarkerOnSelectedMap: () => false,
     deleteMarkerFromSelectedMap: () => false,
     editMarker: (key: string, value: string|Category[]) => {},
@@ -119,7 +119,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
 
-    const addMarkerOnSelectedMap = async () => {
+    const addMarkerOnMap = async () => {
         if (!openedMarker) return;
         try {
             const newMap = await addMarkerToMap(mapId, openedMarker);
@@ -160,14 +160,14 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             map,
             openedMarker,
             isMarkerEditionModeEnabled,
-            openMarkerDrawer,
             addMarkerManually,
+            openMarkerDrawer,
             closeMarkerDrawer,
             openSearchResultDrawer,
             enableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
-            addMarkerOnSelectedMap,
+            addMarkerOnMap: addMarkerOnMap,
             editMarkerOnSelectedMap,
             deleteMarkerFromSelectedMap,
             editMarker,
