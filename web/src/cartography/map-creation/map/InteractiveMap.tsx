@@ -313,7 +313,7 @@ type MapGlProps = InteractiveMapProps & {
     onSearchResultDrag?:  (marker: Marker, newLatitude: number, newLongitude: number) => void,
 }
 
-const MapGL: React.FC<MapGlProps> = ({
+export const MapGL: React.FC<MapGlProps> = ({
     hideMapGeocode,
     onSearchResultSelect,
     onSearchResultClear,
@@ -347,6 +347,7 @@ const MapGL: React.FC<MapGlProps> = ({
                     !hideMapGeocode && onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
                     <>
                         <MapGeocoder
+                            data-testid="map-geocoder"
                             onViewportChange={handleGeocoderViewportChange}
                             onSearchResultClear={() => {
                                 onSearchResultClear();
@@ -512,7 +513,7 @@ export const InteractiveMap: React.FC<MapWithMarker> = ({
     };
 
     return (
-        <span onContextMenu={openRightClickMenu}>
+        <span onContextMenu={openRightClickMenu} data-testid="interactive-map-container">
             <Menu
                 keepMounted
                 open={Boolean(rightClickMenuPosition)}

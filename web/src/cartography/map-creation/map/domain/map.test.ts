@@ -174,7 +174,7 @@ describe('Map', () => {
         }));
     });
 
-    test('should add a marker to the map', () => {
+    test('should add a search result marker to the map', () => {
         const map = aMap({
             markers: [],
         });
@@ -184,6 +184,18 @@ describe('Map', () => {
         const newMap = map.addMarker(marker);
 
         expect(newMap.markers()).toEqual([marker]);
+    });
+
+    test('should overwrite the previous search result marker by the new one', () => {
+        const map = aMap({
+            markers: [],
+        });
+
+        const mapWithFirstMarker = map.addMarker(aMarker({markerId: '', name: 'first'}));
+        const marker = aMarker({markerId: '', name: 'second'});
+        const mapWithSecondMarker = mapWithFirstMarker.addMarker(marker);
+
+        expect(mapWithSecondMarker.markers()).toEqual([marker]);
     });
 
     test('should remove search result from the markers', () => {

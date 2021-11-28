@@ -184,9 +184,12 @@ export class Map {
     }
 
     public addMarker(marker: Marker): Map {
+        const markers = this.state.markers
+            .filter((currentMarker: Marker) => !currentMarker.isIdentifiedBy(marker.markerId()))
+
         return new Map({
             ...this.state,
-            ...{markers: [...this.state.markers, marker]}
+            ...{markers: [...markers, marker]}
         });
     }
 
