@@ -513,7 +513,11 @@ export const InteractiveMap: React.FC<MapWithMarker> = ({
     };
 
     return (
-        <span onContextMenu={openRightClickMenu} data-testid="interactive-map-container">
+        <span
+            onContextMenu={openRightClickMenu}
+            onClick={() => setRightClickMenuPosition(undefined)}
+            data-testid="interactive-map-container"
+        >
             <Menu
                 keepMounted
                 open={Boolean(rightClickMenuPosition)}

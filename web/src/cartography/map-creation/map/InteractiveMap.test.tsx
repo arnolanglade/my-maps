@@ -68,7 +68,25 @@ describe('Interactive Map', () => {
                 expect(addMarkerManually).toHaveBeenCalled();
                 expect(screen.getByText('Add this marker on the map')).not.toBeVisible();
             })
+        });
 
+        test('should hide the context menu when I click on the map', async () => {
+            const addMarkerManually = jest.fn();
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap(),
+                        closeMarkerDrawer: jest.fn(),
+                        addMarkerManually: addMarkerManually,
+                    }}>
+                        <InteractiveMap />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            fireEvent.contextMenu(screen.getByTestId('interactive-map-container'));
+            fireEvent.click(screen.getByTestId('interactive-map-container'));
+            expect(screen.getByText('Add this marker on the map')).not.toBeVisible();
         });
     });
 });
