@@ -125,8 +125,16 @@ describe('Interactive Map', () => {
                 expect(screen.getByText('marker map')).toBeVisible();
             })
         });
+    });
 
-        test('should close the marker drawer when it is opened', async () => {
+    describe('Interactive Map Context', () => {
+        const MemoryMap = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
+            const context = useContext(InteractiveMapContext);
+
+            return <button data-testid={name} onClick={() => {executeMapAction(context)}} />
+        }
+
+        test('should open the marker drawer', async () => {
             HttpMock.onGet('/maps/mapId').reply(200, {});
 
             render(
@@ -141,12 +149,6 @@ describe('Interactive Map', () => {
                                         context.openMarkerDrawer(aMarker({name: 'marker map'}))
                                     }}
                                 />
-                                <MemoryMap
-                                    name="close-button"
-                                    executeMapAction={(context) => {
-                                        context.closeMarkerDrawer()
-                                    }}
-                                />
                             </InteractiveMapProvider>
                         </Route>
                     </MemoryRouter>
@@ -155,9 +157,8 @@ describe('Interactive Map', () => {
 
             await waitFor(() => {
                 fireEvent.click(screen.getByTestId('open-button'));
-                fireEvent.click(screen.getByTestId('close-button'));
 
-                expect(screen.queryByText('marker map')).not.toBeInTheDocument();
+                expect(screen.getByText('marker map')).toBeVisible();
             })
         });
     });
