@@ -162,9 +162,7 @@ describe('Marker drawer', () => {
                 );
             });
 
-            await waitFor(() => {
-                expect(screen.queryByTestId('update-action')).toBeInTheDocument();
-            })
+            await waitFor(() => expect(screen.queryByTestId('update-action')).toBeInTheDocument())
         });
 
         test('should edit the marker properties', async () => {
@@ -186,9 +184,7 @@ describe('Marker drawer', () => {
 
             fireEvent.click(screen.getByTestId('update-action'));
 
-            await waitFor(() => {
-                expect(editMarkerOnSelectedMap).toHaveBeenCalled();
-            })
+            await waitFor(() => expect(editMarkerOnSelectedMap).toHaveBeenCalled())
         });
 
         test('should display the update add if the marker is not added on the map', async () => {
@@ -206,9 +202,7 @@ describe('Marker drawer', () => {
                 );
             });
 
-            await waitFor(() => {
-                expect(screen.queryByTestId('add-action')).toBeInTheDocument();
-            })
+            await waitFor(() => expect(screen.queryByTestId('add-action')).toBeInTheDocument())
         });
 
         test('should add the marker on the map', async () => {
@@ -230,9 +224,7 @@ describe('Marker drawer', () => {
 
             fireEvent.click(screen.getByTestId('add-action'));
 
-            await waitFor(() => {
-                expect(addMarkerOnSelectedMap).toHaveBeenCalled();
-            })
+            await waitFor(() => expect(addMarkerOnSelectedMap).toHaveBeenCalled())
         });
 
         test('should edit the name of the marker', async () => {
@@ -257,9 +249,7 @@ describe('Marker drawer', () => {
                 {target: {value: 'marker name'}}
             )
 
-            await waitFor(() => {
-                expect(editMarker).toHaveBeenCalledWith('name', 'marker name');
-            })
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('name', 'marker name'))
         });
 
         test('should edit the address of the marker', async () => {
@@ -284,9 +274,7 @@ describe('Marker drawer', () => {
                 {target: {value: 'marker address'}}
             )
 
-            await waitFor(() => {
-                expect(editMarker).toHaveBeenCalledWith('address', 'marker address');
-            })
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('address', 'marker address'))
         });
 
         test.skip('should edit the description of the marker', async () => {
@@ -312,9 +300,7 @@ describe('Marker drawer', () => {
                 {target: {value: 'marker description'}}
             )
 
-            await waitFor(() => {
-                expect(editMarker).toHaveBeenCalledWith('description', 'marker description');
-            })
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('description', 'marker description'))
         });
 
         test.skip('should edit the link of the marker', async () => {
@@ -340,9 +326,7 @@ describe('Marker drawer', () => {
                 {target: {value: 'marker link'}}
             )
 
-            await waitFor(() => {
-                expect(editMarker).toHaveBeenCalledWith('link', 'marker link');
-            })
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('link', 'marker link'))
         });
 
         test.skip('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
@@ -368,9 +352,7 @@ describe('Marker drawer', () => {
                 {target: {value: false}}
             )
 
-            await waitFor(() => {
-                expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false);
-            })
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false))
         });
     })
 
@@ -462,9 +444,7 @@ describe('Marker drawer', () => {
                 )
             });
 
-            await waitFor(() => {
-                expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument();
-            })
+            await waitFor(() => expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument())
         });
 
         test.skip('should display the marker details form when the edition mode is disabled', async () => {
