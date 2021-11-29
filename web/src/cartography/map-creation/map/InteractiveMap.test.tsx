@@ -166,6 +166,41 @@ describe('Interactive Map', () => {
             await waitFor(() => expect(screen.getByTestId('marker-detail')).toBeVisible());
         });
 
+        test('should close an opened marker drawer', async () => {
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map'}))
+                                        }}
+                                    />
+                                    <MemoryMap
+                                        name="close-button"
+                                        executeMapAction={(context) => {
+                                            context.closeMarkerDrawer()
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('close-button'));
+
+            await waitFor(() => expect(screen.queryByTestId('marker-detail')).not.toBeInTheDocument());
+        });
+
         test('should edit marker properties', async () => {
             HttpMock.onPost().reply(200, {markers:[]});
             HttpMock.onGet('/categories').reply(200, []);
