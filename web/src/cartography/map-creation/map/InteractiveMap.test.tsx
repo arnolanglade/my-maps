@@ -170,7 +170,6 @@ describe('Interactive Map', () => {
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider>
                                     <EditionMarkerDrawer/>
-                                    <p>dfsqd</p>
                                     <MemoryMap
                                         name="open-button"
                                         executeMapAction={(context) => {
@@ -213,7 +212,6 @@ describe('Interactive Map', () => {
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider>
                                     <EditionMarkerDrawer/>
-                                    <p>dfsqd</p>
                                     <MemoryMap
                                         name="open-button"
                                         executeMapAction={(context) => {
