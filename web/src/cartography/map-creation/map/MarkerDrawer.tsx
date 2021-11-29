@@ -256,8 +256,9 @@ export const MarkerEditionForm: React.FC = () => {
                     control={
                         <Checkbox
                             checked={context.openedMarker.hideOnMapAccessibleThroughLink()}
+                            data-testid="marker-hideOnMapAccessibleThroughLink"
                             onChange={
-                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.value)
+                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.checked)
                             }
                             color="primary"
                         />

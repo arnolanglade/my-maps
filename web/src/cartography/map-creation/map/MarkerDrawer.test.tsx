@@ -340,11 +340,11 @@ describe('Marker drawer', () => {
             )
 
             fireEvent.change(
-                screen.getByTestId('marker-hideOnMapAccessibleThroughLink'),
-                {target: {value: false}}
+                screen.getByTestId('marker-hideOnMapAccessibleThroughLink').querySelector('input[type="checkbox"]'),
+                {target: {value: true}}
             )
 
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', false))
+            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', true))
         });
     })
 
