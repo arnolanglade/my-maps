@@ -131,7 +131,7 @@ export class Marker {
         return markerId === this.state.markerId;
     }
 
-    public editMarker(key: string, value: string|Category[]): Marker {
+    public editMarker(key: string, value: string|Category[]|boolean): Marker {
         let propertyValue;
         if (key === 'categories') {
             propertyValue = (value as Category[]).map((category: Category) => {

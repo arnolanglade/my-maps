@@ -324,7 +324,7 @@ describe('Marker drawer', () => {
             await waitFor(() => expect(editMarker).toHaveBeenCalledWith('link', 'http://new-url.com'))
         });
 
-        test.skip('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
+        test('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const editMarker = jest.fn()
@@ -339,10 +339,7 @@ describe('Marker drawer', () => {
                 </IntlProvider>
             )
 
-            fireEvent.change(
-                screen.getByTestId('marker-hideOnMapAccessibleThroughLink').querySelector('input[type="checkbox"]'),
-                {target: {value: true}}
-            )
+            fireEvent.click(screen.getByTestId('marker-hideOnMapAccessibleThroughLink').querySelector('input[type="checkbox"]'))
 
             await waitFor(() => expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', true))
         });
@@ -439,7 +436,7 @@ describe('Marker drawer', () => {
             await waitFor(() => expect(screen.getByTestId('marker-edition-form')).toBeInTheDocument())
         });
 
-        test.skip('should display the marker details form when the edition mode is disabled', async () => {
+        test('should display the marker details form when the edition mode is disabled', async () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{

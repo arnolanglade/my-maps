@@ -49,7 +49,7 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: () => void,
     editMarkerOnTheMap: () => void,
     deleteMarkerFromTheMap: () => void,
-    editMarker: (key: string, value: string|Category[]) => void,
+    editMarker: (key: string, value: string|Category[]|boolean) => void,
 }>({
     map: Map.create(),
     openedMarker: undefined,
@@ -64,7 +64,7 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: () => false,
     editMarkerOnTheMap: () => false,
     deleteMarkerFromTheMap: () => false,
-    editMarker: (key: string, value: string|Category[]) => {},
+    editMarker: (key: string, value: string|Category[]|boolean) => {},
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {
@@ -99,7 +99,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(undefined);
         disableMarkerEdition();
     };
-    const editMarker = (key: string, value: string|Category[]) => {
+    const editMarker = (key: string, value: string|Category[]|boolean) => {
         setOpenedMarker(openedMarker?.editMarker(key, value));
     };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
