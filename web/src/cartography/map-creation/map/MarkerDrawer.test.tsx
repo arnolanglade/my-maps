@@ -120,7 +120,7 @@ describe('Marker drawer', () => {
                 </IntlProvider>
             );
 
-            fireEvent.click(screen.getByTestId('update-action'));
+            fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
 
             expect(enableMarkerEdition).toHaveBeenCalled();
         });
