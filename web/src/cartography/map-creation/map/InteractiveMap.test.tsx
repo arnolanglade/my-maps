@@ -139,27 +139,31 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker drawer', async () => {
-            render(
-                <IntlProvider>
-                    <MemoryRouter initialEntries={["/maps/mapId"]}>
-                        <Route exact path="/maps/:mapId">
-                            <InteractiveMapProvider>
-                                <EditionMarkerDrawer/>
-                                <MemoryMap
-                                    name="open-button"
-                                    executeMapAction={(context) => {
-                                        context.openMarkerDrawer(aMarker({name: 'marker map'}))
-                                    }}
-                                />
-                            </InteractiveMapProvider>
-                        </Route>
-                    </MemoryRouter>
-                </IntlProvider>
-            );
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map'}))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
 
             fireEvent.click(await screen.findByTestId('open-button'));
 
-            await waitFor(() => expect(screen.getByText('marker map')).toBeVisible());
+            await waitFor(() => expect(screen.getByTestId('marker-detail')).toBeVisible());
         });
 
         test('should edit marker properties', async () => {
