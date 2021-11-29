@@ -135,8 +135,6 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {});
-
             render(
                 <IntlProvider>
                     <MemoryRouter initialEntries={["/maps/mapId"]}>
@@ -155,11 +153,9 @@ describe('Interactive Map', () => {
                 </IntlProvider>
             );
 
-            await waitFor(() => {
-                fireEvent.click(screen.getByTestId('open-button'));
+            fireEvent.click(await screen.findByTestId('open-button'));
 
-                expect(screen.getByText('marker map')).toBeVisible();
-            })
+            await waitFor(() => expect(screen.getByText('marker map')).toBeVisible());
         });
 
         test('should edit marker properties', async () => {
