@@ -411,9 +411,9 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-type MapWithMarker = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
+type MapWithMarkerProps = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
 
-export const MapWithMarker: React.FC<MapWithMarker> = ({
+export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     children,
     onMarkerClick,
     ...props
@@ -424,7 +424,6 @@ export const MapWithMarker: React.FC<MapWithMarker> = ({
         width: 500,
         height: 500,
     });
-
     const handleViewportChange = useCallback(
         (newMapViewport) => setMapViewport({
             ...newMapViewport,
@@ -480,7 +479,7 @@ export const MapWithMarker: React.FC<MapWithMarker> = ({
 
 type MarkerPosition = { latitude: number, longitude: number };
 
-export const InteractiveMap: React.FC<MapWithMarker> = ({
+export const InteractiveMap: React.FC<MapWithMarkerProps> = ({
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
