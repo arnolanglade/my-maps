@@ -9,6 +9,10 @@ import {aMap} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
 import {MemoryRouter, Route} from "react-router-dom";
 
+beforeEach(() => {
+    HttpMock.reset();
+});
+
 describe('Interactive Map', () => {
     describe('Map With Marker', () => {
         test('should close the marker drawer when a map is opened', async () => {
@@ -236,6 +240,75 @@ describe('Interactive Map', () => {
             fireEvent.click(screen.getByTestId('delete-action'));
 
             await waitFor(() => expect(screen.getByText('The marker has been deleted.')).toBeInTheDocument());
+        });
+
+        test('should add a marker on the map', async () => {
+            HttpMock.onPost('/maps/add-markers').reply(200, {
+                mapId: 'mapId',
+                owner: 'arn0',
+                name: 'map name',
+                description: 'description',
+                cartographersAllowedToEditMap: ['billy'],
+                accessibleThroughLink: false,
+                tag: 'city',
+                markers: [
+                    {
+                        markerId: 'markerId',
+                        mapboxId: 'id',
+                        icon: 'bar',
+                        latitude: 47.206724,
+                        longitude: -1.554783,
+                        name: 'name',
+                        address: 'address',
+                        description: 'marker description',
+                        link: 'marker link',
+                        color: '#FFF',
+                        categories: [
+                            {
+                                code: 'bar',
+                                icon: 'bar',
+                            },
+                        ],
+                        hideOnMapAccessibleThroughLink: false,
+                        addedAt: '2021-11-06 10:29:02.112856+00',
+                    },
+                ]
+            });
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openSearchResultDrawer(aMarker({
+                                                markerId: '',
+                                                name: 'marker map',
+                                            }))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                        <ToastContainer
+                            position="bottom-right"
+                            pauseOnFocusLoss
+                        />
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('add-action'));
+
+            await waitFor(() => expect(screen.getByText('The marker has been added.')).toBeInTheDocument());
+            expect(screen.getByTestId('marker-detail')).toBeVisible();
         });
     });
 });
