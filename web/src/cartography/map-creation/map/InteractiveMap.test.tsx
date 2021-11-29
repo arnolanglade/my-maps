@@ -161,7 +161,7 @@ describe('Interactive Map', () => {
                 )
             })
 
-            fireEvent.click(await screen.findByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('open-button'));
 
             await waitFor(() => expect(screen.getByTestId('marker-detail')).toBeVisible());
         });
@@ -198,14 +198,12 @@ describe('Interactive Map', () => {
                 )
             })
 
-            fireEvent.click(await screen.findByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('open-button'));
             fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
             fireEvent.click(screen.getByTestId('update-action'));
 
-            await waitFor(() => {
-                expect(screen.getByTestId('marker-detail')).toBeVisible();
-                expect(screen.getByText('The marker has been edited.')).toBeInTheDocument();
-            })
+            await waitFor(() => expect(screen.getByText('The marker has been edited.')).toBeInTheDocument());
+            expect(screen.getByTestId('marker-detail')).toBeVisible();
         });
 
         test('should delete a marker from the map', async () => {
