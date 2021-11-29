@@ -1,7 +1,6 @@
 import React, {useContext} from 'react';
 import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
 import {ToastContainer} from "react-toastify";
-import {Map} from "./domain/map";
 import IntlProvider from "../../../application/i18n";
 import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider, MapGL, MapWithMarker} from "./InteractiveMap";
 import {aMarker} from "./domain/marker.test";
@@ -52,29 +51,6 @@ describe('Interactive Map', () => {
             expect(screen.getByText('Add this marker on the map')).toBeVisible();
         });
 
-        test.skip('should add a marker manually and close the context menu', async () => {
-            const addMarkerManually = jest.fn();
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        closeMarkerDrawer: jest.fn(),
-                        addMarkerManually: addMarkerManually,
-                    }}>
-                        <InteractiveMap />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            fireEvent.contextMenu(screen.getByTestId('interactive-map-container'));
-            fireEvent.click(screen.getByText('Add this marker on the map'));
-
-            await waitFor(() => {
-                expect(addMarkerManually).toHaveBeenCalled();
-                expect(screen.getByText('Add this marker on the map')).not.toBeVisible();
-            })
-        });
-
         test('should hide the context menu when I click on the map', async () => {
             const addMarkerManually = jest.fn();
             render(
@@ -91,6 +67,7 @@ describe('Interactive Map', () => {
 
             fireEvent.contextMenu(screen.getByTestId('interactive-map-container'));
             fireEvent.click(screen.getByTestId('interactive-map-container'));
+
             expect(screen.getByText('Add this marker on the map')).not.toBeVisible();
         });
     });
