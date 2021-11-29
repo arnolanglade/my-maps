@@ -161,5 +161,87 @@ describe('Interactive Map', () => {
                 expect(screen.getByText('marker map')).toBeVisible();
             })
         });
+
+        test('should edit marker properties', async () => {
+            HttpMock.onPost().reply(200, {markers:[]});
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <EditionMarkerDrawer/>
+                                    <p>dfsqd</p>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({
+                                                markerId: 'markerId',
+                                                name: 'marker map',
+                                            }))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                        <ToastContainer
+                            position="bottom-right"
+                            pauseOnFocusLoss
+                        />
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(await screen.findByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
+            fireEvent.click(screen.getByTestId('update-action'));
+
+            await waitFor(() => {
+                expect(screen.getByTestId('marker-detail')).toBeVisible();
+                expect(screen.getByText('The marker has been edited.')).toBeInTheDocument();
+            })
+        });
+
+        test('should delete a marker from the map', async () => {
+            HttpMock.onDelete().reply(200, {markers:[]});
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <EditionMarkerDrawer/>
+                                    <p>dfsqd</p>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({
+                                                markerId: 'markerId',
+                                                name: 'marker map',
+                                            }))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                        <ToastContainer
+                            position="bottom-right"
+                            pauseOnFocusLoss
+                        />
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(await screen.findByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('delete-action'));
+
+            await waitFor(() => expect(screen.getByText('The marker has been deleted.')).toBeInTheDocument());
+        });
     });
 });

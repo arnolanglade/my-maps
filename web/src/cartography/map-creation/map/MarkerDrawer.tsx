@@ -76,7 +76,7 @@ export const MarkerDetail: React.FC<{
     }
 
     return (
-        <>
+        <span data-testid="marker-detail">
             <MarkerTitle icon={context.openedMarker.icon()}>
                 {context.openedMarker.name()}
             </MarkerTitle>
@@ -86,7 +86,7 @@ export const MarkerDetail: React.FC<{
                 <>
                     <MarkerAction data-testid="marker-action">
                         <IconButton
-                            id="update-action"
+                            id="enable-edition-mode-action"
                             title="cartography.updateMarker"
                             placement="left"
                             onClick={context.enableMarkerEdition}
@@ -164,7 +164,7 @@ export const MarkerDetail: React.FC<{
                     }
                 </List>
             </MarkerInformation>
-        </>
+        </span>
     );
 };
 
@@ -177,7 +177,7 @@ export const MarkerEditionForm: React.FC = () => {
     }
 
     return (
-        <>
+        <span data-testid="edition-marker-form">
             <MarkerTitle icon={context.openedMarker.icon()}>
                 <TextField
                     value={context.openedMarker.name()}
@@ -265,7 +265,7 @@ export const MarkerEditionForm: React.FC = () => {
                     label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
                 />
             </MarkerInformation>
-        </>
+        </span>
     );
 };
 
