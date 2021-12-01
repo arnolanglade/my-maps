@@ -11,7 +11,7 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon, Hidden, Button
+    styled, Paper, IconButton as Icon, Hidden, Button, Box
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
@@ -49,6 +49,15 @@ const MarkerTitleContainer = styled("div")(({theme}) => ({
 const MarkerAction = styled("div")(({theme}) => ({
     textAlign: 'center',
     padding: theme.spacing(1, 0),
+}));
+
+const MarkerCategories = styled(Box)(({theme}) => ({
+    display: 'flex',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    '& > *': {
+        margin: theme.spacing(0.5),
+    },
 }));
 
 const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
@@ -112,20 +121,29 @@ export const MarkerDetail: React.FC<{
             }
 
             <MarkerInformation>
-                {
-                    context.openedMarker.categories().map(
-                        (category: MarkerCategoryState): ReactNode => (
-                            <MarkerCategory
-                                data-testid="marker-categories"
-                                key={category.code}
-                                icon={<MarkerIcon icon={category.icon}/>}
-                                label={category.code}
-                                variant="outlined"
-                            />
-                        )
-                    )
-                }
                 <List dense>
+                    {
+                        <ListItem
+                            disableGutters
+                            data-testid="marker-address"
+                        >
+                            <MarkerCategories>
+                                {
+                                    context.openedMarker.categories().map(
+                                        (category: MarkerCategoryState): ReactNode => (
+                                            <MarkerCategory
+                                                data-testid="marker-categories"
+                                                key={category.code}
+                                                icon={<MarkerIcon icon={category.icon}/>}
+                                                label={category.code}
+                                                variant="outlined"
+                                            />
+                                        )
+                                    )
+                                }
+                            </MarkerCategories>
+                        </ListItem>
+                    }
                     {
                         context.openedMarker.address() &&
                         <ListItem
