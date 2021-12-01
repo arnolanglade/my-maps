@@ -18,7 +18,6 @@ export const aMarker = (state = {}) => new Marker({
             {code: 'bar', icon: ''},
             {code: 'museum', icon: ''}
         ],
-        addedToMap: true,
         hideOnMapAccessibleThroughLink: false,
         addedAt: '',
     },
@@ -54,7 +53,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar'},
                 {code: 'cat1', icon: ''},
             ],
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         }));
@@ -76,7 +74,6 @@ describe('Marker model', () => {
                 link: '',
                 color: '#f34b21',
                 categories: [],
-                addedToMap: false,
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '',
             })
@@ -105,6 +102,36 @@ describe('Marker model', () => {
         ]);
     });
 
+    test('should edit marker property', async () => {
+        const marker = aMarker({
+            name: 'marker name',
+        });
+
+        expect(
+            marker.editMarker('name', 'new marker name')
+        ).toEqual(
+            aMarker({
+                name: 'new marker name',
+            })
+        );
+    });
+
+    test('should true if the marker is added on the map', async () => {
+        const marker = aMarker({
+            markerId: 'markerId',
+        });
+
+        expect(marker.isAddedToTheMap()).toBeTruthy();
+    });
+
+    test('should false if the marker is not added on the map', async () => {
+        const marker = aMarker({
+            markerId: '',
+        });
+
+        expect(marker.isAddedToTheMap()).toBeFalsy();
+    });
+
     test('should edit marker categories and it updates icon depending on new categories', async () => {
         const marker = aMarker({
             categories: [
@@ -114,7 +141,7 @@ describe('Marker model', () => {
         });
 
         expect(
-            marker.editCategories([
+            marker.editMarker('categories', [
                 new Category({
                     code: 'restaurant',
                     icon: 'restaurant-icon',
@@ -131,76 +158,6 @@ describe('Marker model', () => {
                     {code: 'restaurant', icon: 'restaurant-icon'},
                     {code: 'park', icon: 'park-icon'},
                 ],
-            })
-        );
-    });
-
-    test('should edit marker name', async () => {
-        const marker = aMarker({
-            name: 'marker name',
-        });
-
-        expect(
-            marker.editName('new marker name')
-        ).toEqual(
-            aMarker({
-                name: 'new marker name',
-            })
-        );
-    });
-
-    test('should edit marker description', async () => {
-        const marker = aMarker({
-            description: 'marker description',
-        });
-
-        expect(
-            marker.editDescription('new marker description')
-        ).toEqual(
-            aMarker({
-                description: 'new marker description',
-            })
-        );
-    });
-
-    test('should edit marker link', async () => {
-        const marker = aMarker({
-            link: 'marker link',
-        });
-
-        expect(
-            marker.editLink('new marker link')
-        ).toEqual(
-            aMarker({
-                link: 'new marker link',
-            })
-        );
-    });
-
-    test('should edit the property hideOnMapAccessibleThroughLink', async () => {
-        const marker = aMarker({
-            hideOnMapAccessibleThroughLink: false
-        });
-
-        expect(
-            marker.editHideOnMapAccessibleThroughLink(true)
-        ).toEqual(
-            aMarker({
-                hideOnMapAccessibleThroughLink: true
-            })
-        );
-    });
-
-    test('should edit marker address', async () => {
-        const marker = aMarker({
-            address: 'marker address',
-        });
-
-        expect(
-            marker.editAddress('new marker address')
-        ).toEqual(
-            aMarker({
-                address: 'new marker address',
             })
         );
     });
@@ -246,7 +203,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
 
@@ -262,7 +218,6 @@ describe('Marker model', () => {
             link: 'marker link',
             categories: ['restaurant', 'bar'],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
     });
@@ -283,7 +238,6 @@ describe('Marker model', () => {
                 {code: 'bar', icon: 'bar-icon'},
             ],
             color: '#f34b21',
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false
         });
 

@@ -17,7 +17,6 @@ export class Marker {
         link: string,
         color: string,
         categories?: MarkerCategoryState[],
-        addedToMap: boolean,
         hideOnMapAccessibleThroughLink: boolean,
         addedAt: string,
     };
@@ -35,7 +34,6 @@ export class Marker {
             link: string,
             color: string,
             categories?: MarkerCategoryState[],
-            addedToMap: boolean,
             hideOnMapAccessibleThroughLink: boolean,
             addedAt: string,
         }
@@ -58,7 +56,6 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: searchResultProperties.extractMarkerCategory(),
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         });
@@ -77,7 +74,6 @@ export class Marker {
             link: '',
             color: '#f34b21',
             categories: [],
-            addedToMap: false,
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         });
@@ -103,11 +99,16 @@ export class Marker {
         return this.state.name;
     }
 
-    public editName(name: string): Marker {
-        return new Marker({
-            ...this.state,
-            ...{name}
-        });
+    public address(): string {
+        return this.state.address;
+    }
+
+    public description(): string {
+        return this.state.description;
+    }
+
+    public link(): string {
+        return this.state.link;
     }
 
     public color(): string {
@@ -118,77 +119,37 @@ export class Marker {
         return this.state.categories || [];
     }
 
-    public turnMarkerCategoriesToCategories(): Category[] {
-        return this.state.categories?.map((category: MarkerCategoryState): Category => {
-            return new Category({
-                code: category.code,
-                icon: category.icon
-            });
-        }) || [];
-    }
-
-    public editCategories(selectedCategories: Category[]): Marker {
-        const categories = selectedCategories.map((category: Category) => {
-            return {
-                code: category.code,
-                icon: category.icon
-            }
-        });
-
-        this.state.icon = iconSet.matchFirstIconCode(categories.map((category: MarkerCategoryState): string => category.code));
-
-        return new Marker({
-            ...this.state,
-            ...{categories}
-        });
-    }
-
-    public address(): string {
-        return this.state.address;
-    }
-
-    public editAddress(address: string): Marker {
-        return new Marker({
-            ...this.state,
-            ...{address}
-        });
-    }
-
-    public description(): string {
-        return this.state.description;
-    }
-
-    public editDescription(description: string): Marker {
-        return new Marker({
-            ...this.state,
-            ...{description}
-        });
-    }
-
-    public link(): string {
-        return this.state.link;
-    }
-
-    public editLink(link: string): Marker {
-        return new Marker({
-            ...this.state,
-            ...{link}
-        });
-    }
-
     public hideOnMapAccessibleThroughLink(): boolean {
         return this.state.hideOnMapAccessibleThroughLink;
     }
 
-    public editHideOnMapAccessibleThroughLink(hideOnMapAccessibleThroughLink: boolean): Marker {
-        return new Marker({
-            ...this.state,
-            ...{hideOnMapAccessibleThroughLink: hideOnMapAccessibleThroughLink}
-        });
+    public isAddedToTheMap(): boolean {
+        return this.state.markerId !== '';
     }
 
-    public isAddedToTheMap(): boolean {
-        return this.state.addedToMap;
+    public isIdentifiedBy(markerId?: string): boolean {
+        return markerId === this.state.markerId;
+    }
+
+    public editMarker(key: string, value: string|Category[]|boolean): Marker {
+        let propertyValue;
+        if (key === 'categories') {
+            propertyValue = (value as Category[]).map((category: Category) => {
+                return {
+                    code: category.code,
+                    icon: category.icon
+                }
+            });
+
+            this.state.icon = iconSet.matchFirstIconCode(propertyValue.map((category: MarkerCategoryState): string => category.code));
+        } else {
+            propertyValue = value
+        }
+
+        return new Marker({
+            ...this.state,
+            ...{[key]: propertyValue}
+        });
     }
 
     public move(latitude: number, longitude: number): Marker {
@@ -198,8 +159,13 @@ export class Marker {
         });
     }
 
-    public isIdentifiedBy(markerId: string): boolean {
-        return markerId === this.state.markerId;
+    public turnMarkerCategoriesToCategories(): Category[] {
+        return this.state.categories?.map((category: MarkerCategoryState): Category => {
+            return new Category({
+                code: category.code,
+                icon: category.icon
+            });
+        }) || [];
     }
 
     public toDataToSubmit(): {
@@ -214,7 +180,6 @@ export class Marker {
         link: string
         color: string,
         categories: string[],
-        addedToMap: boolean,
         hideOnMapAccessibleThroughLink: boolean,
     } {
         const categories = this.state.categories?.map((category: MarkerCategoryState): string => category.code) || [];

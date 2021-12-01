@@ -1,6 +1,7 @@
 import {Map} from "./map";
+import {aMarker} from "./marker.test";
 
-const aMap = (state = {}): Map => Map.fromState({
+export const aMap = (state = {}): Map => Map.fromState({
     ...{
         mapId: 'mapId',
         owner: 'arn0',
@@ -27,7 +28,6 @@ const aMap = (state = {}): Map => Map.fromState({
                         icon: 'bar',
                     },
                 ],
-                addedToMap: true,
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
@@ -80,7 +80,6 @@ describe('Map', () => {
                             icon: 'bar',
                         },
                     ],
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
                 },
@@ -175,6 +174,56 @@ describe('Map', () => {
         }));
     });
 
+    test('should add a search result marker to the map', () => {
+        const map = aMap({
+            markers: [],
+        });
+
+        const marker = aMarker();
+
+        const newMap = map.addMarker(marker);
+
+        expect(newMap.markers()).toEqual([marker]);
+    });
+
+    test('should overwrite the previous search result marker by the new one', () => {
+        const map = aMap({
+            markers: [],
+        });
+
+        const mapWithFirstMarker = map.addMarker(aMarker({markerId: '', name: 'first'}));
+        const marker = aMarker({markerId: '', name: 'second'});
+        const mapWithSecondMarker = mapWithFirstMarker.addMarker(marker);
+
+        expect(mapWithSecondMarker.markers()).toEqual([marker]);
+    });
+
+    test('should remove search result from the markers', () => {
+        const map = aMap({
+            markers: [
+                {markerId: 'markerId'},
+                {markerId: 'otherMarkerId'},
+                {markerId: ''},
+            ],
+        });
+        const newMap = map.removeSearchResultMarker();
+
+        expect(newMap.markers()).toHaveLength(2);
+    });
+
+    test('should get a marker by its id', () => {
+        const map = aMap({
+            markers: [
+                {markerId: 'markerId'},
+                {markerId: 'otherMarkerId'},
+            ],
+        });
+
+        expect(
+            map.getMarkerById('otherMarkerId').markerId()
+        ).toEqual('otherMarkerId');
+    });
+
     test('should refresh map viewport when the map has markers added on it', () => {
         const mapWithMarkers = aMap({
             markers: [
@@ -189,7 +238,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
@@ -203,7 +251,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
@@ -217,7 +264,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 }
             ],
@@ -249,7 +295,6 @@ describe('Map', () => {
                     description: 'marker description',
                     link: 'marker link',
                     color: '#FFF',
-                    addedToMap: true,
                     hideOnMapAccessibleThroughLink: false
                 },
             ],

@@ -170,7 +170,6 @@ class MapSpec extends ObjectBehavior
                         ['code' => 'alcohol', 'icon' => ''],
                         ['code' => 'bar', 'icon' => 'bar'],
                     ],
-                    'addedToMap' => true,
                     'hideOnMapAccessibleThroughLink' => false,
                     'addedAt' =>'2021-11-06 10:29:02.112856+00',
                     'icon' => 'bar',
