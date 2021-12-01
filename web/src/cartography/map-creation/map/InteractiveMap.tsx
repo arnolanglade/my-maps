@@ -39,6 +39,7 @@ export const InteractiveMapContext = React.createContext<{
     map: Map,
     openedMarker?: Marker,
     searchResult?: Marker,
+    defaultMapViewport: MapViewport,
     isMarkerEditionModeEnabled: boolean,
     openMarkerDrawer: (marker?: Marker) => void,
     addMarkerManually: (marker: Marker) => void,
@@ -56,6 +57,7 @@ export const InteractiveMapContext = React.createContext<{
     map: Map.create(),
     openedMarker: undefined,
     searchResult: undefined,
+    defaultMapViewport: {width: 1, height: 1},
     isMarkerEditionModeEnabled: false,
     addMarkerManually: (marker: Marker) => {},
     openMarkerDrawer: (marker?: Marker) => {},
@@ -78,17 +80,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await usecase.getMap(mapId);
-            setMap(map);
-        })();
-    }, [mapId]);
-
-    if (!map) {
-        return null;
-    }
+    const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
 
     const refreshMap = (map?: Map) => {setMap(map)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
@@ -102,18 +94,18 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const isMarkerDrawerOpened = (): boolean => {
         return Boolean(openedMarker);
     };
-    const closeMarkerDrawer = () => {
+    const closeMarkerDrawer = useCallback(() => {
         setOpenedMarker(undefined);
         hideSearchResultMarker();
         disableMarkerEdition();
-    };
+    }, [setOpenedMarker]);
     const editMarker = (key: string, value: string|Category[]|boolean) => {
         setOpenedMarker(openedMarker?.editMarker(key, value));
     };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSearchResult(searchResult?.move(newLatitude, newLongitude))
         setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
     const isDraggableMarker = (marker: Marker): boolean => {
         return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
@@ -121,7 +113,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const addMarkerManually = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
-        setMap(map.addMarker(marker));
+        setMap(map?.addMarker(marker));
     };
     const openSearchResultDrawer = (marker: Marker) => {
         displaySearchResultMarker(marker);
@@ -167,11 +159,25 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         }
     }
 
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const map = await usecase.getMap(mapId);
+            setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+            setMap(map);
+            closeMarkerDrawer();
+        })();
+    }, [mapId, closeMarkerDrawer]);
+
+    if (!map) {
+        return null;
+    }
+
     return (
         <InteractiveMapContext.Provider value={{
             map,
             openedMarker,
             searchResult,
+            defaultMapViewport,
             isMarkerEditionModeEnabled,
             addMarkerManually,
             openMarkerDrawer,
@@ -421,10 +427,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
 }) => {
     const context = useContext(InteractiveMapContext);
 
-    const [mapViewport, setMapViewport] = useState<MapViewport>({
-        width: 500,
-        height: 500,
-    });
+    const [mapViewport, setMapViewport] = useState<MapViewport>();
     const handleViewportChange = useCallback(
         (newMapViewport) => setMapViewport({
             ...newMapViewport,
@@ -433,16 +436,9 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         [setMapViewport]
     );
 
-    const initializeMap = useCallback(
-        () => {
-            handleViewportChange(context.map.refreshViewport(mapViewport));
-            context.closeMarkerDrawer();
-        },
-        [context, mapViewport, handleViewportChange]
-    );
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    useEffect(initializeMap, [context.map.mapId()]);
+    useEffect(() => {
+        handleViewportChange(context.defaultMapViewport);
+    }, [context.defaultMapViewport, handleViewportChange]);
 
     const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
