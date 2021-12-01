@@ -42,6 +42,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerEditionModeEnabled: boolean,
     openMarkerDrawer: (marker?: Marker) => void,
     addMarkerManually: (marker: Marker) => void,
+    isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
     enableMarkerEdition: () => void,
@@ -58,6 +59,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerEditionModeEnabled: false,
     addMarkerManually: (marker: Marker) => {},
     openMarkerDrawer: (marker?: Marker) => {},
+    isDraggableMarker: (marker?: Marker) => false,
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
     enableMarkerEdition: () => {},
@@ -113,6 +115,9 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(marker.move(newLatitude, newLongitude));
         setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
+    }
     const addMarkerManually = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
@@ -171,6 +176,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             addMarkerManually,
             openMarkerDrawer,
             closeMarkerDrawer,
+            isDraggableMarker,
             openSearchResultDrawer,
             enableMarkerEdition,
             moveMarker,
@@ -437,10 +443,6 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         refreshViewport();
     }, [context.map.mapId()]);
 
-    const isDraggableMarker = (marker: Marker): boolean => {
-        return marker.isIdentifiedBy(context.openedMarker?.markerId()) && context.isMarkerEditionModeEnabled;
-    }
-
     const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
             <MapMarker
@@ -450,7 +452,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
                     onMarkerClick && onMarkerClick(marker);
                     context.openMarkerDrawer(marker);
                 }}
-                draggable={isDraggableMarker(marker)}
+                draggable={context.isDraggableMarker(marker)}
                 onDraggedToNewLocation={context.moveMarker}
             />
         )
