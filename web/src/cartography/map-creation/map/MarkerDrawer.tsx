@@ -11,12 +11,12 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon, Hidden
+    styled, Paper, IconButton as Icon, Hidden, Button
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
@@ -46,8 +46,9 @@ const MarkerTitleContainer = styled("div")(({theme}) => ({
     justifyContent: 'flex-end',
 }));
 
-const MarkerAction = styled("div")(() => ({
+const MarkerAction = styled("div")(({theme}) => ({
     textAlign: 'center',
+    padding: theme.spacing(1, 0),
 }));
 
 const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
@@ -85,22 +86,26 @@ export const MarkerDetail: React.FC<{
                 isMarkerActionsDisplayed &&
                 <>
                     <MarkerAction data-testid="marker-action">
-                        <IconButton
-                            id="enable-edition-mode-action"
-                            title="cartography.updateMarker"
-                            placement="left"
+                        <Button
+                            data-testid="enable-edition-mode-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.enableMarkerEdition}
+                            startIcon={<Edit />}
                         >
-                            <Edit/>
-                        </IconButton>
-                        <IconButton
-                            id="delete-action"
-                            title="cartography.deleteMarker"
-                            placement="right"
+                            <FormattedMessage id="edit" />
+                        </Button>
+                        {' '}
+                        <Button
+                            data-testid="delete-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.deleteMarkerFromTheMap}
+                            startIcon={<Delete />}
                         >
-                            <Delete/>
-                        </IconButton>
+
+                            <FormattedMessage id="delete" />
+                        </Button>
                     </MarkerAction>
                     <Divider/>
                 </>
@@ -193,23 +198,25 @@ export const MarkerEditionForm: React.FC = () => {
             <MarkerAction data-testid="marker-action">
                 {
                     context.openedMarker.isAddedToTheMap() ?
-                        <IconButton
-                            id="update-action"
-                            title="cartography.sendForm"
-                            placement="right"
+                        <Button
+                            data-testid="update-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.editMarkerOnTheMap}
+                            startIcon={<Check />}
                         >
-                            <Check/>
-                        </IconButton>
+                            <FormattedMessage id="validate" />
+                        </Button>
                         :
-                        <IconButton
-                            id="add-action"
-                            title="cartography.addMarker"
-                            placement="right"
+                        <Button
+                            data-testid="add-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.addMarkerToTheMap}
+                            startIcon={<Add />}
                         >
-                            <Add/>
-                        </IconButton>
+                            <FormattedMessage id="add" />
+                        </Button>
                 }
 
             </MarkerAction>
