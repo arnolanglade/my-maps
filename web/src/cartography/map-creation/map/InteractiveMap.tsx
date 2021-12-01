@@ -441,6 +441,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         [context, mapViewport, handleViewportChange]
     );
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     useEffect(initializeMap, [context.map.mapId()]);
 
     const markers = useMemo(() => context.map.markers().map(
