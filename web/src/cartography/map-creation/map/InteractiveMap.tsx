@@ -441,9 +441,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         [context, mapViewport, handleViewportChange]
     );
 
-    useEffect(() => {
-        initializeMap();
-    }, [context.map.mapId()]);
+    useEffect(initializeMap, [context.map.mapId()]);
 
     const markers = useMemo(() => context.map.markers().map(
         (marker: Marker) => (
