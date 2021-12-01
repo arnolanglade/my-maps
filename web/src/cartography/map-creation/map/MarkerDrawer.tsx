@@ -13,7 +13,7 @@ import {
     Checkbox,
     styled, Paper, IconButton as Icon, Hidden, Button
 } from "@material-ui/core";
-import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../common";
+import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
@@ -31,7 +31,7 @@ const MarkerCategory = styled(Chip)(({theme}) => ({
 }));
 
 const MarkerInformation = styled("div")(({theme}) => ({
-    padding: theme.spacing(1),
+    padding: theme.spacing(0, 1),
     '& .MuiTextField-root': {
         marginTop: theme.spacing(2),
     },
@@ -194,7 +194,67 @@ export const MarkerEditionForm: React.FC = () => {
                     }
                 />
             </MarkerTitle>
-            <Divider/>
+            <MarkerInformation data-testid="marker-edition-form">
+                <CategoryAutocomplete
+                    value={context.openedMarker.turnMarkerCategoriesToCategories()}
+                    onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
+                />
+                <TextField
+                    value={context.openedMarker.address()}
+                    label={formatMessage({id: 'address'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
+                    aria-label="marker-address"
+                    inputProps={{ "data-testid": "marker-address" }}
+                    multiline
+                    fullWidth={true}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('address', event.target.value)
+                    }
+                />
+                <TextField
+                    value={context.openedMarker.description()}
+                    label={formatMessage({id: 'description'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
+                    aria-label="marker-description"
+                    inputProps={{ "data-testid": "marker-description" }}
+                    multiline
+                    rows={8}
+                    fullWidth={true}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('description', event.target.value)
+                    }
+                />
+                <TextField
+                    value={context.openedMarker.link()}
+                    label={formatMessage({id: 'link'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
+                    aria-label="marker-link"
+                    inputProps={{ "data-testid": "marker-link" }}
+                    fullWidth={true}
+                    onChange={
+                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('link', event.target.value)
+                    }
+                />
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                            checked={context.openedMarker.hideOnMapAccessibleThroughLink()}
+                            data-testid="marker-hideOnMapAccessibleThroughLink"
+                            onChange={
+                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.checked)
+                            }
+                            color="primary"
+                        />
+                    }
+                    label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
+                />
+            </MarkerInformation>
             <MarkerAction data-testid="marker-action">
                 {
                     context.openedMarker.isAddedToTheMap() ?
@@ -220,59 +280,6 @@ export const MarkerEditionForm: React.FC = () => {
                 }
 
             </MarkerAction>
-            <Divider/>
-            <MarkerInformation data-testid="marker-edition-form">
-                <CategoryAutocomplete
-                    value={context.openedMarker.turnMarkerCategoriesToCategories()}
-                    onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
-                />
-                <TextField
-                    value={context.openedMarker.address()}
-                    label={formatMessage({id: 'address'})}
-                    aria-label="marker-address"
-                    inputProps={{ "data-testid": "marker-address" }}
-                    multiline
-                    fullWidth={true}
-                    onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('address', event.target.value)
-                    }
-                />
-                <TextField
-                    value={context.openedMarker.description()}
-                    label={formatMessage({id: 'description'})}
-                    aria-label="marker-description"
-                    inputProps={{ "data-testid": "marker-description" }}
-                    multiline
-                    rows={8}
-                    fullWidth={true}
-                    onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('description', event.target.value)
-                    }
-                />
-                <TextField
-                    value={context.openedMarker.link()}
-                    label={formatMessage({id: 'link'})}
-                    aria-label="marker-link"
-                    inputProps={{ "data-testid": "marker-link" }}
-                    fullWidth={true}
-                    onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('link', event.target.value)
-                    }
-                />
-                <FormControlLabel
-                    control={
-                        <Checkbox
-                            checked={context.openedMarker.hideOnMapAccessibleThroughLink()}
-                            data-testid="marker-hideOnMapAccessibleThroughLink"
-                            onChange={
-                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.checked)
-                            }
-                            color="primary"
-                        />
-                    }
-                    label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
-                />
-            </MarkerInformation>
         </span>
     );
 };
