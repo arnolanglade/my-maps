@@ -44,6 +44,9 @@ const MarkerTitleContainer = styled("div")(({theme}) => ({
     // necessary for content to be below app bar
     ...theme.mixins.toolbar,
     justifyContent: 'flex-end',
+    [theme.breakpoints.down('sm')]: {
+        minHeight: 48
+    },
 }));
 
 const MarkerAction = styled("div")(({theme}) => ({
