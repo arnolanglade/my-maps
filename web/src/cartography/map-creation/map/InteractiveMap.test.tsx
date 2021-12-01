@@ -57,7 +57,7 @@ describe('Interactive Map', () => {
     });
 
     describe('Interactive Map Context', () => {
-        const MemoryMap = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
+        const ExecuteContextAction = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
             const context = useContext(InteractiveMapContext);
 
             return <button data-testid={name} onClick={() => {executeMapAction(context)}} />
@@ -72,7 +72,7 @@ describe('Interactive Map', () => {
                         <Route exact path="/maps/:mapId">
                             <InteractiveMapProvider>
                                 <EditionMarkerDrawer/>
-                                <MemoryMap
+                                <ExecuteContextAction
                                     name="open-button"
                                     executeMapAction={(context) => {
                                         context.openMarkerDrawer(aMarker({name: 'marker map'}))
