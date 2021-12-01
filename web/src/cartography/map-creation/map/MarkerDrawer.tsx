@@ -11,7 +11,7 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon
+    styled, Paper, IconButton as Icon, Hidden
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
@@ -270,13 +270,27 @@ export const MarkerEditionForm: React.FC = () => {
     );
 };
 
+const CloseMarkerDrawer: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <>
+            <DrawerHeaderWithTitle>
+                <Icon data-testid="close-drawer" onClick={context.closeMarkerDrawer}>
+                    <ChevronLeft/>
+                </Icon>
+            </DrawerHeaderWithTitle>
+            <Divider />
+        </>
+    );
+};
+
 const EditionDrawerPaper = styled(Paper)(({theme}) => ({
     position: 'absolute',
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',
-        height: 'calc(100vh - 307px)',
-        top: 250,
+        zIndex: 1500,
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
@@ -293,6 +307,9 @@ export const EditionMarkerDrawer: React.FC = () => {
             open={context.isMarkerDrawerOpened()}
             PaperProps={{ component : EditionDrawerPaper }}
         >
+            <Hidden smUp>
+                <CloseMarkerDrawer />
+            </Hidden>
         {
             context.isMarkerEditionModeEnabled ?
             <MarkerEditionForm data-testid="marker-edition-form" /> :
@@ -307,8 +324,7 @@ const ReadOnlyDrawerPaper = styled(Paper)(({theme}) => ({
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',
-        height: 'calc(100vh - 307px)',
-        top: 250,
+        zIndex: 1500,
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
