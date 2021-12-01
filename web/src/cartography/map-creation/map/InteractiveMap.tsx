@@ -433,14 +433,16 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         [setMapViewport]
     );
 
-    const refreshViewport = useCallback(
-        () => handleViewportChange(context.map.refreshViewport(mapViewport)),
-        [context.map, mapViewport, handleViewportChange]
+    const initializeMap = useCallback(
+        () => {
+            handleViewportChange(context.map.refreshViewport(mapViewport));
+            context.closeMarkerDrawer();
+        },
+        [context, mapViewport, handleViewportChange]
     );
 
     useEffect(() => {
-        context.closeMarkerDrawer();
-        refreshViewport();
+        initializeMap();
     }, [context.map.mapId()]);
 
     const markers = useMemo(() => context.map.markers().map(
