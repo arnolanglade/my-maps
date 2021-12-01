@@ -325,7 +325,7 @@ const EditionDrawerPaper = styled(Paper)(({theme}) => ({
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',
-        zIndex: 1500,
+        zIndex: 1300,
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
