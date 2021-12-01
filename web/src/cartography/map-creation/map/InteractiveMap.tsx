@@ -456,7 +456,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
                 onDraggedToNewLocation={context.moveMarker}
             />
         )
-    ), [context.map, context.moveMarker, context.isMarkerEditionModeEnabled]);
+    ), [context, onMarkerClick]);
 
     return (
         <MapGL
