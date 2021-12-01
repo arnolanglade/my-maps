@@ -38,6 +38,7 @@ import {Category} from "../marker-category/domain";
 export const InteractiveMapContext = React.createContext<{
     map: Map,
     openedMarker?: Marker,
+    searchResult?: Marker,
     isMarkerEditionModeEnabled: boolean,
     openMarkerDrawer: (marker?: Marker) => void,
     addMarkerManually: (marker: Marker) => void,
@@ -53,6 +54,7 @@ export const InteractiveMapContext = React.createContext<{
 }>({
     map: Map.create(),
     openedMarker: undefined,
+    searchResult: undefined,
     isMarkerEditionModeEnabled: false,
     addMarkerManually: (marker: Marker) => {},
     openMarkerDrawer: (marker?: Marker) => {},
@@ -73,6 +75,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const [map, setMap] = useState<Map>();
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
+    const [searchResult, setSearchResult] = useState<Marker>();
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -87,6 +90,8 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
 
     const refreshMap = (map?: Map) => {setMap(map)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
+    const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
+    const hideSearchResultMarker = () => setSearchResult(undefined);
 
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
@@ -97,12 +102,14 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     };
     const closeMarkerDrawer = () => {
         setOpenedMarker(undefined);
+        hideSearchResultMarker();
         disableMarkerEdition();
     };
     const editMarker = (key: string, value: string|Category[]|boolean) => {
         setOpenedMarker(openedMarker?.editMarker(key, value));
     };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setSearchResult(searchResult?.move(newLatitude, newLongitude))
         setOpenedMarker(marker.move(newLatitude, newLongitude));
         setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
@@ -112,6 +119,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setMap(map.addMarker(marker));
     };
     const openSearchResultDrawer = (marker: Marker) => {
+        displaySearchResultMarker(marker);
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
@@ -158,6 +166,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         <InteractiveMapContext.Provider value={{
             map,
             openedMarker,
+            searchResult,
             isMarkerEditionModeEnabled,
             addMarkerManually,
             openMarkerDrawer,
@@ -300,6 +309,7 @@ const MapGeocoderContainer = styled("div")(({ theme }) => ({
 
 type MapGlProps = InteractiveMapProps & {
     hideMapGeocode?: boolean,
+    searchResult?: Marker,
     onSearchResultSelect?: (marker: Marker) => void,
     onSearchResultClear?: () => void,
     handleGeocoderViewportChange?: (mapViewport: MapViewport) => void,
@@ -308,6 +318,7 @@ type MapGlProps = InteractiveMapProps & {
 
 export const MapGL: React.FC<MapGlProps> = ({
     hideMapGeocode,
+    searchResult,
     onSearchResultSelect,
     onSearchResultClear,
     handleGeocoderViewportChange,
@@ -317,13 +328,6 @@ export const MapGL: React.FC<MapGlProps> = ({
 }) => {
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
-    const [searchResult, setSearchResult] = useState<Marker>();
-
-    const moveSearchResultMarker = (newLatitude: number, newLongitude: number) => setSearchResult(
-        searchResult?.move(newLatitude, newLongitude)
-    );
-    const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
-    const hideSearchResultMarker = () => setSearchResult(undefined);
 
     return (
         <>
@@ -342,14 +346,8 @@ export const MapGL: React.FC<MapGlProps> = ({
                         <MapGeocoder
                             data-testid="map-geocoder"
                             onViewportChange={handleGeocoderViewportChange}
-                            onSearchResultClear={() => {
-                                onSearchResultClear();
-                                hideSearchResultMarker();
-                            }}
-                            onSearchResultSelect={(marker: Marker): void => {
-                                onSearchResultSelect(marker);
-                                displaySearchResultMarker(marker);
-                            }}
+                            onSearchResultClear={onSearchResultClear}
+                            onSearchResultSelect={onSearchResultSelect}
                             geocoderContainerReference={geocoderContainerReference}
                             mapReference={mapReference}
                         />
@@ -359,10 +357,7 @@ export const MapGL: React.FC<MapGlProps> = ({
                             <MapMarker
                                 marker={searchResult}
                                 draggable={true}
-                                onDraggedToNewLocation={(marker: Marker, newLatitude: number, newLongitude: number) => {
-                                    moveSearchResultMarker(newLatitude, newLongitude);
-                                    onSearchResultDrag(marker, newLatitude, newLongitude);
-                                }}
+                                onDraggedToNewLocation={onSearchResultDrag}
                             />
                         }
                     </>
@@ -465,6 +460,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         <MapGL
             {...mapViewport}
             {...props}
+            searchResult={context?.searchResult}
             onViewportChange={handleViewportChange}
             onSearchResultSelect={context.openSearchResultDrawer}
             onSearchResultClear={context.closeMarkerDrawer}
