@@ -13,31 +13,14 @@ beforeEach(() => {
 });
 
 describe('Interactive Map', () => {
-    describe('Map With Marker', () => {
-        test('should close the marker drawer when a map is opened', async () => {
-            const closeMarkerDrawer = jest.fn();
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        closeMarkerDrawer: closeMarkerDrawer
-                    }}>
-                        <MapWithMarker />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            expect(closeMarkerDrawer).toHaveBeenCalled();
-        });
-    });
-
     describe('Interactive Map', () => {
         test('should open the context menu on the right click ', async () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
                         map: aMap(),
-                        closeMarkerDrawer: jest.fn()
+                        closeMarkerDrawer: jest.fn(),
+                        isDraggableMarker: jest.fn(),
                     }}>
                         <InteractiveMap>
                             <button>click</button>
@@ -59,6 +42,7 @@ describe('Interactive Map', () => {
                         map: aMap(),
                         closeMarkerDrawer: jest.fn(),
                         addMarkerManually: addMarkerManually,
+                        isDraggableMarker: jest.fn(),
                     }}>
                         <InteractiveMap />
                     </InteractiveMapContext.Provider>
