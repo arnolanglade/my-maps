@@ -11,7 +11,7 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon, Hidden, Button, Box
+    styled, Paper, IconButton as Icon, Hidden, Button, Box, useTheme, useMediaQuery
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
@@ -320,7 +320,7 @@ const CloseMarkerDrawer: React.FC = () => {
     );
 };
 
-const EditionDrawerPaper = styled(Paper)(({theme}) => ({
+const MarkerDrawerPaper = styled(Paper)(({theme}) => ({
     position: 'absolute',
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
@@ -334,13 +334,31 @@ const EditionDrawerPaper = styled(Paper)(({theme}) => ({
     },
 }));
 
+const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
+    position: 'absolute',
+    bottom: 0,
+    [theme.breakpoints.down('sm')]: {
+        width: '100%',
+        zIndex: 1300,
+        height: 'calc(100vh - 307px)',
+        top: 250,
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 500,
+        paddingTop: 55,
+        height: 'calc(100vh - 119px)',
+    },
+}));
+
 export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
+    const theme = useTheme();
+    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
 
     return (
         <MenuDrawer
             open={context.isMarkerDrawerOpened()}
-            PaperProps={{ component : EditionDrawerPaper }}
+            PaperProps={{ component : context.searchResult && isMobileDevice ? SearchResultDrawerPaper : MarkerDrawerPaper }}
         >
             <Hidden smUp>
                 <CloseMarkerDrawer />
