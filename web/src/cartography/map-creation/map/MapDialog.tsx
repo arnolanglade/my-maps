@@ -10,7 +10,7 @@ import {
     DialogContent,
     DialogTitle, FormControl,
     FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup,
-    TextField,
+    TextField, useMediaQuery, useTheme,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
@@ -24,6 +24,8 @@ const MapDialog: React.FC<{
     onFormSubmission: (map: Map) => Promise<void>,
 }> = ({map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
+    const theme = useTheme();
+    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
     const [urlCopied, setUrlCopied] = useState<boolean>(false);
@@ -64,6 +66,7 @@ const MapDialog: React.FC<{
         <Dialog
             open={Boolean(workingMap)}
             fullWidth={true}
+            fullScreen={isMobileDevice}
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
