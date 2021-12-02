@@ -129,7 +129,6 @@ export const MarkerDetail: React.FC<{
                     {
                         <ListItem
                             disableGutters
-                            data-testid="marker-address"
                         >
                             <MarkerCategories>
                                 {
