@@ -58,6 +58,7 @@ const MarkerCategories = styled(Box)(({theme}) => ({
     display: 'flex',
     justifyContent: 'center',
     flexWrap: 'wrap',
+    width: '100%',
     '& > *': {
         margin: theme.spacing(0.5),
     },
