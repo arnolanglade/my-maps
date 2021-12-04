@@ -1,9 +1,8 @@
 import React from "react";
 import {Backdrop, Box, styled, withStyles} from "@material-ui/core";
 import {Add, Edit, Photo} from "@material-ui/icons";
-import {IconButton, MarkerIcon} from "../../common";
+import {IconButton} from "../../common";
 import {SpeedDial, SpeedDialAction, SpeedDialIcon} from "@material-ui/lab";
-import {Map} from "./domain/map";
 import {useIntl} from "react-intl";
 
 const MapActionsContainer = styled(Box)(({ theme }) => ({
