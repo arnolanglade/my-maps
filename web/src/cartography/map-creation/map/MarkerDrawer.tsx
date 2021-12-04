@@ -329,6 +329,7 @@ const MarkerDrawerPaper = styled(Paper)(({theme}) => ({
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
+        zIndex: 900,
         paddingTop: 55,
         height: 'calc(100vh - 119px)',
     },
@@ -345,6 +346,7 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
+        zIndex: 900,
         paddingTop: 55,
         height: 'calc(100vh - 119px)',
     },

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {Map} from "./map/domain/map";
 import PageLayout from "../common/PageLayout";
-import {CreateMapAction, MapActionsContainer} from "./map/MapActions";
+import {CreateMapAction} from "./map/MapActions";
 import {createNewMap} from "./map/use-cases/map";
 import {toast} from "react-toastify";
 import {useIntl} from "react-intl";
@@ -36,9 +36,7 @@ const MapWithoutAnyMarker: React.FC = () => {
 
             <MapWithoutMarker />
 
-            <MapActionsContainer>
-                <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
-            </MapActionsContainer>
+            <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
 
             <MapDialog
                 map={mapToCreate}
