@@ -11,12 +11,12 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon
+    styled, Paper, IconButton as Icon, Hidden, Button, Box, useTheme, useMediaQuery
 } from "@material-ui/core";
-import {DrawerHeaderWithTitle, IconButton, MarkerIcon, MenuDrawer} from "../../common";
+import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
@@ -31,7 +31,7 @@ const MarkerCategory = styled(Chip)(({theme}) => ({
 }));
 
 const MarkerInformation = styled("div")(({theme}) => ({
-    padding: theme.spacing(1),
+    padding: theme.spacing(0, 1),
     '& .MuiTextField-root': {
         marginTop: theme.spacing(2),
     },
@@ -44,10 +44,24 @@ const MarkerTitleContainer = styled("div")(({theme}) => ({
     // necessary for content to be below app bar
     ...theme.mixins.toolbar,
     justifyContent: 'flex-end',
+    [theme.breakpoints.down('sm')]: {
+        minHeight: 48
+    },
 }));
 
-const MarkerAction = styled("div")(() => ({
+const MarkerAction = styled("div")(({theme}) => ({
     textAlign: 'center',
+    padding: theme.spacing(1, 0),
+}));
+
+const MarkerCategories = styled(Box)(({theme}) => ({
+    display: 'flex',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+    width: '100%',
+    '& > *': {
+        margin: theme.spacing(0.5),
+    },
 }));
 
 const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
@@ -85,42 +99,54 @@ export const MarkerDetail: React.FC<{
                 isMarkerActionsDisplayed &&
                 <>
                     <MarkerAction data-testid="marker-action">
-                        <IconButton
-                            id="enable-edition-mode-action"
-                            title="cartography.updateMarker"
-                            placement="left"
+                        <Button
+                            data-testid="enable-edition-mode-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.enableMarkerEdition}
+                            startIcon={<Edit />}
                         >
-                            <Edit/>
-                        </IconButton>
-                        <IconButton
-                            id="delete-action"
-                            title="cartography.deleteMarker"
-                            placement="right"
+                            <FormattedMessage id="edit" />
+                        </Button>
+                        {' '}
+                        <Button
+                            data-testid="delete-action"
+                            color="primary"
+                            variant="contained"
                             onClick={context.deleteMarkerFromTheMap}
+                            startIcon={<Delete />}
                         >
-                            <Delete/>
-                        </IconButton>
+
+                            <FormattedMessage id="delete" />
+                        </Button>
                     </MarkerAction>
                     <Divider/>
                 </>
             }
 
             <MarkerInformation>
-                {
-                    context.openedMarker.categories().map(
-                        (category: MarkerCategoryState): ReactNode => (
-                            <MarkerCategory
-                                data-testid="marker-categories"
-                                key={category.code}
-                                icon={<MarkerIcon icon={category.icon}/>}
-                                label={category.code}
-                                variant="outlined"
-                            />
-                        )
-                    )
-                }
                 <List dense>
+                    {
+                        <ListItem
+                            disableGutters
+                        >
+                            <MarkerCategories>
+                                {
+                                    context.openedMarker.categories().map(
+                                        (category: MarkerCategoryState): ReactNode => (
+                                            <MarkerCategory
+                                                data-testid="marker-categories"
+                                                key={category.code}
+                                                icon={<MarkerIcon icon={category.icon}/>}
+                                                label={category.code}
+                                                variant="outlined"
+                                            />
+                                        )
+                                    )
+                                }
+                            </MarkerCategories>
+                        </ListItem>
+                    }
                     {
                         context.openedMarker.address() &&
                         <ListItem
@@ -189,31 +215,6 @@ export const MarkerEditionForm: React.FC = () => {
                     }
                 />
             </MarkerTitle>
-            <Divider/>
-            <MarkerAction data-testid="marker-action">
-                {
-                    context.openedMarker.isAddedToTheMap() ?
-                        <IconButton
-                            id="update-action"
-                            title="cartography.sendForm"
-                            placement="right"
-                            onClick={context.editMarkerOnTheMap}
-                        >
-                            <Check/>
-                        </IconButton>
-                        :
-                        <IconButton
-                            id="add-action"
-                            title="cartography.addMarker"
-                            placement="right"
-                            onClick={context.addMarkerToTheMap}
-                        >
-                            <Add/>
-                        </IconButton>
-                }
-
-            </MarkerAction>
-            <Divider/>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
                     value={context.openedMarker.turnMarkerCategoriesToCategories()}
@@ -222,6 +223,9 @@ export const MarkerEditionForm: React.FC = () => {
                 <TextField
                     value={context.openedMarker.address()}
                     label={formatMessage({id: 'address'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     aria-label="marker-address"
                     inputProps={{ "data-testid": "marker-address" }}
                     multiline
@@ -233,6 +237,9 @@ export const MarkerEditionForm: React.FC = () => {
                 <TextField
                     value={context.openedMarker.description()}
                     label={formatMessage({id: 'description'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     aria-label="marker-description"
                     inputProps={{ "data-testid": "marker-description" }}
                     multiline
@@ -245,6 +252,9 @@ export const MarkerEditionForm: React.FC = () => {
                 <TextField
                     value={context.openedMarker.link()}
                     label={formatMessage({id: 'link'})}
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     aria-label="marker-link"
                     inputProps={{ "data-testid": "marker-link" }}
                     fullWidth={true}
@@ -266,20 +276,77 @@ export const MarkerEditionForm: React.FC = () => {
                     label={formatMessage({id: 'cartography.hideOnMapAccessibleThroughLink'})}
                 />
             </MarkerInformation>
+            <MarkerAction data-testid="marker-action">
+                {
+                    context.openedMarker.isAddedToTheMap() ?
+                        <Button
+                            data-testid="update-action"
+                            color="primary"
+                            variant="contained"
+                            onClick={context.editMarkerOnTheMap}
+                            startIcon={<Check />}
+                        >
+                            <FormattedMessage id="validate" />
+                        </Button>
+                        :
+                        <Button
+                            data-testid="add-action"
+                            color="primary"
+                            variant="contained"
+                            onClick={context.addMarkerToTheMap}
+                            startIcon={<Add />}
+                        >
+                            <FormattedMessage id="add" />
+                        </Button>
+                }
+
+            </MarkerAction>
         </span>
     );
 };
 
-const EditionDrawerPaper = styled(Paper)(({theme}) => ({
+const CloseMarkerDrawer: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <>
+            <DrawerHeaderWithTitle>
+                <Icon data-testid="close-drawer" onClick={context.closeMarkerDrawer}>
+                    <ChevronLeft/>
+                </Icon>
+            </DrawerHeaderWithTitle>
+            <Divider />
+        </>
+    );
+};
+
+const MarkerDrawerPaper = styled(Paper)(({theme}) => ({
     position: 'absolute',
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',
+        zIndex: 1300,
+    },
+    [theme.breakpoints.up('sm')]: {
+        width: 500,
+        zIndex: 900,
+        paddingTop: 55,
+        height: 'calc(100vh - 119px)',
+    },
+}));
+
+const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
+    position: 'absolute',
+    bottom: 0,
+    [theme.breakpoints.down('sm')]: {
+        width: '100%',
+        zIndex: 1300,
         height: 'calc(100vh - 307px)',
         top: 250,
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,
+        zIndex: 900,
         paddingTop: 55,
         height: 'calc(100vh - 119px)',
     },
@@ -287,12 +354,17 @@ const EditionDrawerPaper = styled(Paper)(({theme}) => ({
 
 export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
+    const theme = useTheme();
+    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
 
     return (
         <MenuDrawer
             open={context.isMarkerDrawerOpened()}
-            PaperProps={{ component : EditionDrawerPaper }}
+            PaperProps={{ component : context.searchResult && isMobileDevice ? SearchResultDrawerPaper : MarkerDrawerPaper }}
         >
+            <Hidden smUp>
+                <CloseMarkerDrawer />
+            </Hidden>
         {
             context.isMarkerEditionModeEnabled ?
             <MarkerEditionForm data-testid="marker-edition-form" /> :
@@ -307,8 +379,7 @@ const ReadOnlyDrawerPaper = styled(Paper)(({theme}) => ({
     bottom: 0,
     [theme.breakpoints.down('sm')]: {
         width: '100%',
-        height: 'calc(100vh - 307px)',
-        top: 250,
+        zIndex: 1500,
     },
     [theme.breakpoints.up('sm')]: {
         width: 500,

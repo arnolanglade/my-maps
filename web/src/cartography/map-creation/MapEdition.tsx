@@ -13,20 +13,20 @@ import {
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../common/PageLayout";
 import {
-    CreateMapAction,
-    EditMapAction,
-    MapActionsContainer,
-    OpenMapGalleryAction
+    MapActions,
 } from "./map/MapActions";
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import {EditionMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMapProvider, InteractiveMap} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
+import {useMediaQuery, useTheme} from "@material-ui/core";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
+    const theme = useTheme();
+    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
     const [selectedMap, setSelectedMap] = useState<Map>();
@@ -90,14 +90,13 @@ const MapEdition: React.FC = () => {
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
                 </InteractiveMapProvider>
 
-                <MapActionsContainer>
-                    <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
-                    <EditMapAction onClick={() => setMapToEdit(selectedMap)} />
-                    {
-                        authContext.isPremiumCartographer() &&
-                        <OpenMapGalleryAction onClick={() => history.push(`/maps/${selectedMap.mapId()}/gallery`)} />
-                    }
-                </MapActionsContainer>
+                <MapActions
+                    isMobileDevice={isMobileDevice}
+                    isPremiumCartographer={ authContext.isPremiumCartographer()}
+                    onCreateMapActionClick={() => setMapToCreate(Map.create())}
+                    onEditActionClick={() => setMapToEdit(selectedMap)}
+                    onOpenGalleryActionClick={() => history.push(`/maps/${selectedMap.mapId()}/gallery`)}
+                />
             </PageLayout>
 
             <MapDialog

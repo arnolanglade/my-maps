@@ -60,7 +60,10 @@ const CategoryAutocomplete: React.FC<{
             renderInput={(params) => (
                 <TextField
                     {...params}
-                    variant="standard"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
+                    style={{marginTop: 0}}
                     label={formatMessage({id: 'cartography.categories'})}
                     placeholder={formatMessage({id: 'cartography.addCategoriesToMarker'})}
                 />

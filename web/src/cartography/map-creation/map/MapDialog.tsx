@@ -10,7 +10,7 @@ import {
     DialogContent,
     DialogTitle, FormControl,
     FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup,
-    TextField,
+    TextField, useMediaQuery, useTheme,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
@@ -24,6 +24,8 @@ const MapDialog: React.FC<{
     onFormSubmission: (map: Map) => Promise<void>,
 }> = ({map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
+    const theme = useTheme();
+    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
     const [urlCopied, setUrlCopied] = useState<boolean>(false);
@@ -64,6 +66,7 @@ const MapDialog: React.FC<{
         <Dialog
             open={Boolean(workingMap)}
             fullWidth={true}
+            fullScreen={isMobileDevice}
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
@@ -77,6 +80,9 @@ const MapDialog: React.FC<{
                     autoFocus
                     margin="dense"
                     id="name"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     label={formatMessage({id: 'name'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editName(e.target.value))}
@@ -89,13 +95,16 @@ const MapDialog: React.FC<{
                     multiline
                     rows={4}
                     id="description"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     label={formatMessage({id: 'description'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editDescription(e.target.value))}
                     value={workingMap?.description()||''}
                 />
                 <FormControl component="fieldset">
-                    <FormLabel component="legend">
+                    <FormLabel component="legend" style={{transform: 'translate(0, 1.5px) scale(0.75)'}}>
                         {formatMessage({id: 'tags'})}
                     </FormLabel>
                     <RadioGroup
