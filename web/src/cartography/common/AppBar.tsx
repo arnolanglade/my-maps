@@ -1,4 +1,4 @@
-import React, {MouseEvent, useState} from "react";
+import React, {MouseEvent, ReactElement, useState} from "react";
 import {FormattedMessage} from "react-intl";
 import {AppBar, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@material-ui/core";
 import {Menu, ExitToApp, AccountCircle} from "@material-ui/icons";
@@ -40,7 +40,7 @@ const MapAppBar: React.FC<{
     username?: string,
     email?: string,
     locale: string,
-    title?: string,
+    title?: string|ReactElement,
     onOpenSettings?: () => void,
     onOpenMenu: () => void,
     onLogout: () => void,

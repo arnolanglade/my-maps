@@ -1,26 +1,20 @@
-import React, {useState, useEffect, useContext} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
-import {
-    getMap,
-    editMap,
-    createNewMap,
-} from './map/use-cases/map';
-import {
-    Map,
-} from "./map/domain/map";
+import {createNewMap, editMap, getMap,} from './map/use-cases/map';
+import {Map} from "./map/domain/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import PageLayout from "../common/PageLayout";
-import {
-    MapActions,
-} from "./map/MapActions";
+import {MapActions,} from "./map/MapActions";
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import {EditionMarkerDrawer} from "./map/MarkerDrawer";
-import {InteractiveMapProvider, InteractiveMap} from "./map/InteractiveMap";
+import {InteractiveMap, InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 import {useMediaQuery, useTheme} from "@material-ui/core";
+import {Public} from "@material-ui/icons";
+import {MapTitle} from "./map/MapTitle";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -73,7 +67,7 @@ const MapEdition: React.FC = () => {
     return (
         <>
             <PageLayout
-                title={selectedMap.name()}
+                title={<MapTitle map={selectedMap} />}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                 }}
