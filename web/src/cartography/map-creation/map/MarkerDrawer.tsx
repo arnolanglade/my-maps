@@ -1,5 +1,5 @@
 import React, {ReactNode, useContext} from "react";
-import {Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft} from "@material-ui/icons";
+import {Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft, Public, VpnLock} from "@material-ui/icons";
 import {
     Divider,
     Grid,
@@ -186,6 +186,29 @@ export const MarkerDetail: React.FC<{
                                 <Link />
                             </MarkerPropertyIcon>
                             <ListItemText primary={<a href={context.openedMarker.link()}>{context.openedMarker.link()}</a>}/>
+                        </ListItem>
+                    }
+                    {
+                        context.map.accessibleThroughLink() &&
+                        <ListItem
+                            disableGutters
+                            data-testid="marker-visibility"
+                        >
+                            {
+                                context.openedMarker.hideOnMapAccessibleThroughLink() ?
+                                <Chip
+                                    icon={<VpnLock />}
+                                    label={formatMessage({id: 'cartography.hiddenOnMapAccessibleThroughLink'})}
+                                    color="primary"
+                                    variant="outlined"
+                                /> :
+                                <Chip
+                                    icon={<Public />}
+                                    label={formatMessage({id: 'cartography.displayedOnMapAccessibleThroughLink'})}
+                                    color="secondary"
+                                    variant="outlined"
+                                />
+                            }
                         </ListItem>
                     }
                 </List>

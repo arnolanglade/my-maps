@@ -13,7 +13,6 @@ import {EditionMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMap, InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 import {useMediaQuery, useTheme} from "@material-ui/core";
-import {Public} from "@material-ui/icons";
 import {MapTitle} from "./map/MapTitle";
 
 const MapEdition: React.FC = () => {
