@@ -1,4 +1,4 @@
-import React, {useContext, ReactNode, useEffect} from "react";
+import React, {useContext, ReactNode, useEffect, ReactElement} from "react";
 import {useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {IntlContext} from '../../application/i18n';
@@ -22,7 +22,7 @@ export const AppContent = styled("div")(({ theme }) => ({
 }));
 
 const PageLayout: React.FC<{
-    title?: string,
+    title?: string|ReactElement,
     children: ReactNode | ReactNode[],
     onOpenMenu: () => void,
 }> = ({

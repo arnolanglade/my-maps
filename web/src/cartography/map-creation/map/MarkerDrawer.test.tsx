@@ -4,6 +4,7 @@ import {EditionMarkerDrawer, MarkerDetail, MarkerEditionForm, ReadOnlyMarkerDraw
 import IntlProvider from "../../../application/i18n";
 import {aMarker} from "./domain/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
+import {aMap} from "./domain/map.test";
 
 beforeEach(() => {
     HttpMock.reset();
@@ -14,7 +15,7 @@ describe('Marker drawer', () => {
         test('should display the name of the marker', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker()}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker()}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -28,7 +29,7 @@ describe('Marker drawer', () => {
         test('should hide the categories if the marker does have any marker categories', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({categories: []})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({categories: []})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -42,7 +43,7 @@ describe('Marker drawer', () => {
         test('should hide the description if the marker does have any address', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({address: ''})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({address: ''})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -56,7 +57,7 @@ describe('Marker drawer', () => {
         test('should hide the description if the marker does have any description', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({description: ''})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({description: ''})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -70,7 +71,7 @@ describe('Marker drawer', () => {
         test('should hide the description if the marker does have any link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({link: ''})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -81,10 +82,76 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('marker-link')).not.toBeInTheDocument();
         });
 
+        test('should hide the marker visibility if the map is not accessible through link', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({accessibleThroughLink: false}),
+                        openedMarker: aMarker()}
+                    }>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-visibility')).not.toBeInTheDocument();
+        });
+
+        test('should display marker visibility if the map is accessible through link', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({accessibleThroughLink: true}),
+                        openedMarker: aMarker()}
+                    }>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.getByTestId('marker-visibility')).toBeInTheDocument();
+        });
+
+        test('should display the visibility of  a hidden marker', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({accessibleThroughLink: true}),
+                        openedMarker: aMarker({hideOnMapAccessibleThroughLink: true})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.getByText('Hidden on map accessible through link')).toBeInTheDocument();
+        });
+
+        test('should display the visibility of a public marker', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({accessibleThroughLink: true}),
+                        openedMarker: aMarker({hideOnMapAccessibleThroughLink: false})}}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.getByText('Displayed on map accessible through link')).toBeInTheDocument();
+        });
+
         test('should hide the marker action', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({link: ''})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -98,7 +165,7 @@ describe('Marker drawer', () => {
         test('should display the marker action', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{openedMarker: aMarker({link: ''})}}>
+                    <InteractiveMapContext.Provider value={{map: aMap(), openedMarker: aMarker({link: ''})}}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={true}
                         />
@@ -114,6 +181,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         enableMarkerEdition: enableMarkerEdition
                     }}>
@@ -134,6 +202,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         deleteMarkerFromTheMap: deleteMarkerFromSelectedMap
                     }}>
@@ -158,6 +227,7 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
+                            map: aMap(),
                             openedMarker: aMarker({markerId: 'markerId'}),
                         }}>
                             <MarkerEditionForm/>
@@ -177,6 +247,7 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
+                            map: aMap(),
                             openedMarker: aMarker({markerId: 'markerId'}),
                             editMarkerOnTheMap: editMarkerOnSelectedMap
                         }}>
@@ -198,6 +269,7 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
+                            map: aMap(),
                             openedMarker: aMarker({markerId: ''}),
                         }}>
                             <MarkerEditionForm/>
@@ -217,6 +289,7 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
+                            map: aMap(),
                             openedMarker: aMarker({markerId: ''}),
                             addMarkerToTheMap: addMarkerOnSelectedMap
                         }}>
@@ -238,6 +311,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
                     }}>
@@ -261,6 +335,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
                     }}>
@@ -284,6 +359,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
                     }}>
@@ -307,6 +383,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
                     }}>
@@ -331,6 +408,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
                     }}>
@@ -351,6 +429,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker(),
                         closeMarkerDrawer: closeMarkerDrawer,
                         isMarkerDrawerOpened: () => true,
@@ -369,6 +448,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => false,
@@ -385,6 +465,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
@@ -401,6 +482,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
@@ -422,6 +504,7 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
+                            map: aMap(),
                             openedMarker: aMarker({name: 'marker name'}),
                             closeMarkerDrawer: jest.fn(),
                             isMarkerDrawerOpened: () => true,
@@ -440,6 +523,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
@@ -457,6 +541,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
+                        map: aMap(),
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
