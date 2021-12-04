@@ -62,11 +62,11 @@ export const MapActions: React.FC<{
     const [open, setOpen] = React.useState(false);
     const {formatMessage} = useIntl();
 
-    const handleOpen = () => {
+    const openSpeedDail = () => {
         setOpen(true);
     };
 
-    const handleClose = () => {
+    const closeSpeedDail = () => {
         setOpen(false);
     };
 
@@ -80,8 +80,8 @@ export const MapActions: React.FC<{
                 ariaLabel="Map action"
                 data-testid="map-actions"
                 icon={<SpeedDialIcon />}
-                onClose={handleClose}
-                onOpen={handleOpen}
+                onClose={closeSpeedDail}
+                onOpen={openSpeedDail}
                 direction={direction}
                 open={open}
             >
@@ -93,8 +93,8 @@ export const MapActions: React.FC<{
                     tooltipPlacement={tooltipPlacement}
                     tooltipOpen
                     onClick={() => {
+                        closeSpeedDail();
                         onCreateMapActionClick();
-                        handleClose();
                     }}
                 />
                 <MapAction
@@ -105,8 +105,8 @@ export const MapActions: React.FC<{
                     tooltipPlacement={tooltipPlacement}
                     tooltipOpen
                     onClick={() => {
+                        closeSpeedDail();
                         onEditActionClick();
-                        handleClose();
                     }}
                 />
                 {
@@ -119,8 +119,8 @@ export const MapActions: React.FC<{
                         tooltipPlacement={tooltipPlacement}
                         tooltipOpen
                         onClick={() => {
+                            closeSpeedDail();
                             onOpenGalleryActionClick();
-                            handleClose();
                         }}
                     />
                 }

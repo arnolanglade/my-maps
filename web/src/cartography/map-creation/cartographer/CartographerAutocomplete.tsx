@@ -42,6 +42,9 @@ const CartographerAutocomplete: React.FC<{
                     {...params}
                     variant="standard"
                     margin="dense"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     label={formatMessage({id: label})}
                     placeholder={formatMessage({id: placeholder})}
                 />

@@ -80,6 +80,9 @@ const MapDialog: React.FC<{
                     autoFocus
                     margin="dense"
                     id="name"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     label={formatMessage({id: 'name'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editName(e.target.value))}
@@ -92,13 +95,16 @@ const MapDialog: React.FC<{
                     multiline
                     rows={4}
                     id="description"
+                    InputLabelProps={{
+                        shrink: true,
+                    }}
                     label={formatMessage({id: 'description'})}
                     fullWidth
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setWorkingMap(workingMap?.editDescription(e.target.value))}
                     value={workingMap?.description()||''}
                 />
                 <FormControl component="fieldset">
-                    <FormLabel component="legend">
+                    <FormLabel component="legend" style={{transform: 'translate(0, 1.5px) scale(0.75)'}}>
                         {formatMessage({id: 'tags'})}
                     </FormLabel>
                     <RadioGroup
