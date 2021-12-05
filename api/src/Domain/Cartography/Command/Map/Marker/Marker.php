@@ -103,6 +103,11 @@ final class Marker
         ];
     }
 
+    public function markerCategoriesCode(): array
+    {
+        return $this->categories->toArray();
+    }
+
     public function equals(MarkerId $markerId): bool
     {
         return $this->markerId->equals($markerId);

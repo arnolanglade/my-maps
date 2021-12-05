@@ -296,6 +296,16 @@ final class Map implements \Stringable
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
             'accessibleThroughLink' => $this->accessibleThroughLink,
             'tag' => $this->tag->toState(),
+            'markerCategories' => \array_reduce(
+                $this->markers,
+                fn (array $markerCategories, Marker $marker) => \array_values(
+                    \array_unique([
+                        ...$marker->markerCategoriesCode(),
+                        ...$markerCategories
+                    ])
+                ),
+                [],
+            ),
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers

@@ -161,6 +161,11 @@ class MarkerSpec extends ObjectBehavior
         )->shouldReturn(false);
     }
 
+    function it has marker categories code()
+    {
+        $this->markerCategoriesCode()->shouldReturn(['cat1', 'cat2']);
+    }
+
     function it checks a marker equals another()
     {
         $this->equals(new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'))->shouldReturn(true);
