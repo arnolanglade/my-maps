@@ -3,20 +3,23 @@ import {fireEvent, render, screen, within} from '@testing-library/react';
 import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "./MarkerCategoryFilterDrawer";
 import {aMap} from "../map/domain/map.test";
 import {InteractiveMapContext} from "../map/InteractiveMap";
+import IntlProvider from "../../../application/i18n";
 
 describe('Marker category Drawer', () => {
     describe('Open Drawer Button', () => {
         test('should open the drawer', async () => {
             const openSelectedMarkerCategoriesDrawer = jest.fn();
             render(
-                <InteractiveMapContext.Provider value={{
-                    map: aMap({markerCategories: ['bar', 'restaurant']}),
-                    selectedMarkerCategories: [],
-                    isMarkerCategoriesDrawerOpened: false,
-                    openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer
-                }}>
-                    <OpenMarkerCategoryFilterDrawerButton />
-                </InteractiveMapContext.Provider>
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: false,
+                        openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer
+                    }}>
+                        <OpenMarkerCategoryFilterDrawerButton />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
             );
 
             fireEvent.click(screen.getByTestId('open-drawer'));
@@ -28,16 +31,18 @@ describe('Marker category Drawer', () => {
     describe('Drawer', () => {
         test('should not display all marker categories of the map', async () => {
             render(
-                <InteractiveMapContext.Provider value={{
-                    map: aMap({markerCategories: ['bar', 'restaurant']}),
-                    selectedMarkerCategories: [],
-                    isMarkerCategoriesDrawerOpened: true,
-                }}>
-                    <MarkerCategoryFilterDrawer
-                        isDrawerOpened={true}
-                        onDrawerClose={jest.fn()}
-                    />
-                </InteractiveMapContext.Provider>
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                    }}>
+                        <MarkerCategoryFilterDrawer
+                            isDrawerOpened={true}
+                            onDrawerClose={jest.fn()}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
             );
 
             expect(screen.getByText('bar')).toBeInTheDocument()
@@ -55,14 +60,16 @@ describe('Marker category Drawer', () => {
 
             const toggleSelectedMarkerCategories = jest.fn();
             render(
-                <InteractiveMapContext.Provider value={{
-                    map: aMap({markerCategories: ['bar', 'restaurant']}),
-                    selectedMarkerCategories: [],
-                    isMarkerCategoriesDrawerOpened: true,
-                    toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                }}>
-                    <MarkerCategoryFilterDrawer />
-                </InteractiveMapContext.Provider>
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
             );
 
             switchToYes('bar');
@@ -79,14 +86,16 @@ describe('Marker category Drawer', () => {
 
             const toggleSelectedMarkerCategories = jest.fn();
             render(
-                <InteractiveMapContext.Provider value={{
-                    map: aMap({markerCategories: ['bar', 'restaurant']}),
-                    selectedMarkerCategories: ['bar'],
-                    isMarkerCategoriesDrawerOpened: true,
-                    toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                }}>
-                    <MarkerCategoryFilterDrawer />
-                </InteractiveMapContext.Provider>
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: ['bar'],
+                        isMarkerCategoriesDrawerOpened: true,
+                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
             );
 
             switchToNo('bar');
@@ -97,14 +106,16 @@ describe('Marker category Drawer', () => {
         test('should close the drawer', async () => {
             const closeSelectedMarkerCategoriesDrawer = jest.fn();
             render(
-                <InteractiveMapContext.Provider value={{
-                    map: aMap({markerCategories: ['bar', 'restaurant']}),
-                    selectedMarkerCategories: ['bar'],
-                    isMarkerCategoriesDrawerOpened: true,
-                    closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                }}>
-                    <MarkerCategoryFilterDrawer />
-                </InteractiveMapContext.Provider>
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: ['bar'],
+                        isMarkerCategoriesDrawerOpened: true,
+                        closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
             );
 
             fireEvent.click(screen.getByTestId('close-drawer'));

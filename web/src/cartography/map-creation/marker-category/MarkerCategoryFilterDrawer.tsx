@@ -6,6 +6,7 @@ import {Bluetooth, ChevronLeft, Face, Wifi} from "@material-ui/icons";
 import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle, MarkerIcon} from "../../common";
 import {Category} from "./domain";
 import {InteractiveMapContext} from "../map/InteractiveMap";
+import {FormattedMessage} from "react-intl";
 
 export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -39,6 +40,8 @@ const MarkerCategoryFilterDrawer: React.FC = () => {
             PaperProps={{ component : DrawerPaper }}
         >
             <DrawerHeaderWithTitle>
+                <FormattedMessage id="cartography.markerCategoryList" />
+
                 <Icon data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
                     <ChevronLeft/>
                 </Icon>
