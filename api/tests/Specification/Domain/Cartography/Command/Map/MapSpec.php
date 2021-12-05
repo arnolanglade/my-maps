@@ -333,7 +333,7 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '{Arnaud}',
             'accessibleThroughLink' => true,
             'tag' => 'city',
-            'markerCategories' => ['bar'],
+            'markerCategories' => '{bar}',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
@@ -391,7 +391,7 @@ class MapSpec extends ObjectBehavior
             )
         );
 
-        $this->toState()['markerCategories']->shouldReturn(['bar', 'pub', 'restaurant']);
+        $this->toState()['markerCategories']->shouldReturn('{bar,pub,restaurant}');
     }
 
     function it checks if another map has the same state()

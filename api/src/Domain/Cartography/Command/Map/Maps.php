@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps;
+
 interface Maps
 {
     /**
@@ -16,4 +18,9 @@ interface Maps
      * @throws \LogicException
      */
     public function add(Map $map): void;
+
+    /**
+     * @throws \LogicException
+     */
+    public function all(): \Generator;
 }

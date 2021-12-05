@@ -53,14 +53,15 @@ class PostgreSqlMaps implements Maps
         $state = $map->toState();
 
         $sql = <<<SQL
-            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag) 
-            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag)
+            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag, "markerCategories") 
+            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag, :markerCategories)
             ON CONFLICT ("mapId")
             DO UPDATE SET 
                 name = :name, 
                 description = :description, 
                 "accessibleThroughLink" = :accessibleThroughLink, 
                 "cartographersAllowedToEditMap" = :cartographersAllowedToEditMap,
+                "markerCategories" = :markerCategories,
                 tag = :tag;
         SQL;
 
@@ -81,6 +82,31 @@ class PostgreSqlMaps implements Maps
 
         foreach ($map->recordedMessages() as $event) {
             $this->eventBus->handle($event);
+        }
+    }
+
+    public function all(): \Generator
+    {
+        $sql = <<<SQL
+            SELECT 
+                map."mapId", 
+                owner, 
+                map.name, 
+                map.description,
+                map."accessibleThroughLink",
+                map.tag,
+                array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
+                COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
+            FROM map
+            LEFT JOIN marker ON (map."mapId" = marker."mapId")
+            GROUP BY map."mapId"
+        SQL;
+
+        $statement = $this->executeQuery($sql, []);
+
+        while ($map = $statement->fetchAssociative()) {
+            /* @phpstan-ignore-next-line */
+            yield Map::fromState($map);
         }
     }
 
