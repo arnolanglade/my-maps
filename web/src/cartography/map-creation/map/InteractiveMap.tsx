@@ -179,6 +179,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             const map = await usecase.getMap(mapId);
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
             setMap(map);
+            setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
             closeMarkerDrawer();
         })();
     }, [mapId, closeMarkerDrawer]);
@@ -460,7 +461,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         handleViewportChange(context.defaultMapViewport);
     }, [context.defaultMapViewport, handleViewportChange]);
 
-    const markers = useMemo(() => context.map.markers().map(
+    const markers = useMemo(() => context.map.markersFilteredByCategory(context.selectedMarkerCategories).map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}

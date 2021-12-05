@@ -177,7 +177,7 @@ describe('Map', () => {
         }));
     });
 
-    test.only('should not filter the marker categories by default', () => {
+    test('should not filter the marker categories by default', () => {
         const map = aMap({
             markers: [
                 {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
@@ -188,7 +188,7 @@ describe('Map', () => {
         expect(map.markers()).toHaveLength(2);
     });
 
-    test.only('should filter the marker by category', () => {
+    test('should filter the marker by category', () => {
         const map = aMap({
             markers: [
                 {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
@@ -196,7 +196,18 @@ describe('Map', () => {
             ],
         });
 
-        expect(map.markers(['bar'])[0].name()).toEqual('bar');
+        expect(map.markersFilteredByCategory(['bar'])[0].name()).toEqual('bar');
+    });
+
+    test('should not filter the markers by category when no category is provided', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markersFilteredByCategory([])).toHaveLength(0);
     });
 
     test('should add a search result marker to the map', () => {
