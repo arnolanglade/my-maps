@@ -31,6 +31,7 @@ class PostgreSqlMaps implements Maps
                     array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap",
                     map.owner,
                     map.tag,
+                    array_to_json(map."markerCategories") AS "markerCategories",
                     COALESCE(
                         json_agg(
                             json_build_object(
@@ -92,6 +93,7 @@ class PostgreSqlMaps implements Maps
                            description, 
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
+                           null as "markerCategories",
                            owner,
                            tag,
                            "accessibleThroughLink"

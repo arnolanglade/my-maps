@@ -123,7 +123,8 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"$username",
                "tag":"city",
-               "markers":[]
+               "markers":[],
+               "markerCategories":[]
             }
             JSON
         );
@@ -353,6 +354,7 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"Pepito",
                "tag":"city",
+               "markerCategories": ["bar"],
                "markers":[
                   {
                      "markerId":"@uuid@",
@@ -721,6 +723,7 @@ class MapEditionContext implements Context
                "accessibleThroughLink":false,
                "owner":"Pepito",
                "tag":"city",
+               "markerCategories": ["beer"],
                "markers":[
                   {
                      "markerId":"{$this->addedMarkerIds[$markerName]}",

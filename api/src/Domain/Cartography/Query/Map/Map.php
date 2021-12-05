@@ -21,6 +21,7 @@ final class Map implements ReadModel
         private bool $accessibleThroughLink,
         private string $owner,
         private string $tag,
+        private array $markerCategories,
         private array $markers
     ) {
     }
@@ -41,6 +42,7 @@ final class Map implements ReadModel
                 'owner',
                 'accessibleThroughLink',
                 'tag',
+                'markerCategories',
             ]
         ))
             ->toObject(function (array $state) {
@@ -56,6 +58,12 @@ final class Map implements ReadModel
                     $cartographersAllowedToEditMap = [];
                 }
 
+                try {
+                    $markerCategories = \Safe\json_decode($state['markerCategories'], true);
+                } catch (\Throwable) {
+                    $markerCategories = [];
+                }
+
                 return new self(
                     $state['mapId'],
                     $state['name'],
@@ -64,6 +72,7 @@ final class Map implements ReadModel
                     $state['accessibleThroughLink'],
                     $state['owner'],
                     $state['tag'],
+                    $markerCategories,
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -86,6 +95,7 @@ final class Map implements ReadModel
             'accessibleThroughLink' => $this->accessibleThroughLink,
             'owner' => $this->owner,
             'tag' => $this->tag,
+            'markerCategories' => $this->markerCategories,
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->normalize(),
                 $this->markers
