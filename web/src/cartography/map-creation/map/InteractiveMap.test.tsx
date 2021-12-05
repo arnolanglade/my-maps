@@ -112,6 +112,29 @@ describe('Interactive Map', () => {
 
             await waitFor(() => expect(screen.queryByText('Marker categories')).not.toBeVisible());
         });
+
+        test('should display the marker categories filter', async () => {
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[], markerCategories: ['bar', 'restaurant']});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <MarkerCategoryFilterDrawer/>
+                                    <OpenMarkerCategoryFilterDrawerButton />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-drawer'));
+            expect(screen.getByText('bar')).toBeInTheDocument()
+            expect(screen.getByText('restaurant')).toBeInTheDocument()
+        });
     });
 
     describe('Interactive Map Context - Marker drawer', () => {
