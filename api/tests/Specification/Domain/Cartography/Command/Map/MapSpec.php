@@ -25,6 +25,7 @@ use MyMaps\Domain\Cartography\Command\Map\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\MarkerDeletedFromMap;
 use MyMaps\Domain\Cartography\Command\Map\Tag;
 use PhpSpec\ObjectBehavior;
+use Webmozart\Assert\Assert;
 
 class MapSpec extends ObjectBehavior
 {
@@ -332,6 +333,7 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '{Arnaud}',
             'accessibleThroughLink' => true,
             'tag' => 'city',
+            'markerCategories' => '{bar}',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
@@ -349,6 +351,47 @@ class MapSpec extends ObjectBehavior
                 ],
             ],
         ]);
+    }
+
+    function it gathers all marker categories  when ti is turned into an array()
+    {
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username('Pepito'),
+            new MapName('Bons plans sur Nantes'),
+            new Description('Ma vie sur Nantes'),
+            new CartographersAllowedToEditMap(['Arnaud']),
+            true,
+            Tag::city(),
+            new Marker(
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.76574675'),
+                new Username('Pepito'),
+                new Location(12.2679890987, 87.213124322),
+                new MarkerName('Bubar'),
+                new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
+                MarkerCategories::fromCodes('bar', 'restaurant'),
+                HideOnMapAccessibleThroughLink::yes(),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+            ),
+            new Marker(
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3248'),
+                new MapboxId('poi.76574676'),
+                new Username('Pepito'),
+                new Location(12.2679890987, 87.213124322),
+                new MarkerName('Bradies'),
+                new Address('marker adress'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
+                MarkerCategories::fromCodes('bar', 'pub'),
+                HideOnMapAccessibleThroughLink::yes(),
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+            )
+        );
+
+        $this->toState()['markerCategories']->shouldReturn('{bar,pub,restaurant}');
     }
 
     function it checks if another map has the same state()

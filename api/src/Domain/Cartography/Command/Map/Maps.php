@@ -16,4 +16,11 @@ interface Maps
      * @throws \LogicException
      */
     public function add(Map $map): void;
+
+    /**
+     * @return \Generator<int,Map, mixed, void>
+     *
+     * @throws \LogicException
+     */
+    public function all(): \Generator;
 }

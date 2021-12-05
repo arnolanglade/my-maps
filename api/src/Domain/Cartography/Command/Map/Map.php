@@ -296,6 +296,7 @@ final class Map implements \Stringable
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
             'accessibleThroughLink' => $this->accessibleThroughLink,
             'tag' => $this->tag->toState(),
+            'markerCategories' => $this->gatherMarkerCategories(),
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
@@ -320,5 +321,21 @@ final class Map implements \Stringable
     public function __toString(): string
     {
         return (string) $this->name;
+    }
+
+    private function gatherMarkerCategories(): string
+    {
+        $markerCategories = \array_reduce(
+            $this->markers,
+            fn (array $markerCategories, Marker $marker) => \array_values(
+                \array_unique([
+                    ...$marker->markerCategoriesCode(),
+                    ...$markerCategories,
+                ])
+            ),
+            [],
+        );
+
+        return '{'.implode(',', $markerCategories).'}';
     }
 }
