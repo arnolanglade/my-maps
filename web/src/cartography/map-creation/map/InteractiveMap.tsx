@@ -92,7 +92,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const [searchResult, setSearchResult] = useState<Marker>();
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
-    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>([]);
+    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
 
     const refreshMap = (map?: Map) => {setMap(map)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};

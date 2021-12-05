@@ -7,13 +7,17 @@ import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle, MarkerIcon} from "../../
 import {Category} from "./domain";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 
-const MarkerCategoryFilterDrawer: React.FC<{
-    isDrawerOpened: boolean,
-    onDrawerClose: () => void,
-}> = ({
-    isDrawerOpened,
-    onDrawerClose,
-}) => {
+export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <div data-testid="open-drawer" onClick={context.openSelectedMarkerCategoriesDrawer}>
+fdfs
+        </div>
+    );
+};
+
+const MarkerCategoryFilterDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
 
     const handleToggle = (value: string) => () => {
