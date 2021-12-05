@@ -31,11 +31,11 @@ const MarkerCategoryFilterDrawer: React.FC<{
 
     return (
         <MenuDrawer
-            open={isDrawerOpened}
+            open={context.isMarkerCategoriesDrawerOpened}
             PaperProps={{ component : DrawerPaper }}
         >
             <DrawerHeaderWithTitle>
-                <Icon onClick={onDrawerClose}>
+                <Icon data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
                     <ChevronLeft/>
                 </Icon>
             </DrawerHeaderWithTitle>
@@ -55,7 +55,7 @@ const MarkerCategoryFilterDrawer: React.FC<{
                                 checked={context.selectedMarkerCategories.indexOf(category.code) !== -1}
                             />
                         </ListItem>
-                    );
+                    )
                 }
             </List>
         </MenuDrawer>

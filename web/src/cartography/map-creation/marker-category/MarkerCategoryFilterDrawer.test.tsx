@@ -10,6 +10,7 @@ describe('Marker category filter Drawer', () => {
             <InteractiveMapContext.Provider value={{
                 map: aMap({markerCategories: ['bar', 'restaurant']}),
                 selectedMarkerCategories: [],
+                isMarkerCategoriesDrawerOpened: true,
             }}>
                 <MarkerCategoryFilterDrawer
                     isDrawerOpened={true}
@@ -24,7 +25,7 @@ describe('Marker category filter Drawer', () => {
         // expect(screen.getByTestId('icon-restaurant')).toBeInTheDocument()
     });
 
-    test('should get all checked marker categories code', async () => {
+    test('should switch a marker to yes', async () => {
         const switchToYes = (markerCategory: string) => {
             const checkbox = within(screen.getByTestId(`switch-${markerCategory}`)).getByRole('checkbox');
             fireEvent.click(checkbox);
@@ -36,6 +37,7 @@ describe('Marker category filter Drawer', () => {
             <InteractiveMapContext.Provider value={{
                 map: aMap({markerCategories: ['bar', 'restaurant']}),
                 selectedMarkerCategories: [],
+                isMarkerCategoriesDrawerOpened: true,
                 toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
             }}>
                 <MarkerCategoryFilterDrawer
@@ -46,8 +48,55 @@ describe('Marker category filter Drawer', () => {
         );
 
         switchToYes('bar');
-        // switchToYes('restaurant');
 
         expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith(['bar']);
+    });
+
+    test('should switch a marker to no', async () => {
+        const switchToNo = (markerCategory: string) => {
+            const checkbox = within(screen.getByTestId(`switch-${markerCategory}`)).getByRole('checkbox');
+            fireEvent.click(checkbox);
+            fireEvent.change(checkbox, {target: {checked: false}});
+        }
+
+        const toggleSelectedMarkerCategories = jest.fn();
+        render(
+            <InteractiveMapContext.Provider value={{
+                map: aMap({markerCategories: ['bar', 'restaurant']}),
+                selectedMarkerCategories: ['bar'],
+                isMarkerCategoriesDrawerOpened: true,
+                toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+            }}>
+                <MarkerCategoryFilterDrawer
+                    isDrawerOpened={true}
+                    onDrawerClose={jest.fn()}
+                />
+            </InteractiveMapContext.Provider>
+        );
+
+        switchToNo('bar');
+
+        expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith([]);
+    });
+
+    test('should close the drawer', async () => {
+        const closeSelectedMarkerCategoriesDrawer = jest.fn();
+        render(
+            <InteractiveMapContext.Provider value={{
+                map: aMap({markerCategories: ['bar', 'restaurant']}),
+                selectedMarkerCategories: ['bar'],
+                isMarkerCategoriesDrawerOpened: true,
+                closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
+            }}>
+                <MarkerCategoryFilterDrawer
+                    isDrawerOpened={true}
+                    onDrawerClose={jest.fn()}
+                />
+            </InteractiveMapContext.Provider>
+        );
+
+        fireEvent.click(screen.getByTestId('close-drawer'));
+
+        expect(closeSelectedMarkerCategoriesDrawer).toHaveBeenCalled();
     });
 });
