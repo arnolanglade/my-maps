@@ -479,7 +479,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         <MapGL
             {...mapViewport}
             {...props}
-            searchResult={context?.searchResult}
+            searchResult={context.searchResult}
             onViewportChange={handleViewportChange}
             onSearchResultSelect={context.openSearchResultDrawer}
             onSearchResultClear={context.closeMarkerDrawer}

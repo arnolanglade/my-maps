@@ -177,6 +177,28 @@ describe('Map', () => {
         }));
     });
 
+    test.only('should not filter the marker categories by default', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markers()).toHaveLength(2);
+    });
+
+    test.only('should filter the marker by category', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markers(['bar'])[0].name()).toEqual('bar');
+    });
+
     test('should add a search result marker to the map', () => {
         const map = aMap({
             markers: [],

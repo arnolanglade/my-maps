@@ -215,8 +215,13 @@ export class Map {
         });
     }
 
-    public markers(): Marker[] {
-        return this.state.markers;
+    public markers(markerCategories: string[] = []): Marker[] {
+        if (markerCategories.length === 0) {
+            return this.state.markers;
+        }
+
+        return this.state.markers
+            .filter((marker) => marker.categories().some(cat => markerCategories.includes(cat.code)));
     }
 
     public getMarkerById(markerId: string): Marker {
