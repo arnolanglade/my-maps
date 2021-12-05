@@ -1,25 +1,27 @@
 import React from 'react';
 import {fireEvent, render, screen, within} from '@testing-library/react';
 import MarkerCategoryFilterDrawer from "./MarkerCategoryFilterDrawer";
-import {Category} from "./domain";
+import {aMap} from "../map/domain/map.test";
+import {InteractiveMapContext} from "../map/InteractiveMap";
 
 describe('Marker category filter Drawer', () => {
     test('should not display all marker categories of the map', async () => {
         render(
-            <MarkerCategoryFilterDrawer
-                isDrawerOpened={true}
-                markerCategories={[
-                    new Category({code: 'bar', icon: 'beer'}),
-                    new Category({code: 'restaurant', icon: 'restaurant'})
-                ]}
-                onDrawerClose={jest.fn()}
-            />
+            <InteractiveMapContext.Provider value={{
+                map: aMap({markerCategories: ['bar', 'restaurant']}),
+                selectedMarkerCategories: [],
+            }}>
+                <MarkerCategoryFilterDrawer
+                    isDrawerOpened={true}
+                    onDrawerClose={jest.fn()}
+                />
+            </InteractiveMapContext.Provider>
         );
 
         expect(screen.getByText('bar')).toBeInTheDocument()
-        expect(screen.getByTestId('icon-beer')).toBeInTheDocument()
+        // expect(screen.getByTestId('icon-beer')).toBeInTheDocument()
         expect(screen.getByText('restaurant')).toBeInTheDocument()
-        expect(screen.getByTestId('icon-restaurant')).toBeInTheDocument()
+        // expect(screen.getByTestId('icon-restaurant')).toBeInTheDocument()
     });
 
     test('should get all checked marker categories code', async () => {
@@ -29,24 +31,23 @@ describe('Marker category filter Drawer', () => {
             fireEvent.change(checkbox, {target: {checked: true}});
         }
 
-        let selectMarkerCategories = null;
+        const toggleSelectedMarkerCategories = jest.fn();
         render(
-            <MarkerCategoryFilterDrawer
-                isDrawerOpened={true}
-                markerCategories={[
-                    new Category({code: 'bar', icon: 'beer'}),
-                    new Category({code: 'restaurant', icon: 'restaurant'})
-                ]}
-                onDrawerClose={jest.fn()}
-                onChange={(markerCategories) => {
-                    selectMarkerCategories = markerCategories;
-                }}
-            />
+            <InteractiveMapContext.Provider value={{
+                map: aMap({markerCategories: ['bar', 'restaurant']}),
+                selectedMarkerCategories: [],
+                toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+            }}>
+                <MarkerCategoryFilterDrawer
+                    isDrawerOpened={true}
+                    onDrawerClose={jest.fn()}
+                />
+            </InteractiveMapContext.Provider>
         );
 
         switchToYes('bar');
-        switchToYes('restaurant');
+        // switchToYes('restaurant');
 
-        expect(selectMarkerCategories).toEqual(['bar', 'restaurant']);
+        expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith(['bar']);
     });
 });

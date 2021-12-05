@@ -32,12 +32,7 @@ export const aMap = (state = {}): Map => Map.fromState({
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
         ],
-        markerCategories: [
-            {
-                code: 'restaurant',
-                icon: 'restaurant',
-            },
-        ],
+        markerCategories: ['restaurant'],
     },
     ...state
 });
@@ -69,6 +64,7 @@ describe('Map', () => {
             cartographersAllowedToEditMap: ['billy'],
             accessibleThroughLink: false,
             tag: 'city',
+            markerCategories: ['bar'],
             markers: [
                 {
                     markerId: 'markerId',
@@ -91,13 +87,7 @@ describe('Map', () => {
                     addedAt: '2021-11-06 10:29:02.112856+00',
                 },
             ],
-            markerCategories: [
-                {
-                    code: 'restaurant',
-                    icon: 'restaurant',
-                },
-            ],
-        })).toEqual(aMap());
+        })).toEqual(aMap({markerCategories: ['bar']}));
     });
 
     test('should return all cartographers allowed to edit the map without the given cartographer', () => {

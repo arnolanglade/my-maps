@@ -30,7 +30,7 @@ export type MapState = {
     accessibleThroughLink: boolean,
     tag: string,
     markers: MarkerState[],
-    markerCategories: CategoryState[],
+    markerCategories: string[],
 }
 
 type CategoryState = {
@@ -102,7 +102,7 @@ export class Map {
 
     public static fromState(state: MapState): Map {
         const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
-        const markerCategories: Category[] = state.markerCategories?.map((category): Category => new Category(category))||[];
+        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: ''}))||[];
 
         return new Map({
             ...state,

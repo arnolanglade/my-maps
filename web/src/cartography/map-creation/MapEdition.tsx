@@ -14,6 +14,7 @@ import {InteractiveMap, InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 import {useMediaQuery, useTheme} from "@material-ui/core";
 import {MapTitle} from "./map/MapTitle";
+import MarkerCategoryFilterDrawer from "./marker-category/MarkerCategoryFilterDrawer";
 
 const MapEdition: React.FC = () => {
     const {formatMessage} = useIntl();
@@ -81,6 +82,7 @@ const MapEdition: React.FC = () => {
                 <InteractiveMapProvider>
                     <EditionMarkerDrawer />
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
+                    <MarkerCategoryFilterDrawer isDrawerOpened={true} onDrawerClose={() =>{}} />
                 </InteractiveMapProvider>
 
                 <MapActions
