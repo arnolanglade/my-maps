@@ -1,8 +1,9 @@
 import React, {ReactElement, useContext} from "react";
 import {
+    IconButton,
     IconButton as Icon, List, ListItem, ListItemIcon, ListItemText, Switch,
 } from "@material-ui/core";
-import {Bluetooth, ChevronLeft, Face, Wifi} from "@material-ui/icons";
+import {Bluetooth, ChevronLeft, Face, FilterList, Wifi} from "@material-ui/icons";
 import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle, MarkerIcon} from "../../common";
 import {Category} from "./domain";
 import {InteractiveMapContext} from "../map/InteractiveMap";
@@ -12,9 +13,21 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
     const context = useContext(InteractiveMapContext);
 
     return (
-        <div data-testid="open-drawer" onClick={context.openSelectedMarkerCategoriesDrawer}>
-fdfs
-        </div>
+        <IconButton
+            style={{
+                position: 'absolute',
+                top: 15,
+                left: 15,
+                padding: 0,
+                zIndex: 1200,
+                background: '#FFF'
+            }}
+            component="span"
+            data-testid="open-drawer"
+            onClick={context.openSelectedMarkerCategoriesDrawer}
+        >
+            <FilterList />
+        </IconButton>
     );
 };
 
