@@ -103,6 +103,9 @@ final class Marker
         ];
     }
 
+    /**
+     * @return string[]
+     */
     public function markerCategoriesCode(): array
     {
         return $this->categories->toArray();

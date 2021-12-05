@@ -11,6 +11,7 @@ final class Map implements ReadModel
 {
     /**
      * @param Marker[] $markers
+     * @param string[] $markerCategories
      * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
@@ -27,7 +28,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @param array{mapId: string, name: string, description: string, cartographersAllowedToEditMap: string, markers: string, tag: string} $state
+     * @param array{mapId: string, name: string, description: string, cartographersAllowedToEditMap: string, markers: string, tag: string, markerCategories: string} $state
      */
     public static function fromState($state): self
     {

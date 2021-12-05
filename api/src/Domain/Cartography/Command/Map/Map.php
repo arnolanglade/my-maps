@@ -327,10 +327,10 @@ final class Map implements \Stringable
     {
         $markerCategories = \array_reduce(
             $this->markers,
-            fn(array $markerCategories, Marker $marker) => \array_values(
+            fn (array $markerCategories, Marker $marker) => \array_values(
                 \array_unique([
                     ...$marker->markerCategoriesCode(),
-                    ...$markerCategories
+                    ...$markerCategories,
                 ])
             ),
             [],
