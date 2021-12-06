@@ -241,9 +241,9 @@ class MapEditionContext implements Context
         );      }
 
     /**
-     * @Then Pepito gets the map :mapName without :markerName
+     * @Then Pepito gets the map :mapName with :markerNames
      */
-    public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerName)
+    public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerNames)
     {
         $map = \json_decode($this->httpResponse->getContent(), true);
         
@@ -252,7 +252,7 @@ class MapEditionContext implements Context
         $this->assertResponseContainsElement(
             'name',
             $map['markers'],
-            [$markerName]
+            $markerNames
         );
     }
 
@@ -509,6 +509,18 @@ class MapEditionContext implements Context
             ]
         );
     }
+    /**
+     * @When a unregistered cartographer opens the map :mapName accessible through a link
+     */
+    public function aUnregisteredCartographerOpensTheMapAccessibleThroughLink($mapName)
+    {
+        $this->httpResponse = $this->httpClient->get(
+            'open_map_accessible_through_link',
+            [
+                'mapId' => $this->createdMapIds[$mapName],
+            ]
+        );
+    }
 
     /**
      * @Then the unregistered cartographer cannot open the map :mapName
@@ -517,7 +529,7 @@ class MapEditionContext implements Context
     {
         Assert::eq(
             $this->httpResponse->getStatusCode(),
-            204,
+            401,
             "The response should be empty (http code: {$this->httpResponse->getStatusCode()})"
         );
     }
@@ -529,6 +541,19 @@ class MapEditionContext implements Context
     {
         $this->httpResponse = $this->httpClient->login($username)->get(
             route: 'open_map',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+            ]
+        );
+    }
+
+    /**
+     * @When :username opens the map :mapName accessible through a link
+     */
+    public function pepitoOpensTheMapAccessibleThroughLink($mapName, $username)
+    {
+        $this->httpResponse = $this->httpClient->login($username)->get(
+            route: 'open_map_accessible_through_link',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
             ]
@@ -871,6 +896,18 @@ class MapEditionContext implements Context
         }
 
         return \array_map('trim', \explode(',', $mapNames));
+    }
+
+    /**
+     * @Transform :markerNames
+     */
+    public function castMarkerNameListToArray(string $markerNames)
+    {
+        if ('' === $markerNames) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $markerNames));
     }
 
     /**

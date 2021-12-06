@@ -67,14 +67,12 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker category drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
-
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
                                 </InteractiveMapProvider>
@@ -90,14 +88,12 @@ describe('Interactive Map', () => {
         });
 
         test('should open the marker category drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
-
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
                                 </InteractiveMapProvider>
@@ -114,14 +110,14 @@ describe('Interactive Map', () => {
         });
 
         test('should display the marker categories filter', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[], markerCategories: ['bar', 'restaurant']});
-
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider
+                                    mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId, markerCategories: ['bar', 'restaurant']})))}
+                                >
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
                                 </InteractiveMapProvider>
@@ -145,14 +141,12 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
-
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -173,14 +167,12 @@ describe('Interactive Map', () => {
         });
 
         test('should close an opened marker drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
-
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -210,14 +202,13 @@ describe('Interactive Map', () => {
         test('should edit marker properties', async () => {
             HttpMock.onPost().reply(200, {markers:[]});
             HttpMock.onGet('/categories').reply(200, []);
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
 
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -250,14 +241,13 @@ describe('Interactive Map', () => {
         test('should delete a marker from the map', async () => {
             HttpMock.onDelete().reply(200, {markers:[]});
             HttpMock.onGet('/categories').reply(200, []);
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
 
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -318,14 +308,13 @@ describe('Interactive Map', () => {
                 ]
             });
             HttpMock.onGet('/categories').reply(200, []);
-            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
 
             await act(async () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider>
+                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"

@@ -10,6 +10,12 @@ export const getMap = async (mapId: string): Promise<Map> => {
     return Map.fromState(response.data);
 }
 
+export const getMapAccessibleThroughLink = async (mapId: string): Promise<Map> => {
+    const response = await httpClient.get(`/maps/${mapId}/through-link`);
+
+    return Map.fromState(response.data);
+}
+
 export const getMapList = async (): Promise<Map[]> => {
     const response = await httpClient.get(`/maps`);
 
