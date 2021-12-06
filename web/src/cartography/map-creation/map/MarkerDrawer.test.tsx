@@ -537,7 +537,7 @@ describe('Marker drawer', () => {
             expect(screen.getByTestId('marker-detail')).toBeInTheDocument();
         });
 
-        test('should display marker action when the marker details are deisplay', async () => {
+        test('should display marker action when the marker details are displayed', async () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
@@ -553,6 +553,25 @@ describe('Marker drawer', () => {
             )
 
             expect(screen.getByTestId('marker-action')).toBeInTheDocument();
+        });
+
+        test('should close the drawer when the props close is true', async () => {
+            const closeMarkerDrawer = jest.fn();
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap(),
+                        openedMarker: aMarker({name: 'marker name'}),
+                        closeMarkerDrawer: closeMarkerDrawer,
+                        isMarkerDrawerOpened: () => true,
+                        isMarkerEditionModeEnabled: false,
+                    }}>
+                        <EditionMarkerDrawer close />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(closeMarkerDrawer).toHaveBeenCalled();
         });
     });
 });
