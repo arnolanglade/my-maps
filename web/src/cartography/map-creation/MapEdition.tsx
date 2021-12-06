@@ -81,7 +81,7 @@ const MapEdition: React.FC = () => {
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <InteractiveMapProvider>
+                <InteractiveMapProvider mapProvider={getMap}>
                     <OpenMarkerCategoryFilterDrawerButton />
                     <EditionMarkerDrawer close={isMapListDrawerOpen} />
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
@@ -93,7 +93,7 @@ const MapEdition: React.FC = () => {
                     isPremiumCartographer={ authContext.isPremiumCartographer()}
                     onCreateMapActionClick={() => setMapToCreate(Map.create())}
                     onEditActionClick={() => setMapToEdit(selectedMap)}
-                    onOpenGalleryActionClick={() => history.push(`/maps/${selectedMap.mapId()}/gallery`)}
+                    onOpenGalleryActionClick={() => history.push(`/maps/${mapId}/gallery`)}
                 />
             </PageLayout>
 
