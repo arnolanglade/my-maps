@@ -102,6 +102,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
+        closeSelectedMarkerCategoriesDrawer();
     };
     const isMarkerDrawerOpened = (): boolean => {
         return Boolean(openedMarker);
@@ -134,7 +135,10 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
-    const openSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(true);
+    const openSelectedMarkerCategoriesDrawer = () => {
+        setMarkerCategoriesDrawerState(true);
+        closeMarkerDrawer();
+    };
     const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
 
     const addMarkerToTheMap = async () => {

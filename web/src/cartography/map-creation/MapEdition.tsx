@@ -83,9 +83,9 @@ const MapEdition: React.FC = () => {
 
                 <InteractiveMapProvider>
                     <OpenMarkerCategoryFilterDrawerButton />
-                    <EditionMarkerDrawer />
+                    <EditionMarkerDrawer close={isMapListDrawerOpen} />
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
-                    <MarkerCategoryFilterDrawer />
+                    <MarkerCategoryFilterDrawer close={isMapListDrawerOpen} />
                 </InteractiveMapProvider>
 
                 <MapActions
