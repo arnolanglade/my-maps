@@ -12,7 +12,7 @@ interface Maps
      * @throws \LogicException
      * @throws UnknownMap
      */
-    public function get(string $mapId, string $cartographer): ReadModel;
+    public function get(string $mapId, string $cartographer, bool $accessibleThroughLink): ReadModel;
 
     /**
      * @throws \LogicException

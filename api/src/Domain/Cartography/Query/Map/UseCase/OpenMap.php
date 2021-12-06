@@ -10,7 +10,8 @@ final class OpenMap implements Query
 {
     public function __construct(
         private string $mapId,
-        private string $cartographer
+        private string $cartographer,
+        private bool $accessibleThroughLink,
     ) {
     }
 
@@ -22,5 +23,10 @@ final class OpenMap implements Query
     public function cartographer(): string
     {
         return $this->cartographer;
+    }
+
+    public function accessibleThroughLink(): bool
+    {
+        return $this->accessibleThroughLink;
     }
 }

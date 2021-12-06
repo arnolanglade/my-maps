@@ -18,8 +18,12 @@ class PostgreSqlMaps implements Maps
     ) {
     }
 
-    public function get(string $mapId, string $cartographer): ReadModel
+    public function get(string $mapId, string $cartographer, bool $accessibleThroughLink): ReadModel
     {
+        $accessibleThroughLinkSql = '';
+        if ($accessibleThroughLink) {
+            $accessibleThroughLinkSql = 'AND (marker."hideOnMapAccessibleThroughLink" = false AND map."accessibleThroughLink" = true OR map."accessibleThroughLink" = false)';
+        }
         try {
             $sql = <<<SQL
                 SELECT 
@@ -49,7 +53,7 @@ class PostgreSqlMaps implements Maps
                                 'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink",
                                 'addedAt', marker."addedAt"
                             )
-                        ) FILTER (WHERE marker."markerId" IS NOT NULL AND (marker."hideOnMapAccessibleThroughLink" = false AND map."accessibleThroughLink" = true OR map."accessibleThroughLink" = false)), 
+                        ) FILTER (WHERE marker."markerId" IS NOT NULL $accessibleThroughLinkSql), 
                         '[]'
                     ) AS markers
                 FROM map

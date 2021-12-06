@@ -59,6 +59,14 @@ Feature: Map edition
     When a unregistered cartographer opens the map "Bons plans Nantes"
     Then the unregistered cartographer cannot open the map "Bons plans Nantes"
 
+  Scenario: Cartographers can see all markers if even they are hidden for map accessible through a link
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes" accessible through a link
+    And Pepito has added a marker "Bubar" on "Bons plans Nantes"
+    And Pepito has added a hidden marker "My home" on "Bons plans Nantes"
+    When Pepito opens the map "Bons plans Nantes"
+    Then Pepito gets the map "Bons plans Nantes" with "Bubar, My home"
+
 # Map Accessible through a link
   Scenario: Hidden markers are not displayed on map accessible through a link
     Given the following cartographers "Pepito"
@@ -66,7 +74,7 @@ Feature: Map edition
     And Pepito has added a marker "Bubar" on "Bons plans Nantes"
     And Pepito has added a hidden marker "My home" on "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes" accessible through a link
-    Then Pepito gets the map "Bons plans Nantes" without "Bubar"
+    Then Pepito gets the map "Bons plans Nantes" with "Bubar"
 
   Scenario: Unregistered cartographer can open a map accessible through a link
     Given the following cartographers "Pepito"

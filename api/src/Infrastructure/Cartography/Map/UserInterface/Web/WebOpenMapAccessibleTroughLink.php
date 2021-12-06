@@ -26,7 +26,7 @@ final class WebOpenMapAccessibleTroughLink implements Controller
     {
         $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
         try {
-            $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer))->normalize();
+            $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer, true))->normalize();
         } catch (HandlerFailedException) {
             return new Response(null, 204);
         }

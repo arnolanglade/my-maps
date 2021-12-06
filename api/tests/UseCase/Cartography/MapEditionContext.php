@@ -241,9 +241,9 @@ class MapEditionContext implements Context
         );      }
 
     /**
-     * @Then Pepito gets the map :mapName without :markerName
+     * @Then Pepito gets the map :mapName with :markerNames
      */
-    public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerName)
+    public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerNames)
     {
         $map = \json_decode($this->httpResponse->getContent(), true);
         
@@ -252,7 +252,7 @@ class MapEditionContext implements Context
         $this->assertResponseContainsElement(
             'name',
             $map['markers'],
-            [$markerName]
+            $markerNames
         );
     }
 
@@ -529,7 +529,7 @@ class MapEditionContext implements Context
     {
         Assert::eq(
             $this->httpResponse->getStatusCode(),
-            204,
+            401,
             "The response should be empty (http code: {$this->httpResponse->getStatusCode()})"
         );
     }
@@ -896,6 +896,18 @@ class MapEditionContext implements Context
         }
 
         return \array_map('trim', \explode(',', $mapNames));
+    }
+
+    /**
+     * @Transform :markerNames
+     */
+    public function castMarkerNameListToArray(string $markerNames)
+    {
+        if ('' === $markerNames) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $markerNames));
     }
 
     /**
