@@ -10,7 +10,10 @@ describe('Map use cases', () => {
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: false,
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
             }
         );
 
@@ -23,8 +26,10 @@ describe('Map use cases', () => {
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: false,
+                accessibleThroughLink: false,
+                tag: 'none',
                 markers: [],
+                markerCategories: [],
             })
         );
     });
@@ -37,7 +42,10 @@ describe('Map use cases', () => {
                 owner: 'arn0',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: false,
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
             },
             {
                 mapId: 'other mapId',
@@ -45,7 +53,10 @@ describe('Map use cases', () => {
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: true,
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
             },
         ]);
 
@@ -58,8 +69,10 @@ describe('Map use cases', () => {
                 name: 'name',
                 description: 'description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: false,
-                markers: []
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
             }),
             new Map({
                 mapId: 'other mapId',
@@ -67,8 +80,10 @@ describe('Map use cases', () => {
                 name: 'other name',
                 description: 'other description',
                 cartographersAllowedToEditMap: ['Pepito'],
-                sharedWithYou: true,
-                markers: []
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
             }),
         ]);
     });

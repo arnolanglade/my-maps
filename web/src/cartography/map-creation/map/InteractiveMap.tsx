@@ -37,10 +37,15 @@ import {Category} from "../marker-category/domain";
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
+    selectedMarkerCategories: string[],
+    isMarkerCategoriesDrawerOpened: boolean,
     openedMarker?: Marker,
     searchResult?: Marker,
     defaultMapViewport: MapViewport,
     isMarkerEditionModeEnabled: boolean,
+    toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
+    openSelectedMarkerCategoriesDrawer: () => void,
+    closeSelectedMarkerCategoriesDrawer: () => void,
     openMarkerDrawer: (marker?: Marker) => void,
     addMarkerManually: (marker: Marker) => void,
     isDraggableMarker: (marker: Marker) => boolean,
@@ -55,10 +60,15 @@ export const InteractiveMapContext = React.createContext<{
     editMarker: (key: string, value: string|Category[]|boolean) => void,
 }>({
     map: Map.create(),
+    selectedMarkerCategories: [],
+    isMarkerCategoriesDrawerOpened: false,
     openedMarker: undefined,
     searchResult: undefined,
     defaultMapViewport: {width: 1, height: 1},
     isMarkerEditionModeEnabled: false,
+    toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
+    openSelectedMarkerCategoriesDrawer: () => {},
+    closeSelectedMarkerCategoriesDrawer: () => {},
     addMarkerManually: (marker: Marker) => {},
     openMarkerDrawer: (marker?: Marker) => {},
     isDraggableMarker: (marker?: Marker) => false,
@@ -81,6 +91,8 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
+    const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
+    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
 
     const refreshMap = (map?: Map) => {setMap(map)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
@@ -120,7 +132,10 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-    const enableMarkerEdition = () => {setIsMarkerEditionModeEnabled(true)};
+    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
+    const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
+    const openSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(true);
+    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
 
     const addMarkerToTheMap = async () => {
         if (!openedMarker) return;
@@ -164,6 +179,7 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
             const map = await usecase.getMap(mapId);
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
             setMap(map);
+            setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
             closeMarkerDrawer();
         })();
     }, [mapId, closeMarkerDrawer]);
@@ -175,10 +191,15 @@ export const InteractiveMapProvider: React.FC = ({children}) => {
     return (
         <InteractiveMapContext.Provider value={{
             map,
+            selectedMarkerCategories,
+            isMarkerCategoriesDrawerOpened,
             openedMarker,
             searchResult,
             defaultMapViewport,
             isMarkerEditionModeEnabled,
+            toggleSelectedMarkerCategories,
+            openSelectedMarkerCategoriesDrawer,
+            closeSelectedMarkerCategoriesDrawer,
             addMarkerManually,
             openMarkerDrawer,
             closeMarkerDrawer,
@@ -440,7 +461,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         handleViewportChange(context.defaultMapViewport);
     }, [context.defaultMapViewport, handleViewportChange]);
 
-    const markers = useMemo(() => context.map.markers().map(
+    const markers = useMemo(() => context.map.markersFilteredByCategory(context.selectedMarkerCategories).map(
         (marker: Marker) => (
             <MapMarker
                 key={marker.markerId()}
@@ -459,7 +480,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         <MapGL
             {...mapViewport}
             {...props}
-            searchResult={context?.searchResult}
+            searchResult={context.searchResult}
             onViewportChange={handleViewportChange}
             onSearchResultSelect={context.openSearchResultDrawer}
             onSearchResultClear={context.closeMarkerDrawer}

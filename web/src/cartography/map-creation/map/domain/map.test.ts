@@ -31,7 +31,8 @@ export const aMap = (state = {}): Map => Map.fromState({
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
-        ]
+        ],
+        markerCategories: ['restaurant'],
     },
     ...state
 });
@@ -47,7 +48,8 @@ describe('Map', () => {
                 cartographersAllowedToEditMap: [],
                 accessibleThroughLink: false,
                 tag: 'none',
-                markers: []
+                markers: [],
+                markerCategories: [],
             })
         );
     });
@@ -62,6 +64,7 @@ describe('Map', () => {
             cartographersAllowedToEditMap: ['billy'],
             accessibleThroughLink: false,
             tag: 'city',
+            markerCategories: ['bar'],
             markers: [
                 {
                     markerId: 'markerId',
@@ -83,8 +86,8 @@ describe('Map', () => {
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
                 },
-            ]
-        })).toEqual(aMap());
+            ],
+        })).toEqual(aMap({markerCategories: ['bar']}));
     });
 
     test('should return all cartographers allowed to edit the map without the given cartographer', () => {
@@ -172,6 +175,39 @@ describe('Map', () => {
         ).toEqual(aMap({
             markers: [{markerId: 'markerId', latitude: 57.206724, longitude: -15.554783}],
         }));
+    });
+
+    test('should not filter the marker categories by default', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markers()).toHaveLength(2);
+    });
+
+    test('should filter the marker by category', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markersFilteredByCategory(['bar'])[0].name()).toEqual('bar');
+    });
+
+    test('should not filter the markers by category when no category is provided', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
+                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+            ],
+        });
+
+        expect(map.markersFilteredByCategory([])).toHaveLength(0);
     });
 
     test('should add a search result marker to the map', () => {

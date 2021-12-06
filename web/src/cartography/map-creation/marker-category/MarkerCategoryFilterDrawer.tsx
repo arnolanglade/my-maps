@@ -1,0 +1,113 @@
+import React, {ReactElement, useContext} from "react";
+import {
+    Divider, IconButton, List, ListItem, ListItemText, styled, Switch, Typography,
+} from "@material-ui/core";
+import {ChevronLeft, FilterList} from "@material-ui/icons";
+import {DrawerPaper, MenuDrawer} from "../../common";
+import {Category} from "./domain";
+import {InteractiveMapContext} from "../map/InteractiveMap";
+import {FormattedMessage} from "react-intl";
+
+const DrawerTitle = styled(Typography)(({ theme }) => ({
+    padding: theme.spacing(1),
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+}));
+
+const DrawerHeader = styled('div')(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    padding: theme.spacing(0, 1),
+    // necessary for content to be below app bar
+    ...theme.mixins.toolbar,
+    justifyContent: 'flex-end',
+}));
+
+const OpenDrawerButton = styled(IconButton)(({ theme }) => ({
+    position: 'fixed',
+    top: 73,
+    left: 10,
+    padding: '6px 3px',
+    zIndex: 1200,
+    backgroundColor: '#FFFFFF',
+    border: '1px solid #C0C0C0',
+    borderRadius: 6,
+    [theme.breakpoints.down('sm')]: {
+        top: 66,
+        left: 10,
+        padding: '12px 7px',
+    },
+    '&:hover': {
+        backgroundColor: '#F0F0F0',
+    }
+}));
+
+export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <OpenDrawerButton
+            data-testid="open-drawer"
+            onClick={context.openSelectedMarkerCategoriesDrawer}
+        >
+            <FilterList />
+        </OpenDrawerButton>
+    );
+};
+
+const MarkerCategoryFilterDrawer: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    const handleToggle = (value: string) => () => {
+        const currentIndex = context.selectedMarkerCategories.indexOf(value);
+        const newChecked = [...context.selectedMarkerCategories];
+
+        if (currentIndex === -1) {
+            newChecked.push(value);
+        } else {
+            newChecked.splice(currentIndex, 1);
+        }
+
+        context.toggleSelectedMarkerCategories(newChecked);
+    };
+
+    return (
+        <MenuDrawer
+            open={context.isMarkerCategoriesDrawerOpened}
+            PaperProps={{ component : DrawerPaper }}
+        >
+            <DrawerHeader>
+                <DrawerTitle>
+                    <FormattedMessage id="cartography.markerCategoryList" />
+                </DrawerTitle>
+                <IconButton data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
+                    <ChevronLeft/>
+                </IconButton>
+            </DrawerHeader>
+
+            <Divider/>
+
+            <List>
+                {
+                    context.map.markerCategories().map((category: Category): ReactElement =>
+                        <ListItem key={category.code}>
+                            {/*<ListItemIcon>*/}
+                            {/*    <MarkerIcon icon={category.icon}/>*/}
+                            {/*</ListItemIcon>*/}
+                            <ListItemText primary={category.code} />
+                            <Switch
+                                edge="end"
+                                data-testid={`switch-${category.code}`}
+                                onChange={handleToggle(category.code)}
+                                checked={context.selectedMarkerCategories.indexOf(category.code) !== -1}
+                            />
+                        </ListItem>
+                    )
+                }
+            </List>
+        </MenuDrawer>
+    );
+};
+
+export default MarkerCategoryFilterDrawer;

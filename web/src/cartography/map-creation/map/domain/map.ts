@@ -2,6 +2,7 @@ import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {Cartographer} from "../../cartographer/domain";
 import {Marker} from "./marker";
+import {Category} from "../../marker-category/domain";
 
 // Map
 
@@ -28,7 +29,8 @@ export type MapState = {
     cartographersAllowedToEditMap: string[],
     accessibleThroughLink: boolean,
     tag: string,
-    markers: MarkerState[]
+    markers: MarkerState[],
+    markerCategories: string[],
 }
 
 type MarkerState = {
@@ -61,7 +63,8 @@ export class Map {
         cartographersAllowedToEditMap: string[],
         accessibleThroughLink: boolean,
         tag: string,
-        markers: Marker[]
+        markers: Marker[],
+        markerCategories: Category[],
     };
 
     constructor(state: {
@@ -72,7 +75,8 @@ export class Map {
         cartographersAllowedToEditMap: string[],
         accessibleThroughLink: boolean,
         tag: string,
-        markers: Marker[]
+        markers: Marker[],
+        markerCategories: Category[],
     }) {
         this.state = state;
     }
@@ -86,17 +90,20 @@ export class Map {
             cartographersAllowedToEditMap: [],
             accessibleThroughLink: false,
             tag: 'none',
-            markers: []
+            markers: [],
+            markerCategories: [],
         });
     }
 
     public static fromState(state: MapState): Map {
         const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
+        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: ''}))||[];
 
         return new Map({
             ...state,
             ...{
-                markers: markers,
+                markers,
+                markerCategories,
             }
         });
     }
@@ -207,6 +214,13 @@ export class Map {
         return this.state.markers;
     }
 
+    public markersFilteredByCategory(markerCategories: string[] = []): Marker[] {
+        return this.state.markers
+            .filter((marker) => marker.categories().some(
+                cat => markerCategories.includes(cat.code))
+            );
+    }
+
     public getMarkerById(markerId: string): Marker {
         const marker = this.state.markers
             .find((marker: Marker): boolean => marker.markerId() === markerId);
@@ -238,6 +252,10 @@ export class Map {
             .slice()
             .sort((a: Marker, b: Marker) => b.addedAt().valueOf() - a.addedAt().valueOf())
             .shift();
+    }
+
+    public markerCategories(): Category[] {
+        return this.state.markerCategories;
     }
 
     public refreshViewport(mapViewPort: MapViewport): MapViewport {

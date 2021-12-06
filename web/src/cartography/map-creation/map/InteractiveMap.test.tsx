@@ -7,6 +7,9 @@ import {aMarker} from "./domain/marker.test";
 import {aMap} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
 import {MemoryRouter, Route} from "react-router-dom";
+import MarkerCategoryFilterDrawer, {
+    OpenMarkerCategoryFilterDrawerButton
+} from "../marker-category/MarkerCategoryFilterDrawer";
 
 beforeEach(() => {
     HttpMock.reset();
@@ -56,43 +59,85 @@ describe('Interactive Map', () => {
         });
     });
 
-    describe('Interactive Map Context', () => {
-        const ExecuteContextAction = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
+    describe('Interactive Map Context - Marker Category drawer', () => {
+        const MemoryMap = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
             const context = useContext(InteractiveMapContext);
 
             return <button data-testid={name} onClick={() => {executeMapAction(context)}} />
         }
 
-        test('should open the marker drawer', async () => {
-            HttpMock.onGet('/maps/mapId').reply(200, {});
+        test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
 
-            render(
-                <IntlProvider>
-                    <MemoryRouter initialEntries={["/maps/mapId"]}>
-                        <Route exact path="/maps/:mapId">
-                            <InteractiveMapProvider>
-                                <EditionMarkerDrawer/>
-                                <ExecuteContextAction
-                                    name="open-button"
-                                    executeMapAction={(context) => {
-                                        context.openMarkerDrawer(aMarker({name: 'marker map'}))
-                                    }}
-                                />
-                            </InteractiveMapProvider>
-                        </Route>
-                    </MemoryRouter>
-                </IntlProvider>
-            );
-
-            await waitFor(() => {
-                fireEvent.click(screen.getByTestId('open-button'));
-
-                expect(screen.getByText('marker map')).toBeVisible();
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <MarkerCategoryFilterDrawer/>
+                                    <OpenMarkerCategoryFilterDrawerButton />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
             })
+
+            fireEvent.click(screen.getByTestId('open-drawer'));
+
+            expect(screen.getByText('Marker categories')).toBeVisible();
+        });
+
+        test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[]});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <MarkerCategoryFilterDrawer/>
+                                    <OpenMarkerCategoryFilterDrawerButton />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-drawer'));
+            fireEvent.click(screen.getByTestId('close-drawer'));
+
+            await waitFor(() => expect(screen.queryByText('Marker categories')).not.toBeVisible());
+        });
+
+        test('should display the marker categories filter', async () => {
+            HttpMock.onGet('/maps/mapId').reply(200, {markers:[], markerCategories: ['bar', 'restaurant']});
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider>
+                                    <MarkerCategoryFilterDrawer/>
+                                    <OpenMarkerCategoryFilterDrawerButton />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-drawer'));
+            expect(screen.getByText('bar')).toBeInTheDocument()
+            expect(screen.getByText('restaurant')).toBeInTheDocument()
         });
     });
 
-    describe('Interactive Map Context', () => {
+    describe('Interactive Map Context - Marker drawer', () => {
         const MemoryMap = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
             const context = useContext(InteractiveMapContext);
 
