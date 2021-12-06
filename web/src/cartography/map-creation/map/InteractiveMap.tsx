@@ -294,7 +294,8 @@ const MapGeocoder: React.FC<{
     const onResult = useCallback((event: { result: SearchResult }) => {
         setSearchQuery('');
         onSearchResultSelect(Marker.fromSearchResult(event.result));
-    }, [onSearchResultSelect]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <Geocoder
