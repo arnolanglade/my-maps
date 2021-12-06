@@ -1,4 +1,4 @@
-import {getMapList, getMap, getMapGallery} from "./map";
+import {getMapList, getMap, getMapGallery, getMapAccessibleThroughLink} from "./map";
 import {Map} from "../domain/map";
 
 describe('Map use cases', () => {
@@ -18,6 +18,38 @@ describe('Map use cases', () => {
         );
 
         const map = await getMap('mapId');
+
+        expect(map).toEqual(
+            new Map({
+                mapId: 'mapId',
+                owner: 'arn0',
+                name: 'name',
+                description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
+            })
+        );
+    });
+
+    test('it gets a map accessible through a link by its id', async () => {
+        HttpMock.onGet('/maps/mapId/through-link').reply(200,
+            {
+                mapId: 'mapId',
+                owner: 'arn0',
+                name: 'name',
+                description: 'description',
+                cartographersAllowedToEditMap: ['Pepito'],
+                accessibleThroughLink: false,
+                tag: 'none',
+                markers: [],
+                markerCategories: [],
+            }
+        );
+
+        const map = await getMapAccessibleThroughLink('mapId');
 
         expect(map).toEqual(
             new Map({
