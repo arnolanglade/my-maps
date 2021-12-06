@@ -1,33 +1,58 @@
 import React, {ReactElement, useContext} from "react";
 import {
-    IconButton,
-    IconButton as Icon, List, ListItem, ListItemIcon, ListItemText, Switch,
+    Divider, IconButton, List, ListItem, ListItemText, styled, Switch, Typography,
 } from "@material-ui/core";
-import {Bluetooth, ChevronLeft, Face, FilterList, Wifi} from "@material-ui/icons";
-import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle, MarkerIcon} from "../../common";
+import {ChevronLeft, FilterList} from "@material-ui/icons";
+import {DrawerPaper, MenuDrawer} from "../../common";
 import {Category} from "./domain";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import {FormattedMessage} from "react-intl";
+
+const DrawerTitle = styled(Typography)(({ theme }) => ({
+    padding: theme.spacing(1),
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+}));
+
+const DrawerHeader = styled('div')(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    padding: theme.spacing(0, 1),
+    // necessary for content to be below app bar
+    ...theme.mixins.toolbar,
+    justifyContent: 'flex-end',
+}));
+
+const OpenDrawerButton = styled(IconButton)(({ theme }) => ({
+    position: 'fixed',
+    top: 73,
+    left: 10,
+    padding: '6px 3px',
+    zIndex: 1200,
+    backgroundColor: '#FFFFFF',
+    border: '1px solid #C0C0C0',
+    borderRadius: 6,
+    [theme.breakpoints.down('sm')]: {
+        top: 66,
+        left: 10,
+        padding: '12px 7px',
+    },
+    '&:hover': {
+        backgroundColor: '#F0F0F0',
+    }
+}));
 
 export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
     const context = useContext(InteractiveMapContext);
 
     return (
-        <IconButton
-            style={{
-                position: 'absolute',
-                top: 15,
-                left: 15,
-                padding: 0,
-                zIndex: 1200,
-                background: '#FFF'
-            }}
-            component="span"
+        <OpenDrawerButton
             data-testid="open-drawer"
             onClick={context.openSelectedMarkerCategoriesDrawer}
         >
             <FilterList />
-        </IconButton>
+        </OpenDrawerButton>
     );
 };
 
@@ -52,13 +77,16 @@ const MarkerCategoryFilterDrawer: React.FC = () => {
             open={context.isMarkerCategoriesDrawerOpened}
             PaperProps={{ component : DrawerPaper }}
         >
-            <DrawerHeaderWithTitle>
-                <FormattedMessage id="cartography.markerCategoryList" />
-
-                <Icon data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
+            <DrawerHeader>
+                <DrawerTitle>
+                    <FormattedMessage id="cartography.markerCategoryList" />
+                </DrawerTitle>
+                <IconButton data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
                     <ChevronLeft/>
-                </Icon>
-            </DrawerHeaderWithTitle>
+                </IconButton>
+            </DrawerHeader>
+
+            <Divider/>
 
             <List>
                 {

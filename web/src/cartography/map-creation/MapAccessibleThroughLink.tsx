@@ -3,6 +3,7 @@ import {AppBar, Toolbar, Typography} from "@material-ui/core";
 import {ReadOnlyMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "./map/InteractiveMap";
 import {AppContent} from "../common";
+import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "./marker-category/MarkerCategoryFilterDrawer";
 
 const MapName: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -22,6 +23,8 @@ const MapAccessibleThroughLink: React.FC = () => (
             </Toolbar>
         </AppBar>
         <AppContent>
+            <OpenMarkerCategoryFilterDrawerButton />
+            <MarkerCategoryFilterDrawer />
             <ReadOnlyMarkerDrawer />
             <MapWithMarker hideMapGeocode={true} />
         </AppContent>

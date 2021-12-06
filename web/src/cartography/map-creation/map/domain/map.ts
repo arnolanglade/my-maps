@@ -33,11 +33,6 @@ export type MapState = {
     markerCategories: string[],
 }
 
-type CategoryState = {
-    icon: string,
-    code: string,
-};
-
 type MarkerState = {
     markerId: string,
     mapboxId: string,
