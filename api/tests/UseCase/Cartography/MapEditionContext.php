@@ -509,6 +509,18 @@ class MapEditionContext implements Context
             ]
         );
     }
+    /**
+     * @When a unregistered cartographer opens the map :mapName accessible through a link
+     */
+    public function aUnregisteredCartographerOpensTheMapAccessibleThroughLink($mapName)
+    {
+        $this->httpResponse = $this->httpClient->get(
+            'open_map_accessible_through_link',
+            [
+                'mapId' => $this->createdMapIds[$mapName],
+            ]
+        );
+    }
 
     /**
      * @Then the unregistered cartographer cannot open the map :mapName
@@ -529,6 +541,19 @@ class MapEditionContext implements Context
     {
         $this->httpResponse = $this->httpClient->login($username)->get(
             route: 'open_map',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+            ]
+        );
+    }
+
+    /**
+     * @When :username opens the map :mapName accessible through a link
+     */
+    public function pepitoOpensTheMapAccessibleThroughLink($mapName, $username)
+    {
+        $this->httpResponse = $this->httpClient->login($username)->get(
+            route: 'open_map_accessible_through_link',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
             ]

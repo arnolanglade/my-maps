@@ -19,5 +19,5 @@ security:
         - { path: /test_validation_errors_serialization, roles: [ 'IS_AUTHENTICATED_ANONYMOUSLY' ] }
         - { path: ^/login, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
         - { path: ^/account, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
-        - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$', roles: ['IS_AUTHENTICATED_ANONYMOUSLY'], methods: [GET] }
+        - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/through-link$', roles: ['IS_AUTHENTICATED_ANONYMOUSLY'], methods: [GET] }
         - { path: ^/, roles: ['ROLE_USER'] }

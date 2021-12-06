@@ -40,14 +40,6 @@ Feature: Map edition
     And Pepito has created a map "Bons plans Nantes"
     When Pepito opens the map "Bons plans Nantes"
     Then Pepito gets the map "Bons plans Nantes" with all markers
-  
-  Scenario: Hidden markers are not displayed on map accessible through a link
-    Given the following cartographers "Pepito"
-    And Pepito has created a map "Bons plans Nantes" accessible through a link
-    And Pepito has added a marker "Bubar" on "Bons plans Nantes"
-    And Pepito has added a hidden marker "My home" on "Bons plans Nantes"
-    When Pepito opens the map "Bons plans Nantes"
-    Then Pepito gets the map "Bons plans Nantes" without "Bubar"
 
   Scenario: A cartographer can open maps shared with him
     Given the following cartographers "Pepito, Arnaud"
@@ -61,19 +53,26 @@ Feature: Map edition
     When Arnaud opens the map "Bons plans Nantes"
     Then Arnaud cannot open the map
 
-# Map Accessible through a link
-
-  Scenario: Unregistered cartographer can open a map accessible through a link
-    Given the following cartographers "Pepito"
-    And Pepito has created a map "Bons plans Nantes" accessible through a link
-    When a unregistered cartographer opens the map "Bons plans Nantes"
-    Then the unregistered cartographer gets the map "Bons plans Nantes"
-
   Scenario: Unregistered cartographer cannot open a map
     Given the following cartographers "Pepito"
     And Pepito has created a map "Bons plans Nantes"
     When a unregistered cartographer opens the map "Bons plans Nantes"
     Then the unregistered cartographer cannot open the map "Bons plans Nantes"
+
+# Map Accessible through a link
+  Scenario: Hidden markers are not displayed on map accessible through a link
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes" accessible through a link
+    And Pepito has added a marker "Bubar" on "Bons plans Nantes"
+    And Pepito has added a hidden marker "My home" on "Bons plans Nantes"
+    When Pepito opens the map "Bons plans Nantes" accessible through a link
+    Then Pepito gets the map "Bons plans Nantes" without "Bubar"
+
+  Scenario: Unregistered cartographer can open a map accessible through a link
+    Given the following cartographers "Pepito"
+    And Pepito has created a map "Bons plans Nantes" accessible through a link
+    When a unregistered cartographer opens the map "Bons plans Nantes" accessible through a link
+    Then the unregistered cartographer gets the map "Bons plans Nantes"
 
 # Marker addition
 

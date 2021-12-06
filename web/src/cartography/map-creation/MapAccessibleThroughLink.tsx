@@ -4,7 +4,7 @@ import {ReadOnlyMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "./map/InteractiveMap";
 import {AppContent} from "../common";
 import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "./marker-category/MarkerCategoryFilterDrawer";
-import {getMap} from "./map/use-cases/map";
+import {getMapAccessibleThroughLink} from "./map/use-cases/map";
 
 const MapName: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -17,7 +17,7 @@ const MapName: React.FC = () => {
 };
 
 const MapAccessibleThroughLink: React.FC = () => (
-    <InteractiveMapProvider mapProvider={getMap}>
+    <InteractiveMapProvider mapProvider={getMapAccessibleThroughLink}>
         <AppBar>
             <Toolbar>
                 <MapName />
