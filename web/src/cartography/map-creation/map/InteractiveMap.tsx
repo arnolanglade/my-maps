@@ -34,9 +34,11 @@ import * as usecase from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
+import {askForAllCategories} from "../marker-category/use-cases";
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
+    markerCategories: Category[],
     selectedMarkerCategories: string[],
     isMarkerCategoriesDrawerOpened: boolean,
     openedMarker?: Marker,
@@ -60,6 +62,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarker: (key: string, value: string|Category[]|boolean) => void,
 }>({
     map: Map.create(),
+    markerCategories: [],
     selectedMarkerCategories: [],
     isMarkerCategoriesDrawerOpened: false,
     openedMarker: undefined,
@@ -93,6 +96,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [markerCategories, setMarkerCategories] = useState<Category[]>([]);
 
     const refreshMap = (map?: Map) => {setMap(map)};
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
@@ -188,6 +192,13 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         })();
     }, [mapId, closeMarkerDrawer, mapProvider]);
 
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const markerCategories = await askForAllCategories();
+            setMarkerCategories(markerCategories);
+        })();
+    }, []);
+
     if (!map) {
         return null;
     }
@@ -195,6 +206,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     return (
         <InteractiveMapContext.Provider value={{
             map,
+            markerCategories,
             selectedMarkerCategories,
             isMarkerCategoriesDrawerOpened,
             openedMarker,
@@ -289,7 +301,6 @@ const MapGeocoder: React.FC<{
     onViewportChange,
 }) => {
     const {formatMessage, locale} = useIntl();
-    const [searchQuery, setSearchQuery] = useState<string>('');
     const {viewport} = useContext(MapContext);
     const onResult = useCallback((event: { result: SearchResult }) => {
         onSearchResultSelect(Marker.fromSearchResult(event.result));
@@ -300,7 +311,6 @@ const MapGeocoder: React.FC<{
         <Geocoder
             trackProximity={true}
             language={locale}
-            inputValue={searchQuery}
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}

@@ -1,10 +1,9 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext} from 'react';
 import {useIntl} from "react-intl";
 import {Chip, styled, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
 import {MarkerIcon} from "../../common";
 import {Category} from "./domain";
-import {askForAllCategories} from "./use-cases";
 import {AuthContext} from "../../../application/auth";
 
 export const CategoryOption = styled("span")(({theme}) => ({
@@ -12,28 +11,22 @@ export const CategoryOption = styled("span")(({theme}) => ({
 }));
 
 const CategoryAutocomplete: React.FC<{
+    markerCategories: Category[],
     value: Category[],
     onChange: (category: Category[]) => void,
 }> = ({
+    markerCategories,
     value,
     onChange,
 }) => {
     const {formatMessage} = useIntl();
-    const [categories, setCategories] = useState<Category[]>([]);
     const authContext = useContext(AuthContext);
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const categories = await askForAllCategories();
-            setCategories(categories);
-        })();
-    }, []);
 
     return (
         <Autocomplete
             multiple
             freeSolo={authContext.isAdmin()}
-            options={categories}
+            options={markerCategories}
             aria-label="categories-autocomplete"
             value={value}
             getOptionLabel={(option: Category) => option.label}

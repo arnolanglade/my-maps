@@ -221,14 +221,13 @@ describe('Marker drawer', () => {
 
     describe('Marker Edition Form', () => {
         test('should display the update button if the marker is already added on the map', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             act(() => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             map: aMap(),
                             openedMarker: aMarker({markerId: 'markerId'}),
+                            markerCategories: []
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
@@ -240,8 +239,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the marker properties', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarkerOnSelectedMap = jest.fn()
             act(() => {
                 render(
@@ -249,7 +246,8 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={{
                             map: aMap(),
                             openedMarker: aMarker({markerId: 'markerId'}),
-                            editMarkerOnTheMap: editMarkerOnSelectedMap
+                            editMarkerOnTheMap: editMarkerOnSelectedMap,
+                            markerCategories: []
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
@@ -263,14 +261,13 @@ describe('Marker drawer', () => {
         });
 
         test('should display the update add if the marker is not added on the map', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             act(() => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             map: aMap(),
                             openedMarker: aMarker({markerId: ''}),
+                            markerCategories: []
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
@@ -282,8 +279,6 @@ describe('Marker drawer', () => {
         });
 
         test('should add the marker on the map', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const addMarkerOnSelectedMap = jest.fn()
             act(() => {
                 render(
@@ -291,7 +286,8 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={{
                             map: aMap(),
                             openedMarker: aMarker({markerId: ''}),
-                            addMarkerToTheMap: addMarkerOnSelectedMap
+                            addMarkerToTheMap: addMarkerOnSelectedMap,
+                            markerCategories: []
                         }}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
@@ -305,8 +301,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the name of the marker', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
@@ -314,6 +308,7 @@ describe('Marker drawer', () => {
                         map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
+                        markerCategories: []
                     }}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
@@ -329,8 +324,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the address of the marker', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
@@ -338,6 +331,7 @@ describe('Marker drawer', () => {
                         map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
+                        markerCategories: []
                     }}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
@@ -353,8 +347,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the description of the marker', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
@@ -362,6 +354,7 @@ describe('Marker drawer', () => {
                         map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
+                        markerCategories: []
                     }}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
@@ -377,8 +370,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the link of the marker', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
@@ -386,6 +377,7 @@ describe('Marker drawer', () => {
                         map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
+                        markerCategories: []
                     }}>
                         <MarkerEditionForm />
                     </InteractiveMapContext.Provider>
@@ -402,8 +394,6 @@ describe('Marker drawer', () => {
         });
 
         test('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
@@ -411,6 +401,7 @@ describe('Marker drawer', () => {
                         map: aMap(),
                         openedMarker: aMarker(),
                         editMarker: editMarker,
+                        markerCategories: []
                     }}>
                         <MarkerEditionForm />
                     </InteractiveMapContext.Provider>
@@ -433,6 +424,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                         closeMarkerDrawer: closeMarkerDrawer,
                         isMarkerDrawerOpened: () => true,
+                        markerCategories: []
                     }}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -452,6 +444,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => false,
+                        markerCategories: []
                     }}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -469,6 +462,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
+                        markerCategories: []
                     }}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -486,6 +480,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({name: 'marker name'}),
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
+                        markerCategories: []
                     }}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -498,8 +493,6 @@ describe('Marker drawer', () => {
 
     describe('Edition Marker Drawer', () => {
         test('should display the marker edition form when the edition mode is enabled', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             act(() => {
                 render(
                     <IntlProvider>
@@ -509,6 +502,7 @@ describe('Marker drawer', () => {
                             closeMarkerDrawer: jest.fn(),
                             isMarkerDrawerOpened: () => true,
                             isMarkerEditionModeEnabled: true,
+                            markerCategories: []
                         }}>
                             <EditionMarkerDrawer />
                         </InteractiveMapContext.Provider>
@@ -528,6 +522,7 @@ describe('Marker drawer', () => {
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
+                        markerCategories: []
                     }}>
                         <EditionMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -546,6 +541,7 @@ describe('Marker drawer', () => {
                         closeMarkerDrawer: jest.fn(),
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
+                        markerCategories: []
                     }}>
                         <EditionMarkerDrawer />
                     </InteractiveMapContext.Provider>
@@ -565,6 +561,7 @@ describe('Marker drawer', () => {
                         closeMarkerDrawer: closeMarkerDrawer,
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
+                        markerCategories: []
                     }}>
                         <EditionMarkerDrawer close />
                     </InteractiveMapContext.Provider>

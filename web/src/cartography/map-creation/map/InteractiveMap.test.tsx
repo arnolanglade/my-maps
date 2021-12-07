@@ -18,6 +18,8 @@ beforeEach(() => {
 describe('Interactive Map', () => {
     describe('Interactive Map', () => {
         test('should open the context menu on the right click ', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
@@ -38,6 +40,8 @@ describe('Interactive Map', () => {
         });
 
         test('should hide the context menu when I click on the map', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const addMarkerManually = jest.fn();
             render(
                 <IntlProvider>
@@ -67,6 +71,8 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -88,6 +94,8 @@ describe('Interactive Map', () => {
         });
 
         test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -110,6 +118,8 @@ describe('Interactive Map', () => {
         });
 
         test('should display the marker categories filter', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -141,6 +151,8 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -167,6 +179,8 @@ describe('Interactive Map', () => {
         });
 
         test('should close an opened marker drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>

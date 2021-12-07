@@ -240,6 +240,7 @@ export const MarkerEditionForm: React.FC = () => {
             </MarkerTitle>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
+                    markerCategories={context.markerCategories}
                     value={context.openedMarker.turnMarkerCategoriesToCategories()}
                     onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
                 />
