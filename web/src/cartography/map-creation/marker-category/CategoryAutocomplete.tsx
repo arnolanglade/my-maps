@@ -66,7 +66,7 @@ const CategoryAutocomplete: React.FC<{
                     onChange(
                         selectedCategories.map((category: Category | string): Category => {
                             if (typeof category === "string") {
-                                return new Category({code: category, icon: category});
+                                return new Category({code: category, icon: category, iconColor: ''});
                             }
 
                             return category;

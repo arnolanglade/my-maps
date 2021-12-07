@@ -88,10 +88,12 @@ describe('Marker model', () => {
             new Category({
                 code: 'restaurant',
                 icon: '',
+                iconColor: '',
             }),
             new Category({
                 code: 'bar',
                 icon: '',
+                iconColor: '',
             }),
         ]);
     });
@@ -139,10 +141,12 @@ describe('Marker model', () => {
                 new Category({
                     code: 'restaurant',
                     icon: 'restaurant-icon',
+                    iconColor: '',
                 }),
                 new Category({
                     code: 'park',
                     icon: 'park-icon',
+                    iconColor: '',
                 }),
             ])
         ).toEqual(

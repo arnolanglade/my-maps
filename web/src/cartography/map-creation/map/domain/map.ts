@@ -95,7 +95,7 @@ export class Map {
 
     public static fromState(state: MapState): Map {
         const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
-        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: ''}))||[];
+        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: '', iconColor: ''}))||[];
 
         return new Map({
             ...state,

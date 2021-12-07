@@ -7,6 +7,6 @@ export const askForAllCategories = async (): Promise<Category[]> => {
     const response = await httpClient.get(`/categories`);
 
     return response.data.map(
-        (category: { code: string, icon: string }): Category => new Category(category)
+        (category: { code: string, icon: string , iconColor: string }): Category => new Category(category)
     );
 }

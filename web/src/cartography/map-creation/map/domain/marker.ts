@@ -146,7 +146,8 @@ export class Marker {
         return this.state.categories.map((category: string): Category => {
             return new Category({
                 code: category,
-                icon: ''
+                icon: '',
+                iconColor: '',
             });
         }) || [];
     }
