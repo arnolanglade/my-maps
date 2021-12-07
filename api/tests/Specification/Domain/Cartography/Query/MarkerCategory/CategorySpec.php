@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\MarkerCategory;
 
-use MyMaps\Domain\Cartography\Query\MarkerCategory\Category;
+use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategory;
 use PhpSpec\ObjectBehavior;
 
 class CategorySpec extends ObjectBehavior
@@ -14,7 +14,7 @@ class CategorySpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Category::class);
+        $this->shouldHaveType(MarkerCategory::class);
     }
 
     function it creates a category from state with a code that matches an icon()
@@ -24,7 +24,7 @@ class CategorySpec extends ObjectBehavior
             'icon' => 'bar',
         ]);
 
-        $category->hasSameState(new Category('bar', 'bar', '#D4930C'))->shouldReturn(true);
+        $category->hasSameState(new MarkerCategory('bar', 'bar', '#D4930C'))->shouldReturn(true);
     }
 
     function it turns a category into an array()
@@ -38,7 +38,7 @@ class CategorySpec extends ObjectBehavior
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(new Category('bar', 'bar-icon', '#d9135c'))->shouldReturn(true);
-        $this->hasSameState(new Category('restaurant', 'bar-icon', '#d91333'))->shouldReturn(false);
+        $this->hasSameState(new MarkerCategory('bar', 'bar-icon', '#d9135c'))->shouldReturn(true);
+        $this->hasSameState(new MarkerCategory('restaurant', 'bar-icon', '#d91333'))->shouldReturn(false);
     }
 }

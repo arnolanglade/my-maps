@@ -111,7 +111,7 @@ services:
 
     ### MarkerCategory
     MyMaps\Domain\Cartography\Command\MarkerCategory\Categories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command\PostgreSqlCategories'
-    MyMaps\Domain\Cartography\Query\MarkerCategory\Categories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSqlCategories'
+    MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSqlMarkerCategories'
     MyMaps\Domain\Cartography\Command\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategoriesHandler:

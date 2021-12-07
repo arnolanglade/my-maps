@@ -6,12 +6,12 @@ namespace MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\Result;
-use MyMaps\Domain\Cartography\Query\MarkerCategory\Categories;
-use MyMaps\Domain\Cartography\Query\MarkerCategory\Category;
+use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategories;
+use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategory;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-class PostgreSqlCategories implements Categories
+class PostgreSqlMarkerCategories implements MarkerCategories
 {
     public function __construct(private Connection $connection)
     {
@@ -31,7 +31,7 @@ class PostgreSqlCategories implements Categories
 
                 while ($category = $statement->fetchAssociative()) {
                     /* @phpstan-ignore-next-line */
-                    yield Category::fromState($category);
+                    yield MarkerCategory::fromState($category);
                 }
             } catch (\Exception $e) {
                 throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
@@ -57,7 +57,7 @@ class PostgreSqlCategories implements Categories
 
                 while ($category = $statement->fetchAssociative()) {
                     /* @phpstan-ignore-next-line */
-                    yield Category::fromState($category);
+                    yield MarkerCategory::fromState($category);
                 }
             } catch (\Exception $e) {
                 throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);

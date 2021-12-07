@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Query\MarkerCategory\Icon;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 
-final class Category implements ReadModel
+final class MarkerCategory implements ReadModel
 {
     public function __construct(
         private string $code,
@@ -44,7 +44,7 @@ final class Category implements ReadModel
         ];
     }
 
-    public function hasSameState(Category $category): bool
+    public function hasSameState(MarkerCategory $category): bool
     {
         return $this == $category;
     }
