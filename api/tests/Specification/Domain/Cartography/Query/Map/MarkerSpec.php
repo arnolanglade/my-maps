@@ -20,10 +20,10 @@ class MarkerSpec extends ObjectBehavior
             'Super pub',
             'http://url.com',
             [
-                ['code' => 'alcohol', 'icon' => ''],
-                ['code' => 'bar', 'icon' => 'bar'],
-                ['code' => 'restaurant', 'icon' => 'restaurant'],
-            ], 
+                'alcohol',
+                'bar',
+                'restaurant',
+            ],
             false,
             '2021-11-06 10:29:02.112856+00'
         );
@@ -52,9 +52,9 @@ class MarkerSpec extends ObjectBehavior
             'link' => 'http://url.com',
             'categoryOrder' => ['restaurant', 'alcohol', 'bar'],
             'categories' => [
-                ['code' => 'alcohol', 'icon' => ''],
-                ['code' => 'bar', 'icon' => 'bar'],
-                ['code' => 'restaurant', 'icon' => 'restaurant'],
+                'alcohol',
+                'bar',
+                'restaurant',
             ],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
@@ -71,9 +71,9 @@ class MarkerSpec extends ObjectBehavior
                 'Super pub',
                 'http://url.com',
                 [
-                    ['code' => 'restaurant', 'icon' => 'restaurant'],
-                    ['code' => 'alcohol', 'icon' => ''],
-                    ['code' => 'bar', 'icon' => 'bar'],
+                    'restaurant',
+                    'alcohol',
+                    'bar',
                 ],
                 false,
                 '2021-11-06 10:29:02.112856+00'
@@ -100,14 +100,12 @@ class MarkerSpec extends ObjectBehavior
             'description' => 'Super pub',
             'link' => 'http://url.com',
             'categories' => [
-                ['code' => 'alcohol', 'icon' => ''],
-                ['code' => 'bar', 'icon' => 'bar'],
-                ['code' => 'restaurant', 'icon' => 'restaurant'],
+                'alcohol',
+                'bar',
+                'restaurant',
             ],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
-            'icon' => 'bar',
-            'color' => '#D4930C',
         ]);
     }
 
@@ -139,8 +137,6 @@ class MarkerSpec extends ObjectBehavior
             'categories' => [],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
-            'icon' => 'marker',
-            'color' => '#2196f3',
         ]);
     }
 
@@ -157,9 +153,9 @@ class MarkerSpec extends ObjectBehavior
                 'Super pub',
                 'http://url.com',
                 [
-                    ['code' => 'alcohol', 'icon' => ''],
-                    ['code' => 'bar', 'icon' => 'bar'],
-                    ['code' => 'restaurant', 'icon' => 'restaurant'],
+                    'alcohol',
+                    'bar',
+                    'restaurant',
                 ],
                 false,
                 '2021-11-06 10:29:02.112856+00',
@@ -177,9 +173,8 @@ class MarkerSpec extends ObjectBehavior
                 'Super pub',
                 'http://url.com',
                 [
-                    ['code' => 'bar', 'icon' => 'bar'],
-                    ['code' => 'alcohol', 'icon' => ''],
-                    ['code' => 'restaurant', 'icon' => 'restaurant'],
+                    'alcohol',
+                    'restaurant',
                 ],
                 true,
                 '2021-10-06 10:29:02.112856+00',

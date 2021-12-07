@@ -366,15 +366,10 @@ class MapEditionContext implements Context
                      "description":"description",
                      "link":"http:\/\/url.com",
                      "categories":[
-                        {
-                           "code":"bar",
-                           "icon":""
-                        }
+                        "bar"
                      ],
                      "hideOnMapAccessibleThroughLink": true,
-                     "addedAt": "@datetime@",
-                     "icon":"marker",
-                     "color":"#2196f3"
+                     "addedAt": "@datetime@"
                   }
                ]
             }
@@ -736,7 +731,7 @@ class MapEditionContext implements Context
     public function theMarkerOnHasBeenEditedWithThoseProperties($markerName, $mapName)
     {
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
-        var_dump($this->httpResponse->getContent());
+
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
@@ -760,15 +755,10 @@ class MapEditionContext implements Context
                      "description":"Super pub",
                      "link":"http:\/\/url.com",
                      "categories":[
-                        {
-                           "code":"beer",
-                           "icon":""
-                        }
+                        "beer"
                      ],
                      "hideOnMapAccessibleThroughLink": false,
-                     "addedAt": "@datetime@",
-                     "icon":"marker",
-                     "color":"#2196f3"
+                     "addedAt": "@datetime@"
                   }
                ]
             }

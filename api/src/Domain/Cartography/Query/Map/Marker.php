@@ -11,7 +11,7 @@ use Safe\Exceptions\ArrayException;
 final class Marker implements ReadModel
 {
     /**
-     * @param array<int, array{code: string, icon: string}> $categories
+     * @param string[] $categories
      */
     public function __construct(
         private string $markerId,
@@ -29,7 +29,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>} $state
+     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]} $state
      *
      * @throws ArrayException
      */
@@ -55,7 +55,7 @@ final class Marker implements ReadModel
             ->toObject(function (array $state) {
                 $categoryOrder = $state['categoryOrder'];
                 \Safe\usort($state['categories'], function ($category, $nextCategory) use ($categoryOrder) {
-                    return \array_search($category['code'], $categoryOrder) > \array_search($nextCategory['code'], $categoryOrder) ? 1 : -1;
+                    return \array_search($category, $categoryOrder) > \array_search($nextCategory, $categoryOrder) ? 1 : -1;
                 });
 
                 return new self(
@@ -75,19 +75,10 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, icon: string, color: string}
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[], icon: string, color: string}
      */
     public function normalize(): array
     {
-        $category = \current(
-            \array_filter(
-                $this->categories,
-                fn (array $category): bool => '' !== $category['icon'],
-            )
-        );
-
-        $icon = Icon::fromCode(false !== $category ? $category['icon'] : '');
-
         return [
             'markerId' => $this->markerId,
             'mapboxId' => $this->mapboxId,
@@ -100,7 +91,7 @@ final class Marker implements ReadModel
             'categories' => $this->categories,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
             'addedAt' => $this->addedAt,
-        ] + $icon->toArray();
+        ];
     }
 
     public function hasSameState(Marker $marker): bool
