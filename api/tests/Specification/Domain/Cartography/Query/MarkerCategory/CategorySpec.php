@@ -9,7 +9,7 @@ class CategorySpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('bar', 'bar-icon');
+        $this->beConstructedWith('bar', 'bar-icon', '#d9135c');
     }
 
     function it is initializable()
@@ -21,23 +21,24 @@ class CategorySpec extends ObjectBehavior
     {
         $category = $this::fromState([
             'code' => 'bar',
-            'icon' => 'bar-icon',
+            'icon' => 'bar',
         ]);
 
-        $category->hasSameState(new Category('bar', 'bar-icon'))->shouldReturn(true);
+        $category->hasSameState(new Category('bar', 'bar', '#D4930C'))->shouldReturn(true);
     }
 
     function it turns a category into an array()
     {
         $this->normalize()->shouldReturn([
             'code' => 'bar',
-            'icon' => 'bar-icon'
+            'icon' => 'bar-icon',
+            'iconColor' => '#d9135c'
         ]);
     }
 
     function it checks if another map has the same state()
     {
-        $this->hasSameState(new Category('bar', 'bar-icon'))->shouldReturn(true);
-        $this->hasSameState(new Category('restaurant', 'bar-icon'))->shouldReturn(false);
+        $this->hasSameState(new Category('bar', 'bar-icon', '#d9135c'))->shouldReturn(true);
+        $this->hasSameState(new Category('restaurant', 'bar-icon', '#d91333'))->shouldReturn(false);
     }
 }

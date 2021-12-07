@@ -23,7 +23,7 @@ class PostgreSqlCategories implements Categories
             try {
                 /** @var Result $statement */
                 $statement = $this->connection->executeQuery(<<<SQL
-                SELECT code, icon 
+                SELECT code, icon
                 FROM category 
                 WHERE icon <> ''
                 ORDER BY code ASC                
@@ -47,7 +47,7 @@ class PostgreSqlCategories implements Categories
             try {
                 /** @var Result $statement */
                 $statement = $this->connection->executeQuery(<<<SQL
-                    SELECT code, icon 
+                    SELECT code, icon, '' as "iconColor"
                     FROM category
                     WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username)
                     ORDER BY code ASC                

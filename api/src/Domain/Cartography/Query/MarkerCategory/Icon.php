@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Map;
+namespace MyMaps\Domain\Cartography\Query\MarkerCategory;
 
-final class Icon implements \Stringable
+final class Icon
 {
     /** @var array<int, array{icon: string, color: string}> */
-    private static array $iconSet = [
+    private array $iconSet = [
         ['icon' => 'aerialway', 'color' => '#a90edc'],
         ['icon' => 'airfield', 'color' => '#7f728b'],
         ['icon' => 'airport', 'color' => '#bd3c4e'],
@@ -198,34 +198,25 @@ final class Icon implements \Stringable
 
     public function __construct(
         private string $name = 'marker',
-        private string $color = '#2196f3'
     ) {
-    }
-
-    public static function fromCode(string $categoryCode): self
-    {
-        foreach (self::$iconSet as $icon) {
-            if ($icon['icon'] === $categoryCode) {
-                return new self($icon['icon'], $icon['color']);
-            }
-        }
-
-        return new self();
     }
 
     /**
      * @return array{icon: string, color: string}
      */
-    public function toArray(): array
+    public function color(): string
     {
-        return [
-            'icon' => $this->name,
-            'color' => $this->color,
-        ];
-    }
+        $icon = \current(
+            \array_filter(
+                $this->iconSet,
+                fn (array $icon) => $icon['icon'] === $this->name
+            )
+        );
 
-    public function __toString(): string
-    {
-        return $this->name;
+        if (false === $icon) {
+            return '';
+        }
+
+        return $icon['color'];
     }
 }
