@@ -6,17 +6,15 @@ export const aMarker = (state = {}) => new Marker({
     ...{
         markerId: 'markerId',
         mapboxId: 'poi.432565463563',
-        icon: 'marker',
         latitude: 23.43212,
         longitude: 43.45432,
         name: 'Marker name',
         address: 'Marker address',
         description: 'marker description',
         link: 'marker link',
-        color: '#FFF',
         categories: [
-            {code: 'bar', icon: ''},
-            {code: 'museum', icon: ''}
+            'bar',
+            'museum',
         ],
         hideOnMapAccessibleThroughLink: false,
         addedAt: '',
@@ -43,15 +41,13 @@ describe('Marker model', () => {
             mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
             name: 'text',
             address: 'place_name',
             description: '',
             link: '',
-            color: '#f34b21',
             categories: [
-                {code: 'bar', icon: 'bar'},
-                {code: 'cat1', icon: ''},
+                'bar',
+                'cat1',
             ],
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
@@ -65,14 +61,12 @@ describe('Marker model', () => {
             aMarker({
                 markerId: '',
                 mapboxId: '',
-                icon: 'marker',
                 latitude: 12.12354,
                 longitude: 32.123568,
                 name: '',
                 address: '',
                 description: '',
                 link: '',
-                color: '#f34b21',
                 categories: [],
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '',
@@ -83,8 +77,8 @@ describe('Marker model', () => {
     test('should turn marker categories into category option', async () => {
         const marker = aMarker({
             categories: [
-                {code: 'restaurant', icon: 'restaurant-icon'},
-                {code: 'bar', icon: 'bar-icon'},
+                'restaurant',
+                'bar',
             ],
         });
 
@@ -93,11 +87,11 @@ describe('Marker model', () => {
         ).toEqual([
             new Category({
                 code: 'restaurant',
-                icon: 'restaurant-icon',
+                icon: '',
             }),
             new Category({
                 code: 'bar',
-                icon: 'bar-icon',
+                icon: '',
             }),
         ]);
     });
@@ -135,8 +129,8 @@ describe('Marker model', () => {
     test('should edit marker categories and it updates icon depending on new categories', async () => {
         const marker = aMarker({
             categories: [
-                {code: 'bar', icon: 'bar-icon'},
-                {code: 'restaurant', icon: 'restaurant-icon'},
+                'bar',
+                'restaurant',
             ],
         });
 
@@ -153,10 +147,9 @@ describe('Marker model', () => {
             ])
         ).toEqual(
             aMarker({
-                icon: 'restaurant',
                 categories: [
-                    {code: 'restaurant', icon: 'restaurant-icon'},
-                    {code: 'park', icon: 'park-icon'},
+                    'restaurant',
+                    'park',
                 ],
             })
         );
@@ -193,16 +186,14 @@ describe('Marker model', () => {
             mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
             name: 'marker name',
             address: 'marker address',
             description: 'marker description',
             link: 'marker link',
             categories: [
-                {code: 'restaurant', icon: 'restaurant-icon'},
-                {code: 'bar', icon: 'bar-icon'},
+                'restaurant',
+                'bar',
             ],
-            color: '#f34b21',
             hideOnMapAccessibleThroughLink: false
         });
 
@@ -211,13 +202,11 @@ describe('Marker model', () => {
             mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
             name: 'marker name',
             address: 'marker address',
             description: 'marker description',
             link: 'marker link',
             categories: ['restaurant', 'bar'],
-            color: '#f34b21',
             hideOnMapAccessibleThroughLink: false
         });
     });
@@ -228,16 +217,14 @@ describe('Marker model', () => {
             mapboxId: 'id',
             latitude: 34.5423,
             longitude: 23.4321,
-            icon: 'bar',
             name: 'marker name',
             address: 'marker address',
             description: 'marker description',
             link: 'marker link',
             categories: [
-                {code: 'restaurant', icon: 'restaurant-icon'},
-                {code: 'bar', icon: 'bar-icon'},
+                'restaurant',
+                'bar',
             ],
-            color: '#f34b21',
             hideOnMapAccessibleThroughLink: false
         });
 

@@ -311,10 +311,7 @@ describe('Interactive Map', () => {
                         link: 'marker link',
                         color: '#FFF',
                         categories: [
-                            {
-                                code: 'bar',
-                                icon: 'bar',
-                            },
+                            'bar'
                         ],
                         hideOnMapAccessibleThroughLink: false,
                         addedAt: '2021-11-06 10:29:02.112856+00',

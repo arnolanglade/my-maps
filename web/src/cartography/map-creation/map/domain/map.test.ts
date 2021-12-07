@@ -14,20 +14,13 @@ export const aMap = (state = {}): Map => Map.fromState({
             {
                 markerId: 'markerId',
                 mapboxId: 'id',
-                icon: 'bar',
                 latitude: 47.206724,
                 longitude: -1.554783,
                 name: 'name',
                 address: 'address',
                 description: 'marker description',
                 link: 'marker link',
-                color: '#FFF',
-                categories: [
-                    {
-                        code: 'bar',
-                        icon: 'bar',
-                    },
-                ],
+                categories: ['bar'],
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
             },
@@ -69,19 +62,14 @@ describe('Map', () => {
                 {
                     markerId: 'markerId',
                     mapboxId: 'id',
-                    icon: 'bar',
                     latitude: 47.206724,
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
                     description: 'marker description',
                     link: 'marker link',
-                    color: '#FFF',
                     categories: [
-                        {
-                            code: 'bar',
-                            icon: 'bar',
-                        },
+                        'bar',
                     ],
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
@@ -180,8 +168,8 @@ describe('Map', () => {
     test('should not filter the marker categories by default', () => {
         const map = aMap({
             markers: [
-                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
-                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+                {name: 'bar', categories: ['bar']},
+                {name: 'restaurant', categories: ['restaurant']},
             ],
         });
 
@@ -191,8 +179,8 @@ describe('Map', () => {
     test('should filter the marker by category', () => {
         const map = aMap({
             markers: [
-                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
-                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+                {name: 'bar', categories: ['bar']},
+                {name: 'restaurant', categories: ['restaurant']},
             ],
         });
 
@@ -202,8 +190,8 @@ describe('Map', () => {
     test('should not filter the markers by category when no category is provided', () => {
         const map = aMap({
             markers: [
-                {name: 'bar', categories: [{code: 'bar', icon: 'bar'}]},
-                {name: 'restaurant', categories: [{code: 'restaurant', icon: 'bar'}]},
+                {name: 'bar', categories: ['bar']},
+                {name: 'restaurant', categories: ['restaurant']},
             ],
         });
 
@@ -266,40 +254,34 @@ describe('Map', () => {
                 {
                     markerId: '1',
                     mapboxId: 'id',
-                    icon: 'bar',
                     latitude: 47.206724,
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
                     description: 'marker description',
                     link: 'marker link',
-                    color: '#FFF',
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
                     markerId: '2',
                     mapboxId: 'id',
-                    icon: 'bar',
                     latitude: 47.1573855,
                     longitude: -1.6048395,
                     name: 'name',
                     address: 'address',
                     description: 'marker description',
                     link: 'marker link',
-                    color: '#FFF',
                     hideOnMapAccessibleThroughLink: false
                 },
                 {
                     markerId: '3',
                     mapboxId: 'id',
-                    icon: 'bar',
                     latitude: 47.212177,
                     longitude: -1.561763,
                     name: 'name',
                     address: 'address',
                     description: 'marker description',
                     link: 'marker link',
-                    color: '#FFF',
                     hideOnMapAccessibleThroughLink: false
                 }
             ],
@@ -323,14 +305,12 @@ describe('Map', () => {
                 {
                     markerId: 'id',
                     mapboxId: 'id',
-                    icon: 'bar',
                     latitude: 47.206724,
                     longitude: -1.554783,
                     name: 'name',
                     address: 'address',
                     description: 'marker description',
                     link: 'marker link',
-                    color: '#FFF',
                     hideOnMapAccessibleThroughLink: false
                 },
             ],

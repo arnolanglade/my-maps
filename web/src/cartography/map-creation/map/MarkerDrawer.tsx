@@ -133,12 +133,12 @@ export const MarkerDetail: React.FC<{
                             <MarkerCategories>
                                 {
                                     context.openedMarker.categories().map(
-                                        (category: MarkerCategoryState): ReactNode => (
+                                        (category: string): ReactNode => (
                                             <MarkerCategory
                                                 data-testid="marker-categories"
-                                                key={category.code}
-                                                icon={<MarkerIcon icon={category.icon}/>}
-                                                label={category.code}
+                                                key={category}
+                                                icon={<MarkerIcon icon={category}/>}
+                                                label={category}
                                                 variant="outlined"
                                             />
                                         )
