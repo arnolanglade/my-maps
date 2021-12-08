@@ -351,6 +351,8 @@ const MapGeocoder: React.FC<{
         onSearchResultSelect(Marker.fromSearchResult(event.result));
     }, [onSearchResultSelect]);
 
+    const onClear = useCallback(onSearchResultClear, [onSearchResultSelect]);
+
     return (
         <Geocoder
             trackProximity={true}
@@ -360,7 +362,7 @@ const MapGeocoder: React.FC<{
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
             onResult={onResult}
-            onClear={onSearchResultClear}
+            onClear={onClear}
             render={(searchResult: SearchResult) => {
                 const icon = new SearchResultProperties(searchResult.properties).extractIcon();
 
