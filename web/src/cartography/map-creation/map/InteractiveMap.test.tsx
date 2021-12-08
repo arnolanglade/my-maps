@@ -178,7 +178,7 @@ describe('Interactive Map', () => {
             await waitFor(() => expect(screen.getByTestId('marker-detail')).toBeVisible());
         });
 
-        test('should display the marker icon on marker detail', async () => {
+        test('should display the marker icon on marker detail title', async () => {
             HttpMock.onGet('/categories').reply(200, [
                 {code: 'bar', icon: 'bar', iconColor: '#FFF'}
             ]);
@@ -210,6 +210,40 @@ describe('Interactive Map', () => {
             fireEvent.click(screen.getByTestId('open-button'));
 
             await waitFor(() => expect(within(screen.getByTestId('marker-title')).getByTestId('icon-bar')).toBeVisible());
+        });
+
+        test('should display the marker icon on marker detail the list of marker categories', async () => {
+            HttpMock.onGet('/categories').reply(200, [
+                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+            ]);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider
+                                    mapProvider={(mapId: string) => {
+                                        return new Promise((resolve) => resolve(aMap({mapId})))
+                                    }}
+                                >
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+
+            await waitFor(() => expect(within(screen.getByTestId('marker-categories')).getByTestId('icon-bar')).toBeVisible());
         });
 
         test('should display the marker icon on product edit form', async () => {
