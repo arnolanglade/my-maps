@@ -184,7 +184,7 @@ describe('Map', () => {
             ],
         });
 
-        expect(map.markersFilteredByCategory(['bar'])[0].name()).toEqual('bar');
+        expect(map.markersFilteredByCategory(['bar']).shift().name()).toEqual('bar');
     });
 
     test('should not filter the markers by category when no category is provided', () => {
@@ -196,6 +196,17 @@ describe('Map', () => {
         });
 
         expect(map.markersFilteredByCategory([])).toHaveLength(0);
+    });
+
+    test('should not filter the markers by category when no category is provided', () => {
+        const map = aMap({
+            markers: [
+                {name: 'bar', categories: ['bar']},
+                {name: 'restaurant', categories: []},
+            ],
+        });
+
+        expect(map.markersFilteredByCategory([]).shift().name()).toEqual('restaurant');
     });
 
     test('should add a search result marker to the map', () => {

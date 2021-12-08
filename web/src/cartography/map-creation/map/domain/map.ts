@@ -214,9 +214,11 @@ export class Map {
 
     public markersFilteredByCategory(markerCategories: string[] = []): Marker[] {
         return this.state.markers
-            .filter((marker) => marker.categories().some(
-                categoryCode => markerCategories.includes(categoryCode))
-            );
+            .filter((marker) => {
+                return marker.categories().some(
+                    categoryCode => markerCategories.includes(categoryCode)
+                ) || marker.categories().length === 0
+            });
     }
 
     public getMarkerById(markerId: string): Marker {

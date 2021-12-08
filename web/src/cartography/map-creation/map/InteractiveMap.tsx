@@ -106,7 +106,10 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
     const [markerCategories, setMarkerCategories] = useState<Category[]>([]);
 
-    const refreshMap = (map?: Map) => {setMap(map)};
+    const refreshMap = (map: Map) => {
+        setMap(map);
+        setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
+    };
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
@@ -219,8 +222,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         (async (): Promise<void> => {
             const map = await mapProvider(mapId);
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setMap(map);
-            setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
+            refreshMap(map);
             closeMarkerDrawer();
         })();
     }, [mapId, closeMarkerDrawer, mapProvider]);
@@ -288,12 +290,6 @@ const MapMarker: React.FC<{
     const iconSize = 16;
     const context = useContext(InteractiveMapContext);
     const icon = context.getMarkerIcon(marker);
-// const icon = {
-//     icon: 'marker',
-//     color: '#2196F3',
-// };
-    console.error(marker.name())
-    console.error(icon)
 
     return (
         <MapboxMarker
@@ -345,15 +341,18 @@ const MapGeocoder: React.FC<{
 }) => {
     const {formatMessage, locale} = useIntl();
     const {viewport} = useContext(MapContext);
+    const [searchQuery, setSearchQuery] = useState<string>('');
+
     const onResult = useCallback((event: { result: SearchResult }) => {
+        setSearchQuery('');
         onSearchResultSelect(Marker.fromSearchResult(event.result));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [onSearchResultSelect]);
 
     return (
         <Geocoder
             trackProximity={true}
             language={locale}
+            inputValue={searchQuery}
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
