@@ -77,5 +77,7 @@
   "cartography.backToTheMap": "Retour à la carte",
   "cartography.mediaGalleryEmpty": "Votre gallery est vide",
   "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers",
-  "cartography.cartographerList": "Cartographes"
+  "cartography.cartographerList": "Cartographes",
+  "cartography.hiddenOnMapAccessibleThroughLink": "Caché sur les cartes accessible par lien",
+  "cartography.displayedOnMapAccessibleThroughLink": "Affiché sur les cartes accessible par lien"
 }
