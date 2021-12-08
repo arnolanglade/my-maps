@@ -364,7 +364,7 @@ describe('Marker drawer', () => {
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={{
                             map: aMap(),
-                            openedMarker: aMarker({markerId: ''}),
+                            openedMarker: aMarker({markerId: 'markerId'}),
                             disableMarkerEdition: disableMarkerEdition,
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
@@ -379,6 +379,30 @@ describe('Marker drawer', () => {
             fireEvent.click(screen.getByTestId('cancel-action'));
 
             await waitFor(() => expect(disableMarkerEdition).toHaveBeenCalled())
+        });
+
+        test('should close the search result drawer', async () => {
+            const closeMarkerDrawer = jest.fn()
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            map: aMap(),
+                            openedMarker: aMarker({markerId: ''}),
+                            closeMarkerDrawer: closeMarkerDrawer,
+                            markerCategories: [],
+                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
+                            getMarkerIconByCategoryCode: () => {return {icon: 'bar', color: '#FFF'}},
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
+
+            fireEvent.click(screen.getByTestId('cancel-action'));
+
+            await waitFor(() => expect(closeMarkerDrawer).toHaveBeenCalled())
         });
 
         test('should edit the name of the marker', async () => {

@@ -323,7 +323,7 @@ export const MarkerEditionForm: React.FC = () => {
                     data-testid="cancel-action"
                     color="primary"
                     variant="contained"
-                    onClick={context.disableMarkerEdition}
+                    onClick={context.openedMarker.isAddedToTheMap() ? context.disableMarkerEdition : context.closeMarkerDrawer}
                     startIcon={<Cancel />}
                 >
                     <FormattedMessage id="cancel" />
