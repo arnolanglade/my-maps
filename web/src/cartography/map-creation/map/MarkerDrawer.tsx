@@ -65,7 +65,7 @@ const MarkerCategories = styled(Box)(({theme}) => ({
 }));
 
 const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
-    <MarkerTitleContainer>
+    <MarkerTitleContainer data-testid="marker-title">
         <Grid container alignItems="stretch">
             <Grid item xs={1} style={{textAlign: 'center'}}>
                 <MarkerIcon icon={icon}/>
@@ -91,7 +91,7 @@ export const MarkerDetail: React.FC<{
 
     return (
         <span data-testid="marker-detail">
-            <MarkerTitle icon={context.openedMarker.icon()}>
+            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
                 {context.openedMarker.name()}
             </MarkerTitle>
             <Divider/>
@@ -227,7 +227,7 @@ export const MarkerEditionForm: React.FC = () => {
 
     return (
         <span data-testid="edition-marker-form">
-            <MarkerTitle icon={context.openedMarker.icon()}>
+            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
                 <TextField
                     value={context.openedMarker.name()}
                     aria-label="marker-name"

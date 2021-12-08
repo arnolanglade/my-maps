@@ -35,6 +35,7 @@ import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
 import {askForAllCategories} from "../marker-category/use-cases";
+import {IconSet} from "../../common/MarkerIcon";
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
@@ -53,6 +54,7 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
+    getMarkerIcon: (marker: Marker) => { color: string, icon: string },
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
@@ -77,6 +79,7 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker?: Marker) => false,
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
+    getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
@@ -136,6 +139,23 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         displaySearchResultMarker(marker);
         setOpenedMarker(marker);
         enableMarkerEdition();
+    };
+    const getMarkerIcon = (marker: Marker) => {
+        for(const categoryCode in marker.categories()){
+            const markerCategory = markerCategories.filter((category: Category) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
+
+            if(markerCategory) {
+                return {
+                    icon: markerCategory.icon,
+                    color: markerCategory.iconColor,
+                };
+            }
+        }
+
+        return {
+            icon: 'marker',
+            color: '#2196F3',
+        };
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
@@ -213,6 +233,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             searchResult,
             defaultMapViewport,
             isMarkerEditionModeEnabled,
+            getMarkerIcon,
             toggleSelectedMarkerCategories,
             openSelectedMarkerCategoriesDrawer,
             closeSelectedMarkerCategoriesDrawer,
@@ -251,6 +272,8 @@ const MapMarker: React.FC<{
     onDraggedToNewLocation
 }) => {
     const iconSize = 16;
+    const context = useContext(InteractiveMapContext);
+    const icon = context.getMarkerIcon(marker);
 
     return (
         <MapboxMarker
@@ -265,7 +288,7 @@ const MapMarker: React.FC<{
             offsetTop={-iconSize}
         >
             <div style={{
-                background: marker.color(),
+                background: icon.color,
                 width: iconSize,
                 height: iconSize,
                 borderRadius: '50%',
@@ -273,7 +296,7 @@ const MapMarker: React.FC<{
                 border: "2px solid #FFF"
             }}>
                 <MapMarkerIcon
-                    icon={marker.icon()}
+                    icon={icon.icon}
                     color="#FFFFFF"
                     size={iconSize}
                     onClick={() => {
