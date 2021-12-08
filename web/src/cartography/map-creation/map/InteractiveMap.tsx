@@ -351,8 +351,6 @@ const MapGeocoder: React.FC<{
         onSearchResultSelect(Marker.fromSearchResult(event.result));
     }, [onSearchResultSelect]);
 
-    const onClear = useCallback(onSearchResultClear, [onSearchResultClear]);
-
     return (
         <Geocoder
             trackProximity={true}
@@ -362,7 +360,7 @@ const MapGeocoder: React.FC<{
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
             onResult={onResult}
-            onClear={onClear}
+            onClear={onSearchResultClear}
             render={(searchResult: SearchResult) => {
                 const icon = new SearchResultProperties(searchResult.properties).extractIcon();
 
@@ -537,14 +535,19 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         )
     ), [context, onMarkerClick]);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const openSearchResultDrawer = useCallback(context.openSearchResultDrawer, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const closeMarkerDrawer = useCallback(context.closeMarkerDrawer, []);
+
     return (
         <MapGL
             {...mapViewport}
             {...props}
             searchResult={context.searchResult}
             onViewportChange={handleViewportChange}
-            onSearchResultSelect={context.openSearchResultDrawer}
-            onSearchResultClear={context.closeMarkerDrawer}
+            onSearchResultSelect={openSearchResultDrawer}
+            onSearchResultClear={closeMarkerDrawer}
             onSearchResultDrag={context.moveMarker}
             handleGeocoderViewportChange={handleViewportChange}
         >
