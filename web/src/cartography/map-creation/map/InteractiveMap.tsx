@@ -390,7 +390,7 @@ const MapGeocoderContainer = styled("div")(({ theme }) => ({
     position: 'absolute',
     left: 10,
     top: 10,
-    zIndex: 1000,
+    zIndex: 900,
     [theme.breakpoints.down('sm')]: {
         width: 'calc(100% - 20px)',
     },
