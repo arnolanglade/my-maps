@@ -357,6 +357,30 @@ describe('Marker drawer', () => {
             await waitFor(() => expect(addMarkerOnSelectedMap).toHaveBeenCalled())
         });
 
+        test('should go back the marker details from the marker edit form', async () => {
+            const disableMarkerEdition = jest.fn()
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={{
+                            map: aMap(),
+                            openedMarker: aMarker({markerId: ''}),
+                            disableMarkerEdition: disableMarkerEdition,
+                            markerCategories: [],
+                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
+                            getMarkerIconByCategoryCode: () => {return {icon: 'bar', color: '#FFF'}},
+                        }}>
+                            <MarkerEditionForm/>
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
+
+            fireEvent.click(screen.getByTestId('cancel-action'));
+
+            await waitFor(() => expect(disableMarkerEdition).toHaveBeenCalled())
+        });
+
         test('should edit the name of the marker', async () => {
             const editMarker = jest.fn()
             render(

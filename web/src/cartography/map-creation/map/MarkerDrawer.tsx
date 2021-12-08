@@ -1,5 +1,17 @@
 import React, {ReactNode, useContext} from "react";
-import {Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft, Public, VpnLock} from "@material-ui/icons";
+import {
+    Add,
+    Delete,
+    Edit,
+    Check,
+    Description,
+    Link,
+    Room,
+    ChevronLeft,
+    Public,
+    VpnLock,
+    Cancel
+} from "@material-ui/icons";
 import {
     Divider,
     Grid,
@@ -307,6 +319,16 @@ export const MarkerEditionForm: React.FC = () => {
                 />
             </MarkerInformation>
             <MarkerAction data-testid="marker-action">
+                <Button
+                    data-testid="cancel-action"
+                    color="primary"
+                    variant="contained"
+                    onClick={context.disableMarkerEdition}
+                    startIcon={<Cancel />}
+                >
+                    <FormattedMessage id="cancel" />
+                </Button>
+                {' '}
                 {
                     context.openedMarker.isAddedToTheMap() ?
                         <Button
@@ -329,7 +351,6 @@ export const MarkerEditionForm: React.FC = () => {
                             <FormattedMessage id="add" />
                         </Button>
                 }
-
             </MarkerAction>
         </span>
     );

@@ -60,6 +60,7 @@ export const InteractiveMapContext = React.createContext<{
     getMarkerIcon: (marker: Marker) => Icon,
     getMarkerIconByCategoryCode: (categoryCode: string) => Icon,
     enableMarkerEdition: () => void,
+    disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
     addMarkerToTheMap: () => void,
@@ -86,6 +87,7 @@ export const InteractiveMapContext = React.createContext<{
     getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
     getMarkerIconByCategoryCode: (categoryCode: string) => {return { color: '', icon: '' }},
     enableMarkerEdition: () => {},
+    disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
     addMarkerToTheMap: () => false,
@@ -110,10 +112,10 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         setMap(map);
         setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
     };
-    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
 
+    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
@@ -259,6 +261,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             isDraggableMarker,
             openSearchResultDrawer,
             enableMarkerEdition,
+            disableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
             addMarkerToTheMap,
