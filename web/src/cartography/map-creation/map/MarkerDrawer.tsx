@@ -14,13 +14,13 @@ import {
     styled, Paper, IconButton as Icon, Hidden, Button, Box, useTheme, useMediaQuery
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
-import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";
+import {Marker} from "./domain/marker";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -225,6 +225,12 @@ export const MarkerEditionForm: React.FC = () => {
         return null;
     }
 
+    const getMarkerCategories = (marker: Marker) => {
+        return context.markerCategories
+            .filter((category: Category) => marker.categories().includes(category.code))
+            .sort((a, b) => marker.categories().indexOf(a.code) - marker.categories().indexOf(b.code));
+    }
+
     return (
         <span data-testid="edition-marker-form">
             <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
@@ -241,7 +247,7 @@ export const MarkerEditionForm: React.FC = () => {
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
                     markerCategories={context.markerCategories}
-                    value={context.openedMarker.turnMarkerCategoriesToCategories()}
+                    value={getMarkerCategories(context.openedMarker)}
                     onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
                 />
                 <TextField
