@@ -49,7 +49,7 @@ class PostgreSqlMaps implements Maps
                                 'longitude', marker."longitude",
                                 'latitude', marker."latitude",
                                 'categoryOrder', marker.categories,
-                                'categories', markerCategories.category,
+                                'categories', array_to_json(marker.categories),
                                 'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink",
                                 'addedAt', marker."addedAt"
                             )
@@ -58,17 +58,6 @@ class PostgreSqlMaps implements Maps
                     ) AS markers
                 FROM map
                 LEFT JOIN marker ON map."mapId" = marker."mapId"
-                LEFT JOIN (
-                    SELECT 
-                           "markerId", 
-                           COALESCE(
-                               json_agg(category) FILTER (WHERE category.code IS NOT NULL), 
-                               '[]'
-                           ) AS category
-                    FROM marker
-                    LEFT JOIN category ON category.code = ANY(marker.categories)
-                    GROUP BY "markerId"
-                ) AS markerCategories ON marker."markerId" = markerCategories."markerId"
                 WHERE map."mapId" = :mapId
                 AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap") OR map."accessibleThroughLink")
                 GROUP BY map."mapId"

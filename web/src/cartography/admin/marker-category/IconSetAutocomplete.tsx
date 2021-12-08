@@ -12,10 +12,10 @@ const IconSetAutocomplete: React.FC<{
     className?: string,
     onChange: (selectedIcon: string) => void,
 }> = ({
-          value,
-          className,
-          onChange
-      }) => (
+    value,
+    className,
+    onChange
+}) => (
     <Autocomplete
         options={iconSet.toArray()}
         className={className}

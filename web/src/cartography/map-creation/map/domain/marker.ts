@@ -1,22 +1,18 @@
 import {SearchResult, SearchResultProperties} from "./search-result";
-import {iconSet} from "../../../common";
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {MarkerCategoryState} from "./map";
 import {Category} from "../../marker-category/domain";
 
 export class Marker {
     private readonly state: {
         markerId: string,
         mapboxId: string,
-        icon: string,
         latitude: number,
         longitude: number,
         name: string,
         address: string,
         description: string,
         link: string,
-        color: string,
-        categories?: MarkerCategoryState[],
+        categories: string[],
         hideOnMapAccessibleThroughLink: boolean,
         addedAt: string,
     };
@@ -25,15 +21,13 @@ export class Marker {
         state: {
             markerId: string,
             mapboxId: string,
-            icon: string,
             latitude: number,
             longitude: number,
             name: string,
             address: string,
             description: string,
             link: string,
-            color: string,
-            categories?: MarkerCategoryState[],
+            categories: string[],
             hideOnMapAccessibleThroughLink: boolean,
             addedAt: string,
         }
@@ -49,13 +43,11 @@ export class Marker {
             mapboxId: searchResult.id,
             latitude: searchResult.center[1],
             longitude: searchResult.center[0],
-            icon: searchResultProperties.extractIcon(),
             name: searchResult.text,
             address: searchResult.place_name,
             description: '',
             link: '',
-            color: '#f34b21',
-            categories: searchResultProperties.extractMarkerCategory(),
+            categories: searchResultProperties.extractCategories(),
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
         });
@@ -67,12 +59,10 @@ export class Marker {
             mapboxId: '',
             latitude: latitude,
             longitude: longitude,
-            icon: 'marker',
             name: '',
             address: '',
             description: '',
             link: '',
-            color: '#f34b21',
             categories: [],
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
@@ -91,10 +81,6 @@ export class Marker {
         return this.state.longitude;
     }
 
-    public icon(): string {
-        return this.state.icon;
-    }
-
     public name(): string {
         return this.state.name;
     }
@@ -111,12 +97,8 @@ export class Marker {
         return this.state.link;
     }
 
-    public color(): string {
-        return this.state.color;
-    }
-
-    public categories(): MarkerCategoryState[] {
-        return this.state.categories || [];
+    public categories(): string[] {
+        return this.state.categories;
     }
 
     public hideOnMapAccessibleThroughLink(): boolean {
@@ -134,14 +116,7 @@ export class Marker {
     public editMarker(key: string, value: string|Category[]|boolean): Marker {
         let propertyValue;
         if (key === 'categories') {
-            propertyValue = (value as Category[]).map((category: Category) => {
-                return {
-                    code: category.code,
-                    icon: category.icon
-                }
-            });
-
-            this.state.icon = iconSet.matchFirstIconCode(propertyValue.map((category: MarkerCategoryState): string => category.code));
+            propertyValue = (value as Category[]).map((category: Category): string => category.code);
         } else {
             propertyValue = value
         }
@@ -159,34 +134,20 @@ export class Marker {
         });
     }
 
-    public turnMarkerCategoriesToCategories(): Category[] {
-        return this.state.categories?.map((category: MarkerCategoryState): Category => {
-            return new Category({
-                code: category.code,
-                icon: category.icon
-            });
-        }) || [];
-    }
-
     public toDataToSubmit(): {
         markerId: string,
         mapboxId: string,
-        icon: string,
         latitude: number,
         longitude: number,
         name: string
         address: string
         description: string
         link: string
-        color: string,
         categories: string[],
         hideOnMapAccessibleThroughLink: boolean,
     } {
-        const categories = this.state.categories?.map((category: MarkerCategoryState): string => category.code) || [];
-
         const toDataToSubmit = {
             ...this.state,
-            ...{categories: categories}
         };
 
         delete toDataToSubmit.addedAt;

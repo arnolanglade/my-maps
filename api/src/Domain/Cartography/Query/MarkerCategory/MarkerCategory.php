@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Query\MarkerCategory;
 
-use MyMaps\Domain\Cartography\Query\Map\Icon;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\State;
 
-final class Category implements ReadModel
+final class MarkerCategory implements ReadModel
 {
     public function __construct(
         private string $code,
-        private string $icon
+        private string $icon,
+        private string $iconColor,
     ) {
     }
 
@@ -26,6 +26,7 @@ final class Category implements ReadModel
                 return new self(
                     $state['code'],
                     $state['icon'],
+                    (new Icon($state['icon']))->color(),
                 );
             });
     }
@@ -38,10 +39,11 @@ final class Category implements ReadModel
         return [
             'code' => $this->code,
             'icon' => $this->icon,
+            'iconColor' => $this->iconColor,
         ];
     }
 
-    public function hasSameState(Category $category): bool
+    public function hasSameState(MarkerCategory $category): bool
     {
         return $this == $category;
     }

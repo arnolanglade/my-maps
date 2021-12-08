@@ -36,15 +36,13 @@ export type MapState = {
 type MarkerState = {
     markerId: string,
     mapboxId: string,
-    icon: string,
     latitude: number,
     longitude: number,
     name: string
     address: string
     description: string
     link: string
-    color: string,
-    categories?: MarkerCategoryState[],
+    categories: string[],
     hideOnMapAccessibleThroughLink: boolean
     addedAt: string
 }
@@ -97,7 +95,7 @@ export class Map {
 
     public static fromState(state: MapState): Map {
         const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
-        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: ''}))||[];
+        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: '', iconColor: ''}))||[];
 
         return new Map({
             ...state,
@@ -216,9 +214,11 @@ export class Map {
 
     public markersFilteredByCategory(markerCategories: string[] = []): Marker[] {
         return this.state.markers
-            .filter((marker) => marker.categories().some(
-                cat => markerCategories.includes(cat.code))
-            );
+            .filter((marker) => {
+                return marker.categories().some(
+                    categoryCode => markerCategories.includes(categoryCode)
+                ) || marker.categories().length === 0
+            });
     }
 
     public getMarkerById(markerId: string): Marker {

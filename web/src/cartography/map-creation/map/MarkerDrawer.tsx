@@ -14,13 +14,13 @@ import {
     styled, Paper, IconButton as Icon, Hidden, Button, Box, useTheme, useMediaQuery
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
-import {MarkerCategoryState} from "./domain/map";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
 import {Category} from "../marker-category/domain";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";
+import {Marker} from "./domain/marker";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -65,7 +65,7 @@ const MarkerCategories = styled(Box)(({theme}) => ({
 }));
 
 const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
-    <MarkerTitleContainer>
+    <MarkerTitleContainer data-testid="marker-title">
         <Grid container alignItems="stretch">
             <Grid item xs={1} style={{textAlign: 'center'}}>
                 <MarkerIcon icon={icon}/>
@@ -91,7 +91,7 @@ export const MarkerDetail: React.FC<{
 
     return (
         <span data-testid="marker-detail">
-            <MarkerTitle icon={context.openedMarker.icon()}>
+            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
                 {context.openedMarker.name()}
             </MarkerTitle>
             <Divider/>
@@ -130,15 +130,15 @@ export const MarkerDetail: React.FC<{
                         <ListItem
                             disableGutters
                         >
-                            <MarkerCategories>
+                            <MarkerCategories data-testid="marker-categories">
                                 {
                                     context.openedMarker.categories().map(
-                                        (category: MarkerCategoryState): ReactNode => (
+                                        (categoryCode: string): ReactNode => (
                                             <MarkerCategory
-                                                data-testid="marker-categories"
-                                                key={category.code}
-                                                icon={<MarkerIcon icon={category.icon}/>}
-                                                label={category.code}
+                                                data-testid="marker-category"
+                                                key={categoryCode}
+                                                icon={<MarkerIcon icon={context.getMarkerIconByCategoryCode(categoryCode).icon}/>}
+                                                label={categoryCode}
                                                 variant="outlined"
                                             />
                                         )
@@ -225,9 +225,15 @@ export const MarkerEditionForm: React.FC = () => {
         return null;
     }
 
+    const getMarkerCategories = (marker: Marker) => {
+        return context.markerCategories
+            .filter((category: Category) => marker.categories().includes(category.code))
+            .sort((a, b) => marker.categories().indexOf(a.code) - marker.categories().indexOf(b.code));
+    }
+
     return (
         <span data-testid="edition-marker-form">
-            <MarkerTitle icon={context.openedMarker.icon()}>
+            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
                 <TextField
                     value={context.openedMarker.name()}
                     aria-label="marker-name"
@@ -240,7 +246,8 @@ export const MarkerEditionForm: React.FC = () => {
             </MarkerTitle>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
-                    value={context.openedMarker.turnMarkerCategoriesToCategories()}
+                    markerCategories={context.markerCategories}
+                    value={getMarkerCategories(context.openedMarker)}
                     onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
                 />
                 <TextField

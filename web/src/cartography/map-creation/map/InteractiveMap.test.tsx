@@ -1,5 +1,5 @@
 import React, {useContext} from 'react';
-import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
+import {fireEvent, render, waitFor, screen, act, within} from '@testing-library/react';
 import {ToastContainer} from "react-toastify";
 import IntlProvider from "../../../application/i18n";
 import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider, MapGL, MapWithMarker} from "./InteractiveMap";
@@ -18,6 +18,8 @@ beforeEach(() => {
 describe('Interactive Map', () => {
     describe('Interactive Map', () => {
         test('should open the context menu on the right click ', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
@@ -38,6 +40,8 @@ describe('Interactive Map', () => {
         });
 
         test('should hide the context menu when I click on the map', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             const addMarkerManually = jest.fn();
             render(
                 <IntlProvider>
@@ -67,6 +71,8 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -88,6 +94,8 @@ describe('Interactive Map', () => {
         });
 
         test('should open the marker category drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -110,6 +118,8 @@ describe('Interactive Map', () => {
         });
 
         test('should display the marker categories filter', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -141,6 +151,8 @@ describe('Interactive Map', () => {
         }
 
         test('should open the marker drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -166,7 +178,112 @@ describe('Interactive Map', () => {
             await waitFor(() => expect(screen.getByTestId('marker-detail')).toBeVisible());
         });
 
+        test('should display the marker icon on marker detail title', async () => {
+            HttpMock.onGet('/categories').reply(200, [
+                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+            ]);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider
+                                    mapProvider={(mapId: string) => {
+                                        return new Promise((resolve) => resolve(aMap({mapId})))
+                                    }}
+                                >
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+
+            await waitFor(() => expect(within(screen.getByTestId('marker-title')).getByTestId('icon-bar')).toBeVisible());
+        });
+
+        test('should display the marker icon on marker detail the list of marker categories', async () => {
+            HttpMock.onGet('/categories').reply(200, [
+                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+            ]);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider
+                                    mapProvider={(mapId: string) => {
+                                        return new Promise((resolve) => resolve(aMap({mapId})))
+                                    }}
+                                >
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+
+            await waitFor(() => expect(within(screen.getByTestId('marker-categories')).getByTestId('icon-bar')).toBeVisible());
+        });
+
+        test('should display the marker icon on product edit form', async () => {
+            HttpMock.onGet('/categories').reply(200, [
+                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+            ]);
+
+            await act(async () => {
+                render(
+                    <IntlProvider>
+                        <MemoryRouter initialEntries={["/maps/mapId"]}>
+                            <Route exact path="/maps/:mapId">
+                                <InteractiveMapProvider
+                                    mapProvider={(mapId: string) => {
+                                        return new Promise((resolve) => resolve(aMap({mapId})))
+                                    }}
+                                >
+                                    <EditionMarkerDrawer/>
+                                    <MemoryMap
+                                        name="open-button"
+                                        executeMapAction={(context) => {
+                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                        }}
+                                    />
+                                </InteractiveMapProvider>
+                            </Route>
+                        </MemoryRouter>
+                    </IntlProvider>
+                )
+            })
+
+            fireEvent.click(screen.getByTestId('open-button'));
+            fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
+
+            await waitFor(() => expect(within(screen.getByTestId('marker-title')).getByTestId('icon-bar')).toBeVisible());
+        });
+
         test('should close an opened marker drawer', async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
             await act(async () => {
                 render(
                     <IntlProvider>
@@ -297,10 +414,7 @@ describe('Interactive Map', () => {
                         link: 'marker link',
                         color: '#FFF',
                         categories: [
-                            {
-                                code: 'bar',
-                                icon: 'bar',
-                            },
+                            'bar'
                         ],
                         hideOnMapAccessibleThroughLink: false,
                         addedAt: '2021-11-06 10:29:02.112856+00',

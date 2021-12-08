@@ -1,5 +1,4 @@
 import {iconSet} from "../../../common";
-import {MarkerCategoryState} from "./map";
 
 export type SearchResult = {
     center: number[],
@@ -23,22 +22,13 @@ export class SearchResultProperties {
         this.properties = properties;
     }
 
-    public extractMarkerCategory(): MarkerCategoryState[] {
-        return this.extractCategories().map((categoryCode: string): MarkerCategoryState => {
-            return {
-                code: categoryCode.replace(' ', '-'),
-                icon: iconSet.belongToIconSet(categoryCode) ? categoryCode : '',
-            }
-        });
-    }
-
     public extractIcon(): string {
         return iconSet.matchFirstIconCode(this.extractCategories());
     }
 
-    private extractCategories(): string[] {
+    public extractCategories(): string[] {
         let categories = this.properties.category?.split(',')
-            .map((category: string): string => category.trim()) || [];
+            .map((category: string): string => category.trim().replace(' ', '-')) || [];
 
         if (this.properties.maki) {
             categories = this.removeMakiIconFromCategories(categories);

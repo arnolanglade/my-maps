@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\MarkerCategory;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface Categories
+interface MarkerCategories
 {
     /**
      * @throws \LogicException

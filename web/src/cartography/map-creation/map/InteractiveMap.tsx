@@ -34,9 +34,15 @@ import * as usecase from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
+import {askForAllCategories} from "../marker-category/use-cases";
 
+type Icon = {
+    color: string,
+    icon: string ,
+}
 export const InteractiveMapContext = React.createContext<{
     map: Map,
+    markerCategories: Category[],
     selectedMarkerCategories: string[],
     isMarkerCategoriesDrawerOpened: boolean,
     openedMarker?: Marker,
@@ -51,6 +57,8 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
+    getMarkerIcon: (marker: Marker) => Icon,
+    getMarkerIconByCategoryCode: (categoryCode: string) => Icon,
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
@@ -60,6 +68,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarker: (key: string, value: string|Category[]|boolean) => void,
 }>({
     map: Map.create(),
+    markerCategories: [],
     selectedMarkerCategories: [],
     isMarkerCategoriesDrawerOpened: false,
     openedMarker: undefined,
@@ -74,6 +83,8 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker?: Marker) => false,
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
+    getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
+    getMarkerIconByCategoryCode: (categoryCode: string) => {return { color: '', icon: '' }},
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
@@ -93,8 +104,12 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [markerCategories, setMarkerCategories] = useState<Category[]>([]);
 
-    const refreshMap = (map?: Map) => {setMap(map)};
+    const refreshMap = (map: Map) => {
+        setMap(map);
+        setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
+    };
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
@@ -132,6 +147,31 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         displaySearchResultMarker(marker);
         setOpenedMarker(marker);
         enableMarkerEdition();
+    };
+    const getMarkerIcon = (marker: Marker): Icon => {
+        for(const categoryCode in marker.categories()){
+            const markerCategory = markerCategories.filter((category: Category) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
+
+            if(markerCategory) {
+                return {
+                    icon: markerCategory.icon,
+                    color: markerCategory.iconColor,
+                };
+            }
+        }
+
+        return {
+            icon: 'marker',
+            color: '#2196F3',
+        };
+    };
+    const getMarkerIconByCategoryCode = (categoryCode: string): Icon => {
+        const markerCategory = markerCategories.filter((category: Category) => category.code === categoryCode).shift();
+
+        return {
+            icon: markerCategory?.icon||'',
+            color: markerCategory?.iconColor||'',
+        };
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
@@ -182,11 +222,17 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         (async (): Promise<void> => {
             const map = await mapProvider(mapId);
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setMap(map);
-            setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
+            refreshMap(map);
             closeMarkerDrawer();
         })();
     }, [mapId, closeMarkerDrawer, mapProvider]);
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const markerCategories = await askForAllCategories();
+            setMarkerCategories(markerCategories);
+        })();
+    }, []);
 
     if (!map) {
         return null;
@@ -195,12 +241,15 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     return (
         <InteractiveMapContext.Provider value={{
             map,
+            markerCategories,
             selectedMarkerCategories,
             isMarkerCategoriesDrawerOpened,
             openedMarker,
             searchResult,
             defaultMapViewport,
             isMarkerEditionModeEnabled,
+            getMarkerIcon,
+            getMarkerIconByCategoryCode,
             toggleSelectedMarkerCategories,
             openSelectedMarkerCategoriesDrawer,
             closeSelectedMarkerCategoriesDrawer,
@@ -239,6 +288,8 @@ const MapMarker: React.FC<{
     onDraggedToNewLocation
 }) => {
     const iconSize = 16;
+    const context = useContext(InteractiveMapContext);
+    const icon = context.getMarkerIcon(marker);
 
     return (
         <MapboxMarker
@@ -253,7 +304,7 @@ const MapMarker: React.FC<{
             offsetTop={-iconSize}
         >
             <div style={{
-                background: marker.color(),
+                background: icon.color,
                 width: iconSize,
                 height: iconSize,
                 borderRadius: '50%',
@@ -261,7 +312,7 @@ const MapMarker: React.FC<{
                 border: "2px solid #FFF"
             }}>
                 <MapMarkerIcon
-                    icon={marker.icon()}
+                    icon={icon.icon}
                     color="#FFFFFF"
                     size={iconSize}
                     onClick={() => {
@@ -289,12 +340,13 @@ const MapGeocoder: React.FC<{
     onViewportChange,
 }) => {
     const {formatMessage, locale} = useIntl();
-    const [searchQuery, setSearchQuery] = useState<string>('');
     const {viewport} = useContext(MapContext);
+    const [searchQuery, setSearchQuery] = useState<string>('');
+
     const onResult = useCallback((event: { result: SearchResult }) => {
+        setSearchQuery('');
         onSearchResultSelect(Marker.fromSearchResult(event.result));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [onSearchResultSelect]);
 
     return (
         <Geocoder
