@@ -1,9 +1,9 @@
 import React, {ReactElement, useContext} from "react";
 import {
-    Divider, IconButton, List, ListItem, ListItemText, styled, Switch, Typography,
+    Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Switch, Typography,
 } from "@material-ui/core";
 import {ChevronLeft, FilterList} from "@material-ui/icons";
-import {DrawerPaper, MenuDrawer} from "../../common";
+import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../common";
 import {Category} from "./domain";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import {FormattedMessage} from "react-intl";
@@ -96,9 +96,9 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                 {
                     context.map.markerCategories().map((category: Category): ReactElement =>
                         <ListItem key={category.code}>
-                            {/*<ListItemIcon>*/}
-                            {/*    <MarkerIcon icon={category.icon}/>*/}
-                            {/*</ListItemIcon>*/}
+                            <ListItemIcon>
+                                <MarkerIcon icon={context.getMarkerIconByCategoryCode(category.code).icon}/>
+                            </ListItemIcon>
                             <ListItemText primary={category.code} />
                             <Switch
                                 edge="end"
