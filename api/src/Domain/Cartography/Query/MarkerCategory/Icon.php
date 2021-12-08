@@ -201,9 +201,6 @@ final class Icon
     ) {
     }
 
-    /**
-     * @return array{icon: string, color: string}
-     */
     public function color(): string
     {
         $icon = \current(

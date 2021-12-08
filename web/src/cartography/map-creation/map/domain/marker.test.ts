@@ -74,30 +74,6 @@ describe('Marker model', () => {
         );
     });
 
-    test('should turn marker categories into category option', async () => {
-        const marker = aMarker({
-            categories: [
-                'restaurant',
-                'bar',
-            ],
-        });
-
-        expect(
-            marker.turnMarkerCategoriesToCategories()
-        ).toEqual([
-            new Category({
-                code: 'restaurant',
-                icon: '',
-                iconColor: '',
-            }),
-            new Category({
-                code: 'bar',
-                icon: '',
-                iconColor: '',
-            }),
-        ]);
-    });
-
     test('should edit marker property', async () => {
         const marker = aMarker({
             name: 'marker name',

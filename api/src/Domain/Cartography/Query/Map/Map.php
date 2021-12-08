@@ -84,7 +84,7 @@ final class Map implements ReadModel
     }
 
     /**
-     * @return array{mapId: string, name: string, cartographersAllowedToEditMap: string[], markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: array<int, array{code: string, icon: string}>, icon: string, color: string}>}
+     * @return array{mapId: string, name: string, cartographersAllowedToEditMap: string[], markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]}>}
      */
     public function normalize(): array
     {

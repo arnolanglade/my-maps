@@ -75,7 +75,7 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[], icon: string, color: string}
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]}
      */
     public function normalize(): array
     {

@@ -1,5 +1,4 @@
 import {iconSet} from "../../../common";
-import {MarkerCategoryState} from "./map";
 
 export type SearchResult = {
     center: number[],

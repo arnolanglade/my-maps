@@ -81,10 +81,6 @@ export class Marker {
         return this.state.longitude;
     }
 
-    public icon(): string {
-        return 'marker';
-    }
-
     public name(): string {
         return this.state.name;
     }
@@ -99,10 +95,6 @@ export class Marker {
 
     public link(): string {
         return this.state.link;
-    }
-
-    public color(): string {
-        return '#FF0000';
     }
 
     public categories(): string[] {
@@ -140,16 +132,6 @@ export class Marker {
             ...this.state,
             ...{latitude, longitude},
         });
-    }
-
-    public turnMarkerCategoriesToCategories(): Category[] {
-        return this.state.categories.map((category: string): Category => {
-            return new Category({
-                code: category,
-                icon: '',
-                iconColor: '',
-            });
-        }) || [];
     }
 
     public toDataToSubmit(): {
