@@ -5,7 +5,7 @@ namespace Specification\MyMaps\Domain\Cartography\Query\MarkerCategory;
 use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategory;
 use PhpSpec\ObjectBehavior;
 
-class CategorySpec extends ObjectBehavior
+class MarkerCategorySpec extends ObjectBehavior
 {
     function let()
     {
