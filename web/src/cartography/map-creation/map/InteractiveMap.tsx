@@ -35,8 +35,11 @@ import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {Category} from "../marker-category/domain";
 import {askForAllCategories} from "../marker-category/use-cases";
-import {IconSet} from "../../common/MarkerIcon";
 
+type Icon = {
+    color: string,
+    icon: string ,
+}
 export const InteractiveMapContext = React.createContext<{
     map: Map,
     markerCategories: Category[],
@@ -54,8 +57,8 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
-    getMarkerIcon: (marker: Marker) => { color: string, icon: string },
-    getMarkerIconByCategoryCode: (categoryCode: string) => { color: string, icon: string },
+    getMarkerIcon: (marker: Marker) => Icon,
+    getMarkerIconByCategoryCode: (categoryCode: string) => Icon,
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
@@ -142,7 +145,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-    const getMarkerIcon = (marker: Marker) => {
+    const getMarkerIcon = (marker: Marker): Icon => {
         for(const categoryCode in marker.categories()){
             const markerCategory = markerCategories.filter((category: Category) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
 
@@ -159,7 +162,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             color: '#2196F3',
         };
     };
-    const getMarkerIconByCategoryCode = (categoryCode: string) => {
+    const getMarkerIconByCategoryCode = (categoryCode: string): Icon => {
         const markerCategory = markerCategories.filter((category: Category) => category.code === categoryCode).shift();
 
         return {
@@ -285,6 +288,12 @@ const MapMarker: React.FC<{
     const iconSize = 16;
     const context = useContext(InteractiveMapContext);
     const icon = context.getMarkerIcon(marker);
+// const icon = {
+//     icon: 'marker',
+//     color: '#2196F3',
+// };
+    console.error(marker.name())
+    console.error(icon)
 
     return (
         <MapboxMarker
