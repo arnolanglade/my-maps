@@ -421,6 +421,11 @@ export const MapGL: React.FC<MapGlProps> = ({
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const onSearchResultSelectMemoized = useCallback((marker: Marker) => onSearchResultSelect && onSearchResultSelect(marker), []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const onSearchResultClearMemoized = useCallback(() => onSearchResultClear && onSearchResultClear(), []);
+
     return (
         <>
             <MapGeocoderContainer ref={geocoderContainerReference} />
@@ -438,8 +443,8 @@ export const MapGL: React.FC<MapGlProps> = ({
                         <MapGeocoder
                             data-testid="map-geocoder"
                             onViewportChange={handleGeocoderViewportChange}
-                            onSearchResultClear={onSearchResultClear}
-                            onSearchResultSelect={onSearchResultSelect}
+                            onSearchResultClear={onSearchResultClearMemoized}
+                            onSearchResultSelect={onSearchResultSelectMemoized}
                             geocoderContainerReference={geocoderContainerReference}
                             mapReference={mapReference}
                         />
@@ -513,7 +518,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
             ...newMapViewport,
             ...{transitionDuration: 0}
         }),
-        [setMapViewport]
+        []
     );
 
     useEffect(() => {
@@ -535,19 +540,14 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
         )
     ), [context, onMarkerClick]);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const openSearchResultDrawer = useCallback(context.openSearchResultDrawer, []);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const closeMarkerDrawer = useCallback(context.closeMarkerDrawer, []);
-
     return (
         <MapGL
             {...mapViewport}
             {...props}
             searchResult={context.searchResult}
             onViewportChange={handleViewportChange}
-            onSearchResultSelect={openSearchResultDrawer}
-            onSearchResultClear={closeMarkerDrawer}
+            onSearchResultSelect={context.openSearchResultDrawer}
+            onSearchResultClear={context.closeMarkerDrawer}
             onSearchResultDrag={context.moveMarker}
             handleGeocoderViewportChange={handleViewportChange}
         >
