@@ -351,7 +351,7 @@ const MapGeocoder: React.FC<{
         onSearchResultSelect(Marker.fromSearchResult(event.result));
     }, [onSearchResultSelect]);
 
-    const onClear = useCallback(onSearchResultClear, [onSearchResultSelect]);
+    const onClear = useCallback(onSearchResultClear, [onSearchResultClear]);
 
     return (
         <Geocoder
