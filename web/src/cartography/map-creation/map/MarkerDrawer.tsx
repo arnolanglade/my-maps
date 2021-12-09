@@ -112,16 +112,6 @@ export const MarkerDetail: React.FC<{
                 <>
                     <MarkerAction data-testid="marker-action">
                         <Button
-                            data-testid="enable-edition-mode-action"
-                            color="primary"
-                            variant="contained"
-                            onClick={context.enableMarkerEdition}
-                            startIcon={<Edit />}
-                        >
-                            <FormattedMessage id="edit" />
-                        </Button>
-                        {' '}
-                        <Button
                             data-testid="delete-action"
                             color="primary"
                             variant="contained"
@@ -130,6 +120,16 @@ export const MarkerDetail: React.FC<{
                         >
 
                             <FormattedMessage id="delete" />
+                        </Button>
+                        {' '}
+                        <Button
+                            data-testid="enable-edition-mode-action"
+                            color="primary"
+                            variant="contained"
+                            onClick={context.enableMarkerEdition}
+                            startIcon={<Edit />}
+                        >
+                            <FormattedMessage id="edit" />
                         </Button>
                     </MarkerAction>
                     <Divider/>
