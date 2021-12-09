@@ -7,7 +7,10 @@ import MapAccessibleThroughLink from "./MapAccessibleThroughLink";
 
 describe('Map Accessible Through Link', () => {
     test('should open the marker category drawer', async () => {
-        HttpMock.onGet('/maps/mapId/through-link').reply(200, []);
+        HttpMock.onGet('/maps/mapId/through-link').reply(200, {
+            markers: [],
+            markerCategories: [],
+        });
         HttpMock.onGet('/categories').reply(200, []);
 
         await act(async () => {

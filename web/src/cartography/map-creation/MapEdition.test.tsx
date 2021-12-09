@@ -10,7 +10,8 @@ describe('Map edition view', () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
         HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, {
-            markers: []
+            markers: [],
+            markerCategories: [],
         });
 
         await act(async () => {
@@ -36,7 +37,8 @@ describe('Map edition view', () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
         HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, {
-            markers: []
+            markerCategories: [],
+            markers: [],
         });
 
         await act(async () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, screen, within} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "./MarkerCategoryFilterDrawer";
 import {aMap} from "../map/domain/map.test";
 import {InteractiveMapContext} from "../map/InteractiveMap";
@@ -150,6 +150,71 @@ describe('Marker category Drawer', () => {
             );
 
             expect(closeSelectedMarkerCategoriesDrawer).toHaveBeenCalled();
+        });
+
+        test('should select all marker categories', async () => {
+            const toggleSelection = (status) => {
+                const checkbox = within(screen.getByTestId('toggle-marker-categories-selection')).getByRole('checkbox');
+                fireEvent.click(checkbox);
+                fireEvent.change(checkbox, {target: {checked: status}});
+            }
+
+            const toggleSelectedMarkerCategories = jest.fn();
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                        getMarkerIconByCategoryCode: (categoryCode) => {
+                            return {
+                                icon: categoryCode,
+                                color: '',
+                            }
+                        },
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            toggleSelection(false);
+
+            expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith([]);
+        });
+
+        test('should unselect all marker categories', async () => {
+            const toggleSelection = (status) => {
+                const checkbox = within(screen.getByTestId('toggle-marker-categories-selection')).getByRole('checkbox');
+                fireEvent.click(checkbox);
+                fireEvent.change(checkbox, {target: {checked: status}});
+            }
+
+            const toggleSelectedMarkerCategories = jest.fn();
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                        getMarkerIconByCategoryCode: (categoryCode) => {
+                            return {
+                                icon: categoryCode,
+                                color: '',
+                            }
+                        },
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            toggleSelection(false);
+            toggleSelection(true);
+
+            expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith(['bar', 'restaurant']);
         });
     });
 });

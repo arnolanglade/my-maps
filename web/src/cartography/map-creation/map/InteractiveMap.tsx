@@ -110,7 +110,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
 
     const refreshMap = (map: Map) => {
         setMap(map);
-        setSelectedMarkerCategories(map.markerCategories().map((category: Category) => category.code));
+        setSelectedMarkerCategories(map.markerCategories());
     };
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
