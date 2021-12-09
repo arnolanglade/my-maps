@@ -2,7 +2,6 @@ import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {Cartographer} from "../../cartographer/domain";
 import {Marker} from "./marker";
-import {Category} from "../../marker-category/domain";
 
 // Map
 
@@ -62,7 +61,7 @@ export class Map {
         accessibleThroughLink: boolean,
         tag: string,
         markers: Marker[],
-        markerCategories: Category[],
+        markerCategories: string[],
     };
 
     constructor(state: {
@@ -74,7 +73,7 @@ export class Map {
         accessibleThroughLink: boolean,
         tag: string,
         markers: Marker[],
-        markerCategories: Category[],
+        markerCategories: string[],
     }) {
         this.state = state;
     }
@@ -95,13 +94,11 @@ export class Map {
 
     public static fromState(state: MapState): Map {
         const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
-        const markerCategories: Category[] = state.markerCategories?.map((code: string): Category => new Category({code : code, icon: '', iconColor: ''}))||[];
 
         return new Map({
             ...state,
             ...{
                 markers,
-                markerCategories,
             }
         });
     }
@@ -254,7 +251,7 @@ export class Map {
             .shift();
     }
 
-    public markerCategories(): Category[] {
+    public markerCategories(): string[] {
         return this.state.markerCategories;
     }
 
