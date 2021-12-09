@@ -317,7 +317,7 @@ describe('Interactive Map', () => {
         });
 
         test('should edit marker properties', async () => {
-            HttpMock.onPost().reply(200, {markers:[]});
+            HttpMock.onPost().reply(200, {markers:[], markerCategories: [],});
             HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
@@ -356,7 +356,7 @@ describe('Interactive Map', () => {
         });
 
         test('should delete a marker from the map', async () => {
-            HttpMock.onDelete().reply(200, {markers:[]});
+            HttpMock.onDelete().reply(200, {markers:[], markerCategories: [],});
             HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
@@ -401,6 +401,9 @@ describe('Interactive Map', () => {
                 cartographersAllowedToEditMap: ['billy'],
                 accessibleThroughLink: false,
                 tag: 'city',
+                markerCategories:  [
+                    'bar'
+                ],
                 markers: [
                     {
                         markerId: 'markerId',
