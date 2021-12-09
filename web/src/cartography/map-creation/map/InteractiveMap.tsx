@@ -332,14 +332,12 @@ const MapMarker: React.FC<{
 
 const MapGeocoder: React.FC<{
     geocoderContainerReference: Ref<HTMLDivElement>,
-    searchQuery: string,
     mapReference: Ref<MapRef | null>,
     onSearchResultSelect: (event: { result: SearchResult }) => void,
     onSearchResultClear: () => void,
     onViewportChange: (mapViewport: MapViewport) => void,
 }> = ({
     geocoderContainerReference,
-    searchQuery,
     mapReference,
     onSearchResultSelect,
     onSearchResultClear,
@@ -352,7 +350,6 @@ const MapGeocoder: React.FC<{
         <Geocoder
             trackProximity={true}
             language={locale}
-            inputValue={searchQuery}
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
@@ -417,10 +414,8 @@ export const MapGL: React.FC<MapGlProps> = ({
 }) => {
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
-    const [searchQuery, setSearchQuery] = useState<string>('');
 
     const onSearchResultSelectMemoized = (event: { result: SearchResult })  => {
-        setSearchQuery('');
         onSearchResultSelect && onSearchResultSelect(Marker.fromSearchResult(event.result));
     };
 
@@ -445,7 +440,6 @@ export const MapGL: React.FC<MapGlProps> = ({
                     <>
                         <MapGeocoder
                             data-testid="map-geocoder"
-                            searchQuery={searchQuery}
                             onViewportChange={handleGeocoderViewportChange}
                             onSearchResultClear={onSearchResultClearMemoized}
                             onSearchResultSelect={onSearchResultSelectMemoized}
