@@ -1,4 +1,4 @@
-import React, {ReactElement, useContext} from "react";
+import React, {ChangeEvent, ReactElement, useContext, useState} from "react";
 import {
     Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Switch, Typography,
 } from "@material-ui/core";
@@ -58,6 +58,8 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
 
 const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
     const context = useContext(InteractiveMapContext);
+    const [areMarkerCategoriesSelected, setAreMarkerCategoriesSelected] = useState(true);
+    const markerCategories = context.selectedMarkerCategories;
 
     const handleToggle = (value: string) => () => {
         const currentIndex = context.selectedMarkerCategories.indexOf(value);
@@ -70,6 +72,11 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
         }
 
         context.toggleSelectedMarkerCategories(newChecked);
+    };
+
+    const toggleMarkerSelection = (isChecked: boolean) => {
+        !isChecked ? context.toggleSelectedMarkerCategories([]) : context.toggleSelectedMarkerCategories(context.map.markerCategories().map((category: Category) => category.code));
+        setAreMarkerCategoriesSelected(isChecked);
     };
 
     if (close) {
@@ -93,6 +100,15 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
             <Divider/>
 
             <List>
+                <ListItem key="all">
+                    <ListItemText primary="" />
+                    <Switch
+                        edge="end"
+                        data-testid={`toggle-marker-categories-selection`}
+                        onChange={(event: ChangeEvent<HTMLInputElement>) => toggleMarkerSelection(event.target.checked)}
+                        checked={areMarkerCategoriesSelected}
+                    />
+                </ListItem>
                 {
                     context.map.markerCategories().map((category: Category): ReactElement =>
                         <ListItem key={category.code}>
