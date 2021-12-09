@@ -110,7 +110,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
 
     const refreshMap = (map: Map) => {
         setMap(map);
-        setSelectedMarkerCategories(map.markerCategories());
+        setSelectedMarkerCategories(map.markerCategories().filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode)));
     };
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
@@ -216,6 +216,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
+            console.error(e)
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
@@ -224,7 +225,8 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         (async (): Promise<void> => {
             const map = await mapProvider(mapId);
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            refreshMap(map);
+            setMap(map);
+            setSelectedMarkerCategories(map.markerCategories());
             closeMarkerDrawer();
         })();
     }, [mapId, closeMarkerDrawer, mapProvider]);
