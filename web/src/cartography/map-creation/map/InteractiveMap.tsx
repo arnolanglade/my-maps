@@ -350,6 +350,7 @@ const MapGeocoder: React.FC<{
         <Geocoder
             trackProximity={true}
             language={locale}
+            inputValue=""
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
