@@ -25,7 +25,6 @@ class PostgreSqlMarkerCategories implements MarkerCategories
                 $statement = $this->connection->executeQuery(<<<SQL
                 SELECT code, icon
                 FROM category 
-                WHERE icon <> ''
                 ORDER BY code ASC                
                 SQL);
 
