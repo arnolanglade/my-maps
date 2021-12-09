@@ -19,12 +19,12 @@ Feature: Category management
 
 ### Ask for all marker categories
 
-  Scenario: Cartographer gets only marker categories with an icon
+  Scenario: Cartographer gets all marker categories
     Given a cartographer "Pepito"
     And the following categories "music" without any icon
     And the following categories "bar, restaurant" with an icon
     When Petito asks for all categories
-    Then Petito gets the categories "bar, restaurant"
+    Then Petito gets the categories "bar, music, restaurant"
 
 ### Get all marker category data grid rows
 
