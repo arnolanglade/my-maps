@@ -216,7 +216,6 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
-            console.error(e)
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
     }
@@ -333,12 +332,14 @@ const MapMarker: React.FC<{
 
 const MapGeocoder: React.FC<{
     geocoderContainerReference: Ref<HTMLDivElement>,
+    searchQuery: string,
     mapReference: Ref<MapRef | null>,
-    onSearchResultSelect: (marker: Marker) => void,
+    onSearchResultSelect: (event: { result: SearchResult }) => void,
     onSearchResultClear: () => void,
     onViewportChange: (mapViewport: MapViewport) => void,
 }> = ({
     geocoderContainerReference,
+    searchQuery,
     mapReference,
     onSearchResultSelect,
     onSearchResultClear,
@@ -346,12 +347,6 @@ const MapGeocoder: React.FC<{
 }) => {
     const {formatMessage, locale} = useIntl();
     const {viewport} = useContext(MapContext);
-    const [searchQuery, setSearchQuery] = useState<string>('');
-
-    const onResult = useCallback((event: { result: SearchResult }) => {
-        setSearchQuery('');
-        onSearchResultSelect(Marker.fromSearchResult(event.result));
-    }, [onSearchResultSelect]);
 
     return (
         <Geocoder
@@ -361,7 +356,7 @@ const MapGeocoder: React.FC<{
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
-            onResult={onResult}
+            onResult={onSearchResultSelect}
             onClear={onSearchResultClear}
             render={(searchResult: SearchResult) => {
                 const icon = new SearchResultProperties(searchResult.properties).extractIcon();
@@ -422,11 +417,17 @@ export const MapGL: React.FC<MapGlProps> = ({
 }) => {
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
+    const [searchQuery, setSearchQuery] = useState<string>('');
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const onSearchResultSelectMemoized = useCallback((marker: Marker) => onSearchResultSelect && onSearchResultSelect(marker), []);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const onSearchResultClearMemoized = useCallback(() => onSearchResultClear && onSearchResultClear(), []);
+    const onSearchResultSelectMemoized = (event: { result: SearchResult })  => {
+        setSearchQuery('');
+        onSearchResultSelect && onSearchResultSelect(Marker.fromSearchResult(event.result));
+    };
+
+    const onSearchResultClearMemoized = useCallback(
+        () => onSearchResultClear && onSearchResultClear(),
+        [onSearchResultClear]
+    );
 
     return (
         <>
@@ -444,6 +445,7 @@ export const MapGL: React.FC<MapGlProps> = ({
                     <>
                         <MapGeocoder
                             data-testid="map-geocoder"
+                            searchQuery={searchQuery}
                             onViewportChange={handleGeocoderViewportChange}
                             onSearchResultClear={onSearchResultClearMemoized}
                             onSearchResultSelect={onSearchResultSelectMemoized}
