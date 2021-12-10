@@ -26,7 +26,7 @@ import {
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon} from "../../common";
 import {MapViewport,Map} from "./domain/map";
-import {SearchResult, SearchResultProperties} from "./domain/search-result";
+import {SearchResult} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
 import * as usecase from "./use-cases/map";
@@ -333,11 +333,13 @@ const MapGeocoder: React.FC<{
     geocoderContainerReference: Ref<HTMLDivElement>,
     mapReference: Ref<MapRef | null>,
     onSearchResultSelect: (event: { result: SearchResult }) => void,
+    onSearchResultClear: () => void,
     onViewportChange: (mapViewport: MapViewport) => void,
 }> = ({
     geocoderContainerReference,
     mapReference,
     onSearchResultSelect,
+    onSearchResultClear,
     onViewportChange,
 }) => {
     const {formatMessage, locale} = useIntl();
@@ -352,6 +354,7 @@ const MapGeocoder: React.FC<{
             marker={false}
             onResult={onSearchResultSelect}
             zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
+            onClear={onSearchResultClear}
             containerRef={geocoderContainerReference}
             mapRef={mapReference}
             onViewportChange={onViewportChange}
@@ -399,6 +402,11 @@ export const MapGL: React.FC<MapGlProps> = ({
         onSearchResultSelect && onSearchResultSelect(Marker.fromSearchResult(event.result));
     }, [onSearchResultSelect]);
 
+    const onSearchResultClearMemoized = useCallback(
+        () => onSearchResultClear && onSearchResultClear(),
+        [onSearchResultClear]
+    );
+
     return (
         <>
             <MapGeocoderContainer ref={geocoderContainerReference} />
@@ -417,6 +425,7 @@ export const MapGL: React.FC<MapGlProps> = ({
                             data-testid="map-geocoder"
                             onViewportChange={handleGeocoderViewportChange}
                             onSearchResultSelect={onSearchResultSelectMemoized}
+                            onSearchResultClear={onSearchResultClearMemoized}
                             geocoderContainerReference={geocoderContainerReference}
                             mapReference={mapReference}
                         />
