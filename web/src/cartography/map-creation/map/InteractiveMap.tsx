@@ -15,7 +15,7 @@ import ReactMapGL, {
     GeolocateControl,
     Marker as MapboxMarker,
     NavigationControl,
-    ScaleControl,
+    ScaleControl, MapContext,
 } from "react-map-gl";
 import {
     Menu,
@@ -341,6 +341,7 @@ const MapGeocoder: React.FC<{
     onViewportChange,
 }) => {
     const {formatMessage, locale} = useIntl();
+    const {viewport} = useContext(MapContext);
 
     return (
         <Geocoder
@@ -349,25 +350,8 @@ const MapGeocoder: React.FC<{
             inputValue=""
             placeholder={formatMessage({id: 'cartography.geocoderPlaceholder'})}
             marker={false}
-            zoom={16}
             onResult={onSearchResultSelect}
-            render={(searchResult: SearchResult) => {
-                const icon = new SearchResultProperties(searchResult.properties).extractIcon();
-
-                return (
-                    `<div class='geocoder-dropdown-item'>
-                        <img class='geocoder-dropdown-icon'
-                             alt="${icon}"
-                             src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
-                        <span class='geocoder-dropdown-text'>
-                            <strong>${searchResult.text}</strong>
-                        </span>
-                    </div>
-                    <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                        ${searchResult.place_name}
-                    </div>`
-                );
-            }}
+            zoom={viewport && 16 < viewport?.zoom ? viewport?.zoom : 16}
             containerRef={geocoderContainerReference}
             mapRef={mapReference}
             onViewportChange={onViewportChange}
