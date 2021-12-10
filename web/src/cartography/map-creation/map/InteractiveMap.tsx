@@ -26,7 +26,7 @@ import {
 import Geocoder from "react-map-gl-geocoder";
 import {MarkerIcon} from "../../common";
 import {MapViewport,Map} from "./domain/map";
-import {SearchResult} from "./domain/search-result";
+import {SearchResult, SearchResultProperties} from "./domain/search-result";
 import {Marker} from "./domain/marker";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
 import * as usecase from "./use-cases/map";
