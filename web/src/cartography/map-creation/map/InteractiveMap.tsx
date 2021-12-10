@@ -333,7 +333,6 @@ const MapGeocoder: React.FC<{
     geocoderContainerReference: Ref<HTMLDivElement>,
     mapReference: Ref<MapRef | null>,
     onSearchResultSelect: (event: { result: SearchResult }) => void,
-    onSearchResultClear: () => void,
     onViewportChange: (mapViewport: MapViewport) => void,
 }> = ({
     geocoderContainerReference,
