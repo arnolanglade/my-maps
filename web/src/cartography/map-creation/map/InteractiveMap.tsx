@@ -351,6 +351,23 @@ const MapGeocoder: React.FC<{
             marker={false}
             zoom={16}
             onResult={onSearchResultSelect}
+            render={(searchResult: SearchResult) => {
+                const icon = new SearchResultProperties(searchResult.properties).extractIcon();
+
+                return (
+                    `<div class='geocoder-dropdown-item'>
+                        <img class='geocoder-dropdown-icon'
+                             alt="${icon}"
+                             src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
+                        <span class='geocoder-dropdown-text'>
+                            <strong>${searchResult.text}</strong>
+                        </span>
+                    </div>
+                    <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                        ${searchResult.place_name}
+                    </div>`
+                );
+            }}
             containerRef={geocoderContainerReference}
             mapRef={mapReference}
             onViewportChange={onViewportChange}
