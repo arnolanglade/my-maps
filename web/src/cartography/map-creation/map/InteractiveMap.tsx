@@ -416,9 +416,9 @@ export const MapGL: React.FC<MapGlProps> = ({
     const mapReference = useRef<MapRef|null>(null);
     const geocoderContainerReference = useRef<HTMLDivElement|null>(null);
 
-    const onSearchResultSelectMemoized = (event: { result: SearchResult })  => {
+    const onSearchResultSelectMemoized = useCallback((event: { result: SearchResult })  => {
         onSearchResultSelect && onSearchResultSelect(Marker.fromSearchResult(event.result));
-    };
+    }, [onSearchResultSelect]);
 
     const onSearchResultClearMemoized = useCallback(
         () => onSearchResultClear && onSearchResultClear(),
