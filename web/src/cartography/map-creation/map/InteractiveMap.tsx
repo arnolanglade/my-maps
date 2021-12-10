@@ -346,7 +346,7 @@ const MapGeocoder: React.FC<{
     const {formatMessage, locale} = useIntl();
     const {viewport} = useContext(MapContext);
 
-    return (
+    return useMemo(() =>
         <Geocoder
             trackProximity={true}
             language={locale}
@@ -361,16 +361,16 @@ const MapGeocoder: React.FC<{
 
                 return (
                     `<div class='geocoder-dropdown-item'>
-                        <img class='geocoder-dropdown-icon'
-                             alt="${icon}"
-                             src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
-                        <span class='geocoder-dropdown-text'>
-                            <strong>${searchResult.text}</strong>
-                        </span>
-                    </div>
-                    <div class="mapboxgl-ctrl-geocoder--suggestion-address">
-                        ${searchResult.place_name}
-                    </div>`
+                    <img class='geocoder-dropdown-icon'
+                         alt="${icon}"
+                         src='https://unpkg.com/@mapbox/maki@6.1.0/icons/${icon}-15.svg'>
+                    <span class='geocoder-dropdown-text'>
+                        <strong>${searchResult.text}</strong>
+                    </span>
+                </div>
+                <div class="mapboxgl-ctrl-geocoder--suggestion-address">
+                    ${searchResult.place_name}
+                </div>`
                 );
             }}
             containerRef={geocoderContainerReference}
@@ -378,7 +378,7 @@ const MapGeocoder: React.FC<{
             onViewportChange={onViewportChange}
             mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
         />
-    )
+    , [viewport, onSearchResultClear, onSearchResultSelect, locale, geocoderContainerReference, mapReference, onViewportChange, formatMessage]);
 }
 
 const MapGeocoderContainer = styled("div")(({ theme }) => ({
