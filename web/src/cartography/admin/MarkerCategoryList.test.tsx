@@ -26,7 +26,7 @@ describe('Marker category list view', () => {
         expect(screen.getByText('label-fr')).toBeInTheDocument();
     });
 
-    test.skip('should display several rows', async () => {
+    test('should display several rows', async () => {
         HttpMock.onGet('/admin/categories').reply(200, [
             {
                 code: 'pub',

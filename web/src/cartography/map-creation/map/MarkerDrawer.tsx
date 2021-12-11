@@ -94,7 +94,7 @@ export const MarkerDetail: React.FC<{
 }> = ({
     isMarkerActionsDisplayed,
 }) => {
-    const {formatMessage} = useIntl();
+    const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
 
     if (!context.openedMarker) {
@@ -150,7 +150,7 @@ export const MarkerDetail: React.FC<{
                                                 data-testid="marker-category"
                                                 key={categoryCode}
                                                 icon={<MarkerIcon icon={context.getMarkerIconByCategoryCode(categoryCode)?.icon||''}/>}
-                                                label={categoryCode}
+                                                label={context.getMarkerIconByCategoryCode(categoryCode)?.label[locale]||categoryCode}
                                                 variant="outlined"
                                             />
                                         )
