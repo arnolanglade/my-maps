@@ -120,9 +120,9 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     context.map.markerCategories().map((categoryCode: string): ReactElement =>
                         <ListItem key={categoryCode}>
                             <ListItemIcon>
-                                <MarkerIcon icon={context.getMarkerIconByCategoryCode(categoryCode)?.icon||''}/>
+                                <MarkerIcon icon={context.getMarkerCategoryByCode(categoryCode)?.icon||''}/>
                             </ListItemIcon>
-                            <ListItemText primary={context.getMarkerIconByCategoryCode(categoryCode)?.label[locale]||categoryCode} />
+                            <ListItemText primary={context.getMarkerCategoryByCode(categoryCode)?.label[locale]||categoryCode} />
                             <Switch
                                 edge="end"
                                 data-testid={`switch-${categoryCode}`}

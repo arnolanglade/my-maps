@@ -17,7 +17,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: false,
                         openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -46,7 +46,7 @@ describe('Marker category Drawer', () => {
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -85,7 +85,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -120,7 +120,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -149,7 +149,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -178,7 +178,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -210,7 +210,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar', 'restaurant'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
@@ -245,7 +245,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerIconByCategoryCode: (categoryCode) => {
+                        getMarkerCategoryByCode: (categoryCode) => {
                             return new Category({
                                 code: categoryCode,
                                 icon: categoryCode,
