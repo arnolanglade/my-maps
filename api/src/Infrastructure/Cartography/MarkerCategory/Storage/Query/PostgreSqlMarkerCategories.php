@@ -23,7 +23,7 @@ class PostgreSqlMarkerCategories implements MarkerCategories
             try {
                 /** @var Result $statement */
                 $statement = $this->connection->executeQuery(<<<SQL
-                SELECT code, icon
+                SELECT code, icon, "labelEn", "labelFr"
                 FROM category 
                 ORDER BY code ASC                
                 SQL);
@@ -46,10 +46,10 @@ class PostgreSqlMarkerCategories implements MarkerCategories
             try {
                 /** @var Result $statement */
                 $statement = $this->connection->executeQuery(<<<SQL
-                    SELECT code, icon, '' as "iconColor"
+                    SELECT code, icon, '' as "iconColor", "labelEn", "labelFr"
                     FROM category
                     WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username)
-                    ORDER BY code ASC                
+                    ORDER BY code ASC
                     SQL,
                     ['username' => $username]
                 );

@@ -13,6 +13,8 @@ final class MarkerCategory implements ReadModel
         private string $code,
         private string $icon,
         private string $iconColor,
+        private string $labelEn,
+        private string $labelFr,
     ) {
     }
 
@@ -21,12 +23,14 @@ final class MarkerCategory implements ReadModel
      */
     public static function fromState(array $state): self
     {
-        return (new State($state, ['code', 'icon']))
+        return (new State($state, ['code', 'icon', 'labelEn', 'labelFr']))
             ->toObject(function (array $state) {
                 return new self(
                     $state['code'],
                     $state['icon'],
                     (new Icon($state['icon']))->color(),
+                    $state['labelEn'],
+                    $state['labelFr'],
                 );
             });
     }
@@ -40,6 +44,8 @@ final class MarkerCategory implements ReadModel
             'code' => $this->code,
             'icon' => $this->icon,
             'iconColor' => $this->iconColor,
+            'labelEn' => $this->labelEn,
+            'labelFr' => $this->labelFr,
         ];
     }
 
