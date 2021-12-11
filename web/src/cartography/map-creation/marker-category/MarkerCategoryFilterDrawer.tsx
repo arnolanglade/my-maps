@@ -2,7 +2,6 @@ import React, {ChangeEvent, ReactElement, useContext, useEffect, useState} from 
 import {
     Divider,
     IconButton,
-    InputAdornment,
     List,
     ListItem,
     ListItemIcon,
