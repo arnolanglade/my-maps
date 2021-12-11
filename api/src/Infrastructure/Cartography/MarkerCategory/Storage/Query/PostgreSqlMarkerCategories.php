@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\Result;
+use Doctrine\DBAL\Result;
 use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategories;
 use MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategory;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;

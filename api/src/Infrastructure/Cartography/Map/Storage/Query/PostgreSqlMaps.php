@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\Storage\Query;
 
-use Doctrine\DBAL\Driver\Connection;
+use Doctrine\DBAL\Connection;
 use MyMaps\Domain\Cartography\Query\Map\Map;
 use MyMaps\Domain\Cartography\Query\Map\Maps;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
@@ -62,7 +62,6 @@ class PostgreSqlMaps implements Maps
                 AND (owner = :cartographer OR :cartographer = ANY(map."cartographersAllowedToEditMap") OR map."accessibleThroughLink")
                 GROUP BY map."mapId"
             SQL;
-            /* @phpstan-ignore-next-line */
             $statement = $this->connection->executeQuery($sql, ['mapId' => $mapId, 'cartographer' => $cartographer]);
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
@@ -72,6 +71,7 @@ class PostgreSqlMaps implements Maps
             throw UnknownMap::withId($mapId);
         }
 
+        /* @phpstan-ignore-next-line */
         return Map::fromState($map);
     }
 
@@ -95,13 +95,13 @@ class PostgreSqlMaps implements Maps
                     ORDER BY name ASC 
 SQL;
 
-                /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(
                     $sql,
                     ['cartographer' => $cartographer]
                 );
 
                 while ($map = $statement->fetchAssociative()) {
+                    /* @phpstan-ignore-next-line */
                     yield Map::fromState($map);
                 }
             } catch (\Exception $e) {

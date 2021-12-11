@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Identity\Account\Storage;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\Result;
+use Doctrine\DBAL\Result;
 use MyMaps\Domain\Identity\Command\Account\Account;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\Email;

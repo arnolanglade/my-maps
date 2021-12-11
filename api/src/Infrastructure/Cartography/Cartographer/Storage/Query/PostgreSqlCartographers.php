@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query;
 
-use Doctrine\DBAL\Driver\Connection;
-use Doctrine\DBAL\Driver\Result;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Result;
 use MyMaps\Domain\Cartography\Query\Cartographer\Cartographer;
 use MyMaps\Domain\Cartography\Query\Cartographer\CartographerDataGridRow;
 use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
@@ -23,7 +23,6 @@ class PostgreSqlCartographers implements Cartographers
     public function openProfile(string $username): ReadModel
     {
         try {
-            /* @phpstan-ignore-next-line */
             $statement = $this->connection->executeQuery(
                 'SELECT username, email, "isAdmin", "isPremium" FROM cartographer WHERE username = :username',
                 ['username' => $username]
@@ -36,6 +35,7 @@ class PostgreSqlCartographers implements Cartographers
             throw UnknownProfile::withUsername($username);
         }
 
+        /* @phpstan-ignore-next-line */
         return Profile::fromState($profile);
     }
 
@@ -44,7 +44,6 @@ class PostgreSqlCartographers implements Cartographers
         $executeQuery = function (string $cartographer): \Generator {
             try {
                 /** @var Result $statement */
-                /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(
                     'SELECT username FROM cartographer WHERE username != :username ORDER BY username ASC',
                     ['username' => $cartographer]
@@ -67,7 +66,6 @@ class PostgreSqlCartographers implements Cartographers
         $executeQuery = function ($username): \Generator {
             try {
                 /** @var Result $statement */
-                /* @phpstan-ignore-next-line */
                 $statement = $this->connection->executeQuery(<<<SQL
                     SELECT username, "isAdmin", "isPremium" FROM cartographer
                     WHERE true = (SELECT "isAdmin" FROM cartographer WHERE username = :username) 
