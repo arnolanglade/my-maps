@@ -164,7 +164,7 @@ describe('Marker category Drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={{
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
+                        selectedMarkerCategories: ['bar', 'restaurant'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
                         getMarkerIconByCategoryCode: (categoryCode) => {

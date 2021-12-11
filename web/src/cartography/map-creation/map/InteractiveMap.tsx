@@ -107,9 +107,10 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
     const [markerCategories, setMarkerCategories] = useState<Category[]>([]);
 
-    const refreshMap = (map: Map) => {
+    const refreshMap = (map: Map, marker: Marker) => {
         setMap(map);
-        setSelectedMarkerCategories(map.markerCategories().filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode)));
+        setSelectedMarkerCategories(map.markerCategories()
+            .filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode) || marker.categories().includes(categoryCode)));
     };
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
@@ -187,7 +188,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         try {
             const newMap = await usecase.addMarkerToMap(mapId, openedMarker);
             closeMarkerDrawer();
-            refreshMap(newMap);
+            refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
             toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
         } catch (e) {
@@ -199,7 +200,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         if (!openedMarker) return;
         try {
             const newMap = await usecase.editMarkerOnMap(mapId, openedMarker);
-            refreshMap(newMap);
+            refreshMap(newMap, openedMarker);
             openMarkerDrawer(openedMarker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
         } catch (e) {
@@ -211,7 +212,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         if (!openedMarker) return;
         try {
             const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
-            refreshMap(newMap);
+            refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
         } catch (e) {
@@ -292,7 +293,15 @@ const MapMarker: React.FC<{
 }) => {
     const iconSize = 16;
     const context = useContext(InteractiveMapContext);
-    const icon = context.getMarkerIcon(marker);
+    let icon = context.getMarkerIcon(marker);
+    const searchResultIcon = {
+        icon: 'marker',
+        color: '#ff2600',
+    };
+
+    if (!marker.isAddedToTheMap()) {
+        icon = searchResultIcon;
+    }
 
     return (
         <MapboxMarker
