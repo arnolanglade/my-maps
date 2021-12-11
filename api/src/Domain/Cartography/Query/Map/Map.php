@@ -32,6 +32,7 @@ final class Map implements ReadModel
      */
     public static function fromState($state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State(
             $state,
             [
@@ -54,12 +55,14 @@ final class Map implements ReadModel
                 }
 
                 try {
+                    /** @var string[] $cartographersAllowedToEditMap */
                     $cartographersAllowedToEditMap = \Safe\json_decode($state['cartographersAllowedToEditMap'], true);
                 } catch (\Throwable) {
                     $cartographersAllowedToEditMap = [];
                 }
 
                 try {
+                    /** @var string[] $markerCategories */
                     $markerCategories = \Safe\json_decode($state['markerCategories'], true);
                 } catch (\Throwable) {
                     $markerCategories = [];
@@ -77,6 +80,7 @@ final class Map implements ReadModel
                     \array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
+                        /* @phpstan-ignore-next-line */
                         $markers
                     ),
                 );

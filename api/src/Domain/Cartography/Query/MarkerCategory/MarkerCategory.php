@@ -23,6 +23,7 @@ final class MarkerCategory implements ReadModel
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State($state, ['code', 'icon', 'labelEn', 'labelFr']))
             ->toObject(function (array $state) {
                 return new self(

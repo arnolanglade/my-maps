@@ -51,6 +51,7 @@ final class Account
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken', 'isAdmin']))
             ->toObject(function (array $state) {
                 $account = new self(

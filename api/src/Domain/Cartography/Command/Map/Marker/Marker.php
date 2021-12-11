@@ -29,6 +29,7 @@ final class Marker
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State(
             $state,
             [

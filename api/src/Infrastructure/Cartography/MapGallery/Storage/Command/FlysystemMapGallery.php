@@ -7,13 +7,11 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command;
 use League\Flysystem\FilesystemOperator;
 use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Command\MapGallery\Media;
-use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class FlysystemMapGallery implements MapGallery
 {
     public function __construct(
         private FilesystemOperator $mapGalleryFilesystem,
-        private EventBus $eventBus
     ) {
     }
 

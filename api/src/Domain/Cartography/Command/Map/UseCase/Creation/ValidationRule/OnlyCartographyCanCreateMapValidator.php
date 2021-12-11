@@ -18,6 +18,8 @@ final class OnlyCartographyCanCreateMapValidator extends ConstraintValidator
     }
 
     /**
+     * @param string $cartographer
+     *
      * {@inheritdoc}
      */
     public function validate($cartographer, Constraint $constraint): void

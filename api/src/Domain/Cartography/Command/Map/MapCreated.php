@@ -30,4 +30,9 @@ final class MapCreated implements Event
     {
         return $this->description;
     }
+
+    public function cartographersAllowedToEditMap(): CartographersAllowedToEditMap
+    {
+        return $this->cartographersAllowedToEditMap;
+    }
 }
