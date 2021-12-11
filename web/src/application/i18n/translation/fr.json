@@ -81,5 +81,6 @@
   "cartography.dropzoneInput": "Glisser des fichiers ou Cliquer pour choissir des fichiers",
   "cartography.cartographerList": "Cartographes",
   "cartography.hiddenOnMapAccessibleThroughLink": "Caché sur les cartes accessible par lien",
-  "cartography.displayedOnMapAccessibleThroughLink": "Affiché sur les cartes accessible par lien"
+  "cartography.displayedOnMapAccessibleThroughLink": "Affiché sur les cartes accessible par lien",
+  "cartography.filterMarkerCategory": "Filtrer les catégories de marqueur"
 }

@@ -1,11 +1,22 @@
 import React, {ChangeEvent, ReactElement, useContext, useEffect, useState} from "react";
 import {
-    Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Switch, Typography,
+    Divider,
+    IconButton,
+    InputAdornment,
+    List,
+    ListItem,
+    ListItemIcon,
+    ListItemText,
+    styled,
+    Switch,
+    TextField,
+    Typography,
 } from "@material-ui/core";
 import {ChevronLeft, FilterList} from "@material-ui/icons";
 import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../common";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import {FormattedMessage, useIntl} from "react-intl";
+import {Category} from "./domain";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
@@ -56,9 +67,10 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
 };
 
 const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
-    const {locale} = useIntl();
+    const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [areMarkerCategoriesSelected, setAreMarkerCategoriesSelected] = useState(true);
+    const [filterQueryString, setFilterQueryString] = useState('');
 
     useEffect(() => {
         if (context.selectedMarkerCategories.length !== context.map.markerCategories().length) {
@@ -108,7 +120,17 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
 
             <List>
                 <ListItem key="all">
-                    <ListItemText primary="" />
+                    <ListItemText>
+                        <TextField
+                            margin="dense"
+                            inputProps={{ "data-testid": "filter-marker-category" }}
+                            variant="outlined"
+                            label={formatMessage({id: 'cartography.filterMarkerCategory'})}
+                            fullWidth
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => setFilterQueryString(e.target.value)}
+                            value={filterQueryString}
+                        />
+                    </ListItemText>
                     <Switch
                         edge="end"
                         data-testid={`toggle-marker-categories-selection`}
@@ -117,20 +139,29 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     />
                 </ListItem>
                 {
-                    context.map.markerCategories().map((categoryCode: string): ReactElement =>
-                        <ListItem key={categoryCode}>
-                            <ListItemIcon>
-                                <MarkerIcon icon={context.getMarkerCategoryByCode(categoryCode)?.icon||''}/>
-                            </ListItemIcon>
-                            <ListItemText primary={context.getMarkerCategoryByCode(categoryCode)?.label[locale]||categoryCode} />
-                            <Switch
-                                edge="end"
-                                data-testid={`switch-${categoryCode}`}
-                                onChange={handleToggle(categoryCode)}
-                                checked={context.selectedMarkerCategories.indexOf(categoryCode) !== -1}
-                            />
-                        </ListItem>
-                    )
+                    context.markerCategories
+                        .filter((category: Category) => context.map.markerCategories().includes(category.code))
+                        .filter((category: Category) => {
+                            if (filterQueryString === '') {
+                                return true;
+                            }
+
+                            return category.label[locale].toLowerCase().includes(filterQueryString.toLowerCase());
+                        })
+                        .map((category: Category): ReactElement =>
+                            <ListItem key={category.code}>
+                                <ListItemIcon>
+                                    <MarkerIcon icon={category?.icon||''}/>
+                                </ListItemIcon>
+                                <ListItemText primary={category?.label[locale]||category.code} />
+                                <Switch
+                                    edge="end"
+                                    data-testid={`switch-${category.code}`}
+                                    onChange={handleToggle(category.code)}
+                                    checked={context.selectedMarkerCategories.indexOf(category.code) !== -1}
+                                />
+                            </ListItem>
+                        )
                 }
             </List>
         </MenuDrawer>
