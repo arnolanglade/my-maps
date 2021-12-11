@@ -19,7 +19,7 @@ const CategoryAutocomplete: React.FC<{
     value,
     onChange,
 }) => {
-    const {formatMessage} = useIntl();
+    const {formatMessage, locale} = useIntl();
     const authContext = useContext(AuthContext);
 
     return (
@@ -29,7 +29,7 @@ const CategoryAutocomplete: React.FC<{
             options={markerCategories}
             aria-label="categories-autocomplete"
             value={value}
-            getOptionLabel={(option: Category) => option.label}
+            getOptionLabel={(option: Category) => option.label[locale]}
             getOptionSelected={(option: Category, value: Category): boolean => {
                 return option.code === value.code;
             }}
@@ -40,14 +40,14 @@ const CategoryAutocomplete: React.FC<{
                         icon={<MarkerIcon icon={category.icon}/>}
                         variant="outlined"
                         key={index}
-                        label={category.label}
+                        label={category.label[locale]}
                     />
                 ))
             }}
             renderOption={(category: Category) => (
                 <>
                     <MarkerIcon icon={category.icon}/>
-                    <CategoryOption>{category.label}</CategoryOption>
+                    <CategoryOption>{category.label[locale]}</CategoryOption>
                 </>
             )}
             renderInput={(params) => (
@@ -66,7 +66,9 @@ const CategoryAutocomplete: React.FC<{
                     onChange(
                         selectedCategories.map((category: Category | string): Category => {
                             if (typeof category === "string") {
-                                return new Category({code: category, icon: category, iconColor: ''});
+                                return new Category(
+                                    {code: category, icon: category, iconColor: '', labelEn: category, labelFr: ''}
+                                );
                             }
 
                             return category;

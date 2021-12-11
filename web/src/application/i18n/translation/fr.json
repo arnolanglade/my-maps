@@ -26,6 +26,8 @@
   "travel": "Voyage",
   "city": "Ville",
   "none": "Aucun",
+  "labelEn": "Label EN",
+  "labelFr": "Label FR",
   "formSubmissionError": "Une erreur est survenue. Veuillez réessayer.",
   "identity.createAccount": "Créé votre compte",
   "identity.buttonCreateAccount": "Créé votre compte",

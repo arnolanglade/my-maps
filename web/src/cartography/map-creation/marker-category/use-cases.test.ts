@@ -7,11 +7,17 @@ describe('Marker category use cases', () => {
         HttpMock.onGet('/categories').reply(200, [
             {
                 code: 'bar',
-                icon: 'bar-icon'
+                icon: 'bar-icon',
+                iconColor: '#FFF',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
             {
                 code: 'restaurant',
-                icon: 'restaurant-icon'
+                icon: 'restaurant-icon',
+                iconColor: '#FFF',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
         ]);
 
@@ -20,11 +26,17 @@ describe('Marker category use cases', () => {
         expect(categories).toEqual([
             new Category({
                 code: 'bar',
-                icon: 'bar-icon'
+                icon: 'bar-icon',
+                iconColor: '#FFF',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             }),
             new Category({
                 code: 'restaurant',
-                icon: 'restaurant-icon'
+                icon: 'restaurant-icon',
+                iconColor: '#FFF',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             })
         ]);
     });

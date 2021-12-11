@@ -5,11 +5,15 @@ describe('marker category use cases', () => {
         HttpMock.onGet('/admin/categories').reply(200, [
             {
                 code: 'bar',
-                icon: 'bar-icon'
+                icon: 'bar-icon',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
             {
                 code: 'restaurant',
-                icon: 'restaurant-icon'
+                icon: 'restaurant-icon',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
         ]);
 
@@ -19,12 +23,16 @@ describe('marker category use cases', () => {
             {
                 id: 'bar',
                 code: 'bar',
-                icon: 'bar-icon'
+                icon: 'bar-icon',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
             {
                 id: 'restaurant',
                 code: 'restaurant',
-                icon: 'restaurant-icon'
+                icon: 'restaurant-icon',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             }
         ]);
     });

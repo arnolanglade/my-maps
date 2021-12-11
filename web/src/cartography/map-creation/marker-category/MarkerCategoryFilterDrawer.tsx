@@ -5,7 +5,7 @@ import {
 import {ChevronLeft, FilterList} from "@material-ui/icons";
 import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../common";
 import {InteractiveMapContext} from "../map/InteractiveMap";
-import {FormattedMessage} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
@@ -56,6 +56,7 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
 };
 
 const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
+    const {locale} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [areMarkerCategoriesSelected, setAreMarkerCategoriesSelected] = useState(true);
 
@@ -119,9 +120,9 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     context.map.markerCategories().map((categoryCode: string): ReactElement =>
                         <ListItem key={categoryCode}>
                             <ListItemIcon>
-                                <MarkerIcon icon={context.getMarkerIconByCategoryCode(categoryCode).icon}/>
+                                <MarkerIcon icon={context.getMarkerCategoryByCode(categoryCode)?.icon||''}/>
                             </ListItemIcon>
-                            <ListItemText primary={categoryCode} />
+                            <ListItemText primary={context.getMarkerCategoryByCode(categoryCode)?.label[locale]||categoryCode} />
                             <Switch
                                 edge="end"
                                 data-testid={`switch-${categoryCode}`}

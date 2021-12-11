@@ -57,7 +57,7 @@ export const InteractiveMapContext = React.createContext<{
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
     getMarkerIcon: (marker: Marker) => Icon,
-    getMarkerIconByCategoryCode: (categoryCode: string) => Icon,
+    getMarkerCategoryByCode: (categoryCode: string) => Category|undefined,
     enableMarkerEdition: () => void,
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
@@ -84,7 +84,7 @@ export const InteractiveMapContext = React.createContext<{
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
     getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
-    getMarkerIconByCategoryCode: (categoryCode: string) => {return { color: '', icon: '' }},
+    getMarkerCategoryByCode: (categoryCode: string) => undefined,
     enableMarkerEdition: () => {},
     disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
@@ -167,13 +167,8 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             color: '#2196F3',
         };
     };
-    const getMarkerIconByCategoryCode = (categoryCode: string): Icon => {
-        const markerCategory = markerCategories.filter((category: Category) => category.code === categoryCode).shift();
-
-        return {
-            icon: markerCategory?.icon||'',
-            color: markerCategory?.iconColor||'',
-        };
+    const getMarkerIconByCategoryCode = (categoryCode: string): Category|undefined => {
+        return markerCategories.filter((category: Category) => category.code === categoryCode).shift();
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
@@ -252,7 +247,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             defaultMapViewport,
             isMarkerEditionModeEnabled,
             getMarkerIcon,
-            getMarkerIconByCategoryCode,
+            getMarkerCategoryByCode: getMarkerIconByCategoryCode,
             toggleSelectedMarkerCategories,
             openSelectedMarkerCategoriesDrawer,
             closeSelectedMarkerCategoriesDrawer,

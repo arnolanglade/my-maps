@@ -7,8 +7,11 @@ export const getAllCategoriesDataGridRows = async (): Promise<MarkerCategoryData
     const response = await httpClient.get(`/admin/categories`);
 
     return response.data.map(
-        (category: {code: string, icon: string}): MarkerCategoryDataGridRow => {
-            return {id: category.code, code: category.code, icon: category.icon}
+        (category: {code: string, icon: string, labelEn: string, labelFr: string}): MarkerCategoryDataGridRow => {
+            return {
+                ...category,
+                ...{id: category.code}
+            }
         }
     );
 }
