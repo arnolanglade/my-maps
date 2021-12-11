@@ -28,6 +28,7 @@
   "none": "None",
   "labelEn": "Label EN",
   "labelFr": "Label FR",
+  "labelFr": "Label FR",
   "formSubmissionError": "An error occurred, please try again.",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
@@ -81,5 +82,6 @@
   "cartography.dropzoneInput": "Drag Files or Click to Browse",
   "cartography.cartographerList": "Cartographers",
   "cartography.hiddenOnMapAccessibleThroughLink": "Hidden on map accessible through link",
-  "cartography.displayedOnMapAccessibleThroughLink": "Displayed on map accessible through link"
+  "cartography.displayedOnMapAccessibleThroughLink": "Displayed on map accessible through link",
+  "cartography.filterMarkerCategory": "Filter marker categories"
 }

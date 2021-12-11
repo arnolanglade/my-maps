@@ -118,7 +118,15 @@ describe('Interactive Map', () => {
         });
 
         test('should display the marker categories filter', async () => {
-            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onGet('/categories').reply(200, [
+                {
+                    code: 'bar',
+                    icon: 'bar-icon',
+                    iconColor: '#FFF',
+                    labelEn: 'bar',
+                    labelFr: 'bar',
+                },
+            ]);
 
             await act(async () => {
                 render(
@@ -126,7 +134,7 @@ describe('Interactive Map', () => {
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId, markerCategories: ['bar', 'restaurant']})))}
+                                    mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId, markerCategories: ['bar']})))}
                                 >
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
@@ -139,7 +147,6 @@ describe('Interactive Map', () => {
 
             fireEvent.click(screen.getByTestId('open-drawer'));
             expect(screen.getByText('bar')).toBeInTheDocument()
-            expect(screen.getByText('restaurant')).toBeInTheDocument()
         });
     });
 

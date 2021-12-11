@@ -5,6 +5,7 @@ import {aMap} from "../map/domain/map.test";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import IntlProvider from "../../../application/i18n";
 import {Category} from "./domain";
+import userEvent from "@testing-library/user-event";
 
 describe('Marker category Drawer', () => {
     describe('Open Drawer Button', () => {
@@ -17,15 +18,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: false,
                         openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
+                        markerCategories: [],
                     }}>
                         <OpenMarkerCategoryFilterDrawerButton />
                     </InteractiveMapContext.Provider>
@@ -46,15 +39,22 @@ describe('Marker category Drawer', () => {
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
+                        markerCategories: [
+                            new Category({
+                                code: 'bar',
+                                icon: 'bar',
+                                iconColor: '#FFF',
+                                labelEn: 'bar-label',
+                                labelFr: 'bar-label',
+                            }),
+                            new Category({
+                                code: 'restaurant',
+                                icon: 'restaurant',
+                                iconColor: '#FFF',
+                                labelEn: 'restaurant-label',
+                                labelFr: 'restaurant-label',
                             })
-                        },
+                        ],
                     }}>
                         <MarkerCategoryFilterDrawer
                             isDrawerOpened={true}
@@ -64,9 +64,9 @@ describe('Marker category Drawer', () => {
                 </IntlProvider>
             );
 
-            expect(screen.getByText('bar')).toBeInTheDocument()
+            expect(screen.getByText('bar-label')).toBeInTheDocument()
             expect(screen.getByTestId('icon-bar')).toBeInTheDocument()
-            expect(screen.getByText('restaurant')).toBeInTheDocument()
+            expect(screen.getByText('restaurant-label')).toBeInTheDocument()
             expect(screen.getByTestId('icon-restaurant')).toBeInTheDocument()
         });
 
@@ -85,15 +85,22 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
+                        markerCategories: [
+                            new Category({
+                                code: 'bar',
+                                icon: 'bar-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'bar-label',
+                                labelFr: 'bar-label',
+                            }),
+                            new Category({
+                                code: 'restaurant',
+                                icon: 'restaurant-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'restaurant-label',
+                                labelFr: 'restaurant-label',
                             })
-                        },
+                        ],
                     }}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
@@ -120,15 +127,22 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
+                        markerCategories: [
+                            new Category({
+                                code: 'bar',
+                                icon: 'bar-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'bar-label',
+                                labelFr: 'bar-label',
+                            }),
+                            new Category({
+                                code: 'restaurant',
+                                icon: 'restaurant-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'restaurant-label',
+                                labelFr: 'restaurant-label',
                             })
-                        },
+                        ],
                     }}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
@@ -149,15 +163,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
+                        markerCategories: [],
                     }}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
@@ -178,15 +184,8 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },                    }}>
+                        markerCategories: [],
+                    }}>
                         <MarkerCategoryFilterDrawer close />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -210,15 +209,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: ['bar', 'restaurant'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
+                        markerCategories: [],
                     }}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
@@ -245,15 +236,7 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
+                        markerCategories: [],
                     }}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
@@ -264,6 +247,74 @@ describe('Marker category Drawer', () => {
             toggleSelection(true);
 
             expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith(['bar', 'restaurant']);
+        });
+
+        test('should display all marker categories of the current map', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                        markerCategories: [
+                            new Category({
+                                code: 'bar',
+                                icon: 'bar-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'bar-label',
+                                labelFr: 'bar-label',
+                            }),
+                            new Category({
+                                code: 'restaurant',
+                                icon: 'restaurant-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'restaurant-label',
+                                labelFr: 'restaurant-label',
+                            })
+                        ],
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.getByText('bar-label')).toBeInTheDocument();
+            expect(screen.getByText('restaurant-label')).toBeInTheDocument();
+        });
+
+        test('should display all marker categories of the current map', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={{
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        markerCategories: [
+                            new Category({
+                                code: 'bar',
+                                icon: 'bar-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'bar-label',
+                                labelFr: 'bar-label',
+                            }),
+                            new Category({
+                                code: 'restaurant',
+                                icon: 'restaurant-icon',
+                                iconColor: '#FFF',
+                                labelEn: 'restaurant-label',
+                                labelFr: 'restaurant-label',
+                            })
+                        ],
+                        selectedMarkerCategories: [],
+                        isMarkerCategoriesDrawerOpened: true,
+                    }}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            userEvent.type(screen.getByTestId('filter-marker-category'), 'bar');
+
+            await waitFor(() => expect(screen.queryByText('restaurant-label')).not.toBeInTheDocument());
+            expect(screen.queryByText('bar-label')).toBeInTheDocument();
         });
     });
 });
