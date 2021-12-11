@@ -4,15 +4,13 @@ import IntlProvider from "../../application/i18n";
 import MarkerCategoryList from "./MarkerCategoryList";
 
 describe('Marker category list view', () => {
-    test('should display a data grid of a marker categories', async () => {
+    test('should display a row', async () => {
         HttpMock.onGet('/admin/categories').reply(200, [
             {
                 code: 'pub',
-                icon: 'bar'
-            },
-            {
-                code: 'history',
-                icon: 'castle',
+                icon: 'bar',
+                labelEn: 'label-en',
+                labelFr: 'label-fr',
             },
         ]);
 
@@ -22,12 +20,35 @@ describe('Marker category list view', () => {
             </IntlProvider>
         );
 
-        await waitFor(() => {
-            expect(screen.getByText('pub')).toBeInTheDocument();
-            expect(screen.getByText('bar')).toBeInTheDocument();
+        await waitFor(() => expect(screen.getByText('pub')).toBeInTheDocument());
+        // expect(screen.getByText('bar')).toBeInTheDocument();
+        expect(screen.getByText('label-en')).toBeInTheDocument();
+        expect(screen.getByText('label-fr')).toBeInTheDocument();
+    });
 
-            expect(screen.getByText('history')).toBeInTheDocument();
-            expect(screen.getByText('castle')).toBeInTheDocument();
-        })
+    test.skip('should display several rows', async () => {
+        HttpMock.onGet('/admin/categories').reply(200, [
+            {
+                code: 'pub',
+                icon: 'bar',
+                labelEn: 'pub-en',
+                labelFr: 'pub-fr',
+            },
+            {
+                code: 'restaurant',
+                icon: 'restaurant',
+                labelEn: 'restaurant-en',
+                labelFr: 'restaurant-fr',
+            },
+        ]);
+
+        render(
+            <IntlProvider>
+                <MarkerCategoryList/>
+            </IntlProvider>
+        );
+
+        await waitFor(() => expect(screen.getByText('pub')).toBeInTheDocument());
+        expect(screen.getByText('restaurant')).toBeInTheDocument()
     });
 });

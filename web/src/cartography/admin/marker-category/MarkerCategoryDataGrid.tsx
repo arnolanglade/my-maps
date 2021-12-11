@@ -31,6 +31,16 @@ const MarkerCategoryDataGrid: React.FC<{
                     flex: 1,
                 },
                 {
+                    field: 'labelEn',
+                    headerName: formatMessage({id: 'labelEn'}),
+                    width: 300,
+                },
+                {
+                    field: 'labelFr',
+                    headerName: formatMessage({id: 'labelFr'}),
+                    width: 300,
+                },
+                {
                     field: 'icon',
                     width: 300,
                     headerName: formatMessage({id: 'icon'}),
@@ -39,7 +49,7 @@ const MarkerCategoryDataGrid: React.FC<{
                     renderCell: (params: GridValueFormatterParams) => (
                         <>
                             <Icon icon={params.value as string} />
-                            {params.value}
+                            {params.value}bar
                         </>
                     ),
                     renderEditCell: (params: GridRenderEditCellParams) => (
