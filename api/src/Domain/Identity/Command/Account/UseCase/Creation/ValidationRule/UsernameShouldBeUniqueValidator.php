@@ -18,6 +18,8 @@ final class UsernameShouldBeUniqueValidator extends ConstraintValidator
     }
 
     /**
+     * @param string $username
+     *
      * {@inheritdoc}
      */
     public function validate($username, Constraint $constraint): void

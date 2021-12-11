@@ -18,6 +18,8 @@ final class MapShouldExistValidator extends ConstraintValidator
     }
 
     /**
+     * @param string $mapId
+     *
      * {@inheritdoc}
      */
     public function validate($mapId, Constraint $constraint): void

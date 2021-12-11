@@ -18,6 +18,8 @@ final class RenewalPasswordTokenShouldBeGeneratedValidator extends ConstraintVal
     }
 
     /**
+     * @param string $token
+     *
      * {@inheritdoc}
      */
     public function validate($token, Constraint $constraint): void

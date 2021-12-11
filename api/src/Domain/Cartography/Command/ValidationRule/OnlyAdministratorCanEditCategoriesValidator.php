@@ -27,6 +27,7 @@ final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValida
         }
 
         try {
+            /* @phpstan-ignore-next-line */
             $cartographer = $this->cartographers->get(new Username($command->administrator()));
 
             if (!$cartographer->isAdmin()) {

@@ -28,6 +28,7 @@ final class Category
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State($state, ['code', 'icon']))
             ->toObject(function (array $state) {
                 $map = new self(

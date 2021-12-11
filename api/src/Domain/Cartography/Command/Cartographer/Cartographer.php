@@ -25,6 +25,7 @@ final class Cartographer
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State($state, ['username', 'email', 'isAdmin', 'isPremium']))
             ->toObject(function (array $state) {
                 $cartographer = new self(

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\Result;
+use Doctrine\DBAL\Result;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;

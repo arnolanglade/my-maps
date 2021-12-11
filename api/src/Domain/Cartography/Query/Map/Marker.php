@@ -35,6 +35,7 @@ final class Marker implements ReadModel
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State(
             $state,
             [

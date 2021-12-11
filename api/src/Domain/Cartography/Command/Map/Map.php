@@ -72,6 +72,7 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
+        /* @phpstan-ignore-next-line */
         return (new State(
                 $state,
                 [
@@ -84,18 +85,32 @@ final class Map implements \Stringable
                     'tag',
                 ]
             ))->toObject(function (array $state) {
+                try {
+                    /** @var string[] $cartographersAllowedToEditMap */
+                    $cartographersAllowedToEditMap = \Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]');
+                } catch (\Throwable) {
+                    $cartographersAllowedToEditMap = [];
+                }
+
+                try {
+                    $markers = \Safe\json_decode($state['markers'], true);
+                } catch (\Throwable) {
+                    $markers = [];
+                }
+
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['owner']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographersAllowedToEditMap(\Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]')),
+                    new CartographersAllowedToEditMap($cartographersAllowedToEditMap),
                     $state['accessibleThroughLink'],
                     new Tag($state['tag']),
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
-                        \Safe\json_decode($state['markers'], true)
+                        /* @phpstan-ignore-next-line */
+                        $markers
                     )
                 );
 
