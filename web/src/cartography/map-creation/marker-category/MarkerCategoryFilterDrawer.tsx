@@ -1,4 +1,4 @@
-import React, {ChangeEvent, ReactElement, useContext, useState} from "react";
+import React, {ChangeEvent, ReactElement, useContext, useEffect, useState} from "react";
 import {
     Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Switch, Typography,
 } from "@material-ui/core";
@@ -58,6 +58,14 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
 const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
     const context = useContext(InteractiveMapContext);
     const [areMarkerCategoriesSelected, setAreMarkerCategoriesSelected] = useState(true);
+
+    useEffect(() => {
+        if (context.selectedMarkerCategories.length !== context.map.markerCategories().length) {
+            setAreMarkerCategoriesSelected(false);
+        } else {
+            setAreMarkerCategoriesSelected(true);
+        }
+    }, [context.selectedMarkerCategories, context.map]);
 
     const handleToggle = (value: string) => () => {
         const currentIndex = context.selectedMarkerCategories.indexOf(value);
