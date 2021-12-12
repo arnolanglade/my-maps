@@ -1,5 +1,5 @@
-import {Thumbnail} from "./domain";
-import {getMapGallery} from "./use-cases";
+import {Thumbnail} from "../domain/map-gallery";
+import {getMapGallery} from "./map-gallery";
 
 describe('Map gallery use cases', () => {
     test('should open the map gallery', async () => {

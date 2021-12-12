@@ -1,5 +1,5 @@
 import React, {useCallback, useRef, useState} from "react";
-import {Thumbnail} from "./domain";
+import {Thumbnail} from "./domain/map-gallery";
 import {useIntl} from "react-intl";
 import ReactImageGallery from "react-image-gallery";
 import {Alert} from "@material-ui/lab";

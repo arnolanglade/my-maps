@@ -1,6 +1,6 @@
-import {Map} from "../map/domain/map";
-import {Thumbnail, ThumbnailState} from "./domain";
-import HttpClient from "../../../application/http/HttpClient";
+import {Map} from "../../map/domain/map";
+import {Thumbnail, ThumbnailState} from "../domain/map-gallery";
+import HttpClient from "../../../../application/http/HttpClient";
 
 const httpClient: HttpClient = new HttpClient();
 

@@ -1,4 +1,4 @@
-import {Thumbnail} from "./domain";
+import {Thumbnail} from "./map-gallery";
 
 describe('Thumbnail model', () => {
     test('it builds a thumbnail from state', async () => {
