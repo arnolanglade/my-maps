@@ -1,4 +1,5 @@
 import {getAllCategoriesDataGridRows} from "./marker-category";
+import {HttpMock} from "../../../../setupTests";
 
 describe('marker category use cases', () => {
     test('it gets all categories to display them on a datagrid', async () => {

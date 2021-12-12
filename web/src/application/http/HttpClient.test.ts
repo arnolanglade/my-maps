@@ -1,6 +1,7 @@
 import HttpClient from "./HttpClient";
 import history from '../history';
 import {waitFor} from '@testing-library/react';
+import {HttpMock} from "../../setupTests";
 
 describe('HttpClient', () => {
     const httpClient: HttpClient = new HttpClient();

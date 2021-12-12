@@ -1,5 +1,6 @@
 import {Thumbnail} from "../domain/map-gallery";
 import {getMapGallery} from "./map-gallery";
+import {HttpMock} from "../../../../setupTests";
 
 describe('Map gallery use cases', () => {
     test('should open the map gallery', async () => {

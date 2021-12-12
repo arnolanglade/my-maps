@@ -4,6 +4,7 @@ import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
 import {MemoryRouter, Route} from "react-router-dom";
 import MapAccessibleThroughLink from "./MapAccessibleThroughLink";
+import {HttpMock} from "../../setupTests";
 
 describe('Map Accessible Through Link', () => {
     test('should open the marker category drawer', async () => {

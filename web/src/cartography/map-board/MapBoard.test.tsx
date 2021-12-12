@@ -4,6 +4,7 @@ import MapBoard from "./MapBoard";
 import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
 import {MemoryRouter, Route} from "react-router-dom";
+import {HttpMock} from "../../setupTests";
 
 describe('Map edition view', () => {
     test('should display the map gallery button to premium cartographer', async () => {

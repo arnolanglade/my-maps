@@ -1,5 +1,6 @@
 import {askForAllCategories} from "./marker-category";
 import {Category} from "../domain/marker-category";
+import {HttpMock} from "../../../../setupTests";
 
 describe('Marker category use cases', () => {
 

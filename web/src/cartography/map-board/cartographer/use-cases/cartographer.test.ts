@@ -1,4 +1,5 @@
 import {askForAllCartographers, getProfile} from "./cartographer";
+import {HttpMock} from "../../../../setupTests";
 
 describe('Cartographer use cases', () => {
     test('it gets the cartographer profile', async () => {

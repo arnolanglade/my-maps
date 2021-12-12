@@ -1,5 +1,6 @@
 import {getMapList, getMap, getMapGallery, getMapAccessibleThroughLink} from "./map";
 import {Map} from "../domain/map";
+import {HttpMock} from "../../../../setupTests";
 
 describe('Map use cases', () => {
     test('it gets a map by its id', async () => {

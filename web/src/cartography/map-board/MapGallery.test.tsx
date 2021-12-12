@@ -4,6 +4,7 @@ import MapGallery from "./MapGallery";
 import {MemoryRouter, Route} from "react-router-dom";
 import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
+import {HttpMock} from "../../setupTests";
 
 describe('Map gallery',() => {
     test('should not display the map gallery to simple cartographer', async () => {

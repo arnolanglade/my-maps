@@ -10,7 +10,7 @@ import {MemoryRouter, Route} from "react-router-dom";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../marker-category/MarkerCategoryFilterDrawer";
-import {MapGL} from "./MapGL";
+import {HttpMock} from "../../../setupTests";
 
 beforeEach(() => {
     HttpMock.reset();

@@ -5,6 +5,7 @@ import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import PageLayout from "./PageLayout";
 import {AuthContext} from "../../application/auth";
+import {HttpMock} from "../../setupTests";
 
 describe('Page layout', () => {
     test('when a user logs out he is redirected to the login page', async () => {

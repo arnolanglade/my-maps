@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import MapDialog from "./MapDialog";
 import {Map} from "./domain/map";
+import {HttpMock} from "../../../setupTests";
 
 describe('Map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {

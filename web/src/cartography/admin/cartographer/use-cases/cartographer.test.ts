@@ -1,4 +1,5 @@
 import {getAllCartographerDataGridRows} from "./cartographer";
+import {HttpMock} from "../../../../setupTests";
 
 describe('cartographers use cases', () => {
     test('should gets all cartographer datagrid rows', async () => {

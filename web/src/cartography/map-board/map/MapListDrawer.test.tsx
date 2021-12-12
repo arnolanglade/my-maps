@@ -4,6 +4,7 @@ import MapListDrawer from "./MapListDrawer";
 import {MemoryRouter, Route} from "react-router-dom";
 import IntlProvider from "../../../application/i18n";
 import {AuthContext} from "../../../application/auth";
+import {HttpMock} from "../../../setupTests";
 
 describe('Map List Drawer', () => {
     test('should not display tag chip when the map tag is none', async () => {

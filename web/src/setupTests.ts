@@ -9,7 +9,6 @@ import mediaQuery from 'css-mediaquery';
 
 // Prevent "TypeError: window.URL.createObjectURL is not a function" (https://github.com/mapbox/mapbox-gl-js/issues/3436#issuecomment-421117409)
 window.URL.createObjectURL = function() {};
-global.HttpMock = new MockAdapter(axios);
 
 function createMatchMedia(width) {
     return query => ({
@@ -20,3 +19,5 @@ function createMatchMedia(width) {
 }
 window.matchMedia = createMatchMedia(window.innerWidth);
 window.prompt = jest.fn();
+
+export const HttpMock = new MockAdapter(axios);

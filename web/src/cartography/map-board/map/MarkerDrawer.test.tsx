@@ -6,6 +6,7 @@ import {aMarker} from "./domain/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "./domain/map.test";
 import {Category} from "../marker-category/domain/marker-category";
+import {HttpMock} from "../../../setupTests";
 
 beforeEach(() => {
     HttpMock.reset();
