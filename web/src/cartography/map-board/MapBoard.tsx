@@ -10,7 +10,7 @@ import {MapActions,} from "./map/MapActions";
 import {AuthContext} from "../../application/auth";
 import MapListDrawer from "./map/MapListDrawer";
 import {EditionMarkerDrawer} from "./map/MarkerDrawer";
-import {InteractiveMap, InteractiveMapProvider} from "./map/InteractiveMap";
+import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 import {useMediaQuery, useTheme} from "@material-ui/core";
 import {MapTitle} from "./map/MapTitle";
@@ -25,22 +25,10 @@ const MapBoard: React.FC = () => {
     const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
-    const [selectedMap, setSelectedMap] = useState<Map>();
-    const [mapToEdit, setMapToEdit] = useState<Map>();
-    const [mapToCreate, setMapToCreate] = useState<Map>();
+    const [isEditionDialogOpened, setIsEditionDialogOpened] = useState<boolean>(false);
+    const [isCreationDialogOpened, setIsCreationDialogOpened] = useState<boolean>(false);
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await getMap(mapId);
-            setSelectedMap(map);
-        })();
-    }, [mapId]);
-
-    if (!selectedMap) {
-        return null;
-    }
 
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
@@ -51,25 +39,26 @@ const MapBoard: React.FC = () => {
     }
 
     const editSelectedMap = async (map: Map): Promise<void> => {
-        await editMap(map);
-        setSelectedMap(map);
         closeEditMapDialog();
         toggleRefreshMapList(!refreshMapList);
-        toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
     const closeCreateMapDialog = (): void => {
-        setMapToCreate(undefined);
+        setIsCreationDialogOpened(false);
     }
 
     const closeEditMapDialog = (): void => {
-        setMapToEdit(undefined);
+        setIsEditionDialogOpened(false);
     }
 
     return (
-        <>
+        <InteractiveMapProvider mapProvider={getMap}>
             <PageLayout
-                title={<MapTitle map={selectedMap} />}
+                title={
+                    <InteractiveMapContext.Consumer>
+                        {({map}) => <MapTitle map={map} />}
+                    </InteractiveMapContext.Consumer>
+                }
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                 }}
@@ -77,38 +66,43 @@ const MapBoard: React.FC = () => {
                 <MapListDrawer
                     isDrawerOpened={isMapListDrawerOpen}
                     refreshMapList={refreshMapList}
-                    onCreateMapButtonClick={() => setMapToCreate(Map.create())}
+                    onCreateMapButtonClick={() => setIsCreationDialogOpened(true)}
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <InteractiveMapProvider mapProvider={getMap}>
-                    <OpenMarkerCategoryFilterDrawerButton />
-                    <EditionMarkerDrawer close={isMapListDrawerOpen} />
-                    <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
-                    <MarkerCategoryFilterDrawer close={isMapListDrawerOpen} />
-                </InteractiveMapProvider>
+                <OpenMarkerCategoryFilterDrawerButton />
+                <EditionMarkerDrawer close={isMapListDrawerOpen} />
+                <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
+                <MarkerCategoryFilterDrawer close={isMapListDrawerOpen} />
 
                 <MapActions
                     isMobileDevice={isMobileDevice}
                     isPremiumCartographer={ authContext.isPremiumCartographer()}
-                    onCreateMapActionClick={() => setMapToCreate(Map.create())}
-                    onEditActionClick={() => setMapToEdit(selectedMap)}
+                    onCreateMapActionClick={() => setIsCreationDialogOpened(true)}
+                    onEditActionClick={() => setIsEditionDialogOpened(true)}
                     onOpenGalleryActionClick={() => history.push(`/maps/${mapId}/gallery`)}
                 />
             </PageLayout>
 
             <MapDialog
-                map={mapToCreate}
+                open={isCreationDialogOpened}
+                map={Map.create()}
                 onFormSubmission={createMap}
                 onClose={closeCreateMapDialog}
             />
 
-            <MapDialog
-                map={mapToEdit}
-                onFormSubmission={editSelectedMap}
-                onClose={closeEditMapDialog}
-            />
-        </>
+            <InteractiveMapContext.Consumer>
+                {({map}) =>
+                    <MapDialog
+                        open={isEditionDialogOpened}
+                        map={map}
+                        onFormSubmission={editSelectedMap}
+                        onClose={closeEditMapDialog}
+                    />
+                }
+            </InteractiveMapContext.Consumer>
+
+        </InteractiveMapProvider>
     );
 }
 

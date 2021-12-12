@@ -14,11 +14,11 @@ const LandingPage: React.FC = () => {
     const history = useHistory();
     const {formatMessage} = useIntl();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [mapToCreate, setMapToCreate] = useState<Map>();
+    const [isCreationDialogOpened, setIsCreationDialogOpened] = useState<boolean>(false);
 
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
-        setMapToCreate(undefined);
+        setIsCreationDialogOpened(false);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
         history.push(`/maps/${createdMap.mapId()}`)
     }
@@ -36,12 +36,13 @@ const LandingPage: React.FC = () => {
 
             <MapWithoutMarker />
 
-            <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
+            <CreateMapAction onClick={() => setIsCreationDialogOpened(true)} />
 
             <MapDialog
-                map={mapToCreate}
+                open={isCreationDialogOpened}
+                map={Map.create()}
                 onFormSubmission={createMap}
-                onClose={() => setMapToCreate(undefined)}
+                onClose={() => setIsCreationDialogOpened(false)}
             />
         </PageLayout>
     );

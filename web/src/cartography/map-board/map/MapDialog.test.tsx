@@ -5,6 +5,7 @@ import {ToastContainer} from "react-toastify";
 import MapDialog from "./MapDialog";
 import {Map} from "./domain/map";
 import {HttpMock} from "../../../setupTests";
+import {aMap} from "./domain/map.test";
 
 describe('Map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
@@ -26,6 +27,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={Map.create()}
                     onFormSubmission={onSuccess}
                     onClose={jest.fn()}
@@ -62,6 +64,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={Map.create()}
                     onFormSubmission={(name: string, description: string) => {
                         throw {
@@ -103,6 +106,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={Map.create()}
                     onFormSubmission={(name: string, description: string) => {
                         throw {
@@ -150,6 +154,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={Map.create()}
                     onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
@@ -192,6 +197,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={map}
                     onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
@@ -206,16 +212,7 @@ describe('Map dialog', () => {
     });
 
     test('it displays the model for update purposes: title + map link should be displayed (the map is not accessible through a link)', async () => {
-        const map = new Map({
-            mapId: 'mapId',
-            owner: 'arn0',
-            name: 'map name',
-            description: 'description',
-            cartographersAllowedToEditMap: ['billy'],
-            accessibleThroughLink: false,
-            markers: [],
-            tag: 'city'
-        });
+        const map = aMap();
 
         render(
             <IntlProvider locale='en' messages={{
@@ -234,6 +231,7 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
+                    open={true}
                     map={map}
                     onFormSubmission={jest.fn()}
                     onClose={jest.fn()}

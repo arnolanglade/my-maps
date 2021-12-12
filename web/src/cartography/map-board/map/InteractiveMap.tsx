@@ -42,6 +42,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarkerOnTheMap: () => void,
     deleteMarkerFromTheMap: () => void,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
+    editMap: (map: Map) => void,
 }>({
     map: Map.create(),
     markerCategories: [],
@@ -69,6 +70,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarkerOnTheMap: () => false,
     deleteMarkerFromTheMap: () => false,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
+    editMap: (map: Map) => {},
 });
 
 export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => Promise<Map>}> = ({children, mapProvider}) => {
@@ -189,6 +191,12 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
+    }
+
+    const editMap = async (map: Map): Promise<void> => {
+        const newMap = await editMap(map);
+        setMap(newMap);
+        toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
     }
 
     useEffect(() => {

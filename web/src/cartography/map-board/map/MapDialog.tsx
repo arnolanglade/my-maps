@@ -19,10 +19,11 @@ import {CopyToClipboard} from 'react-copy-to-clipboard';
 import { green } from '@material-ui/core/colors';
 
 const MapDialog: React.FC<{
+    open: boolean
     map?: Map,
     onClose: () => void,
     onFormSubmission: (map: Map) => Promise<void>,
-}> = ({map, onClose, onFormSubmission}) => {
+}> = ({open, map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
     const theme = useTheme();
     const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
@@ -64,7 +65,7 @@ const MapDialog: React.FC<{
 
     return (
         <Dialog
-            open={Boolean(workingMap)}
+            open={open}
             fullWidth={true}
             fullScreen={isMobileDevice}
             onClose={closeDialog}
