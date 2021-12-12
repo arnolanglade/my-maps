@@ -1,5 +1,5 @@
-import HttpClient from "../../../application/http/HttpClient";
-import {MarkerCategoryDataGridRow} from "./domain";
+import HttpClient from "../../../../application/http/HttpClient";
+import {MarkerCategoryDataGridRow} from "../domain/marker-category";
 
 const httpClient: HttpClient = new HttpClient();
 

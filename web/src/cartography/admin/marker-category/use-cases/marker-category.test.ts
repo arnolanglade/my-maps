@@ -1,4 +1,4 @@
-import {getAllCategoriesDataGridRows} from "./use-cases";
+import {getAllCategoriesDataGridRows} from "./marker-category";
 
 describe('marker category use cases', () => {
     test('it gets all categories to display them on a datagrid', async () => {

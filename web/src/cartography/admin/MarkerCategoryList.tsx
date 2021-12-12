@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import {changeCategoryIcon, getAllCategoriesDataGridRows} from "./marker-category/use-cases";
-import {MarkerCategoryDataGridRow} from "./marker-category/domain";
+import {changeCategoryIcon, getAllCategoriesDataGridRows} from "./marker-category/use-cases/marker-category";
+import {MarkerCategoryDataGridRow} from "./marker-category/domain/marker-category";
 import {toast} from "react-toastify";
 import PageLayout from "../common/PageLayout";
 import AdminMenuDrawer from "./component/AdminMenuDrawer";
