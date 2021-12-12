@@ -1,7 +1,7 @@
 import React from 'react';
 import {useIntl} from "react-intl";
 import {DataGrid, GridRenderEditCellParams, GridValueFormatterParams} from "@mui/x-data-grid";
-import {MarkerCategoryDataGridRow} from "./domain";
+import {MarkerCategoryDataGridRow} from "./domain/marker-category";
 import {MarkerIcon} from "../../common";
 import {styled} from "@material-ui/core";
 import {IconSetAutocomplete} from "./IconSetAutocomplete";

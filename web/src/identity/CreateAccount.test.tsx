@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import CreateAccount from "./CreateAccount";
+import {HttpMock} from "../setupTests";
 
 describe('Create an account', () => {
     test('when users create an account with valid data, they are redirected to the login page and a success message is displayed', async () => {

@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import Login from "./Login";
+import {HttpMock} from "../setupTests";
 
 describe('Login', () => {
     test('when users successfully login they are redirected to the map page', async () => {

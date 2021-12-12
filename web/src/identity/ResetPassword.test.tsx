@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import ResetPassword from "./ResetPassword";
+import {HttpMock} from "../setupTests";
 
 describe('Reset Password', () => {
     test('when users reset their password, they are redirected to the login page and a success message is displayed', async () => {

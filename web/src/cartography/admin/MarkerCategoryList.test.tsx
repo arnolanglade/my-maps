@@ -2,6 +2,7 @@ import React from 'react';
 import {render, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../application/i18n";
 import MarkerCategoryList from "./MarkerCategoryList";
+import {HttpMock} from "../../setupTests";
 
 describe('Marker category list view', () => {
     test('should display a row', async () => {

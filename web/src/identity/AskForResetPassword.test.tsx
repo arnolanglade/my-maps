@@ -4,6 +4,7 @@ import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import AskForResetPassword from "./AskForResetPassword";
+import {HttpMock} from "../setupTests";
 
 describe('Ask for a new password', () => {
     test('when users ask for a new password, they are redirected to the login page and a success message is displayed', async () => {

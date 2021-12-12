@@ -2,6 +2,7 @@ import React from 'react';
 import {render, screen, waitFor} from '@testing-library/react';
 import CartographerList from "./CartographerList";
 import IntlProvider from "../../../application/i18n";
+import {HttpMock} from "../../../setupTests";
 
 describe('Cartographer list view', () => {
     test('should display a data grid of a cartographer', async () => {

@@ -1,0 +1,381 @@
+import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState,} from "react";
+import {FormattedMessage, useIntl} from "react-intl";
+import {MapEvent,} from "react-map-gl";
+import {Menu, MenuItem, PopoverPosition,} from "@material-ui/core";
+import {Map, MapViewport} from "./domain/map";
+import {Marker} from "./domain/marker";
+import * as usecase from "./use-cases/map";
+import {useParams} from "react-router-dom";
+import {toast} from "react-toastify";
+import {MarkerCategory} from "../marker-category/domain/marker-category";
+import {askForAllCategories} from "../marker-category/use-cases/marker-category";
+import {MapGL, MapGlProps, MapMarker} from "./MapGL";
+
+type Icon = {
+    color: string,
+    icon: string ,
+}
+export const InteractiveMapContext = React.createContext<{
+    map: Map,
+    markerCategories: MarkerCategory[],
+    selectedMarkerCategories: string[],
+    isMarkerCategoriesDrawerOpened: boolean,
+    openedMarker?: Marker,
+    searchResult?: Marker,
+    defaultMapViewport: MapViewport,
+    isMarkerEditionModeEnabled: boolean,
+    toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
+    openSelectedMarkerCategoriesDrawer: () => void,
+    closeSelectedMarkerCategoriesDrawer: () => void,
+    openMarkerDrawer: (marker?: Marker) => void,
+    addMarkerManually: (marker: Marker) => void,
+    isDraggableMarker: (marker: Marker) => boolean,
+    closeMarkerDrawer: () => void,
+    openSearchResultDrawer: (marker: Marker) => void,
+    getMarkerIcon: (marker: Marker) => Icon,
+    getMarkerCategoryByCode: (categoryCode: string) => MarkerCategory|undefined,
+    enableMarkerEdition: () => void,
+    disableMarkerEdition: () => void,
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
+    isMarkerDrawerOpened: () => boolean,
+    addMarkerToTheMap: () => void,
+    editMarkerOnTheMap: () => void,
+    deleteMarkerFromTheMap: () => void,
+    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
+}>({
+    map: Map.create(),
+    markerCategories: [],
+    selectedMarkerCategories: [],
+    isMarkerCategoriesDrawerOpened: false,
+    openedMarker: undefined,
+    searchResult: undefined,
+    defaultMapViewport: {width: 1, height: 1},
+    isMarkerEditionModeEnabled: false,
+    toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
+    openSelectedMarkerCategoriesDrawer: () => {},
+    closeSelectedMarkerCategoriesDrawer: () => {},
+    addMarkerManually: (marker: Marker) => {},
+    openMarkerDrawer: (marker?: Marker) => {},
+    isDraggableMarker: (marker?: Marker) => false,
+    closeMarkerDrawer: () => {},
+    openSearchResultDrawer: (marker: Marker) => {},
+    getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
+    getMarkerCategoryByCode: (categoryCode: string) => undefined,
+    enableMarkerEdition: () => {},
+    disableMarkerEdition: () => {},
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
+    isMarkerDrawerOpened: () => false,
+    addMarkerToTheMap: () => false,
+    editMarkerOnTheMap: () => false,
+    deleteMarkerFromTheMap: () => false,
+    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
+});
+
+export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => Promise<Map>}> = ({children, mapProvider}) => {
+    const {formatMessage} = useIntl();
+    const {mapId} = useParams<{ mapId: string }>()
+    const [map, setMap] = useState<Map>();
+    const [openedMarker, setOpenedMarker] = useState<Marker>();
+    const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
+    const [searchResult, setSearchResult] = useState<Marker>();
+    const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
+    const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
+    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
+
+    const refreshMap = (map: Map, marker: Marker) => {
+        setMap(map);
+        setSelectedMarkerCategories(map.markerCategories()
+            .filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode) || marker.categories().includes(categoryCode)));
+    };
+    const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
+    const hideSearchResultMarker = () => setSearchResult(undefined);
+
+    const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
+    const openMarkerDrawer = (marker?: Marker) => {
+        setOpenedMarker(marker);
+        disableMarkerEdition();
+        closeSelectedMarkerCategoriesDrawer();
+    };
+    const isMarkerDrawerOpened = (): boolean => {
+        return Boolean(openedMarker);
+    };
+    const closeMarkerDrawer = useCallback(() => {
+        setOpenedMarker(undefined);
+        hideSearchResultMarker();
+        disableMarkerEdition();
+    }, [setOpenedMarker]);
+    const editMarker = (key: string, value: string|MarkerCategory[]|boolean) => {
+        setOpenedMarker(openedMarker?.editMarker(key, value));
+    };
+    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setSearchResult(searchResult?.move(newLatitude, newLongitude))
+        setOpenedMarker(marker.move(newLatitude, newLongitude));
+        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+    };
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
+    }
+    const addMarkerManually = (marker: Marker) => {
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+        setMap(map?.addMarker(marker));
+    };
+    const openSearchResultDrawer = (marker: Marker) => {
+        displaySearchResultMarker(marker);
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+    };
+    const getMarkerIcon = (marker: Marker): Icon => {
+        for(const categoryCode in marker.categories()){
+            const markerCategory = markerCategories.filter((category: MarkerCategory) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
+
+            if(markerCategory) {
+                return {
+                    icon: markerCategory.icon,
+                    color: markerCategory.iconColor,
+                };
+            }
+        }
+
+        return {
+            icon: 'marker',
+            color: '#2196F3',
+        };
+    };
+    const getMarkerIconByCategoryCode = (categoryCode: string): MarkerCategory|undefined => {
+        return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
+    };
+    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
+    const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
+    const openSelectedMarkerCategoriesDrawer = () => {
+        setMarkerCategoriesDrawerState(true);
+        closeMarkerDrawer();
+    };
+    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
+
+    const addMarkerToTheMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await usecase.addMarkerToMap(mapId, openedMarker);
+            closeMarkerDrawer();
+            refreshMap(newMap, openedMarker);
+            openMarkerDrawer(newMap.getLastAddedMarker());
+            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
+    const editMarkerOnTheMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await usecase.editMarkerOnMap(mapId, openedMarker);
+            refreshMap(newMap, openedMarker);
+            openMarkerDrawer(openedMarker);
+            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
+    const deleteMarkerFromTheMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
+            refreshMap(newMap, openedMarker);
+            closeMarkerDrawer();
+            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
+        } catch (e) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const map = await mapProvider(mapId);
+            setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+            setMap(map);
+            setSelectedMarkerCategories(map.markerCategories());
+            closeMarkerDrawer();
+        })();
+    }, [mapId, closeMarkerDrawer, mapProvider]);
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const markerCategories = await askForAllCategories();
+            setMarkerCategories(markerCategories);
+        })();
+    }, []);
+
+    if (!map) {
+        return null;
+    }
+
+    return (
+        <InteractiveMapContext.Provider value={{
+            map,
+            markerCategories,
+            selectedMarkerCategories,
+            isMarkerCategoriesDrawerOpened,
+            openedMarker,
+            searchResult,
+            defaultMapViewport,
+            isMarkerEditionModeEnabled,
+            getMarkerIcon,
+            getMarkerCategoryByCode: getMarkerIconByCategoryCode,
+            toggleSelectedMarkerCategories,
+            openSelectedMarkerCategoriesDrawer,
+            closeSelectedMarkerCategoriesDrawer,
+            addMarkerManually,
+            openMarkerDrawer,
+            closeMarkerDrawer,
+            isDraggableMarker,
+            openSearchResultDrawer,
+            enableMarkerEdition,
+            disableMarkerEdition,
+            moveMarker,
+            isMarkerDrawerOpened,
+            addMarkerToTheMap,
+            editMarkerOnTheMap,
+            deleteMarkerFromTheMap,
+            editMarker,
+        }}>
+            {children}
+        </InteractiveMapContext.Provider>
+    );
+};
+
+export const MapWithoutMarker: React.FC = () => {
+    const [mapViewport, setMapViewport] = useState<MapViewport>({
+        width: 500,
+        height: 500,
+        latitude: 46.2276,
+        longitude: 2.2137,
+        zoom: 5,
+    });
+
+    const handleViewportChange = useCallback(
+        (newMapViewport) => setMapViewport(newMapViewport),
+        [setMapViewport]
+    );
+
+    return (
+        <MapGL
+            {...mapViewport}
+            hideMapGeocode={false}
+            onViewportChange={handleViewportChange}
+        />
+    )
+}
+
+type MapWithMarkerProps = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
+
+export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
+    children,
+    onMarkerClick,
+    ...props
+}) => {
+    const context = useContext(InteractiveMapContext);
+
+    const [mapViewport, setMapViewport] = useState<MapViewport>();
+    const handleViewportChange = useCallback(
+        (newMapViewport) => setMapViewport({
+            ...newMapViewport,
+            ...{transitionDuration: 0}
+        }),
+        []
+    );
+
+    useEffect(() => {
+        handleViewportChange(context.defaultMapViewport);
+    }, [context.defaultMapViewport, handleViewportChange]);
+
+    const markers = useMemo(() => context.map.markersFilteredByCategory(context.selectedMarkerCategories).map(
+        (marker: Marker) => (
+            <MapMarker
+                key={marker.markerId()}
+                marker={marker}
+                onClick={(marker: Marker) => {
+                    onMarkerClick && onMarkerClick(marker);
+                    context.openMarkerDrawer(marker);
+                }}
+                draggable={context.isDraggableMarker(marker)}
+                onDraggedToNewLocation={context.moveMarker}
+            />
+        )
+    ), [context, onMarkerClick]);
+
+    return (
+        <MapGL
+            {...mapViewport}
+            {...props}
+            searchResult={context.searchResult}
+            onViewportChange={handleViewportChange}
+            onSearchResultSelect={context.openSearchResultDrawer}
+            onSearchResultClear={context.closeMarkerDrawer}
+            onSearchResultDrag={context.moveMarker}
+            handleGeocoderViewportChange={handleViewportChange}
+        >
+            {children}
+            {markers}
+        </MapGL>
+    )
+}
+
+type MarkerPosition = { latitude: number, longitude: number };
+
+export const InteractiveMap: React.FC<MapWithMarkerProps> = ({
+    ...props
+}) => {
+    const context = useContext(InteractiveMapContext);
+    const [rightClickMenuPosition, setRightClickMenuPosition] = useState<PopoverPosition>();
+    const [markerPosition, setMarkerPosition] = useState<MarkerPosition>();
+
+    const openRightClickMenu = (event: MouseEvent<HTMLDivElement>) => {
+        event.preventDefault();
+        setRightClickMenuPosition({
+            top: event.clientY - 4,
+            left: event.clientX - 2,
+        });
+    };
+
+    const closeRightClickMenu = () => {
+        setRightClickMenuPosition(undefined);
+        setMarkerPosition(undefined);
+    };
+
+    const addMarkerManually = (markerPosition: MarkerPosition) => {
+        context.addMarkerManually(Marker.fromLocation(markerPosition.latitude, markerPosition.longitude))
+        closeRightClickMenu();
+    };
+
+    return (
+        <span
+            onContextMenu={openRightClickMenu}
+            onClick={() => setRightClickMenuPosition(undefined)}
+            data-testid="interactive-map-container"
+        >
+            <Menu
+                keepMounted
+                open={Boolean(rightClickMenuPosition)}
+                anchorReference="anchorPosition"
+                anchorPosition={rightClickMenuPosition}
+            >
+                <MenuItem onClick={() => markerPosition && addMarkerManually(markerPosition)}>
+                    <FormattedMessage id="cartography.addMarker" />
+                </MenuItem>
+            </Menu>
+
+            <MapWithMarker
+                {...props}
+                onClick={(event: MapEvent) => {
+                    if (event.rightButton) {
+                        setMarkerPosition({latitude: event.lngLat[1], longitude: event.lngLat[0]});
+                    }
+                }}
+            >
+            </MapWithMarker>
+        </span>
+    );
+};

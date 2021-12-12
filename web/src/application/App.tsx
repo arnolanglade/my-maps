@@ -2,7 +2,7 @@ import React from 'react';
 import {Router, Switch, Route, Redirect} from 'react-router-dom';
 import history from './history';
 import IntlProvider from './i18n';
-import {MapEdition, MapAccessibleThroughLink, MapGallery, MapWithoutAnyMarker} from '../cartography/map-creation';
+import {MapBoard, MapAccessibleThroughLink, MapGallery, LandingPage} from '../cartography/map-board';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity';
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
 import {ToastContainer} from "react-toastify";
@@ -16,8 +16,8 @@ function App() {
                     <Switch>
                         <Route exact path="/admin/categories" component={MarkerCategoryList}/>
                         <Route exact path="/admin/cartographers" component={CartographerList}/>
-                        <Route exact path="/maps" component={MapWithoutAnyMarker}/>
-                        <Route exact path="/maps/:mapId" component={MapEdition}/>
+                        <Route exact path="/maps" component={LandingPage}/>
+                        <Route exact path="/maps/:mapId" component={MapBoard}/>
                         <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
                         <Route exact path="/maps/:mapId/gallery" component={MapGallery}/>
                         <Route exact path="/login" component={Login}/>
