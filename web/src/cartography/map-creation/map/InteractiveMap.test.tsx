@@ -2,7 +2,7 @@ import React, {useContext} from 'react';
 import {fireEvent, render, waitFor, screen, act, within} from '@testing-library/react';
 import {ToastContainer} from "react-toastify";
 import IntlProvider from "../../../application/i18n";
-import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider, MapGL, MapWithMarker} from "./InteractiveMap";
+import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "./InteractiveMap";
 import {aMarker} from "./domain/marker.test";
 import {aMap} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
@@ -10,6 +10,7 @@ import {MemoryRouter, Route} from "react-router-dom";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../marker-category/MarkerCategoryFilterDrawer";
+import {MapGL} from "./MapGL";
 
 beforeEach(() => {
     HttpMock.reset();
