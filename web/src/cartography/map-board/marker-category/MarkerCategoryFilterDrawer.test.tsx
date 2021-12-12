@@ -6,6 +6,9 @@ import {InteractiveMapContext} from "../map/InteractiveMap";
 import IntlProvider from "../../../application/i18n";
 import {MarkerCategory} from "./domain/marker-category";
 import userEvent from "@testing-library/user-event";
+import {interactiveMapContextValues} from "../map/InteractiveMap.test";
+import {aMarker} from "../map/domain/marker.test";
+import {aMarkerCategory} from "./domain/marker-category.test";
 
 describe('Marker category Drawer', () => {
     describe('Open Drawer Button', () => {
@@ -13,13 +16,10 @@ describe('Marker category Drawer', () => {
             const openSelectedMarkerCategoriesDrawer = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         isMarkerCategoriesDrawerOpened: false,
                         openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer,
-                        markerCategories: [],
-                    }}>
+                    })}>
                         <OpenMarkerCategoryFilterDrawerButton />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -32,30 +32,17 @@ describe('Marker category Drawer', () => {
     });
 
     describe('Drawer', () => {
-        test('should not display all marker categories of the map', async () => {
+        test('should display all marker categories of the map', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         markerCategories: [
-                            new MarkerCategory({
-                                code: 'bar',
-                                icon: 'bar',
-                                iconColor: '#FFF',
-                                labelEn: 'bar-label',
-                                labelFr: 'bar-label',
-                            }),
-                            new MarkerCategory({
-                                code: 'restaurant',
-                                icon: 'restaurant',
-                                iconColor: '#FFF',
-                                labelEn: 'restaurant-label',
-                                labelFr: 'restaurant-label',
-                            })
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
                         ],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer
                             isDrawerOpened={true}
                             onDrawerClose={jest.fn()}
@@ -80,28 +67,16 @@ describe('Marker category Drawer', () => {
             const toggleSelectedMarkerCategories = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                        selectedMarkerCategories: [],
                         markerCategories: [
-                            new MarkerCategory({
-                                code: 'bar',
-                                icon: 'bar-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'bar-label',
-                                labelFr: 'bar-label',
-                            }),
-                            new MarkerCategory({
-                                code: 'restaurant',
-                                icon: 'restaurant-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'restaurant-label',
-                                labelFr: 'restaurant-label',
-                            })
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
                         ],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -122,28 +97,16 @@ describe('Marker category Drawer', () => {
             const toggleSelectedMarkerCategories = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: ['bar'],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                        selectedMarkerCategories: ['bar'],
                         markerCategories: [
-                            new MarkerCategory({
-                                code: 'bar',
-                                icon: 'bar-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'bar-label',
-                                labelFr: 'bar-label',
-                            }),
-                            new MarkerCategory({
-                                code: 'restaurant',
-                                icon: 'restaurant-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'restaurant-label',
-                                labelFr: 'restaurant-label',
-                            })
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
                         ],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -158,13 +121,12 @@ describe('Marker category Drawer', () => {
             const closeSelectedMarkerCategoriesDrawer = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: ['bar'],
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
+                        selectedMarkerCategories: ['bar'],
                         markerCategories: [],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -179,46 +141,16 @@ describe('Marker category Drawer', () => {
             const closeSelectedMarkerCategoriesDrawer = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: ['bar'],
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         isMarkerCategoriesDrawerOpened: true,
                         closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                        markerCategories: [],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer close />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
 
             expect(closeSelectedMarkerCategoriesDrawer).toHaveBeenCalled();
-        });
-
-        test('should select all marker categories', async () => {
-            const toggleSelection = (status) => {
-                const checkbox = within(screen.getByTestId('toggle-marker-categories-selection')).getByRole('checkbox');
-                fireEvent.click(checkbox);
-                fireEvent.change(checkbox, {target: {checked: status}});
-            }
-
-            const toggleSelectedMarkerCategories = jest.fn();
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: ['bar', 'restaurant'],
-                        isMarkerCategoriesDrawerOpened: true,
-                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        markerCategories: [],
-                    }}>
-                        <MarkerCategoryFilterDrawer />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            toggleSelection(false);
-
-            expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith([]);
         });
 
         test('should unselect all marker categories', async () => {
@@ -231,19 +163,52 @@ describe('Marker category Drawer', () => {
             const toggleSelectedMarkerCategories = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
-                        markerCategories: [],
-                    }}>
+                        selectedMarkerCategories: ['bar', 'restaurant'],
+                        markerCategories: [
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
+                        ],
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
 
             toggleSelection(false);
+
+            expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith([]);
+        });
+
+        test('should select all marker categories', async () => {
+            const toggleSelection = (status) => {
+                const checkbox = within(screen.getByTestId('toggle-marker-categories-selection')).getByRole('checkbox');
+                fireEvent.click(checkbox);
+                fireEvent.change(checkbox, {target: {checked: status}});
+            }
+
+            const toggleSelectedMarkerCategories = jest.fn();
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        map: aMap({markerCategories: ['bar', 'restaurant']}),
+                        isMarkerCategoriesDrawerOpened: true,
+                        toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
+                        selectedMarkerCategories: ['bar'],
+                        markerCategories: [
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
+                        ],
+                    })}>
+                        <MarkerCategoryFilterDrawer />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+            toggleSelection(false); // Unselect them before
+
             toggleSelection(true);
 
             expect(toggleSelectedMarkerCategories).toHaveBeenCalledWith(['bar', 'restaurant']);
@@ -252,27 +217,14 @@ describe('Marker category Drawer', () => {
         test('should display all marker categories of the current map', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         markerCategories: [
-                            new MarkerCategory({
-                                code: 'bar',
-                                icon: 'bar-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'bar-label',
-                                labelFr: 'bar-label',
-                            }),
-                            new MarkerCategory({
-                                code: 'restaurant',
-                                icon: 'restaurant-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'restaurant-label',
-                                labelFr: 'restaurant-label',
-                            })
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
                         ],
-                    }}>
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -282,30 +234,17 @@ describe('Marker category Drawer', () => {
             expect(screen.getByText('restaurant-label')).toBeInTheDocument();
         });
 
-        test('should display all marker categories of the current map', async () => {
+        test('should display marker categories filtered by the query given by a cartographer', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
-                        markerCategories: [
-                            new MarkerCategory({
-                                code: 'bar',
-                                icon: 'bar-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'bar-label',
-                                labelFr: 'bar-label',
-                            }),
-                            new MarkerCategory({
-                                code: 'restaurant',
-                                icon: 'restaurant-icon',
-                                iconColor: '#FFF',
-                                labelEn: 'restaurant-label',
-                                labelFr: 'restaurant-label',
-                            })
-                        ],
-                        selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
-                    }}>
+                        markerCategories: [
+                            aMarkerCategory({code: 'bar', icon: 'bar', labelEn: 'bar-label'}),
+                            aMarkerCategory({code: 'restaurant', icon: 'restaurant', labelEn: 'restaurant-label'}),
+                        ],
+                    })}>
                         <MarkerCategoryFilterDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>

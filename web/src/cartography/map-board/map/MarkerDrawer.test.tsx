@@ -7,6 +7,7 @@ import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "./domain/map.test";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {HttpMock} from "../../../setupTests";
+import {interactiveMapContextValues} from "./InteractiveMap.test";
 
 beforeEach(() => {
     HttpMock.reset();
@@ -17,20 +18,10 @@ describe('Marker drawer', () => {
         test('should display the name of the marker', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -44,20 +35,10 @@ describe('Marker drawer', () => {
         test('should hide the categories if the marker does have any marker categories', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({categories: []}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -68,23 +49,13 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('marker-category')).not.toBeInTheDocument();
         });
 
-        test('should hide the description if the marker does have any address', async () => {
+        test('should hide the address if the marker does have any address', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({address: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -98,20 +69,10 @@ describe('Marker drawer', () => {
         test('should hide the description if the marker does have any description', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({description: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -122,23 +83,13 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('marker-description')).not.toBeInTheDocument();
         });
 
-        test('should hide the description if the marker does have any link', async () => {
+        test('should hide the link if the marker does have any link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({link: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -152,20 +103,10 @@ describe('Marker drawer', () => {
         test('should hide the marker visibility if the map is not accessible through link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap({accessibleThroughLink: false}),
-                        openedMarker: aMarker(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker({accessibleThroughLink: false}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -179,20 +120,11 @@ describe('Marker drawer', () => {
         test('should display marker visibility if the map is accessible through link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
-                        openedMarker: aMarker(),
+                        openedMarker: aMarker({accessibleThroughLink: true}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -206,20 +138,11 @@ describe('Marker drawer', () => {
         test('should display the visibility of  a hidden marker', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: true}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -233,20 +156,11 @@ describe('Marker drawer', () => {
         test('should display the visibility of a public marker', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: false}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -257,23 +171,13 @@ describe('Marker drawer', () => {
             expect(screen.getByText('Displayed on map accessible through link')).toBeInTheDocument();
         });
 
-        test('should hide the marker action', async () => {
+        test('should hide the marker actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({link: ''}),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={false}
                         />
@@ -284,23 +188,13 @@ describe('Marker drawer', () => {
             expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument();
         });
 
-        test('should display the marker action', async () => {
+        test('should display the marker actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({link: ''}),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={true}
                         />
@@ -315,21 +209,11 @@ describe('Marker drawer', () => {
             const enableMarkerEdition = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
                         enableMarkerEdition: enableMarkerEdition,
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={true}
                         />
@@ -346,21 +230,11 @@ describe('Marker drawer', () => {
             const deleteMarkerFromSelectedMap = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
                         deleteMarkerFromTheMap: deleteMarkerFromSelectedMap,
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <MarkerDetail
                             isMarkerActionsDisplayed={true}
                         />
@@ -379,21 +253,10 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             openedMarker: aMarker({markerId: 'markerId'}),
-                            markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -404,26 +267,15 @@ describe('Marker drawer', () => {
         });
 
         test('should edit the marker properties', async () => {
-            const editMarkerOnSelectedMap = jest.fn()
+            const editMarkerOnMap = jest.fn()
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             openedMarker: aMarker({markerId: 'markerId'}),
-                            editMarkerOnTheMap: editMarkerOnSelectedMap,
-                            markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                            editMarkerOnTheMap: editMarkerOnMap,
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -432,28 +284,17 @@ describe('Marker drawer', () => {
 
             fireEvent.click(screen.getByTestId('update-action'));
 
-            await waitFor(() => expect(editMarkerOnSelectedMap).toHaveBeenCalled())
+            await waitFor(() => expect(editMarkerOnMap).toHaveBeenCalled())
         });
 
         test('should display the update add if the marker is not added on the map', async () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             openedMarker: aMarker({markerId: ''}),
-                            markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -468,22 +309,11 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             openedMarker: aMarker({markerId: ''}),
-                            addMarkerToTheMap: addMarkerOnSelectedMap,
-                            markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                            addMarkerToTheMap: addMarkerOnSelectedMap,
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -500,22 +330,11 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
-                            openedMarker: aMarker({markerId: 'markerId'}),
-                            disableMarkerEdition: disableMarkerEdition,
-                            markerCategories: [],
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                            openedMarker: aMarker(),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                            disableMarkerEdition: disableMarkerEdition,
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -532,22 +351,11 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             openedMarker: aMarker({markerId: ''}),
-                            closeMarkerDrawer: closeMarkerDrawer,
-                            markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                            closeMarkerDrawer: closeMarkerDrawer,
+                        })}>
                             <MarkerEditionForm/>
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -563,22 +371,11 @@ describe('Marker drawer', () => {
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        editMarker: editMarker,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        editMarker: editMarker,
+                    })}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -596,22 +393,11 @@ describe('Marker drawer', () => {
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        editMarker: editMarker,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        editMarker: editMarker,
+                    })}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -629,22 +415,11 @@ describe('Marker drawer', () => {
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        editMarker: editMarker,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        editMarker: editMarker,
+                    })}>
                         <MarkerEditionForm/>
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -662,22 +437,11 @@ describe('Marker drawer', () => {
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        editMarker: editMarker,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        editMarker: editMarker,
+                    })}>
                         <MarkerEditionForm />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -696,22 +460,11 @@ describe('Marker drawer', () => {
             const editMarker = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        editMarker: editMarker,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        editMarker: editMarker,
+                    })}>
                         <MarkerEditionForm />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -728,23 +481,11 @@ describe('Marker drawer', () => {
             const closeMarkerDrawer = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        closeMarkerDrawer: closeMarkerDrawer,
-                        isMarkerDrawerOpened: () => true,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        closeMarkerDrawer: closeMarkerDrawer,
+                    })}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -758,23 +499,11 @@ describe('Marker drawer', () => {
         test('should hide marker information when the drawer is closed', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: jest.fn(),
-                        isMarkerDrawerOpened: () => false,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        isMarkerDrawerOpened: () => false,
+                    })}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -786,23 +515,11 @@ describe('Marker drawer', () => {
         test('should display marker information when the drawer is opened', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: jest.fn(),
-                        isMarkerDrawerOpened: () => true,
-                        markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        isMarkerDrawerOpened: () => true,
+                    })}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -814,23 +531,11 @@ describe('Marker drawer', () => {
         test('should not display marker action', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: jest.fn(),
-                        isMarkerDrawerOpened: () => true,
-                        markerCategories: [],
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        isMarkerDrawerOpened: () => true,
+                    })}>
                         <ReadOnlyMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -845,24 +550,12 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={{
-                            map: aMap(),
-                            openedMarker: aMarker({name: 'marker name'}),
-                            closeMarkerDrawer: jest.fn(),
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                            openedMarker: aMarker(),
+                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             isMarkerDrawerOpened: () => true,
                             isMarkerEditionModeEnabled: true,
-                            markerCategories: [],
-                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            getMarkerCategoryByCode: (categoryCode) => {
-                                return new MarkerCategory({
-                                    code: categoryCode,
-                                    icon: categoryCode,
-                                    iconColor: '',
-                                    labelEn: '',
-                                    labelFr: '',
-                                })
-                            },
-                        }}>
+                        })}>
                             <EditionMarkerDrawer />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
@@ -875,24 +568,12 @@ describe('Marker drawer', () => {
         test('should display the marker details form when the edition mode is disabled', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: jest.fn(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
+                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
-                        markerCategories: [],
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <EditionMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -904,24 +585,12 @@ describe('Marker drawer', () => {
         test('should display marker action when the marker details are displayed', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: jest.fn(),
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
+                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
-                        markerCategories: [],
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                    })}>
                         <EditionMarkerDrawer />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -934,24 +603,13 @@ describe('Marker drawer', () => {
             const closeMarkerDrawer = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        openedMarker: aMarker({name: 'marker name'}),
-                        closeMarkerDrawer: closeMarkerDrawer,
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
+                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         isMarkerDrawerOpened: () => true,
                         isMarkerEditionModeEnabled: false,
-                        markerCategories: [],
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        getMarkerCategoryByCode: (categoryCode) => {
-                            return new MarkerCategory({
-                                code: categoryCode,
-                                icon: categoryCode,
-                                iconColor: '',
-                                labelEn: '',
-                                labelFr: '',
-                            })
-                        },
-                    }}>
+                        closeMarkerDrawer: closeMarkerDrawer,
+                    })}>
                         <EditionMarkerDrawer close />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>

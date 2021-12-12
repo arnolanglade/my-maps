@@ -11,9 +11,42 @@ import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../marker-category/MarkerCategoryFilterDrawer";
 import {HttpMock} from "../../../setupTests";
+import {Map} from "./domain/map";
 
 beforeEach(() => {
     HttpMock.reset();
+});
+
+export const interactiveMapContextValues = (values = {}) => ({
+    ...{
+        map: Map.create(),
+        markerCategories: [],
+        selectedMarkerCategories: [],
+        isMarkerCategoriesDrawerOpened: false,
+        openedMarker: undefined,
+        searchResult: undefined,
+        defaultMapViewport: {width: 1, height: 1},
+        isMarkerEditionModeEnabled: false,
+        toggleSelectedMarkerCategories: jest.fn(),
+        openSelectedMarkerCategoriesDrawer: jest.fn(),
+        closeSelectedMarkerCategoriesDrawer: jest.fn(),
+        addMarkerManually: jest.fn(),
+        openMarkerDrawer: jest.fn(),
+        isDraggableMarker: jest.fn(),
+        closeMarkerDrawer: jest.fn(),
+        openSearchResultDrawer: jest.fn(),
+        getMarkerIcon: jest.fn(),
+        getMarkerCategoryByCode: jest.fn(),
+        enableMarkerEdition: jest.fn(),
+        disableMarkerEdition: jest.fn(),
+        moveMarker: jest.fn(),
+        isMarkerDrawerOpened: jest.fn(),
+        addMarkerToTheMap: jest.fn(),
+        editMarkerOnTheMap: jest.fn(),
+        deleteMarkerFromTheMap: jest.fn(),
+        editMarker: jest.fn(),
+    },
+    ...values  ,
 });
 
 describe('Interactive Map', () => {
@@ -23,14 +56,8 @@ describe('Interactive Map', () => {
 
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        closeMarkerDrawer: jest.fn(),
-                        isDraggableMarker: jest.fn(),
-                    }}>
-                        <InteractiveMap>
-                            <button>click</button>
-                        </InteractiveMap>
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
+                        <InteractiveMap />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
@@ -46,12 +73,7 @@ describe('Interactive Map', () => {
             const addMarkerManually = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={{
-                        map: aMap(),
-                        closeMarkerDrawer: jest.fn(),
-                        addMarkerManually: addMarkerManually,
-                        isDraggableMarker: jest.fn(),
-                    }}>
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({addMarkerManually: addMarkerManually})}>
                         <InteractiveMap />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -65,12 +87,6 @@ describe('Interactive Map', () => {
     });
 
     describe('Interactive Map Context - Marker Category drawer', () => {
-        const MemoryMap = ({name, executeMapAction}: {executeMapAction: (name: string, executeMapAction: InteractiveMapContext) => void}) => {
-            const context = useContext(InteractiveMapContext);
-
-            return <button data-testid={name} onClick={() => {executeMapAction(context)}} />
-        }
-
         test('should open the marker category drawer', async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
