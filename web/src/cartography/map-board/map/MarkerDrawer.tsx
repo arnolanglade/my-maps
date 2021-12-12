@@ -28,7 +28,7 @@ import {
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
-import {Category} from "../marker-category/domain";
+import {Category} from "../marker-category/domain/marker-category";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";

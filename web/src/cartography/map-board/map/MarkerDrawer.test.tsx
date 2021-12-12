@@ -5,7 +5,7 @@ import IntlProvider from "../../../application/i18n";
 import {aMarker} from "./domain/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "./domain/map.test";
-import {Category} from "../marker-category/domain";
+import {Category} from "../marker-category/domain/marker-category";
 
 beforeEach(() => {
     HttpMock.reset();

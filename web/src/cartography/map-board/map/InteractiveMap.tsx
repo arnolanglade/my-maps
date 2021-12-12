@@ -7,8 +7,8 @@ import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
-import {Category} from "../marker-category/domain";
-import {askForAllCategories} from "../marker-category/use-cases";
+import {Category} from "../marker-category/domain/marker-category";
+import {askForAllCategories} from "../marker-category/use-cases/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 
 type Icon = {

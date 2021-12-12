@@ -1,6 +1,6 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Marker} from "./marker";
-import {Category} from "../../marker-category/domain";
+import {Category} from "../../marker-category/domain/marker-category";
 
 export const aMarker = (state = {}) => new Marker({
     ...{

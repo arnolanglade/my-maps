@@ -1,6 +1,6 @@
 import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Category} from "../../marker-category/domain";
+import {Category} from "../../marker-category/domain/marker-category";
 
 export class Marker {
     private readonly state: {

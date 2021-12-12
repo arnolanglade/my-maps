@@ -3,7 +3,7 @@ import {useIntl} from "react-intl";
 import {Chip, styled, TextField} from "@material-ui/core";
 import Autocomplete, {AutocompleteGetTagProps} from "@material-ui/lab/Autocomplete";
 import {MarkerIcon} from "../../common";
-import {Category} from "./domain";
+import {Category} from "./domain/marker-category";
 import {AuthContext} from "../../../application/auth";
 
 export const CategoryOption = styled("span")(({theme}) => ({

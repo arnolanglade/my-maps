@@ -4,7 +4,7 @@ import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "
 import {aMap} from "../map/domain/map.test";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import IntlProvider from "../../../application/i18n";
-import {Category} from "./domain";
+import {Category} from "./domain/marker-category";
 import userEvent from "@testing-library/user-event";
 
 describe('Marker category Drawer', () => {
