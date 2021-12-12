@@ -5,13 +5,11 @@ import {AuthContext} from "../../application/auth";
 import {MemoryRouter, Route} from "react-router-dom";
 import MapAccessibleThroughLink from "./MapAccessibleThroughLink";
 import {HttpMock} from "../../setupTests";
+import {aMapResponse} from "./map/domain/map.test";
 
 describe('Map Accessible Through Link', () => {
     test('should open the marker category drawer', async () => {
-        HttpMock.onGet('/maps/mapId/through-link').reply(200, {
-            markers: [],
-            markerCategories: [],
-        });
+        HttpMock.onGet('/maps/mapId/through-link').reply(200, aMapResponse());
         HttpMock.onGet('/categories').reply(200, []);
 
         await act(async () => {

@@ -1,4 +1,4 @@
-import {Map} from "./map";
+import {Map, MapState} from "./map";
 import {aMarker} from "./marker.test";
 
 export const aMap = (state = {}): Map => Map.fromState({
@@ -26,6 +26,35 @@ export const aMap = (state = {}): Map => Map.fromState({
             },
         ],
         markerCategories: ['restaurant'],
+    },
+    ...state
+});
+
+export const aMapResponse = (state = {}): MapState => ({
+    ...{
+        mapId: 'mapId',
+        owner: 'arn0',
+        name: 'map name',
+        description: 'description',
+        cartographersAllowedToEditMap: ['billy'],
+        accessibleThroughLink: false,
+        tag: 'city',
+        markers: [
+            {
+                markerId: 'markerId',
+                mapboxId: 'id',
+                latitude: 47.206724,
+                longitude: -1.554783,
+                name: 'name',
+                address: 'address',
+                description: 'marker description',
+                link: 'marker link',
+                categories: ['bar'],
+                hideOnMapAccessibleThroughLink: false,
+                addedAt: '2021-11-06 10:29:02.112856+00',
+            },
+        ],
+        markerCategories: ['bar'],
     },
     ...state
 });

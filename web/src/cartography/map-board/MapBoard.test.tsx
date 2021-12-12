@@ -5,15 +5,13 @@ import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
 import {MemoryRouter, Route} from "react-router-dom";
 import {HttpMock} from "../../setupTests";
+import {aMapResponse} from "./map/domain/map.test";
 
 describe('Map edition view', () => {
     test('should display the map gallery button to premium cartographer', async () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
-        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, {
-            markers: [],
-            markerCategories: [],
-        });
+        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, aMapResponse());
 
         await act(async () => {
             render(
@@ -37,10 +35,7 @@ describe('Map edition view', () => {
     test('should not display the map gallery button to simple cartographer', async () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
-        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, {
-            markerCategories: [],
-            markers: [],
-        });
+        HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, aMapResponse());
 
         await act(async () => {
             render(
