@@ -8,17 +8,21 @@ export type MarkerCategoryState = {
 
 export class MarkerCategory {
     public readonly code: string;
-    public readonly label: {[locale: string]: string};
+    public readonly translations: {[locale: string]: string};
     public readonly icon: string;
     public readonly iconColor: string;
 
     constructor(state: MarkerCategoryState) {
         this.code = state.code;
-        this.label = {
+        this.translations = {
             en: state.labelEn,
             fr: state.labelFr,
         };
         this.icon = state.icon;
         this.iconColor = state.iconColor;
+    }
+
+    public label(locale: string): string {
+        return this.translations[locale] !== '' ? this.translations[locale] : this.code;
     }
 }

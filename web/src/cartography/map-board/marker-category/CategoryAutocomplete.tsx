@@ -29,7 +29,7 @@ const CategoryAutocomplete: React.FC<{
             options={markerCategories}
             aria-label="categories-autocomplete"
             value={value}
-            getOptionLabel={(option: MarkerCategory) => option.label[locale]}
+            getOptionLabel={(option: MarkerCategory) => option.label(locale)}
             getOptionSelected={(option: MarkerCategory, value: MarkerCategory): boolean => {
                 return option.code === value.code;
             }}
@@ -40,14 +40,14 @@ const CategoryAutocomplete: React.FC<{
                         icon={<MarkerIcon icon={category.icon}/>}
                         variant="outlined"
                         key={index}
-                        label={category.label[locale]}
+                        label={category.label(locale)}
                     />
                 ))
             }}
             renderOption={(category: MarkerCategory) => (
                 <>
                     <MarkerIcon icon={category.icon}/>
-                    <CategoryOption>{category.label[locale]}</CategoryOption>
+                    <CategoryOption>{category.label(locale)}</CategoryOption>
                 </>
             )}
             renderInput={(params) => (

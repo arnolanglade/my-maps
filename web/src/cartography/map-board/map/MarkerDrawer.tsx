@@ -150,7 +150,7 @@ export const MarkerDetail: React.FC<{
                                                 data-testid="marker-category"
                                                 key={categoryCode}
                                                 icon={<MarkerIcon icon={context.getMarkerCategoryByCode(categoryCode)?.icon||''}/>}
-                                                label={context.getMarkerCategoryByCode(categoryCode)?.label[locale]||categoryCode}
+                                                label={context.getMarkerCategoryByCode(categoryCode)?.label(locale)||categoryCode}
                                                 variant="outlined"
                                             />
                                         )

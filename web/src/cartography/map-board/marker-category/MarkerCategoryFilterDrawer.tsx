@@ -145,14 +145,14 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                                 return true;
                             }
 
-                            return category.label[locale].toLowerCase().includes(filterQueryString.toLowerCase());
+                            return category.label(locale).toLowerCase().includes(filterQueryString.toLowerCase());
                         })
                         .map((category: MarkerCategory): ReactElement =>
                             <ListItem key={category.code}>
                                 <ListItemIcon>
                                     <MarkerIcon icon={category?.icon||''}/>
                                 </ListItemIcon>
-                                <ListItemText primary={category?.label[locale]||category.code} />
+                                <ListItemText primary={category?.label(locale)||category.code} />
                                 <Switch
                                     edge="end"
                                     data-testid={`switch-${category.code}`}
