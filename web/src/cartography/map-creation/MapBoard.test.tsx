@@ -1,6 +1,6 @@
 import React from 'react';
 import {act, render, screen} from '@testing-library/react';
-import MapEdition from "./MapEdition";
+import MapBoard from "./MapBoard";
 import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
 import {MemoryRouter, Route} from "react-router-dom";
@@ -23,7 +23,7 @@ describe('Map edition view', () => {
                         isPremiumCartographer: () => true,
                     }}>
                         <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                            <Route exact path="/maps/:mapId" component={MapEdition}/>
+                            <Route exact path="/maps/:mapId" component={MapBoard}/>
                         </MemoryRouter>
                     </AuthContext.Provider>
                 </IntlProvider>
@@ -50,7 +50,7 @@ describe('Map edition view', () => {
                         isPremiumCartographer: () => false,
                     }}>
                         <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                            <Route exact path="/maps/:mapId" component={MapEdition}/>
+                            <Route exact path="/maps/:mapId" component={MapBoard}/>
                         </MemoryRouter>
                     </AuthContext.Provider>
                 </IntlProvider>

@@ -10,7 +10,7 @@ import MapListDrawer from "./map/MapListDrawer";
 import {MapWithoutMarker} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
 
-const MapWithoutAnyMarker: React.FC = () => {
+const LandingPage: React.FC = () => {
     const history = useHistory();
     const {formatMessage} = useIntl();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
@@ -47,5 +47,5 @@ const MapWithoutAnyMarker: React.FC = () => {
     );
 }
 
-export default MapWithoutAnyMarker;
+export default LandingPage;
 

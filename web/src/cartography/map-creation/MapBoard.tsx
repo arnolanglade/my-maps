@@ -18,7 +18,7 @@ import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "./marker-category/MarkerCategoryFilterDrawer";
 
-const MapEdition: React.FC = () => {
+const MapBoard: React.FC = () => {
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
     const theme = useTheme();
@@ -112,5 +112,5 @@ const MapEdition: React.FC = () => {
     );
 }
 
-export default MapEdition;
+export default MapBoard;
 
