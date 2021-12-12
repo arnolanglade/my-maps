@@ -12,6 +12,7 @@ import MarkerCategoryFilterDrawer, {
 } from "../marker-category/MarkerCategoryFilterDrawer";
 import {HttpMock} from "../../../setupTests";
 import {Map} from "./domain/map";
+import {aMarkerCategoryResponse} from "../marker-category/domain/marker-category.test";
 
 beforeEach(() => {
     HttpMock.reset();
@@ -136,13 +137,7 @@ describe('Interactive Map', () => {
 
         test('should display the marker categories filter', async () => {
             HttpMock.onGet('/categories').reply(200, [
-                {
-                    code: 'bar',
-                    icon: 'bar-icon',
-                    iconColor: '#FFF',
-                    labelEn: 'bar',
-                    labelFr: 'bar',
-                },
+                aMarkerCategoryResponse({labelEn: 'bar'})
             ]);
 
             await act(async () => {
@@ -204,7 +199,7 @@ describe('Interactive Map', () => {
 
         test('should display the marker icon on marker detail title', async () => {
             HttpMock.onGet('/categories').reply(200, [
-                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+                aMarkerCategoryResponse({code: 'bar', icon: 'bar'})
             ]);
 
             await act(async () => {
@@ -238,7 +233,7 @@ describe('Interactive Map', () => {
 
         test('should display the marker icon on marker detail the list of marker categories', async () => {
             HttpMock.onGet('/categories').reply(200, [
-                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+                aMarkerCategoryResponse({code: 'bar', icon: 'bar'})
             ]);
 
             await act(async () => {
@@ -272,7 +267,7 @@ describe('Interactive Map', () => {
 
         test('should display the marker icon on product edit form', async () => {
             HttpMock.onGet('/categories').reply(200, [
-                {code: 'bar', icon: 'bar', iconColor: '#FFF'}
+                aMarkerCategoryResponse({code: 'bar', icon: 'bar'})
             ]);
 
             await act(async () => {

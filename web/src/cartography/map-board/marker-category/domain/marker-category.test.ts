@@ -1,6 +1,17 @@
-import {MarkerCategory} from "./marker-category";
+import {MarkerCategory, MarkerCategoryState} from "./marker-category";
 
 export const aMarkerCategory = (state = {}): MarkerCategory => new MarkerCategory({
+    ...{
+        code: 'bar',
+        icon: 'bar',
+        iconColor: '#FFF',
+        labelEn: 'bar label en',
+        labelFr: 'bar label fr',
+    },
+    ...state
+});
+
+export const aMarkerCategoryResponse = (state = {}): MarkerCategoryState => ({
     ...{
         code: 'bar',
         icon: 'bar',
