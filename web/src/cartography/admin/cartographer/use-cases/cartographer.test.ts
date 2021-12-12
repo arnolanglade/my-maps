@@ -1,4 +1,4 @@
-import {getAllCartographerDataGridRows} from "./use-cases";
+import {getAllCartographerDataGridRows} from "./cartographer";
 
 describe('cartographers use cases', () => {
     test('should gets all cartographer datagrid rows', async () => {

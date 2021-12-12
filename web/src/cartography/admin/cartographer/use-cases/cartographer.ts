@@ -1,5 +1,5 @@
-import HttpClient from "../../../application/http/HttpClient";
-import {CartographerDataGridRow} from "./domain";
+import HttpClient from "../../../../application/http/HttpClient";
+import {CartographerDataGridRow} from "../domain/cartographer";
 
 const httpClient: HttpClient = new HttpClient();
 
