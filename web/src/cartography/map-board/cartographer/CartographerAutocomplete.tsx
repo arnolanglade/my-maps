@@ -2,8 +2,8 @@ import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
 import {TextField} from "@material-ui/core";
 import Autocomplete from "@material-ui/lab/Autocomplete";
-import {Cartographer} from "./domain";
-import {askForAllCartographers} from "./use-cases";
+import {Cartographer} from "./domain/cartographer";
+import {askForAllCartographers} from "./use-cases/cartographer";
 
 const CartographerAutocomplete: React.FC<{
     value?: Cartographer[],

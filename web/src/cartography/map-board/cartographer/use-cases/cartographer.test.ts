@@ -1,4 +1,4 @@
-import {askForAllCartographers, getProfile} from "./use-cases";
+import {askForAllCartographers, getProfile} from "./cartographer";
 
 describe('Cartographer use cases', () => {
     test('it gets the cartographer profile', async () => {

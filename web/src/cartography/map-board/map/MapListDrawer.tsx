@@ -18,7 +18,7 @@ import {
 import {ChevronLeft, Face} from "@material-ui/icons";
 import {Map} from "./domain/map";
 import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
-import {Cartographer} from "../cartographer/domain";
+import {Cartographer} from "../cartographer/domain/cartographer";
 import {AuthContext} from "../../../application/auth";
 import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle} from "../../common";
 

@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {useIntl} from "react-intl";
 import {Map} from "./domain/map";
-import {Cartographer} from "../cartographer/domain";
+import {Cartographer} from "../cartographer/domain/cartographer";
 import {
     Button,
     Checkbox,
