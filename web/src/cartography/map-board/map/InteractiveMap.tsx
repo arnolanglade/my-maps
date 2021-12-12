@@ -7,7 +7,7 @@ import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
 import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
-import {Category} from "../marker-category/domain/marker-category";
+import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {askForAllCategories} from "../marker-category/use-cases/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 
@@ -17,7 +17,7 @@ type Icon = {
 }
 export const InteractiveMapContext = React.createContext<{
     map: Map,
-    markerCategories: Category[],
+    markerCategories: MarkerCategory[],
     selectedMarkerCategories: string[],
     isMarkerCategoriesDrawerOpened: boolean,
     openedMarker?: Marker,
@@ -33,7 +33,7 @@ export const InteractiveMapContext = React.createContext<{
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
     getMarkerIcon: (marker: Marker) => Icon,
-    getMarkerCategoryByCode: (categoryCode: string) => Category|undefined,
+    getMarkerCategoryByCode: (categoryCode: string) => MarkerCategory|undefined,
     enableMarkerEdition: () => void,
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
@@ -41,7 +41,7 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: () => void,
     editMarkerOnTheMap: () => void,
     deleteMarkerFromTheMap: () => void,
-    editMarker: (key: string, value: string|Category[]|boolean) => void,
+    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
 }>({
     map: Map.create(),
     markerCategories: [],
@@ -68,7 +68,7 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: () => false,
     editMarkerOnTheMap: () => false,
     deleteMarkerFromTheMap: () => false,
-    editMarker: (key: string, value: string|Category[]|boolean) => {},
+    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
 });
 
 export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => Promise<Map>}> = ({children, mapProvider}) => {
@@ -81,7 +81,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
-    const [markerCategories, setMarkerCategories] = useState<Category[]>([]);
+    const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
 
     const refreshMap = (map: Map, marker: Marker) => {
         setMap(map);
@@ -105,7 +105,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         hideSearchResultMarker();
         disableMarkerEdition();
     }, [setOpenedMarker]);
-    const editMarker = (key: string, value: string|Category[]|boolean) => {
+    const editMarker = (key: string, value: string|MarkerCategory[]|boolean) => {
         setOpenedMarker(openedMarker?.editMarker(key, value));
     };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
@@ -128,7 +128,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     };
     const getMarkerIcon = (marker: Marker): Icon => {
         for(const categoryCode in marker.categories()){
-            const markerCategory = markerCategories.filter((category: Category) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
+            const markerCategory = markerCategories.filter((category: MarkerCategory) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
 
             if(markerCategory) {
                 return {
@@ -143,8 +143,8 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
             color: '#2196F3',
         };
     };
-    const getMarkerIconByCategoryCode = (categoryCode: string): Category|undefined => {
-        return markerCategories.filter((category: Category) => category.code === categoryCode).shift();
+    const getMarkerIconByCategoryCode = (categoryCode: string): MarkerCategory|undefined => {
+        return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);

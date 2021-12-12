@@ -1,6 +1,6 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Marker} from "./marker";
-import {Category} from "../../marker-category/domain/marker-category";
+import {MarkerCategory} from "../../marker-category/domain/marker-category";
 
 export const aMarker = (state = {}) => new Marker({
     ...{
@@ -114,12 +114,12 @@ describe('Marker model', () => {
 
         expect(
             marker.editMarker('categories', [
-                new Category({
+                new MarkerCategory({
                     code: 'restaurant',
                     icon: 'restaurant-icon',
                     iconColor: '',
                 }),
-                new Category({
+                new MarkerCategory({
                     code: 'park',
                     icon: 'park-icon',
                     iconColor: '',

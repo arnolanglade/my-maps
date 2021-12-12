@@ -1,6 +1,6 @@
 import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Category} from "../../marker-category/domain/marker-category";
+import {MarkerCategory} from "../../marker-category/domain/marker-category";
 
 export class Marker {
     private readonly state: {
@@ -113,10 +113,10 @@ export class Marker {
         return markerId === this.state.markerId;
     }
 
-    public editMarker(key: string, value: string|Category[]|boolean): Marker {
+    public editMarker(key: string, value: string|MarkerCategory[]|boolean): Marker {
         let propertyValue;
         if (key === 'categories') {
-            propertyValue = (value as Category[]).map((category: Category): string => category.code);
+            propertyValue = (value as MarkerCategory[]).map((category: MarkerCategory): string => category.code);
         } else {
             propertyValue = value
         }

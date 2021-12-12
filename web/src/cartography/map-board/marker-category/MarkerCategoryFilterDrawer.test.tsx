@@ -4,7 +4,7 @@ import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "
 import {aMap} from "../map/domain/map.test";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import IntlProvider from "../../../application/i18n";
-import {Category} from "./domain/marker-category";
+import {MarkerCategory} from "./domain/marker-category";
 import userEvent from "@testing-library/user-event";
 
 describe('Marker category Drawer', () => {
@@ -40,14 +40,14 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         markerCategories: [
-                            new Category({
+                            new MarkerCategory({
                                 code: 'bar',
                                 icon: 'bar',
                                 iconColor: '#FFF',
                                 labelEn: 'bar-label',
                                 labelFr: 'bar-label',
                             }),
-                            new Category({
+                            new MarkerCategory({
                                 code: 'restaurant',
                                 icon: 'restaurant',
                                 iconColor: '#FFF',
@@ -86,14 +86,14 @@ describe('Marker category Drawer', () => {
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
                         markerCategories: [
-                            new Category({
+                            new MarkerCategory({
                                 code: 'bar',
                                 icon: 'bar-icon',
                                 iconColor: '#FFF',
                                 labelEn: 'bar-label',
                                 labelFr: 'bar-label',
                             }),
-                            new Category({
+                            new MarkerCategory({
                                 code: 'restaurant',
                                 icon: 'restaurant-icon',
                                 iconColor: '#FFF',
@@ -128,14 +128,14 @@ describe('Marker category Drawer', () => {
                         isMarkerCategoriesDrawerOpened: true,
                         toggleSelectedMarkerCategories: toggleSelectedMarkerCategories,
                         markerCategories: [
-                            new Category({
+                            new MarkerCategory({
                                 code: 'bar',
                                 icon: 'bar-icon',
                                 iconColor: '#FFF',
                                 labelEn: 'bar-label',
                                 labelFr: 'bar-label',
                             }),
-                            new Category({
+                            new MarkerCategory({
                                 code: 'restaurant',
                                 icon: 'restaurant-icon',
                                 iconColor: '#FFF',
@@ -257,14 +257,14 @@ describe('Marker category Drawer', () => {
                         selectedMarkerCategories: [],
                         isMarkerCategoriesDrawerOpened: true,
                         markerCategories: [
-                            new Category({
+                            new MarkerCategory({
                                 code: 'bar',
                                 icon: 'bar-icon',
                                 iconColor: '#FFF',
                                 labelEn: 'bar-label',
                                 labelFr: 'bar-label',
                             }),
-                            new Category({
+                            new MarkerCategory({
                                 code: 'restaurant',
                                 icon: 'restaurant-icon',
                                 iconColor: '#FFF',
@@ -288,14 +288,14 @@ describe('Marker category Drawer', () => {
                     <InteractiveMapContext.Provider value={{
                         map: aMap({markerCategories: ['bar', 'restaurant']}),
                         markerCategories: [
-                            new Category({
+                            new MarkerCategory({
                                 code: 'bar',
                                 icon: 'bar-icon',
                                 iconColor: '#FFF',
                                 labelEn: 'bar-label',
                                 labelFr: 'bar-label',
                             }),
-                            new Category({
+                            new MarkerCategory({
                                 code: 'restaurant',
                                 icon: 'restaurant-icon',
                                 iconColor: '#FFF',

@@ -28,7 +28,7 @@ import {
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
-import {Category} from "../marker-category/domain/marker-category";
+import {MarkerCategory} from "../marker-category/domain/marker-category";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";
@@ -38,7 +38,7 @@ const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
 }));
 
-const MarkerCategory = styled(Chip)(({theme}) => ({
+const MarkerCategoryChip = styled(Chip)(({theme}) => ({
     margin: theme.spacing(0.5, 0.5),
 }));
 
@@ -146,7 +146,7 @@ export const MarkerDetail: React.FC<{
                                 {
                                     context.openedMarker.categories().map(
                                         (categoryCode: string): ReactNode => (
-                                            <MarkerCategory
+                                            <MarkerCategoryChip
                                                 data-testid="marker-category"
                                                 key={categoryCode}
                                                 icon={<MarkerIcon icon={context.getMarkerCategoryByCode(categoryCode)?.icon||''}/>}
@@ -239,7 +239,7 @@ export const MarkerEditionForm: React.FC = () => {
 
     const getMarkerCategories = (marker: Marker) => {
         return context.markerCategories
-            .filter((category: Category) => marker.categories().includes(category.code))
+            .filter((category: MarkerCategory) => marker.categories().includes(category.code))
             .sort((a, b) => marker.categories().indexOf(a.code) - marker.categories().indexOf(b.code));
     }
 
@@ -258,9 +258,9 @@ export const MarkerEditionForm: React.FC = () => {
             </MarkerTitle>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
-                    markerCategories={context.markerCategories.filter((category: Category) => category.icon !== '')}
+                    markerCategories={context.markerCategories.filter((category: MarkerCategory) => category.icon !== '')}
                     value={getMarkerCategories(context.openedMarker)}
-                    onChange={(selectedCategories: Category[]): void => context.editMarker('categories', selectedCategories)}
+                    onChange={(selectedCategories: MarkerCategory[]): void => context.editMarker('categories', selectedCategories)}
                 />
                 <TextField
                     value={context.openedMarker.address()}

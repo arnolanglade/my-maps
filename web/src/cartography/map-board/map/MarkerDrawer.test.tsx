@@ -5,7 +5,7 @@ import IntlProvider from "../../../application/i18n";
 import {aMarker} from "./domain/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "./domain/map.test";
-import {Category} from "../marker-category/domain/marker-category";
+import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {HttpMock} from "../../../setupTests";
 
 beforeEach(() => {
@@ -22,7 +22,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -49,7 +49,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({categories: []}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -76,7 +76,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({address: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -103,7 +103,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({description: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -130,7 +130,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({link: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -157,7 +157,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -184,7 +184,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -211,7 +211,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: true}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -238,7 +238,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: false}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -265,7 +265,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({link: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -292,7 +292,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({link: ''}),
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -321,7 +321,7 @@ describe('Marker drawer', () => {
                         enableMarkerEdition: enableMarkerEdition,
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -352,7 +352,7 @@ describe('Marker drawer', () => {
                         deleteMarkerFromTheMap: deleteMarkerFromSelectedMap,
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -385,7 +385,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -415,7 +415,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -445,7 +445,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -475,7 +475,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -507,7 +507,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -539,7 +539,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -570,7 +570,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -603,7 +603,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -636,7 +636,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -669,7 +669,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -703,7 +703,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -736,7 +736,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -766,7 +766,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -794,7 +794,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -822,7 +822,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -854,7 +854,7 @@ describe('Marker drawer', () => {
                             markerCategories: [],
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             getMarkerCategoryByCode: (categoryCode) => {
-                                return new Category({
+                                return new MarkerCategory({
                                     code: categoryCode,
                                     icon: categoryCode,
                                     iconColor: '',
@@ -884,7 +884,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -913,7 +913,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',
@@ -943,7 +943,7 @@ describe('Marker drawer', () => {
                         markerCategories: [],
                         getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         getMarkerCategoryByCode: (categoryCode) => {
-                            return new Category({
+                            return new MarkerCategory({
                                 code: categoryCode,
                                 icon: categoryCode,
                                 iconColor: '',

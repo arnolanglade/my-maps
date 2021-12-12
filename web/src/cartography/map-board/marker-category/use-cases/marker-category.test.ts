@@ -1,5 +1,5 @@
 import {askForAllCategories} from "./marker-category";
-import {Category} from "../domain/marker-category";
+import {MarkerCategory} from "../domain/marker-category";
 import {HttpMock} from "../../../../setupTests";
 
 describe('Marker category use cases', () => {
@@ -25,14 +25,14 @@ describe('Marker category use cases', () => {
         const categories = await askForAllCategories();
 
         expect(categories).toEqual([
-            new Category({
+            new MarkerCategory({
                 code: 'bar',
                 icon: 'bar-icon',
                 iconColor: '#FFF',
                 labelEn: 'label-en',
                 labelFr: 'label-fr',
             }),
-            new Category({
+            new MarkerCategory({
                 code: 'restaurant',
                 icon: 'restaurant-icon',
                 iconColor: '#FFF',

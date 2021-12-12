@@ -1,4 +1,4 @@
-export type CategoryState = {
+export type MarkerCategoryState = {
     code: string,
     icon: string,
     iconColor: string,
@@ -6,13 +6,13 @@ export type CategoryState = {
     labelFr: string
 }
 
-export class Category {
+export class MarkerCategory {
     public readonly code: string;
     public readonly label: {[locale: string]: string};
     public readonly icon: string;
     public readonly iconColor: string;
 
-    constructor(state: CategoryState) {
+    constructor(state: MarkerCategoryState) {
         this.code = state.code;
         this.label = {
             en: state.labelEn,

@@ -15,7 +15,7 @@ import {ChevronLeft, FilterList} from "@material-ui/icons";
 import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../common";
 import {InteractiveMapContext} from "../map/InteractiveMap";
 import {FormattedMessage, useIntl} from "react-intl";
-import {Category} from "./domain/marker-category";
+import {MarkerCategory} from "./domain/marker-category";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
@@ -139,15 +139,15 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
                 </ListItem>
                 {
                     context.markerCategories
-                        .filter((category: Category) => context.map.markerCategories().includes(category.code))
-                        .filter((category: Category) => {
+                        .filter((category: MarkerCategory) => context.map.markerCategories().includes(category.code))
+                        .filter((category: MarkerCategory) => {
                             if (filterQueryString === '') {
                                 return true;
                             }
 
                             return category.label[locale].toLowerCase().includes(filterQueryString.toLowerCase());
                         })
-                        .map((category: Category): ReactElement =>
+                        .map((category: MarkerCategory): ReactElement =>
                             <ListItem key={category.code}>
                                 <ListItemIcon>
                                     <MarkerIcon icon={category?.icon||''}/>
