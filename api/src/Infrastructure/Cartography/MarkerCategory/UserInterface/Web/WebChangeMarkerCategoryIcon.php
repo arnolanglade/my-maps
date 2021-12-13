@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
-final class WebChangeCategoryIcon implements Controller
+final class WebChangeMarkerCategoryIcon implements Controller
 {
     public function __construct(
         private SerializerInterface $serializer,
