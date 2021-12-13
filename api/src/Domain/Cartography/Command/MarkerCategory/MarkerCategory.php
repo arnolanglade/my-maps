@@ -7,20 +7,20 @@ namespace MyMaps\Domain\Cartography\Command\MarkerCategory;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
-final class Category
+final class MarkerCategory
 {
     use EventRecorderCapabilities;
 
     public function __construct(
-        private CategoryCode $code,
+        private MarkerCategoryCode $code,
         private Icon $icon
     ) {
-        $this->recordEvent(new CategoryCreated($code, $icon));
+        $this->recordEvent(new MarkerCategoryCreated($code, $icon));
     }
 
     public static function fromCode(string $code): self
     {
-        return new self(new CategoryCode($code), Icon::none());
+        return new self(new MarkerCategoryCode($code), Icon::none());
     }
 
     /**
@@ -32,7 +32,7 @@ final class Category
         return (new State($state, ['code', 'icon']))
             ->toObject(function (array $state) {
                 $map = new self(
-                    new CategoryCode($state['code']),
+                    new MarkerCategoryCode($state['code']),
                     new Icon($state['icon'])
                 );
 
@@ -42,7 +42,7 @@ final class Category
             });
     }
 
-    public function code(): CategoryCode
+    public function code(): MarkerCategoryCode
     {
         return $this->code;
     }
@@ -50,7 +50,7 @@ final class Category
     public function changeIcon(string $icon): void
     {
         $this->icon = new Icon($icon);
-        $this->recordEvent(new CategoryIconChanged($this->code, $this->icon));
+        $this->recordEvent(new MarkerCategoryIconChanged($this->code, $this->icon));
     }
 
     /**
@@ -64,7 +64,7 @@ final class Category
         ];
     }
 
-    public function hasSameState(Category $category): bool
+    public function hasSameState(MarkerCategory $category): bool
     {
         return
             $this->code == $category->code &&

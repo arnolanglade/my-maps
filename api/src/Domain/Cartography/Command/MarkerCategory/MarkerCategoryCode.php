@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\MarkerCategory;
 
-final class CategoryCode implements \Stringable
+final class MarkerCategoryCode implements \Stringable
 {
     private string $code;
 

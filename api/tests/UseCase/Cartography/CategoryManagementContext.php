@@ -7,9 +7,9 @@ namespace MyMaps\Tests\UseCase\Cartography;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIcon;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategory;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\Icon;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\AssertReadModelSet;
@@ -24,7 +24,7 @@ class CategoryManagementContext implements Context
     private Response $response;
 
     public function __construct(
-        private Categories $categories,
+        private MarkerCategories $categories,
         private MessageValidationContext $validator,
         private HttpClient $httpClient
     ) {
@@ -39,7 +39,7 @@ class CategoryManagementContext implements Context
     public function theFollowingCategories($categories)
     {
         $categories = \array_map(
-            fn (string $categoryCode) => Category::fromCode($categoryCode),
+            fn (string $categoryCode) => MarkerCategory::fromCode($categoryCode),
             $categories
         );
 
@@ -53,8 +53,8 @@ class CategoryManagementContext implements Context
     public function theFollowingCategoriesWithIcon($categories)
     {
         $categories = \array_map(
-            fn (string $categoryCode) => new Category(
-                new CategoryCode($categoryCode),
+            fn (string $categoryCode) => new MarkerCategory(
+                new MarkerCategoryCode($categoryCode),
                 new Icon($categoryCode),
             ),
             $categories
@@ -79,9 +79,9 @@ class CategoryManagementContext implements Context
      */
     public function theIconOfIs($categoryCode, $icon)
     {
-        $category = $this->categories->get(new CategoryCode($categoryCode));
+        $category = $this->categories->get(new MarkerCategoryCode($categoryCode));
 
-        if (!$category->hasSameState(new Category(new CategoryCode($categoryCode), new Icon($icon)))) {
+        if (!$category->hasSameState(new MarkerCategory(new MarkerCategoryCode($categoryCode), new Icon($icon)))) {
             throw new \Exception('The icon has not been changed');
         }
     }

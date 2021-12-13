@@ -6,17 +6,17 @@ namespace MyMaps\Domain\Cartography\Command\MarkerCategory;
 
 use MyMaps\Libraries\MessageBus\Command\Event;
 
-final class CategoryIconChanged implements Event
+final class MarkerCategoryCreated implements Event
 {
     public function __construct(
-        private CategoryCode $categoryCode,
+        private MarkerCategoryCode $code,
         private Icon $icon
     ) {
     }
 
-    public function categoryCode(): CategoryCode
+    public function code(): MarkerCategoryCode
     {
-        return $this->categoryCode;
+        return $this->code;
     }
 
     public function icon(): Icon

@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\MarkerCategory;
 
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use PhpSpec\ObjectBehavior;
 
-class CategoryCodeSpec extends ObjectBehavior
+class MarkerCategoryCodeSpec extends ObjectBehavior
 {
     function let()
     {
@@ -14,7 +14,7 @@ class CategoryCodeSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(CategoryCode::class);
+        $this->shouldHaveType(MarkerCategoryCode::class);
     }
 
     function it raises an error if if the given code is empty()

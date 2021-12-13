@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use PhpSpec\ObjectBehavior;
 
@@ -10,7 +10,7 @@ class MarkerCategoriesSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(new CategoryCode('bar'), new CategoryCode('pub'));
+        $this->beConstructedWith(new MarkerCategoryCode('bar'), new MarkerCategoryCode('pub'));
     }
 
     function it is initializable()
@@ -22,9 +22,9 @@ class MarkerCategoriesSpec extends ObjectBehavior
     {
         $this::fromCodes('bar', 'pub', 'fast food')->shouldBeLike(
             new MarkerCategories(
-                new CategoryCode('bar'),
-                new CategoryCode('pub'),
-                new CategoryCode('fast-food')
+                new MarkerCategoryCode('bar'),
+                new MarkerCategoryCode('pub'),
+                new MarkerCategoryCode('fast-food')
             )
         );
     }

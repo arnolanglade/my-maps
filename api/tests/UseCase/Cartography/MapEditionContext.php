@@ -8,8 +8,8 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Tag;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
@@ -47,7 +47,7 @@ class MapEditionContext implements Context
         private QueryBus $queryBus,
         private MessageValidationContext $validator,
         private Maps $maps,
-        private Categories $categories,
+        private MarkerCategories $categories,
         private HttpClient $httpClient
     ) {
     }
@@ -699,7 +699,7 @@ class MapEditionContext implements Context
     public function theCategoryIsCreated($categories)
     {
         foreach ($categories as $code) {
-            $this->categories->get(new CategoryCode($code));
+            $this->categories->get(new MarkerCategoryCode($code));
         }
     }
 

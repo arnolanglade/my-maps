@@ -110,8 +110,8 @@ services:
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMapValidator: ~
 
     ### MarkerCategory
-    MyMaps\Domain\Cartography\Command\MarkerCategory\Categories:
-        alias: 'MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command\PostgreSqlCategories'
+    MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories:
+        alias: 'MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command\PostgreSqlMarkerCategories'
         public: true # Use in a migration
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSqlMarkerCategories'

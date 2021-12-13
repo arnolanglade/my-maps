@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 
 final class MarkerCategories
 {
-    /** @var CategoryCode[] */
+    /** @var MarkerCategoryCode[] */
     private array $categoryCodes;
 
-    public function __construct(CategoryCode ...$categoryCodes)
+    public function __construct(MarkerCategoryCode ...$categoryCodes)
     {
         $this->categoryCodes = $categoryCodes;
     }
@@ -20,7 +20,7 @@ final class MarkerCategories
     {
         return new self(
             ...\array_map(
-                fn (string $code) => new CategoryCode(str_replace(' ', '-', $code)),
+                fn (string $code) => new MarkerCategoryCode(str_replace(' ', '-', $code)),
                 $categoryCodes
             )
         );
@@ -32,7 +32,7 @@ final class MarkerCategories
     public function toArray(): array
     {
         return \array_map(
-            fn (CategoryCode $code) => (string) $code,
+            fn (MarkerCategoryCode $code) => (string) $code,
             $this->categoryCodes
         );
     }

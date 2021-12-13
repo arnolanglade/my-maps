@@ -6,13 +6,13 @@ namespace MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Result;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\Categories;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\Category;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\CategoryCode;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\UnknownCategory;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategory;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\UnknownMarkerCategory;
 use MyMaps\Libraries\MessageBus\Command\EventBus;
 
-class PostgreSqlCategories implements Categories
+class PostgreSqlMarkerCategories implements MarkerCategories
 {
     public function __construct(
         private Connection $connection,
@@ -20,7 +20,7 @@ class PostgreSqlCategories implements Categories
     ) {
     }
 
-    public function get(CategoryCode $categoryCode): Category
+    public function get(MarkerCategoryCode $categoryCode): MarkerCategory
     {
         $statement = $this->executeQuery(
             'SELECT code, icon FROM category WHERE code = :code',
@@ -28,14 +28,14 @@ class PostgreSqlCategories implements Categories
         );
 
         if (false === $category = $statement->fetchAssociative()) {
-            throw UnknownCategory::withCode($categoryCode);
+            throw UnknownMarkerCategory::withCode($categoryCode);
         }
 
         /* @phpstan-ignore-next-line */
-        return Category::fromState($category);
+        return MarkerCategory::fromState($category);
     }
 
-    public function add(Category ...$categories): void
+    public function add(MarkerCategory ...$categories): void
     {
         foreach ($categories as $category) {
             $sql = <<<SQL
