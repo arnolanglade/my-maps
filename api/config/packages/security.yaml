@@ -7,25 +7,25 @@ security:
             id: MyMaps\Infrastructure\Application\Security\UserProvider
     firewalls:
         main:
-            remember_me:
-                secret: '%kernel.secret%'
-                lifetime: 604800 # 1 week in seconds
-                path: /
-                always_remember_me: true
             pattern: ^/
-            json_login:
+            form_login:
                 remember_me: true
+            json_login:
                 check_path: login
             logout:
                 path: logout
             provider: default_provider
             anonymous: ~
-            form_login:
-                remember_me: true
-
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800 # 1 week in seconds
+                path: /
+                always_remember_me: true
+            entry_point: 'MyMaps\Infrastructure\Application\Security\AuthenticationEntryPoint'
     access_control:
         - { path: /test_validation_errors_serialization, roles: [ 'IS_AUTHENTICATED_ANONYMOUSLY' ] }
         - { path: ^/login, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
         - { path: ^/account, roles: ['IS_AUTHENTICATED_ANONYMOUSLY'] }
         - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/through-link$', roles: ['IS_AUTHENTICATED_ANONYMOUSLY'], methods: [GET] }
+        - { path: '^/categories', roles: ['IS_AUTHENTICATED_ANONYMOUSLY'], methods: [GET] }
         - { path: ^/, roles: ['ROLE_USER'] }
