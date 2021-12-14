@@ -13,6 +13,11 @@ jobs:
             - name: Checkout source code
               uses: actions/checkout@v2
 
+            - name: Run tests
+              run: |
+                  sudo docker/install-docker-compose.sh
+                  USER_ID=1001 GROUP_ID=116 COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml make up-dev dependencies db db-migration web-tests api-tests down-dev
+
             - name: Database backup
               env:
                   POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
