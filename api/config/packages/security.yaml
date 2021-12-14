@@ -7,13 +7,21 @@ security:
             id: MyMaps\Infrastructure\Application\Security\UserProvider
     firewalls:
         main:
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800 # 1 week in seconds
+                path: /
+                always_remember_me: true
             pattern: ^/
             json_login:
+                remember_me: true
                 check_path: login
             logout:
                 path: logout
             provider: default_provider
             anonymous: ~
+            form_login:
+                remember_me: true
 
     access_control:
         - { path: /test_validation_errors_serialization, roles: [ 'IS_AUTHENTICATED_ANONYMOUSLY' ] }
