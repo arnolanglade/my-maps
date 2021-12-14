@@ -3,7 +3,7 @@ version: '3.8'
 services:
     database:
         image: 'postgres:11'
-        restart: 'unless-stopped'
+        restart: 'always'
         environment:
             POSTGRES_DB: '${POSTGRES_DB:-my_maps}'
             POSTGRES_USER: '${POSTGRES_USER:-my_maps}'
@@ -13,6 +13,7 @@ services:
 
     web:
         container_name: 'my-maps-web'
+        restart: 'always'
         build:
             context: '.'
             dockerfile: './docker/web/Dockerfile'
@@ -27,6 +28,7 @@ services:
             - 'fpm'
 
     fpm:
+        restart: 'always'
         build:
             context: '.'
             dockerfile: './docker/php/Dockerfile'
@@ -54,6 +56,7 @@ services:
             - 'database'
 
     reverse-proxy:
+        restart: 'always'
         image: "traefik:v2.2"
         depends_on:
             - 'web'
