@@ -47,7 +47,7 @@ services:
             MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
             APP_ENV: '${APP_ENV:-prod}'
             APP_DEBUG: '${APP_DEBUG:-0}'
-            APP_SECRET: '24678ae2b98d9febf7b6a8854d2f639d'
+            APP_SECRET: '${APP_SECRET:-24678ae2b98d9febf7b6a8854d2f639d}'
             XDEBUG_MODE: '${XDEBUG_MODE:-off}'
             GOOGLE_DRIVE_CLIENT_ID: '${GOOGLE_DRIVE_CLIENT_ID:-client_id}'
             GOOGLE_DRIVE_CLIENT_SECRET: '${GOOGLE_DRIVE_CLIENT_SECRET:-client_secret}'
