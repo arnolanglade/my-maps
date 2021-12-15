@@ -40,8 +40,7 @@ deploy:
 	$(MAKE) prod-images
 	docker image save my-maps/web:prod | DOCKER_HOST=ssh://debian@vps784960.ovh.net docker image load
 	docker image save my-maps/php:prod | DOCKER_HOST=ssh://debian@vps784960.ovh.net docker image load
-	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d fpm web
-	sleep 5
+	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) up-prod
 	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) db-migration
 
 ### Database
