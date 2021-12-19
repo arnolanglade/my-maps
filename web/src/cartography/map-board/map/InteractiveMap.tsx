@@ -5,7 +5,6 @@ import {Menu, MenuItem, PopoverPosition,} from "@material-ui/core";
 import {Map, MapViewport} from "./domain/map";
 import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
-import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {askForAllCategories} from "../marker-category/use-cases/marker-category";
@@ -71,10 +70,9 @@ export const InteractiveMapContext = React.createContext<{
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
 });
 
-export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => Promise<Map>}> = ({children, mapProvider}) => {
+export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
     const {formatMessage} = useIntl();
-    const {mapId} = useParams<{ mapId: string }>()
-    const [map, setMap] = useState<Map>();
+    const [map, setMap] = useState<Map>(openedMap);
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
@@ -111,7 +109,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSearchResult(searchResult?.move(newLatitude, newLongitude))
         setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
     const isDraggableMarker = (marker: Marker): boolean => {
         return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
@@ -119,7 +117,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const addMarkerManually = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
-        setMap(map?.addMarker(marker));
+        setMap(map.addMarker(marker));
     };
     const openSearchResultDrawer = (marker: Marker) => {
         displaySearchResultMarker(marker);
@@ -157,7 +155,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const addMarkerToTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.addMarkerToMap(mapId, openedMarker);
+            const newMap = await usecase.addMarkerToMap(map.mapId(), openedMarker);
             closeMarkerDrawer();
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
@@ -170,7 +168,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const editMarkerOnTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.editMarkerOnMap(mapId, openedMarker);
+            const newMap = await usecase.editMarkerOnMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(openedMarker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
@@ -182,7 +180,7 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
     const deleteMarkerFromTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
+            const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
@@ -191,15 +189,13 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
         }
     }
 
+    const mapId = openedMap.mapId();
     useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await mapProvider(mapId);
-            setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setMap(map);
-            setSelectedMarkerCategories(map.markerCategories());
-            closeMarkerDrawer();
-        })();
-    }, [mapId, closeMarkerDrawer, mapProvider]);
+        setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+        setMap(openedMap);
+        setSelectedMarkerCategories(openedMap.markerCategories());
+        closeMarkerDrawer();
+    }, [openedMap, mapId, closeMarkerDrawer]);
 
     useEffect(() => {
         (async (): Promise<void> => {

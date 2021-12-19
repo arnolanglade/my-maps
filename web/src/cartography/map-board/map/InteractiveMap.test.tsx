@@ -2,7 +2,7 @@ import React, {useContext} from 'react';
 import {fireEvent, render, waitFor, screen, act, within} from '@testing-library/react';
 import {ToastContainer} from "react-toastify";
 import IntlProvider from "../../../application/i18n";
-import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "./InteractiveMap";
+import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider} from "./InteractiveMap";
 import {aMarker} from "./domain/marker.test";
 import {aMap} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
@@ -47,7 +47,7 @@ export const interactiveMapContextValues = (values = {}) => ({
         deleteMarkerFromTheMap: jest.fn(),
         editMarker: jest.fn(),
     },
-    ...values  ,
+    ...values,
 });
 
 describe('Interactive Map', () => {
@@ -58,7 +58,7 @@ describe('Interactive Map', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
-                        <InteractiveMap />
+                        <InteractiveMap/>
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
@@ -74,8 +74,9 @@ describe('Interactive Map', () => {
             const addMarkerManually = jest.fn();
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({addMarkerManually: addMarkerManually})}>
-                        <InteractiveMap />
+                    <InteractiveMapContext.Provider
+                        value={interactiveMapContextValues({addMarkerManually: addMarkerManually})}>
+                        <InteractiveMap/>
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
             );
@@ -94,14 +95,10 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <MarkerCategoryFilterDrawer/>
-                                    <OpenMarkerCategoryFilterDrawerButton />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <MarkerCategoryFilterDrawer/>
+                            <OpenMarkerCategoryFilterDrawerButton/>
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 )
             })
@@ -117,14 +114,10 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <MarkerCategoryFilterDrawer/>
-                                    <OpenMarkerCategoryFilterDrawerButton />
+                                    <OpenMarkerCategoryFilterDrawerButton/>
                                 </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
                     </IntlProvider>
                 )
             })
@@ -143,16 +136,12 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId, markerCategories: ['bar']})))}
+                                    openedMap={(aMap({markerCategories: ['bar']}))}
                                 >
                                     <MarkerCategoryFilterDrawer/>
-                                    <OpenMarkerCategoryFilterDrawerButton />
+                                    <OpenMarkerCategoryFilterDrawerButton/>
                                 </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
                     </IntlProvider>
                 )
             })
@@ -175,19 +164,15 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({name: 'marker map'}))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({name: 'marker map'}))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 )
             })
@@ -205,23 +190,17 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider
-                                    mapProvider={(mapId: string) => {
-                                        return new Promise((resolve) => resolve(aMap({mapId})))
-                                    }}
-                                >
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider
+                            openedMap={aMap()}
+                        >
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 )
             })
@@ -239,23 +218,17 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider
-                                    mapProvider={(mapId: string) => {
-                                        return new Promise((resolve) => resolve(aMap({mapId})))
-                                    }}
-                                >
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider
+                            openedMap={aMap()}
+                        >
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 )
             })
@@ -273,23 +246,17 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider
-                                    mapProvider={(mapId: string) => {
-                                        return new Promise((resolve) => resolve(aMap({mapId})))
-                                    }}
-                                >
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider
+                            openedMap={aMap()}
+                        >
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({name: 'marker map', categories: ['bar']}))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 )
             })
@@ -307,23 +274,19 @@ describe('Interactive Map', () => {
                 render(
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({name: 'marker map'}))
-                                        }}
-                                    />
-                                    <MemoryMap
-                                        name="close-button"
-                                        executeMapAction={(context) => {
-                                            context.closeMarkerDrawer()
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({name: 'marker map'}))
+                                }}
+                            />
+                            <MemoryMap
+                                name="close-button"
+                                executeMapAction={(context) => {
+                                    context.closeMarkerDrawer()
+                                }}
+                            />
                         </MemoryRouter>
                     </IntlProvider>
                 )
@@ -336,28 +299,24 @@ describe('Interactive Map', () => {
         });
 
         test('should edit marker properties', async () => {
-            HttpMock.onPost().reply(200, {markers:[], markerCategories: [],});
+            HttpMock.onPost().reply(200, {markers: [], markerCategories: [],});
             HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({
-                                                markerId: 'markerId',
-                                                name: 'marker map',
-                                            }))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({
+                                        markerId: 'markerId',
+                                        name: 'marker map',
+                                    }))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                         <ToastContainer
                             position="bottom-right"
                             pauseOnFocusLoss
@@ -375,28 +334,24 @@ describe('Interactive Map', () => {
         });
 
         test('should delete a marker from the map', async () => {
-            HttpMock.onDelete().reply(200, {markers:[], markerCategories: [],});
+            HttpMock.onDelete().reply(200, {markers: [], markerCategories: [],});
             HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openMarkerDrawer(aMarker({
-                                                markerId: 'markerId',
-                                                name: 'marker map',
-                                            }))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openMarkerDrawer(aMarker({
+                                        markerId: 'markerId',
+                                        name: 'marker map',
+                                    }))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                         <ToastContainer
                             position="bottom-right"
                             pauseOnFocusLoss
@@ -420,7 +375,7 @@ describe('Interactive Map', () => {
                 cartographersAllowedToEditMap: ['billy'],
                 accessibleThroughLink: false,
                 tag: 'city',
-                markerCategories:  [
+                markerCategories: [
                     'bar'
                 ],
                 markers: [
@@ -448,22 +403,18 @@ describe('Interactive Map', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <MemoryRouter initialEntries={["/maps/mapId"]}>
-                            <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={(mapId: string) => new Promise((resolve) => resolve(aMap({mapId})))}>
-                                    <EditionMarkerDrawer/>
-                                    <MemoryMap
-                                        name="open-button"
-                                        executeMapAction={(context) => {
-                                            context.openSearchResultDrawer(aMarker({
-                                                markerId: '',
-                                                name: 'marker map',
-                                            }))
-                                        }}
-                                    />
-                                </InteractiveMapProvider>
-                            </Route>
-                        </MemoryRouter>
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <EditionMarkerDrawer/>
+                            <MemoryMap
+                                name="open-button"
+                                executeMapAction={(context) => {
+                                    context.openSearchResultDrawer(aMarker({
+                                        markerId: '',
+                                        name: 'marker map',
+                                    }))
+                                }}
+                            />
+                        </InteractiveMapProvider>
                         <ToastContainer
                             position="bottom-right"
                             pauseOnFocusLoss
