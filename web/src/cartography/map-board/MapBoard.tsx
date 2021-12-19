@@ -25,7 +25,7 @@ const MapBoard: React.FC = () => {
     const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
-    const [selectedMap, setSelectedMap] = useState<Map>();
+    const [openedMap, setOpenedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
@@ -34,11 +34,11 @@ const MapBoard: React.FC = () => {
     useEffect(() => {
         (async (): Promise<void> => {
             const map = await getMap(mapId);
-            setSelectedMap(map);
+            setOpenedMap(map);
         })();
     }, [mapId]);
 
-    if (!selectedMap) {
+    if (!openedMap) {
         return null;
     }
 
@@ -52,7 +52,7 @@ const MapBoard: React.FC = () => {
 
     const editSelectedMap = async (map: Map): Promise<void> => {
         await editMap(map);
-        setSelectedMap(map);
+        setOpenedMap(map);
         closeEditMapDialog();
         toggleRefreshMapList(!refreshMapList);
         toast.success(formatMessage({id: 'cartography.mapHaveBeenEdited'}));
@@ -69,7 +69,7 @@ const MapBoard: React.FC = () => {
     return (
         <>
             <PageLayout
-                title={<MapTitle map={selectedMap} />}
+                title={<MapTitle map={openedMap} />}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                 }}
@@ -81,7 +81,7 @@ const MapBoard: React.FC = () => {
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <InteractiveMapProvider mapProvider={selectedMap}>
+                <InteractiveMapProvider mapProvider={openedMap}>
                     <OpenMarkerCategoryFilterDrawerButton />
                     <EditionMarkerDrawer close={isMapListDrawerOpen} />
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />
@@ -92,7 +92,7 @@ const MapBoard: React.FC = () => {
                     isMobileDevice={isMobileDevice}
                     isPremiumCartographer={ authContext.isPremiumCartographer()}
                     onCreateMapActionClick={() => setMapToCreate(Map.create())}
-                    onEditActionClick={() => setMapToEdit(selectedMap)}
+                    onEditActionClick={() => setMapToEdit(openedMap)}
                     onOpenGalleryActionClick={() => history.push(`/maps/${mapId}/gallery`)}
                 />
             </PageLayout>

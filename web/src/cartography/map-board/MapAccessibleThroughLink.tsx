@@ -31,22 +31,22 @@ const MapName: React.FC = () => {
 };
 
 const MapAccessibleThroughLink: React.FC = () => {
-    const [selectedMap, setSelectedMap] = useState<Map>();
+    const [openedMap, setOpenedMap] = useState<Map>();
     const {mapId} = useParams<{ mapId: string }>();
 
     useEffect(() => {
         (async (): Promise<void> => {
             const map = await getMapAccessibleThroughLink(mapId);
-            setSelectedMap(map);
+            setOpenedMap(map);
         })();
     }, [mapId]);
 
-    if (!selectedMap) {
+    if (!openedMap) {
         return null;
     }
 
     return (
-        <InteractiveMapProvider mapProvider={selectedMap}>
+        <InteractiveMapProvider mapProvider={openedMap}>
             <AppBar>
                 <Toolbar>
                     <MapName/>
