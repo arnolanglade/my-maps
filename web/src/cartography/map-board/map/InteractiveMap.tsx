@@ -110,7 +110,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSearchResult(searchResult?.move(newLatitude, newLongitude))
         setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map?.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
     };
     const isDraggableMarker = (marker: Marker): boolean => {
         return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
@@ -118,7 +118,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const addMarkerManually = (marker: Marker) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
-        setMap(map?.addMarker(marker));
+        setMap(map.addMarker(marker));
     };
     const openSearchResultDrawer = (marker: Marker) => {
         displaySearchResultMarker(marker);
