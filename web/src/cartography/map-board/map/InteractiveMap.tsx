@@ -5,7 +5,6 @@ import {Menu, MenuItem, PopoverPosition,} from "@material-ui/core";
 import {Map, MapViewport} from "./domain/map";
 import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
-import {useParams} from "react-router-dom";
 import {toast} from "react-toastify";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {askForAllCategories} from "../marker-category/use-cases/marker-category";
@@ -190,13 +189,13 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         }
     }
 
+    const mapId = openedMap.mapId();
     useEffect(() => {
-        (async (): Promise<void> => {
-            setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setSelectedMarkerCategories(openedMap.markerCategories());
-            closeMarkerDrawer();
-        })();
-    }, [openedMap]);
+        setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+        setMap(openedMap);
+        setSelectedMarkerCategories(openedMap.markerCategories());
+        closeMarkerDrawer();
+    }, [openedMap, mapId, closeMarkerDrawer]);
 
     useEffect(() => {
         (async (): Promise<void> => {

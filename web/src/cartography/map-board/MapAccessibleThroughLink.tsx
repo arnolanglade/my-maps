@@ -4,7 +4,7 @@ import {ReadOnlyMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "./map/InteractiveMap";
 import {AppContent} from "../common";
 import MarkerCategoryFilterDrawer from "./marker-category/MarkerCategoryFilterDrawer";
-import {getMap, getMapAccessibleThroughLink} from "./map/use-cases/map";
+import {getMapAccessibleThroughLink} from "./map/use-cases/map";
 import {Menu} from "@material-ui/icons";
 import {Map} from "./map/domain/map";
 import {useParams} from "react-router-dom";
