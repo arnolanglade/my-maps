@@ -73,8 +73,7 @@ export const InteractiveMapContext = React.createContext<{
 
 export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
     const {formatMessage} = useIntl();
-    const {mapId} = useParams<{ mapId: string }>()
-    const [map, setMap] = useState<Map>();
+    const [map, setMap] = useState<Map>(openedMap);
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
@@ -157,7 +156,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const addMarkerToTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.addMarkerToMap(mapId, openedMarker);
+            const newMap = await usecase.addMarkerToMap(map.mapId(), openedMarker);
             closeMarkerDrawer();
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
@@ -170,7 +169,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const editMarkerOnTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.editMarkerOnMap(mapId, openedMarker);
+            const newMap = await usecase.editMarkerOnMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(openedMarker);
             toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
@@ -182,7 +181,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const deleteMarkerFromTheMap = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
+            const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
             toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
@@ -194,7 +193,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     useEffect(() => {
         (async (): Promise<void> => {
             setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setMap(openedMap);
             setSelectedMarkerCategories(openedMap.markerCategories());
             closeMarkerDrawer();
         })();
