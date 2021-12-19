@@ -47,9 +47,9 @@ services:
             APP_DEBUG: '${APP_DEBUG:-0}'
             APP_SECRET: '${APP_SECRET:-24678ae2b98d9febf7b6a8854d2f639d}'
             XDEBUG_MODE: '${XDEBUG_MODE:-off}'
-            GOOGLE_DRIVE_CLIENT_ID: '${GOOGLE_DRIVE_CLIENT_ID:-client_id}'
-            GOOGLE_DRIVE_CLIENT_SECRET: '${GOOGLE_DRIVE_CLIENT_SECRET:-client_secret}'
-            GOOGLE_DRIVE_REFRESH_TOKEN: '${GOOGLE_DRIVE_REFRESH_TOKEN:-token}'
+            KDRIVE_ID: '${KDRIVE_ID:-kdrive_id}'
+            KDRIVE_LOGIN: '${KDRIVE_LOGIN:-login}'
+            KDRIVE_PASSWORD: '${KDRIVE_PASSWORD:-password}'
         depends_on:
             - 'database'
 

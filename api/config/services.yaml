@@ -127,6 +127,7 @@ services:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     ### Map Gallery
+    League\Flysystem\FilesystemInterface: '@oneup_flysystem.acme_filesystem'
     MyMaps\Domain\Cartography\Command\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command\FlysystemMapGallery'
     MyMaps\Domain\Cartography\Query\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemMapGallery'
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
-use League\Flysystem\FilesystemOperator;
+use League\Flysystem\FilesystemInterface;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
@@ -16,7 +16,7 @@ use Symfony\Component\Routing\RouterInterface;
 class FlysystemMapGallery implements MapGallery
 {
     public function __construct(
-        private FilesystemOperator $mapGalleryFilesystem,
+        private FilesystemInterface $mapGalleryFilesystem,
         private RouterInterface $router,
     ) {
     }
