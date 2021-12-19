@@ -71,7 +71,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
 });
 
-export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => Promise<Map>}> = ({children, mapProvider}) => {
+export const InteractiveMapProvider: React.FC<{mapProvider: Map}> = ({children, mapProvider}) => {
     const {formatMessage} = useIntl();
     const {mapId} = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
@@ -193,13 +193,13 @@ export const InteractiveMapProvider: React.FC<{mapProvider: (mapId: string) => P
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const map = await mapProvider(mapId);
+            const map = mapProvider;
             setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
             setMap(map);
             setSelectedMarkerCategories(map.markerCategories());
             closeMarkerDrawer();
         })();
-    }, [mapId, closeMarkerDrawer, mapProvider]);
+    }, [mapProvider]);
 
     useEffect(() => {
         (async (): Promise<void> => {
