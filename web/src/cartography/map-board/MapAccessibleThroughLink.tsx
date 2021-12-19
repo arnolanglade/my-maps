@@ -46,7 +46,7 @@ const MapAccessibleThroughLink: React.FC = () => {
     }
 
     return (
-        <InteractiveMapProvider mapProvider={openedMap}>
+        <InteractiveMapProvider openedMap={openedMap}>
             <AppBar>
                 <Toolbar>
                     <MapName/>

@@ -81,7 +81,7 @@ const MapBoard: React.FC = () => {
                     onDrawerClose={() => setMapListDrawerState(false)}
                 />
 
-                <InteractiveMapProvider mapProvider={openedMap}>
+                <InteractiveMapProvider openedMap={openedMap}>
                     <OpenMarkerCategoryFilterDrawerButton />
                     <EditionMarkerDrawer close={isMapListDrawerOpen} />
                     <InteractiveMap onMarkerClick={() => setMapListDrawerState(false)} />

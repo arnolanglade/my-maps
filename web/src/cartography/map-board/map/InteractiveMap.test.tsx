@@ -96,7 +96,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
                                 </InteractiveMapProvider>
@@ -119,7 +119,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
                                 </InteractiveMapProvider>
@@ -146,7 +146,7 @@ describe('Interactive Map', () => {
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={(aMap({markerCategories: ['bar']}))}
+                                    openedMap={(aMap({markerCategories: ['bar']}))}
                                 >
                                     <MarkerCategoryFilterDrawer/>
                                     <OpenMarkerCategoryFilterDrawerButton />
@@ -177,7 +177,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -208,7 +208,7 @@ describe('Interactive Map', () => {
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={aMap()}
+                                    openedMap={aMap()}
                                 >
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
@@ -240,7 +240,7 @@ describe('Interactive Map', () => {
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={aMap()}
+                                    openedMap={aMap()}
                                 >
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
@@ -272,7 +272,7 @@ describe('Interactive Map', () => {
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
                                 <InteractiveMapProvider
-                                    mapProvider={aMap()}
+                                    openedMap={aMap()}
                                 >
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
@@ -302,7 +302,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -338,7 +338,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -377,7 +377,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
@@ -444,7 +444,7 @@ describe('Interactive Map', () => {
                     <IntlProvider>
                         <MemoryRouter initialEntries={["/maps/mapId"]}>
                             <Route exact path="/maps/:mapId">
-                                <InteractiveMapProvider mapProvider={aMap()}>
+                                <InteractiveMapProvider openedMap={aMap()}>
                                     <EditionMarkerDrawer/>
                                     <MemoryMap
                                         name="open-button"
