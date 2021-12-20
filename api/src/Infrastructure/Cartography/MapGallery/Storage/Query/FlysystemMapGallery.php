@@ -25,12 +25,14 @@ class FlysystemMapGallery implements MapGallery
     {
         $path = "maps/{$mapId}/{$fileName}";
 
-        try {
-            $content = $this->mapGalleryFilesystem->readStream($path);
-            $mimeType = $this->mapGalleryFilesystem->getMimetype($path);
-            $fileSize = $this->mapGalleryFilesystem->getSize($path);
-        } catch (\Throwable $e) {
-            throw new \LogicException("You cannot open the medium {$path}", 0, $e);
+        if (false === $content = $this->mapGalleryFilesystem->readStream($path)) {
+            throw new \LogicException("You cannot open the medium {$path}");
+        }
+        if (false === $mimeType = $this->mapGalleryFilesystem->getMimetype($path)) {
+            throw new \LogicException("You cannot open the medium {$path}");
+        }
+        if (false === $fileSize = $this->mapGalleryFilesystem->getSize($path)) {
+            throw new \LogicException("You cannot open the medium {$path}");
         }
 
         return new Media(
