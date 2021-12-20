@@ -27,8 +27,8 @@ class FlysystemMapGallery implements MapGallery
 
         try {
             $content = $this->mapGalleryFilesystem->readStream($path);
-            $mimeType = $this->mapGalleryFilesystem->mimeType($path);
-            $fileSize = $this->mapGalleryFilesystem->fileSize($path);
+            $mimeType = $this->mapGalleryFilesystem->getMimetype($path);
+            $fileSize = $this->mapGalleryFilesystem->getSize($path);
         } catch (\Throwable $e) {
             throw new \LogicException("You cannot open the medium {$path}", 0, $e);
         }
@@ -52,10 +52,9 @@ class FlysystemMapGallery implements MapGallery
         $context->setBaseUrl('/api');
 
         $generator = (function (iterable $media) use ($mapId): \Generator {
-            /* @var StorageAttributes $medium */
             try {
                 foreach ($media as $medium) {
-                    $fileInfo = new \SplFileInfo($medium->path());
+                    $fileInfo = new \SplFileInfo($medium['path']);
                     $filename = $fileInfo->getBasename();
 
                     $url = $this->router->generate(
@@ -67,7 +66,7 @@ class FlysystemMapGallery implements MapGallery
                         UrlGeneratorInterface::ABSOLUTE_URL
                     );
 
-                    \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium->path(), $matches);
+                    \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium['path'], $matches);
 
                     yield new Thumbnail($url, (int) $matches['width'], (int) $matches['height']);
                 }
