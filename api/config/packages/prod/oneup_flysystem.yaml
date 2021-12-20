@@ -2,4 +2,4 @@ oneup_flysystem:
     adapters:
         map_gallery_adapter:
             custom:
-                service: 'Masbug\Flysystem\GoogleDriveAdapter'
+                service: 'Infomaniak\KDrive\KDriveAdapter'
