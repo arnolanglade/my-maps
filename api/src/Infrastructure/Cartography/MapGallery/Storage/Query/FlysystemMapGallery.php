@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FilesystemInterface;
+use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
@@ -16,6 +17,8 @@ use Symfony\Component\Routing\RouterInterface;
 class FlysystemMapGallery implements MapGallery
 {
     public function __construct(
+        private FilterService $filterService,
+        private FilesystemInterface $mediaCacheFilesystem,
         private FilesystemInterface $mapGalleryFilesystem,
         private RouterInterface $router,
     ) {
@@ -23,16 +26,18 @@ class FlysystemMapGallery implements MapGallery
 
     public function open(string $mapId, string $fileName): ReadModel
     {
-        $path = "maps/{$mapId}/{$fileName}";
+        $mediaPath = "maps/{$mapId}/{$fileName}";
+        $this->filterService->warmUpCache($mediaPath, 'thumbnail');
 
-        if (false === $content = $this->mapGalleryFilesystem->readStream($path)) {
-            throw new \LogicException("You cannot open the medium {$path}");
+        $filteredMediaPath = "/cache/thumbnail/$mediaPath";
+        if (false === $content = $this->mediaCacheFilesystem->readStream($filteredMediaPath)) {
+            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
         }
-        if (false === $mimeType = $this->mapGalleryFilesystem->getMimetype($path)) {
-            throw new \LogicException("You cannot open the medium {$path}");
+        if (false === $mimeType = $this->mediaCacheFilesystem->getMimetype($filteredMediaPath)) {
+            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
         }
-        if (false === $fileSize = $this->mapGalleryFilesystem->getSize($path)) {
-            throw new \LogicException("You cannot open the medium {$path}");
+        if (false === $fileSize = $this->mediaCacheFilesystem->getSize($filteredMediaPath)) {
+            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
         }
 
         return new Media(
