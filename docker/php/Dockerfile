@@ -106,8 +106,7 @@ FROM base AS prod
 
 ENV APP_ENV=prod \
     PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0 \
-    APP_DEBUG=0 \
-    APP_SECRET=24678ae2b98d9febf7b6a8854d2f639d
+    APP_DEBUG=0
 
 WORKDIR /srv/my-maps/
 
