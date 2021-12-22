@@ -6,9 +6,9 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
+use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
-use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -64,7 +64,7 @@ class FlysystemMapGallery implements MapGallery
                     $fileInfo = new \SplFileInfo($medium['path']);
                     $filename = $fileInfo->getBasename();
 
-                    $url = $this->router->generate(
+                    $thumbnailUrl = $this->router->generate(
                         'open_media_from_map_gallery',
                         [
                             'mapId' => $mapId,
@@ -74,9 +74,24 @@ class FlysystemMapGallery implements MapGallery
                         UrlGeneratorInterface::ABSOLUTE_URL
                     );
 
+                    $previewUrl = $this->router->generate(
+                        'open_media_from_map_gallery',
+                        [
+                            'mapId' => $mapId,
+                            'filter' => 'preview',
+                            'filename' => $filename,
+                        ],
+                        UrlGeneratorInterface::ABSOLUTE_URL
+                    );
+
                     \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium['path'], $matches);
 
-                    yield new GalleryItem($url, (int) $matches['width'], (int) $matches['height']);
+                    yield new GalleryItem(
+                        $thumbnailUrl,
+                        $previewUrl,
+                        (int) $matches['width'],
+                        (int) $matches['height']
+                    );
                 }
             } catch (\Throwable) {
             }

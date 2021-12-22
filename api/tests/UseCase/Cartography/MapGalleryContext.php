@@ -145,7 +145,8 @@ class MapGalleryContext implements Context
             $this->httpResponse->getContent(),
             <<<JSON
             "@array@.repeat({
-                \"url\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$media})$#')\",
+                \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$media})$#')\",
+                \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/200x200-({$media})$#')\",
                 \"width\":200,
                 \"height\":200
             })"
