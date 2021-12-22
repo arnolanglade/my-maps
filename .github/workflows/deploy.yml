@@ -51,9 +51,7 @@ jobs:
                   KDRIVE_LOGIN: ${{ secrets.KDRIVE_LOGIN }}
                   KDRIVE_PASSWORD: ${{ secrets.KDRIVE_PASSWORD }}
               run: |
-                  echo $APP_SECRET 
-                  echo $KDRIVE_ID
-                  echi $POSTGRES_PASSWORD
+                  printenv
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
                   eval $(ssh-agent -s)
                   echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' | ssh-add -
