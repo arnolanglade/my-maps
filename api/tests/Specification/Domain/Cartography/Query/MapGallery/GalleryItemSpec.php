@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
+use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use PhpSpec\ObjectBehavior;
 
-class ThumbnailSpec extends ObjectBehavior
+class GalleryItemSpec extends ObjectBehavior
 {
     function let()
     {
@@ -14,7 +14,7 @@ class ThumbnailSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Thumbnail::class);
+        $this->shouldHaveType(GalleryItem::class);
     }
 
     function it normalizes thumbnail()

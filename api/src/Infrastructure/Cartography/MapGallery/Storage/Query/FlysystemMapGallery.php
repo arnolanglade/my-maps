@@ -8,7 +8,7 @@ use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
-use MyMaps\Domain\Cartography\Query\MapGallery\Thumbnail;
+use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -76,7 +76,7 @@ class FlysystemMapGallery implements MapGallery
 
                     \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium['path'], $matches);
 
-                    yield new Thumbnail($url, (int) $matches['width'], (int) $matches['height']);
+                    yield new GalleryItem($url, (int) $matches['width'], (int) $matches['height']);
                 }
             } catch (\Throwable) {
             }
