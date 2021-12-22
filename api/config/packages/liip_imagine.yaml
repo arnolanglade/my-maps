@@ -1,0 +1,24 @@
+liip_imagine:
+    driver: "imagick"
+    resolvers:
+        map_gallery:
+            flysystem:
+                filesystem_service: oneup_flysystem.media_cache_filesystem
+                root_url: "url" # mandatory but we don"t use it
+                cache_prefix: cache
+                visibility: public
+    cache: map_gallery
+    loaders:
+        map_gallery:
+            flysystem:
+                filesystem_service: oneup_flysystem.map_gallery_filesystem
+    data_loader: map_gallery
+    filter_sets:
+        thumbnail:
+            filters:
+                thumbnail: { size: [420, 420], mode: inset }
+                auto_rotate: ~
+        preview:
+            filters:
+                downscale:
+                    max: [ 1980, 1280 ]

@@ -12,6 +12,7 @@ final class OpenMediaFromGallery implements Query
         private string $cartographer,
         private string $mapId,
         private string $filename,
+        private string $filter,
     ) {
     }
 
@@ -28,5 +29,10 @@ final class OpenMediaFromGallery implements Query
     public function filename(): string
     {
         return $this->filename;
+    }
+
+    public function filter(): string
+    {
+        return $this->filter;
     }
 }

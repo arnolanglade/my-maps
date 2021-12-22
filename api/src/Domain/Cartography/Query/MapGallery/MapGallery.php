@@ -12,7 +12,7 @@ interface MapGallery
     /**
      * @throws \LogicException
      */
-    public function open(string $mapId, string $fileName): ReadModel;
+    public function open(string $mapId, string $filter, string $fileName): ReadModel;
 
     public function openGallery(string $mapId): SetOfReadModel;
 }

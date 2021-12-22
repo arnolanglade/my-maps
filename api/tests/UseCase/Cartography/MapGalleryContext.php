@@ -100,6 +100,7 @@ class MapGalleryContext implements Context
             route: 'open_media_from_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
+                'filter' => 'thumbnail',
                 'filename' => "200x200-$photo",
             ],
         );    
@@ -117,8 +118,7 @@ class MapGalleryContext implements Context
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
         Assert::eq($this->httpResponse->headers->get('Content-Transfer-Encoding'), 'binary');
         Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
-        Assert::eq($this->httpResponse->headers->get('Content-Length'), 79207);
-        Assert::eq($this->mediaContent, \Safe\file_get_contents(__DIR__.'/Fixtures/photo.jpeg'));
+        Assert::notEmpty($this->mediaContent);
     }
 
     /**
@@ -145,7 +145,8 @@ class MapGalleryContext implements Context
             $this->httpResponse->getContent(),
             <<<JSON
             "@array@.repeat({
-                \"url\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/200x200-({$media})$#')\",
+                \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$media})$#')\",
+                \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/200x200-({$media})$#')\",
                 \"width\":200,
                 \"height\":200
             })"

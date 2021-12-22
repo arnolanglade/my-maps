@@ -16,6 +16,6 @@ final class OpenMediaFromGalleryHandler
 
     public function __invoke(OpenMediaFromGallery $query): ReadModel
     {
-        return $this->mapGallery->open($query->mapId(), $query->filename());
+        return $this->mapGallery->open($query->mapId(), $query->filter(), $query->filename());
     }
 }

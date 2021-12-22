@@ -22,8 +22,8 @@ final class WebOpenMediaFromGallery implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/gallery/{filename}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
-    public function __invoke(string $mapId, string $filename): Response
+    #[Route('/maps/{mapId}/gallery/{filter}/{filename}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
+    public function __invoke(string $mapId, string $filter, string $filename): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
@@ -33,6 +33,7 @@ final class WebOpenMediaFromGallery implements Controller
                 $cartographer,
                 $mapId,
                 $filename,
+                $filter
             ));
         } catch (HandlerFailedException) {
             return new Response(null, 204);

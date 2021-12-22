@@ -1,16 +1,18 @@
-import {Thumbnail} from "./map-gallery";
+import {GalleryItem} from "./map-gallery";
 
 describe('Thumbnail model', () => {
     test('it builds a thumbnail from state', async () => {
         expect(
-            Thumbnail.fromState({
-                url: 'http://localhost/map/photo.jpeg',
+            GalleryItem.fromState({
+                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                preview: 'http://localhost/map/preview/photo.jpeg',
                 width: 100,
                 height: 200,
             })
         ).toEqual(
-            new Thumbnail({
-                url: 'http://localhost/map/photo.jpeg',
+            new GalleryItem({
+                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                preview: 'http://localhost/map/preview/photo.jpeg',
                 width: 100,
                 height: 200,
             })
@@ -18,34 +20,36 @@ describe('Thumbnail model', () => {
     });
 
     test('it turns a thumbnail into a photo props', async () => {
-        const thumbnail = new Thumbnail({
-            url: 'http://localhost/map/photo.jpeg',
+        const thumbnail = new GalleryItem({
+            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+            preview: 'http://localhost/map/preview/photo.jpeg',
             width: 100,
             height: 200,
         });
 
         expect(
-            thumbnail.toPhotoProps()
+            thumbnail.toThumbnailGalleryItem()
         ).toEqual({
-            src: 'http://localhost/map/photo.jpeg',
-            key: 'http://localhost/map/photo.jpeg',
+            src: 'http://localhost/map/thumbnail/photo.jpeg',
+            key: 'http://localhost/map/thumbnail/photo.jpeg',
             width: 100,
             height: 200,
         });
     });
 
     test('it turns a thumbnail into a image gallery item', async () => {
-        const thumbnail = new Thumbnail({
-            url: 'http://localhost/map/photo.jpeg',
+        const thumbnail = new GalleryItem({
+            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+            preview: 'http://localhost/map/preview/photo.jpeg',
             width: 100,
             height: 200,
         });
 
         expect(
-            thumbnail.toImageGalleryItem()
+            thumbnail.toSideShowItem()
         ).toEqual({
-            original: 'http://localhost/map/photo.jpeg',
-            thumbnail: 'http://localhost/map/photo.jpeg',
+            original: 'http://localhost/map/preview/photo.jpeg',
+            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
         });
     });
 });

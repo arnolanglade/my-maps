@@ -1,11 +1,18 @@
 # Read the documentation: https://github.com/1up-lab/OneupFlysystemBundle/blob/release/3.x/Resources/doc/index.md
 oneup_flysystem:
     adapters:
-        map_gallery_adapter:
+        map_gallery:
+            awss3v3:
+                client: Aws\S3\S3Client
+                bucket: 'my-maps'
+        media_cache:
             awss3v3:
                 client: Aws\S3\S3Client
                 bucket: 'my-maps'
     filesystems:
-        map_gallery_filesystem:
-            adapter: map_gallery_adapter
+        map_gallery:
+            adapter: map_gallery
+            alias: League\Flysystem\Filesystem
+        media_cache:
+            adapter: media_cache
             alias: League\Flysystem\Filesystem

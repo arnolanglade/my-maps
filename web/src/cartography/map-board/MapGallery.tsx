@@ -6,7 +6,7 @@ import {Box, Button, ButtonGroup,} from '@material-ui/core';
 import {AddAPhoto, Close} from '@material-ui/icons';
 import {Map} from "./map/domain/map";
 import {getMap} from './map/use-cases/map';
-import {Thumbnail} from "./map-gallery/domain/map-gallery";
+import {GalleryItem} from "./map-gallery/domain/map-gallery";
 import {AuthContext} from "../../application/auth";
 import {getMapGallery, sendMediaToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
 import MapListDrawer from "./map/MapListDrawer";
@@ -19,7 +19,7 @@ const MapGallery: React.FC = () => {
     const history = useHistory();
     const { mapId } = useParams<{ mapId: string }>()
     const [map, setMap] = useState<Map>();
-    const [media, setMedia] = useState<Thumbnail[]>();
+    const [media, setMedia] = useState<GalleryItem[]>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
 
