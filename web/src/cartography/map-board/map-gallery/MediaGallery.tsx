@@ -1,5 +1,5 @@
 import React, {useCallback, useRef, useState} from "react";
-import {Thumbnail} from "./domain/map-gallery";
+import {GalleryItem} from "./domain/map-gallery";
 import {useIntl} from "react-intl";
 import ReactImageGallery from "react-image-gallery";
 import {Alert} from "@material-ui/lab";
@@ -8,7 +8,7 @@ import Gallery from "react-photo-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 
 const MediaGallery: React.FC<{
-    media: Thumbnail[] | undefined
+    media: GalleryItem[] | undefined
 }> = ({
           media
       }) => {
@@ -49,12 +49,12 @@ const MediaGallery: React.FC<{
                         }
                     }}
                     startIndex={currentImage}
-                    items={media.map((thumbnail: Thumbnail) => thumbnail.toImageGalleryItem())}
+                    items={media.map((thumbnail: GalleryItem) => thumbnail.toSideShowItem())}
                 />
             </Box>
 
             <Gallery
-                photos={media.map((thumbnail: Thumbnail) => thumbnail.toPhotoProps())}
+                photos={media.map((thumbnail: GalleryItem) => thumbnail.toThumbnailGalleryItem())}
                 onClick={openLightbox}
             />
         </>

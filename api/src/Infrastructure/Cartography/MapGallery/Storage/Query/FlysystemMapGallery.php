@@ -29,7 +29,7 @@ class FlysystemMapGallery implements MapGallery
         $mediaPath = "maps/{$mapId}/{$fileName}";
         $this->filterService->warmUpCache($mediaPath, $filter);
 
-        $filteredMediaPath = "/cache/thumbnail/$mediaPath";
+        $filteredMediaPath = "/cache/$filter/$mediaPath";
         if (false === $content = $this->mediaCacheFilesystem->readStream($filteredMediaPath)) {
             throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
         }

@@ -1,48 +1,42 @@
 import {PhotoProps} from "react-photo-gallery";
 import {ReactImageGalleryItem} from "react-image-gallery";
 
-export type ThumbnailState = {
-    url: string,
+export type GalleryItemState = {
+    thumbnail: string,
+    preview: string,
     width: number,
     height: number,
 }
 
-export class Thumbnail {
+export class GalleryItem {
     private state: {
-        url: string,
+        thumbnail: string,
+        preview: string,
         width: number,
         height: number,
     };
 
-    constructor(state: {
-        url: string,
-        width: number,
-        height: number,
-    }) {
+    constructor(state: GalleryItemState) {
         this.state = state;
     }
 
-    public static fromState(state: {
-        url: string,
-        width: number,
-        height: number,
-    }): Thumbnail {
-        return new Thumbnail(state);
+    public static fromState(state: GalleryItemState): GalleryItem {
+        return new GalleryItem(state);
     }
 
-    public toPhotoProps(): PhotoProps {
+    public toThumbnailGalleryItem(): PhotoProps {
         return {
-            src: this.state.url,
-            key: this.state.url,
+            src: this.state.thumbnail,
+            key: this.state.thumbnail,
             width: this.state.width,
             height: this.state.height,
         }
     }
 
-    public toImageGalleryItem(): ReactImageGalleryItem {
+    public toSideShowItem(): ReactImageGalleryItem {
         return {
-            original: this.state.url,
-            thumbnail: this.state.url,
+            original: this.state.preview,
+            thumbnail: this.state.thumbnail,
         }
     }
 }
