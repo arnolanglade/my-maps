@@ -15,8 +15,10 @@ liip_imagine:
     data_loader: map_gallery
     filter_sets:
         thumbnail:
-            quality: 90
-            format: png
             filters:
                 thumbnail: { size: [420, 420], mode: inset }
                 auto_rotate: ~
+        preview:
+            filters:
+                downscale:
+                    max: [ 1980, 1280 ]

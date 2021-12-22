@@ -24,10 +24,10 @@ class FlysystemMapGallery implements MapGallery
     ) {
     }
 
-    public function open(string $mapId, string $fileName): ReadModel
+    public function open(string $mapId, string $filter, string $fileName): ReadModel
     {
         $mediaPath = "maps/{$mapId}/{$fileName}";
-        $this->filterService->warmUpCache($mediaPath, 'thumbnail');
+        $this->filterService->warmUpCache($mediaPath, $filter);
 
         $filteredMediaPath = "/cache/thumbnail/$mediaPath";
         if (false === $content = $this->mediaCacheFilesystem->readStream($filteredMediaPath)) {
@@ -68,6 +68,7 @@ class FlysystemMapGallery implements MapGallery
                         'open_media_from_map_gallery',
                         [
                             'mapId' => $mapId,
+                            'filter' => 'thumbnail',
                             'filename' => $filename,
                         ],
                         UrlGeneratorInterface::ABSOLUTE_URL
