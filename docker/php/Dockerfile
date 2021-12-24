@@ -106,6 +106,10 @@ FROM base AS prod
 
 ENV APP_ENV=prod \
     PHP_CONF_OPCACHE_VALIDATE_TIMESTAMP=0 \
+    APP_SECRET=default \
+    KDRIVE_ID=default \
+    KDRIVE_LOGIN=default \
+    KDRIVE_PASSWORD=default \
     APP_DEBUG=0
 
 WORKDIR /srv/my-maps/
