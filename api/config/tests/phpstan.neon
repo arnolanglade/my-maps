@@ -1,5 +1,5 @@
 parameters:
-    excludes_analyse:
+    excludePaths:
         - %currentWorkingDirectory%/src/Infrastructure/Application/Migrations/*
 includes:
 	- %currentWorkingDirectory%/vendor/thecodingmachine/phpstan-safe-rule/phpstan-safe-rule.neon
