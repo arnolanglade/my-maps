@@ -1,17 +1,17 @@
 import React, {useCallback, useRef, useState} from "react";
-import {GalleryItem} from "./domain/map-gallery";
+import {Gallery} from "./domain/map-gallery";
 import {useIntl} from "react-intl";
 import ReactImageGallery from "react-image-gallery";
 import {Alert} from "@material-ui/lab";
 import {Box} from "@material-ui/core";
-import Gallery from "react-photo-gallery";
+import ThumbnailGallery from "react-photo-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 
 const MediaGallery: React.FC<{
-    media: GalleryItem[] | undefined
+    mapGallery: Gallery | undefined
 }> = ({
-          media
-      }) => {
+    mapGallery
+}) => {
     const {formatMessage} = useIntl();
     const [currentImage, setCurrentImage] = useState<number>(0);
     const [viewerIsOpen, setViewerIsOpen] = useState('none');
@@ -28,11 +28,11 @@ const MediaGallery: React.FC<{
         setViewerIsOpen('none');
     };
 
-    if (undefined === media) {
+    if (undefined === mapGallery) {
         return null;
     }
 
-    if (media.length === 0) {
+    if (mapGallery.length === 0) {
         return (
             <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
         )
@@ -49,12 +49,12 @@ const MediaGallery: React.FC<{
                         }
                     }}
                     startIndex={currentImage}
-                    items={media.map((thumbnail: GalleryItem) => thumbnail.toSideShowItem())}
+                    items={mapGallery.previews()}
                 />
             </Box>
 
-            <Gallery
-                photos={media.map((thumbnail: GalleryItem) => thumbnail.toThumbnailGalleryItem())}
+            <ThumbnailGallery
+                photos={mapGallery.thumbnails()}
                 onClick={openLightbox}
             />
         </>

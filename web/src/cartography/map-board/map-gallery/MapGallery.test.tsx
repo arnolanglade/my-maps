@@ -9,7 +9,7 @@ describe('Media gallery', () => {
             <IntlProvider locale='en' messages={{
                 "cartography.mediaGalleryEmpty": "Your gallery is empty",
             }}>
-                <MediaGallery media={[]} />
+                <MediaGallery mapGallery={[]} />
             </IntlProvider>
         );
 
