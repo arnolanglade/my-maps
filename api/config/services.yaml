@@ -131,12 +131,13 @@ services:
     League\Flysystem\FilesystemInterface $mediaCacheFilesystem: '@oneup_flysystem.media_cache_filesystem'
     League\Flysystem\FilesystemInterface $mapGalleryFilesystem: '@oneup_flysystem.map_gallery_filesystem'
     MyMaps\Domain\Cartography\Command\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command\FlysystemMapGallery'
-    MyMaps\Domain\Cartography\Query\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemMapGallery'
+    MyMaps\Domain\Cartography\Query\Media\MediaGallery: '@MyMaps\Infrastructure\Cartography\Media\Storage\Query\FlysystemMediaGallery'
+    MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemMapGallery'
 
     MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGalleryHandler:
+    MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMediaHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:

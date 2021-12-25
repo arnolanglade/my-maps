@@ -1,6 +1,6 @@
 import React from 'react';
 import {render, waitFor} from '@testing-library/react';
-import MapGallery from "./MapGallery";
+import MapGalleryBoard from "./MapGalleryBoard";
 import {MemoryRouter, Route} from "react-router-dom";
 import IntlProvider from "../../application/i18n";
 import {AuthContext} from "../../application/auth";
@@ -19,7 +19,7 @@ describe('Map gallery',() => {
                     isPremiumCartographer: () => false,
                 }}>
                     <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526/gallery"]}>
-                        <MapGallery/>
+                        <MapGalleryBoard/>
                         <Route
                             path="*"
                             render={({history, location}) => {

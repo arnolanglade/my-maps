@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\Media;
-use MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGallery;
+use MyMaps\Domain\Cartography\Query\Media\Medium;
+use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMedia;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,8 +28,8 @@ final class WebOpenMediaFromGallery implements Controller
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         try {
-            /** @var Media $media */
-            $media = $this->queryBus->handle(new OpenMediaFromGallery(
+            /** @var Medium $media */
+            $media = $this->queryBus->handle(new OpenMedia(
                 $cartographer,
                 $mapId,
                 $filename,

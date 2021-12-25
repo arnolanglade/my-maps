@@ -1,15 +1,14 @@
-import {Map} from "../../map/domain/map";
-import {GalleryItem, GalleryItemState} from "../domain/map-gallery";
+import {MapGallery} from "../domain/map-gallery";
 import HttpClient from "../../../../application/http/HttpClient";
 
 const httpClient: HttpClient = new HttpClient();
 
-export const getMapGallery = async (mapId: string): Promise<GalleryItem[]> => {
+export const getMapGallery = async (mapId: string): Promise<MapGallery> => {
     const response = await httpClient.get(`/maps/${mapId}/gallery`);
 
-    return response.data.map((thumbnail: GalleryItemState) => GalleryItem.fromState(thumbnail));
+    return new MapGallery(response.data);
 }
 
-export const sendMediaToMapGalleryConfig = (map?: Map): {url: string} => { 
-    return { url: `/api/maps/${map?.mapId()}/gallery` } 
+export const sendMediaToMapGalleryConfig = (mapId: string): {url: string} => {
+    return { url: `/api/maps/${mapId}/gallery` }
 }

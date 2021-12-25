@@ -1,42 +1,44 @@
 import {PhotoProps} from "react-photo-gallery";
 import {ReactImageGalleryItem} from "react-image-gallery";
 
-export type GalleryItemState = {
+export type MediaState = {
     thumbnail: string,
     preview: string,
     width: number,
     height: number,
 }
 
-export class GalleryItem {
-    private state: {
-        thumbnail: string,
-        preview: string,
-        width: number,
-        height: number,
-    };
+export type MapGalleryState = {
+    name: string,
+    media: MediaState[],
+}
 
-    constructor(state: GalleryItemState) {
-        this.state = state;
+export class MapGallery {
+    public readonly mapName: string;
+    private media: MediaState[];
+
+    constructor(state: MapGalleryState) {
+        this.mapName = state.name;
+        this.media = state.media;
     }
 
-    public static fromState(state: GalleryItemState): GalleryItem {
-        return new GalleryItem(state);
+    public thumbnails(): PhotoProps[] {
+        return this.media.map((item: MediaState) => ({
+            src: item.thumbnail,
+            key: item.thumbnail,
+            width: item.width,
+            height: item.height,
+        }));
     }
 
-    public toThumbnailGalleryItem(): PhotoProps {
-        return {
-            src: this.state.thumbnail,
-            key: this.state.thumbnail,
-            width: this.state.width,
-            height: this.state.height,
-        }
+    public previews(): ReactImageGalleryItem[] {
+        return this.media.map((item: MediaState) => ({
+            original: item.preview,
+            thumbnail: item.thumbnail,
+        }));
     }
 
-    public toSideShowItem(): ReactImageGalleryItem {
-        return {
-            original: this.state.preview,
-            thumbnail: this.state.thumbnail,
-        }
+    public hasMedia(): boolean {
+        return this.media.length !== 0;
     }
 }

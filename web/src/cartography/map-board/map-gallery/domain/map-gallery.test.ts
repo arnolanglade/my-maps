@@ -1,55 +1,85 @@
-import {GalleryItem} from "./map-gallery";
+import {MapGallery} from "./map-gallery";
 
-describe('Thumbnail model', () => {
-    test('it builds a thumbnail from state', async () => {
-        expect(
-            GalleryItem.fromState({
+export const aGalleryWithoutMedia = () => new MapGallery({
+    name: 'map name',
+    media: [],
+});
+
+export const aMapGallery = (state = {}) => new MapGallery({
+    ...{
+        name: 'map name',
+        media: [
+            {
                 thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                 preview: 'http://localhost/map/preview/photo.jpeg',
                 width: 100,
                 height: 200,
-            })
-        ).toEqual(
-            new GalleryItem({
-                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-                preview: 'http://localhost/map/preview/photo.jpeg',
+            }
+        ],
+    },
+    ...state
+});
+
+describe('Gallery model', () => {
+    test('has a map name', async () => {
+        const gallery = aMapGallery({name: 'map name'});
+
+        expect(gallery.mapName).toEqual('map name');
+    });
+
+    test('should turn a gallery item into thumbnails', async () => {
+        const gallery = aMapGallery({
+            items: [
+                {
+                    thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                    preview: 'http://localhost/map/preview/photo.jpeg',
+                    width: 100,
+                    height: 200,
+                }
+            ]
+        });
+
+        expect(gallery.thumbnails()).toEqual([
+            {
+                src: 'http://localhost/map/thumbnail/photo.jpeg',
+                key: 'http://localhost/map/thumbnail/photo.jpeg',
                 width: 100,
                 height: 200,
-            })
-        );
+            }
+        ]);
     });
 
-    test('it turns a thumbnail into a photo props', async () => {
-        const thumbnail = new GalleryItem({
-            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-            preview: 'http://localhost/map/preview/photo.jpeg',
-            width: 100,
-            height: 200,
+    test('should turn a gallery item into previews', async () => {
+        const gallery = aMapGallery({
+            items: [
+                {
+                    thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                    preview: 'http://localhost/map/preview/photo.jpeg',
+                    width: 100,
+                    height: 200,
+                }
+            ]
         });
 
-        expect(
-            thumbnail.toThumbnailGalleryItem()
-        ).toEqual({
-            src: 'http://localhost/map/thumbnail/photo.jpeg',
-            key: 'http://localhost/map/thumbnail/photo.jpeg',
-            width: 100,
-            height: 200,
-        });
+        expect(gallery.previews()).toEqual([
+            {
+                original: 'http://localhost/map/preview/photo.jpeg',
+                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+            }
+        ]);
     });
 
-    test('it turns a thumbnail into a image gallery item', async () => {
-        const thumbnail = new GalleryItem({
-            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-            preview: 'http://localhost/map/preview/photo.jpeg',
-            width: 100,
-            height: 200,
+    describe('hasMedia method', () => {
+        test('should return false if the gallery does not have any media', async () => {
+            const gallery = aGalleryWithoutMedia();
+
+            expect(gallery.hasMedia()).toEqual(false);
         });
 
-        expect(
-            thumbnail.toSideShowItem()
-        ).toEqual({
-            original: 'http://localhost/map/preview/photo.jpeg',
-            thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+        test('should return true if the gallery does not have any media', async () => {
+            const gallery = aMapGallery();
+
+            expect(gallery.hasMedia()).toEqual(true);
         });
     });
 });

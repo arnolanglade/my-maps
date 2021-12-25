@@ -139,17 +139,20 @@ class MapGalleryContext implements Context
      */
     public function theMapGalleryHasTheMedia($mapName, $media)
     {     
-        $media = implode('|', $media);   
+        $mediaRegexPart = implode('|', $media);
 
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
-            "@array@.repeat({
-                \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$media})$#')\",
-                \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/200x200-({$media})$#')\",
-                \"width\":200,
-                \"height\":200
-            })"
+            {
+                "name": "$mapName",
+                "media": "@array@.repeat({
+                    \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$mediaRegexPart})$#')\",
+                    \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/200x200-({$mediaRegexPart})$#')\",
+                    \"width\":200,
+                    \"height\":200
+                })"
+            }
             JSON
         );
 
@@ -164,7 +167,10 @@ class MapGalleryContext implements Context
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
-            []
+            {
+                "name": "@string@",
+                "media": []
+            }
             JSON
         );
 

@@ -7,12 +7,23 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-interface MapGallery
+final class MapGallery implements ReadModel
 {
-    /**
-     * @throws \LogicException
-     */
-    public function open(string $mapId, string $filter, string $fileName): ReadModel;
+    public function __construct(
+        private string $mapName,
+        private SetOfReadModel $media,
+    ) {
+    }
 
-    public function openGallery(string $mapId): SetOfReadModel;
+    /**
+     * @return array{name: string, items: array<int, array{thumbnail: string, preview: string, width: int, height: int}>}
+     */
+    public function normalize(): array
+    {
+        /* @phpstan-ignore-next-line */
+        return [
+            'name' => $this->mapName,
+            'media' => $this->media->normalize(),
+        ];
+    }
 }

@@ -1,5 +1,5 @@
-Feature: Media gallery
-  In order to keep my memories
+Feature: Map gallery
+  In order to gather all pictures related to a map
   As cartographer
   I need to add media to the map gallery
 
