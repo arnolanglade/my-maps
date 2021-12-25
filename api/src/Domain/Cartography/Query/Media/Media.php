@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\MapGallery;
+namespace MyMaps\Domain\Cartography\Query\Media;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 

@@ -10,7 +10,7 @@ use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Query\MapGallery\Media;
+use MyMaps\Domain\Cartography\Query\Media\Media;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;

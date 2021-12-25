@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
+namespace Specification\MyMaps\Domain\Cartography\Query\Media;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\Media;
+use MyMaps\Domain\Cartography\Query\Media\Media;
 use PhpSpec\ObjectBehavior;
 
 class MediaSpec extends ObjectBehavior
