@@ -6,12 +6,9 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
-use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Query\Media\Media;
-use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
@@ -19,35 +16,10 @@ use Symfony\Component\Routing\RouterInterface;
 class FlysystemMapGallery implements MapGallery
 {
     public function __construct(
-        private FilterService $filterService,
-        private FilesystemInterface $mediaCacheFilesystem,
         private FilesystemInterface $mapGalleryFilesystem,
         private Connection $connection,
         private RouterInterface $router,
     ) {
-    }
-
-    public function open(string $mapId, string $filter, string $fileName): ReadModel
-    {
-        $mediaPath = "maps/{$mapId}/{$fileName}";
-        $this->filterService->warmUpCache($mediaPath, $filter);
-
-        $filteredMediaPath = "/cache/$filter/$mediaPath";
-        if (false === $content = $this->mediaCacheFilesystem->readStream($filteredMediaPath)) {
-            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
-        }
-        if (false === $mimeType = $this->mediaCacheFilesystem->getMimetype($filteredMediaPath)) {
-            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
-        }
-        if (false === $fileSize = $this->mediaCacheFilesystem->getSize($filteredMediaPath)) {
-            throw new \LogicException("You cannot open the medium {$filteredMediaPath}");
-        }
-
-        return new Media(
-            $mimeType,
-            $fileSize,
-            $content,
-        );
     }
 
     public function openGallery(string $mapId): Gallery

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Media\Media;
-use MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMediaFromGallery;
+use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMediaFromGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;

@@ -167,7 +167,10 @@ class MapGalleryContext implements Context
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
-            []
+            {
+                "name": "@string@",
+                "items": []
+            }
             JSON
         );
 

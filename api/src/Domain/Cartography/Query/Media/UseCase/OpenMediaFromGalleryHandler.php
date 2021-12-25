@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\MapGallery\UseCase;
+namespace MyMaps\Domain\Cartography\Query\Media\UseCase;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
+use MyMaps\Domain\Cartography\Query\Media\MediaGallery;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 final class OpenMediaFromGalleryHandler
 {
     public function __construct(
-        private MapGallery $mapGallery
+        private MediaGallery $mediaGallery
     ) {
     }
 
     public function __invoke(OpenMediaFromGallery $query): ReadModel
     {
-        return $this->mapGallery->open($query->mapId(), $query->filter(), $query->filename());
+        return $this->mediaGallery->open($query->mapId(), $query->filter(), $query->filename());
     }
 }

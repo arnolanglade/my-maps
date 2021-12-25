@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\MapGallery\UseCase;
+namespace MyMaps\Domain\Cartography\Query\Media\UseCase;
 
 use MyMaps\Libraries\MessageBus\Query\Query;
 
