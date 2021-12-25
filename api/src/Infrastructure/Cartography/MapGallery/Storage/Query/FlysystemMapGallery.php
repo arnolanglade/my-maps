@@ -8,12 +8,12 @@ use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
-use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
+use MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 
-class FlysystemMapGallery implements MapGallery
+class FlysystemMapGallery implements MapGalleries
 {
     public function __construct(
         private FilesystemInterface $mapGalleryFilesystem,
