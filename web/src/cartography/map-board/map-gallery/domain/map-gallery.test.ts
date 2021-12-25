@@ -1,13 +1,13 @@
-import {Gallery} from "./map-gallery";
+import {MapGallery} from "./map-gallery";
 
-export const aGalleryWithoutMedia = () => new Gallery({
+export const aGalleryWithoutMedia = () => new MapGallery({
     name: 'map name',
     items: [],
 });
 
 describe('Gallery model', () => {
     test('has a map name', async () => {
-        const gallery = new Gallery({
+        const gallery = new MapGallery({
             name: 'map name',
             items: []
         });
@@ -16,7 +16,7 @@ describe('Gallery model', () => {
     });
 
     test('should turn a gallery item into thumbnails', async () => {
-        const gallery = new Gallery({
+        const gallery = new MapGallery({
             name: 'map name',
             items: [
                 {
@@ -40,7 +40,7 @@ describe('Gallery model', () => {
     });
 
     test('should turn a gallery item into previews', async () => {
-        const gallery = new Gallery({
+        const gallery = new MapGallery({
             name: 'map name',
             items: [
                 {
@@ -63,7 +63,7 @@ describe('Gallery model', () => {
 
     describe('hasMedia method', () => {
         test('should return false if the gallery does not have any media', async () => {
-            const gallery = new Gallery({
+            const gallery = new MapGallery({
                 name: 'map name',
                 items: []
             });
@@ -71,7 +71,7 @@ describe('Gallery model', () => {
         });
 
         test('should return true if the gallery does not have any media', async () => {
-            const gallery = new Gallery({
+            const gallery = new MapGallery({
                 name: 'map name',
                 items: [
                     {

@@ -1,5 +1,5 @@
 import React, {useCallback, useRef, useState} from "react";
-import {Gallery} from "./domain/map-gallery";
+import {MapGallery} from "./domain/map-gallery";
 import {useIntl} from "react-intl";
 import ReactImageGallery from "react-image-gallery";
 import {Alert} from "@material-ui/lab";
@@ -8,7 +8,7 @@ import ThumbnailGallery from "react-photo-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 
 const MediaGallery: React.FC<{
-    mapGallery: Gallery | undefined
+    mapGallery: MapGallery | undefined
 }> = ({
     mapGallery
 }) => {

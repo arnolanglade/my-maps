@@ -1,29 +1,29 @@
 import {PhotoProps} from "react-photo-gallery";
 import {ReactImageGalleryItem} from "react-image-gallery";
 
-export type GalleryItemState = {
+export type MediaState = {
     thumbnail: string,
     preview: string,
     width: number,
     height: number,
 }
 
-export type GalleryState = {
+export type MapGalleryState = {
     name: string,
-    items: GalleryItemState[],
+    items: MediaState[],
 }
 
-export class Gallery {
+export class MapGallery {
     public readonly mapName: string;
-    private media: GalleryItemState[];
+    private media: MediaState[];
 
-    constructor(state: GalleryState) {
+    constructor(state: MapGalleryState) {
         this.mapName = state.name;
         this.media = state.items;
     }
 
     public thumbnails(): PhotoProps[] {
-        return this.media.map((item: GalleryItemState) => ({
+        return this.media.map((item: MediaState) => ({
             src: item.thumbnail,
             key: item.thumbnail,
             width: item.width,
@@ -32,7 +32,7 @@ export class Gallery {
     }
 
     public previews(): ReactImageGalleryItem[] {
-        return this.media.map((item: GalleryItemState) => ({
+        return this.media.map((item: MediaState) => ({
             original: item.preview,
             thumbnail: item.thumbnail,
         }));

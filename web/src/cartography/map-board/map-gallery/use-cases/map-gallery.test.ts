@@ -1,4 +1,4 @@
-import {Gallery} from "../domain/map-gallery";
+import {MapGallery} from "../domain/map-gallery";
 import {getMapGallery} from "./map-gallery";
 import {HttpMock} from "../../../../setupTests";
 
@@ -18,7 +18,7 @@ describe('Map gallery use cases', () => {
 
         const mapGallery = await getMapGallery('97b64904-c7c7-48c9-8eb7-77ad72b6a380');
 
-        expect(mapGallery).toEqual(new Gallery({
+        expect(mapGallery).toEqual(new MapGallery({
             name: 'map name',
             items: [
                 {
