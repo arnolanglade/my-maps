@@ -6,8 +6,8 @@ namespace MyMaps\Infrastructure\Cartography\Media\Storage\Query;
 
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
-use MyMaps\Domain\Cartography\Query\Media\Medium;
 use MyMaps\Domain\Cartography\Query\Media\MediaGallery;
+use MyMaps\Domain\Cartography\Query\Media\Medium;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
 class FlysystemMediaGallery implements MediaGallery
