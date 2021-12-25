@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
+use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
+use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Media;
@@ -20,6 +22,7 @@ class FlysystemMapGallery implements MapGallery
         private FilterService $filterService,
         private FilesystemInterface $mediaCacheFilesystem,
         private FilesystemInterface $mapGalleryFilesystem,
+        private Connection $connection,
         private RouterInterface $router,
     ) {
     }
@@ -47,13 +50,10 @@ class FlysystemMapGallery implements MapGallery
         );
     }
 
-    public function openGallery(string $mapId): SetOfReadModel
+    public function openGallery(string $mapId): Gallery
     {
-        try {
-            $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
-        } catch (\Throwable $e) {
-            return SetOfReadModel::empty();
-        }
+        $mapName = $this->fetchMapName($mapId);
+        $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
 
         $context = $this->router->getContext();
         $context->setBaseUrl('/api');
@@ -97,6 +97,27 @@ class FlysystemMapGallery implements MapGallery
             }
         })($media);
 
-        return new SetOfReadModel($generator);
+        return new Gallery(
+            $mapName,
+            new SetOfReadModel($generator)
+        );
+    }
+
+    private function fetchMapName(string $mapId): string
+    {
+        try {
+            $statement = $this->connection->executeQuery(
+                'SELECT name FROM map WHERE "mapId" = :mapId',
+                ['mapId' => $mapId]
+            );
+        } catch (\Exception $e) {
+            throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+        }
+
+        if (false === $map = $statement->fetchOne()) {
+            throw new \LogicException('Cannot get the map name');
+        }
+
+        return $map;
     }
 }

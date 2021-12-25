@@ -4,6 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
 
 use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
 use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use PhpSpec\ObjectBehavior;
 
@@ -25,6 +26,11 @@ class GallerySpec extends ObjectBehavior
             );
         };
         $this->beConstructedWith('map name', new SetOfReadModel($galleryItemGenerator()));
+    }
+
+    function it is a read model()
+    {
+        $this->shouldImplement(ReadModel::class);
     }
 
     function it is initializable()

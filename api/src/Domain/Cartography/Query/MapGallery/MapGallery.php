@@ -14,5 +14,5 @@ interface MapGallery
      */
     public function open(string $mapId, string $filter, string $fileName): ReadModel;
 
-    public function openGallery(string $mapId): SetOfReadModel;
+    public function openGallery(string $mapId): Gallery;
 }
