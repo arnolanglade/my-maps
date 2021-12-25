@@ -2,23 +2,23 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
-use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
+use MyMaps\Domain\Cartography\Query\MapGallery\Media;
+use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use PhpSpec\ObjectBehavior;
 
-class GallerySpec extends ObjectBehavior
+class MapGallerySpec extends ObjectBehavior
 {
     function let () {
         $galleryItemGenerator = function() {
-            yield new GalleryItem(
+            yield new Media(
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,
                 300
             );
-            yield new GalleryItem(
+            yield new Media(
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,
@@ -35,7 +35,7 @@ class GallerySpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Gallery::class);
+        $this->shouldHaveType(MapGallery::class);
     }
 
     function it normalizes the name of the map()

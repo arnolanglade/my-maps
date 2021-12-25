@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-final class Gallery implements ReadModel
+final class MapGallery implements ReadModel
 {
     public function __construct(
         private string $mapName,

@@ -6,8 +6,8 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
-use MyMaps\Domain\Cartography\Query\MapGallery\Gallery;
-use MyMaps\Domain\Cartography\Query\MapGallery\GalleryItem;
+use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
+use MyMaps\Domain\Cartography\Query\MapGallery\Media;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -22,7 +22,7 @@ class FlysystemMapGallery implements MapGalleries
     ) {
     }
 
-    public function openGallery(string $mapId): Gallery
+    public function openGallery(string $mapId): MapGallery
     {
         $mapName = $this->fetchMapName($mapId);
         $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
@@ -58,7 +58,7 @@ class FlysystemMapGallery implements MapGalleries
 
                     \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium['path'], $matches);
 
-                    yield new GalleryItem(
+                    yield new Media(
                         $thumbnailUrl,
                         $previewUrl,
                         (int) $matches['width'],
@@ -69,7 +69,7 @@ class FlysystemMapGallery implements MapGalleries
             }
         })($media);
 
-        return new Gallery(
+        return new MapGallery(
             $mapName,
             new SetOfReadModel($generator)
         );
