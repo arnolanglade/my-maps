@@ -2,13 +2,13 @@ import {MapGallery} from "./map-gallery";
 
 export const aGalleryWithoutMedia = () => new MapGallery({
     name: 'map name',
-    items: [],
+    media: [],
 });
 
 export const aMapGallery = (state = {}) => new MapGallery({
     ...{
         name: 'map name',
-        items: [
+        media: [
             {
                 thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                 preview: 'http://localhost/map/preview/photo.jpeg',

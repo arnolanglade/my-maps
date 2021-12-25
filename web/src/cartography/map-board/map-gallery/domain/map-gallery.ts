@@ -10,7 +10,7 @@ export type MediaState = {
 
 export type MapGalleryState = {
     name: string,
-    items: MediaState[],
+    media: MediaState[],
 }
 
 export class MapGallery {
@@ -19,7 +19,7 @@ export class MapGallery {
 
     constructor(state: MapGalleryState) {
         this.mapName = state.name;
-        this.media = state.items;
+        this.media = state.media;
     }
 
     public thumbnails(): PhotoProps[] {

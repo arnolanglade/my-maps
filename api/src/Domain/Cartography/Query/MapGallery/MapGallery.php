@@ -22,7 +22,7 @@ final class MapGallery implements ReadModel
     {
         return [
             'name' => $this->mapName,
-            'items' => $this->galleryItems->normalize(),
+            'media' => $this->galleryItems->normalize(),
         ];
     }
 }
