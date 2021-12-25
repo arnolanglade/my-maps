@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Media\Media;
+use MyMaps\Domain\Cartography\Query\Media\Medium;
 use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMedia;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
@@ -28,7 +28,7 @@ final class WebOpenMediaFromGallery implements Controller
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         try {
-            /** @var Media $media */
+            /** @var Medium $media */
             $media = $this->queryBus->handle(new OpenMedia(
                 $cartographer,
                 $mapId,

@@ -11,7 +11,7 @@ final class MapGallery implements ReadModel
 {
     public function __construct(
         private string $mapName,
-        private SetOfReadModel $galleryItems,
+        private SetOfReadModel $media,
     ) {
     }
 
@@ -22,7 +22,7 @@ final class MapGallery implements ReadModel
     {
         return [
             'name' => $this->mapName,
-            'media' => $this->galleryItems->normalize(),
+            'media' => $this->media->normalize(),
         ];
     }
 }

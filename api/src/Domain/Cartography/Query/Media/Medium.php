@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\Media;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-final class Media implements ReadModel
+final class Medium implements ReadModel
 {
     /**
      * @param resource $content
