@@ -15,15 +15,15 @@ export type GalleryState = {
 
 export class Gallery {
     public readonly mapName: string;
-    private items: GalleryItemState[];
+    private media: GalleryItemState[];
 
     constructor(state: GalleryState) {
         this.mapName = state.name;
-        this.items = state.items;
+        this.media = state.items;
     }
 
     public thumbnails(): PhotoProps[] {
-        return this.items.map((item: GalleryItemState) => ({
+        return this.media.map((item: GalleryItemState) => ({
             src: item.thumbnail,
             key: item.thumbnail,
             width: item.width,
@@ -32,9 +32,13 @@ export class Gallery {
     }
 
     public previews(): ReactImageGalleryItem[] {
-        return this.items.map((item: GalleryItemState) => ({
+        return this.media.map((item: GalleryItemState) => ({
             original: item.preview,
             thumbnail: item.thumbnail,
         }));
+    }
+
+    public hasMedia(): boolean {
+        return this.media.length !== 0;
     }
 }

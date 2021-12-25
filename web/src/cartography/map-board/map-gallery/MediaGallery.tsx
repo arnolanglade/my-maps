@@ -32,7 +32,7 @@ const MediaGallery: React.FC<{
         return null;
     }
 
-    if (mapGallery.length === 0) {
+    if (mapGallery.hasMedia() === 0) {
         return (
             <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
         )
