@@ -2,7 +2,7 @@ import React from 'react';
 import {render, screen} from '@testing-library/react';
 import MediaGallery from "./MediaGallery";
 import IntlProvider from "../../../application/i18n";
-import {aGallery, aGalleryWithoutMedia} from "./domain/map-gallery.test";
+import {aMapGallery, aGalleryWithoutMedia} from "./domain/map-gallery.test";
 
 describe('Media gallery', () => {
     test('it displays a message when there is no media', () => {

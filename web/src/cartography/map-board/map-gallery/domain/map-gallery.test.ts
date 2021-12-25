@@ -5,19 +5,30 @@ export const aGalleryWithoutMedia = () => new MapGallery({
     items: [],
 });
 
+export const aMapGallery = (state = {}) => new MapGallery({
+    ...{
+        name: 'map name',
+        items: [
+            {
+                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                preview: 'http://localhost/map/preview/photo.jpeg',
+                width: 100,
+                height: 200,
+            }
+        ],
+    },
+    ...state
+});
+
 describe('Gallery model', () => {
     test('has a map name', async () => {
-        const gallery = new MapGallery({
-            name: 'map name',
-            items: []
-        });
+        const gallery = aMapGallery({name: 'map name'});
 
         expect(gallery.mapName).toEqual('map name');
     });
 
     test('should turn a gallery item into thumbnails', async () => {
-        const gallery = new MapGallery({
-            name: 'map name',
+        const gallery = aMapGallery({
             items: [
                 {
                     thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
@@ -27,9 +38,8 @@ describe('Gallery model', () => {
                 }
             ]
         });
-        expect(
-            gallery.thumbnails()
-        ).toEqual([
+
+        expect(gallery.thumbnails()).toEqual([
             {
                 src: 'http://localhost/map/thumbnail/photo.jpeg',
                 key: 'http://localhost/map/thumbnail/photo.jpeg',
@@ -40,8 +50,7 @@ describe('Gallery model', () => {
     });
 
     test('should turn a gallery item into previews', async () => {
-        const gallery = new MapGallery({
-            name: 'map name',
+        const gallery = aMapGallery({
             items: [
                 {
                     thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
@@ -51,9 +60,8 @@ describe('Gallery model', () => {
                 }
             ]
         });
-        expect(
-            gallery.previews()
-        ).toEqual([
+
+        expect(gallery.previews()).toEqual([
             {
                 original: 'http://localhost/map/preview/photo.jpeg',
                 thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
@@ -63,25 +71,14 @@ describe('Gallery model', () => {
 
     describe('hasMedia method', () => {
         test('should return false if the gallery does not have any media', async () => {
-            const gallery = new MapGallery({
-                name: 'map name',
-                items: []
-            });
+            const gallery = aGalleryWithoutMedia();
+
             expect(gallery.hasMedia()).toEqual(false);
         });
 
         test('should return true if the gallery does not have any media', async () => {
-            const gallery = new MapGallery({
-                name: 'map name',
-                items: [
-                    {
-                        thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-                        preview: 'http://localhost/map/preview/photo.jpeg',
-                        width: 100,
-                        height: 200,
-                    }
-                ]
-            });
+            const gallery = aMapGallery();
+
             expect(gallery.hasMedia()).toEqual(true);
         });
     });
