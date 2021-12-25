@@ -90,6 +90,7 @@ class FlysystemMapGallery implements MapGalleries
             throw new \LogicException('Cannot get the map name');
         }
 
+        /* @phpstan-ignore-next-line */
         return $map;
     }
 }

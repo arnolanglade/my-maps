@@ -20,6 +20,7 @@ final class MapGallery implements ReadModel
      */
     public function normalize(): array
     {
+        /* @phpstan-ignore-next-line */
         return [
             'name' => $this->mapName,
             'media' => $this->media->normalize(),
