@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Media\Media;
-use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMediaFromGallery;
+use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMedia;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,7 +29,7 @@ final class WebOpenMediaFromGallery implements Controller
 
         try {
             /** @var Media $media */
-            $media = $this->queryBus->handle(new OpenMediaFromGallery(
+            $media = $this->queryBus->handle(new OpenMedia(
                 $cartographer,
                 $mapId,
                 $filename,
