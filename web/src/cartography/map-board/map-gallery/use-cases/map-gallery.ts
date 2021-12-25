@@ -1,4 +1,3 @@
-import {Map} from "../../map/domain/map";
 import {MapGallery} from "../domain/map-gallery";
 import HttpClient from "../../../../application/http/HttpClient";
 
