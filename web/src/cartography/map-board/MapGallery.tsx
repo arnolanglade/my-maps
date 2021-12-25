@@ -4,9 +4,7 @@ import {useIntl} from "react-intl";
 import PageLayout from "../common/PageLayout";
 import {Box, Button, ButtonGroup,} from '@material-ui/core';
 import {AddAPhoto, Close} from '@material-ui/icons';
-import {Map} from "./map/domain/map";
-import {getMap} from './map/use-cases/map';
-import {Gallery, GalleryItem} from "./map-gallery/domain/map-gallery";
+import {Gallery} from "./map-gallery/domain/map-gallery";
 import {AuthContext} from "../../application/auth";
 import {getMapGallery, sendMediaToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
 import MapListDrawer from "./map/MapListDrawer";
@@ -18,7 +16,6 @@ const MapGallery: React.FC = () => {
     const authContext = useContext(AuthContext);
     const history = useHistory();
     const { mapId } = useParams<{ mapId: string }>()
-    const [map, setMap] = useState<Map>();
     const [mapGallery, setMapGallery] = useState<Gallery>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
@@ -30,9 +27,6 @@ const MapGallery: React.FC = () => {
         }
 
         (async (): Promise<void> => {
-            const map = await getMap(mapId);
-            setMap(map);
-
             const mapGallery = await getMapGallery(mapId);
             setMapGallery(mapGallery);
         })();
@@ -52,10 +46,14 @@ const MapGallery: React.FC = () => {
         setMapListDrawerState(false);
     };
 
+    if (!mapGallery) {
+        return null;
+    }
+
     return (
         <>
             <PageLayout
-                title={map?.name()}
+                title={mapGallery.mapName}
                 onOpenMenu={() => {
                     setMapListDrawerState(!isMapListDrawerOpen);
                 }}
@@ -71,7 +69,7 @@ const MapGallery: React.FC = () => {
                             variant="contained"
                             color="default"
                             startIcon={<Close />}
-                            onClick={() => { history.push(`/maps/${map?.mapId()}`) }}
+                            onClick={() => { history.push(`/maps/${mapId}`) }}
                         >
                             {formatMessage({id: 'cartography.backToTheMap'})}
                         </Button>
@@ -89,7 +87,7 @@ const MapGallery: React.FC = () => {
                 <DropzoneDialog
                     open={addMediaDialogState}
                     closeAddMediaDialog={closeAddMediaDialog}
-                    getUploadParams={() => sendMediaToMapGalleryConfig(map)}
+                    getUploadParams={() => sendMediaToMapGalleryConfig(mapId)}
                 />
                 
                 <MediaGallery mapGallery={mapGallery} />

@@ -1,5 +1,10 @@
 import {Gallery} from "./map-gallery";
 
+export const aGalleryWithoutMedia = () => new Gallery({
+    name: 'map name',
+    items: [],
+});
+
 describe('Gallery model', () => {
     test('has a map name', async () => {
         const gallery = new Gallery({
