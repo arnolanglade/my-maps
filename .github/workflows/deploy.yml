@@ -1,4 +1,4 @@
-name: Deploy main branch
+name: Deploy on production
 
 on:
     pull_request:
@@ -14,9 +14,13 @@ jobs:
               uses: actions/checkout@v2
 
             - name: Run tests
+              env:
+                  USER_ID: 1001
+                  GROUP_ID: 116
+                  COMPOSE_FILE: docker-compose.yaml:docker-compose.dev.yaml
               run: |
                   sudo docker/install-docker-compose.sh
-                  USER_ID=1001 GROUP_ID=116 COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml make up-dev dependencies db db-migration web-tests api-tests down-dev
+                  make up-dev dependencies db db-migration web-tests api-tests down-dev
 
             - name: Database backup
               env:
