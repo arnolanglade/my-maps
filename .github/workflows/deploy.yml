@@ -43,6 +43,9 @@ jobs:
         runs-on: ubuntu-latest
         needs: [run-front-test, run-back-test]
         steps:
+            - name: Checkout source code
+              uses: actions/checkout@v2
+
             - name: Database backup
               env:
                   POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
