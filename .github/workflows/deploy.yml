@@ -1,27 +1,48 @@
 name: Deploy on production
 
 on:
-    pull_request:
-        types: [closed]
+    push:
+        branches:
+            - main
 
 jobs:
-    deploy:
-        name: Deploy main branch
+    run-front-test:
+        name: Run tests front
         runs-on: ubuntu-latest
-        if: github.event.pull_request.merged == true
         steps:
             - name: Checkout source code
               uses: actions/checkout@v2
 
-            - name: Run tests
+            - name: Run tests front
               env:
                   USER_ID: 1001
                   GROUP_ID: 116
                   COMPOSE_FILE: docker-compose.yaml:docker-compose.dev.yaml
               run: |
                   sudo docker/install-docker-compose.sh
-                  make up-dev dependencies db db-migration web-tests api-tests down-dev
+                  make web/node_modules web-tests
 
+    run-back-test:
+        name: Run back front
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v2
+
+            - name: Run back tests
+              env:
+                  USER_ID: 1001
+                  GROUP_ID: 116
+                  COMPOSE_FILE: docker-compose.yaml:docker-compose.dev.yaml
+              run: |
+                  sudo docker/install-docker-compose.sh
+                  make up-dev api/vendor db db-migration api-tests down-dev
+
+    backup-database:
+        name: Database backup
+        runs-on: ubuntu-latest
+        needs: [run-front-test, run-back-test]
+        steps:
             - name: Database backup
               env:
                   POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
@@ -43,6 +64,14 @@ jobs:
               with:
                   name: pg-backup
                   path: dump.sql
+
+    deploy:
+        name: Deploy main branch
+        runs-on: ubuntu-latest
+        needs: [backup-database]
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v2
 
             - name: Deploy application to VPS
               env:
