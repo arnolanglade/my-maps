@@ -21,7 +21,7 @@ final class WebGetAllMarkerCategoryDataGridRows implements Controller
     #[Route('/admin/categories', name: 'get_all_marker_category_data_grid_rows', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $response = $this->queryBus->handle(new GetAllMarkerCategoryDataGridRows($cartographer))->normalize();
 
         return new JsonResponse($response);

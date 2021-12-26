@@ -27,7 +27,7 @@ final class WebChangeMarkerCategoryIcon implements Controller
     {
         /** @var ChangeCategoryIcon $command */
         $command = $this->serializer->deserialize($request->getContent(), ChangeCategoryIcon::class, 'json');
-        $command->administrator = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $command->administrator = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         $this->commandBus->handle($command);
 

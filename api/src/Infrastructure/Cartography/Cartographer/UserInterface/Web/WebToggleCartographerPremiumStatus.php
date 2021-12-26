@@ -40,7 +40,7 @@ final class WebToggleCartographerPremiumStatus implements Controller
             [
                 AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
                     ToggleCartographerPremiumStatus::class => [
-                        'administrator' => $this->tokenStorage->getToken()?->getUsername() ?? '',
+                        'administrator' => $this->tokenStorage->getToken()?->getUserIdentifier() ?? '',
                     ],
                 ],
             ]

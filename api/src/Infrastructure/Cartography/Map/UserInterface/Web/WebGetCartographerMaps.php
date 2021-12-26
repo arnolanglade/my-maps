@@ -24,7 +24,7 @@ final class WebGetCartographerMaps implements Controller
     #[Route('/maps', name: 'map_list', format: 'json', methods: ['GET'])]
     public function __invoke(Request $request): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $response = $this->queryBus->handle(new GetCartographerMaps($cartographer))->normalize();
 
         return new JsonResponse($response);

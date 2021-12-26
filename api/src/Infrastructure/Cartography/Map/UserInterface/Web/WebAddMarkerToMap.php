@@ -39,7 +39,7 @@ final class WebAddMarkerToMap implements Controller
             [
                 AbstractNormalizer::DEFAULT_CONSTRUCTOR_ARGUMENTS => [
                     AddMarkerToMap::class => [
-                        'cartographer' => $this->tokenStorage->getToken()?->getUsername() ?? '',
+                        'cartographer' => $this->tokenStorage->getToken()?->getUserIdentifier() ?? '',
                     ],
                 ],
             ]

@@ -31,7 +31,7 @@ final class WebCreateMap implements Controller
         /** @var CreateMap $command */
         $command = $this->serializer->deserialize($request->getContent(), CreateMap::class, 'json');
         $command->mapId = Uuid::uuid4()->toString();
-        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $command->cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         $this->commandBus->handle($command);
 

@@ -31,7 +31,7 @@ final class WebEditMarkerOnMap implements Controller
     {
         /** @var EditMarkerOnMap $command */
         $command = $this->serializer->deserialize($request->getContent(), EditMarkerOnMap::class, 'json');
-        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $command->cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         $this->commandBus->handle($command);
 

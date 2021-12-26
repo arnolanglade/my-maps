@@ -28,7 +28,7 @@ final class WebEditMap implements Controller
     {
         /** @var EditMap $command */
         $command = $this->serializer->deserialize($request->getContent(), EditMap::class, 'json');
-        $command->cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $command->cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         $this->commandBus->handle($command);
 

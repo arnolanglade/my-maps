@@ -24,7 +24,7 @@ final class WebOpenMapAccessibleTroughLink implements Controller
     #[Route('/maps/{mapId}/through-link', name: 'open_map_accessible_through_link', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         try {
             $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer, true))->normalize();
         } catch (HandlerFailedException) {

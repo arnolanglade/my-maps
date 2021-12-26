@@ -26,7 +26,7 @@ final class WebDeleteMarkerFromMap implements Controller
     #[Route('/maps/{mapId}/markers/{markerId}', name: 'delete_marker_from_map', format: 'json', methods: ['DELETE'])]
     public function __invoke(string $mapId, string $markerId): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         $this->commandBus->handle(new DeleteMarkerFromMap($mapId, $markerId, $cartographer));
 

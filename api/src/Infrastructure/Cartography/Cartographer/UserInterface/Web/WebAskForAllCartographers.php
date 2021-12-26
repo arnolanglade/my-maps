@@ -23,7 +23,7 @@ final class WebAskForAllCartographers implements Controller
     #[Route('/cartographers', name: 'ask_for_all_cartographers', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $response = $this->queryBus->handle(new AskForAllCartographers($cartographer))->normalize();
 
         return new JsonResponse($response);

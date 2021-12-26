@@ -23,7 +23,7 @@ final class WebOpenProfile implements Controller
     #[Route('/cartographers/profile', name: 'open_profile', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $response = $this->queryBus->handle(new OpenProfile($cartographer))->normalize();
 
         return new JsonResponse($response);

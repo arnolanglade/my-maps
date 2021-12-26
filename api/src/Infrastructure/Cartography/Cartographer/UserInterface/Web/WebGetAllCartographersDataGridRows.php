@@ -23,7 +23,7 @@ final class WebGetAllCartographersDataGridRows implements Controller
     #[Route('/admin/cartographers', name: 'get_all_cartographers_data_grid_rows', format: 'json', methods: ['GET'])]
     public function __invoke(): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         $response = $this->queryBus->handle(new GetAllCartographersDataGridRows($cartographer))->normalize();
 
         return new JsonResponse($response);

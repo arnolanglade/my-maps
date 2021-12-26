@@ -24,7 +24,7 @@ final class WebOpenMap implements Controller
     #[Route('/maps/{mapId}', name: 'open_map', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId): Response
     {
-        $cartographer = $this->tokenStorage->getToken()?->getUsername() ?? '';
+        $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
         try {
             $response = $this->queryBus->handle(new OpenMap($mapId, $cartographer, false))->normalize();
         } catch (HandlerFailedException) {
