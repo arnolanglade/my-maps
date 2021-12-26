@@ -1,15 +1,17 @@
-name: Start my maps
+name: Start mymaps.world
 
 on: [workflow_dispatch]
 
 jobs:
     pr-approval:
-        name: Up container for prod env
+        name: Up all docker containers (prod env)
         runs-on: ubuntu-latest
 
         steps:
             - name: Checkout code
               uses: actions/checkout@v2
 
-            - name: Prepare the app for dev purposes
+            - name: Up all docker containers
+              env:
+                  DOCKER_HOST: 'ssh://debian@vps784960.ovh.net'
               run: make up-prod
