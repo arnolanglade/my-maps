@@ -12,7 +12,6 @@ services:
 
     web:
         container_name: 'my-maps-web'
-        restart: 'always'
         build:
             context: '.'
             dockerfile: './docker/web/Dockerfile'

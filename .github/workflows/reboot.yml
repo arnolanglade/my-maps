@@ -1,0 +1,17 @@
+name: Start mymaps.world
+
+on: [workflow_dispatch]
+
+jobs:
+    pr-approval:
+        name: Up all docker containers (prod env)
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v2
+
+            - name: Up all docker containers
+              env:
+                  DOCKER_HOST: 'ssh://debian@vps784960.ovh.net'
+              run: make up-prod
