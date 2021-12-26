@@ -3,7 +3,3 @@ oneup_flysystem:
         map_gallery:
             custom:
                 service: 'Infomaniak\KDrive\KDriveAdapter'
-
-        media_cache:
-            custom:
-                service: 'Infomaniak\KDrive\KDriveAdapter'
