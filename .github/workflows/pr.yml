@@ -1,4 +1,4 @@
-name: PR approval workflow
+name: [Depecated] PR approval workflow
 
 on: [workflow_dispatch]
 
