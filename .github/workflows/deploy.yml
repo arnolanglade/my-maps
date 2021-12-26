@@ -51,7 +51,6 @@ jobs:
                   KDRIVE_LOGIN: ${{ secrets.KDRIVE_LOGIN }}
                   KDRIVE_PASSWORD: ${{ secrets.KDRIVE_PASSWORD }}
               run: |
-                  export APP_SECRET=8ENdN7ijr5RvtkbDc3mVZiWsYgwB5EKEHv
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
                   eval $(ssh-agent -s)
                   echo "${{ secrets.SSH_PRIVATE_KEY }}" | tr -d '\r' | ssh-add -
