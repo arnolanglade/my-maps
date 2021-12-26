@@ -1,0 +1,15 @@
+name: Start my maps
+
+on: [workflow_dispatch]
+
+jobs:
+    pr-approval:
+        name: Up container for prod env
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v2
+
+            - name: Prepare the app for dev purposes
+              run: make up-prod
