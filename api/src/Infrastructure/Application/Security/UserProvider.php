@@ -38,7 +38,7 @@ final class UserProvider implements UserProviderInterface
     public function refreshUser(UserInterface $user): UserInterface
     {
         try {
-            $account = $this->accounts->getByUsername(new Username($user->getUsername()));
+            $account = $this->accounts->getByUsername(new Username($user->getUserIdentifier()));
 
             return $account->toUser();
         } catch (UnknownAccount) {
