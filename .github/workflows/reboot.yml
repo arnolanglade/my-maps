@@ -13,6 +13,14 @@ jobs:
 
             - name: Up all docker containers
               env:
+                  POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+                  POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+                  POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+                  MAILER_DSN: ${{ secrets.MAILER_DSN }}
+                  APP_SECRET: ${{ secrets.APP_SECRET }}
+                  KDRIVE_ID: ${{ secrets.KDRIVE_ID }}
+                  KDRIVE_LOGIN: ${{ secrets.KDRIVE_LOGIN }}
+                  KDRIVE_PASSWORD: ${{ secrets.KDRIVE_PASSWORD }}
                   DOCKER_HOST: 'ssh://debian@vps784960.ovh.net'
               run: |
                   which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )
