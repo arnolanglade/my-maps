@@ -29,7 +29,7 @@ final class Role implements \Stringable
 
     public function isAdmin(): bool
     {
-        return $this->role === self::ROLE_ADMIN;
+        return self::ROLE_ADMIN === $this->role;
     }
 
     /**
