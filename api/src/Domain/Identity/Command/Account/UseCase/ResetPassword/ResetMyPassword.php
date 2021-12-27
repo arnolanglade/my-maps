@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword;
 
+use MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\RenewalPasswordTokenShouldBeGenerated;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -15,7 +16,7 @@ final class ResetMyPassword implements Command
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\PasswordShouldBeValid", 'validate'])]
         private string $password,
         private string $secondPassword,
-        #[ValidationRule\RenewalPasswordTokenShouldBeGenerated(groups: ['Business'])]
+        #[RenewalPasswordTokenShouldBeGenerated(groups: ['Business'])]
         private string $token
     ) {
     }
