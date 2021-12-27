@@ -8,11 +8,11 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Assert\GroupSequence(['ResetMyPassword', 'Business'])]
-#[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", 'validate'])]
+#[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\BothPasswordShouldMatch", 'validate'])]
 final class ResetMyPassword implements Command
 {
     public function __construct(
-        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", 'validate'])]
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\PasswordShouldBeValid", 'validate'])]
         private string $password,
         private string $secondPassword,
         #[ValidationRule\RenewalPasswordTokenShouldBeGenerated(groups: ['Business'])]

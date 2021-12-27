@@ -8,7 +8,7 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Assert\GroupSequence(['CreateAnAccount', 'Business'])]
-#[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\BothPasswordShouldMatch", 'validate'])]
+#[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\BothPasswordShouldMatch", 'validate'])]
 final class CreateAnAccount implements Command
 {
     public function __construct(
@@ -16,10 +16,10 @@ final class CreateAnAccount implements Command
         #[ValidationRule\UsernameShouldBeUnique(groups: ['Business'])]
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\Superficial\UsernameShouldBeValid", 'validate'])]
         private string $username,
-        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\EmailShouldBeValid", 'validate'])]
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\EmailShouldBeValid", 'validate'])]
         private string $email,
         private string $password,
-        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\Superficial\PasswordShouldBeValid", 'validate'])]
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\PasswordShouldBeValid", 'validate'])]
         private string $secondPassword,
         private bool $isAdmin = false
     ) {
