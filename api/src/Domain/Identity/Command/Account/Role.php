@@ -6,23 +6,26 @@ namespace MyMaps\Domain\Identity\Command\Account;
 
 final class Role implements \Stringable
 {
+    private const ROLE_USER = 'ROLE_USER';
+    private const ROLE_ADMIN = 'ROLE_ADMIN';
+
     public function __construct(private string $role)
     {
     }
 
     public static function user(): self
     {
-        return new self('ROLE_USER');
+        return new self(self::ROLE_USER);
     }
 
     public static function admin(): self
     {
-        return new self('ROLE_ADMIN');
+        return new self(self::ROLE_ADMIN);
     }
 
     public function isAdmin(): bool
     {
-        return $this->role === 'ROLE_ADMIN';
+        return $this->role === self::ROLE_ADMIN;
     }
 
     /**
