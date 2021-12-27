@@ -20,6 +20,11 @@ final class Role implements \Stringable
         return new self('ROLE_ADMIN');
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'ROLE_ADMIN';
+    }
+
     /**
      * @return string[]
      */

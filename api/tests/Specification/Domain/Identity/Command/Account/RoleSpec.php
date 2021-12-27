@@ -27,12 +27,17 @@ class RoleSpec extends ObjectBehavior
         $this::admin()->shouldBeLike(new Role('ROLE_ADMIN'));
     }
 
-    function it turns a user role into an array of symfony role()
+    function it retuns true if the account has an admin role()
     {
-        $this->toSymfonyRole()->shouldReturn(['ROLE_USER']);
+        $this::admin()->isAdmin()->shouldReturn(true);
     }
 
-    function it turns a admin role into an array of symfony role()
+    function it retuns false if the account does not have an admin role()
+    {
+        $this::user()->isAdmin()->shouldReturn(false);
+    }
+
+    function it turns a user role into an array of symfony role()
     {
         $this->toSymfonyRole()->shouldReturn(['ROLE_USER']);
     }

@@ -110,7 +110,7 @@ final class Account
 
     public function isAdmin(): bool
     {
-        return 'ROLE_ADMIN' === (string) $this->role;
+        return $this->role->isAdmin();
     }
 
     /**
