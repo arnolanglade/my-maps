@@ -11,6 +11,7 @@ use MyMaps\Domain\Identity\Command\Account\PasswordReset;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordTokenGenerated;
 use MyMaps\Domain\Identity\Command\Account\Role;
+use MyMaps\Domain\Identity\Command\Account\UserGrantedToNewRole;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use PhpSpec\ObjectBehavior;
 use Symfony\Component\Security\Core\User\InMemoryUser;
@@ -94,6 +95,21 @@ class AccountSpec extends ObjectBehavior
             'renewalPasswordToken' => null,
             'role' => 'ROLE_ADMIN',
         ]);
+    }
+
+    function it grant a account to another role()
+    {
+        $this->grantRole('ROLE_USER');
+
+        $this->hasSameState(new Account(
+            new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
+            new Username('arn0'),
+            new Email('al@gmail.com'),
+            new Password('$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu'),
+            Role::user()
+        ))->shouldReturn(true);
+
+        $this->hasRecordedEvent(UserGrantedToNewRole::class)->shouldReturn(true);
     }
 
     function it generates a renewal token if a user asks for a new password()

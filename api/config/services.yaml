@@ -43,6 +43,9 @@ services:
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
+    MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole\GrantRoleHandler:
+        tags: [ { name: messenger.message_handler, bus: command.bus } ]
+
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 

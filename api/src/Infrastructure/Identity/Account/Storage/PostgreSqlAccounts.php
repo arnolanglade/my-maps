@@ -73,7 +73,7 @@ class PostgreSqlAccounts implements Accounts
             INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken", "role") 
             VALUES (:accountId, :username, :email, :password, :renewalPasswordToken, :role)
             ON CONFLICT ("accountId")
-            DO UPDATE SET password = :password, "renewalPasswordToken" = :renewalPasswordToken
+            DO UPDATE SET password = :password, "renewalPasswordToken" = :renewalPasswordToken, role = :role
         SQL;
 
         $this->executeQuery($sql, $account->toState());

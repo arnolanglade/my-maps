@@ -101,6 +101,14 @@ final class Account
         $this->recordEvent(new PasswordReset($this->accountId, $this->username, $this->password, $oldPassword));
     }
 
+    public function grantRole(string $role): void
+    {
+        $this->role = new Role($role);
+
+        $this->recordEvent(new UserGrantedToNewRole($this->accountId, $this->role));
+
+    }
+
     /**
      * @return array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, role: string}
      */

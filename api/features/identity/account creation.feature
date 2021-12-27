@@ -86,3 +86,10 @@ Feature: Create an account to access the application
     Given Pepito has an account without any renewal password token
     When Pepito tries to reset his password
     Then Pepito gets the error "You cannot reset your password, please ask for password renewal"
+
+### Grant to new role
+  Scenario: An admin can grant a user to a new role
+    Given an administrator account "arn0"
+    And a user account "Pepito"
+    When "arn0" grants "Pepito" to admin role
+    Then Pepito is an admin

@@ -7,8 +7,13 @@ namespace MyMaps\Tests\UseCase\Identity;
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Identity\Command\Account\Account;
+use MyMaps\Domain\Identity\Command\Account\AccountId;
+use MyMaps\Domain\Identity\Command\Account\Email;
+use MyMaps\Domain\Identity\Command\Account\Password;
 use MyMaps\Domain\Identity\Command\Account\RenewalPasswordToken;
+use MyMaps\Domain\Identity\Command\Account\Role;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
+use MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole\GrantRole;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPassword;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPassword;
 use MyMaps\Domain\Identity\Command\Account\Username;
@@ -420,5 +425,60 @@ class AccountCreationContext implements Context
             'notheNewPassword1',
             'c3f2783b-607b-4a21-aed3-c92104ea0b83'
         ));
+    }
+
+    /**
+     * @Given an administrator account :username
+     */
+    public function anAdministratorAccount($username)
+    {
+        $account = new Account(
+            new AccountId('05dd4d19-b260-4193-8c79-7827a523e661'),
+            new Username($username),
+            new Email('email@gmail.com'),
+            Password::fromString('Password1'),
+            Role::admin(),
+        );
+
+        $this->accounts->add($account);
+    }
+
+    /**
+     * @Given a user account :username
+     */
+    public function aUserAccount($username)
+    {
+        $this->commandBus->handle(
+            new CreateAnAccount(
+                'df0a103f-69c1-4753-89e1-503af0a12894',
+                $username,
+                'email@gmail.com',
+                'Password1',
+                'Password1'
+            )
+        );
+    }
+
+    /**
+     * @When :administrator grants :user to admin role
+     */
+    public function grantsToAdminRole($administrator, $user)
+    {
+        $this->commandBus->handle(
+            new GrantRole(
+                $administrator,
+                $user,
+                'ROLE_ADMIN',
+            )
+        );
+    }
+
+    /**
+     * @Then :username is an admin
+     */
+    public function pepitosIsAnAdmin($username)
+    {
+        $account = $this->accounts->getByUsername(new Username($username));
+        Assert::eq($account->toUser()->getRoles(), ['ROLE_ADMIN'], 'The user should be granted to admin');
     }
 }
