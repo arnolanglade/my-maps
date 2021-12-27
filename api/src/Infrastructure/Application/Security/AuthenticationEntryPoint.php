@@ -11,8 +11,8 @@ use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface
 
 final class AuthenticationEntryPoint implements AuthenticationEntryPointInterface
 {
-    public function start(Request $request, AuthenticationException $authException = null)
+    public function start(Request $request, AuthenticationException $authException = null): Response
     {
-        return new Response('', Response::HTTP_UNAUTHORIZED);
+        return new Response('Unauthorized', Response::HTTP_UNAUTHORIZED);
     }
 }

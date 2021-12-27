@@ -1,5 +1,7 @@
 liip_imagine:
     driver: "imagick"
+    twig:
+        mode: 'lazy'
     resolvers:
         map_gallery:
             flysystem:

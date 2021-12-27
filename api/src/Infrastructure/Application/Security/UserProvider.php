@@ -21,7 +21,7 @@ final class UserProvider implements UserProviderInterface
     /**
      * {@inheritdoc}
      */
-    public function loadUserByUsername(string $username): UserInterface
+    public function loadUserByIdentifier(string $username): UserInterface
     {
         try {
             $account = $this->accounts->getByUsername(new Username($username));
