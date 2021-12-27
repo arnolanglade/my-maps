@@ -198,7 +198,7 @@ class CartographerContext implements Context
      */
     public function pepitoIsAPremiumCartographer($username)
     {
-        Assert::eq( $this->response->getStatusCode(), 200);
+        Assert::eq($this->response->getStatusCode(), 200);
 
         $cartographer = $this->cartographers->get(new Username($username));
 

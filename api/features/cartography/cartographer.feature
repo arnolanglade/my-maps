@@ -41,8 +41,13 @@ Feature: Cartographer
     When Laure tries to grant Pepito to premium cartographer
     Then Pepito gets the error "Only administrator can perform this action"
 
+  @BFF
   Scenario: Administrators toggles cartographer premium status
+    Given an administrator account "arn0"
+    Given a user account "Pepito"
+    Given a user account "Laure"
     Given an administrator "arn0"
     And the following cartographers "Pepito, Laure"
     When arn0 grants Pepito to premium cartographer
     Then Pepito is a premium cartographer
+    And Pepito is an premium user

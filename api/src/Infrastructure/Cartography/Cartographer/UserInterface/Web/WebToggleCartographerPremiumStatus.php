@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatus;
+use MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole\GrantRole;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -47,6 +48,12 @@ final class WebToggleCartographerPremiumStatus implements Controller
         );
 
         $this->commandBus->handle($command);
+
+        if ($command->isPremium()) {
+            $this->commandBus->handle(new GrantRole($command->administrator(), $command->cartographer(), 'ROLE_PREMIUM'));
+        } else {
+            $this->commandBus->handle(new GrantRole($command->administrator(), $command->cartographer(), 'ROLE_USER'));
+        }
 
         return new JsonResponse();
     }

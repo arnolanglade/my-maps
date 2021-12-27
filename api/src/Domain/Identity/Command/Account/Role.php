@@ -8,10 +8,11 @@ final class Role implements \Stringable
 {
     private const ROLE_USER = 'ROLE_USER';
     private const ROLE_ADMIN = 'ROLE_ADMIN';
+    private const ROLE_PREMIUM = 'ROLE_PREMIUM';
 
     public function __construct(private string $role)
     {
-        if (!\in_array($this->role, [self::ROLE_ADMIN, self::ROLE_USER])) {
+        if (!\in_array($this->role, [self::ROLE_ADMIN, self::ROLE_USER, self::ROLE_PREMIUM])) {
             throw new \InvalidArgumentException('The given role does not exit');
         }
     }

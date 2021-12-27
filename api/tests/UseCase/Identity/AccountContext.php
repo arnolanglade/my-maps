@@ -498,6 +498,15 @@ class AccountContext implements Context
     }
 
     /**
+     * @Then :username is an premium user
+     */
+    public function pepitosIsAPremiumUSer($username)
+    {
+        $account = $this->accounts->getByUsername(new Username($username));
+        Assert::eq($account->toUser()->getRoles(), ['ROLE_PREMIUM'], 'The user should be granted to premium role');
+    }
+
+    /**
      * @When :administrator tries to grant :user to unknown role
      */
     public function grantsToUnknownRole($administrator, $user)
