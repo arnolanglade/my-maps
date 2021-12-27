@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
+namespace MyMaps\Infrastructure\Cartography\Media\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Media\Medium;
 use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMedia;
@@ -14,7 +14,7 @@ use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class WebOpenMediaFromGallery implements Controller
+final class WebOpenMedia implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,
@@ -22,7 +22,7 @@ final class WebOpenMediaFromGallery implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/gallery/{filter}/{filename}', name: 'open_media_from_map_gallery', format: 'json', methods: ['GET'])]
+    #[Route('/maps/{mapId}/gallery/{filter}/{filename}', name: 'open_media', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId, string $filter, string $filename): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';

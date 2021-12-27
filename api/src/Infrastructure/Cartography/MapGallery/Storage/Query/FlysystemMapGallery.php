@@ -37,7 +37,7 @@ class FlysystemMapGallery implements MapGalleries
                     $filename = $fileInfo->getBasename();
 
                     $thumbnailUrl = $this->router->generate(
-                        'open_media_from_map_gallery',
+                        'open_media',
                         [
                             'mapId' => $mapId,
                             'filter' => 'thumbnail',
@@ -47,7 +47,7 @@ class FlysystemMapGallery implements MapGalleries
                     );
 
                     $previewUrl = $this->router->generate(
-                        'open_media_from_map_gallery',
+                        'open_media',
                         [
                             'mapId' => $mapId,
                             'filter' => 'preview',

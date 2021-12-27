@@ -97,7 +97,7 @@ class MapGalleryContext implements Context
     {
         ob_start();
         $this->httpResponse = $this->httpClient->login($cartographer)->get(
-            route: 'open_media_from_map_gallery',
+            route: 'open_media',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
                 'filter' => 'thumbnail',
