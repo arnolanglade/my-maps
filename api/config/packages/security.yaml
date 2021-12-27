@@ -25,10 +25,16 @@ security:
                 always_remember_me: true
             entry_point: 'MyMaps\Infrastructure\Application\Security\AuthenticationEntryPoint'
     access_control:
+        ### Test
         - { path: '/test_validation_errors_serialization', roles: 'PUBLIC_ACCESS' }
+        ### PUBLIC
         - { path: '^/login', roles: 'PUBLIC_ACCESS' }
         - { path: '^/account', roles: 'PUBLIC_ACCESS' }
         - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/through-link$', roles: 'PUBLIC_ACCESS', methods: ['GET'] }
         - { path: '^/categories', roles: 'PUBLIC_ACCESS', methods: ['GET'] }
-        - { path: '^/admin', roles: 'ROLE_ADMIN'}
+        ### ADMIN
+        - { path: '^/admin', roles: 'ROLE_ADMIN' }
+        ### PREMIUM USER
+        - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/gallery', roles: 'ROLE_PREMIUM_USER', methods: ['GET'] }
+        ### USER
         - { path: '^/', roles: 'ROLE_USER' }

@@ -96,7 +96,7 @@ class MapGalleryContext implements Context
     public function pepitoOpensAFromTheGallery($cartographer, $photo, $mapName)
     {
         ob_start();
-        $this->httpResponse = $this->httpClient->login($cartographer)->get(
+        $this->httpResponse = $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
             route: 'open_media',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -126,7 +126,7 @@ class MapGalleryContext implements Context
      */
     public function pepitoOpensGallery($cartographer, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($cartographer)->get(
+        $this->httpResponse = $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
             route: 'open_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],

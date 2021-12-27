@@ -105,6 +105,21 @@ class CartographerContext implements Context
     }
 
     /**
+     * @Given a premium cartographer :cartographers
+     */
+    public function theFollowingPremiumCartographers($cartographers)
+    {
+        foreach ($cartographers as $cartographer) {
+            $this->cartographers->add(new Cartographer(
+                new Username($cartographer),
+                new Email("$cartographer@gmail.com"),
+                IsPremium::yes(),
+                IsAdmin::no(),
+            ));
+        }
+    }
+
+    /**
      * @Given an administrator :cartographers
      * @Given the following administrators :cartographers
      */
