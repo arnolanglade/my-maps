@@ -9,7 +9,7 @@ class RoleSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(false);
+        $this->beConstructedWith('ROLE_USER');
     }
 
     function it is initializable()
@@ -19,12 +19,12 @@ class RoleSpec extends ObjectBehavior
 
     function it build an user role()
     {
-        $this::user()->shouldBeLike(new Role(false));
+        $this::user()->shouldBeLike(new Role('ROLE_USER'));
     }
 
     function it build an admin role()
     {
-        $this::admin()->shouldBeLike(new Role(true));
+        $this::admin()->shouldBeLike(new Role('ROLE_ADMIN'));
     }
 
     function it turns a user role into an array of symfony role()
@@ -34,12 +34,11 @@ class RoleSpec extends ObjectBehavior
 
     function it turns a admin role into an array of symfony role()
     {
-        $this->beConstructedWith(true);
-        $this->toSymfonyRole()->shouldReturn(['ROLE_USER', 'ROLE_ADMINISTRATOR']);
+        $this->toSymfonyRole()->shouldReturn(['ROLE_USER']);
     }
 
     function it turns a role into a string()
     {
-        $this->__toString()->shouldReturn('0');
+        $this->__toString()->shouldReturn('ROLE_USER');
     }
 }

@@ -51,14 +51,14 @@ final class Account
     public static function fromState(array $state): self
     {
         /* @phpstan-ignore-next-line */
-        return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken', 'isAdmin']))
+        return (new State($state, ['accountId', 'username', 'email', 'password', 'renewalPasswordToken', 'role']))
             ->toObject(function (array $state) {
                 $account = new self(
                     new AccountId($state['accountId']),
                     new Username($state['username']),
                     new Email($state['email']),
                     new Password($state['password']),
-                    new Role((bool) $state['isAdmin']),
+                    new Role($state['role']),
                     null === $state['renewalPasswordToken'] ? null : new RenewalPasswordToken($state['renewalPasswordToken'])
                 );
 
@@ -112,7 +112,7 @@ final class Account
             'email' => (string) $this->email,
             'password' => (string) $this->password,
             'renewalPasswordToken' => null === $this->renewalPasswordToken ? null : (string) $this->renewalPasswordToken,
-            'isAdmin' => (string) $this->role,
+            'role' => (string) $this->role,
         ];
     }
 

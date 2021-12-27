@@ -51,7 +51,7 @@ class AccountSpec extends ObjectBehavior
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
             'renewalPasswordToken' => '4b3403665fea6',
-            'isAdmin' => '0',
+            'role' => 'ROLE_USER',
         ]);
 
         $account->shouldHaveType(Account::class);
@@ -92,7 +92,7 @@ class AccountSpec extends ObjectBehavior
             'email' => 'al@gmail.com',
             'password' => '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
             'renewalPasswordToken' => null,
-            'isAdmin' => '1',
+            'role' => 'ROLE_ADMIN',
         ]);
     }
 
@@ -129,7 +129,7 @@ class AccountSpec extends ObjectBehavior
         $this->toUser()->shouldBeLike(new InMemoryUser(
             'arn0',
             '$2y$10$JqfiXNdcuWErfiy5pAJ4O.wKsfic14RsVnVbP/rsdMJJyA9Hg9RCu',
-            ['ROLE_USER', 'ROLE_ADMINISTRATOR']
+            ['ROLE_ADMIN']
         ));
     }
 }

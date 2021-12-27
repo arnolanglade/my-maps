@@ -6,18 +6,18 @@ namespace MyMaps\Domain\Identity\Command\Account;
 
 final class Role implements \Stringable
 {
-    public function __construct(private bool $isAdmin)
+    public function __construct(private string $role)
     {
     }
 
     public static function user(): self
     {
-        return new self(false);
+        return new self('ROLE_USER');
     }
 
     public static function admin(): self
     {
-        return new self(true);
+        return new self('ROLE_ADMIN');
     }
 
     /**
@@ -25,11 +25,11 @@ final class Role implements \Stringable
      */
     public function toSymfonyRole(): array
     {
-        return $this->isAdmin ? ['ROLE_USER', 'ROLE_ADMINISTRATOR'] : ['ROLE_USER'];
+        return [$this->role];
     }
 
     public function __toString(): string
     {
-        return $this->isAdmin ? '1' : '0';
+        return $this->role;
     }
 }

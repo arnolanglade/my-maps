@@ -25,7 +25,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByEmail(Email $email): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE email = :email',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "role" FROM account WHERE email = :email',
             ['email' => (string) $email]
         );
 
@@ -40,7 +40,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByToken(RenewalPasswordToken $token): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "role" FROM account WHERE "renewalPasswordToken" = :renewalPasswordToken',
             ['renewalPasswordToken' => (string) $token]
         );
 
@@ -55,7 +55,7 @@ class PostgreSqlAccounts implements Accounts
     public function getByUsername(Username $username): Account
     {
         $statement = $this->executeQuery(
-            'SELECT "accountId", username, email, password, "renewalPasswordToken", "isAdmin" FROM account WHERE username = :username',
+            'SELECT "accountId", username, email, password, "renewalPasswordToken", "role" FROM account WHERE username = :username',
             ['username' => (string) $username]
         );
 
@@ -70,8 +70,8 @@ class PostgreSqlAccounts implements Accounts
     public function add(Account $account): void
     {
         $sql = <<<SQL
-            INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken", "isAdmin") 
-            VALUES (:accountId, :username, :email, :password, :renewalPasswordToken, :isAdmin)
+            INSERT INTO account ("accountId", username, email, password, "renewalPasswordToken", "role") 
+            VALUES (:accountId, :username, :email, :password, :renewalPasswordToken, :role)
             ON CONFLICT ("accountId")
             DO UPDATE SET password = :password, "renewalPasswordToken" = :renewalPasswordToken
         SQL;
