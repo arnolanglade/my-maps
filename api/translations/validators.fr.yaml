@@ -4,6 +4,7 @@ account.emailShouldBeValid: "Le courriel n'est pas valide, exemple: mary@mail.co
 account.passwordShouldBeValid: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre"
 account.usernameShouldBeValid: "Le nom d'utilisateur est trop court, il doit contenir au moins 3 caractères"
 account.renewalTokenPasswordShouldBeGenerated: "ous ne pouvez pas réinitialiser votre mot de passe, demandez d'abord un renouvellement de mot de passe"
+account.roleDoesNotExist: "Le rôle n\'existe pas, les rôles disponibles sont ROLE_ADMIN, ROLE_USER"
 cartographer.emailShouldBeValid: "Le courriel n'est pas valide, exemple: mary@mail.com"
 cartographer.usernameShouldBeValid: "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre"
 cartographer.onlyCartographerCanCreateMap: 'Vous devez être enregistrer pour créer une map'

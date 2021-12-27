@@ -4,6 +4,7 @@ account.emailShouldBeValid: 'The email is not a valid email address, example: ma
 account.passwordShouldBeValid: 'The password must contain at least 8 characters an uppercase letter, lowercase letter and a number'
 account.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'
 account.renewalTokenPasswordShouldBeGenerated: 'You cannot reset your password, please ask for password renewal'
+account.roleDoesNotExist: 'The role does not exist, available role are ROLE_ADMIN, ROLE_USER'
 cartographer.emailShouldBeValid: 'The email is not a valid email address, example: mary@mail.com'
 cartographer.usernameShouldBeValid: 'The username is too short, it should contains at least 3 characters'
 cartographer.onlyCartographerCanCreateMap: 'You need to be registered to create a map'

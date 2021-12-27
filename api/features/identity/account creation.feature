@@ -100,3 +100,9 @@ Feature: Create an account to access the application
     And a user account "Pepito"
     When "laure" tries to grant "Pepito" to admin role
     Then Pepito gets the error "Only administrator can perform this action"
+
+  Scenario: An admin can grant a user to a new role
+    Given an administrator account "arn0"
+    And a user account "Pepito"
+    When "arn0" tries to grant "Pepito" to unknown role
+    Then Pepito gets the error "The role does not exist, available role are ROLE_ADMIN, ROLE_USER"

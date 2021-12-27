@@ -496,4 +496,18 @@ class AccountCreationContext implements Context
         $account = $this->accounts->getByUsername(new Username($username));
         Assert::eq($account->toUser()->getRoles(), ['ROLE_ADMIN'], 'The user should be granted to admin role');
     }
+
+    /**
+     * @When :administrator tries to grant :user to unknown role
+     */
+    public function grantsToUnknownRole($administrator, $user)
+    {
+        $this->validator->validateMessage(
+            new GrantRole(
+                $administrator,
+                $user,
+                'WRONG_ROLE',
+            )
+        );
+    }
 }

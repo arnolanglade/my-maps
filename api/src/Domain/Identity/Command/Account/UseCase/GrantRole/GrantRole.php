@@ -16,6 +16,7 @@ final class GrantRole implements Command, AdministratorAwareMessage
     public function __construct(
         private string $administrator,
         private string $user,
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\RoleShouldBeValid", 'validate'])]
         private string $role,
     ) {
     }
