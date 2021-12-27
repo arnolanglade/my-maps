@@ -17,6 +17,11 @@ class RoleSpec extends ObjectBehavior
         $this->shouldHaveType(Role::class);
     }
 
+    function it raises en error if the role does not exist()
+    {
+        $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['WRONG_ROLE']);
+    }
+
     function it build an user role()
     {
         $this::user()->shouldBeLike(new Role('ROLE_USER'));

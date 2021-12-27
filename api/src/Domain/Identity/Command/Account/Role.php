@@ -11,6 +11,9 @@ final class Role implements \Stringable
 
     public function __construct(private string $role)
     {
+        if (!\in_array($this->role, [self::ROLE_ADMIN, self::ROLE_USER])) {
+            throw new \InvalidArgumentException('The given role does not exit');
+        }
     }
 
     public static function user(): self
