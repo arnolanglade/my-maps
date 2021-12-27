@@ -4,7 +4,7 @@ default:
             paths:
                 features: '%paths.base%/../../features'
             contexts:
-                - MyMaps\Tests\UseCase\Identity\AccountCreationContext
+                - MyMaps\Tests\UseCase\Identity\AccountContext
                 - MyMaps\Tests\UseCase\MessageValidationContext
                 - MyMaps\Tests\PurgeStorageContext
                 - MyMaps\Tests\UseCase\Cartography\CartographerContext

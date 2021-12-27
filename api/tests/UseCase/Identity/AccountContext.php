@@ -29,7 +29,7 @@ use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
-class AccountCreationContext implements Context
+class AccountContext implements Context
 {
     private Response $response;
 
