@@ -14,7 +14,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 final class GrantRole implements Command, AdministratorAwareMessage
 {
     public function __construct(
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeValid", 'validate'])]
         private string $administrator,
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeValid", 'validate'])]
         private string $user,
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\RoleShouldBeValid", 'validate'])]
         private string $role,
