@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule;
 
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Command\Account\UseCase\UserAwareMessage;
+use MyMaps\Domain\Identity\Command\Account\UseCase\AdministratorAwareMessage;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -19,7 +19,7 @@ final class ActionOnlyAvailableForAdminValidator extends ConstraintValidator
     }
 
     /**
-     * @param UserAwareMessage $command
+     * @param AdministratorAwareMessage $command
      *
      * {@inheritdoc}
      */
@@ -30,7 +30,7 @@ final class ActionOnlyAvailableForAdminValidator extends ConstraintValidator
         }
 
         try {
-            $account = $this->accounts->getByUsername(new Username($command->user()));
+            $account = $this->accounts->getByUsername(new Username($command->administrator()));
         } catch (UnknownAccount) {
             return;
         }
