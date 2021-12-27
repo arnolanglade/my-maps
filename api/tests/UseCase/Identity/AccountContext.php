@@ -459,6 +459,23 @@ class AccountContext implements Context
             )
         );
     }
+    /**
+     * @Given the following user accounts :usernames
+     */
+    public function followingUserAccount($usernames)
+    {
+        foreach ($usernames as $username) {
+            $this->commandBus->handle(
+                new CreateAnAccount(
+                    Uuid::uuid4()->toString(),
+                    $username,
+                    'email@gmail.com',
+                    'Password1',
+                    'Password1'
+                )
+            );
+        }
+    }
 
     /**
      * @When :administrator grants :user to admin role
@@ -518,5 +535,17 @@ class AccountContext implements Context
                 'WRONG_ROLE',
             )
         );
+    }
+
+    /**
+     * @Transform :usernames
+     */
+    public function castUsernamesToArray(string $usernames)
+    {
+        if ('' === $usernames) {
+            return [];
+        }
+
+        return \array_map('trim', \explode(',', $usernames));
     }
 }
