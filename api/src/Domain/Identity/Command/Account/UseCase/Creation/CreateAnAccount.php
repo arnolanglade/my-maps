@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account\UseCase\Creation;
 
+use MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeUnique;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -13,7 +14,7 @@ final class CreateAnAccount implements Command
 {
     public function __construct(
         public string $accountId,
-        #[ValidationRule\UsernameShouldBeUnique(groups: ['Business'])]
+        #[UsernameShouldBeUnique(groups: ['Business'])]
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeValid", 'validate'])]
         private string $username,
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\EmailShouldBeValid", 'validate'])]

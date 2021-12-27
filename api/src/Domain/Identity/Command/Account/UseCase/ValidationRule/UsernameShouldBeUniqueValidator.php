@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule;
+namespace MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule;
 
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;

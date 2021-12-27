@@ -31,7 +31,7 @@ services:
     ### Account
     MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeUniqueValidator: ~
     MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
     MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\ActionOnlyAvailableForAdminValidator: ~
 
