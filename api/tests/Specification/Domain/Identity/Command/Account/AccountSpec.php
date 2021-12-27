@@ -120,6 +120,17 @@ class AccountSpec extends ObjectBehavior
         $this->hasRenewalPasswordToken()->shouldReturn(true);
     }
 
+    function it returns true if the account has admin role()
+    {
+        $this->isAdmin()->shouldReturn(true);
+    }
+
+    function it returns false if the account do not have a admin role()
+    {
+        $this->grantRole('ROLE_USER');
+        $this->isAdmin()->shouldReturn(false);
+    }
+
     function it checks if another account has the same state()
     {
         $this->hasSameState(new Account(

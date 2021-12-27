@@ -18,18 +18,18 @@ final class UsernameShouldBeUniqueValidator extends ConstraintValidator
     }
 
     /**
-     * @param string $username
+     * @param string $command
      *
      * {@inheritdoc}
      */
-    public function validate($username, Constraint $constraint): void
+    public function validate($command, Constraint $constraint): void
     {
         if (!$constraint instanceof UsernameShouldBeUnique) {
             throw new UnexpectedTypeException($constraint, UsernameShouldBeUnique::class);
         }
 
         try {
-            $this->accounts->getByUsername(new Username($username));
+            $this->accounts->getByUsername(new Username($command));
 
             $this->context->buildViolation('account.usernameShouldBeUnique')
                 ->addViolation();

@@ -88,8 +88,15 @@ Feature: Create an account to access the application
     Then Pepito gets the error "You cannot reset your password, please ask for password renewal"
 
 ### Grant to new role
+
   Scenario: An admin can grant a user to a new role
     Given an administrator account "arn0"
     And a user account "Pepito"
     When "arn0" grants "Pepito" to admin role
     Then Pepito is an admin
+
+  Scenario: A user cannot grant another user to a new role
+    Given a user account "laure"
+    And a user account "Pepito"
+    When "laure" tries to grant "Pepito" to admin role
+    Then Pepito gets the error "Only administrator can perform this action"

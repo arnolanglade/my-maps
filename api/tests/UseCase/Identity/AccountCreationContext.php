@@ -25,6 +25,7 @@ use MyMaps\Domain\Identity\Command\Notification\SendNotification;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\HttpClient;
 use MyMaps\Tests\UseCase\MessageValidationContext;
+use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
@@ -433,7 +434,7 @@ class AccountCreationContext implements Context
     public function anAdministratorAccount($username)
     {
         $account = new Account(
-            new AccountId('05dd4d19-b260-4193-8c79-7827a523e661'),
+            new AccountId(Uuid::uuid4()->toString()),
             new Username($username),
             new Email('email@gmail.com'),
             Password::fromString('Password1'),
@@ -450,7 +451,7 @@ class AccountCreationContext implements Context
     {
         $this->commandBus->handle(
             new CreateAnAccount(
-                'df0a103f-69c1-4753-89e1-503af0a12894',
+                Uuid::uuid4()->toString(),
                 $username,
                 'email@gmail.com',
                 'Password1',
@@ -474,11 +475,25 @@ class AccountCreationContext implements Context
     }
 
     /**
+     * @When :administrator tries to grant :user to admin role
+     */
+    public function triesToGrantToAdminRole($administrator, $user)
+    {
+        $this->validator->validateMessage(
+            new GrantRole(
+                $administrator,
+                $user,
+                'ROLE_ADMIN',
+            )
+        );
+    }
+
+    /**
      * @Then :username is an admin
      */
     public function pepitosIsAnAdmin($username)
     {
         $account = $this->accounts->getByUsername(new Username($username));
-        Assert::eq($account->toUser()->getRoles(), ['ROLE_ADMIN'], 'The user should be granted to admin');
+        Assert::eq($account->toUser()->getRoles(), ['ROLE_ADMIN'], 'The user should be granted to admin role');
     }
 }

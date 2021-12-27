@@ -106,7 +106,11 @@ final class Account
         $this->role = new Role($role);
 
         $this->recordEvent(new UserGrantedToNewRole($this->accountId, $this->role));
+    }
 
+    public function isAdmin(): bool
+    {
+        return 'ROLE_ADMIN' === (string) $this->role;
     }
 
     /**
