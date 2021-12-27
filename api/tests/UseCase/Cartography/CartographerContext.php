@@ -161,7 +161,7 @@ class CartographerContext implements Context
     public function pepitoGetsAllRegisteredCartographers($username)
     {
         $this->response = $this->httpClient
-            ->login($username)
+            ->login($username, ['ROLE_ADMIN'])
             ->get('get_all_cartographers_data_grid_rows');
     }
 
@@ -182,7 +182,7 @@ class CartographerContext implements Context
     public function arnGrantPepitoToPremiumCartographer($administrator, $cartographer)
     {
         $this->response = $this->httpClient
-            ->login($administrator)
+            ->login($administrator, ['ROLE_ADMIN'])
             ->post(
                 route: 'toggle_cartographer_premium_status',
                 body: [

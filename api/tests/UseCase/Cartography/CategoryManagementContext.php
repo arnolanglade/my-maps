@@ -6,6 +6,8 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIcon;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategory;
@@ -26,7 +28,8 @@ class CategoryManagementContext implements Context
     public function __construct(
         private MarkerCategories $categories,
         private MessageValidationContext $validator,
-        private HttpClient $httpClient
+        private HttpClient $httpClient,
+        private Cartographers $cartographers,
     ) {
     }
 
@@ -68,7 +71,7 @@ class CategoryManagementContext implements Context
      */
     public function arnChangeTheIconOfTo($administrator, $categoryCode, $icon)
     {
-        $this->httpClient->login($administrator)->post(
+        $this->httpClient->login($administrator, ['ROLE_ADMIN'])->post(
             route: 'change_icon_category',
             body: ['categoryCode' => $categoryCode, 'icon' => $icon]
         );
@@ -108,7 +111,9 @@ class CategoryManagementContext implements Context
      */
     public function arn0GetAllCategories($username)
     {
-        $this->response = $this->httpClient->login($username)->get(
+        $cartographer = $this->cartographers->get(new Username($username));
+        $roles = $cartographer->isAdmin() ? ['ROLE_ADMIN'] : ['ROLE_USER'];
+        $this->response = $this->httpClient->login($username, $roles)->get(
             route: 'get_all_marker_category_data_grid_rows',
         );
     }
@@ -143,8 +148,8 @@ class CategoryManagementContext implements Context
     public function pepitoDoesNotGetAnyMarkerCategories()
     {
         Assert::eq(
-            $this->response->getContent(),
-            '[]'
+            $this->response->getStatusCode(),
+            Response::HTTP_FORBIDDEN
         );
     }
 }

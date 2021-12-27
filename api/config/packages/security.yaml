@@ -29,4 +29,5 @@ security:
         - { path: '^/account', roles: 'PUBLIC_ACCESS' }
         - { path: '^/maps/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}/through-link$', roles: 'PUBLIC_ACCESS', methods: ['GET'] }
         - { path: '^/categories', roles: 'PUBLIC_ACCESS', methods: ['GET'] }
-        - { path: ^/, roles: 'ROLE_USER' }
+        - { path: '^/admin', roles: 'ROLE_ADMIN'}
+        - { path: '^/', roles: 'ROLE_USER' }

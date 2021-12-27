@@ -51,14 +51,14 @@ final class HttpClient
         return $this->request('DELETE', $route, $routeParameters, $body);
     }
 
-    public function login(string $username): self
+    public function login(string $username, array $roles = ['ROLE_USER']): self
     {
         $session = $this->kernelBrowser->getContainer()->get('session');
 
         $firewallName = 'main';
         $firewallContext = 'main';
 
-        $token = new UsernamePasswordToken($username, null, $firewallName, ['ROLE_USER']);
+        $token = new UsernamePasswordToken($username, null, $firewallName, $roles);
         $session->set('_security_'.$firewallContext, serialize($token));
         $session->save();
 
