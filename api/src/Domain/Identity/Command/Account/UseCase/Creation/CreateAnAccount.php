@@ -14,7 +14,7 @@ final class CreateAnAccount implements Command
     public function __construct(
         public string $accountId,
         #[ValidationRule\UsernameShouldBeUnique(groups: ['Business'])]
-        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\Creation\ValidationRule\Superficial\UsernameShouldBeValid", 'validate'])]
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeValid", 'validate'])]
         private string $username,
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\EmailShouldBeValid", 'validate'])]
         private string $email,
