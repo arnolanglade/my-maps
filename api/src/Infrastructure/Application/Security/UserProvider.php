@@ -35,6 +35,14 @@ final class UserProvider implements UserProviderInterface
     /**
      * {@inheritdoc}
      */
+    public function loadUserByUsername(string $username)
+    {
+        return $this->loadUserByIdentifier($username);
+    }
+
+    /**
+     * {@inheritdoc}
+     */
     public function refreshUser(UserInterface $user): UserInterface
     {
         try {
