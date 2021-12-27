@@ -46,7 +46,7 @@ final class Account
     }
 
     /**
-     * @param array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, isAdmin: string} $state
+     * @param array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, role: string} $state
      */
     public static function fromState(array $state): self
     {
@@ -102,7 +102,7 @@ final class Account
     }
 
     /**
-     * @return array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, isAdmin: string}
+     * @return array{accountId: string, username: string, email: string, password:string, renewalPasswordToken: string|null, role: string}
      */
     public function toState(): array
     {

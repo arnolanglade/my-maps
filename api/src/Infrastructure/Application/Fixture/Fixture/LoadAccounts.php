@@ -22,7 +22,6 @@ final class LoadAccounts implements Fixture
             'arnaud.langlade@gmail.com',
             'Password1',
             'Password1',
-            true
         ));
 
         $this->commandBus->handle(new CreateAnAccount(
@@ -31,7 +30,6 @@ final class LoadAccounts implements Fixture
             'arnaud.langlade@gmail.com',
             'Password1',
             'Password1',
-            false
         ));
 
         $this->commandBus->handle(new CreateAnAccount(
@@ -40,7 +38,6 @@ final class LoadAccounts implements Fixture
             'billy@gmail.com',
             'Password1',
             'Password1',
-            false
         ));
     }
 }
