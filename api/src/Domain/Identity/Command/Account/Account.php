@@ -35,14 +35,13 @@ final class Account
         string $username,
         string $email,
         string $password,
-        bool $isAdmin
     ): self {
         return new self(
             new AccountId($accountId),
             new Username($username),
             new Email($email),
             Password::fromString($password),
-            new Role($isAdmin)
+            Role::user(),
         );
     }
 

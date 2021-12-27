@@ -21,7 +21,6 @@ final class CreateAnAccount implements Command
         private string $password,
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\PasswordShouldBeValid", 'validate'])]
         private string $secondPassword,
-        private bool $isAdmin = false
     ) {
     }
 
@@ -48,10 +47,5 @@ final class CreateAnAccount implements Command
     public function secondPassword(): string
     {
         return $this->secondPassword;
-    }
-
-    public function isAdmin(): bool
-    {
-        return $this->isAdmin;
     }
 }

@@ -37,7 +37,7 @@ class AccountSpec extends ObjectBehavior
 
     function it creates an account()
     {
-        $account = $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1', true);
+        $account = $this::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1');
 
         $account->shouldHaveType(Account::class);
         $account->hasRecordedEvent(AccountCreated::class)->shouldReturn(true);
@@ -106,8 +106,22 @@ class AccountSpec extends ObjectBehavior
 
     function it checks if another account has the same state()
     {
-        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'al@gmail.com', 'Password1', true))->shouldReturn(true);
-        $this->hasSameState(Account::create('c011063b-f183-4977-9d0f-e1bcd255d018', 'arn0', 'laure@gmail.com', 'Password1', true))->shouldReturn(false);
+        $this->hasSameState(new Account(
+            new AccountId('c011063b-f183-4977-9d0f-e1bcd255d018'),
+            new Username('arn0'),
+            new Email('al@gmail.com'),
+            Password::fromString('Password1'),
+            Role::admin())
+        )->shouldReturn(true);
+
+        $this->hasSameState(new Account(
+            new AccountId('c011063b-0000-0000-0000-e1bcd255d018'),
+            new Username('laure'),
+            new Email('laure@gmail.com'),
+            Password::fromString('Password1'),
+            Role::user()
+        )
+        )->shouldReturn(false);
     }
 
     function it turns an account into a symfony user()
