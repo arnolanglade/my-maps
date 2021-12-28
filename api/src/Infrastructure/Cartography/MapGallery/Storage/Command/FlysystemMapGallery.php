@@ -24,11 +24,11 @@ class FlysystemMapGallery implements MapGallery
             $media->content()
         );
 
-        $this->filterService->warmUpCache($media->path(), 'thumbnail');
-        $this->filterService->warmUpCache($media->path(), 'preview');
-
         if (!$isWritten) {
             throw new \LogicException("You cannot add this medium {$media->path()} to the map gallery");
         }
+
+        $this->filterService->warmUpCache($media->path(), 'thumbnail');
+        $this->filterService->warmUpCache($media->path(), 'preview');
     }
 }
