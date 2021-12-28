@@ -6,6 +6,8 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use League\Flysystem\FilesystemInterface;
+use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
@@ -29,6 +31,8 @@ class MapGalleryContext implements Context
         private CommandBus $commandBus,
         private HttpClient $httpClient,
         private MapGallery $mapGallery,
+        private FilesystemInterface $mapGalleryFilesystem,
+        private CacheManager $cacheManager,
     ) {
     }
 
@@ -77,7 +81,7 @@ class MapGalleryContext implements Context
                 'mapId' => $this->createdMapIds[$mapName]
             ],
             files: [
-                new UploadedFile(__DIR__.'/Fixtures/photo.jpeg', 'my super photo'),
+                new UploadedFile(__DIR__.'/Fixtures/photo.jpeg', 'photo.jpeg'),
             ]
         );
     }
@@ -88,6 +92,20 @@ class MapGalleryContext implements Context
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
+
+        $path = "maps/{$this->createdMapIds[$mapName]}/840x560-photo.jpeg";
+        Assert::true(
+            $this->mapGalleryFilesystem->has($path),
+            'The media is not stored in the file storage'
+        );
+        Assert::true(
+            $this->cacheManager->isStored($path, 'thumbnail'),
+            'The thumbnail is not cached'
+        );
+        Assert::true(
+            $this->cacheManager->isStored($path, 'preview'),
+            'The preview is not cached'
+        );
     }
 
     /**
