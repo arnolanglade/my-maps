@@ -11,7 +11,7 @@ class MediaSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-            'photo.jpg',
+            'my photo.jpg',
             200, 
             300,
             'content'
@@ -25,7 +25,7 @@ class MediaSpec extends ObjectBehavior
 
     function it has a path()
     {
-        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/photo.jpg');
+        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg');
     }
 
     function it has a content()
@@ -37,7 +37,7 @@ class MediaSpec extends ObjectBehavior
     {
         $this->hasSameState(new Media(
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-            'photo.jpg', 
+            'my photo.jpg',
             200, 
             300,
             'content'
@@ -56,9 +56,9 @@ class MediaSpec extends ObjectBehavior
     function it turns a media into its state normalization()
     {
         $this->toState()->shouldReturn([
-            'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/photo.jpg',
+            'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
             'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-            'filename' => 'photo.jpg',
+            'filename' => 'my-photo.jpg',
             'width' => 200,
             'height' => 300,
         ]);

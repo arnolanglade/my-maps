@@ -19,7 +19,7 @@ final class Media
 
     public function path(): string
     {
-        return "maps/{$this->mapId}/{$this->filename}";
+        return "maps/{$this->mapId}/{$this->filename()}";
     }
 
     public function content(): string
@@ -35,7 +35,7 @@ final class Media
         return [
             'path' => $this->path(),
             'mapId' => $this->mapId,
-            'filename' => $this->filename,
+            'filename' => $this->filename(),
             'width' => $this->width,
             'height' => $this->height,
         ];
@@ -44,5 +44,15 @@ final class Media
     public function hasSameState(Media $media): bool
     {
         return $this == $media;
+    }
+
+    private function filename(): string
+    {
+        $fileInfo = new \SplFileInfo($this->filename);
+        $extension = $fileInfo->getExtension();
+        $basename = $fileInfo->getBasename($fileInfo->getExtension());
+        $filename = (new AsciiSlugger())->slug($basename)->toString();
+
+        return "{$filename}.{$extension}";
     }
 }
