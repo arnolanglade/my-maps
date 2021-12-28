@@ -32,7 +32,7 @@ class MapGalleryContext implements Context
         private HttpClient $httpClient,
         private MapGallery $mapGallery,
         private FilesystemInterface $mapGalleryFilesystem,
-        private CacheManager $cacheManager,
+        private CacheManager $mediaCacheManager,
     ) {
     }
 
@@ -99,11 +99,11 @@ class MapGalleryContext implements Context
             'The media is not stored in the file storage'
         );
         Assert::true(
-            $this->cacheManager->isStored($path, 'thumbnail'),
+            $this->mediaCacheManager->isStored($path, 'thumbnail'),
             'The thumbnail is not cached'
         );
         Assert::true(
-            $this->cacheManager->isStored($path, 'preview'),
+            $this->mediaCacheManager->isStored($path, 'preview'),
             'The preview is not cached'
         );
     }
