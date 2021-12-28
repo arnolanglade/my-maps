@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use Doctrine\DBAL\Connection;
-use League\Flysystem\FilesystemInterface;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\Medium;
@@ -16,7 +15,6 @@ use Symfony\Component\Routing\RouterInterface;
 class FlysystemMapGallery implements MapGalleries
 {
     public function __construct(
-        private FilesystemInterface $mapGalleryFilesystem,
         private Connection $connection,
         private RouterInterface $router,
     ) {
@@ -25,7 +23,7 @@ class FlysystemMapGallery implements MapGalleries
     public function openGallery(string $mapId): MapGallery
     {
         $mapName = $this->fetchMapName($mapId);
-        $media = $this->mapGalleryFilesystem->listContents("maps/{$mapId}");
+        $media = $this->fetchAsset($mapId);
 
         $context = $this->router->getContext();
         $context->setBaseUrl('/api');
@@ -56,13 +54,11 @@ class FlysystemMapGallery implements MapGalleries
                         UrlGeneratorInterface::ABSOLUTE_URL
                     );
 
-                    \Safe\preg_match('/\/(?<width>\d+)x(?<height>\d+)\-/', $medium['path'], $matches);
-
                     yield new Medium(
                         $thumbnailUrl,
                         $previewUrl,
-                        (int) $matches['width'],
-                        (int) $matches['height']
+                        $medium['width'],
+                        $medium['height']
                     );
                 }
             } catch (\Throwable) {
@@ -92,5 +88,22 @@ class FlysystemMapGallery implements MapGalleries
 
         /* @phpstan-ignore-next-line */
         return $map;
+    }
+
+    /* @phpstan-ignore-next-line */
+    private function fetchAsset(string $mapId): \Generator
+    {
+        try {
+            $statement = $this->connection->executeQuery(
+                'SELECT path, "mapId", filename, width, height FROM asset WHERE "mapId" = :mapId',
+                ['mapId' => $mapId]
+            );
+        } catch (\Exception $e) {
+            throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+        }
+
+        while ($map = $statement->fetchAssociative()) {
+            yield $map;
+        }
     }
 }

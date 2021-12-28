@@ -182,8 +182,8 @@ class MapGalleryContext implements Context
             {
                 "name": "$mapName",
                 "media": "@array@.repeat({
-                    \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/200x200-({$mediaRegexPart})$#')\",
-                    \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/200x200-({$mediaRegexPart})$#')\",
+                    \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/({$mediaRegexPart})$#')\",
+                    \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/({$mediaRegexPart})$#')\",
                     \"width\":200,
                     \"height\":200
                 })"

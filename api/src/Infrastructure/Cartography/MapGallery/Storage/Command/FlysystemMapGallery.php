@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Result;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
