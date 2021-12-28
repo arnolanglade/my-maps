@@ -52,4 +52,14 @@ class MediaSpec extends ObjectBehavior
             'other content'
         ))->shouldReturn(false);
     }
+
+    function it turns a media into its state normalization()
+    {
+        $this->toState()->shouldReturn([
+            'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'filename' => 'photo.jpg',
+            'width' => 200,
+            'height' => 300,
+        ]);
+    }
 }

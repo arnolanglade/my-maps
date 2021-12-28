@@ -32,6 +32,19 @@ final class Media
         return $this->content;
     }
 
+    /**
+     * @return array{mapId: string, filename: string, width: int, height: int}
+     */
+    public function toState(): array
+    {
+        return [
+            'mapId' => $this->mapId,
+            'filename' => $this->filename,
+            'width' => $this->width,
+            'height' => $this->height,
+        ];
+    }
+
     public function hasSameState(Media $media): bool
     {
         return $this == $media;
