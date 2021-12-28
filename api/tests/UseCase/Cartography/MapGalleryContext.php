@@ -6,6 +6,7 @@ namespace MyMaps\Tests\UseCase\Cartography;
 
 use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
+use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
@@ -33,6 +34,7 @@ class MapGalleryContext implements Context
         private MapGallery $mapGallery,
         private FilesystemInterface $mapGalleryFilesystem,
         private CacheManager $mediaCacheManager,
+        private Connection $dbConnection,
     ) {
     }
 
@@ -105,6 +107,21 @@ class MapGalleryContext implements Context
         Assert::true(
             $this->mediaCacheManager->isStored($path, 'preview'),
             'The preview is not cached'
+        );
+        $statement = $this->dbConnection->executeQuery(
+            'SELECT * FROM asset where "mapId" = :mapId',
+            ['mapId' => $this->createdMapIds[$mapName]]
+        );
+        Assert::eq(
+            $statement->fetchAssociative(),
+            [
+                'path' => "maps/{$this->createdMapIds[$mapName]}/photo.jpeg",
+                'mapId' => $this->createdMapIds[$mapName],
+                'filename' => 'photo.jpeg',
+                'width' => 840,
+                'height' => 560,
+            ],
+            'The asset properties is not store in database'
         );
     }
 

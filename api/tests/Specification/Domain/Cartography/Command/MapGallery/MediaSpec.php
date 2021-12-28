@@ -56,6 +56,7 @@ class MediaSpec extends ObjectBehavior
     function it turns a media into its state normalization()
     {
         $this->toState()->shouldReturn([
+            'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/photo.jpg',
             'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'filename' => 'photo.jpg',
             'width' => 200,

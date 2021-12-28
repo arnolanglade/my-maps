@@ -33,11 +33,12 @@ final class Media
     }
 
     /**
-     * @return array{mapId: string, filename: string, width: int, height: int}
+     * @return array{path: string, mapId: string, filename: string, width: int, height: int}
      */
     public function toState(): array
     {
         return [
+            'path' => "maps/{$this->mapId}/{$this->filename}",
             'mapId' => $this->mapId,
             'filename' => $this->filename,
             'width' => $this->width,
