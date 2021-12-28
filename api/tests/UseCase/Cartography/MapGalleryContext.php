@@ -95,7 +95,7 @@ class MapGalleryContext implements Context
     {
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
 
-        $path = "maps/{$this->createdMapIds[$mapName]}/840x560-photo.jpeg";
+        $path = "maps/{$this->createdMapIds[$mapName]}/photo.jpeg";
         Assert::true(
             $this->mapGalleryFilesystem->has($path),
             'The media is not stored in the file storage'
@@ -136,7 +136,7 @@ class MapGalleryContext implements Context
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
                 'filter' => 'thumbnail',
-                'filename' => "200x200-$photo",
+                'filename' => "$photo",
             ],
         );    
 

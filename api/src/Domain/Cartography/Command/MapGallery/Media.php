@@ -19,12 +19,7 @@ final class Media
 
     public function path(): string
     {
-        $fileInfo = new \SplFileInfo($this->filename);
-        $extension = $fileInfo->getExtension();
-        $basename = $fileInfo->getBasename($fileInfo->getExtension());
-        $fileName = (new AsciiSlugger())->slug("{$this->width}x{$this->height}-{$basename}");
-
-        return "maps/{$this->mapId}/{$fileName}.{$extension}";
+        return "maps/{$this->mapId}/{$this->filename}";
     }
 
     public function content(): string
@@ -38,7 +33,7 @@ final class Media
     public function toState(): array
     {
         return [
-            'path' => "maps/{$this->mapId}/{$this->filename}",
+            'path' => $this->path(),
             'mapId' => $this->mapId,
             'filename' => $this->filename,
             'width' => $this->width,

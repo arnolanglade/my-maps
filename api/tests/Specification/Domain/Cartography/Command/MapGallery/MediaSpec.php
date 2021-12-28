@@ -25,7 +25,7 @@ class MediaSpec extends ObjectBehavior
 
     function it has a path()
     {
-        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/200x300-photo.jpg');
+        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/photo.jpg');
     }
 
     function it has a content()
