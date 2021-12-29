@@ -41,9 +41,9 @@ final class Asset
         ];
     }
 
-    public function hasSameState(Asset $media): bool
+    public function hasSameState(Asset $asset): bool
     {
-        return $this == $media;
+        return $this == $asset;
     }
 
     private function filename(): string

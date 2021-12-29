@@ -78,7 +78,7 @@ class MapGalleryContext implements Context
     public function pepitoAddsAPhotoToTheMap($cartographer, $mapName)
     {
         $this->httpResponse = $this->httpClient->login($cartographer)->post(
-            route: 'add_media_to_map_gallery',
+            route: 'add_asset_to_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName]
             ],

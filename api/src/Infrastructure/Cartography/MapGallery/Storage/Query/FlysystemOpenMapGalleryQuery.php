@@ -23,14 +23,14 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
     public function openGallery(string $mapId): MapGallery
     {
         $mapName = $this->fetchMapName($mapId);
-        $media = $this->fetchAsset($mapId);
+        $asset = $this->fetchAsset($mapId);
 
         $context = $this->router->getContext();
         $context->setBaseUrl('/api');
 
-        $generator = (function (iterable $media) use ($mapId): \Generator {
+        $generator = (function (iterable $asset) use ($mapId): \Generator {
             try {
-                foreach ($media as $medium) {
+                foreach ($asset as $medium) {
                     $fileInfo = new \SplFileInfo($medium['path']);
                     $filename = $fileInfo->getBasename();
 
@@ -63,7 +63,7 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
                 }
             } catch (\Throwable) {
             }
-        })($media);
+        })($asset);
 
         return new MapGallery(
             $mapName,
