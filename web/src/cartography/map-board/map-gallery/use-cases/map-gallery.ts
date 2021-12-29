@@ -9,6 +9,6 @@ export const getMapGallery = async (mapId: string): Promise<MapGallery> => {
     return new MapGallery(response.data);
 }
 
-export const sendMediaToMapGalleryConfig = (mapId: string): {url: string} => {
+export const sendAssetsToMapGalleryConfig = (mapId: string): {url: string} => {
     return { url: `/api/maps/${mapId}/gallery` }
 }

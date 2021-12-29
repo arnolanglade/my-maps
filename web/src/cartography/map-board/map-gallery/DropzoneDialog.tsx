@@ -6,11 +6,11 @@ import 'react-dropzone-uploader/dist/styles.css';
 
 const DropzoneDialog: React.FC<{
     open: boolean,
-    closeAddMediaDialog: () => void
+    closeAddAssetsDialog: () => void
     getUploadParams: () => IUploadParams
 }> = ({
     open,
-    closeAddMediaDialog,
+    closeAddAssetsDialog,
     getUploadParams,
 }) => {
     const {formatMessage} = useIntl();
@@ -20,11 +20,11 @@ const DropzoneDialog: React.FC<{
             open={open}
             fullWidth={true}
             maxWidth="lg"
-            onClose={closeAddMediaDialog}
+            onClose={closeAddAssetsDialog}
             aria-labelledby="form-dialog-title"
         >
             <DialogTitle id="form-dialog-title">
-                {formatMessage({id: 'cartography.addMediaToGallery'})}
+                {formatMessage({id: 'cartography.addAssetsToGallery'})}
             </DialogTitle>
             <DialogContent>
                 <Dropzone
@@ -35,7 +35,7 @@ const DropzoneDialog: React.FC<{
                 />
             </DialogContent>
             <DialogActions>
-                <Button onClick={closeAddMediaDialog} color="primary">
+                <Button onClick={closeAddAssetsDialog} color="primary">
                     {formatMessage({id: 'close'})}
                 </Button>
             </DialogActions>

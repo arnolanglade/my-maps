@@ -5,7 +5,7 @@ import PageLayout from "../common/PageLayout";
 import {Box, Button, ButtonGroup,} from '@material-ui/core';
 import {AddAPhoto, Close} from '@material-ui/icons';
 import {MapGallery} from "./map-gallery/domain/map-gallery";
-import {getMapGallery, sendMediaToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
+import {getMapGallery, sendAssetsToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
 import MapListDrawer from "./map/MapListDrawer";
 import DropzoneDialog from "./map-gallery/DropzoneDialog";
 import AssetGallery from "./map-gallery/AssetGallery";
@@ -16,7 +16,7 @@ const MapGalleryBoard: React.FC = () => {
     const { mapId } = useParams<{ mapId: string }>()
     const [mapGallery, setMapGallery] = useState<MapGallery>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [addMediaDialogState, setAddMediaDialogState] = useState<boolean>(false);
+    const [addAssetsDialogState, setAddAssetsDialogState] = useState<boolean>(false);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -25,14 +25,14 @@ const MapGalleryBoard: React.FC = () => {
         })();
     }, [mapId]);
 
-    const closeAddMediaDialog = async (): Promise<void> => {
+    const closeAddAssetsDialog = async (): Promise<void> => {
         const mapGallery = await getMapGallery(mapId);
         setMapGallery(mapGallery);
-        setAddMediaDialogState(false);
+        setAddAssetsDialogState(false);
     };
 
-    const openAddMediaDialog = (): void => {
-        setAddMediaDialogState(true);
+    const openAddAssetsDialog = (): void => {
+        setAddAssetsDialogState(true);
     };
 
     const closeMapListDrawer = (): void => {
@@ -70,17 +70,17 @@ const MapGalleryBoard: React.FC = () => {
                             variant="contained"
                             color="primary"
                             startIcon={<AddAPhoto />}
-                            onClick={openAddMediaDialog}
+                            onClick={openAddAssetsDialog}
                         >
-                            {formatMessage({id: 'cartography.addMedia'})}
+                            {formatMessage({id: 'cartography.addAssets'})}
                         </Button>
                     </ButtonGroup>
                 </Box>
 
                 <DropzoneDialog
-                    open={addMediaDialogState}
-                    closeAddMediaDialog={closeAddMediaDialog}
-                    getUploadParams={() => sendMediaToMapGalleryConfig(mapId)}
+                    open={addAssetsDialogState}
+                    closeAddAssetsDialog={closeAddAssetsDialog}
+                    getUploadParams={() => sendAssetsToMapGalleryConfig(mapId)}
                 />
                 
                 <AssetGallery mapGallery={mapGallery} />
