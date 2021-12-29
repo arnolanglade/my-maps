@@ -120,6 +120,7 @@ class MapGalleryContext implements Context
                 'filename' => 'photo.jpeg',
                 'width' => 840,
                 'height' => 560,
+                'addedBy' => "Pepito",
             ],
             'The asset properties is not store in database'
         );

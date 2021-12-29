@@ -14,6 +14,7 @@ final class Asset
         private int $width,
         private int $height,
         private string $content,
+        private string $addedBy,
     ) {
     }
 
@@ -28,7 +29,7 @@ final class Asset
     }
 
     /**
-     * @return array{path: string, mapId: string, filename: string, width: int, height: int}
+     * @return array{path: string, mapId: string, filename: string, width: int, height: int, addedBy: string}
      */
     public function toState(): array
     {
@@ -38,6 +39,7 @@ final class Asset
             'filename' => $this->filename(),
             'width' => $this->width,
             'height' => $this->height,
+            'addedBy' => $this->addedBy,
         ];
     }
 

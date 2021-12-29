@@ -14,7 +14,8 @@ class AssetSpec extends ObjectBehavior
             'my photo.jpg',
             200, 
             300,
-            'content'
+            'content',
+            'arn0',
         );
     }
 
@@ -40,7 +41,8 @@ class AssetSpec extends ObjectBehavior
             'my photo.jpg',
             200, 
             300,
-            'content'
+            'content',
+            'arn0',
         ))->shouldReturn(true);
 
 
@@ -49,7 +51,8 @@ class AssetSpec extends ObjectBehavior
             'photo2.jpg', 
             2200, 
             3200,
-            'other content'
+            'other content',
+            'laure',
         ))->shouldReturn(false);
     }
 
@@ -61,6 +64,7 @@ class AssetSpec extends ObjectBehavior
             'filename' => 'my-photo.jpg',
             'width' => 200,
             'height' => 300,
+            'addedBy' => 'arn0',
         ]);
     }
 }

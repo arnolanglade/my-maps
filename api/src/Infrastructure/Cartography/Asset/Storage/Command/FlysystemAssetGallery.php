@@ -43,7 +43,7 @@ class FlysystemAssetGallery implements AssetGallery
     {
         try {
             $this->connection->executeQuery(
-                'INSERT INTO asset (path, "mapId", filename, width, height) VALUES (:path, :mapId, :filename, :width, :height)',
+                'INSERT INTO asset (path, "mapId", filename, width, height, "addedBy") VALUES (:path, :mapId, :filename, :width, :height, :addedBy)',
                 $asset->toState()
             );
         } catch (\Exception $e) {

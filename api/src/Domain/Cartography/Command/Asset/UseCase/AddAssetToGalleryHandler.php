@@ -22,6 +22,7 @@ final class AddAssetToGalleryHandler
             $command->width(),
             $command->height(),
             $command->content(),
+            $command->cartographer(),
         );
 
         $this->mapGallery->add($asset);
