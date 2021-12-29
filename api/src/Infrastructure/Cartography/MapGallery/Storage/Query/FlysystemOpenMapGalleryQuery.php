@@ -34,25 +34,8 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
                     $fileInfo = new \SplFileInfo($medium['path']);
                     $filename = $fileInfo->getBasename();
 
-                    $thumbnailUrl = $this->router->generate(
-                        'open_asset',
-                        [
-                            'mapId' => $mapId,
-                            'filter' => 'thumbnail',
-                            'filename' => $filename,
-                        ],
-                        UrlGeneratorInterface::ABSOLUTE_URL
-                    );
-
-                    $previewUrl = $this->router->generate(
-                        'open_asset',
-                        [
-                            'mapId' => $mapId,
-                            'filter' => 'preview',
-                            'filename' => $filename,
-                        ],
-                        UrlGeneratorInterface::ABSOLUTE_URL
-                    );
+                    $thumbnailUrl = $this->generateAssetRoute($mapId, $filename, 'thumbnail');
+                    $previewUrl = $this->generateAssetRoute($mapId, $filename, 'preview');
 
                     yield new Asset(
                         $thumbnailUrl,
@@ -105,5 +88,18 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
         while ($map = $statement->fetchAssociative()) {
             yield $map;
         }
+    }
+
+    public function generateAssetRoute(string $mapId, string $filename, string $filter): string
+    {
+        return $this->router->generate(
+            'open_asset',
+            [
+                'mapId' => $mapId,
+                'filter' => $filter,
+                'filename' => $filename,
+            ],
+            UrlGeneratorInterface::ABSOLUTE_URL
+        );
     }
 }
