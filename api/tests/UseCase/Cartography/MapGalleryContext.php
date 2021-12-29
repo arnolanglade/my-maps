@@ -25,7 +25,7 @@ class MapGalleryContext implements Context
     use Comparison;
 
     private array $createdMapIds;
-    private string $mediaContent;
+    private string $assetContent;
     private Response $httpResponse;
 
     public function __construct(
@@ -33,16 +33,16 @@ class MapGalleryContext implements Context
         private HttpClient $httpClient,
         private AssetGallery $mapGallery,
         private FilesystemInterface $mapGalleryFilesystem,
-        private CacheManager $mediaCacheManager,
+        private CacheManager $assetCacheManager,
         private Connection $dbConnection,
     ) {
     }
 
     /**
-     * @Given a map :mapName created by :cartographer without any media
-     * @Given a map :mapName created by :cartographer with a/the medium/media :media
+     * @Given a map :mapName created by :cartographer without any assets
+     * @Given a map :mapName created by :cartographer with a/the medium/assets :assets
      */
-    public function aMapWithoutAnyMedia($mapName, $cartographer, $media = null)
+    public function aMapWithoutAnyAssets($mapName, $cartographer, $assets = null)
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -58,8 +58,8 @@ class MapGalleryContext implements Context
             )
         );
 
-        if (null !== $media) {
-            foreach ($media as $medium) {
+        if (null !== $assets) {
+            foreach ($assets as $medium) {
                 $this->commandBus->handle(new AddAssetToGallery(
                     $cartographer,
                     $this->createdMapIds[$mapName],
@@ -98,14 +98,14 @@ class MapGalleryContext implements Context
         $path = "maps/{$this->createdMapIds[$mapName]}/photo.jpeg";
         Assert::true(
             $this->mapGalleryFilesystem->has($path),
-            'The media is not stored in the file storage'
+            'The assets is not stored in the file storage'
         );
         Assert::true(
-            $this->mediaCacheManager->isStored($path, 'thumbnail'),
+            $this->assetCacheManager->isStored($path, 'thumbnail'),
             'The thumbnail is not cached'
         );
         Assert::true(
-            $this->mediaCacheManager->isStored($path, 'preview'),
+            $this->assetCacheManager->isStored($path, 'preview'),
             'The preview is not cached'
         );
         $statement = $this->dbConnection->executeQuery(
@@ -141,7 +141,7 @@ class MapGalleryContext implements Context
             ],
         );    
 
-        $this->mediaContent = ob_get_contents();
+        $this->assetContent = ob_get_contents();
 
         ob_end_clean();
     }
@@ -154,7 +154,7 @@ class MapGalleryContext implements Context
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
         Assert::eq($this->httpResponse->headers->get('Content-Transfer-Encoding'), 'binary');
         Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
-        Assert::notEmpty($this->mediaContent);
+        Assert::notEmpty($this->assetContent);
     }
 
     /**
@@ -171,11 +171,11 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then the gallery of :mapName has the media :media
+     * @Then the gallery of :mapName has the assets :assets
      */
-    public function theMapGalleryHasTheMedia($mapName, $media)
+    public function theMapGalleryHasTheAssets($mapName, $assets)
     {     
-        $mediaRegexPart = implode('|', $media);
+        $assetsRegexPart = implode('|', $assets);
 
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
@@ -183,8 +183,8 @@ class MapGalleryContext implements Context
             {
                 "name": "$mapName",
                 "assets": "@array@.repeat({
-                    \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/({$mediaRegexPart})$#')\",
-                    \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/({$mediaRegexPart})$#')\",
+                    \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/({$assetsRegexPart})$#')\",
+                    \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/({$assetsRegexPart})$#')\",
                     \"width\":200,
                     \"height\":200
                 })"
@@ -214,23 +214,23 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then Pepito cannot open the media
+     * @Then Pepito cannot open the assets
      */
-    public function pepitoCannotOpenTheMedia()
+    public function pepitoCannotOpenTheAssets()
     {
         Assert::isEmpty($this->httpResponse->getContent());
         Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NO_CONTENT);
     }
 
     /**
-     * @Transform :media
+     * @Transform :assets
      */
-    public function castMediaListToArray(string $listOfMedias)
+    public function castAssetsListToArray(string $listOfAssetss)
     {
-        if ('' === $listOfMedias) {
+        if ('' === $listOfAssetss) {
             return [];
         }
 
-        return \array_map('trim', \explode(',', $listOfMedias));
+        return \array_map('trim', \explode(',', $listOfAssetss));
     }
 }
