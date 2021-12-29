@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command;
+namespace MyMaps\Infrastructure\Cartography\Asset\Storage\Command;
 
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
-use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Command\MapGallery\Media;
+use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
 
-class FlysystemMapGallery implements MapGallery
+class FlysystemAssetGallery implements AssetGallery
 {
     public function __construct(
         private FilesystemInterface $mapGalleryFilesystem,
@@ -19,15 +19,15 @@ class FlysystemMapGallery implements MapGallery
     ) {
     }
 
-    public function add(Media $media): void
+    public function add(Asset $asset): void
     {
-        $this->storeMediaInDatabase($media);
-        $this->storeMediaOnFileSystem($media);
-        $this->filterService->warmUpCache($media->path(), 'thumbnail');
-        $this->filterService->warmUpCache($media->path(), 'preview');
+        $this->storeAssetInDatabase($asset);
+        $this->storeAssetOnFileSystem($asset);
+        $this->filterService->warmUpCache($asset->path(), 'thumbnail');
+        $this->filterService->warmUpCache($asset->path(), 'preview');
     }
 
-    private function storeMediaOnFileSystem(Media $asset): void
+    private function storeAssetOnFileSystem(Asset $asset): void
     {
         $isWritten = $this->mapGalleryFilesystem->write(
             $asset->path(),
@@ -39,7 +39,7 @@ class FlysystemMapGallery implements MapGallery
         }
     }
 
-    private function storeMediaInDatabase(Media $asset): void
+    private function storeAssetInDatabase(Asset $asset): void
     {
         try {
             $this->connection->executeQuery(

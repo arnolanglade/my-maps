@@ -132,16 +132,16 @@ services:
 
     ### Map Gallery
     Liip\ImagineBundle\Service\FilterService: '@liip_imagine.service.filter'
-    League\Flysystem\FilesystemInterface $mediaCacheFilesystem: '@oneup_flysystem.media_cache_filesystem'
+    League\Flysystem\FilesystemInterface $assetCacheFilesystem: '@oneup_flysystem.asset_cache_filesystem'
     League\Flysystem\FilesystemInterface $mapGalleryFilesystem: '@oneup_flysystem.map_gallery_filesystem'
-    MyMaps\Domain\Cartography\Command\MapGallery\MapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Command\FlysystemMapGallery'
-    MyMaps\Domain\Cartography\Query\Media\MediaGallery: '@MyMaps\Infrastructure\Cartography\Media\Storage\Query\FlysystemMediaGallery'
-    MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemMapGallery'
+    MyMaps\Domain\Cartography\Command\Asset\AssetGallery: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Command\FlysystemAssetGallery'
+    MyMaps\Domain\Cartography\Query\Asset\OpenAssetQuery: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Query\FlysystemOpenAssetQuery'
+    MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGalleryQuery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGalleryQuery'
 
-    MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGalleryHandler:
+    MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMediaHandler:
+    MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAssetHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:

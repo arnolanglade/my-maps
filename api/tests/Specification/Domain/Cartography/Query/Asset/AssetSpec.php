@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\Media;
 
-use MyMaps\Domain\Cartography\Query\Media\Medium;
+use MyMaps\Domain\Cartography\Query\Asset\Asset;
 use PhpSpec\ObjectBehavior;
 
-class MediumSpec extends ObjectBehavior
+class AssetSpec extends ObjectBehavior
 {
     private $content;
 
@@ -17,7 +17,7 @@ class MediumSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Medium::class);
+        $this->shouldHaveType(Asset::class);
     }
 
     function it normalizes a media()

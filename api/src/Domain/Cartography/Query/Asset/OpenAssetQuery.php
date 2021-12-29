@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Media;
+namespace MyMaps\Domain\Cartography\Query\Asset;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface MediaGallery
+interface OpenAssetQuery
 {
     /**
      * @throws \LogicException

@@ -10,8 +10,8 @@ use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
-use MyMaps\Domain\Cartography\Command\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
+use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
+use MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;
 use MyMaps\Tests\HttpClient;
@@ -31,7 +31,7 @@ class MapGalleryContext implements Context
     public function __construct(
         private CommandBus $commandBus,
         private HttpClient $httpClient,
-        private MapGallery $mapGallery,
+        private AssetGallery $mapGallery,
         private FilesystemInterface $mapGalleryFilesystem,
         private CacheManager $mediaCacheManager,
         private Connection $dbConnection,
@@ -60,7 +60,7 @@ class MapGalleryContext implements Context
 
         if (null !== $media) {
             foreach ($media as $medium) {
-                $this->commandBus->handle(new AddMediaToGallery(
+                $this->commandBus->handle(new AddAssetToGallery(
                     $cartographer,
                     $this->createdMapIds[$mapName],
                     $medium,
@@ -132,7 +132,7 @@ class MapGalleryContext implements Context
     {
         ob_start();
         $this->httpResponse = $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
-            route: 'open_media',
+            route: 'open_asset',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
                 'filter' => 'thumbnail',

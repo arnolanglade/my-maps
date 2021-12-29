@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use Doctrine\DBAL\Connection;
-use MyMaps\Domain\Cartography\Query\MapGallery\MapGalleries;
+use MyMaps\Domain\Cartography\Query\MapGallery\Asset;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Query\MapGallery\Medium;
+use MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGalleryQuery;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 
-class FlysystemMapGallery implements MapGalleries
+class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
 {
     public function __construct(
         private Connection $connection,
@@ -35,7 +35,7 @@ class FlysystemMapGallery implements MapGalleries
                     $filename = $fileInfo->getBasename();
 
                     $thumbnailUrl = $this->router->generate(
-                        'open_media',
+                        'open_asset',
                         [
                             'mapId' => $mapId,
                             'filter' => 'thumbnail',
@@ -45,7 +45,7 @@ class FlysystemMapGallery implements MapGalleries
                     );
 
                     $previewUrl = $this->router->generate(
-                        'open_media',
+                        'open_asset',
                         [
                             'mapId' => $mapId,
                             'filter' => 'preview',
@@ -54,7 +54,7 @@ class FlysystemMapGallery implements MapGalleries
                         UrlGeneratorInterface::ABSOLUTE_URL
                     );
 
-                    yield new Medium(
+                    yield new Asset(
                         $thumbnailUrl,
                         $previewUrl,
                         $medium['width'],

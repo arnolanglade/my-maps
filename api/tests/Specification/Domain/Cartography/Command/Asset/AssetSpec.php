@@ -1,11 +1,11 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\MapGallery;
+namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
-use MyMaps\Domain\Cartography\Command\MapGallery\Media;
+use MyMaps\Domain\Cartography\Command\Asset\Asset;
 use PhpSpec\ObjectBehavior;
 
-class MediaSpec extends ObjectBehavior
+class AssetSpec extends ObjectBehavior
 {
     function let()
     {
@@ -20,7 +20,7 @@ class MediaSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Media::class);
+        $this->shouldHaveType(Asset::class);
     }
 
     function it has a path()
@@ -35,7 +35,7 @@ class MediaSpec extends ObjectBehavior
 
     function it checks if the media has same state than other one()
     {
-        $this->hasSameState(new Media(
+        $this->hasSameState(new Asset(
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             200, 
@@ -44,7 +44,7 @@ class MediaSpec extends ObjectBehavior
         ))->shouldReturn(true);
 
 
-        $this->hasSameState(new Media(
+        $this->hasSameState(new Asset(
             'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
             'photo2.jpg', 
             2200, 

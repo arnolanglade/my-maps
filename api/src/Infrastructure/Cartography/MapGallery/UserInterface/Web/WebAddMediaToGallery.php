@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\MapGallery\UseCase\AddMediaToGallery;
+use MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ final class WebAddMediaToGallery implements Controller
 
         foreach ($files as $file) {
             list($width, $height) = \Safe\getimagesize($file->getRealPath());
-            $this->commandBus->handle(new AddMediaToGallery(
+            $this->commandBus->handle(new AddAssetToGallery(
                 $cartographer,
                 $mapId,
                 $file->getClientOriginalName(),

@@ -2,10 +2,10 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\Medium;
+use MyMaps\Domain\Cartography\Query\MapGallery\Asset;
 use PhpSpec\ObjectBehavior;
 
-class MediumSpec extends ObjectBehavior
+class AssetSpec extends ObjectBehavior
 {
     function let()
     {
@@ -19,7 +19,7 @@ class MediumSpec extends ObjectBehavior
 
     function it is initializable()
     {
-        $this->shouldHaveType(Medium::class);
+        $this->shouldHaveType(Asset::class);
     }
 
     function it normalizes thumbnail()

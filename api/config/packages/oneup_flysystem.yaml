@@ -5,13 +5,13 @@ oneup_flysystem:
             awss3v3:
                 client: Aws\S3\S3Client
                 bucket: 'my-maps'
-        media_cache:
+        asset_cache:
             local:
                 directory: "%kernel.project_dir%/var/media"
     filesystems:
         map_gallery:
             adapter: map_gallery
             alias: League\Flysystem\Filesystem
-        media_cache:
-            adapter: media_cache
+        asset_cache:
+            adapter: asset_cache
             alias: League\Flysystem\Filesystem

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Media\UserInterface\Web;
+namespace MyMaps\Infrastructure\Cartography\Asset\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Media\Medium;
-use MyMaps\Domain\Cartography\Query\Media\UseCase\OpenMedia;
+use MyMaps\Domain\Cartography\Query\Asset\Asset;
+use MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAsset;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,7 +14,7 @@ use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class WebOpenMedia implements Controller
+final class WebOpenAsset implements Controller
 {
     public function __construct(
         private QueryBus $queryBus,
@@ -22,14 +22,14 @@ final class WebOpenMedia implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/gallery/{filter}/{filename}', name: 'open_media', format: 'json', methods: ['GET'])]
+    #[Route('/maps/{mapId}/gallery/{filter}/{filename}', name: 'open_asset', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId, string $filter, string $filename): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
 
         try {
-            /** @var Medium $media */
-            $media = $this->queryBus->handle(new OpenMedia(
+            /** @var Asset $asset */
+            $asset = $this->queryBus->handle(new OpenAsset(
                 $cartographer,
                 $mapId,
                 $filename,
@@ -40,16 +40,16 @@ final class WebOpenMedia implements Controller
         }
 
         return new StreamedResponse(
-            function () use ($media) {
+            function () use ($asset) {
                 $out = \Safe\fopen('php://output', 'wb');
 
-                \Safe\stream_copy_to_stream($media->content(), $out);
+                \Safe\stream_copy_to_stream($asset->content(), $out);
 
                 \Safe\fclose($out);
-                \Safe\fclose($media->content());
+                \Safe\fclose($asset->content());
             },
             Response::HTTP_OK,
-            $media->normalize(),
+            $asset->normalize(),
         );
     }
 }

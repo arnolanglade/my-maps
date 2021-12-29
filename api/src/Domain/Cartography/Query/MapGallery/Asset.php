@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-final class Medium implements ReadModel
+final class Asset implements ReadModel
 {
     public function __construct(
         private string $thumbnailUrl,

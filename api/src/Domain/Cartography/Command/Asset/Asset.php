@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\MapGallery;
+namespace MyMaps\Domain\Cartography\Command\Asset;
 
 use Symfony\Component\String\Slugger\AsciiSlugger;
 
-final class Media
+final class Asset
 {
     public function __construct(
         private string $mapId,
@@ -41,7 +41,7 @@ final class Media
         ];
     }
 
-    public function hasSameState(Media $media): bool
+    public function hasSameState(Asset $media): bool
     {
         return $this == $media;
     }

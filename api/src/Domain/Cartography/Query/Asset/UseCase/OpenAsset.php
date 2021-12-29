@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Query\Media\UseCase;
+namespace MyMaps\Domain\Cartography\Query\Asset\UseCase;
 
 use MyMaps\Libraries\MessageBus\Query\Query;
 
-final class OpenMedia implements Query
+final class OpenAsset implements Query
 {
     public function __construct(
         private string $cartographer,

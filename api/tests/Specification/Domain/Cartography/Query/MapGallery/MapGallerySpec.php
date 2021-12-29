@@ -2,7 +2,7 @@
 
 namespace Specification\MyMaps\Domain\Cartography\Query\MapGallery;
 
-use MyMaps\Domain\Cartography\Query\MapGallery\Medium;
+use MyMaps\Domain\Cartography\Query\MapGallery\Asset;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
@@ -12,13 +12,13 @@ class MapGallerySpec extends ObjectBehavior
 {
     function let () {
         $galleryItemGenerator = function() {
-            yield new Medium(
+            yield new Asset(
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,
                 300
             );
-            yield new Medium(
+            yield new Asset(
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,
