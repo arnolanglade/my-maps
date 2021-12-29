@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole;
 
-use MyMaps\Domain\Identity\Command\Account\UseCase\AdministratorAwareMessage;
+use MyMaps\Domain\AdministratorAwareMessage;
 use MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\ActionOnlyAvailableForAdmin;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;

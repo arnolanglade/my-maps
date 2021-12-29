@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule;
 
+use MyMaps\Domain\AdministratorAwareMessage;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
-use MyMaps\Domain\Identity\Command\Account\UseCase\AdministratorAwareMessage;
 use MyMaps\Domain\Identity\Command\Account\Username;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
@@ -20,8 +20,6 @@ final class ActionOnlyAvailableForAdminValidator extends ConstraintValidator
 
     /**
      * @param AdministratorAwareMessage $command
-     *
-     * {@inheritdoc}
      */
     public function validate($command, Constraint $constraint): void
     {

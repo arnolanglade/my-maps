@@ -1,6 +1,6 @@
 <?php
 
-namespace MyMaps\Domain\Identity\Command\Account\UseCase;
+namespace MyMaps\Domain;
 
 interface AdministratorAwareMessage
 {

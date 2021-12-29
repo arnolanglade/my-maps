@@ -14,7 +14,6 @@ final class InvalidFormException extends \Exception implements RequestExceptionI
 
     public function __construct(ValidationFailedException $exception)
     {
-        /* @phpstan-ignore-next-line */
         parent::__construct($exception->getMessage(), $exception->getCode(), $exception);
 
         $this->exception = $exception;

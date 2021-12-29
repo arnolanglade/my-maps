@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\ValidationRule;
 
+use MyMaps\Domain\AdministratorAwareMessage;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
@@ -18,7 +19,7 @@ final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValida
     }
 
     /**
-     * {@inheritdoc}
+     * @param AdministratorAwareMessage $command
      */
     public function validate($command, Constraint $constraint): void
     {
@@ -27,7 +28,6 @@ final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValida
         }
 
         try {
-            /* @phpstan-ignore-next-line */
             $cartographer = $this->cartographers->get(new Username($command->administrator()));
 
             if (!$cartographer->isAdmin()) {
