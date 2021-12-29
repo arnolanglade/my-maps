@@ -1,6 +1,6 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Query\Media;
+namespace Specification\MyMaps\Domain\Cartography\Query\Asset;
 
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
 use PhpSpec\ObjectBehavior;

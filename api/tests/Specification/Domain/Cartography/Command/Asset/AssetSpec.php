@@ -34,7 +34,7 @@ class AssetSpec extends ObjectBehavior
         $this->content()->shouldReturn('content');
     }
 
-    function it checks if the media has same state than other one()
+    function it checks if the assets has same state than other one()
     {
         $this->hasSameState(new Asset(
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
@@ -56,7 +56,7 @@ class AssetSpec extends ObjectBehavior
         ))->shouldReturn(false);
     }
 
-    function it turns a media into its state normalization()
+    function it turns a assets into its state normalization()
     {
         $this->toState()->shouldReturn([
             'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
