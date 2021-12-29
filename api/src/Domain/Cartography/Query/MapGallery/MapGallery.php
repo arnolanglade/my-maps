@@ -23,7 +23,7 @@ final class MapGallery implements ReadModel
         /* @phpstan-ignore-next-line */
         return [
             'name' => $this->mapName,
-            'media' => $this->assets->normalize(),
+            'assets' => $this->assets->normalize(),
         ];
     }
 }

@@ -8,7 +8,7 @@ import {MapGallery} from "./map-gallery/domain/map-gallery";
 import {getMapGallery, sendMediaToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
 import MapListDrawer from "./map/MapListDrawer";
 import DropzoneDialog from "./map-gallery/DropzoneDialog";
-import MediaGallery from "./map-gallery/MediaGallery";
+import AssetGallery from "./map-gallery/AssetGallery";
 
 const MapGalleryBoard: React.FC = () => {
     const { formatMessage } = useIntl();
@@ -83,7 +83,7 @@ const MapGalleryBoard: React.FC = () => {
                     getUploadParams={() => sendMediaToMapGalleryConfig(mapId)}
                 />
                 
-                <MediaGallery mapGallery={mapGallery} />
+                <AssetGallery mapGallery={mapGallery} />
             </PageLayout>
         </>
     );

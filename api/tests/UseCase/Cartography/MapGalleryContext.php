@@ -182,7 +182,7 @@ class MapGalleryContext implements Context
             <<<JSON
             {
                 "name": "$mapName",
-                "media": "@array@.repeat({
+                "assets": "@array@.repeat({
                     \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/({$mediaRegexPart})$#')\",
                     \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/({$mediaRegexPart})$#')\",
                     \"width\":200,
@@ -205,7 +205,7 @@ class MapGalleryContext implements Context
             <<<JSON
             {
                 "name": "@string@",
-                "media": []
+                "assets": []
             }
             JSON
         );

@@ -7,7 +7,7 @@ import {Box} from "@material-ui/core";
 import ThumbnailGallery from "react-photo-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 
-const MediaGallery: React.FC<{
+const AssetGallery: React.FC<{
     mapGallery: MapGallery | undefined
 }> = ({
     mapGallery
@@ -32,9 +32,9 @@ const MediaGallery: React.FC<{
         return null;
     }
 
-    if (!mapGallery.hasMedia()) {
+    if (!mapGallery.hasAssets()) {
         return (
-            <Alert severity="info">{formatMessage({id: 'cartography.mediaGalleryEmpty'})}</Alert>
+            <Alert severity="info">{formatMessage({id: 'cartography.assetsGalleryEmpty'})}</Alert>
         )
     }
 
@@ -61,4 +61,4 @@ const MediaGallery: React.FC<{
     )
 };
 
-export default MediaGallery;
+export default AssetGallery;

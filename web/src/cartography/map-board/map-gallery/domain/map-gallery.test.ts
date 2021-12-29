@@ -1,14 +1,14 @@
 import {MapGallery} from "./map-gallery";
 
-export const aGalleryWithoutMedia = () => new MapGallery({
+export const aGalleryWithoutAsset = () => new MapGallery({
     name: 'map name',
-    media: [],
+    assets: [],
 });
 
 export const aMapGallery = (state = {}) => new MapGallery({
     ...{
         name: 'map name',
-        media: [
+        assets: [
             {
                 thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                 preview: 'http://localhost/map/preview/photo.jpeg',
@@ -69,17 +69,17 @@ describe('Gallery model', () => {
         ]);
     });
 
-    describe('hasMedia method', () => {
-        test('should return false if the gallery does not have any media', async () => {
-            const gallery = aGalleryWithoutMedia();
+    describe('hasAssets method', () => {
+        test('should return false if the gallery does not have any assets', async () => {
+            const gallery = aGalleryWithoutAsset();
 
-            expect(gallery.hasMedia()).toEqual(false);
+            expect(gallery.hasAssets()).toEqual(false);
         });
 
-        test('should return true if the gallery does not have any media', async () => {
+        test('should return true if the gallery does not have any assets', async () => {
             const gallery = aMapGallery();
 
-            expect(gallery.hasMedia()).toEqual(true);
+            expect(gallery.hasAssets()).toEqual(true);
         });
     });
 });

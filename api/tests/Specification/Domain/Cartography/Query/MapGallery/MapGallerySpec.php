@@ -46,7 +46,7 @@ class MapGallerySpec extends ObjectBehavior
     function it normalizes the gallery item()
     {
          $normalizedGallery = $this->normalize();
-         $normalizedGallery->shouldHaveKey('media');
-         $normalizedGallery['media']->shouldHaveCount(2);
+         $normalizedGallery->shouldHaveKey('assets');
+         $normalizedGallery['assets']->shouldHaveCount(2);
     }
 }

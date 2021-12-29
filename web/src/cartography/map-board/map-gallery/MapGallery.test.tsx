@@ -1,16 +1,16 @@
 import React from 'react';
 import {render, screen} from '@testing-library/react';
-import MediaGallery from "./MediaGallery";
+import AssetGallery from "./AssetGallery";
 import IntlProvider from "../../../application/i18n";
-import {aMapGallery, aGalleryWithoutMedia} from "./domain/map-gallery.test";
+import {aGalleryWithoutAsset} from "./domain/map-gallery.test";
 
-describe('Media gallery', () => {
-    test('it displays a message when there is no media', () => {
+describe('Assets gallery', () => {
+    test('it displays a message when there is no assets', () => {
         render(
             <IntlProvider locale='en' messages={{
-                "cartography.mediaGalleryEmpty": "Your gallery is empty",
+                "cartography.assetsGalleryEmpty": "Your gallery is empty",
             }}>
-                <MediaGallery mapGallery={aGalleryWithoutMedia()} />
+                <AssetGallery mapGallery={aGalleryWithoutAsset()} />
             </IntlProvider>
         );
 
