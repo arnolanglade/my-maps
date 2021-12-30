@@ -53,7 +53,7 @@ db:
 
 .PHONY: db-migration
 db-migration:
-	docker-compose exec -T fpm bin/console doctrine:migrations:migrate --no-interaction
+	docker-compose run --rm fpm bin/console doctrine:migrations:migrate --no-interaction
 
 dump.sql: export DOCKER_HOST=ssh://debian@vps784960.ovh.net
 dump.sql:
