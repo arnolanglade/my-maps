@@ -42,6 +42,7 @@ deploy:
 	docker image save my-maps/php:prod | DOCKER_HOST=ssh://debian@vps784960.ovh.net docker image load
 	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) up-prod
 	DOCKER_HOST=ssh://debian@vps784960.ovh.net $(MAKE) db-migration
+	DOCKER_HOST=ssh://debian@vps784960.ovh.net docker system prune --force
 
 ### Database
 .PHONY: db

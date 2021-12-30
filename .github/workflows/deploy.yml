@@ -96,4 +96,3 @@ jobs:
                   chmod 644 ~/.ssh/known_hosts
                   sudo docker/install-docker-compose.sh
                   make deploy
-                  DOCKER_HOST=ssh://debian@vps784960.ovh.net docker system prune --force
