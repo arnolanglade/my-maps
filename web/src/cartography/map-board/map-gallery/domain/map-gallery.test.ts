@@ -49,7 +49,7 @@ describe('Gallery model', () => {
         ]);
     });
 
-    test('should turn a gallery item into previews', async () => {
+    test('should get the preview url by index', async () => {
         const gallery = aMapGallery({
             items: [
                 {
@@ -61,12 +61,22 @@ describe('Gallery model', () => {
             ]
         });
 
-        expect(gallery.previews()).toEqual([
-            {
-                original: 'http://localhost/map/preview/photo.jpeg',
-                thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-            }
-        ]);
+        expect(gallery.previews(0)).toEqual('http://localhost/map/preview/photo.jpeg');
+    });
+
+    test('should return an empty string if the preview does not exist for the given index', async () => {
+        const gallery = aMapGallery({
+            items: [
+                {
+                    thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                    preview: 'http://localhost/map/preview/photo.jpeg',
+                    width: 100,
+                    height: 200,
+                }
+            ]
+        });
+
+        expect(gallery.previews(1)).toEqual('');
     });
 
     describe('hasAssets method', () => {

@@ -1,5 +1,4 @@
 import {PhotoProps} from "react-photo-gallery";
-import {ReactImageGalleryItem} from "react-image-gallery";
 
 export type AssetState = {
     thumbnail: string,
@@ -31,11 +30,8 @@ export class MapGallery {
         }));
     }
 
-    public previews(): ReactImageGalleryItem[] {
-        return this.assets.map((item: AssetState) => ({
-            original: item.preview,
-            thumbnail: item.thumbnail,
-        }));
+    public previews(index: number): string {
+        return this.assets[index]?.preview || ''
     }
 
     public hasAssets(): boolean {

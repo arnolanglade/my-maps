@@ -1,11 +1,10 @@
-import React, {useCallback, useRef, useState} from "react";
+import React, {useCallback, useState} from "react";
 import {MapGallery} from "./domain/map-gallery";
 import {useIntl} from "react-intl";
-import ReactImageGallery from "react-image-gallery";
 import {Alert} from "@material-ui/lab";
-import {Box} from "@material-ui/core";
 import ThumbnailGallery from "react-photo-gallery";
-import "react-image-gallery/styles/css/image-gallery.css";
+import Lightbox from "react-image-lightbox";
+import 'react-image-lightbox/style.css';
 
 const AssetGallery: React.FC<{
     mapGallery: MapGallery | undefined
@@ -14,18 +13,16 @@ const AssetGallery: React.FC<{
 }) => {
     const {formatMessage} = useIntl();
     const [currentImage, setCurrentImage] = useState<number>(0);
-    const [viewerIsOpen, setViewerIsOpen] = useState('none');
-    const galleryRef = useRef<ReactImageGallery | null>(null);
+    const [viewerIsOpen, setViewerIsOpen] = useState(false);
 
     const openLightbox = useCallback((event, {index}) => {
         setCurrentImage(index);
-        setViewerIsOpen('block');
-        galleryRef?.current?.fullScreen();
+        setViewerIsOpen(true);
     }, []);
 
     const closeLightbox = () => {
         setCurrentImage(0);
-        setViewerIsOpen('none');
+        setViewerIsOpen(false);
     };
 
     if (undefined === mapGallery) {
@@ -40,18 +37,21 @@ const AssetGallery: React.FC<{
 
     return (
         <>
-            <Box style={{display: viewerIsOpen}}>
-                <ReactImageGallery
-                    ref={galleryRef}
-                    onScreenChange={(fullScreen: boolean) => {
-                        if (!fullScreen) {
-                            closeLightbox()
-                        }
-                    }}
-                    startIndex={currentImage}
-                    items={mapGallery.previews()}
+            {viewerIsOpen && (
+                <Lightbox
+                    mainSrc={mapGallery.previews(currentImage)}
+                    nextSrc={mapGallery.previews(currentImage + 1)}
+                    prevSrc={mapGallery.previews(currentImage - 1)}
+                    onCloseRequest={() => closeLightbox()}
+                    reactModalStyle={{overlay: {zIndex: 3000}}}
+                    onMovePrevRequest={() =>
+                        setCurrentImage(currentImage - 1)
+                    }
+                    onMoveNextRequest={() =>
+                        setCurrentImage(currentImage + 1)
+                    }
                 />
-            </Box>
+            )}
 
             <ThumbnailGallery
                 photos={mapGallery.thumbnails()}
