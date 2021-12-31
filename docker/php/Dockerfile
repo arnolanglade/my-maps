@@ -45,6 +45,7 @@ COPY docker/php/my-maps.ini /etc/php/8.0/fpm/conf.d/99-my-maps.ini
 COPY docker/php/fpm.conf /etc/php/8.0/fpm/php-fpm.conf
 
 RUN usermod --uid ${USER_ID} www-data && groupmod --gid ${GROUP_ID} www-data && \
+    mkdir -p /srv/my-maps/var/cache && \
     mkdir -p /srv/my-maps/var/media && \
     chown -R www-data:www-data /srv/my-maps \
     && usermod -d /srv/my-maps www-data
