@@ -8,7 +8,6 @@ liip_imagine:
                 filesystem_service: oneup_flysystem.asset_cache_filesystem
                 root_url: "url" # mandatory but we don"t use it
                 cache_prefix: cache
-                visibility: public
     cache: map_gallery
     loaders:
         map_gallery:
