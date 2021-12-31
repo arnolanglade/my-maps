@@ -13,7 +13,7 @@ jobs:
             - name: Checkout source code
               uses: actions/checkout@v2
 
-            - name: Run tests front
+            - name: Run fron ttests
               env:
                   USER_ID: 1001
                   GROUP_ID: 116
@@ -23,7 +23,7 @@ jobs:
                   make web/node_modules web-tests
 
     run-back-test:
-        name: Run back front
+        name: Run back tests
         runs-on: ubuntu-latest
         steps:
             - name: Checkout source code
