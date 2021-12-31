@@ -35,7 +35,7 @@ class FlysystemAssetGallery implements AssetGallery
         );
 
         if (!$isWritten) {
-            throw new \LogicException("You cannot add this medium {$asset->path()} to the map gallery");
+            throw new \LogicException("You cannot add the asset {$asset->path()} to the map gallery");
         }
     }
 

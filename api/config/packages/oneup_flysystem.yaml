@@ -6,9 +6,8 @@ oneup_flysystem:
                 client: Aws\S3\S3Client
                 bucket: 'my-maps'
         asset_cache:
-            awss3v3:
-                client: Aws\S3\S3Client
-                bucket: 'my-maps'
+            local:
+                directory: "%kernel.project_dir%/var/media"
     filesystems:
         map_gallery:
             adapter: map_gallery

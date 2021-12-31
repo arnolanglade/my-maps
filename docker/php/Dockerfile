@@ -125,7 +125,7 @@ COPY --from=builder --chown=www-data:www-data /srv/my-maps/vendor vendor
 
 USER www-data
 # Prepare the application
-RUN rm -rf var/cache && bin/console cache:warmup
+RUN rm -rf var/cache && bin/console cache:warmup && mkdir /srv/my-maps/var/media
 
 # Keep root to start php-fpm (and use www-data)
 USER root

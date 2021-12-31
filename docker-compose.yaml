@@ -51,6 +51,8 @@ services:
             KDRIVE_PASSWORD: '${KDRIVE_PASSWORD:-password}'
         depends_on:
             - 'database'
+        volumes:
+            - 'asset-cache:/srv/my-maps/var/media'
 
     reverse-proxy:
         image: "traefik:v2.2"
@@ -69,3 +71,4 @@ services:
 
 volumes:
     database-postgres:
+    asset-cache:
