@@ -12,17 +12,16 @@ import MapListDrawer from "./map/MapListDrawer";
 import {EditionMarkerDrawer} from "./map/MarkerDrawer";
 import {InteractiveMap, InteractiveMapProvider} from "./map/InteractiveMap";
 import MapDialog from "./map/MapDialog";
-import {useMediaQuery, useTheme} from "@material-ui/core";
 import {MapTitle} from "./map/MapTitle";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "./marker-category/MarkerCategoryFilterDrawer";
+import {useIsMobileDevice} from "../common";
 
 const MapBoard: React.FC = () => {
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
-    const theme = useTheme();
-    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
+    const isMobileDevice = useIsMobileDevice();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
     const [openedMap, setOpenedMap] = useState<Map>();

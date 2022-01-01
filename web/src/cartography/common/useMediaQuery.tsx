@@ -1,0 +1,7 @@
+import {useMediaQuery, useTheme} from "@material-ui/core";
+
+export const useIsMobileDevice = () => {
+    const theme = useTheme();
+
+    return useMediaQuery(theme.breakpoints.down('sm'));
+}

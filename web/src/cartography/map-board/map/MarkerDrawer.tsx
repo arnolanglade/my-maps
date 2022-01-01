@@ -23,9 +23,9 @@ import {
     ListItemText,
     FormControlLabel,
     Checkbox,
-    styled, Paper, IconButton as Icon, Hidden, Button, Box, useTheme, useMediaQuery
+    styled, Paper, IconButton as Icon, Hidden, Button, Box,
 } from "@material-ui/core";
-import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer} from "../../common";
+import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer, useIsMobileDevice} from "../../common";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
 import {FormattedMessage, useIntl} from "react-intl";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
@@ -405,8 +405,7 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
 
 export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
     const context = useContext(InteractiveMapContext);
-    const theme = useTheme();
-    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
+    const isMobileDevice = useIsMobileDevice();
 
     if (close) {
         context.closeMarkerDrawer();
