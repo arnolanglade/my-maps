@@ -2,15 +2,15 @@ import React from 'react';
 import {render, screen} from '@testing-library/react';
 import AssetGallery from "./AssetGallery";
 import IntlProvider from "../../../application/i18n";
-import {aGalleryWithoutAsset} from "./domain/map-gallery.test";
+import {aGalleryWithoutAsset, aMapGallery} from "./domain/map-gallery.test";
 
 describe('Assets gallery', () => {
-    test('it displays a message when there is no assets', () => {
+    test('should display a message when there is no assets', () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.assetsGalleryEmpty": "Your gallery is empty",
             }}>
-                <AssetGallery mapGallery={aGalleryWithoutAsset()} />
+                <AssetGallery mapGallery={aGalleryWithoutAsset()} enableImageSelection={false} />
             </IntlProvider>
         );
 
