@@ -5,18 +5,18 @@ import {Cartographer} from "../cartographer/domain/cartographer";
 import {
     Button,
     Checkbox,
-    Dialog,
     DialogActions,
     DialogContent,
     DialogTitle, FormControl,
     FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup,
-    TextField, useMediaQuery, useTheme,
+    TextField,
 } from "@material-ui/core";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
 import {Done, FileCopy} from '@material-ui/icons';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
 import { green } from '@material-ui/core/colors';
+import {MobileDialog} from "../../common";
 
 const MapDialog: React.FC<{
     map?: Map,
@@ -24,8 +24,6 @@ const MapDialog: React.FC<{
     onFormSubmission: (map: Map) => Promise<void>,
 }> = ({map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
-    const theme = useTheme();
-    const isMobileDevice = useMediaQuery(theme.breakpoints.down('sm'));
     const [workingMap, setWorkingMap] = useState<Map>();
     const [formErrors, setFormErrors] = useState<{ [key:string]:string }>();
     const [urlCopied, setUrlCopied] = useState<boolean>(false);
@@ -63,10 +61,9 @@ const MapDialog: React.FC<{
     }
 
     return (
-        <Dialog
+        <MobileDialog
             open={Boolean(workingMap)}
             fullWidth={true}
-            fullScreen={isMobileDevice}
             onClose={closeDialog}
             aria-labelledby="form-dialog-title"
         >
@@ -165,7 +162,7 @@ const MapDialog: React.FC<{
                     {formatMessage({id: 'validate'})}
                 </Button>
             </DialogActions>
-        </Dialog>
+        </MobileDialog>
     );
 };
 

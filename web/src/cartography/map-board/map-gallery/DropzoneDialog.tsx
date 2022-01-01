@@ -1,8 +1,9 @@
 import React from "react";
 import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import {useIntl} from "react-intl";
-import {Button, Dialog, DialogActions, DialogContent, DialogTitle} from "@material-ui/core";
+import {Button, DialogActions, DialogContent, DialogTitle} from "@material-ui/core";
 import 'react-dropzone-uploader/dist/styles.css';
+import {MobileDialog} from "../../common";
 
 const DropzoneDialog: React.FC<{
     open: boolean,
@@ -16,7 +17,7 @@ const DropzoneDialog: React.FC<{
     const {formatMessage} = useIntl();
 
     return (
-        <Dialog
+        <MobileDialog
             open={open}
             fullWidth={true}
             maxWidth="lg"
@@ -39,7 +40,7 @@ const DropzoneDialog: React.FC<{
                     {formatMessage({id: 'close'})}
                 </Button>
             </DialogActions>
-        </Dialog>
+        </MobileDialog>
     )
 };
 
