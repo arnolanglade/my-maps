@@ -61,8 +61,9 @@ class MapGalleryContext implements Context
         if (null !== $assets) {
             foreach ($assets as $medium) {
                 $this->commandBus->handle(new AddAssetToGallery(
-                    $cartographer,
+                    Uuid::uuid4()->toString(),
                     $this->createdMapIds[$mapName],
+                    $cartographer,
                     $medium,
                     200,
                     200,
@@ -112,9 +113,10 @@ class MapGalleryContext implements Context
             'SELECT * FROM asset where "mapId" = :mapId',
             ['mapId' => $this->createdMapIds[$mapName]]
         );
-        Assert::eq(
+        $this->assertSameArrays(
             $statement->fetchAssociative(),
             [
+                'assetId' => '@uuid@',
                 'path' => "maps/{$this->createdMapIds[$mapName]}/photo.jpeg",
                 'mapId' => $this->createdMapIds[$mapName],
                 'filename' => 'photo.jpeg',
@@ -122,7 +124,6 @@ class MapGalleryContext implements Context
                 'height' => 560,
                 'addedBy' => "Pepito",
             ],
-            'The asset properties is not store in database'
         );
     }
 

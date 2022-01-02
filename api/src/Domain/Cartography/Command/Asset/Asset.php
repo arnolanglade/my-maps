@@ -9,6 +9,7 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 final class Asset
 {
     public function __construct(
+        private string $assetId,
         private string $mapId,
         private string $filename,
         private int $width,
@@ -34,6 +35,7 @@ final class Asset
     public function toState(): array
     {
         return [
+            'assetId' => $this->assetId,
             'path' => $this->path(),
             'mapId' => $this->mapId,
             'filename' => $this->filename(),

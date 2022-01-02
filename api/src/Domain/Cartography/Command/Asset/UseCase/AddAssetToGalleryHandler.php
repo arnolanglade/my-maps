@@ -17,6 +17,7 @@ final class AddAssetToGalleryHandler
     public function __invoke(AddAssetToGallery $command): void
     {
         $asset = new Asset(
+            $command->assetId(),
             $command->mapId(),
             $command->fileName(),
             $command->width(),

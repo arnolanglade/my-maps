@@ -7,6 +7,7 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 use MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
+use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -29,8 +30,9 @@ final class WebAddAssetToGallery implements Controller
         foreach ($files as $file) {
             list($width, $height) = \Safe\getimagesize($file->getRealPath());
             $this->commandBus->handle(new AddAssetToGallery(
-                $cartographer,
+                Uuid::uuid4()->toString(),
                 $mapId,
+                $cartographer,
                 $file->getClientOriginalName(),
                 $width,
                 $height,

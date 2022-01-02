@@ -9,8 +9,9 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 final class AddAssetToGallery implements Command
 {
     public function __construct(
-        private string $cartographer,
+        private string $assetId,
         private string $mapId,
+        private string $cartographer,
         private string $filename,
         private int $width,
         private int $height,
@@ -18,14 +19,19 @@ final class AddAssetToGallery implements Command
     ) {
     }
 
-    public function cartographer(): string
+    public function assetId(): string
     {
-        return $this->cartographer;
+        return $this->assetId;
     }
 
     public function mapId(): string
     {
         return $this->mapId;
+    }
+
+    public function cartographer(): string
+    {
+        return $this->cartographer;
     }
 
     public function filename(): string

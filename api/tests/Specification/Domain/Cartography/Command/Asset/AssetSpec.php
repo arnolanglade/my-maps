@@ -10,6 +10,7 @@ class AssetSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             200, 
@@ -37,6 +38,7 @@ class AssetSpec extends ObjectBehavior
     function it checks if the assets has same state than other one()
     {
         $this->hasSameState(new Asset(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             200, 
@@ -45,8 +47,8 @@ class AssetSpec extends ObjectBehavior
             'arn0',
         ))->shouldReturn(true);
 
-
         $this->hasSameState(new Asset(
+            '4dee3920-387f-4e18-8229-501a909ced02',
             'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
             'photo2.jpg', 
             2200, 
@@ -59,6 +61,7 @@ class AssetSpec extends ObjectBehavior
     function it turns a assets into its state normalization()
     {
         $this->toState()->shouldReturn([
+            'assetId' => '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
             'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'filename' => 'my-photo.jpg',
