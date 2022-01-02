@@ -1,6 +1,6 @@
 import React, {MouseEvent, useCallback, useEffect, useState} from "react";
 import {MapGallery} from "./domain/map-gallery";
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import {Alert} from "@material-ui/lab";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
@@ -144,6 +144,14 @@ const ThumbnailGrid: React.FC<{
         []
     );
 
+    if (!mapGallery.hasAssets()) {
+        return (
+            <Alert severity="info">
+                <FormattedMessage id="cartography.assetsGalleryEmpty" />
+            </Alert>
+        )
+    }
+
     return (
         <ThumbnailGallery
             photos={mapGallery.thumbnails()}
@@ -160,7 +168,6 @@ const AssetGallery: React.FC<{
     enableImageSelection,
     mapGallery
 }) => {
-    const {formatMessage} = useIntl();
     const [selectedAsset, setSelectedAsset] = useState<number>(0);
     const [isPreviewLightboxOpened, setIsPreviewLightboxOpened] = useState(false);
 
@@ -173,12 +180,6 @@ const AssetGallery: React.FC<{
         setSelectedAsset(0);
         setIsPreviewLightboxOpened(false);
     };
-
-    if (!mapGallery.hasAssets()) {
-        return (
-            <Alert severity="info">{formatMessage({id: 'cartography.assetsGalleryEmpty'})}</Alert>
-        )
-    }
 
     return (
         <>
