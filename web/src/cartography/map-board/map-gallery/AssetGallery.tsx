@@ -40,8 +40,8 @@ const CheckmarkChecked = styled(({selected, ...props}) => (
 
 const Checkmark: React.FC<{selected: boolean}> = ({ selected }) => (
     <CheckmarkContainer selected={selected}>
-    <CheckmarkCheckedBackground selected={selected} />
-    <CheckmarkChecked selected={selected} />
+        <CheckmarkCheckedBackground selected={selected} />
+        <CheckmarkChecked selected={selected} />
     </CheckmarkContainer>
 );
 
@@ -94,6 +94,36 @@ const SelectedAsset: React.FC<{
     );
 };
 
+const PreviewLightbox: React.FC<{
+    mapGallery: MapGallery,
+    viewerIsOpen: boolean,
+    selectedAssetIndex: number,
+    onSelectedAssetChange: (assetIndex: number) => void,
+    onClose: () => void,
+}> = ({
+    mapGallery,
+    viewerIsOpen,
+    selectedAssetIndex,
+    onSelectedAssetChange,
+    onClose,
+}) => {
+    if (!viewerIsOpen) {
+        return null;
+    }
+
+    return (
+        <Lightbox
+            mainSrc={mapGallery.previews(selectedAssetIndex)}
+            nextSrc={mapGallery.previews(selectedAssetIndex + 1)}
+            prevSrc={mapGallery.previews(selectedAssetIndex - 1)}
+            onCloseRequest={onClose}
+            reactModalStyle={{overlay: {zIndex: 3000}}}
+            onMovePrevRequest={() => onSelectedAssetChange(selectedAssetIndex - 1)}
+            onMoveNextRequest={() =>  onSelectedAssetChange(selectedAssetIndex + 1)}
+        />
+    );
+};
+
 const AssetGallery: React.FC<{
     enableImageSelection: boolean,
     mapGallery: MapGallery | undefined
@@ -138,21 +168,13 @@ const AssetGallery: React.FC<{
 
     return (
         <>
-            {viewerIsOpen && (
-                <Lightbox
-                    mainSrc={mapGallery.previews(currentImage)}
-                    nextSrc={mapGallery.previews(currentImage + 1)}
-                    prevSrc={mapGallery.previews(currentImage - 1)}
-                    onCloseRequest={() => closeLightbox()}
-                    reactModalStyle={{overlay: {zIndex: 3000}}}
-                    onMovePrevRequest={() =>
-                        setCurrentImage(currentImage - 1)
-                    }
-                    onMoveNextRequest={() =>
-                        setCurrentImage(currentImage + 1)
-                    }
-                />
-            )}
+            <PreviewLightbox
+                mapGallery={mapGallery}
+                selectedAssetIndex={currentImage}
+                onSelectedAssetChange={(assetIndex) => setCurrentImage(assetIndex)}
+                onClose={closeLightbox}
+                viewerIsOpen={viewerIsOpen}
+            />
 
             <ThumbnailGallery
                 photos={mapGallery.thumbnails()}
