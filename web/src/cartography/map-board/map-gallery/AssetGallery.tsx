@@ -124,10 +124,10 @@ const PreviewLightbox: React.FC<{
     );
 };
 
-const ThumbnailGrid: React.FC<{
+export const ThumbnailGrid: React.FC<{
     mapGallery: MapGallery,
     enableAssetSelection: boolean,
-    onAssetClick: (event: MouseEvent<Element>, {index}: {index: number}) => void,
+    onAssetClick?: (event: MouseEvent<Element>, {index}: {index: number}) => void,
 }> = ({
     mapGallery,
     enableAssetSelection,
