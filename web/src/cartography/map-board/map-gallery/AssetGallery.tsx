@@ -124,6 +124,35 @@ const PreviewLightbox: React.FC<{
     );
 };
 
+const ThumbnailGrid: React.FC<{
+    mapGallery: MapGallery,
+    enableAssetSelection: boolean,
+    onAssetClick: (event: MouseEvent<Element>, {index}: {index: number}) => void,
+}> = ({
+    mapGallery,
+    enableAssetSelection,
+    onAssetClick,
+}) => {
+    const renderSelectableAsset = useCallback(
+        ({ key, photo }) => (
+            <SelectedAsset
+                selected={false}
+                key={key}
+                photo={photo}
+            />
+        ),
+        []
+    );
+
+    return (
+        <ThumbnailGallery
+            photos={mapGallery.thumbnails()}
+            onClick={onAssetClick}
+            renderImage={enableAssetSelection ? renderSelectableAsset : undefined}
+        />
+    );
+};
+
 const AssetGallery: React.FC<{
     enableImageSelection: boolean,
     mapGallery: MapGallery | undefined
@@ -135,18 +164,7 @@ const AssetGallery: React.FC<{
     const [selectedAsset, setSelectedAsset] = useState<number>(0);
     const [isPreviewLightboxOpened, setIsPreviewLightboxOpened] = useState(false);
 
-    const imageRenderer = useCallback(
-        ({ key, photo }) => (
-            <SelectedAsset
-                selected={false}
-                key={key}
-                photo={photo}
-            />
-        ),
-        []
-    );
-
-    const openPreviewLightbox = useCallback((event, {index}) => {
+    const openPreviewLightbox = useCallback((event: MouseEvent<Element>, {index}: {index: number}) => {
         setSelectedAsset(index);
         setIsPreviewLightboxOpened(true);
     }, []);
@@ -176,10 +194,10 @@ const AssetGallery: React.FC<{
                 open={isPreviewLightboxOpened}
             />
 
-            <ThumbnailGallery
-                photos={mapGallery.thumbnails()}
-                onClick={openPreviewLightbox}
-                renderImage={enableImageSelection ? imageRenderer : undefined}
+            <ThumbnailGrid
+                mapGallery={mapGallery}
+                enableAssetSelection={enableImageSelection}
+                onAssetClick={openPreviewLightbox}
             />
         </>
     )
