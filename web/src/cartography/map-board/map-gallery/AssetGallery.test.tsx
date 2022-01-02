@@ -14,6 +14,6 @@ describe('Assets gallery', () => {
             </IntlProvider>
         );
 
-        screen.getByText('Your gallery is empty');
+        expect(screen.getByText('Your gallery is empty')).toBeInTheDocument();
     });
 });
