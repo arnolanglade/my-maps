@@ -70,7 +70,7 @@ const SelectedAsset: React.FC<{
         transform = `translateZ(0px) scale3d(${sx}, ${sy}, 1)`;
     }
 
-    const toggleImageSelection = (event: MouseEvent<HTMLImageElement>) => {
+    const toggleAssetSelection = () => {
         setIsSelected(!isSelected);
     };
 
@@ -88,7 +88,7 @@ const SelectedAsset: React.FC<{
                     transform
                 }}
                 {...photo}
-                onClick={toggleImageSelection}
+                onClick={toggleAssetSelection}
             />
         </AssetContainer>
     );
@@ -96,18 +96,18 @@ const SelectedAsset: React.FC<{
 
 const PreviewLightbox: React.FC<{
     mapGallery: MapGallery,
-    viewerIsOpen: boolean,
+    open: boolean,
     selectedAssetIndex: number,
     onSelectedAssetChange: (assetIndex: number) => void,
     onClose: () => void,
 }> = ({
     mapGallery,
-    viewerIsOpen,
+    open,
     selectedAssetIndex,
     onSelectedAssetChange,
     onClose,
 }) => {
-    if (!viewerIsOpen) {
+    if (!open) {
         return null;
     }
 
@@ -132,8 +132,8 @@ const AssetGallery: React.FC<{
     mapGallery
 }) => {
     const {formatMessage} = useIntl();
-    const [currentImage, setCurrentImage] = useState<number>(0);
-    const [viewerIsOpen, setViewerIsOpen] = useState(false);
+    const [selectedAsset, setSelectedAsset] = useState<number>(0);
+    const [isPreviewLightboxOpened, setIsPreviewLightboxOpened] = useState(false);
 
     const imageRenderer = useCallback(
         ({ key, photo }) => (
@@ -146,14 +146,14 @@ const AssetGallery: React.FC<{
         []
     );
 
-    const openLightbox = useCallback((event, {index}) => {
-        setCurrentImage(index);
-        setViewerIsOpen(true);
+    const openPreviewLightbox = useCallback((event, {index}) => {
+        setSelectedAsset(index);
+        setIsPreviewLightboxOpened(true);
     }, []);
 
-    const closeLightbox = () => {
-        setCurrentImage(0);
-        setViewerIsOpen(false);
+    const closePreviewLightbox = () => {
+        setSelectedAsset(0);
+        setIsPreviewLightboxOpened(false);
     };
 
     if (undefined === mapGallery) {
@@ -170,15 +170,15 @@ const AssetGallery: React.FC<{
         <>
             <PreviewLightbox
                 mapGallery={mapGallery}
-                selectedAssetIndex={currentImage}
-                onSelectedAssetChange={(assetIndex) => setCurrentImage(assetIndex)}
-                onClose={closeLightbox}
-                viewerIsOpen={viewerIsOpen}
+                selectedAssetIndex={selectedAsset}
+                onSelectedAssetChange={(assetIndex) => setSelectedAsset(assetIndex)}
+                onClose={closePreviewLightbox}
+                open={isPreviewLightboxOpened}
             />
 
             <ThumbnailGallery
                 photos={mapGallery.thumbnails()}
-                onClick={openLightbox}
+                onClick={openPreviewLightbox}
                 renderImage={enableImageSelection ? imageRenderer : undefined}
             />
         </>
