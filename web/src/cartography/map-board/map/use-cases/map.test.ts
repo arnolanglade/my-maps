@@ -1,4 +1,4 @@
-import {getMapList, getMap, getMapGallery, getMapAccessibleThroughLink} from "./map";
+import {getMapList, getMap, getMapAccessibleThroughLink} from "./map";
 import {Map} from "../domain/map";
 import {HttpMock} from "../../../../setupTests";
 

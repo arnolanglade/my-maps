@@ -13,13 +13,16 @@ import {associateAssetsToMarker} from "./use-cases/map";
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,
+    markerId: string
     onClose: () => void,
 }> = ({
     mapId,
+    markerId,
     onClose,
 }) => {
     const {formatMessage} = useIntl();
     const [mapGallery, setMapGallery] = useState<MapGallery>();
+    const [selectedAsset, setSelectedAsset] = useState<string[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -30,7 +33,7 @@ export const SelectAssetDialog: React.FC<{
 
     const submitForm = async () => {
         try {
-            await associateAssetsToMarker();
+            await associateAssetsToMarker(mapId, markerId, selectedAsset);
             toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
         } catch (error) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
@@ -53,6 +56,9 @@ export const SelectAssetDialog: React.FC<{
             <ThumbnailGrid
                 mapGallery={mapGallery}
                 enableAssetSelection={true}
+                onAssetClick={(event, {index}) => {
+                    setSelectedAsset([]);
+                }}
             />
             <DialogActions>
                 <Button onClick={onClose} color="primary">
@@ -66,7 +72,13 @@ export const SelectAssetDialog: React.FC<{
     );
 };
 
-export const OpenSelectAssetDialogButton: React.FC<{mapId: string}> = ({mapId}) => {
+export const OpenSelectAssetDialogButton: React.FC<{
+    mapId: string
+    markerId: string
+}> = ({
+    mapId,
+    markerId,
+}) => {
     const [isDialogOpened, setIsDialogOpened] = useState<boolean>(false);
 
     const openDialog = () => setIsDialogOpened(true);
@@ -77,6 +89,7 @@ export const OpenSelectAssetDialogButton: React.FC<{mapId: string}> = ({mapId}) 
             {isDialogOpened &&
                 <SelectAssetDialog
                     mapId={mapId}
+                    markerId={markerId}
                     onClose={closeDialog}
                 />
             }

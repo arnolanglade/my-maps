@@ -15,7 +15,7 @@ describe('Select Asset Dialog', () => {
 
             render(
                 <IntlProvider>
-                    <OpenSelectAssetDialogButton mapId="mapId" />
+                    <OpenSelectAssetDialogButton mapId="mapId" markerId="markerId" />
                 </IntlProvider>
             );
 
@@ -33,7 +33,7 @@ describe('Select Asset Dialog', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <OpenSelectAssetDialogButton mapId="mapId"/>
+                        <OpenSelectAssetDialogButton mapId="mapId" markerId="markerId" />
                     </IntlProvider>
                 );
             });
