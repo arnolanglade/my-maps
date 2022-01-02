@@ -155,7 +155,7 @@ const ThumbnailGrid: React.FC<{
 
 const AssetGallery: React.FC<{
     enableImageSelection: boolean,
-    mapGallery: MapGallery | undefined
+    mapGallery: MapGallery
 }> = ({
     enableImageSelection,
     mapGallery
@@ -173,10 +173,6 @@ const AssetGallery: React.FC<{
         setSelectedAsset(0);
         setIsPreviewLightboxOpened(false);
     };
-
-    if (undefined === mapGallery) {
-        return null;
-    }
 
     if (!mapGallery.hasAssets()) {
         return (
