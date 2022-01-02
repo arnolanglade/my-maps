@@ -83,7 +83,7 @@ const MapGalleryBoard: React.FC = () => {
                     getUploadParams={() => sendAssetsToMapGalleryConfig(mapId)}
                 />
                 
-                <AssetGallery mapGallery={mapGallery} enableImageSelection={false} />
+                <AssetGallery mapGallery={mapGallery} />
             </PageLayout>
         </>
     );

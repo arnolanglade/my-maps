@@ -162,10 +162,8 @@ const ThumbnailGrid: React.FC<{
 };
 
 const AssetGallery: React.FC<{
-    enableImageSelection: boolean,
     mapGallery: MapGallery
 }> = ({
-    enableImageSelection,
     mapGallery
 }) => {
     const [selectedAsset, setSelectedAsset] = useState<number>(0);
@@ -193,7 +191,7 @@ const AssetGallery: React.FC<{
 
             <ThumbnailGrid
                 mapGallery={mapGallery}
-                enableAssetSelection={enableImageSelection}
+                enableAssetSelection={false}
                 onAssetClick={openPreviewLightbox}
             />
         </>
