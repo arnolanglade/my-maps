@@ -1,6 +1,6 @@
 import React, {MouseEvent, useCallback, useEffect, useState} from "react";
 import {MapGallery} from "./domain/map-gallery";
-import {FormattedMessage, useIntl} from "react-intl";
+import {FormattedMessage} from "react-intl";
 import {Alert} from "@material-ui/lab";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
