@@ -1,0 +1,93 @@
+import React, {useEffect, useState} from "react";
+import {FormattedMessage, useIntl} from "react-intl";
+import {
+    Button, DialogActions, DialogTitle,
+} from "@material-ui/core";
+import {Edit} from '@material-ui/icons';
+import {MobileDialog} from "../../common";
+import {ThumbnailGrid} from "../map-gallery/AssetGallery";
+import {getMapGallery} from "../map-gallery/use-cases/map-gallery";
+import {MapGallery} from "../map-gallery/domain/map-gallery";
+import {toast} from "react-toastify";
+import {associateAssetsToMarker} from "./use-cases/map";
+
+export const SelectAssetDialog: React.FC<{
+    mapId: string,
+    onClose: () => void,
+}> = ({
+    mapId,
+    onClose,
+}) => {
+    const {formatMessage} = useIntl();
+    const [mapGallery, setMapGallery] = useState<MapGallery>();
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const gallery = await getMapGallery(mapId);
+            setMapGallery(gallery);
+        })();
+    }, [mapId]);
+
+    const submitForm = async () => {
+        try {
+            await associateAssetsToMarker();
+            toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
+        } catch (error) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
+    if (!mapGallery) {
+        return null;
+    }
+
+    return (
+        <MobileDialog
+            open={true}
+            fullWidth={true}
+            onClose={onClose}
+        >
+            <DialogTitle>
+                <FormattedMessage id="cartography.addAssetToMarker"/>
+            </DialogTitle>
+            <ThumbnailGrid
+                mapGallery={mapGallery}
+                enableAssetSelection={true}
+            />
+            <DialogActions>
+                <Button onClick={onClose} color="primary">
+                    <FormattedMessage id="cancel"/>
+                </Button>
+                <Button onClick={submitForm} color="primary">
+                    <FormattedMessage id="validate"/>
+                </Button>
+            </DialogActions>
+        </MobileDialog>
+    );
+};
+
+export const OpenSelectAssetDialogButton: React.FC<{mapId: string}> = ({mapId}) => {
+    const [isDialogOpened, setIsDialogOpened] = useState<boolean>(false);
+
+    const openDialog = () => setIsDialogOpened(true);
+    const closeDialog = () => setIsDialogOpened(false);
+
+    return (
+        <>
+            {isDialogOpened &&
+                <SelectAssetDialog
+                    mapId={mapId}
+                    onClose={closeDialog}
+                />
+            }
+            <Button
+                color="primary"
+                variant="contained"
+                onClick={openDialog}
+                startIcon={<Edit />}
+            >
+                <FormattedMessage id="cartography.addAsset" />
+            </Button>
+        </>
+    );
+};

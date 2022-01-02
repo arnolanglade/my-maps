@@ -33,6 +33,7 @@ import CopyToClipboard from "react-copy-to-clipboard";
 import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {Marker} from "./domain/marker";
+import {OpenSelectAssetDialogButton} from "./SelectAssetDialog";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -131,6 +132,8 @@ export const MarkerDetail: React.FC<{
                         >
                             <FormattedMessage id="edit" />
                         </Button>
+                        {/*{' '}*/}
+                        {/*<OpenSelectAssetDialogButton mapId={context.map.mapId()} />*/}
                     </MarkerAction>
                     <Divider/>
                 </>

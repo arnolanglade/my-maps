@@ -6,7 +6,7 @@ describe('Map gallery use cases', () => {
     test('should open the map gallery', async () => {
         HttpMock.onGet('/maps/97b64904-c7c7-48c9-8eb7-77ad72b6a380/gallery').reply(200, {
             name: 'map name',
-            items: [
+            assets: [
                 {
                     thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                     preview: 'http://localhost/map/preview/photo.jpeg',
@@ -20,7 +20,7 @@ describe('Map gallery use cases', () => {
 
         expect(mapGallery).toEqual(new MapGallery({
             name: 'map name',
-            items: [
+            assets: [
                 {
                     thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                     preview: 'http://localhost/map/preview/photo.jpeg',

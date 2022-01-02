@@ -28,7 +28,6 @@
   "none": "None",
   "labelEn": "Label EN",
   "labelFr": "Label FR",
-  "labelFr": "Label FR",
   "formSubmissionError": "An error occurred, please try again.",
   "identity.createAccount": "Create your account",
   "identity.buttonCreateAccount": "Create your account",
@@ -83,5 +82,8 @@
   "cartography.cartographerList": "Cartographers",
   "cartography.hiddenOnMapAccessibleThroughLink": "Hidden on map accessible through link",
   "cartography.displayedOnMapAccessibleThroughLink": "Displayed on map accessible through link",
-  "cartography.filterMarkerCategory": "Filter marker categories"
+  "cartography.filterMarkerCategory": "Filter marker categories",
+  "cartography.addAsset": "Add assets",
+  "cartography.addAssetToMarker": "Add asset to a marker",
+  "cartography.assetAssociatedToMarker": "The asset(s) have/has been associated to the marker"
 }

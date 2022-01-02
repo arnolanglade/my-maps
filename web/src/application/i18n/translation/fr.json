@@ -82,5 +82,8 @@
   "cartography.cartographerList": "Cartographes",
   "cartography.hiddenOnMapAccessibleThroughLink": "Caché sur les cartes accessible par lien",
   "cartography.displayedOnMapAccessibleThroughLink": "Affiché sur les cartes accessible par lien",
-  "cartography.filterMarkerCategory": "Filtrer les catégories de marqueur"
+  "cartography.filterMarkerCategory": "Filtrer les catégories de marqueur",
+  "cartography.addAsset": "Ajouter des assets",
+  "cartography.addAssetToMarker": "Ajouter un asset à un marker",
+  "cartography.assetAssociatedToMarker": "Les asset(s) ont été associé(s) au marqueur"
 }
