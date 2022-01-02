@@ -7,7 +7,7 @@ down: down-prod down-dev down-critical-use-case
 ### DEV
 .PHONY: up-dev
 up-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
-up-dev: ~/.cache/yarn
+up-dev: ~/.cache/yarn api/var api/var/media
 	docker-compose up -d
 
 .PHONY: app-dev
@@ -105,6 +105,9 @@ web-tests: web/node_modules lint-web unit-web
 api/var:
 	mkdir -p api/var
 
+api/var/media:
+	mkdir -p api/var/media
+
 api/composer.lock: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 api/composer.lock: api/composer.json
 	docker-compose run --rm fpm composer update
@@ -139,7 +142,7 @@ phpstan:
 	docker-compose run --rm fpm vendor/bin/phpstan analyse src -c config/tests/phpstan.neon -l max
 
 .PHONY: lint-api
-lint-api: api/vendor api/var lint-yaml lint-container lint-twig cs phpstan
+lint-api: api/vendor lint-yaml lint-container lint-twig cs phpstan
 
 .PHONY: unit-api
 unit-api: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml

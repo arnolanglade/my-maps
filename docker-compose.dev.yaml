@@ -29,6 +29,7 @@ services:
         volumes:
             - './api/:/srv/my-maps'
             - '${COMPOSER_HOME:-~/.cache/composer}:/home/.composer'
+            - 'asset-cache:/srv/my-maps/var/media'
 
     node:
         container_name: 'my-maps-node'
