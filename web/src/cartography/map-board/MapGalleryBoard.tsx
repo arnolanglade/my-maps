@@ -13,7 +13,7 @@ import AssetGallery from "./map-gallery/AssetGallery";
 const MapGalleryBoard: React.FC = () => {
     const { formatMessage } = useIntl();
     const history = useHistory();
-    const { mapId } = useParams<{ mapId: string }>()
+    const { mapId } = useParams<{ mapId: string }>();
     const [mapGallery, setMapGallery] = useState<MapGallery>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [addAssetsDialogState, setAddAssetsDialogState] = useState<boolean>(false);
