@@ -177,13 +177,16 @@ class MapGalleryContext implements Context
     public function theMapGalleryHasTheAssets($mapName, $assets)
     {     
         $assetsRegexPart = implode('|', $assets);
+        $assetCount = \count($assets);
 
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
         $this->assertSameJsonResponse(
             $this->httpResponse->getContent(),
             <<<JSON
             {
                 "name": "$mapName",
-                "assets": "@array@.repeat({
+                "assets": "@array@.count($assetCount).repeat({
+                    \"assetId\": \"@uuid@\",
                     \"thumbnail\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/({$assetsRegexPart})$#')\",
                     \"preview\": \"@string@.matchRegex('#^http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/({$assetsRegexPart})$#')\",
                     \"width\":200,

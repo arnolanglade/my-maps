@@ -9,6 +9,7 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 final class Asset implements ReadModel
 {
     public function __construct(
+        private string $assetId,
         private string $thumbnailUrl,
         private string $previewUrl,
         private int $width,
@@ -17,11 +18,12 @@ final class Asset implements ReadModel
     }
 
     /**
-     * @return array{thumbnail: string, preview: string, width: int, height: int}
+     * @return array{assetId: string,thumbnail: string, preview: string, width: int, height: int}
      */
     public function normalize(): array
     {
         return [
+            'assetId' => $this->assetId,
             'thumbnail' => $this->thumbnailUrl,
             'preview' => $this->previewUrl,
             'width' => $this->width,

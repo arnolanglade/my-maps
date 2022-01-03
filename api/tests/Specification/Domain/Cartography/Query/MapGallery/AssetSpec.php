@@ -10,6 +10,7 @@ class AssetSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
+            'd587270f-8f7e-4d6e-85be-7b86e2a4342d',
             'http://localhost/map/thumbnail/photo.jpg',
             'http://localhost/map/preview/photo.jpg',
             200,
@@ -25,6 +26,7 @@ class AssetSpec extends ObjectBehavior
     function it normalizes thumbnail()
     {
         $this->normalize()->shouldReturn([
+            'assetId' => 'd587270f-8f7e-4d6e-85be-7b86e2a4342d',
             'thumbnail' => 'http://localhost/map/thumbnail/photo.jpg',
             'preview' => 'http://localhost/map/preview/photo.jpg',
             'width' => 200,

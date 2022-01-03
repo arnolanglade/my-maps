@@ -13,12 +13,14 @@ class MapGallerySpec extends ObjectBehavior
     function let () {
         $galleryItemGenerator = function() {
             yield new Asset(
+                'd587270f-8f7e-4d6e-85be-7b86e2a4342d',
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,
                 300
             );
             yield new Asset(
+                '0232be89-9e87-4fd6-8c84-f66cab11f902',
                 'http://localhost/map/thumbnail/photo.jpg',
                 'http://localhost/map/preview/photo.jpg',
                 200,

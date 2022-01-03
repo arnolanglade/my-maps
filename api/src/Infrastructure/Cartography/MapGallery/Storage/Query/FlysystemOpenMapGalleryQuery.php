@@ -29,22 +29,20 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
         $context->setBaseUrl('/api');
 
         $generator = (function (iterable $asset) use ($mapId): \Generator {
-            try {
-                foreach ($asset as $medium) {
-                    $fileInfo = new \SplFileInfo($medium['path']);
-                    $filename = $fileInfo->getBasename();
+            foreach ($asset as $medium) {
+                $fileInfo = new \SplFileInfo($medium['path']);
+                $filename = $fileInfo->getBasename();
 
-                    $thumbnailUrl = $this->generateAssetRoute($mapId, $filename, 'thumbnail');
-                    $previewUrl = $this->generateAssetRoute($mapId, $filename, 'preview');
+                $thumbnailUrl = $this->generateAssetRoute($mapId, $filename, 'thumbnail');
+                $previewUrl = $this->generateAssetRoute($mapId, $filename, 'preview');
 
-                    yield new Asset(
-                        $thumbnailUrl,
-                        $previewUrl,
-                        $medium['width'],
-                        $medium['height']
-                    );
-                }
-            } catch (\Throwable) {
+                yield new Asset(
+                    $medium['assetId'],
+                    $thumbnailUrl,
+                    $previewUrl,
+                    $medium['width'],
+                    $medium['height']
+                );
             }
         })($asset);
 
@@ -78,7 +76,7 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
     {
         try {
             $statement = $this->connection->executeQuery(
-                'SELECT path, "mapId", filename, width, height FROM asset WHERE "mapId" = :mapId',
+                'SELECT "assetId", path, "mapId", filename, width, height FROM asset WHERE "mapId" = :mapId',
                 ['mapId' => $mapId]
             );
         } catch (\Exception $e) {

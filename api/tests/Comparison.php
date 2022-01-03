@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Tests;
 
+use Coduo\PHPMatcher\Backtrace\InMemoryBacktrace;
 use Coduo\PHPMatcher\PHPMatcher;
 
 trait Comparison
@@ -13,7 +14,7 @@ trait Comparison
      */
     public function assertSameArrays(array $actualArray, array $expectedArray): void
     {
-        $matcher = new PHPMatcher();
+        $matcher = new PHPMatcher(new InMemoryBacktrace());
         $match = $matcher->match(
             $actualArray,
             $expectedArray
@@ -30,7 +31,7 @@ trait Comparison
      */
     public function assertSameJsonResponse(string $actualJson, string $expectedJson): void
     {
-        $matcher = new PHPMatcher();
+        $matcher = new PHPMatcher(new InMemoryBacktrace());
         $match = $matcher->match(
             $actualJson,
             $expectedJson
