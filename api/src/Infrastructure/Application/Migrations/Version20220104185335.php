@@ -16,7 +16,7 @@ final class Version20220104185335 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE map ADD "mapGallery" text[]');
+        $this->addSql('ALTER TABLE map ADD "mapGallery" varchar[]');
     }
 
     public function down(Schema $schema): void
