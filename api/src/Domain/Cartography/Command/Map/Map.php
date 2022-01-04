@@ -21,6 +21,7 @@ use MyMaps\Libraries\State;
 final class Map implements \Stringable
 {
     use EventRecorderCapabilities;
+
     /** @var Marker[] */
     private array $markers;
 
@@ -32,6 +33,7 @@ final class Map implements \Stringable
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
         private Tag $tag,
+        private array $mapGallery = [],
         Marker ...$markers
     ) {
         $this->markers = $markers;
@@ -106,6 +108,7 @@ final class Map implements \Stringable
                     new CartographersAllowedToEditMap($cartographersAllowedToEditMap),
                     $state['accessibleThroughLink'],
                     new Tag($state['tag']),
+                    [],
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),

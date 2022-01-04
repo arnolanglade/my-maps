@@ -39,6 +39,7 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             true,
             Tag::city(),
+            [],
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -108,6 +109,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud', 'Laure']),
                 false,
                 Tag::city(),
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -152,6 +154,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
                 Tag::city(),
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -207,6 +210,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
                 Tag::city(),
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -279,6 +283,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Laure', 'Arnaud']),
                 false,
                 Tag::travel(),
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -363,6 +368,7 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             true,
             Tag::city(),
+            [],
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.76574675'),
@@ -405,6 +411,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
                 Tag::city(),
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -430,6 +437,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Laure']),
                 true,
                 Tag::travel(),
+                ['bcb56835-0000-0000-0000-9e3d68fc3247'],
                 new Marker(
                     new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
                     new MapboxId('poi.123456789'),
