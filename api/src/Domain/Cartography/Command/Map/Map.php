@@ -320,6 +320,7 @@ final class Map implements \Stringable
             'accessibleThroughLink' => $this->accessibleThroughLink,
             'tag' => $this->tag->toState(),
             'markerCategories' => $this->toMarkerCategoriesState(),
+            'mapGallery' => '{}',
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers

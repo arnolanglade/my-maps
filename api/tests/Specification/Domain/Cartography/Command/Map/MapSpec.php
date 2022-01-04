@@ -339,6 +339,7 @@ class MapSpec extends ObjectBehavior
             'accessibleThroughLink' => true,
             'tag' => 'city',
             'markerCategories' => '{bar}',
+            'mapGallery' => '{}',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',

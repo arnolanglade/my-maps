@@ -53,8 +53,8 @@ class PostgreSqlMaps implements Maps
         $state = $map->toState();
 
         $sql = <<<SQL
-            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag, "markerCategories") 
-            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag, :markerCategories)
+            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag, "markerCategories", "mapGallery") 
+            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag, :markerCategories, :mapGallery)
             ON CONFLICT ("mapId")
             DO UPDATE SET 
                 name = :name, 
@@ -62,6 +62,7 @@ class PostgreSqlMaps implements Maps
                 "accessibleThroughLink" = :accessibleThroughLink, 
                 "cartographersAllowedToEditMap" = :cartographersAllowedToEditMap,
                 "markerCategories" = :markerCategories,
+                "mapGallery" = :mapGallery,
                 tag = :tag;
         SQL;
 
