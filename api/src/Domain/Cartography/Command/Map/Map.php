@@ -220,7 +220,7 @@ final class Map implements \Stringable
         string $address,
         string $description,
         string $link,
-        float $latiude,
+        float $latitude,
         float $longitude,
         array $categories,
         bool $hideOnMapAccessibleThroughLink,
@@ -230,7 +230,7 @@ final class Map implements \Stringable
         $address = new Address($address);
         $description = new MarkerDescription($description);
         $link = new Link($link);
-        $location = new Location($latiude, $longitude);
+        $location = new Location($latitude, $longitude);
         $categories = MarkerCategories::fromCodes(...$categories);
         $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
 
