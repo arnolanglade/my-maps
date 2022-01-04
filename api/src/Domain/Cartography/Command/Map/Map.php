@@ -303,7 +303,7 @@ final class Map implements \Stringable
 
     public function addAssetsToMapGallery(string $assetId): void
     {
-        // TODO: write logic here
+        $this->mapGallery[] = $assetId;
     }
 
     /**
