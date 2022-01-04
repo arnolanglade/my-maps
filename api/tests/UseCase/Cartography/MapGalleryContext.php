@@ -11,7 +11,7 @@ use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
 use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
-use MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGallery;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;
 use MyMaps\Tests\HttpClient;
@@ -60,7 +60,7 @@ class MapGalleryContext implements Context
 
         if (null !== $assets) {
             foreach ($assets as $medium) {
-                $this->commandBus->handle(new AddAssetToGallery(
+                $this->commandBus->handle(new AddAssetToMapGallery(
                     Uuid::uuid4()->toString(),
                     $this->createdMapIds[$mapName],
                     $cartographer,

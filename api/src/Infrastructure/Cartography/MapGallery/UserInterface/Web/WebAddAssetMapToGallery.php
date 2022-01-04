@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGallery;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class WebAddAssetToGallery implements Controller
+final class WebAddAssetMapToGallery implements Controller
 {
     public function __construct(
         private CommandBus $commandBus,
@@ -29,7 +29,7 @@ final class WebAddAssetToGallery implements Controller
 
         foreach ($files as $file) {
             list($width, $height) = \Safe\getimagesize($file->getRealPath());
-            $this->commandBus->handle(new AddAssetToGallery(
+            $this->commandBus->handle(new AddAssetToMapGallery(
                 Uuid::uuid4()->toString(),
                 $mapId,
                 $cartographer,

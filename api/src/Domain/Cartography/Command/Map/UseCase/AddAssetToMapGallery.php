@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Asset\UseCase;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 
-final class AddAssetToGallery implements Command
+final class AddAssetToMapGallery implements Command
 {
     public function __construct(
         private string $assetId,

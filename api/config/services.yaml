@@ -138,7 +138,7 @@ services:
     MyMaps\Domain\Cartography\Query\Asset\OpenAssetQuery: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Query\FlysystemOpenAssetQuery'
     MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGalleryQuery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGalleryQuery'
 
-    MyMaps\Domain\Cartography\Command\Asset\UseCase\AddAssetToGalleryHandler:
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAssetHandler:
