@@ -33,6 +33,7 @@ final class Map implements \Stringable
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
         private Tag $tag,
+        /** @var string[] */
         private array $mapGallery = [],
         Marker ...$markers
     ) {
@@ -102,6 +103,7 @@ final class Map implements \Stringable
                 }
 
                 try {
+                    /** @var string[] $mapGallery */
                     $mapGallery = \Safe\json_decode($state['mapGallery'], true);
                 } catch (\Throwable) {
                     $mapGallery = [];

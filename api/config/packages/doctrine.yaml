@@ -3,6 +3,8 @@ doctrine:
         default_connection: 'default'
         connections:
             default:
+                mapping_types:
+                    _uuid: string
                 driver: 'pdo_pgsql'
                 dbname: '%env(resolve:POSTGRES_DB)%'
                 host: '%env(resolve:POSTGRES_HOST)%'

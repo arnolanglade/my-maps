@@ -76,7 +76,12 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
     {
         try {
             $statement = $this->connection->executeQuery(
-                'SELECT "assetId", path, "mapId", filename, width, height FROM asset WHERE "mapId" = :mapId',
+                <<<SQL
+                SELECT "assetId", path, map."mapId", filename, width, height 
+                FROM asset 
+                INNER JOIN map ON "assetId" = ANY(map."mapGallery")
+                WHERE map."mapId" = :mapId
+                SQL,
                 ['mapId' => $mapId]
             );
         } catch (\Exception $e) {
