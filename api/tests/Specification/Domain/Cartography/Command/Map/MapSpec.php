@@ -400,6 +400,11 @@ class MapSpec extends ObjectBehavior
         $this->toState()['markerCategories']->shouldReturn('{bar,pub,restaurant}');
     }
 
+    function it adds assets to the map gallery()
+    {
+        $this->addAssetsToMapGallery('ffd71981-591b-4e86-926d-b37ec19661f3')->shouldReturn(null);
+    }
+
     function it checks if another map has the same state()
     {
         $this->hasSameState(

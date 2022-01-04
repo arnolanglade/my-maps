@@ -301,6 +301,11 @@ final class Map implements \Stringable
         return false;
     }
 
+    public function addAssetsToMapGallery(string $assetId): void
+    {
+        // TODO: write logic here
+    }
+
     /**
      * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */

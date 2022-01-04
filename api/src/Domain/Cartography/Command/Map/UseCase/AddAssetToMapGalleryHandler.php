@@ -6,16 +6,22 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
 
 final class AddAssetToMapGalleryHandler
 {
     public function __construct(
-        private AssetGallery $mapGallery
+        private AssetGallery $mapGallery,
+        private Maps $maps,
     ) {
     }
 
     public function __invoke(AddAssetToMapGallery $command): void
     {
+        $map = $this->maps->get(new MapId($command->mapId()));
+        $map->addAssetsToMapGallery($command->assetId());
+
         $asset = new Asset(
             $command->assetId(),
             $command->mapId(),
