@@ -32,7 +32,7 @@ use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
-class MapEditionContext implements Context
+class MapContext implements Context
 {
     use AssertReadModelSet;
     use Comparison;
@@ -934,5 +934,29 @@ class MapEditionContext implements Context
                 $username
             )
         );
+    }
+
+    /**
+     * @Given the map :arg1 has a gallery with an asset
+     */
+    public function theMapHasAGalleryWithAnAsset($arg1)
+    {
+        throw new PendingException();
+    }
+
+    /**
+     * @When Pepito associates an asset to :arg1
+     */
+    public function pepitoAssociatesAnAssetTo($arg1)
+    {
+        throw new PendingException();
+    }
+
+    /**
+     * @Then the marker gallery of :arg1 has a new asset
+     */
+    public function theMarkerGalleryOfHasANewAsset($arg1)
+    {
+        throw new PendingException();
     }
 }
