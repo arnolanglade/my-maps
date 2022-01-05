@@ -20,6 +20,8 @@ final class Marker
         private Link $link,
         private MarkerCategories $categories,
         private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
+        /** @var string[] */
+        private array $markerGallery,
         private \DateTimeImmutable $addedAt,
     ) {
     }
@@ -44,6 +46,7 @@ final class Marker
                 'link',
                 'categories',
                 'hideOnMapAccessibleThroughLink',
+                'markerGallery',
                 'addedAt',
             ]
         ))
@@ -59,6 +62,7 @@ final class Marker
                     new Link($state['link']),
                     MarkerCategories::fromCodes(...$state['categories']),
                     new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink']),
+                    $state['markerGallery'],
                     new \Safe\DateTimeImmutable($state['addedAt']),
                 );
             });
@@ -83,7 +87,15 @@ final class Marker
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}
+     * @param string[] $assets
+     */
+    public function addAssetsToMarkerGallery(array $assets): void
+    {
+        $this->markerGallery = [...$this->markerGallery, ...$assets];
+    }
+
+    /**
+     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string, markerGallery: string}
      */
     public function toArray(): array
     {
@@ -101,6 +113,7 @@ final class Marker
             'addedBy' => (string) $this->addedBy,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink->toState(),
             'addedAt' => $this->addedAt->format('Y-m-d H:i:s.uO'),
+            'markerGallery' => '{'.implode(',', $this->markerGallery).'}',
         ];
     }
 

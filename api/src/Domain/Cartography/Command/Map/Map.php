@@ -201,6 +201,7 @@ final class Map implements \Stringable
             $link,
             $categories,
             $hideOnMapAccessibleThroughLink,
+            [],
             $addedAt,
         );
 
@@ -243,16 +244,7 @@ final class Map implements \Stringable
         $categories = MarkerCategories::fromCodes(...$categories);
         $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
 
-        $marker = \current(
-            \array_filter(
-                $this->markers,
-                fn (Marker $marker) => $marker->equals($markerId)
-            )
-        );
-
-        if (false === $marker) {
-            throw new \InvalidArgumentException('The marker does not exist.');
-        }
+        $marker = $this->getMarkerById($markerId);
 
         $marker->edit(
             $name,
@@ -316,6 +308,15 @@ final class Map implements \Stringable
     }
 
     /**
+     * @param string[] $assets
+     */
+    public function addAssetsToMarkerGallery(string $markerId, array $assets): void
+    {
+        $marker = $this->getMarkerById(new MarkerId($markerId));
+        $marker->addAssetsToMarkerGallery($assets);
+    }
+
+    /**
      * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>}
      */
     public function toState(): array
@@ -371,5 +372,21 @@ final class Map implements \Stringable
         );
 
         return '{'.implode(',', $markerCategories).'}';
+    }
+
+    private function getMarkerById(MarkerId $markerId): Marker
+    {
+        $marker = \current(
+            \array_filter(
+                $this->markers,
+                fn (Marker $marker) => $marker->equals($markerId)
+            )
+        );
+
+        if (false === $marker) {
+            throw new \InvalidArgumentException('The marker does not exist.');
+        }
+
+        return $marker;
     }
 }

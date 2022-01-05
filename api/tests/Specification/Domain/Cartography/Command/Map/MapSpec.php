@@ -51,6 +51,7 @@ class MapSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar'),
                 HideOnMapAccessibleThroughLink::yes(),
+                [],
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
@@ -98,7 +99,7 @@ class MapSpec extends ObjectBehavior
             'accessibleThroughLink' => false,
             'tag' => 'city',
             'mapGallery' => '["005ae65b-9810-40f0-aa2b-2d169b67c640"]',
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false, "addedAt": "2021-11-06 14:33:03.262470+0000"}]',
+            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false, "markerGallery": [],"addedAt": "2021-11-06 14:33:03.262470+0000"}]',
         ]);
 
         $map->hasSameState(
@@ -122,6 +123,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::no(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 )
             )
@@ -167,6 +169,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
                 new Marker(
@@ -180,6 +183,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::no(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
                 )
             )
@@ -223,6 +227,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.fr'),
                     MarkerCategories::fromCodes('beer'),
                     new HideOnMapAccessibleThroughLink(false),
+                    [],
                     new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
             )
@@ -297,6 +302,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 )
             )
@@ -356,12 +362,13 @@ class MapSpec extends ObjectBehavior
                     'addedBy' => "Pepito",
                     'hideOnMapAccessibleThroughLink' => true,
                     'addedAt' => '2021-11-06 14:33:03.262470+0000',
+                    'markerGallery' => '{}',
                 ],
             ],
         ]);
     }
 
-    function it gathers all marker categories  when ti is turned into an array()
+    function it gathers all marker categories when it is turned into an array()
     {
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
@@ -383,6 +390,7 @@ class MapSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar', 'restaurant'),
                 HideOnMapAccessibleThroughLink::yes(),
+                [],
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             ),
             new Marker(
@@ -396,6 +404,7 @@ class MapSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('bar', 'pub'),
                 HideOnMapAccessibleThroughLink::yes(),
+                [],
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
@@ -432,6 +441,38 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
     }
 
+    function it adds assets to the marker gallery()
+    {
+        $this->addAssetsToMarkerGallery('bcb56835-7753-4e6f-acb1-9e3d68fc3247', ['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
+
+        $this->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud']),
+                true,
+                Tag::city(),
+                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                new Marker(
+                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                    new MapboxId('poi.76574675'),
+                    new Username('Pepito'),
+                    new Location(12.2679890987, 87.213124322),
+                    new MarkerName('Bubar'),
+                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
+                    new MarkerDescription('marker description'),
+                    new Link('http://url.com'),
+                    MarkerCategories::fromCodes('bar'),
+                    HideOnMapAccessibleThroughLink::yes(),
+                    ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+                )
+            )
+        )->shouldReturn(true);
+    }
+
     function it checks if another map has the same state()
     {
         $this->hasSameState(
@@ -455,6 +496,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://url.com'),
                     MarkerCategories::fromCodes('bar'),
                     HideOnMapAccessibleThroughLink::yes(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                 ),
             )
@@ -481,6 +523,7 @@ class MapSpec extends ObjectBehavior
                     new Link('http://new-url.com'),
                     MarkerCategories::fromCodes('pub'),
                     HideOnMapAccessibleThroughLink::no(),
+                    [],
                     new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
                 )
             )

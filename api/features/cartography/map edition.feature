@@ -215,3 +215,12 @@ Feature: Map edition
     And Arnaud has created a map "Bons plans Bordeaux"
     When Pepito tries to edit "Bons plans Bordeaux"
     Then Pepito gets the error "You're not allowed to edit the map 'Bons plans Bordeaux'"
+
+### Associate assets to a maker
+
+  Scenario: A cartographer can associate assets to a marker
+    Given a cartographer "Pepito"
+    And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
+    And Pepito has added an asset "photo.jpg" to "Bons plans Nantes"
+    When Pepito adds an asset "photo.jpg" to "Bubar" on "Bons plans Nantes"
+    Then the marker gallery of "Bubar" has the asset "photo.jpg"

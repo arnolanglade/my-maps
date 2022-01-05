@@ -8,6 +8,8 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Tag;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMarkerGallery;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
@@ -41,6 +43,7 @@ class MapContext implements Context
     private array $addedMarkerIds;
     private Response $httpResponse;
     private array $cartographersAllowedToEditMap = [];
+    private array $createdAssetIds = [];
 
     public function __construct(
         private CommandBus $commandBus,
@@ -937,26 +940,45 @@ class MapContext implements Context
     }
 
     /**
-     * @Given the map :arg1 has a gallery with an asset
+     * @Given :cartographer has added an asset :asset to :mapname
      */
-    public function theMapHasAGalleryWithAnAsset($arg1)
+    public function theMapHasAGalleryWithAnAsset($cartographer, $mapName, $asset)
     {
-        throw new PendingException();
+        $this->createdAssetIds[$asset] = Uuid::uuid4()->toString();
+
+        $this->commandBus->handle(new AddAssetToMapGallery(
+            Uuid::uuid4()->toString(),
+            $this->createdMapIds[$mapName],
+            $cartographer,
+            $this->createdAssetIds[$asset],
+            432,
+            233,
+            \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
+        ));
     }
 
     /**
-     * @When Pepito associates an asset to :arg1
+     * @When :cartographer adds an asset :asset to :markerName on :mapName
      */
-    public function pepitoAssociatesAnAssetTo($arg1)
+    public function pepitoAssociatesAnAssetTo($cartographer, $asset, $markerName, $mapName)
     {
-        throw new PendingException();
+        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+            route: 'add_asset_to_marker_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'markerId' => $this->addedMarkerIds[$markerName],
+            ],
+            body: [
+                $this->createdAssetIds[$asset],
+            ]
+        );
     }
 
     /**
-     * @Then the marker gallery of :arg1 has a new asset
+     * @Then the marker gallery of :markerName has the asset :asset
      */
-    public function theMarkerGalleryOfHasANewAsset($arg1)
+    public function theMarkerGalleryOfHasTheAsset($markerName, $asset)
     {
-        throw new PendingException();
+        Assert::eq($this->httpResponse->getStatusCode(), 200);
     }
 }

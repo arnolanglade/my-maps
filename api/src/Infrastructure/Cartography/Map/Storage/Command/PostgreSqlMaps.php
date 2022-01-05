@@ -74,8 +74,8 @@ class PostgreSqlMaps implements Maps
         $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
         foreach ($state['markers'] as $marker) {
             $sql = <<<SQL
-                INSERT INTO marker ("markerId", "mapId", "mapboxId", latitude, longitude, name, address, description, link, categories, "addedBy", "hideOnMapAccessibleThroughLink", "addedAt") 
-                VALUES (:markerId, :mapId, :mapboxId, :latitude, :longitude, :name, :address, :description, :link, :categories, :addedBy, :hideOnMapAccessibleThroughLink, :addedAt)
+                INSERT INTO marker ("markerId", "mapId", "mapboxId", latitude, longitude, name, address, description, link, categories, "addedBy", "hideOnMapAccessibleThroughLink", "markerGallery", "addedAt") 
+                VALUES (:markerId, :mapId, :mapboxId, :latitude, :longitude, :name, :address, :description, :link, :categories, :addedBy, :hideOnMapAccessibleThroughLink, :markerGallery, :addedAt)
             SQL;
             $this->executeQuery($sql, $marker + ['mapId' => (string) $map->id()], [
                 'hideOnMapAccessibleThroughLink' => \PDO::PARAM_BOOL,
