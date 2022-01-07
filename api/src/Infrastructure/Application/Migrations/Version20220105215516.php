@@ -16,7 +16,7 @@ final class Version20220105215516 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE marker ADD "markerGallery" uuid[]');
+        $this->addSql('ALTER TABLE marker ADD "markerGallery" uuid[] default array[]::uuid[]');
     }
 
     public function down(Schema $schema): void

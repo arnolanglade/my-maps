@@ -47,16 +47,16 @@ describe('Select Asset Dialog', () => {
 
     describe('SelectAssetDialog', () => {
         test('should display a success message when the assets are associated to a marker', async () => {
-            HttpMock.onGet('/maps/associate-asset').reply(200, {
-                name: 'map name',
-                assets: []
-            });
-            HttpMock.onPost('/maps/associate-asset').reply(200);
+            HttpMock.onPost('/maps/mapId/markers/markerId/add-assets').reply(200);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <SelectAssetDialog mapId="mapId" onClose={jest.fn()}/>
+                        <SelectAssetDialog
+                            mapId="mapId"
+                            markerId="markerId"
+                            onClose={jest.fn()}
+                        />
                         <ToastContainer />
                     </IntlProvider>
                 );
@@ -68,16 +68,16 @@ describe('Select Asset Dialog', () => {
         });
 
         test('should display a error message when something goes wrong', async () => {
-            HttpMock.onGet('/maps/associate-asset').reply(200, {
-                name: 'map name',
-                assets: []
-            });
-            HttpMock.onPost('/maps/associate-asset').reply(500);
+            HttpMock.onPost('/maps/mapId/markers/markerId/add-assets').reply(500);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <SelectAssetDialog mapId="mapId" onClose={jest.fn()}/>
+                        <SelectAssetDialog
+                            mapId="mapId"
+                            markerId="markerId"
+                            onClose={jest.fn()}
+                        />
                         <ToastContainer />
                     </IntlProvider>
                 );

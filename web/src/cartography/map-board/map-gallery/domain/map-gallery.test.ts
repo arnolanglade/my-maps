@@ -10,6 +10,7 @@ export const aMapGallery = (state = {}) => new MapGallery({
         name: 'map name',
         assets: [
             {
+                assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
                 thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
                 preview: 'http://localhost/map/preview/photo.jpeg',
                 width: 100,
@@ -32,7 +33,7 @@ describe('Gallery model', () => {
             items: [
                 {
                     thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-                    preview: 'http://localhost/map/preview/photo.jpeg',
+                    assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
                     width: 100,
                     height: 200,
                 }
@@ -42,7 +43,7 @@ describe('Gallery model', () => {
         expect(gallery.thumbnails()).toEqual([
             {
                 src: 'http://localhost/map/thumbnail/photo.jpeg',
-                key: 'http://localhost/map/thumbnail/photo.jpeg',
+                key: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
                 width: 100,
                 height: 200,
             }
@@ -53,10 +54,8 @@ describe('Gallery model', () => {
         const gallery = aMapGallery({
             items: [
                 {
-                    thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
+                    assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
                     preview: 'http://localhost/map/preview/photo.jpeg',
-                    width: 100,
-                    height: 200,
                 }
             ]
         });
@@ -68,10 +67,7 @@ describe('Gallery model', () => {
         const gallery = aMapGallery({
             items: [
                 {
-                    thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
-                    preview: 'http://localhost/map/preview/photo.jpeg',
-                    width: 100,
-                    height: 200,
+                    assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
                 }
             ]
         });

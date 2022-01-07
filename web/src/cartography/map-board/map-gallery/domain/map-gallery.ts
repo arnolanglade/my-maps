@@ -1,6 +1,7 @@
 import {PhotoProps} from "react-photo-gallery";
 
 export type AssetState = {
+    assetId: string,
     thumbnail: string,
     preview: string,
     width: number,
@@ -24,7 +25,7 @@ export class MapGallery {
     public thumbnails(): PhotoProps[] {
         return this.assets.map((item: AssetState) => ({
             src: item.thumbnail,
-            key: item.thumbnail,
+            key: item.assetId,
             width: item.width,
             height: item.height,
         }));

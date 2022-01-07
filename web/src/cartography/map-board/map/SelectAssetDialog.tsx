@@ -22,7 +22,7 @@ export const SelectAssetDialog: React.FC<{
 }) => {
     const {formatMessage} = useIntl();
     const [mapGallery, setMapGallery] = useState<MapGallery>();
-    const [selectedAsset, setSelectedAsset] = useState<string[]>([]);
+    const [selectedAssets, setSelectedAssets] = useState<string[]>([]);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -33,7 +33,7 @@ export const SelectAssetDialog: React.FC<{
 
     const submitForm = async () => {
         try {
-            await associateAssetsToMarker(mapId, markerId, selectedAsset);
+            await associateAssetsToMarker(mapId, markerId, selectedAssets);
             toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
         } catch (error) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
@@ -56,8 +56,11 @@ export const SelectAssetDialog: React.FC<{
             <ThumbnailGrid
                 mapGallery={mapGallery}
                 enableAssetSelection={true}
-                onAssetClick={(event, {index}) => {
-                    setSelectedAsset([]);
+                onAssetSelect={(assetId: string) => {
+                    setSelectedAssets([...selectedAssets, assetId]);
+                }}
+                onAssetUnselect={(unselectAssetId: string) => {
+                    setSelectedAssets(selectedAssets.filter((assetId: string) => assetId !== unselectAssetId));
                 }}
             />
             <DialogActions>

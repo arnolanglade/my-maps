@@ -53,12 +53,18 @@ const AssetContainer = styled('div')(({theme}) => ({
     margin: 2
 }));
 
+type Asset = { title: string, width: number, height: number };
+
 const SelectedAsset: React.FC<{
-    photo: { title:string, width: number, height: number },
+    photo: Asset,
     selected: boolean,
+    onAssetSelect: () => void,
+    onAssetUnselect: () => void,
 }> = ({
    photo,
-   selected
+   selected,
+   onAssetSelect,
+   onAssetUnselect,
 }) => {
     const [isSelected, setIsSelected] = useState<boolean>(selected);
 
@@ -72,6 +78,7 @@ const SelectedAsset: React.FC<{
 
     const toggleAssetSelection = () => {
         setIsSelected(!isSelected);
+        isSelected ? onAssetUnselect() : onAssetSelect();
     };
 
     useEffect(() => {
@@ -127,11 +134,15 @@ const PreviewLightbox: React.FC<{
 export const ThumbnailGrid: React.FC<{
     mapGallery: MapGallery,
     enableAssetSelection: boolean,
-    onAssetClick?: (event: MouseEvent<Element>, {index}: {index: number}) => void,
+    onAssetClick?: (assetId: number) => void,
+    onAssetSelect?: (assetId: string) => void,
+    onAssetUnselect?: (assetId: string) => void,
 }> = ({
     mapGallery,
     enableAssetSelection,
     onAssetClick,
+    onAssetSelect,
+    onAssetUnselect,
 }) => {
     const renderSelectableAsset = useCallback(
         ({ key, photo }) => (
@@ -139,9 +150,11 @@ export const ThumbnailGrid: React.FC<{
                 selected={false}
                 key={key}
                 photo={photo}
+                onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
+                onAssetUnselect={() => enableAssetSelection && onAssetUnselect && onAssetUnselect(key)}
             />
         ),
-        []
+        [enableAssetSelection, onAssetUnselect, onAssetSelect]
     );
 
     if (!mapGallery.hasAssets()) {
@@ -155,7 +168,9 @@ export const ThumbnailGrid: React.FC<{
     return (
         <ThumbnailGallery
             photos={mapGallery.thumbnails()}
-            onClick={onAssetClick}
+            onClick={
+                (event: MouseEvent<Element>, {index}: {index: number}) => !enableAssetSelection && onAssetClick && onAssetClick(index)
+            }
             renderImage={enableAssetSelection ? renderSelectableAsset : undefined}
         />
     );
@@ -166,16 +181,16 @@ const AssetGallery: React.FC<{
 }> = ({
     mapGallery
 }) => {
-    const [selectedAsset, setSelectedAsset] = useState<number>(0);
+    const [selectedAssetIndex, setSelectedAssetIndex] = useState<number>(0);
     const [isPreviewLightboxOpened, setIsPreviewLightboxOpened] = useState(false);
 
-    const openPreviewLightbox = useCallback((event: MouseEvent<Element>, {index}: {index: number}) => {
-        setSelectedAsset(index);
+    const openPreviewLightbox = useCallback((index: number) => {
+        setSelectedAssetIndex(index as number);
         setIsPreviewLightboxOpened(true);
     }, []);
 
     const closePreviewLightbox = () => {
-        setSelectedAsset(0);
+        setSelectedAssetIndex(0);
         setIsPreviewLightboxOpened(false);
     };
 
@@ -183,8 +198,8 @@ const AssetGallery: React.FC<{
         <>
             <PreviewLightbox
                 mapGallery={mapGallery}
-                selectedAssetIndex={selectedAsset}
-                onSelectedAssetChange={(assetIndex) => setSelectedAsset(assetIndex)}
+                selectedAssetIndex={selectedAssetIndex}
+                onSelectedAssetChange={(assetIndex) => setSelectedAssetIndex(assetIndex)}
                 onClose={closePreviewLightbox}
                 open={isPreviewLightboxOpened}
             />

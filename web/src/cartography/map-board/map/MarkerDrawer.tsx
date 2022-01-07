@@ -132,8 +132,11 @@ export const MarkerDetail: React.FC<{
                         >
                             <FormattedMessage id="edit" />
                         </Button>
-                        {/*{' '}*/}
-                        {/*<OpenSelectAssetDialogButton mapId={context.map.mapId()} />*/}
+                        {' '}
+                        <OpenSelectAssetDialogButton
+                            mapId={context.map.mapId()}
+                            markerId={context.openedMarker.markerId()}
+                        />
                     </MarkerAction>
                     <Divider/>
                 </>

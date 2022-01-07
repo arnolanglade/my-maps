@@ -27,7 +27,7 @@ final class WebAddAssetMarkerToGallery implements Controller
         /** @var string $content */
         $content = $request->getContent();
         /** @var string[] $assets */
-        $assets = \Safe\json_decode($content);
+        $assets = \Safe\json_decode($content, true);
 
         $this->commandBus->handle(
             new AddAssetToMarkerGallery(
