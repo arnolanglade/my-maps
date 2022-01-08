@@ -1,11 +1,11 @@
 import React, {MouseEvent, useCallback, useEffect, useState} from "react";
+import {styled} from "@material-ui/core";
 import {MapGallery} from "./domain/map-gallery";
 import {FormattedMessage} from "react-intl";
 import {Alert} from "@material-ui/lab";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
-import {styled} from "@material-ui/core";
 
 const CheckmarkContainer = styled(({selected, ...props}) => {
     if (selected) {
@@ -56,12 +56,12 @@ const AssetContainer = styled('div')(({theme}) => ({
 type Asset = { title: string, width: number, height: number };
 
 const SelectedAsset: React.FC<{
-    photo: Asset,
+    asset: Asset,
     selected: boolean,
     onAssetSelect: () => void,
     onAssetUnselect: () => void,
 }> = ({
-   photo,
+   asset,
    selected,
    onAssetSelect,
    onAssetUnselect,
@@ -71,8 +71,8 @@ const SelectedAsset: React.FC<{
     let transform = ''
     if (isSelected) {
         //calculate x,y scale
-        const sx = (100 - (30 / photo.width) * 100) / 100;
-        const sy = (100 - (30 / photo.height) * 100) / 100;
+        const sx = (100 - (30 / asset.width) * 100) / 100;
+        const sy = (100 - (30 / asset.height) * 100) / 100;
         transform = `translateZ(0px) scale3d(${sx}, ${sy}, 1)`;
     }
 
@@ -86,15 +86,15 @@ const SelectedAsset: React.FC<{
     }, [selected]);
 
     return (
-        <AssetContainer style={{height: photo.height, width: photo.width}}>
+        <AssetContainer style={{height: asset.height, width: asset.width}}>
             <Checkmark selected={isSelected} />
             <img
-                alt={photo.title}
+                alt={asset.title}
                 style={{
                     transition: "transform .135s cubic-bezier(0.0,0.0,0.2,1),opacity linear .15s",
                     transform
                 }}
-                {...photo}
+                {...asset}
                 onClick={toggleAssetSelection}
             />
         </AssetContainer>
@@ -149,7 +149,7 @@ export const ThumbnailGrid: React.FC<{
             <SelectedAsset
                 selected={false}
                 key={key}
-                photo={photo}
+                asset={photo}
                 onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
                 onAssetUnselect={() => enableAssetSelection && onAssetUnselect && onAssetUnselect(key)}
             />
