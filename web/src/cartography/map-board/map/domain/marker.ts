@@ -2,38 +2,23 @@ import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategory} from "../../marker-category/domain/marker-category";
 
-export class Marker {
-    private readonly state: {
-        markerId: string,
-        mapboxId: string,
-        latitude: number,
-        longitude: number,
-        name: string,
-        address: string,
-        description: string,
-        link: string,
-        categories: string[],
-        hideOnMapAccessibleThroughLink: boolean,
-        addedAt: string,
-    };
+export type MarkerState = {
+    markerId: string,
+    mapboxId: string,
+    latitude: number,
+    longitude: number,
+    name: string,
+    address: string,
+    description: string,
+    link: string,
+    categories: string[],
+    hideOnMapAccessibleThroughLink: boolean,
+    addedAt: string,
+    markerGallery: string[],
+}
 
-    constructor(
-        state: {
-            markerId: string,
-            mapboxId: string,
-            latitude: number,
-            longitude: number,
-            name: string,
-            address: string,
-            description: string,
-            link: string,
-            categories: string[],
-            hideOnMapAccessibleThroughLink: boolean,
-            addedAt: string,
-        }
-    ) {
-        this.state = state;
-    }
+export class Marker {
+    constructor( private readonly state: MarkerState) {}
 
     public static fromSearchResult(searchResult: SearchResult): Marker {
         const searchResultProperties = new SearchResultProperties(searchResult.properties);
@@ -50,6 +35,7 @@ export class Marker {
             categories: searchResultProperties.extractCategories(),
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
+            markerGallery: [],
         });
     }
 
@@ -66,6 +52,7 @@ export class Marker {
             categories: [],
             hideOnMapAccessibleThroughLink: false,
             addedAt: '',
+            markerGallery: [],
         });
     }
 
@@ -103,6 +90,10 @@ export class Marker {
 
     public hideOnMapAccessibleThroughLink(): boolean {
         return this.state.hideOnMapAccessibleThroughLink;
+    }
+
+    public markerGallery(): string[] {
+        return this.state.markerGallery;
     }
 
     public isAddedToTheMap(): boolean {
@@ -151,6 +142,7 @@ export class Marker {
         };
 
         delete toDataToSubmit.addedAt;
+        delete toDataToSubmit.markerGallery;
 
         return toDataToSubmit;
     }

@@ -18,6 +18,7 @@ export const aMarker = (state = {}) => new Marker({
         ],
         hideOnMapAccessibleThroughLink: false,
         addedAt: '',
+        markerGallery: [],
     },
     ...state
 });
@@ -118,11 +119,15 @@ describe('Marker model', () => {
                     code: 'restaurant',
                     icon: 'restaurant-icon',
                     iconColor: '',
+                    labelEn: '',
+                    labelFr: '',
                 }),
                 new MarkerCategory({
                     code: 'park',
                     icon: 'park-icon',
                     iconColor: '',
+                    labelEn: '',
+                    labelFr: '',
                 }),
             ])
         ).toEqual(

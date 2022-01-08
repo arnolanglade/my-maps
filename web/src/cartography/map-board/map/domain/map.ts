@@ -1,7 +1,7 @@
 import {LngLatBounds} from "mapbox-gl";
 import {WebMercatorViewport} from "react-map-gl";
 import {Cartographer} from "../../cartographer/domain/cartographer";
-import {Marker} from "./marker";
+import {Marker, MarkerState} from "./marker";
 
 // Map
 
@@ -30,20 +30,6 @@ export type MapState = {
     tag: string,
     markers: MarkerState[],
     markerCategories: string[],
-}
-
-type MarkerState = {
-    markerId: string,
-    mapboxId: string,
-    latitude: number,
-    longitude: number,
-    name: string
-    address: string
-    description: string
-    link: string
-    categories: string[],
-    hideOnMapAccessibleThroughLink: boolean
-    addedAt: string
 }
 
 export type MarkerCategoryState = {
@@ -93,7 +79,7 @@ export class Map {
     }
 
     public static fromState(state: MapState): Map {
-        const markers: Marker[] = state.markers?.map((marker): Marker => new Marker(marker))||[];
+        const markers: Marker[] = state.markers?.map((marker: MarkerState): Marker => new Marker(marker))||[];
 
         return new Map({
             ...state,
