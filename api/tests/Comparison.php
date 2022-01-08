@@ -14,7 +14,7 @@ trait Comparison
      */
     public function assertSameArrays(array $actualArray, array $expectedArray): void
     {
-        $matcher = new PHPMatcher(new InMemoryBacktrace());
+        $matcher = new PHPMatcher();
         $match = $matcher->match(
             $actualArray,
             $expectedArray
@@ -31,7 +31,7 @@ trait Comparison
      */
     public function assertSameJsonResponse(string $actualJson, string $expectedJson): void
     {
-        $matcher = new PHPMatcher(new InMemoryBacktrace());
+        $matcher = new PHPMatcher();
         $match = $matcher->match(
             $actualJson,
             $expectedJson

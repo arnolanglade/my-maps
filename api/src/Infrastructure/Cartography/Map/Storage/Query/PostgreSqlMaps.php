@@ -51,7 +51,8 @@ class PostgreSqlMaps implements Maps
                                 'categoryOrder', marker.categories,
                                 'categories', array_to_json(marker.categories),
                                 'hideOnMapAccessibleThroughLink', marker."hideOnMapAccessibleThroughLink",
-                                'addedAt', marker."addedAt"
+                                'addedAt', marker."addedAt",
+                                'markerGallery', array_to_json(marker."markerGallery")
                             )
                         ) FILTER (WHERE marker."markerId" IS NOT NULL $accessibleThroughLinkSql), 
                         '[]'

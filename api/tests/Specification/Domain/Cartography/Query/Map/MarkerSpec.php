@@ -25,7 +25,8 @@ class MarkerSpec extends ObjectBehavior
                 'restaurant',
             ],
             false,
-            '2021-11-06 10:29:02.112856+00'
+            '2021-11-06 10:29:02.112856+00',
+            ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
         );
     }
 
@@ -58,6 +59,7 @@ class MarkerSpec extends ObjectBehavior
             ],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
+            'markerGallery' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
         ]);
 
         $marker->hasSameState(
@@ -76,7 +78,8 @@ class MarkerSpec extends ObjectBehavior
                     'bar',
                 ],
                 false,
-                '2021-11-06 10:29:02.112856+00'
+                '2021-11-06 10:29:02.112856+00',
+                ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
             )
         )->shouldReturn(true);
     }
@@ -106,6 +109,7 @@ class MarkerSpec extends ObjectBehavior
             ],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
+            'markerGallery' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
         ]);
     }
 
@@ -123,6 +127,7 @@ class MarkerSpec extends ObjectBehavior
             [],
             false,
             '2021-11-06 10:29:02.112856+00',
+            [],
         );
 
         $this->normalize()->shouldReturn([
@@ -137,6 +142,7 @@ class MarkerSpec extends ObjectBehavior
             'categories' => [],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
+            'markerGallery' => [],
         ]);
     }
 
@@ -159,6 +165,7 @@ class MarkerSpec extends ObjectBehavior
                 ],
                 false,
                 '2021-11-06 10:29:02.112856+00',
+                ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
             )
         )->shouldReturn(true);
 
@@ -178,6 +185,7 @@ class MarkerSpec extends ObjectBehavior
                 ],
                 true,
                 '2021-10-06 10:29:02.112856+00',
+                [],
             )
         )->shouldReturn(false);
     }

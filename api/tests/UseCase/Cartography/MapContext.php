@@ -372,7 +372,8 @@ class MapContext implements Context
                         "bar"
                      ],
                      "hideOnMapAccessibleThroughLink": true,
-                     "addedAt": "@datetime@"
+                     "addedAt": "@datetime@",
+                     "markerGallery": []
                   }
                ]
             }
@@ -761,7 +762,8 @@ class MapContext implements Context
                         "beer"
                      ],
                      "hideOnMapAccessibleThroughLink": false,
-                     "addedAt": "@datetime@"
+                     "addedAt": "@datetime@",
+                     "markerGallery": []
                   }
                ]
             }

@@ -25,6 +25,8 @@ final class Marker implements ReadModel
         private array $categories,
         private bool $hideOnMapAccessibleThroughLink,
         private string $addedAt,
+        /** @var string[] */
+        private array $markerGallery,
     ) {
     }
 
@@ -51,6 +53,7 @@ final class Marker implements ReadModel
                 'categories',
                 'hideOnMapAccessibleThroughLink',
                 'addedAt',
+                'markerGallery',
             ]
         ))
             ->toObject(function (array $state) {
@@ -71,6 +74,7 @@ final class Marker implements ReadModel
                     $state['categories'],
                     $state['hideOnMapAccessibleThroughLink'],
                     $state['addedAt'],
+                    $state['markerGallery'],
                 );
             });
     }
@@ -92,6 +96,7 @@ final class Marker implements ReadModel
             'categories' => $this->categories,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
             'addedAt' => $this->addedAt,
+            'markerGallery' => $this->markerGallery,
         ];
     }
 
