@@ -19,6 +19,7 @@ describe('Select Asset Dialog', () => {
                     <OpenSelectAssetDialogButton
                         mapId="mapId"
                         marker={aMarker()}
+                        hide={false}
                     />
                 </IntlProvider>
             );
@@ -40,6 +41,7 @@ describe('Select Asset Dialog', () => {
                         <OpenSelectAssetDialogButton
                             mapId="mapId"
                             marker={aMarker()}
+                            hide={false}
                         />
                     </IntlProvider>
                 );

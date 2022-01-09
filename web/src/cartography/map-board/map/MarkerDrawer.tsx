@@ -92,8 +92,10 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 
 export const MarkerDetail: React.FC<{
     isMarkerActionsDisplayed: boolean
+    isPremiumActionsDisplayed: boolean
 }> = ({
     isMarkerActionsDisplayed,
+    isPremiumActionsDisplayed,
 }) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
@@ -133,10 +135,12 @@ export const MarkerDetail: React.FC<{
                             <FormattedMessage id="edit" />
                         </Button>
                         {' '}
-                        <OpenSelectAssetDialogButton
-                            mapId={context.map.mapId()}
-                            marker={context.openedMarker}
-                        />
+                        {isPremiumActionsDisplayed &&
+                            <OpenSelectAssetDialogButton
+                                mapId={context.map.mapId()}
+                                marker={context.openedMarker}
+                            />
+                        }
                     </MarkerAction>
                     <Divider/>
                 </>
@@ -428,7 +432,11 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
         {
             context.isMarkerEditionModeEnabled ?
             <MarkerEditionForm data-testid="marker-edition-form" /> :
-            <MarkerDetail data-testid="marker-detail" isMarkerActionsDisplayed={true} />
+            <MarkerDetail
+                data-testid="marker-detail"
+                isMarkerActionsDisplayed={true}
+                isPremiumActionsDisplayed={false}
+            />
         }
         </MenuDrawer>
     );
@@ -461,7 +469,10 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
             </DrawerHeaderWithTitle>
             <Divider />
 
-            <MarkerDetail isMarkerActionsDisplayed={false} />
+            <MarkerDetail
+                isMarkerActionsDisplayed={false}
+                isPremiumActionsDisplayed={false}
+            />
         </MenuDrawer>
     );
 };

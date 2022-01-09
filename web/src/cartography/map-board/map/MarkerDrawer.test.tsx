@@ -246,6 +246,42 @@ describe('Marker drawer', () => {
 
             expect(deleteMarkerFromSelectedMap).toHaveBeenCalled();
         });
+
+        test('should display premium actions', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
+                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
+                    })}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={true}
+                            isPremiumActionsDisplayed={true}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.getByText('Add assets')).toBeInTheDocument();
+        });
+
+        test('should hide premium actions', async () => {
+            render(
+                <IntlProvider>
+                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                        openedMarker: aMarker(),
+                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
+                    })}>
+                        <MarkerDetail
+                            isMarkerActionsDisplayed={true}
+                            isPremiumActionsDisplayed={false}
+                        />
+                    </InteractiveMapContext.Provider>
+                </IntlProvider>
+            );
+
+            expect(screen.queryByText('Add assets')).not.toBeInTheDocument();
+        });
     });
 
     describe('Marker Edition Form', () => {
