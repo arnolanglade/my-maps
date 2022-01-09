@@ -3,7 +3,7 @@ import {FormattedMessage, useIntl} from "react-intl";
 import {
     Button, DialogActions, DialogTitle,
 } from "@material-ui/core";
-import {Edit} from '@material-ui/icons';
+import {AddAPhoto} from '@material-ui/icons';
 import {MobileDialog} from "../../common";
 import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../map-gallery/use-cases/map-gallery";
@@ -105,7 +105,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
                 color="primary"
                 variant="contained"
                 onClick={openDialog}
-                startIcon={<Edit />}
+                startIcon={<AddAPhoto />}
             >
                 <FormattedMessage id="cartography.addAsset" />
             </Button>
