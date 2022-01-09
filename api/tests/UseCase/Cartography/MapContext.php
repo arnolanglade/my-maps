@@ -982,5 +982,44 @@ class MapContext implements Context
     public function theMarkerGalleryOfHasTheAsset($markerName, $asset)
     {
         Assert::eq($this->httpResponse->getStatusCode(), 200);
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+               "mapId":"@uuid@",
+               "name":"Bons plans Nantes",
+               "description":"Map description",
+               "cartographersAllowedToEditMap":[
+                  
+               ],
+               "accessibleThroughLink":false,
+               "owner":"Pepito",
+               "tag":"city",
+               "markerCategories":[
+                  "bar"
+               ],
+               "markers":[
+                  {
+                     "markerId":"@uuid@",
+                     "mapboxId":"poi.123456876",
+                     "latitude":34.42523532,
+                     "longitude":54.45234523,
+                     "name":"$markerName",
+                     "address":"address",
+                     "description":"description",
+                     "link":"http:\/\/url.com",
+                     "categories":[
+                        "bar"
+                     ],
+                     "hideOnMapAccessibleThroughLink":true,
+                     "addedAt":"@datetime@",
+                     "markerGallery":[
+                        "{$this->createdAssetIds[$asset]}"
+                     ]
+                  }
+               ]
+            }
+            JSON
+        );
     }
 }
