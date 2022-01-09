@@ -134,12 +134,14 @@ const PreviewLightbox: React.FC<{
 export const ThumbnailGrid: React.FC<{
     mapGallery: MapGallery,
     enableAssetSelection: boolean,
+    selectedAssets?: string[],
     onAssetClick?: (assetId: number) => void,
     onAssetSelect?: (assetId: string) => void,
     onAssetUnselect?: (assetId: string) => void,
 }> = ({
     mapGallery,
     enableAssetSelection,
+    selectedAssets,
     onAssetClick,
     onAssetSelect,
     onAssetUnselect,
@@ -147,14 +149,14 @@ export const ThumbnailGrid: React.FC<{
     const renderSelectableAsset = useCallback(
         ({ key, photo }) => (
             <SelectedAsset
-                selected={false}
+                selected={selectedAssets?.includes(key)||false}
                 key={key}
                 asset={photo}
                 onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
                 onAssetUnselect={() => enableAssetSelection && onAssetUnselect && onAssetUnselect(key)}
             />
         ),
-        [enableAssetSelection, onAssetUnselect, onAssetSelect]
+        [enableAssetSelection, onAssetUnselect, onAssetSelect, selectedAssets]
     );
 
     if (!mapGallery.hasAssets()) {

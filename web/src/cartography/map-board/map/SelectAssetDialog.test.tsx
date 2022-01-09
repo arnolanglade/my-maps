@@ -4,6 +4,7 @@ import IntlProvider from "../../../application/i18n";
 import {OpenSelectAssetDialogButton, SelectAssetDialog} from "./SelectAssetDialog";
 import {HttpMock} from "../../../setupTests";
 import {ToastContainer} from "react-toastify";
+import {aMarker} from "./domain/marker.test";
 
 describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {
@@ -15,7 +16,10 @@ describe('Select Asset Dialog', () => {
 
             render(
                 <IntlProvider>
-                    <OpenSelectAssetDialogButton mapId="mapId" markerId="markerId" />
+                    <OpenSelectAssetDialogButton
+                        mapId="mapId"
+                        marker={aMarker()}
+                    />
                 </IntlProvider>
             );
 
@@ -33,7 +37,10 @@ describe('Select Asset Dialog', () => {
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <OpenSelectAssetDialogButton mapId="mapId" markerId="markerId" />
+                        <OpenSelectAssetDialogButton
+                            mapId="mapId"
+                            marker={aMarker()}
+                        />
                     </IntlProvider>
                 );
             });
@@ -55,6 +62,7 @@ describe('Select Asset Dialog', () => {
                         <SelectAssetDialog
                             mapId="mapId"
                             markerId="markerId"
+                            markerGallery={[]}
                             onClose={jest.fn()}
                         />
                         <ToastContainer />
@@ -76,6 +84,7 @@ describe('Select Asset Dialog', () => {
                         <SelectAssetDialog
                             mapId="mapId"
                             markerId="markerId"
+                            markerGallery={[]}
                             onClose={jest.fn()}
                         />
                         <ToastContainer />

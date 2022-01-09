@@ -135,7 +135,7 @@ export const MarkerDetail: React.FC<{
                         {' '}
                         <OpenSelectAssetDialogButton
                             mapId={context.map.mapId()}
-                            markerId={context.openedMarker.markerId()}
+                            marker={context.openedMarker}
                         />
                     </MarkerAction>
                     <Divider/>

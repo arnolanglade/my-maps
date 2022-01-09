@@ -10,19 +10,22 @@ import {getMapGallery} from "../map-gallery/use-cases/map-gallery";
 import {MapGallery} from "../map-gallery/domain/map-gallery";
 import {toast} from "react-toastify";
 import {associateAssetsToMarker} from "./use-cases/map";
+import {Marker} from "./domain/marker";
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,
-    markerId: string
+    markerId: string,
+    markerGallery: string[],
     onClose: () => void,
 }> = ({
     mapId,
     markerId,
+    markerGallery,
     onClose,
 }) => {
     const {formatMessage} = useIntl();
     const [mapGallery, setMapGallery] = useState<MapGallery>();
-    const [selectedAssets, setSelectedAssets] = useState<string[]>([]);
+    const [selectedAssets, setSelectedAssets] = useState<string[]>(markerGallery);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -56,6 +59,7 @@ export const SelectAssetDialog: React.FC<{
             <ThumbnailGrid
                 mapGallery={mapGallery}
                 enableAssetSelection={true}
+                selectedAssets={selectedAssets}
                 onAssetSelect={(assetId: string) => {
                     setSelectedAssets([...selectedAssets, assetId]);
                 }}
@@ -76,11 +80,11 @@ export const SelectAssetDialog: React.FC<{
 };
 
 export const OpenSelectAssetDialogButton: React.FC<{
-    mapId: string
-    markerId: string
+    mapId: string,
+    marker: Marker,
 }> = ({
     mapId,
-    markerId,
+    marker,
 }) => {
     const [isDialogOpened, setIsDialogOpened] = useState<boolean>(false);
 
@@ -92,7 +96,8 @@ export const OpenSelectAssetDialogButton: React.FC<{
             {isDialogOpened &&
                 <SelectAssetDialog
                     mapId={mapId}
-                    markerId={markerId}
+                    markerId={marker.markerId()}
+                    markerGallery={marker.markerGallery()}
                     onClose={closeDialog}
                 />
             }
