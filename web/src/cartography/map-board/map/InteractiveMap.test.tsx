@@ -6,7 +6,7 @@ import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider} from "./I
 import {aMarker} from "./domain/marker.test";
 import {aMap} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
-import {MemoryRouter, Route} from "react-router-dom";
+import {MemoryRouter} from "react-router-dom";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../marker-category/MarkerCategoryFilterDrawer";

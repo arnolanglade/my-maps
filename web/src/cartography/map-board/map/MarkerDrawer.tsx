@@ -34,6 +34,7 @@ import {toast} from "react-toastify";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {Marker} from "./domain/marker";
 import {OpenSelectAssetDialogButton} from "./SelectAssetDialog";
+import {AuthContext} from "../../../application/auth";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -415,6 +416,7 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
 
 export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
     const context = useContext(InteractiveMapContext);
+    const {isPremiumCartographer} = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
 
     if (close) {
@@ -435,7 +437,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
             <MarkerDetail
                 data-testid="marker-detail"
                 isMarkerActionsDisplayed={true}
-                isPremiumActionsDisplayed={false}
+                isPremiumActionsDisplayed={isPremiumCartographer()}
             />
         }
         </MenuDrawer>

@@ -8,6 +8,7 @@ import {aMap} from "./domain/map.test";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {HttpMock} from "../../../setupTests";
 import {interactiveMapContextValues} from "./InteractiveMap.test";
+import {AuthContext} from "../../../application/auth";
 
 beforeEach(() => {
     HttpMock.reset();
@@ -652,6 +653,22 @@ describe('Marker drawer', () => {
             )
 
             expect(closeMarkerDrawer).toHaveBeenCalled();
+        });
+
+        test('should hide the add asset button for the non premium cartographer', async () => {
+            render(
+                <IntlProvider>
+                    <AuthContext.Provider value={{
+                        isPremiumCartographer: () => false,
+                    }}>
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
+                            <EditionMarkerDrawer />
+                        </InteractiveMapContext.Provider>
+                    </AuthContext.Provider>
+                </IntlProvider>
+            )
+
+            expect(screen.queryByText('Add Asset')).not.toBeInTheDocument();
         });
     });
 });
