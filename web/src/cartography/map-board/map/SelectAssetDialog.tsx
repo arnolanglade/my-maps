@@ -97,7 +97,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
                 <SelectAssetDialog
                     mapId={mapId}
                     markerId={marker.markerId()}
-                    markerGallery={marker.markerGallery()}
+                    markerGallery={marker.markerGalleryAssetId()}
                     onClose={closeDialog}
                 />
             }

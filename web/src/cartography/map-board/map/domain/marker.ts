@@ -97,10 +97,6 @@ export class Marker {
         return this.state.hideOnMapAccessibleThroughLink;
     }
 
-    public markerGallery(): string[] {
-        return this.state.markerGallery;
-    }
-
     public markerGalleryAssetId(): string[] {
         return this.state.markerGallery.map((asset: Asset) => asset.assetId);
     }
