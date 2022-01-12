@@ -10,11 +10,14 @@ use MyMaps\Domain\Cartography\Query\Map\Maps;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\RouterInterface;
 
 class PostgreSqlMaps implements Maps
 {
     public function __construct(
-        private Connection $connection
+        private Connection $connection,
+        private RouterInterface $router,
     ) {
     }
 
@@ -73,7 +76,54 @@ class PostgreSqlMaps implements Maps
         }
 
         /* @phpstan-ignore-next-line */
+        $markers = \Safe\json_decode($map['markers'], true);
+        $assets = [];
+        /* @phpstan-ignore-next-line */
+        foreach ($markers as $marker) {
+            /* @phpstan-ignore-next-line */
+            foreach ($marker['markerGallery'] as $assetId) {
+                /* @phpstan-ignore-next-line */
+                $filename = $this->fetchAssetFilename($assetId);
+                /* @phpstan-ignore-next-line */
+                $assets[$marker['markerId']][$assetId] = $this->router->generate(
+                    'open_asset',
+                    [
+                        'mapId' => $mapId,
+                        'filter' => 'thumbnail',
+                        'filename' => $filename,
+                    ],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                );
+            }
+        }
+
+        $map['assetGallery'] = $assets;
+
+        /* @phpstan-ignore-next-line */
         return Map::fromState($map);
+    }
+
+    private function fetchAssetFilename(string $assetId): string
+    {
+        try {
+            $statement = $this->connection->executeQuery(
+                <<<SQL
+                SELECT filename
+                FROM asset
+                WHERE "assetId" = :assetId
+                SQL,
+                ['assetId' => $assetId]
+            );
+        } catch (\Exception $e) {
+            throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+        }
+
+        if ($filename = $statement->fetchOne()) {
+            /* @phpstan-ignore-next-line */
+            return $filename;
+        }
+
+        throw new \LogicException('SQL query failed');
     }
 
     public function findByCartographer(string $cartographer): ReadModel
@@ -88,6 +138,7 @@ class PostgreSqlMaps implements Maps
                            array_to_json("cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                            null as markers,
                            null as "markerCategories",
+                           null as "assetGallery",
                            owner,
                            tag,
                            "accessibleThroughLink"

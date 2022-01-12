@@ -949,10 +949,10 @@ class MapContext implements Context
         $this->createdAssetIds[$asset] = Uuid::uuid4()->toString();
 
         $this->commandBus->handle(new AddAssetToMapGallery(
-            Uuid::uuid4()->toString(),
+            $this->createdAssetIds[$asset],
             $this->createdMapIds[$mapName],
             $cartographer,
-            $this->createdAssetIds[$asset],
+            $asset,
             432,
             233,
             \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
@@ -977,9 +977,9 @@ class MapContext implements Context
     }
 
     /**
-     * @Then the marker gallery of :markerName has the asset :asset
+     * @Then the marker gallery of :markerName on :mapName has the asset :asset
      */
-    public function theMarkerGalleryOfHasTheAsset($markerName, $asset)
+    public function theMarkerGalleryOfHasTheAsset($markerName, $mapName, $asset)
     {
         Assert::eq($this->httpResponse->getStatusCode(), 200);
         $this->assertSameJsonResponse(
@@ -1014,7 +1014,10 @@ class MapContext implements Context
                      "hideOnMapAccessibleThroughLink":true,
                      "addedAt":"@datetime@",
                      "markerGallery":[
-                        "{$this->createdAssetIds[$asset]}"
+                        {
+                            "assetId": "{$this->createdAssetIds[$asset]}", 
+                            "thumbnail": "http://localhost/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/photo.jpg"
+                        }
                      ]
                   }
                ]

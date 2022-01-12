@@ -27,6 +27,9 @@ class MarkerSpec extends ObjectBehavior
             false,
             '2021-11-06 10:29:02.112856+00',
             ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
+            [
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+            ],
         );
     }
 
@@ -60,6 +63,9 @@ class MarkerSpec extends ObjectBehavior
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
             'markerGallery' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
+            'assetGallery' => [
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+            ],
         ]);
 
         $marker->hasSameState(
@@ -80,6 +86,9 @@ class MarkerSpec extends ObjectBehavior
                 false,
                 '2021-11-06 10:29:02.112856+00',
                 ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
+                [
+                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                ],
             )
         )->shouldReturn(true);
     }
@@ -109,40 +118,12 @@ class MarkerSpec extends ObjectBehavior
             ],
             'hideOnMapAccessibleThroughLink' => false,
             'addedAt' => '2021-11-06 10:29:02.112856+00',
-            'markerGallery' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
-        ]);
-    }
-
-    function it turns a marker without any category into an normalized array()
-    {
-        $this->beConstructedWith(
-            '2e22839b-1917-4609-8a33-9edf7c70ed6e',
-            'poi.76574675',
-            12.2679890987,
-            87.213124322,
-            'Bubar',
-            '5 Rue Louis Blanc, 44200 Nantes',
-            'Super pub',
-            'http://url.com',
-            [],
-            false,
-            '2021-11-06 10:29:02.112856+00',
-            [],
-        );
-
-        $this->normalize()->shouldReturn([
-            'markerId' => '2e22839b-1917-4609-8a33-9edf7c70ed6e',
-            'mapboxId' => 'poi.76574675',
-            'latitude' => 12.2679890987,
-            'longitude' => 87.213124322,
-            'name' => 'Bubar',
-            'address' => '5 Rue Louis Blanc, 44200 Nantes',
-            'description' => 'Super pub',
-            'link' => 'http://url.com',
-            'categories' => [],
-            'hideOnMapAccessibleThroughLink' => false,
-            'addedAt' => '2021-11-06 10:29:02.112856+00',
-            'markerGallery' => [],
+            'markerGallery' => [
+                [
+                    'assetId' => 'fa2fdb88-fe01-45c5-84e7-db5c58686f45',
+                    'thumbnail' => 'http://url.com/asset.jpg',
+                ]
+            ],
         ]);
     }
 
@@ -166,6 +147,9 @@ class MarkerSpec extends ObjectBehavior
                 false,
                 '2021-11-06 10:29:02.112856+00',
                 ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
+                [
+                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                ],
             )
         )->shouldReturn(true);
 
@@ -185,6 +169,7 @@ class MarkerSpec extends ObjectBehavior
                 ],
                 true,
                 '2021-10-06 10:29:02.112856+00',
+                [],
                 [],
             )
         )->shouldReturn(false);

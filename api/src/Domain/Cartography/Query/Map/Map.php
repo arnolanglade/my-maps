@@ -45,6 +45,7 @@ final class Map implements ReadModel
                 'accessibleThroughLink',
                 'tag',
                 'markerCategories',
+                'assetGallery',
             ]
         ))
             ->toObject(function (array $state) {
@@ -79,7 +80,12 @@ final class Map implements ReadModel
                     $markerCategories,
                     \array_map(
                         /* @phpstan-ignore-next-line */
-                        fn (array $marker): Marker => Marker::fromState($marker),
+                        function (array $marker) use ($state): Marker {
+                            $marker['assetGallery'] = $state['assetGallery'];
+
+                            /* @phpstan-ignore-next-line */
+                            return Marker::fromState($marker);
+                        },
                         /* @phpstan-ignore-next-line */
                         $markers
                     ),

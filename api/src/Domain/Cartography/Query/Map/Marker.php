@@ -27,11 +27,27 @@ final class Marker implements ReadModel
         private string $addedAt,
         /** @var string[] */
         private array $markerGallery,
+        /** @var array<string, array<string, string>> */
+        private array $assetGallery,
     ) {
     }
 
     /**
-     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]} $state
+     * @param array{
+     *      markerId: string,
+     *      mapboxId: string,
+     *      latitude: float,
+     *      longitude: float,
+     *      name: string,
+     *      address: string,
+     *      description: string,
+     *      link: string,
+     *      categories: string[],
+     *      markerGallery: string[],
+     *      hideOnMapAccessibleThroughLink: bool,
+     *      addedAt: string,
+     *      assetGallery: array<string, array<string, string>>
+     * } $state
      *
      * @throws ArrayException
      */
@@ -54,6 +70,7 @@ final class Marker implements ReadModel
                 'hideOnMapAccessibleThroughLink',
                 'addedAt',
                 'markerGallery',
+                'assetGallery',
             ]
         ))
             ->toObject(function (array $state) {
@@ -75,6 +92,7 @@ final class Marker implements ReadModel
                     $state['hideOnMapAccessibleThroughLink'],
                     $state['addedAt'],
                     $state['markerGallery'],
+                    $state['assetGallery'],
                 );
             });
     }
@@ -96,7 +114,15 @@ final class Marker implements ReadModel
             'categories' => $this->categories,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink,
             'addedAt' => $this->addedAt,
-            'markerGallery' => $this->markerGallery,
+            'markerGallery' => array_map(
+                function (string $assetId) {
+                    return [
+                        'assetId' => $assetId,
+                        'thumbnail' => $this->assetGallery[$this->markerId][$assetId],
+                    ];
+                },
+                $this->markerGallery
+            ),
         ];
     }
 
