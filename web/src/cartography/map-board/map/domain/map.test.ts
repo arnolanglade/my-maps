@@ -23,6 +23,7 @@ export const aMap = (state = {}): Map => Map.fromState({
                 categories: ['bar'],
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
+                markerGallery: [],
             },
         ],
         markerCategories: ['restaurant'],
@@ -52,6 +53,7 @@ export const aMapResponse = (state = {}): MapState => ({
                 categories: ['bar'],
                 hideOnMapAccessibleThroughLink: false,
                 addedAt: '2021-11-06 10:29:02.112856+00',
+                markerGallery: [],
             },
         ],
         markerCategories: ['bar'],
@@ -102,6 +104,7 @@ describe('Map', () => {
                     ],
                     hideOnMapAccessibleThroughLink: false,
                     addedAt: '2021-11-06 10:29:02.112856+00',
+                    markerGallery: []
                 },
             ],
         })).toEqual(aMap({markerCategories: ['bar']}));
