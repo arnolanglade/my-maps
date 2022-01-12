@@ -231,4 +231,14 @@ describe('Marker model', () => {
             new LngLat(23.4321, 34.5423)
         );
     });
+
+    test('should return marker gallery asset ids', async () => {
+        const marker = aMarker({
+            markerGallery: [
+                {'assetId': 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139'}
+            ],
+        });
+
+        expect(marker.markerGalleryAssetId()).toEqual(['f6dc7aa6-5d5e-4b95-9e80-88b6ed779139']);
+    });
 });

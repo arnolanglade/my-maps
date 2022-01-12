@@ -2,6 +2,11 @@ import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategory} from "../../marker-category/domain/marker-category";
 
+type Asset = {
+    assetId: string,
+    thumbnail: string,
+}
+
 export type MarkerState = {
     markerId: string,
     mapboxId: string,
@@ -14,7 +19,7 @@ export type MarkerState = {
     categories: string[],
     hideOnMapAccessibleThroughLink: boolean,
     addedAt: string,
-    markerGallery: string[],
+    markerGallery: Asset[],
 }
 
 export class Marker {
@@ -94,6 +99,10 @@ export class Marker {
 
     public markerGallery(): string[] {
         return this.state.markerGallery;
+    }
+
+    public markerGalleryAssetId(): string[] {
+        return this.state.markerGallery.map((asset: Asset) => asset.assetId);
     }
 
     public isAddedToTheMap(): boolean {
