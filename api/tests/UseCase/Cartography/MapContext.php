@@ -949,10 +949,10 @@ class MapContext implements Context
         $this->createdAssetIds[$asset] = Uuid::uuid4()->toString();
 
         $this->commandBus->handle(new AddAssetToMapGallery(
-            Uuid::uuid4()->toString(),
+            $this->createdAssetIds[$asset],
             $this->createdMapIds[$mapName],
             $cartographer,
-            $this->createdAssetIds[$asset],
+            $asset,
             432,
             233,
             \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
@@ -1014,7 +1014,7 @@ class MapContext implements Context
                      "hideOnMapAccessibleThroughLink":true,
                      "addedAt":"@datetime@",
                      "markerGallery":[
-                        "{$this->createdAssetIds[$asset]}"
+                        {"assetId": "{$this->createdAssetIds[$asset]}", "thumbnail": ""}
                      ]
                   }
                ]

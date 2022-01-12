@@ -10,11 +10,14 @@ use MyMaps\Domain\Cartography\Query\Map\Maps;
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Routing\RouterInterface;
 
 class PostgreSqlMaps implements Maps
 {
     public function __construct(
-        private Connection $connection
+        private Connection $connection,
+        private RouterInterface $router,
     ) {
     }
 
@@ -72,8 +75,43 @@ class PostgreSqlMaps implements Maps
             throw UnknownMap::withId($mapId);
         }
 
+        $markers = \Safe\json_decode($map['markers'], true);
+        $assets = [];
+        foreach ($markers as $markerIndex => $marker) {
+            foreach ($marker['markerGallery'] as $assetId) {
+                $filename = $this->fetchAssetFilename($assetId);
+                $assets[$marker['markerId']][$assetId] = $this->router->generate(
+                    'open_asset',
+                    [
+                        'mapId' => $mapId,
+                        'filter' => 'thumbnail',
+                        'filename' => $filename,
+                    ],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                );;
+            }
+        }
+
         /* @phpstan-ignore-next-line */
         return Map::fromState($map);
+    }
+
+    private function fetchAssetFilename(string $assetId): string
+    {
+        try {
+            $statement = $this->connection->executeQuery(
+                <<<SQL
+                SELECT filename
+                FROM asset
+                WHERE "assetId" = :assetId
+                SQL,
+                ['assetId' => $assetId]
+            );
+        } catch (\Exception $e) {
+            throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
+        }
+
+        return $statement->fetchOne();
     }
 
     public function findByCartographer(string $cartographer): ReadModel
