@@ -245,10 +245,20 @@ describe('Marker model', () => {
     test('should return marker gallery asset thumbnail', async () => {
         const marker = aMarker({
             markerGallery: [
-                {'thumbnail': 'http://url.com'}
+                {
+                    'assetId': 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
+                    'thumbnail': 'http://url.com'
+                }
             ],
         });
 
-        expect(marker.markerGalleryAssetThumbnail()).toEqual(['http://url.com']);
+        expect(marker.markerGalleryAssetThumbnail()).toEqual([
+            {
+                key: 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
+                src: 'http://url.com',
+                width: 1,
+                height: 1,
+            }
+        ]);
     });
 });

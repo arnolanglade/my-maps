@@ -1,4 +1,4 @@
-import React, {ReactNode, useContext} from "react";
+import React, {MouseEvent, ReactNode, useContext} from "react";
 import {
     Add,
     Delete,
@@ -35,6 +35,8 @@ import {InteractiveMapContext} from "./InteractiveMap";
 import {Marker} from "./domain/marker";
 import {OpenSelectAssetDialogButton} from "./SelectAssetDialog";
 import {AuthContext} from "../../../application/auth";
+import {ThumbnailGrid} from "../map-gallery/AssetGallery";
+import ThumbnailGallery from "react-photo-gallery";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -235,6 +237,9 @@ export const MarkerDetail: React.FC<{
                         </ListItem>
                     }
                 </List>
+                {/*<ThumbnailGallery*/}
+                {/*    photos={context.openedMarker.markerGalleryAssetThumbnail()}*/}
+                {/*/>*/}
             </MarkerInformation>
         </span>
     );
