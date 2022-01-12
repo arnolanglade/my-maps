@@ -241,4 +241,14 @@ describe('Marker model', () => {
 
         expect(marker.markerGalleryAssetId()).toEqual(['f6dc7aa6-5d5e-4b95-9e80-88b6ed779139']);
     });
+
+    test('should return marker gallery asset thumbnail', async () => {
+        const marker = aMarker({
+            markerGallery: [
+                {'thumbnail': 'http://url.com'}
+            ],
+        });
+
+        expect(marker.markerGalleryAssetThumbnail()).toEqual(['http://url.com']);
+    });
 });

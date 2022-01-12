@@ -105,6 +105,10 @@ export class Marker {
         return this.state.markerGallery.map((asset: Asset) => asset.assetId);
     }
 
+    public markerGalleryAssetThumbnail(): string[] {
+        return this.state.markerGallery.map((asset: Asset) => asset.thumbnail);
+    }
+
     public isAddedToTheMap(): boolean {
         return this.state.markerId !== '';
     }
