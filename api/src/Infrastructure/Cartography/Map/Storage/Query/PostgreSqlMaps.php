@@ -75,6 +75,9 @@ class PostgreSqlMaps implements Maps
             throw UnknownMap::withId($mapId);
         }
 
+        $context = $this->router->getContext();
+        $context->setBaseUrl('/api');
+
         /* @phpstan-ignore-next-line */
         $markers = \Safe\json_decode($map['markers'], true);
         $assets = [];
