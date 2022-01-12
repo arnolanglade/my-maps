@@ -4,7 +4,7 @@ import {ToastContainer} from "react-toastify";
 import IntlProvider from "../../../application/i18n";
 import {InteractiveMap, InteractiveMapContext, InteractiveMapProvider} from "./InteractiveMap";
 import {aMarker} from "./domain/marker.test";
-import {aMap} from "./domain/map.test";
+import {aMap, aMapResponse} from "./domain/map.test";
 import {EditionMarkerDrawer} from "./MarkerDrawer";
 import {MemoryRouter} from "react-router-dom";
 import MarkerCategoryFilterDrawer, {
@@ -367,37 +367,7 @@ describe('Interactive Map', () => {
         });
 
         test('should add a marker on the map', async () => {
-            HttpMock.onPost('/maps/add-markers').reply(200, {
-                mapId: 'mapId',
-                owner: 'arn0',
-                name: 'map name',
-                description: 'description',
-                cartographersAllowedToEditMap: ['billy'],
-                accessibleThroughLink: false,
-                tag: 'city',
-                markerCategories: [
-                    'bar'
-                ],
-                markers: [
-                    {
-                        markerId: 'markerId',
-                        mapboxId: 'id',
-                        icon: 'bar',
-                        latitude: 47.206724,
-                        longitude: -1.554783,
-                        name: 'name',
-                        address: 'address',
-                        description: 'marker description',
-                        link: 'marker link',
-                        color: '#FFF',
-                        categories: [
-                            'bar'
-                        ],
-                        hideOnMapAccessibleThroughLink: false,
-                        addedAt: '2021-11-06 10:29:02.112856+00',
-                    },
-                ]
-            });
+            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
             HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {

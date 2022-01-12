@@ -237,9 +237,9 @@ export const MarkerDetail: React.FC<{
                         </ListItem>
                     }
                 </List>
-                {/*<ThumbnailGallery*/}
-                {/*    photos={context.openedMarker.markerGalleryAssetThumbnail()}*/}
-                {/*/>*/}
+                <ThumbnailGallery
+                    photos={context.openedMarker.markerGalleryAssetThumbnail()}
+                />
             </MarkerInformation>
         </span>
     );
