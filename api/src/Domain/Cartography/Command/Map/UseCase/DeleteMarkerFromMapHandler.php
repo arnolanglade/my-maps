@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarker;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;

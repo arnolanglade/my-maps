@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\AddMarkerToMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMap;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class MarkerLocationShouldBeValid

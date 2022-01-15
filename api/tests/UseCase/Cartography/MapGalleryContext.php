@@ -9,7 +9,7 @@ use Behat\Behat\Context\Context;
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\CreateMap;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
 use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;

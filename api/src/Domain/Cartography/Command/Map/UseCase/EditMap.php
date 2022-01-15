@@ -2,30 +2,34 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Creation;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyCartographyCanCreateMap;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Assert\GroupSequence(['CreateMap', 'Business'])]
-final class CreateMap implements Command
+#[Assert\GroupSequence(['EditMap', 'Business'])]
+#[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
+final class EditMap implements Command
 {
     /**
      * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
+        private string $mapId,
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapNameShouldBeValid", 'validate'])]
         private string $name,
         private string $description,
-        private array $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
+        private array $cartographersAllowedToEditMap,
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapTagShouldBeValid", 'validate'])]
         private string $tag,
-        #[OnlyCartographyCanCreateMap(groups: ['Business'])]
-        public string $cartographer = '',
-        public string $mapId = '',
+        public string $cartographer = ''
     ) {
+    }
+
+    public function cartographer(): string
+    {
+        return $this->cartographer;
     }
 
     public function mapId(): string
@@ -33,7 +37,7 @@ final class CreateMap implements Command
         return $this->mapId;
     }
 
-    public function mane(): string
+    public function name(): string
     {
         return $this->name;
     }
@@ -41,11 +45,6 @@ final class CreateMap implements Command
     public function description(): string
     {
         return $this->description;
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
     }
 
     public function accessibleThroughLink(): bool

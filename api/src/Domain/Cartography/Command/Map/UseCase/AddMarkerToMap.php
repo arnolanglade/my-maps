@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
