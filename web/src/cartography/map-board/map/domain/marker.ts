@@ -6,6 +6,8 @@ import {PhotoProps} from "react-photo-gallery";
 type Asset = {
     assetId: string,
     thumbnail: string,
+    width: number,
+    height: number,
 }
 
 export type MarkerState = {
@@ -106,8 +108,8 @@ export class Marker {
         return this.state.markerGallery.map((asset: Asset) => ({
             key: asset.assetId,
             src: asset.thumbnail,
-            width: 1,
-            height: 1,
+            width: asset.width,
+            height: asset.height,
         }));
     }
 

@@ -247,7 +247,9 @@ describe('Marker model', () => {
             markerGallery: [
                 {
                     'assetId': 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
-                    'thumbnail': 'http://url.com'
+                    'thumbnail': 'http://url.com',
+                    'width': 10,
+                    'height': 20,
                 }
             ],
         });
@@ -256,8 +258,8 @@ describe('Marker model', () => {
             {
                 key: 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
                 src: 'http://url.com',
-                width: 1,
-                height: 1,
+                width: 10,
+                height: 20,
             }
         ]);
     });
