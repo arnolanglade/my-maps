@@ -195,11 +195,9 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
     const addAssetToMaker = async (selectedAssets: string[]) => {
         if (!openedMarker) return;
         try {
-            setMap(
-                await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets)
-            )
-            console.error('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee')
-
+            const map = await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
+            setMap(map);
+            setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
             toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
         } catch (error) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
