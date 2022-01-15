@@ -72,6 +72,7 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
     const [filterQueryString, setFilterQueryString] = useState('');
 
     useEffect(() => {
+        if (!context.map) return;
         if (context.selectedMarkerCategories.length !== context.map.markerCategories().length) {
             setAreMarkerCategoriesSelected(false);
         } else {
