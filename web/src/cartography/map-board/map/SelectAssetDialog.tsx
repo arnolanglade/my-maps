@@ -1,7 +1,7 @@
 import React, {useContext, useEffect, useState} from "react";
 import {FormattedMessage} from "react-intl";
 import {
-    Button, DialogActions, DialogTitle,
+    Button, DialogActions, DialogContent, DialogTitle,
 } from "@material-ui/core";
 import {AddAPhoto} from '@material-ui/icons';
 import {MobileDialog} from "../../common";
@@ -45,22 +45,26 @@ export const SelectAssetDialog: React.FC<{
         <MobileDialog
             open={true}
             fullWidth={true}
+            maxWidth="lg"
+            scroll="paper"
             onClose={onClose}
         >
             <DialogTitle>
                 <FormattedMessage id="cartography.addAssetToMarker"/>
             </DialogTitle>
-            <ThumbnailGrid
-                mapGallery={mapGallery}
-                enableAssetSelection={true}
-                selectedAssets={selectedAssets}
-                onAssetSelect={(assetId: string) => {
-                    setSelectedAssets([...selectedAssets, assetId]);
-                }}
-                onAssetUnselect={(unselectAssetId: string) => {
-                    setSelectedAssets(selectedAssets.filter((assetId: string) => assetId !== unselectAssetId));
-                }}
-            />
+            <DialogContent dividers={true}>
+                <ThumbnailGrid
+                    mapGallery={mapGallery}
+                    enableAssetSelection={true}
+                    selectedAssets={selectedAssets}
+                    onAssetSelect={(assetId: string) => {
+                        setSelectedAssets([...selectedAssets, assetId]);
+                    }}
+                    onAssetUnselect={(unselectAssetId: string) => {
+                        setSelectedAssets(selectedAssets.filter((assetId: string) => assetId !== unselectAssetId));
+                    }}
+                />
+            </DialogContent>
             <DialogActions>
                 <Button onClick={onClose} color="primary">
                     <FormattedMessage id="cancel"/>
