@@ -579,7 +579,7 @@ class MapContext implements Context
     {
         Assert::eq(
             $this->httpResponse->getStatusCode(),
-            204,
+            Response::HTTP_NOT_FOUND,
             "$username can open the map but he/she should not"
         );
     }

@@ -10,7 +10,6 @@ use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
-use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
@@ -35,8 +34,8 @@ final class WebOpenAsset implements Controller
                 $filename,
                 $filter
             ));
-        } catch (HandlerFailedException) {
-            return new Response(null, 204);
+        } catch (\Throwable) {
+            return new Response(null, Response::HTTP_NOT_FOUND);
         }
 
         return new StreamedResponse(

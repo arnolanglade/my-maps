@@ -223,7 +223,7 @@ class MapGalleryContext implements Context
     public function pepitoCannotOpenTheAssets()
     {
         Assert::isEmpty($this->httpResponse->getContent());
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NO_CONTENT);
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NOT_FOUND);
     }
 
     /**

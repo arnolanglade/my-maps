@@ -96,7 +96,7 @@ final class CommandBusTest implements Context
         $success = true;
         try {
             $this->commandBus->handle(new DatabaseTransactionCommand());
-        } catch (HandlerFailedException) {
+        } catch (\Throwable) {
             $success = false;
         } finally {
             if ($success) {
