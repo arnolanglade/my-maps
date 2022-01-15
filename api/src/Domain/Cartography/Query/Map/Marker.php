@@ -27,7 +27,7 @@ final class Marker implements ReadModel
         private string $addedAt,
         /** @var string[] */
         private array $markerGallery,
-        /** @var array<string, array<string, string>> */
+        /** @var array<string, array<string, array{url: string}>> */
         private array $assetGallery,
     ) {
     }
@@ -46,7 +46,7 @@ final class Marker implements ReadModel
      *      markerGallery: string[],
      *      hideOnMapAccessibleThroughLink: bool,
      *      addedAt: string,
-     *      assetGallery: array<string, array<string, string>>
+     *      assetGallery: array<string, array<string, array{url: string}>>
      * } $state
      *
      * @throws ArrayException
@@ -118,7 +118,7 @@ final class Marker implements ReadModel
                 function (string $assetId) {
                     return [
                         'assetId' => $assetId,
-                        'thumbnail' => $this->assetGallery[$this->markerId][$assetId],
+                        'thumbnail' => $this->assetGallery[$this->markerId][$assetId]['thumbnail'],
                     ];
                 },
                 $this->markerGallery

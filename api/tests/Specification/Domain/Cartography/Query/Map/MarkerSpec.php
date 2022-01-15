@@ -28,7 +28,11 @@ class MarkerSpec extends ObjectBehavior
             '2021-11-06 10:29:02.112856+00',
             ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
             [
-                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
+                    'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
+                        'thumbnail' => 'http://url.com/asset.jpg',
+                    ]
+                ]
             ],
         );
     }
@@ -64,7 +68,11 @@ class MarkerSpec extends ObjectBehavior
             'addedAt' => '2021-11-06 10:29:02.112856+00',
             'markerGallery' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
             'assetGallery' => [
-                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
+                    'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
+                        'thumbnail' => 'http://url.com/asset.jpg',
+                    ]
+                ]
             ],
         ]);
 
@@ -87,7 +95,11 @@ class MarkerSpec extends ObjectBehavior
                 '2021-11-06 10:29:02.112856+00',
                 ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
                 [
-                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
+                        'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
+                            'thumbnail' => 'http://url.com/asset.jpg',
+                        ]
+                    ]
                 ],
             )
         )->shouldReturn(true);
@@ -148,7 +160,11 @@ class MarkerSpec extends ObjectBehavior
                 '2021-11-06 10:29:02.112856+00',
                 ['fa2fdb88-fe01-45c5-84e7-db5c58686f45'],
                 [
-                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => ['fa2fdb88-fe01-45c5-84e7-db5c58686f45' => 'http://url.com/asset.jpg']
+                    '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
+                        'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
+                            'thumbnail' => 'http://url.com/asset.jpg',
+                        ]
+                    ]
                 ],
             )
         )->shouldReturn(true);

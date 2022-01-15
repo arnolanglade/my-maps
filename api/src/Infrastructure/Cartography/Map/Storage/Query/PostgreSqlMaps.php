@@ -88,7 +88,7 @@ class PostgreSqlMaps implements Maps
                 /* @phpstan-ignore-next-line */
                 $filename = $this->fetchAssetFilename($assetId);
                 /* @phpstan-ignore-next-line */
-                $assets[$marker['markerId']][$assetId] = $this->router->generate(
+                $thymbnailUrl = $this->router->generate(
                     'open_asset',
                     [
                         'mapId' => $mapId,
@@ -97,6 +97,9 @@ class PostgreSqlMaps implements Maps
                     ],
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );
+                $assets[$marker['markerId']][$assetId] = [
+                    'thumbnail' => $thymbnailUrl
+                ];
             }
         }
 
