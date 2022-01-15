@@ -98,7 +98,9 @@ class PostgreSqlMaps implements Maps
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );
                 $assets[$marker['markerId']][$assetId] = [
-                    'thumbnail' => $thymbnailUrl
+                    'thumbnail' => $thymbnailUrl,
+                    'width' => 1,
+                    'height' => 1,
                 ];
             }
         }

@@ -119,6 +119,8 @@ final class Marker implements ReadModel
                     return [
                         'assetId' => $assetId,
                         'thumbnail' => $this->assetGallery[$this->markerId][$assetId]['thumbnail'],
+                        'width' => $this->assetGallery[$this->markerId][$assetId]['width'],
+                        'height' => $this->assetGallery[$this->markerId][$assetId]['height'],
                     ];
                 },
                 $this->markerGallery

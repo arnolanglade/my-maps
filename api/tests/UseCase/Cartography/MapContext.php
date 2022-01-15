@@ -1016,7 +1016,9 @@ class MapContext implements Context
                      "markerGallery":[
                         {
                             "assetId": "{$this->createdAssetIds[$asset]}", 
-                            "thumbnail": "http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/photo.jpg"
+                            "thumbnail": "http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/photo.jpg",
+                            "width": 1,
+                            "height": 1
                         }
                      ]
                   }

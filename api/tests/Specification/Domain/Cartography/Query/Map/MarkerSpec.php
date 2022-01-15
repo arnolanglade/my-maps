@@ -31,6 +31,8 @@ class MarkerSpec extends ObjectBehavior
                 '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
                     'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
                         'thumbnail' => 'http://url.com/asset.jpg',
+                        'width' => 100,
+                        'height' => 300,
                     ]
                 ]
             ],
@@ -71,6 +73,8 @@ class MarkerSpec extends ObjectBehavior
                 '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
                     'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
                         'thumbnail' => 'http://url.com/asset.jpg',
+                        'width' => 100,
+                        'height' => 300,
                     ]
                 ]
             ],
@@ -98,6 +102,8 @@ class MarkerSpec extends ObjectBehavior
                     '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
                         'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
                             'thumbnail' => 'http://url.com/asset.jpg',
+                            'width' => 100,
+                            'height' => 300,
                         ]
                     ]
                 ],
@@ -134,6 +140,8 @@ class MarkerSpec extends ObjectBehavior
                 [
                     'assetId' => 'fa2fdb88-fe01-45c5-84e7-db5c58686f45',
                     'thumbnail' => 'http://url.com/asset.jpg',
+                    'width' => 100,
+                    'height' => 300,
                 ]
             ],
         ]);
@@ -163,6 +171,8 @@ class MarkerSpec extends ObjectBehavior
                     '2e22839b-1917-4609-8a33-9edf7c70ed6e' => [
                         'fa2fdb88-fe01-45c5-84e7-db5c58686f45' => [
                             'thumbnail' => 'http://url.com/asset.jpg',
+                            'width' => 100,
+                            'height' => 300,
                         ]
                     ]
                 ],
