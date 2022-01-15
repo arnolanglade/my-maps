@@ -27,7 +27,7 @@ final class Marker implements ReadModel
         private string $addedAt,
         /** @var string[] */
         private array $markerGallery,
-        /** @var array<string, array<string, array{url: string}>> */
+        /** @var array<string, array<string, array{thumbnail: string, width: int, height: int}>> */
         private array $assetGallery,
     ) {
     }
@@ -46,7 +46,7 @@ final class Marker implements ReadModel
      *      markerGallery: string[],
      *      hideOnMapAccessibleThroughLink: bool,
      *      addedAt: string,
-     *      assetGallery: array<string, array<string, array{url: string}>>
+     *      assetGallery: array<string, array<string, array{thumbnail: string, width: int, height: int}>>
      * } $state
      *
      * @throws ArrayException
@@ -98,7 +98,20 @@ final class Marker implements ReadModel
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string[]}
+     * @return array{
+     *     markerId: string,
+     *     mapboxId: string,
+     *     latitude: float,
+     *     longitude: float,
+     *     name: string,
+     *     address: string,
+     *     description: string,
+     *     link: string,
+     *     hideOnMapAccessibleThroughLink: bool,
+     *     addedAt: string,
+     *     categories: string[],
+     *     markerGallery: array<int, array{assetId: string, thumbnail: string, width: int, height: int}>
+     * }
      */
     public function normalize(): array
     {

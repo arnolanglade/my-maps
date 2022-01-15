@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from "react";
-import {FormattedMessage, useIntl} from "react-intl";
+import {FormattedMessage} from "react-intl";
 import {
     Button, DialogActions, DialogTitle,
 } from "@material-ui/core";
@@ -22,7 +22,6 @@ export const SelectAssetDialog: React.FC<{
     onSubmit,
     onClose,
 }) => {
-    const context = useContext(InteractiveMapContext);
     const [mapGallery, setMapGallery] = useState<MapGallery>();
     const [selectedAssets, setSelectedAssets] = useState<string[]>(markerGallery);
 
