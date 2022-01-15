@@ -27,6 +27,8 @@ const CheckmarkCheckedBackground = styled(({selected, ...props}) => (
 ))(() => ({
     position: "absolute",
     fill: "white",
+    width: 24,
+    height: 24,
 }));
 
 const CheckmarkChecked = styled(({selected, ...props}) => (
@@ -36,10 +38,12 @@ const CheckmarkChecked = styled(({selected, ...props}) => (
 ))(() => ({
     position: "absolute",
     fill: "#06befa",
+    width: 24,
+    height: 24,
 }));
 
-const Checkmark: React.FC<{selected: boolean}> = ({ selected }) => (
-    <CheckmarkContainer selected={selected}>
+const Checkmark: React.FC<{selected: boolean, onClick: () => void}> = ({ selected, onClick }) => (
+    <CheckmarkContainer selected={selected} onClick={onClick}>
         <CheckmarkCheckedBackground selected={selected} />
         <CheckmarkChecked selected={selected} />
     </CheckmarkContainer>
@@ -87,7 +91,7 @@ const SelectedAsset: React.FC<{
 
     return (
         <AssetContainer style={{height: asset.height, width: asset.width}}>
-            <Checkmark selected={isSelected} />
+            <Checkmark selected={isSelected} onClick={toggleAssetSelection} />
             <img
                 alt={asset.title}
                 style={{
