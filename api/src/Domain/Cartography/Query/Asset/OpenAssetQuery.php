@@ -9,7 +9,7 @@ use MyMaps\Libraries\MessageBus\Query\ReadModel;
 interface OpenAssetQuery
 {
     /**
-     * @throws \LogicException
+     * @throws UnknownAsset
      */
     public function open(string $mapId, string $filter, string $fileName): ReadModel;
 }

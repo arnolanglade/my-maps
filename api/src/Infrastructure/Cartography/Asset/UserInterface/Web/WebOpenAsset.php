@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Asset\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
+use MyMaps\Domain\Cartography\Query\Asset\UnknownAsset;
 use MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAsset;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
@@ -34,7 +35,7 @@ final class WebOpenAsset implements Controller
                 $filename,
                 $filter
             ));
-        } catch (\Throwable) {
+        } catch (UnknownAsset) {
             return new Response(null, Response::HTTP_NOT_FOUND);
         }
 
