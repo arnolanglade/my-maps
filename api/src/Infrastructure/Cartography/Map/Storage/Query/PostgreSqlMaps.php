@@ -86,21 +86,21 @@ class PostgreSqlMaps implements Maps
             /* @phpstan-ignore-next-line */
             foreach ($marker['markerGallery'] as $assetId) {
                 /* @phpstan-ignore-next-line */
-                $filename = $this->fetchAssetFilename($assetId);
+                $asset = $this->fetchAssetFilename($assetId);
                 /* @phpstan-ignore-next-line */
                 $thymbnailUrl = $this->router->generate(
                     'open_asset',
                     [
                         'mapId' => $mapId,
                         'filter' => 'thumbnail',
-                        'filename' => $filename,
+                        'filename' => $asset['filename'],
                     ],
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );
                 $assets[$marker['markerId']][$assetId] = [
                     'thumbnail' => $thymbnailUrl,
-                    'width' => 1,
-                    'height' => 1,
+                    'width' => $asset['width'],
+                    'height' => $asset['height'],
                 ];
             }
         }
@@ -111,12 +111,15 @@ class PostgreSqlMaps implements Maps
         return Map::fromState($map);
     }
 
-    private function fetchAssetFilename(string $assetId): string
+    /**
+     * @return array{filename: string, width: string, height: string}
+     */
+    private function fetchAssetFilename(string $assetId): array
     {
         try {
             $statement = $this->connection->executeQuery(
                 <<<SQL
-                SELECT filename
+                SELECT filename, width, height
                 FROM asset
                 WHERE "assetId" = :assetId
                 SQL,
@@ -126,9 +129,9 @@ class PostgreSqlMaps implements Maps
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }
 
-        if ($filename = $statement->fetchOne()) {
+        if ($asset = $statement->fetchAssociative()) {
             /* @phpstan-ignore-next-line */
-            return $filename;
+            return $asset;
         }
 
         throw new \LogicException('SQL query failed');

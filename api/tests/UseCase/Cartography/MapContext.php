@@ -1017,8 +1017,8 @@ class MapContext implements Context
                         {
                             "assetId": "{$this->createdAssetIds[$asset]}", 
                             "thumbnail": "http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/photo.jpg",
-                            "width": 1,
-                            "height": 1
+                            "width": 432,
+                            "height": 233
                         }
                      ]
                   }
