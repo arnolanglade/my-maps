@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 
 use Symfony\Component\Validator\Constraint;
 
 #[\Attribute]
-final class MarkerShouldBeAddedToMap extends Constraint
+final class MarkerShouldNotBeAddedTwiceToMap extends Constraint
 {
     public function getTargets(): string
     {

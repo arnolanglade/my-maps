@@ -107,11 +107,11 @@ services:
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarker\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedTwiceToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MarkerShouldNotBeAddedTwiceToMapValidator: ~
 
     ### MarkerCategory
     MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories:

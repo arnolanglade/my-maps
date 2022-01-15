@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule;
+namespace MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;

@@ -17,7 +17,7 @@ final class EditMap implements Command
      */
     public function __construct(
         private string $mapId,
-        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\Superficial\MapNameShouldBeValid", 'validate'])]
+        #[Assert\Callback(["MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapNameShouldBeValid", 'validate'])]
         private string $name,
         private string $description,
         private bool $accessibleThroughLink,
