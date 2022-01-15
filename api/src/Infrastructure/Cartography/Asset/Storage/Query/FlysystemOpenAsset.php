@@ -8,11 +8,11 @@ use League\Flysystem\FileNotFoundException;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
-use MyMaps\Domain\Cartography\Query\Asset\OpenAssetQuery;
+use MyMaps\Domain\Cartography\Query\Asset\OpenAsset;
 use MyMaps\Domain\Cartography\Query\Asset\UnknownAsset;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-class FlysystemOpenAssetQuery implements OpenAssetQuery
+class FlysystemOpenAsset implements OpenAsset
 {
     public function __construct(
         private FilterService $filterService,
@@ -20,7 +20,7 @@ class FlysystemOpenAssetQuery implements OpenAssetQuery
     ) {
     }
 
-    public function open(string $mapId, string $filter, string $fileName): ReadModel
+    public function __invoke(string $mapId, string $filter, string $fileName): ReadModel
     {
         $assetPath = "maps/{$mapId}/{$fileName}";
         $filteredAssetPath = "/cache/$filter/$assetPath";

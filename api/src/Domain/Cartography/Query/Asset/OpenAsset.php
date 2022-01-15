@@ -6,10 +6,10 @@ namespace MyMaps\Domain\Cartography\Query\Asset;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface OpenAssetQuery
+interface OpenAsset
 {
     /**
      * @throws UnknownAsset
      */
-    public function open(string $mapId, string $filter, string $fileName): ReadModel;
+    public function __invoke(string $mapId, string $filter, string $fileName): ReadModel;
 }
