@@ -8,7 +8,7 @@ use Behat\Behat\Tester\Exception\PendingException;
 use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIcon;
+use MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeCategoryIcon;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategory;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;

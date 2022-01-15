@@ -127,7 +127,7 @@ services:
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\GetAllMarkerCategoryDataGridRowsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeIcon\ChangeCategoryIconHandler:
+    MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeCategoryIconHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     ### Map Gallery
