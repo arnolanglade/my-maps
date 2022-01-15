@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-final class MarkerShouldNotBeAddedToMapValidator extends ConstraintValidator
+final class MarkerShouldNotBeAddedTwiceToMapValidator extends ConstraintValidator
 {
     public function __construct(private Maps $maps)
     {
@@ -26,8 +26,8 @@ final class MarkerShouldNotBeAddedToMapValidator extends ConstraintValidator
      */
     public function validate($command, Constraint $constraint): void
     {
-        if (!$constraint instanceof MarkerShouldNotBeAddedToMap) {
-            throw new UnexpectedTypeException($constraint, MarkerShouldNotBeAddedToMap::class);
+        if (!$constraint instanceof MarkerShouldNotBeAddedTwiceToMap) {
+            throw new UnexpectedTypeException($constraint, MarkerShouldNotBeAddedTwiceToMap::class);
         }
 
         try {

@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule
 use Symfony\Component\Validator\Constraint;
 
 #[\Attribute]
-final class MarkerShouldNotBeAddedToMap extends Constraint
+final class MarkerShouldNotBeAddedTwiceToMap extends Constraint
 {
     public function getTargets(): string
     {

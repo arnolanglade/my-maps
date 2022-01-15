@@ -111,7 +111,7 @@ services:
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\Creation\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
     MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarker\ValidationRule\MarkerShouldNotBeAddedTwiceToMapValidator: ~
 
     ### MarkerCategory
     MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories:
