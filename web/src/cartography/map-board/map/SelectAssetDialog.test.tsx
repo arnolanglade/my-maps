@@ -5,22 +5,25 @@ import {OpenSelectAssetDialogButton, SelectAssetDialog} from "./SelectAssetDialo
 import {HttpMock} from "../../../setupTests";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "./domain/marker.test";
+import {InteractiveMapProvider} from "./InteractiveMap";
+import {aMap, aMapResponse} from "./domain/map.test";
+import {aMapGallery} from "../map-gallery/domain/map-gallery.test";
 
 describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {
         test('should open the modal', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, {
-                name: 'map name',
-                assets: []
-            });
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/categories').reply(200, []);
 
             render(
                 <IntlProvider>
-                    <OpenSelectAssetDialogButton
-                        mapId="mapId"
-                        marker={aMarker()}
-                        hide={false}
-                    />
+                    <InteractiveMapProvider openedMap={aMap()}>
+                        <OpenSelectAssetDialogButton
+                            mapId="mapId"
+                            marker={aMarker()}
+                            hide={false}
+                        />
+                    </InteractiveMapProvider>
                 </IntlProvider>
             );
 
@@ -30,19 +33,19 @@ describe('Select Asset Dialog', () => {
         });
 
         test('should close the modal', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, {
-                name: 'map name',
-                assets: []
-            });
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <OpenSelectAssetDialogButton
-                            mapId="mapId"
-                            marker={aMarker()}
-                            hide={false}
-                        />
+                        <InteractiveMapProvider openedMap={aMap()}>
+                            <OpenSelectAssetDialogButton
+                                mapId="mapId"
+                                marker={aMarker()}
+                                hide={false}
+                            />
+                        </InteractiveMapProvider>
                     </IntlProvider>
                 );
             });
@@ -55,8 +58,11 @@ describe('Select Asset Dialog', () => {
     });
 
     describe('SelectAssetDialog', () => {
-        test('should display a success message when the assets are associated to a marker', async () => {
-            HttpMock.onPost('/maps/mapId/markers/markerId/add-assets').reply(200);
+        test('should call the onSubmit and onClose callback when the validate button is clicked', async () => {
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+
+            const onSubmit = jest.fn();
+            const onClose = jest.fn();
 
             await act(async () => {
                 render(
@@ -65,20 +71,24 @@ describe('Select Asset Dialog', () => {
                             mapId="mapId"
                             markerId="markerId"
                             markerGallery={[]}
-                            onClose={jest.fn()}
+                            onSubmit={onSubmit}
+                            onClose={onClose}
                         />
-                        <ToastContainer />
+                        <ToastContainer/>
                     </IntlProvider>
                 );
             });
 
             fireEvent.click(screen.getByText('Validate'));
 
-            await waitFor(() => expect(screen.getByText('The asset(s) have/has been associated to the marker')).toBeInTheDocument());
+            expect(onSubmit).toHaveBeenCalled()
+            expect(onClose).toHaveBeenCalled()
         });
 
         test('should display a error message when something goes wrong', async () => {
-            HttpMock.onPost('/maps/mapId/markers/markerId/add-assets').reply(500);
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+
+            const onClose = jest.fn();
 
             await act(async () => {
                 render(
@@ -87,16 +97,17 @@ describe('Select Asset Dialog', () => {
                             mapId="mapId"
                             markerId="markerId"
                             markerGallery={[]}
-                            onClose={jest.fn()}
+                            onSubmit={jest.fn()}
+                            onClose={onClose}
                         />
-                        <ToastContainer />
+                        <ToastContainer/>
                     </IntlProvider>
                 );
             });
 
-            fireEvent.click(screen.getByText('Validate'));
+            fireEvent.click(screen.getByText('Cancel'));
 
-            await waitFor(() => expect(screen.getByText('An error occurred, please try again.')).toBeInTheDocument());
+            expect(onClose).toHaveBeenCalled()
         });
     });
 });

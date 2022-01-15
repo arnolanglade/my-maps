@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import {FormattedMessage, useIntl} from "react-intl";
 import {
     Button, DialogActions, DialogTitle,
@@ -8,22 +8,23 @@ import {MobileDialog} from "../../common";
 import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../map-gallery/use-cases/map-gallery";
 import {MapGallery} from "../map-gallery/domain/map-gallery";
-import {toast} from "react-toastify";
-import {associateAssetsToMarker} from "./use-cases/map";
 import {Marker} from "./domain/marker";
+import {InteractiveMapContext} from "./InteractiveMap";
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,
     markerId: string,
     markerGallery: string[],
+    onSubmit: (selectedAssets: string[]) => void,
     onClose: () => void,
 }> = ({
     mapId,
     markerId,
     markerGallery,
+    onSubmit,
     onClose,
 }) => {
-    const {formatMessage} = useIntl();
+    const context = useContext(InteractiveMapContext);
     const [mapGallery, setMapGallery] = useState<MapGallery>();
     const [selectedAssets, setSelectedAssets] = useState<string[]>(markerGallery);
 
@@ -35,12 +36,8 @@ export const SelectAssetDialog: React.FC<{
     }, [mapId]);
 
     const submitForm = async () => {
-        try {
-            await associateAssetsToMarker(mapId, markerId, selectedAssets);
-            toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
-        } catch (error) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
-        }
+        onSubmit(selectedAssets);
+        onClose();
     }
 
     if (!mapGallery) {
@@ -86,6 +83,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
     mapId,
     marker,
 }) => {
+    const context = useContext(InteractiveMapContext);
     const [isDialogOpened, setIsDialogOpened] = useState<boolean>(false);
 
     const openDialog = () => setIsDialogOpened(true);
@@ -98,6 +96,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
                     mapId={mapId}
                     markerId={marker.markerId()}
                     markerGallery={marker.markerGalleryAssetId()}
+                    onSubmit={(selectedAssets: string[]) => context.addAssetToMaker(selectedAssets)}
                     onClose={closeDialog}
                 />
             }

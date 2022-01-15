@@ -56,6 +56,8 @@ export const deleteMarkerFromMap = async (mapId: string, marker: Marker): Promis
     return Map.fromState(response.data);
 }
 
-export const associateAssetsToMarker = async (mapId: string, markerId: string, selectedAsset: string[]): Promise<void> => {
-    await httpClient.post(`/maps/${mapId}/markers/${markerId}/add-assets`, selectedAsset);
+export const associateAssetsToMarker = async (mapId: string, markerId: string, selectedAsset: string[]): Promise<Map> => {
+    const response = await httpClient.post(`/maps/${mapId}/markers/${markerId}/add-assets`, selectedAsset);
+
+    return Map.fromState(response.data);
 }

@@ -9,6 +9,7 @@ import {toast} from "react-toastify";
 import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {askForAllCategories} from "../marker-category/use-cases/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
+import {associateAssetsToMarker} from "./use-cases/map";
 
 type Icon = {
     color: string,
@@ -41,6 +42,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarkerOnTheMap: () => void,
     deleteMarkerFromTheMap: () => void,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
+    addAssetToMaker: (selectedAssets: string[]) => void,
 }>({
     map: Map.create(),
     markerCategories: [],
@@ -68,6 +70,7 @@ export const InteractiveMapContext = React.createContext<{
     editMarkerOnTheMap: () => false,
     deleteMarkerFromTheMap: () => false,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
+    addAssetToMaker: (selectedAssets: string[]) => {},
 });
 
 export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
@@ -189,6 +192,20 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         }
     }
 
+    const addAssetToMaker = async (selectedAssets: string[]) => {
+        if (!openedMarker) return;
+        try {
+            setMap(
+                await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets)
+            )
+            console.error('eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee')
+
+            toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
+        } catch (error) {
+            toast.error(formatMessage({id: 'formSubmissionError'}));
+        }
+    }
+
     const mapId = openedMap.mapId();
     useEffect(() => {
         setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
@@ -236,6 +253,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             editMarkerOnTheMap,
             deleteMarkerFromTheMap,
             editMarker,
+            addAssetToMaker,
         }}>
             {children}
         </InteractiveMapContext.Provider>
