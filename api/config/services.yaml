@@ -118,7 +118,8 @@ services:
         alias: 'MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Command\PostgreSqlMarkerCategories'
         public: true # Use in a migration
 
-    MyMaps\Domain\Cartography\Query\MarkerCategory\MarkerCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSqlMarkerCategories'
+    MyMaps\Domain\Cartography\Query\MarkerCategory\AskForAllCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLAskForAllCategories'
+    MyMaps\Domain\Cartography\Query\MarkerCategory\GetAllMarkerCategoryDataGridRows: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLGetAllMarkerCategoryDataGridRows'
     MyMaps\Domain\Cartography\Command\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategoriesHandler:
