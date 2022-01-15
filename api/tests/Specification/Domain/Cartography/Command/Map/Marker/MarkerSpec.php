@@ -189,7 +189,7 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
                 HideOnMapAccessibleThroughLink::yes(),
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf', '005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(true);

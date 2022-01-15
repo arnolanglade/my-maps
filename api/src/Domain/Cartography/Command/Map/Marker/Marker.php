@@ -91,7 +91,7 @@ final class Marker
      */
     public function addAssetsToMarkerGallery(array $assets): void
     {
-        $this->markerGallery = [...$this->markerGallery, ...$assets];
+        $this->markerGallery = $assets;
     }
 
     /**
