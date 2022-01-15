@@ -137,7 +137,7 @@ services:
     League\Flysystem\FilesystemInterface $mapGalleryFilesystem: '@oneup_flysystem.map_gallery_filesystem'
     MyMaps\Domain\Cartography\Command\Asset\AssetGallery: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Command\FlysystemAssetGallery'
     MyMaps\Domain\Cartography\Query\Asset\OpenAssetQuery: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Query\FlysystemOpenAssetQuery'
-    MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGalleryQuery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGalleryQuery'
+    MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGallery'
 
     MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]

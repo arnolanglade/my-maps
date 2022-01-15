@@ -6,10 +6,10 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface OpenMapGalleryQuery
+interface OpenMapGallery
 {
     /**
      * @throws \LogicException
      */
-    public function openGallery(string $mapId): ReadModel;
+    public function __invoke(string $mapId): ReadModel;
 }

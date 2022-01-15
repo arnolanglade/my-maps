@@ -7,12 +7,12 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 use Doctrine\DBAL\Connection;
 use MyMaps\Domain\Cartography\Query\MapGallery\Asset;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
-use MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGalleryQuery;
+use MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGallery;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 
-class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
+class FlysystemOpenMapGallery implements OpenMapGallery
 {
     public function __construct(
         private Connection $connection,
@@ -20,7 +20,7 @@ class FlysystemOpenMapGalleryQuery implements OpenMapGalleryQuery
     ) {
     }
 
-    public function openGallery(string $mapId): MapGallery
+    public function __invoke(string $mapId): MapGallery
     {
         $mapName = $this->fetchMapName($mapId);
         $asset = $this->fetchAsset($mapId);
