@@ -69,7 +69,6 @@ describe('Select Asset Dialog', () => {
                     <IntlProvider>
                         <SelectAssetDialog
                             mapId="mapId"
-                            markerId="markerId"
                             markerGallery={[]}
                             onSubmit={onSubmit}
                             onClose={onClose}
@@ -95,7 +94,6 @@ describe('Select Asset Dialog', () => {
                     <IntlProvider>
                         <SelectAssetDialog
                             mapId="mapId"
-                            markerId="markerId"
                             markerGallery={[]}
                             onSubmit={jest.fn()}
                             onClose={onClose}
