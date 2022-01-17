@@ -23,6 +23,8 @@ const LandingPage: React.FC = () => {
         history.push(`/maps/${createdMap.mapId()}`)
     }
 
+    const openMapDialog = () => setMapToCreate(Map.create());
+
     return (
         <PageLayout
             onOpenMenu={() => {
@@ -31,12 +33,13 @@ const LandingPage: React.FC = () => {
         >
             <MapListDrawer
                 isDrawerOpened={isMapListDrawerOpen}
+                onCreateMapButtonClick={openMapDialog}
                 onDrawerClose={() => setMapListDrawerState(false)}
             />
 
             <MapWithoutMarker />
 
-            <CreateMapAction onClick={() => setMapToCreate(Map.create())} />
+            <CreateMapAction onClick={openMapDialog} />
 
             <MapDialog
                 map={mapToCreate}
