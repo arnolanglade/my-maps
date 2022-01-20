@@ -25,6 +25,8 @@ class FlysystemOpenAsset implements OpenAsset
         $assetPath = "maps/{$mapId}/{$fileName}";
         $filteredAssetPath = "/cache/$filter/$assetPath";
 
+        $this->filterService->warmUpCache($assetPath, $filter);
+
         try {
             if (false === $content = $this->assetCacheFilesystem->readStream($filteredAssetPath)) {
                 throw UnknownAsset::withAssetId($mapId);
@@ -38,8 +40,6 @@ class FlysystemOpenAsset implements OpenAsset
         } catch (FileNotFoundException) {
             throw UnknownAsset::withAssetId($mapId);
         }
-
-        $this->filterService->warmUpCache($assetPath, $filter);
 
         return new Asset(
             $mimeType,
