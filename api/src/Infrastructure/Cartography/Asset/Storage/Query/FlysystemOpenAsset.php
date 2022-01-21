@@ -6,6 +6,7 @@ namespace MyMaps\Infrastructure\Cartography\Asset\Storage\Query;
 
 use League\Flysystem\FileNotFoundException;
 use League\Flysystem\FilesystemInterface;
+use Liip\ImagineBundle\Exception\Binary\Loader\NotLoadableException;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
 use MyMaps\Domain\Cartography\Query\Asset\OpenAsset;
@@ -25,7 +26,11 @@ class FlysystemOpenAsset implements OpenAsset
         $assetPath = "maps/{$mapId}/{$fileName}";
         $filteredAssetPath = "/cache/$filter/$assetPath";
 
-        $this->filterService->warmUpCache($assetPath, $filter);
+        try {
+            $this->filterService->warmUpCache($assetPath, $filter);
+        } catch (NotLoadableException) {
+            throw UnknownAsset::withAssetId($mapId);
+        }
 
         try {
             if (false === $content = $this->assetCacheFilesystem->readStream($filteredAssetPath)) {
