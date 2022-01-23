@@ -75,7 +75,7 @@
   "cartography.hideOnMapAccessibleThroughLink": "Hide on map accessible through a link",
   "cartography.clickToCopyUrl": "Click to copy the url",
   "cartography.addAssets": "Add photos",
-  "cartography.addAssetsToGallery": "Add new photos to the gallery",
+  "cartography.addAssetsToGallery": "Add new assets",
   "cartography.backToTheMap": "Back to the map",
   "cartography.assetsGalleryEmpty": "Your gallery is empty",
   "cartography.dropzoneInput": "Drag Files or Click to Browse",
@@ -84,6 +84,6 @@
   "cartography.displayedOnMapAccessibleThroughLink": "Displayed on map accessible through link",
   "cartography.filterMarkerCategory": "Filter marker categories",
   "cartography.addAsset": "Add assets",
-  "cartography.addAssetToMarker": "Add asset to a marker",
-  "cartography.assetAssociatedToMarker": "The asset(s) have/has been associated to the marker"
+  "cartography.addAssetToMarker": "Add assets to the marker",
+  "cartography.assetAssociatedToMarker": "The asset(s) has/have been associated to the marker"
 }
