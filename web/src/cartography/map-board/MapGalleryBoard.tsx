@@ -3,7 +3,7 @@ import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
 import PageLayout from "../common/PageLayout";
 import {Box, Button, ButtonGroup,} from '@material-ui/core';
-import {AddAPhoto, Close} from '@material-ui/icons';
+import {AddAPhoto, ArrowBackIos} from '@material-ui/icons';
 import {MapGallery} from "./map-gallery/domain/map-gallery";
 import {getMapGallery, sendAssetsToMapGalleryConfig} from "./map-gallery/use-cases/map-gallery";
 import MapListDrawer from "./map/MapListDrawer";
@@ -61,7 +61,7 @@ const MapGalleryBoard: React.FC = () => {
                         <Button
                             variant="contained"
                             color="default"
-                            startIcon={<Close />}
+                            startIcon={<ArrowBackIos />}
                             onClick={() => { history.push(`/maps/${mapId}`) }}
                         >
                             {formatMessage({id: 'cartography.backToTheMap'})}

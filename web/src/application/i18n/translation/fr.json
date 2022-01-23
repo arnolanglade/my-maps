@@ -74,16 +74,15 @@
   "cartography.accessibleThroughLink": "Accessible par un lien",
   "cartography.hideOnMapAccessibleThroughLink": "Cacher sur les cartes acccessibles par un lien",
   "cartography.clickToCopyUrl": "Cliquer pour copier le lien",
-  "cartography.addAssets": "Ajouter des photos",
   "cartography.addAssetsToGallery": "Ajouter de nouveaux assets",
-  "cartography.backToTheMap": "Retour à la carte",
+  "cartography.backToTheMap": "Carte",
   "cartography.assetsGalleryEmpty": "Votre gallery est vide",
   "cartography.dropzoneInput": "Glisser des fichiers ou cliquer pour choissir des fichiers",
   "cartography.cartographerList": "Cartographes",
   "cartography.hiddenOnMapAccessibleThroughLink": "Caché sur les cartes accessible par lien",
   "cartography.displayedOnMapAccessibleThroughLink": "Affiché sur les cartes accessible par lien",
   "cartography.filterMarkerCategory": "Filtrer les catégories de marqueur",
-  "cartography.addAsset": "Ajouter des assets",
+  "cartography.addAssets": "Ajouter des assets",
   "cartography.addAssetToMarker": "Ajouter des assets au marker",
   "cartography.assetAssociatedToMarker": "Les asset(s) ont été associé(s) au marqueur"
 }

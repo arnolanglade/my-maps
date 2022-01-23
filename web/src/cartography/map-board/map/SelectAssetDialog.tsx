@@ -106,7 +106,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
                 onClick={openDialog}
                 startIcon={<AddAPhoto />}
             >
-                <FormattedMessage id="cartography.addAsset" />
+                <FormattedMessage id="cartography.addAssets" />
             </Button>
         </>
     );
