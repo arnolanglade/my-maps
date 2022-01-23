@@ -5,7 +5,6 @@ import IntlProvider from "../../../application/i18n";
 import {aMarker} from "./domain/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "./domain/map.test";
-import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {HttpMock} from "../../../setupTests";
 import {interactiveMapContextValues} from "./InteractiveMap.test";
 import {AuthContext} from "../../../application/auth";
