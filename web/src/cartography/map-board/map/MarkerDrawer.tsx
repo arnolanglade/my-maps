@@ -54,6 +54,10 @@ const MarkerActionButton = styled(Button)(({theme}) => ({
     margin: theme.spacing(0.5,0),
 }));
 
+const CopyTextToClipboard = styled(CopyToClipboard)(({theme}) => ({
+    cursor: 'grab',
+}));
+
 const MarkerCategories = styled(Box)(({theme}) => ({
     display: 'flex',
     justifyContent: 'center',
@@ -94,7 +98,12 @@ export const MarkerDetail: React.FC<{
     return (
         <span data-testid="marker-detail">
             <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
-                {context.openedMarker.name()}
+                <CopyTextToClipboard
+                    text={context.openedMarker.name()}
+                    onCopy={() => toast.success(formatMessage({id: 'copied'}))}
+                >
+                    <span>{context.openedMarker.name()}</span>
+                </CopyTextToClipboard>
             </MarkerTitle>
             <Divider/>
             {
@@ -164,12 +173,12 @@ export const MarkerDetail: React.FC<{
                             <MarkerPropertyIcon>
                                 <Room />
                             </MarkerPropertyIcon>
-                            <CopyToClipboard
+                            <CopyTextToClipboard
                                 text={context.openedMarker.address()}
                                 onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                             >
                                 <ListItemText primary={context.openedMarker.address()} />
-                            </CopyToClipboard>
+                            </CopyTextToClipboard>
                         </ListItem>
                     }
                     {
