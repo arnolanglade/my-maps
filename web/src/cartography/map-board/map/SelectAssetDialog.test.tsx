@@ -29,7 +29,7 @@ describe('Select Asset Dialog', () => {
 
             fireEvent.click(screen.getByText('Add assets'));
 
-            await waitFor(() => expect(screen.getByText('Add asset to a marker')).toBeInTheDocument());
+            await waitFor(() => expect(screen.getByText('Add assets to the marker')).toBeInTheDocument());
         });
 
         test('should close the modal', async () => {
@@ -53,7 +53,7 @@ describe('Select Asset Dialog', () => {
             fireEvent.click(screen.getByText('Add assets'));
             await waitFor(() => fireEvent.click(screen.getByText('Cancel')));
 
-            await waitFor(() => expect(screen.queryByText('Add asset to a marker')).not.toBeInTheDocument());
+            await waitFor(() => expect(screen.queryByText('Add assets to the marker')).not.toBeInTheDocument());
         });
     });
 
