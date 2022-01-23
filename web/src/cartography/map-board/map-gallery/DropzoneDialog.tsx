@@ -33,7 +33,7 @@ const DropzoneDialog: React.FC<{
                     inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
                     getUploadParams={getUploadParams}
                     accept="image/*"
-                    styles={{dropzone: {minHeight: 350, overflow: 'auto'}}}
+                    styles={{dropzone: {minHeight: 350, height: '100%', overflow: 'auto'}}}
                 />
             </DialogContent>
             <DialogActions>
