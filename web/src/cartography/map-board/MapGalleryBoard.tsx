@@ -56,7 +56,7 @@ const MapGalleryBoard: React.FC = () => {
                     onDrawerClose={closeMapListDrawer}
                 />
 
-                <Box sx={{textAlign: 'right', margin: '20px 20px 20px 20px'}}>
+                <Box sx={{textAlign: 'right', margin: '20px 5px'}}>
                     <ButtonGroup>
                         <Button
                             variant="contained"
