@@ -1,3 +1,6 @@
+parameters:
+    router.request_context.scheme: 'https'
+
 services:
     Infomaniak\KDrive\KDriveAdapter:
         arguments:
