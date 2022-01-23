@@ -1,29 +1,10 @@
 import React, {ReactNode, useContext} from "react";
 import {
-    Add,
-    Delete,
-    Edit,
-    Check,
-    Description,
-    Link,
-    Room,
-    ChevronLeft,
-    Public,
-    VpnLock,
-    Cancel
+    Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft, Public, VpnLock, Cancel
 } from "@material-ui/icons";
 import {
-    Divider,
-    Grid,
-    TextField,
-    Chip,
-    List,
-    ListItem,
-    ListItemIcon,
-    ListItemText,
-    FormControlLabel,
-    Checkbox,
-    styled, Paper, IconButton as Icon, Hidden, Button, Box,
+    Divider, Grid, TextField, Chip, List, ListItem, ListItemIcon, ListItemText, FormControlLabel,
+    Checkbox, styled, Paper, IconButton as Icon, Hidden, Button, Box,
 } from "@material-ui/core";
 import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer, useIsMobileDevice} from "../../common";
 import CategoryAutocomplete from "../marker-category/CategoryAutocomplete";
@@ -67,6 +48,10 @@ const MarkerTitleContainer = styled("div")(({theme}) => ({
 const MarkerAction = styled("div")(({theme}) => ({
     textAlign: 'center',
     padding: theme.spacing(1, 0),
+}));
+
+const MarkerActionButton = styled(Button)(({theme}) => ({
+    margin: theme.spacing(0.5,0),
 }));
 
 const MarkerCategories = styled(Box)(({theme}) => ({
@@ -116,18 +101,17 @@ export const MarkerDetail: React.FC<{
                 isMarkerActionsDisplayed &&
                 <>
                     <MarkerAction data-testid="marker-action">
-                        <Button
+                        <MarkerActionButton
                             data-testid="delete-action"
                             color="primary"
                             variant="contained"
                             onClick={context.deleteMarkerFromTheMap}
                             startIcon={<Delete />}
                         >
-
                             <FormattedMessage id="delete" />
-                        </Button>
+                        </MarkerActionButton>
                         {' '}
-                        <Button
+                        <MarkerActionButton
                             data-testid="enable-edition-mode-action"
                             color="primary"
                             variant="contained"
@@ -135,7 +119,7 @@ export const MarkerDetail: React.FC<{
                             startIcon={<Edit />}
                         >
                             <FormattedMessage id="edit" />
-                        </Button>
+                        </MarkerActionButton>
                         {' '}
                         {isPremiumActionsDisplayed &&
                             <OpenSelectAssetDialogButton
