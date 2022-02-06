@@ -1,7 +1,7 @@
 import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState,} from "react";
 import {FormattedMessage, useIntl} from "react-intl";
 import {MapEvent,} from "react-map-gl";
-import {Menu, MenuItem, PopoverPosition,} from "@material-ui/core";
+import {Menu, MenuItem, PopoverPosition, styled,} from "@material-ui/core";
 import {Map, MapViewport} from "./domain/map";
 import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
@@ -10,6 +10,8 @@ import {MarkerCategory} from "../marker-category/domain/marker-category";
 import {askForAllCategories} from "../marker-category/use-cases/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 import {associateAssetsToMarker} from "./use-cases/map";
+import {makeStyles} from "@material-ui/core/styles";
+import clsx from "clsx";
 
 type Icon = {
     color: string,
@@ -281,6 +283,25 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
+const useStyles = makeStyles((theme) => ({
+    content: {
+        flexGrow: 1,
+        transition: theme.transitions.create('margin', {
+            easing: theme.transitions.easing.sharp,
+            duration: theme.transitions.duration.leavingScreen,
+        }),
+        marginLeft: 0,
+        height: '100%',
+    },
+    contentShift: {
+        transition: theme.transitions.create('margin', {
+            easing: theme.transitions.easing.easeOut,
+            duration: theme.transitions.duration.enteringScreen,
+        }),
+        marginLeft: 500,
+    },
+}));
+
 type MapWithMarkerProps = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
 
 export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
@@ -289,6 +310,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
+    const classes = useStyles();
 
     const [mapViewport, setMapViewport] = useState<MapViewport>();
     const handleViewportChange = useCallback(
@@ -319,19 +341,21 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     ), [context, onMarkerClick]);
 
     return (
-        <MapGL
-            {...mapViewport}
-            {...props}
-            searchResult={context.searchResult}
-            onViewportChange={handleViewportChange}
-            onSearchResultSelect={context.openSearchResultDrawer}
-            onSearchResultClear={context.closeMarkerDrawer}
-            onSearchResultDrag={context.moveMarker}
-            handleGeocoderViewportChange={handleViewportChange}
-        >
-            {children}
-            {markers}
-        </MapGL>
+        <main className={clsx(classes.content, {[classes.contentShift]: context.isMarkerDrawerOpened()})}>
+            <MapGL
+                {...mapViewport}
+                {...props}
+                searchResult={context.searchResult}
+                onViewportChange={handleViewportChange}
+                onSearchResultSelect={context.openSearchResultDrawer}
+                onSearchResultClear={context.closeMarkerDrawer}
+                onSearchResultDrag={context.moveMarker}
+                handleGeocoderViewportChange={handleViewportChange}
+            >
+                {children}
+                {markers}
+            </MapGL>
+        </main>
     )
 }
 
