@@ -341,7 +341,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     ), [context, onMarkerClick]);
 
     return (
-        <main className={clsx(classes.content, {[classes.contentShift]: context.isMarkerDrawerOpened()})}>
+        <main className={clsx(classes.content, {[classes.contentShift]: context.isMarkerDrawerOpened() || context.isMarkerCategoriesDrawerOpened})}>
             <MapGL
                 {...mapViewport}
                 {...props}
