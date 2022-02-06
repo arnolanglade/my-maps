@@ -1,7 +1,7 @@
 import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState,} from "react";
 import {FormattedMessage, useIntl} from "react-intl";
 import {MapEvent,} from "react-map-gl";
-import {Menu, MenuItem, PopoverPosition, styled,} from "@material-ui/core";
+import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 import {Map, MapViewport} from "./domain/map";
 import {Marker} from "./domain/marker";
 import * as usecase from "./use-cases/map";
@@ -290,15 +290,26 @@ const useStyles = makeStyles((theme) => ({
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.leavingScreen,
         }),
-        marginLeft: 0,
         height: '100%',
+        [theme.breakpoints.up('sm')]: {
+            marginLeft: 0,
+        },
+        [theme.breakpoints.down('sm')]: {
+            marginBottom: 0,
+        }
     },
     contentShift: {
         transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.easeOut,
             duration: theme.transitions.duration.enteringScreen,
         }),
-        marginLeft: 500,
+        [theme.breakpoints.up('sm')]: {
+            marginLeft: 500,
+        },
+        [theme.breakpoints.down('sm')]: {
+            height: 'calc(100% - 400px)',
+            marginBottom: 400,
+        }
     },
 }));
 
