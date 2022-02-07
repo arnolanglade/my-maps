@@ -12,6 +12,7 @@ import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 import {associateAssetsToMarker} from "./use-cases/map";
 import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
+import {desktopDrawerWidth, mobileDrawerHeight} from "./MarkerDrawer";
 
 type Icon = {
     color: string,
@@ -304,11 +305,11 @@ const useStyles = makeStyles((theme) => ({
             duration: theme.transitions.duration.enteringScreen,
         }),
         [theme.breakpoints.up('sm')]: {
-            marginLeft: 500,
+            marginLeft: desktopDrawerWidth,
         },
         [theme.breakpoints.down('sm')]: {
-            height: 'calc(100% - 400px)',
-            marginBottom: 400,
+            height: `calc(100% - ${mobileDrawerHeight}px)`,
+            marginBottom: mobileDrawerHeight,
         }
     },
 }));

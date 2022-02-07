@@ -379,14 +379,16 @@ const CloseMarkerDrawer: React.FC = () => {
     );
 };
 
+export const mobileDrawerHeight = 300;
+export const desktopDrawerWidth = 500;
 const MarkerDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1300,
-        height: 400,
+        height: mobileDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
-        width: 500,
+        width: desktopDrawerWidth,
         zIndex: 900,
         paddingTop: 119,
     },
@@ -396,10 +398,10 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1300,
-        height: 400,
+        height: mobileDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
-        width: 500,
+        width: desktopDrawerWidth,
         zIndex: 900,
         paddingTop: 119,
     },
@@ -440,10 +442,10 @@ const ReadOnlyDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1500,
-        height: 400,
+        height: mobileDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
-        width: 500,
+        width: desktopDrawerWidth,
         marginTop: 64,
     },
 }));
