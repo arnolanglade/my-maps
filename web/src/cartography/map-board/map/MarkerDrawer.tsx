@@ -17,6 +17,7 @@ import {Marker} from "./domain/marker";
 import {OpenSelectAssetDialogButton} from "./SelectAssetDialog";
 import {AuthContext} from "../../../application/auth";
 import ThumbnailGallery from "react-photo-gallery";
+import {desktopDrawerWidth} from "../../common/Drawer";
 
 const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
@@ -379,13 +380,12 @@ const CloseMarkerDrawer: React.FC = () => {
     );
 };
 
-export const mobileDrawerHeight = 300;
-export const desktopDrawerWidth = 500;
+export const mobileMarkerDrawerHeight = 300;
 const MarkerDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1300,
-        height: mobileDrawerHeight,
+        height: mobileMarkerDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
         width: desktopDrawerWidth,
@@ -398,7 +398,7 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1300,
-        height: mobileDrawerHeight,
+        height: mobileMarkerDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
         width: desktopDrawerWidth,
@@ -442,7 +442,7 @@ const ReadOnlyDrawerPaper = styled(Paper)(({theme}) => ({
     [theme.breakpoints.down('sm')]: {
         width: '100%',
         zIndex: 1500,
-        height: mobileDrawerHeight,
+        height: mobileMarkerDrawerHeight,
     },
     [theme.breakpoints.up('sm')]: {
         width: desktopDrawerWidth,

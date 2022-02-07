@@ -12,7 +12,8 @@ import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 import {associateAssetsToMarker} from "./use-cases/map";
 import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
-import {desktopDrawerWidth, mobileDrawerHeight} from "./MarkerDrawer";
+import {mobileMarkerDrawerHeight} from "./MarkerDrawer";
+import {desktopDrawerWidth} from "../../common/Drawer";
 
 type Icon = {
     color: string,
@@ -308,8 +309,8 @@ const useStyles = makeStyles((theme) => ({
             marginLeft: desktopDrawerWidth,
         },
         [theme.breakpoints.down('sm')]: {
-            height: `calc(100% - ${mobileDrawerHeight}px)`,
-            marginBottom: mobileDrawerHeight,
+            height: `calc(100% - ${mobileMarkerDrawerHeight}px)`,
+            marginBottom: mobileMarkerDrawerHeight,
         }
     },
 }));
