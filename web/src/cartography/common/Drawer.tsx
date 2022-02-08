@@ -1,9 +1,9 @@
 import React from "react"
-import {Drawer, Paper, styled} from "@material-ui/core";
+import {Paper, styled, SwipeableDrawer} from "@material-ui/core";
 
 export const desktopDrawerWidth = 500;
 export const MenuDrawer = styled(
-    (props) => <Drawer variant="persistent" anchor={'left'} {...props} />
+    (props) => <SwipeableDrawer variant="persistent" onClose={() => {}} onOpen={() => {}} anchor={'left'} {...props} />
 )(({theme}) => ({
     flexShrink: 0,
     [theme.breakpoints.down('sm')]: {
