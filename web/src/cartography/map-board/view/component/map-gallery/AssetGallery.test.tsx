@@ -2,7 +2,7 @@ import React from 'react';
 import {render, screen} from '@testing-library/react';
 import AssetGallery from "./AssetGallery";
 import IntlProvider from "../../../../../application/i18n";
-import {aGalleryWithoutAsset, aMapGallery} from "../../../domain/map-gallery/map-gallery.test";
+import {aGalleryWithoutAsset} from "../../../domain/map-gallery/map-gallery.test";
 
 describe('Assets gallery', () => {
     test('should display a message when there is no assets', () => {

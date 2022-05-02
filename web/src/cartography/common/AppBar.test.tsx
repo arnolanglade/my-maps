@@ -1,6 +1,6 @@
 import React from 'react';
 import {IntlProvider} from "react-intl";
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import AppBar from "./AppBar";
 
 describe('App Bar', () => {

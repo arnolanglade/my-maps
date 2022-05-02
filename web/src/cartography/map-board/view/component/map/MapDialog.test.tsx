@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
+import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {ToastContainer} from "react-toastify";
 import MapDialog from "./MapDialog";

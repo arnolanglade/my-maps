@@ -1,6 +1,5 @@
 import React from 'react';
-import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
-import {MapActions} from "./MapActions";
+import {render, screen,} from '@testing-library/react';
 import IntlProvider from "../../../../../application/i18n";
 import {MapTitle} from "./MapTitle";
 import {aMap} from "../../../domain/map/map.test";

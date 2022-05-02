@@ -1,5 +1,4 @@
 import {askForAllCategories} from "./marker-category";
-import {MarkerCategory} from "../domain/marker-category/marker-category";
 import {HttpMock} from "../../../setupTests";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../domain/marker-category/marker-category.test";
 

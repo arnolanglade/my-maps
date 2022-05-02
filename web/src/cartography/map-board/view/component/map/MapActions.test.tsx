@@ -1,5 +1,5 @@
 import React from 'react';
-import {fireEvent, render, waitFor, screen, act} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {MapActions} from "./MapActions";
 import IntlProvider from "../../../../../application/i18n";
 
