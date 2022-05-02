@@ -1,0 +1,65 @@
+import React, {useContext, useEffect, useState} from 'react';
+import {AppBar, IconButton, Toolbar, Typography} from "@material-ui/core";
+import {ReadOnlyMarkerDrawer} from "../component/map/MarkerDrawer";
+import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "../component/map/InteractiveMap";
+import {AppContent} from "../../../common";
+import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";
+import {getMapAccessibleThroughLink} from "../../services/map";
+import {Menu} from "@material-ui/icons";
+import {Map} from "../../domain/map/map";
+import {useParams} from "react-router-dom";
+
+const MapName: React.FC = () => {
+    const context = useContext(InteractiveMapContext);
+
+    return (
+        <>
+            <IconButton
+                data-testid="app-bar-menu-button"
+                color="inherit"
+                aria-label="open drawer"
+                onClick={context.openSelectedMarkerCategoriesDrawer}
+                edge="start"
+            >
+                <Menu/>
+            </IconButton>
+            <Typography variant="h6" noWrap>
+                {context.map.name()}
+            </Typography>
+        </>
+    );
+};
+
+const MapAccessibleThroughLink: React.FC = () => {
+    const [openedMap, setOpenedMap] = useState<Map>();
+    const {mapId} = useParams<{ mapId: string }>();
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const map = await getMapAccessibleThroughLink(mapId);
+            setOpenedMap(map);
+        })();
+    }, [mapId]);
+
+    if (!openedMap) {
+        return null;
+    }
+
+    return (
+        <InteractiveMapProvider openedMap={openedMap}>
+            <AppBar>
+                <Toolbar>
+                    <MapName/>
+                </Toolbar>
+            </AppBar>
+            <AppContent>
+                <MarkerCategoryFilterDrawer/>
+                <ReadOnlyMarkerDrawer/>
+                <MapWithMarker hideMapGeocode={true}/>
+            </AppContent>
+        </InteractiveMapProvider>
+    );
+};
+
+export default MapAccessibleThroughLink;
+
