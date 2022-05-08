@@ -5,8 +5,8 @@ import IntlProvider from './i18n';
 import {MapBoard, MapAccessibleThroughLink, MapGallery, LandingPage} from '../cartography/map-board';
 import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../identity';
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
-import {ToastContainer} from "react-toastify";
 import AuthProvider from "./auth";
+import {Notifications} from "./notifications";
 
 function App() {
     return (
@@ -27,10 +27,7 @@ function App() {
                         <Route exact path="*" render={() => <Redirect to="/maps"/>}/>
                     </Switch>
                 </Router>
-                <ToastContainer
-                    position="bottom-right"
-                    pauseOnFocusLoss
-                />
+                <Notifications />
             </AuthProvider>
         </IntlProvider>
     );
