@@ -13,7 +13,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
-import {useNotification} from "../../../../../application/notifications";
+import {NotificationBar, useNotification} from "../../../../../application/notifications";
 
 type Icon = {
     color: string,
@@ -175,6 +175,7 @@ export const useOpenedMap = (openedMap: Map) => {
         searchResult,
         defaultMapViewport,
         isMarkerEditionModeEnabled,
+        notification: notification.notification,
         toggleSelectedMarkerCategories,
         openSelectedMarkerCategoriesDrawer,
         closeSelectedMarkerCategoriesDrawer,
@@ -265,6 +266,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         searchResult,
         defaultMapViewport,
         isMarkerEditionModeEnabled,
+        notification,
         toggleSelectedMarkerCategories,
         openSelectedMarkerCategoriesDrawer,
         closeSelectedMarkerCategoriesDrawer,
@@ -321,6 +323,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             addAssetToMaker,
         }}>
             {children}
+            <NotificationBar notification={notification}  />
         </InteractiveMapContext.Provider>
     );
 };

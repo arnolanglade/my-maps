@@ -1,29 +1,67 @@
-import React from "react";
-import {toast, ToastContainer} from "react-toastify";
-import {useIntl} from "react-intl";
+import React, {useEffect, useState} from "react";
+import {FormattedMessage, useIntl} from "react-intl";
+import {Snackbar} from "@material-ui/core";
+import {Alert} from "@material-ui/lab";
+import {SnackbarCloseReason} from "@material-ui/core/Snackbar/Snackbar";
+
+export type NotificationType = 'error' | 'success';
+export type Notification = {
+    type: NotificationType,
+    message: string
+};
+
+export const notification = (message: string, type: NotificationType): Notification => ({type, message});
+export const successNotification = (message: string): Notification => notification(message, 'success');
+export const errorNotification = (message: string): Notification => notification(message, 'error')
 
 export const useNotification = () => {
-    const {formatMessage} = useIntl();
+    const [notification, setNotification] = useState<Notification|undefined>();
 
     const success = (message: string) => {
-        toast.success(formatMessage({id: message}));
+        setNotification(successNotification(message))
     }
 
     const error = (message: string) => {
-        toast.error(formatMessage({id: message}));
+        setNotification(errorNotification(message))
     }
 
     return {
         success,
         error,
+        notification
     }
 }
 
-export const Notifications: React.FC = () => {
+export const NotificationBar: React.FC<{notification?: Notification, autoHideDuration?: number}> = ({notification, autoHideDuration}) => {
+    const [open, setOpen] = React.useState(Boolean(notification));
+
+    const closeNotification = (event: React.SyntheticEvent<any>, reason: SnackbarCloseReason) => {
+        if (reason !== 'clickaway') {
+            setOpen(false);
+        }
+    };
+
+    const openNotification = () => {
+        if (notification) {
+            setOpen(true);
+        }
+    };
+
+    useEffect(openNotification, [notification]);
+
+    if (!notification) return null;
+
     return (
-        <ToastContainer
-            position="bottom-right"
-            pauseOnFocusLoss
-        />
+        <Snackbar
+            open={open}
+            autoHideDuration={autoHideDuration || 4000}
+            onClose={closeNotification}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            data-testid="notification-bar"
+        >
+            <Alert severity={notification?.type!} variant="filled" data-testid={`notification.${notification?.type}`}>
+                <FormattedMessage id={notification?.message} />
+            </Alert>
+        </Snackbar>
     );
 };
