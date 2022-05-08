@@ -5,7 +5,6 @@ import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 import {Map, MapViewport} from "../../../domain/map/map";
 import {Marker} from "../../../domain/map/marker";
 import * as usecase from "../../../services/map";
-import {toast} from "react-toastify";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import {askForAllCategories} from "../../../services/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
@@ -14,14 +13,15 @@ import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
+import {useNotification} from "../../../../../application/notifications";
 
 type Icon = {
     color: string,
     icon: string,
 }
 
-const useOpenedMap = (openedMap: Map) => {
-    const {formatMessage} = useIntl();
+export const useOpenedMap = (openedMap: Map) => {
+    const notification = useNotification();
     const [map, setMap] = useState<Map>(openedMap);
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
@@ -109,9 +109,9 @@ const useOpenedMap = (openedMap: Map) => {
             closeMarkerDrawer();
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
-            toast.success(formatMessage({id: 'cartography.markerHasBeenAddedToMap'}));
+            notification.success('cartography.markerHasBeenAddedToMap');
         } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
+            notification.success('formSubmissionError');
         }
     }
 
@@ -121,9 +121,9 @@ const useOpenedMap = (openedMap: Map) => {
             const newMap = await usecase.editMarkerOnMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(openedMarker);
-            toast.success(formatMessage({id: 'cartography.markerHasBeenEdited'}));
+            notification.success('cartography.markerHasBeenEdited');
         } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
+            notification.error('formSubmissionError');
         }
     }
 
@@ -133,9 +133,9 @@ const useOpenedMap = (openedMap: Map) => {
             const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
-            toast.success(formatMessage({id: 'cartography.markerHasBeenDeletedFromMap'}));
+            notification.success('cartography.markerHasBeenDeletedFromMap');
         } catch (e) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
+            notification.error('formSubmissionError');
         }
     }
 
@@ -145,9 +145,9 @@ const useOpenedMap = (openedMap: Map) => {
             const map = await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
             setMap(map);
             setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
-            toast.success(formatMessage({id: 'cartography.assetAssociatedToMarker'}));
+            notification.success('cartography.assetAssociatedToMarker');
         } catch (error) {
-            toast.error(formatMessage({id: 'formSubmissionError'}));
+            notification.error('formSubmissionError');
         }
     }
 
