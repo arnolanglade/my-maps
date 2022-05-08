@@ -148,7 +148,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             color: '#2196F3',
         };
     };
-    const getMarkerIconByCategoryCode = (categoryCode: string): MarkerCategory|undefined => {
+    const getMarkerCategoryByCode = (categoryCode: string): MarkerCategory|undefined => {
         return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
     };
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
@@ -246,7 +246,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             closeMarkerDrawer,
             openSearchResultDrawer,
             getMarkerIcon,
-            getMarkerCategoryByCode: getMarkerIconByCategoryCode,
+            getMarkerCategoryByCode,
             enableMarkerEdition,
             disableMarkerEdition,
             moveMarker,
