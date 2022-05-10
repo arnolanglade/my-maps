@@ -18,4 +18,36 @@ describe('useOpenedMap', () => {
 
         expect(result.current.selectedMarkerCategories).toEqual(['bar']);
     });
+
+    describe('openSelectedMarkerCategoriesDrawer', () => {
+        test('should open the marker categories filter drawer',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openSelectedMarkerCategoriesDrawer()
+            })
+
+            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(true);
+        });
+
+        test('should close the marker drawer before opening the marker categories filter drawer',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openSelectedMarkerCategoriesDrawer()
+            })
+
+            expect(result.current.openedMarker).toEqual(undefined);
+            expect(result.current.searchResult).toEqual(undefined);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+    });
 });
