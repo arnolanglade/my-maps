@@ -19,8 +19,8 @@ describe('useOpenedMap', () => {
         expect(result.current.selectedMarkerCategories).toEqual(['bar']);
     });
 
-    describe('openSelectedMarkerCategoriesDrawer', () => {
-        test('should open the marker categories filter drawer',  async () => {
+    describe('Marker categories filter drawer', () => {
+        test('should be opened',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
@@ -48,6 +48,20 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(undefined);
             expect(result.current.searchResult).toEqual(undefined);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        test('should be closed',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.closeSelectedMarkerCategoriesDrawer()
+            })
+
+            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
         });
     });
 });
