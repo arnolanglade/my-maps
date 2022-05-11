@@ -83,6 +83,22 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
             expect(result.current.map.getMarkerById('custom-marker-id')).toEqual(marker);
         });
+
+        test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const marker = aMarker({markerId: 'custom-marker-id'});
+            const map = aMap();
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(marker);
+                result.current.enableMarkerEdition();
+            })
+
+            expect(result.current.isDraggableMarker(marker)).toEqual(true);
+        });
     });
 
     describe('The marker drawer', () => {
