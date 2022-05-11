@@ -106,12 +106,11 @@ export const useOpenedMap = (openedMap: Map) => {
         if (!openedMarker) return;
         try {
             const newMap = await usecase.addMarkerToMap(map.mapId(), openedMarker);
-            closeMarkerDrawer();
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
             notification.success('cartography.markerHasBeenAddedToMap');
         } catch (e) {
-            notification.success('formSubmissionError');
+            notification.error('formSubmissionError');
         }
     }
 

@@ -1,8 +1,29 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Marker} from "./marker";
+import {Marker, MarkerState} from "./marker";
 import {MarkerCategory} from "../marker-category/marker-category";
 
 export const aMarker = (state = {}) => new Marker({
+    ...{
+        markerId: 'markerId',
+        mapboxId: 'poi.432565463563',
+        latitude: 23.43212,
+        longitude: 43.45432,
+        name: 'Marker name',
+        address: 'Marker address',
+        description: 'marker description',
+        link: 'marker link',
+        categories: [
+            'bar',
+            'museum',
+        ],
+        hideOnMapAccessibleThroughLink: false,
+        addedAt: '',
+        markerGallery: [],
+    },
+    ...state
+});
+
+export const aMarkerResponse = (state = {}): MarkerState => ({
     ...{
         markerId: 'markerId',
         mapboxId: 'poi.432565463563',
