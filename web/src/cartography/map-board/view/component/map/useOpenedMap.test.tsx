@@ -3,6 +3,7 @@ import {useOpenedMap} from "./InteractiveMap";
 import {aMap} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
+import {aMarker} from "../../../domain/map/marker.test";
 
 describe('useOpenedMap', () => {
     test('should update the map marker categories',  async () => {
@@ -63,5 +64,25 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
         });
+    });
+
+    describe('A marker', () => {
+        test('should be added manually to the map',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const marker = aMarker({markerId: 'custom-marker-id'});
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.addMarkerManually(marker)
+            })
+
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
+            expect(result.current.map.getMarkerById('custom-marker-id')).toEqual(marker);
+        });
+
     });
 });
