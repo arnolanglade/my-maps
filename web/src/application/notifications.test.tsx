@@ -19,7 +19,7 @@ describe('Notifications', () => {
             );
 
             act(() => {
-                result.current.success('message.key')
+                result.current.sendSuccessNotification('message.key')
             })
 
             expect(result.current.notification).toEqual(successNotification('message.key'))
@@ -31,7 +31,7 @@ describe('Notifications', () => {
             );
 
             act(() => {
-                result.current.error('message.key')
+                result.current.sendErrorNotification('message.key')
             })
 
             expect(result.current.notification).toEqual(errorNotification('message.key'))

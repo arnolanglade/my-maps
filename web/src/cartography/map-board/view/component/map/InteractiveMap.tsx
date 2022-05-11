@@ -21,7 +21,7 @@ type Icon = {
 }
 
 export const useOpenedMap = (openedMap: Map) => {
-    const notification = useNotification();
+    const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(openedMap);
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
@@ -108,9 +108,9 @@ export const useOpenedMap = (openedMap: Map) => {
             const newMap = await usecase.addMarkerToMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(newMap.getLastAddedMarker());
-            notification.success('cartography.markerHasBeenAddedToMap');
+            sendSuccessNotification('cartography.markerHasBeenAddedToMap');
         } catch (e) {
-            notification.error('formSubmissionError');
+            sendErrorNotification('formSubmissionError');
         }
     }
 
@@ -120,9 +120,9 @@ export const useOpenedMap = (openedMap: Map) => {
             const newMap = await usecase.editMarkerOnMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             openMarkerDrawer(openedMarker);
-            notification.success('cartography.markerHasBeenEdited');
+            sendSuccessNotification('cartography.markerHasBeenEdited');
         } catch (e) {
-            notification.error('formSubmissionError');
+            sendErrorNotification('formSubmissionError');
         }
     }
 
@@ -132,9 +132,9 @@ export const useOpenedMap = (openedMap: Map) => {
             const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
-            notification.success('cartography.markerHasBeenDeletedFromMap');
+            sendSuccessNotification('cartography.markerHasBeenDeletedFromMap');
         } catch (e) {
-            notification.error('formSubmissionError');
+            sendErrorNotification('formSubmissionError');
         }
     }
 
@@ -144,9 +144,9 @@ export const useOpenedMap = (openedMap: Map) => {
             const map = await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
             setMap(map);
             setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
-            notification.success('cartography.assetAssociatedToMarker');
+            sendSuccessNotification('cartography.assetAssociatedToMarker');
         } catch (error) {
-            notification.error('formSubmissionError');
+            sendErrorNotification('formSubmissionError');
         }
     }
 
@@ -174,7 +174,7 @@ export const useOpenedMap = (openedMap: Map) => {
         searchResult,
         defaultMapViewport,
         isMarkerEditionModeEnabled,
-        notification: notification.notification,
+        notification,
         toggleSelectedMarkerCategories,
         openSelectedMarkerCategoriesDrawer,
         closeSelectedMarkerCategoriesDrawer,

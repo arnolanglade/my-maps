@@ -17,17 +17,17 @@ export const errorNotification = (message: string): Notification => notification
 export const useNotification = () => {
     const [notification, setNotification] = useState<Notification|undefined>();
 
-    const success = (message: string) => {
+    const sendSuccessNotification = (message: string) => {
         setNotification(successNotification(message))
     }
 
-    const error = (message: string) => {
+    const sendErrorNotification = (message: string) => {
         setNotification(errorNotification(message))
     }
 
     return {
-        success,
-        error,
+        sendSuccessNotification,
+        sendErrorNotification,
         notification
     }
 }
