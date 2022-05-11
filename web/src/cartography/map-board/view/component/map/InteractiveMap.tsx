@@ -184,8 +184,8 @@ export const useOpenedMap = (openedMap: Map) => {
         isDraggableMarker,
         closeMarkerDrawer,
         openSearchResultDrawer,
-        getMarkerIcon,
-        getMarkerCategoryByCode,
+        getMarkerIcon, // todo
+        getMarkerCategoryByCode, // todo
         enableMarkerEdition,
         disableMarkerEdition,
         moveMarker,

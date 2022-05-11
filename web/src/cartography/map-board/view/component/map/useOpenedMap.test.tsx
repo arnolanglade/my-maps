@@ -21,7 +21,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('The marker categories filter drawer', () => {
-        test('should be opened',  async () => {
+        test('opening should display the drawer',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
@@ -51,7 +51,7 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
 
-        test('should be closed',  async () => {
+        test('closing should hide the drawer',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
@@ -67,7 +67,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('A marker', () => {
-        test('should be added manually to the map',  async () => {
+        test('manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
