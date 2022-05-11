@@ -375,4 +375,70 @@ describe('useOpenedMap', () => {
 
         // todo: refresh
     });
+
+
+    describe('Add asset to marker', () => {
+        // todo: wee should give the marker to addAssetToMaker instead of openMarkerDrawer
+        test('the cartographer should be notified when assets has been well added to the marker',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
+                markers: [aMarkerResponse({markerId: 'marker-id'})]
+            }));
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+            })
+
+            result.current.addAssetToMaker(['assetId']);
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(successNotification('cartography.assetAssociatedToMarker'));
+        });
+
+        test('the cartographer should be notified when something wrong has happened during the asset addition',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(500);
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+            })
+
+            result.current.addAssetToMaker(['assetId']);
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
+        });
+
+        test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
+                markers: [aMarkerResponse()]
+            }));
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            const marker = aMarker({markerId: 'marker-id'});
+            act(() => {
+                result.current.openMarkerDrawer(marker)
+            })
+
+            result.current.addAssetToMaker(['assetId']);
+            await waitForNextUpdate();
+
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        // todo: refresh
+    });
 });
