@@ -5,6 +5,7 @@ import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
 import {aMarker, aMarkerResponse} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
+import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 
 const renderMapHook = async (map) => {
     const result = renderHook(() => useOpenedMap(map));
@@ -14,10 +15,22 @@ const renderMapHook = async (map) => {
 }
 
 describe('useOpenedMap', () => {
+    beforeEach(() => {
+        HttpMock.onGet('/categories').reply(200, [aMarkerCategoryResponse()]);
+    });
+
+    describe('Initialization', async () => {
+        test('it loads all marker categories',  async () => {
+            const { result } = await renderMapHook(aMap());
+
+            expect(result.current.markerCategories).toEqual([aMarkerCategory()]);
+        });
+
+        // todo: send useEffet
+    });
+
     describe('Marker categories filters', () => {
         test('it update the selected marker categories ti filters marker on map',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -28,8 +41,6 @@ describe('useOpenedMap', () => {
         });
 
         test('it opens the marker categories filter drawer',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -40,8 +51,6 @@ describe('useOpenedMap', () => {
         });
 
         test('it closes the marker drawer before opening the marker categories filter drawer',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -54,8 +63,6 @@ describe('useOpenedMap', () => {
         });
 
         test('closing should hide the drawer',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -68,8 +75,6 @@ describe('useOpenedMap', () => {
 
     describe('A marker', () => {
         test('manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -83,8 +88,6 @@ describe('useOpenedMap', () => {
         });
 
         test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -99,8 +102,6 @@ describe('useOpenedMap', () => {
 
     describe('The marker drawer', () => {
         test('opening should close other drawers and display the marker information (read only)',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -115,8 +116,6 @@ describe('useOpenedMap', () => {
         });
 
         test('closing should hide marker information, hide search result and disable edition mode',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -132,8 +131,6 @@ describe('useOpenedMap', () => {
 
     describe('The search result drawer', () => {
         test('opening should display the search result information, display the marker on the map and enable edition mode',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
             const marker = aMarker();
 
@@ -149,8 +146,6 @@ describe('useOpenedMap', () => {
 
     describe('The marker edition mode', () => {
         test('should be turn to on',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -161,8 +156,6 @@ describe('useOpenedMap', () => {
         });
 
         test('should be turn to off',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
-
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -176,7 +169,6 @@ describe('useOpenedMap', () => {
     describe('Marker addition', () => {
         // todo: wee should give the marker to addMarkerToTheMap instead of openMarkerDrawer
         test('the cartographer should be notified when the marker has been well added',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
@@ -192,7 +184,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the cartographer should be notified when something wrong has happened during the addition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
@@ -208,7 +199,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the marker drawer should be opened (read only mode) after an addition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse({
                 markers: [aMarkerResponse()]
             }));
@@ -233,7 +223,6 @@ describe('useOpenedMap', () => {
     describe('Marker edition', () => {
         // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
         test('the cartographer should be notified when the marker has been well edited',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
@@ -249,7 +238,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
@@ -265,7 +253,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse({
                 markers: [aMarkerResponse()]
             }));
@@ -290,7 +277,6 @@ describe('useOpenedMap', () => {
     describe('Marker deletion', () => {
         // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
         test('the cartographer should be notified if the marker has been well deleted',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -306,7 +292,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -322,7 +307,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the marker drawer should be closed after a deletion',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse({
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
@@ -347,7 +331,6 @@ describe('useOpenedMap', () => {
     describe('Add asset to marker', () => {
         // todo: wee should give the marker to addAssetToMaker instead of openMarkerDrawer
         test('the cartographer should be notified when assets has been well added to the marker',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
@@ -365,7 +348,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the cartographer should be notified when something wrong has happened during the asset addition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -381,7 +363,6 @@ describe('useOpenedMap', () => {
         });
 
         test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
-            HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
                 markers: [aMarkerResponse()]
             }));
@@ -402,6 +383,4 @@ describe('useOpenedMap', () => {
 
         // todo: refresh
     });
-
-    // todo: useEffet
 });
