@@ -154,4 +154,34 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
         });
     });
+
+    describe('The marker edition mode', () => {
+        test('should be turn to on',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.enableMarkerEdition()
+            })
+
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
+        });
+
+        test('should be turn to aff',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.disableMarkerEdition()
+            })
+
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+    });
 });
