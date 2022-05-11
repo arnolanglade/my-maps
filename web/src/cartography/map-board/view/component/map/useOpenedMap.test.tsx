@@ -250,4 +250,67 @@ describe('useOpenedMap', () => {
 
         // todo: refresh
     });
+
+    describe('Marker edition', () => {
+        // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
+        test('the cartographer should be notified when the marker has been edited to the map',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker())
+            })
+
+            result.current.editMarkerOnTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenEdited'));
+        });
+
+        test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/edit-markers').reply(500);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker())
+            })
+
+            result.current.editMarkerOnTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
+        });
+
+        test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse({
+                markers: [aMarkerResponse()]
+            }));
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            const marker = aMarker();
+            act(() => {
+                result.current.openMarkerDrawer(marker)
+            })
+
+            result.current.editMarkerOnTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        // todo: refresh
+    });
 });
