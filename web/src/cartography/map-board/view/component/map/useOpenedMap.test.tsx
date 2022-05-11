@@ -102,7 +102,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('The marker drawer', () => {
-        test('should be added manually to the map',  async () => {
+        test('opening should close other drawers and display the marker information (read only)',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
@@ -117,6 +117,22 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
+        });
+
+        test('closing should hide marker information, hide search result and disable edition mode',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.closeMarkerDrawer()
+            })
+
+            expect(result.current.openedMarker).toEqual(undefined);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+            expect(result.current.searchResult).toEqual(undefined);
         });
     });
 });
