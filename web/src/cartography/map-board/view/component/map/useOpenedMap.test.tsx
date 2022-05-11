@@ -6,28 +6,31 @@ import {renderHook, act} from "@testing-library/react-hooks";
 import {aMarker, aMarkerResponse} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 
+const renderMapHook = async (map) => {
+    const result = renderHook(() => useOpenedMap(map));
+    await result.waitForNextUpdate();
+
+    return result;
+}
+
 describe('useOpenedMap', () => {
-    test('should update the map marker categories',  async () => {
-        HttpMock.onGet('/categories').reply(200, []);
-
-        const map = aMap()
-        const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-        await waitForNextUpdate();
-
-        act(() => {
-            result.current.toggleSelectedMarkerCategories(['bar'])
-        })
-
-        expect(result.current.selectedMarkerCategories).toEqual(['bar']);
-    });
-
-    describe('The marker categories filter drawer', () => {
-        test('opening should display the drawer',  async () => {
+    describe('Marker categories filters', () => {
+        test('it update the selected marker categories ti filters marker on map',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.toggleSelectedMarkerCategories(['bar'])
+            })
+
+            expect(result.current.selectedMarkerCategories).toEqual(['bar']);
+        });
+
+        test('it opens the marker categories filter drawer',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openSelectedMarkerCategoriesDrawer()
@@ -36,12 +39,10 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(true);
         });
 
-        test('opening should close the marker drawer before opening the marker categories filter drawer',  async () => {
+        test('it closes the marker drawer before opening the marker categories filter drawer',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openSelectedMarkerCategoriesDrawer()
@@ -55,9 +56,7 @@ describe('useOpenedMap', () => {
         test('closing should hide the drawer',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.closeSelectedMarkerCategoriesDrawer()
@@ -71,10 +70,8 @@ describe('useOpenedMap', () => {
         test('manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
+            const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
 
             act(() => {
                 result.current.addMarkerManually(marker)
@@ -88,10 +85,8 @@ describe('useOpenedMap', () => {
         test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
+            const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
-            const map = aMap();
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
 
             act(() => {
                 result.current.openMarkerDrawer(marker);
@@ -106,10 +101,8 @@ describe('useOpenedMap', () => {
         test('opening should close other drawers and display the marker information (read only)',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
+            const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
 
             act(() => {
                 result.current.openMarkerDrawer(marker)
@@ -124,9 +117,7 @@ describe('useOpenedMap', () => {
         test('closing should hide marker information, hide search result and disable edition mode',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.closeMarkerDrawer()
@@ -143,10 +134,8 @@ describe('useOpenedMap', () => {
         test('opening should display the search result information, display the marker on the map and enable edition mode',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
+            const { result } = await renderMapHook(aMap());
             const marker = aMarker();
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
 
             act(() => {
                 result.current.openSearchResultDrawer(marker)
@@ -162,9 +151,7 @@ describe('useOpenedMap', () => {
         test('should be turn to on',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.enableMarkerEdition()
@@ -176,9 +163,7 @@ describe('useOpenedMap', () => {
         test('should be turn to off',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.disableMarkerEdition()
@@ -194,9 +179,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker())
@@ -212,9 +195,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(500);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker())
@@ -232,11 +213,9 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse()]
             }));
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
-
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
             const marker = aMarker();
+
             act(() => {
                 result.current.openMarkerDrawer(marker)
             })
@@ -257,9 +236,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker())
@@ -275,9 +252,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(500);
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker())
@@ -295,9 +270,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse()]
             }));
 
-            const map = aMap()
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             const marker = aMarker();
             act(() => {
@@ -320,9 +293,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
@@ -338,9 +309,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(500);
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
@@ -358,9 +327,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             const marker = aMarker({markerId: 'marker-id'});
             act(() => {
@@ -385,9 +352,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
@@ -403,9 +368,7 @@ describe('useOpenedMap', () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(500);
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
@@ -423,9 +386,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse()]
             }));
 
-            const map = aMap({mapId: 'map-id'})
-            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             const marker = aMarker({markerId: 'marker-id'});
             act(() => {
@@ -441,4 +402,6 @@ describe('useOpenedMap', () => {
 
         // todo: refresh
     });
+
+    // todo: useEffet
 });
