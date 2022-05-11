@@ -117,6 +117,7 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
+            expect(result.current.isMarkerDrawerOpened()).toEqual(true);
         });
 
         test('closing should hide marker information, hide search result and disable edition mode',  async () => {
@@ -133,6 +134,7 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(undefined);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
             expect(result.current.searchResult).toEqual(undefined);
+            expect(result.current.isMarkerDrawerOpened()).toEqual(false);
         });
     });
 
