@@ -20,7 +20,7 @@ describe('useOpenedMap', () => {
         expect(result.current.selectedMarkerCategories).toEqual(['bar']);
     });
 
-    describe('Marker categories filter drawer', () => {
+    describe('The marker categories filter drawer', () => {
         test('should be opened',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
@@ -35,7 +35,7 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(true);
         });
 
-        test('should close the marker drawer before opening the marker categories filter drawer',  async () => {
+        test('opening should close the marker drawer before opening the marker categories filter drawer',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()
@@ -83,6 +83,24 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
             expect(result.current.map.getMarkerById('custom-marker-id')).toEqual(marker);
         });
+    });
 
+    describe('The marker drawer', () => {
+        test('should be added manually to the map',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const marker = aMarker({markerId: 'custom-marker-id'});
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(marker)
+            })
+
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
+        });
     });
 });
