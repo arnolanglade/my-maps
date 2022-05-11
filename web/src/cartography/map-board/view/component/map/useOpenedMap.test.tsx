@@ -190,7 +190,7 @@ describe('useOpenedMap', () => {
 
     describe('Marker addition', () => {
         // todo: wee should give the marker to addMarkerToTheMap instead of openMarkerDrawer
-        test('the cartographer should be notified when the marker has been added to the map',  async () => {
+        test('the cartographer should be notified when the marker has been well added',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
 
@@ -253,7 +253,7 @@ describe('useOpenedMap', () => {
 
     describe('Marker edition', () => {
         // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
-        test('the cartographer should be notified when the marker has been edited to the map',  async () => {
+        test('the cartographer should be notified when the marker has been well edited',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
 
@@ -309,6 +309,68 @@ describe('useOpenedMap', () => {
 
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        // todo: refresh
+    });
+
+    describe('Marker deletion', () => {
+        // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
+        test('the cartographer should be notified if the marker has been well deleted',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+            })
+
+            result.current.deleteMarkerFromTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenDeletedFromMap'));
+        });
+
+        test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(500);
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+            })
+
+            result.current.deleteMarkerFromTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
+        });
+
+        test('the marker drawer should be closed after a deletion',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+            HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse({
+                markers: [aMarkerResponse({markerId: 'marker-id'})]
+            }));
+
+            const map = aMap({mapId: 'map-id'})
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            const marker = aMarker({markerId: 'marker-id'});
+            act(() => {
+                result.current.openMarkerDrawer(marker)
+            })
+
+            result.current.deleteMarkerFromTheMap();
+            await waitForNextUpdate();
+
+            expect(result.current.isMarkerDrawerOpened()).toEqual(false);
         });
 
         // todo: refresh
