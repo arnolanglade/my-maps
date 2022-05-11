@@ -135,4 +135,23 @@ describe('useOpenedMap', () => {
             expect(result.current.searchResult).toEqual(undefined);
         });
     });
+
+    describe('The search result drawer', () => {
+        test('opening should display the search result information, display the marker on the map and enable edition mode',  async () => {
+            HttpMock.onGet('/categories').reply(200, []);
+
+            const map = aMap()
+            const marker = aMarker();
+            const { result, waitForNextUpdate } = renderHook(() => useOpenedMap(map));
+            await waitForNextUpdate();
+
+            act(() => {
+                result.current.openSearchResultDrawer(marker)
+            })
+
+            expect(result.current.searchResult).toEqual(marker);
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
+        });
+    });
 });
