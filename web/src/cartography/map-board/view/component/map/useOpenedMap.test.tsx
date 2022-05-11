@@ -172,7 +172,7 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
         });
 
-        test('should be turn to aff',  async () => {
+        test('should be turn to off',  async () => {
             HttpMock.onGet('/categories').reply(200, []);
 
             const map = aMap()

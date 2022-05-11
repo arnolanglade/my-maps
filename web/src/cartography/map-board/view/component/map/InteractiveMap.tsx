@@ -188,7 +188,7 @@ export const useOpenedMap = (openedMap: Map) => {
         getMarkerCategoryByCode, // todo
         enableMarkerEdition,
         disableMarkerEdition,
-        moveMarker,
+        moveMarker, // todo
         isMarkerDrawerOpened,
         addMarkerToTheMap,
         editMarkerOnTheMap,
