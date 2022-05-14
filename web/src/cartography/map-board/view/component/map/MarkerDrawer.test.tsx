@@ -2,7 +2,7 @@ import React from 'react';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {EditionMarkerDrawer, MarkerDetail, MarkerEditionForm, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../../../application/i18n";
-import {aMarker} from "../../../domain/map/marker.test";
+import {aMarker, aSearchResultMarker} from "../../../domain/map/marker.test";
 import {InteractiveMapContext} from "./InteractiveMap";
 import {aMap} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
@@ -285,7 +285,7 @@ describe('Marker drawer', () => {
     });
 
     describe('Marker Edition Form', () => {
-        test('should display the edit button if the marker is already added on the map', async () => {
+        test('should display the edit button when the marker is already added on the map', async () => {
             act(() => {
                 render(
                     <IntlProvider>
@@ -296,40 +296,18 @@ describe('Marker drawer', () => {
                                 marker={aMarker()}
                                 markerCategories={[]}
                                 onCancelButton={jest.fn()}
+                                onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
             });
 
-            await waitFor(() => expect(screen.queryByTestId('update-action')).toBeInTheDocument())
+            await waitFor(() => expect(screen.getByText('Validate')).toBeInTheDocument())
+            expect(screen.getByTestId('edit-icon')).toBeInTheDocument()
         });
 
-        test('should edit the marker properties', async () => {
-            const editMarkerOnMap = jest.fn()
-            act(() => {
-                render(
-                    <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            editMarkerOnTheMap: editMarkerOnMap,
-                        })}>
-                            <MarkerEditionForm
-                                marker={aMarker({markerId: 'markerId'})}
-                                markerCategories={[]}
-                                onCancelButton={jest.fn()}
-                            />
-                        </InteractiveMapContext.Provider>
-                    </IntlProvider>
-                );
-            });
-
-            fireEvent.click(screen.getByTestId('update-action'));
-
-            await waitFor(() => expect(editMarkerOnMap).toHaveBeenCalled())
-        });
-
-        test('should display the add if the marker is not added on the map', async () => {
+        test('should display the add button when the marker is already added on the map', async () => {
             act(() => {
                 render(
                     <IntlProvider>
@@ -337,44 +315,22 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
                             <MarkerEditionForm
-                                marker={aMarker({markerId: ''})}
+                                marker={aSearchResultMarker()}
                                 markerCategories={[]}
                                 onCancelButton={jest.fn()}
+                                onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
             });
 
-            await waitFor(() => expect(screen.queryByTestId('add-action')).toBeInTheDocument())
-        });
-
-        test('should add the marker on the map', async () => {
-            const addMarkerOnSelectedMap = jest.fn()
-            act(() => {
-                render(
-                    <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            addMarkerToTheMap: addMarkerOnSelectedMap,
-                        })}>
-                            <MarkerEditionForm
-                                marker={aMarker({markerId: ''})}
-                                markerCategories={[]}
-                                onCancelButton={jest.fn()}
-                            />
-                        </InteractiveMapContext.Provider>
-                    </IntlProvider>
-                );
-            });
-
-            fireEvent.click(screen.getByTestId('add-action'));
-
-            await waitFor(() => expect(addMarkerOnSelectedMap).toHaveBeenCalled())
+            await waitFor(() => expect(screen.getByText('Add')).toBeInTheDocument())
+            expect(screen.getByTestId('add-icon')).toBeInTheDocument()
         });
 
         test('should call the onCancelEdition callback when the cancel button is clicked', async () => {
-            const onCancelButton = jest.fn()
+            const onCancelButton = jest.fn();
             act(() => {
                 render(
                     <IntlProvider>
@@ -385,15 +341,41 @@ describe('Marker drawer', () => {
                                 marker={aMarker()}
                                 markerCategories={[]}
                                 onCancelButton={onCancelButton}
+                                onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
             });
 
-            fireEvent.click(screen.getByTestId('cancel-action'));
+            fireEvent.click(screen.getByText('Cancel'));
 
             await waitFor(() => expect(onCancelButton).toHaveBeenCalled())
+        });
+
+        test('should call the onSaveMarker callback when the edit/add button is clicked', async () => {
+            const onSaveMarker = jest.fn()
+            const marker = aMarker();
+            act(() => {
+                render(
+                    <IntlProvider>
+                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
+                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
+                        })}>
+                            <MarkerEditionForm
+                                marker={marker}
+                                markerCategories={[]}
+                                onCancelButton={jest.fn()}
+                                onSaveMarker={onSaveMarker}
+                            />
+                        </InteractiveMapContext.Provider>
+                    </IntlProvider>
+                );
+            });
+
+            fireEvent.click(screen.getByText('Validate'));
+
+            await waitFor(() => expect(onSaveMarker).toHaveBeenCalledWith(marker))
         });
     })
 

@@ -242,7 +242,8 @@ export const MarkerEditionForm: React.FC<{
     marker: Marker
     markerCategories: MarkerCategory[],
     onCancelButton: () => void,
-}> = ({marker, markerCategories, onCancelButton}) => {
+    onSaveMarker: (marker: Marker) => void,
+}> = ({marker, markerCategories, onCancelButton, onSaveMarker}) => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [currentMarker, setMarker] = useState<Marker>(marker);
@@ -338,7 +339,6 @@ export const MarkerEditionForm: React.FC<{
             </MarkerInformation>
             <MarkerAction data-testid="marker-action">
                 <Button
-                    data-testid="cancel-action"
                     color="primary"
                     variant="contained"
                     onClick={onCancelButton}
@@ -347,28 +347,14 @@ export const MarkerEditionForm: React.FC<{
                     <FormattedMessage id="cancel" />
                 </Button>
                 {' '}
-                {
-                    marker.isAddedToTheMap() ?
-                        <Button
-                            data-testid="update-action"
-                            color="primary"
-                            variant="contained"
-                            onClick={() => context.editMarkerOnTheMap(currentMarker)}
-                            startIcon={<Check />}
-                        >
-                            <FormattedMessage id="validate" />
-                        </Button>
-                        :
-                        <Button
-                            data-testid="add-action"
-                            color="primary"
-                            variant="contained"
-                            onClick={() => context.addMarkerToTheMap(currentMarker)}
-                            startIcon={<Add />}
-                        >
-                            <FormattedMessage id="add" />
-                        </Button>
-                }
+                <Button
+                    color="primary"
+                    variant="contained"
+                    onClick={() => onSaveMarker(currentMarker)}
+                    startIcon={marker.isAddedToTheMap() ? <Check data-testid="edit-icon" /> : <Add data-testid="add-icon" />}
+                >
+                    {marker.isAddedToTheMap() ? <FormattedMessage id="validate"/> : <FormattedMessage id="add" />}
+                </Button>
             </MarkerAction>
         </span>
     );
@@ -442,6 +428,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     marker={context.openedMarker}
                     markerCategories={context.markerCategories}
                     onCancelButton={context.cancelMarkerEdition}
+                    onSaveMarker={context.saveMaker}
                 /> :
                 <MarkerDetail
                     data-testid="marker-detail"

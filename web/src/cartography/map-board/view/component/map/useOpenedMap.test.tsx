@@ -267,7 +267,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('Marker deletion', () => {
-        // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
+        // todo: wee should give the marker to deleteMarkerFromTheMap instead of openMarkerDrawer
         test('the cartographer should be notified if the marker has been well deleted',  async () => {
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
 

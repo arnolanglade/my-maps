@@ -104,30 +104,30 @@ export const useOpenedMap = (openedMap: Map) => {
         openedMarker?.isAddedToTheMap() ? disableMarkerEdition() : closeMarkerDrawer();
     };
 
+    /** @private */
     const addMarkerToTheMap = async (marker: Marker) => {
-        try {
-            const newMap = await usecase.addMarkerToMap(map.mapId(), marker);
-            refreshMap(newMap, marker);
-            openMarkerDrawer(newMap.getLastAddedMarker());
-            sendSuccessNotification('cartography.markerHasBeenAddedToMap');
-        } catch (e) {
-            sendErrorNotification('formSubmissionError');
-        }
-    }
+        const newMap = await usecase.addMarkerToMap(map.mapId(), marker);
+        openMarkerDrawer(newMap.getLastAddedMarker());
+        sendSuccessNotification('cartography.markerHasBeenAddedToMap');
 
+        return newMap;
+    }
+    /** @private */
     const editMarkerOnTheMap = async (marker: Marker) => {
+        const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
+        openMarkerDrawer(newMap.getMarkerById(marker.markerId()));
+        sendSuccessNotification('cartography.markerHasBeenEdited');
+
+        return newMap;
+    }
+
+    const saveMaker = async (marker: Marker)=> {
         try {
-            const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
+            const newMap = marker.isAddedToTheMap() ? await editMarkerOnTheMap(marker) : await addMarkerToTheMap(marker);
             refreshMap(newMap, marker);
-            openMarkerDrawer(newMap.getMarkerById(marker.markerId()));
-            sendSuccessNotification('cartography.markerHasBeenEdited');
         } catch (e) {
             sendErrorNotification('formSubmissionError');
         }
-    }
-
-    const saveMaker = async (marker: Marker) => {
-        marker.isAddedToTheMap() ? editMarkerOnTheMap(marker) : addMarkerToTheMap(marker);
     }
 
     const deleteMarkerFromTheMap = async () => {
@@ -192,8 +192,6 @@ export const useOpenedMap = (openedMap: Map) => {
         enableMarkerEdition,
         moveMarker, // todo
         isMarkerDrawerOpened,
-        addMarkerToTheMap,
-        editMarkerOnTheMap,
         saveMaker,
         deleteMarkerFromTheMap,
         addAssetToMaker,
@@ -223,8 +221,7 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
-    addMarkerToTheMap: (marker: Marker) => void,
-    editMarkerOnTheMap: (marker: Marker) => void,
+    saveMaker: (marker: Marker) => void,
     deleteMarkerFromTheMap: () => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
     cancelMarkerEdition: () => void,
@@ -250,8 +247,7 @@ export const InteractiveMapContext = React.createContext<{
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
-    addMarkerToTheMap: (marker: Marker) => false,
-    editMarkerOnTheMap: (marker: Marker) => false,
+    saveMaker: (marker: Marker) => {},
     deleteMarkerFromTheMap: () => false,
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
@@ -281,8 +277,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         enableMarkerEdition,
         moveMarker,
         isMarkerDrawerOpened,
-        addMarkerToTheMap,
-        editMarkerOnTheMap,
+        saveMaker,
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
@@ -315,8 +310,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             enableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
-            addMarkerToTheMap,
-            editMarkerOnTheMap,
+            saveMaker,
             deleteMarkerFromTheMap,
             addAssetToMaker,
             cancelMarkerEdition,
