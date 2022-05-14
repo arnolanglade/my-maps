@@ -104,7 +104,7 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <MarkerDetail
-                        marker={aMarker({accessibleThroughLink: false})}
+                        marker={aMarker()}
                         markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
@@ -124,7 +124,7 @@ describe('Marker drawer', () => {
                         map: aMap({accessibleThroughLink: true}),
                     })}>
                         <MarkerDetail
-                            marker={aMarker({accessibleThroughLink: true})}
+                            marker={aMarker()}
                             markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
@@ -200,18 +200,14 @@ describe('Marker drawer', () => {
         test('should display the marker actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            markerCategories={[]}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={true}
-                            onDeleteMarker={jest.fn()}
-                            onEnableEditionForm={jest.fn()}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        markerCategories={[]}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={true}
+                        onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
+                    />
                 </IntlProvider>
             );
 
