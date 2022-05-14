@@ -1,5 +1,5 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Marker, MarkerState} from "./marker";
+import {Marker, MarkerAssetState, MarkerState} from "./marker";
 import {MarkerCategory} from "../marker-category/marker-category";
 
 export const aMarker = (state: Partial<MarkerState> = {}) => new Marker({
@@ -258,7 +258,12 @@ describe('Marker model', () => {
     test('should return marker gallery asset ids', async () => {
         const marker = aMarker({
             markerGallery: [
-                {'assetId': 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139'}
+                {
+                    assetId: 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
+                    thumbnail: 'thumbnail',
+                    width: 100,
+                    height: 120,
+                }
             ],
         });
 

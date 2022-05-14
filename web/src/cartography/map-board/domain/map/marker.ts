@@ -3,7 +3,7 @@ import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategory} from "../marker-category/marker-category";
 import {PhotoProps} from "react-photo-gallery";
 
-type Asset = {
+type AssetState = {
     assetId: string,
     thumbnail: string,
     width: number,
@@ -22,7 +22,7 @@ export type MarkerState = {
     categories: string[],
     hideOnMapAccessibleThroughLink: boolean,
     addedAt: string,
-    markerGallery: Asset[],
+    markerGallery: AssetState[],
 }
 
 export class Marker {
@@ -101,11 +101,11 @@ export class Marker {
     }
 
     public markerGalleryAssetId(): string[] {
-        return this.state.markerGallery.map((asset: Asset) => asset.assetId);
+        return this.state.markerGallery.map((asset: AssetState) => asset.assetId);
     }
 
     public markerGalleryAssetThumbnail(): PhotoProps[] {
-        return this.state.markerGallery.map((asset: Asset) => ({
+        return this.state.markerGallery.map((asset: AssetState) => ({
             key: asset.assetId,
             src: asset.thumbnail,
             width: asset.width,
