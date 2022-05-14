@@ -78,10 +78,8 @@ export const SelectAssetDialog: React.FC<{
 };
 
 export const OpenSelectAssetDialogButton: React.FC<{
-    mapId: string,
     marker: Marker,
 }> = ({
-    mapId,
     marker,
 }) => {
     const context = useContext(InteractiveMapContext);
@@ -94,7 +92,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
         <>
             {isDialogOpened &&
                 <SelectAssetDialog
-                    mapId={mapId}
+                    mapId={context.map.mapId()}
                     markerGallery={marker.markerGalleryAssetId()}
                     onSubmit={(selectedAssets: string[]) => context.addAssetToMaker(selectedAssets)}
                     onClose={closeDialog}

@@ -55,15 +55,18 @@ export const MarkerDetail: React.FC<{
     onDeleteMarker?: () => void,
     onEnableEditionForm?: () => void,
 }> = ({
-          marker,
-          markerCategories,
-          isMarkerActionsDisplayed,
-          isPremiumActionsDisplayed,
-          onDeleteMarker,
-          onEnableEditionForm,
-      }) => {
+    marker,
+    markerCategories,
+    isMarkerActionsDisplayed,
+    isPremiumActionsDisplayed,
+    onDeleteMarker,
+    onEnableEditionForm,
+}) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
+    const getMarkerCategoryByCode = (categoryCode: string): MarkerCategory|undefined => {
+        return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
+    };
 
     return (
         <span data-testid="marker-detail">
@@ -102,7 +105,6 @@ export const MarkerDetail: React.FC<{
                         {' '}
                         {isPremiumActionsDisplayed &&
                             <OpenSelectAssetDialogButton
-                                mapId={context.map.mapId()}
                                 marker={marker}
                             />
                         }
@@ -124,9 +126,8 @@ export const MarkerDetail: React.FC<{
                                             <MarkerCategoryChip
                                                 data-testid="marker-category"
                                                 key={categoryCode}
-                                                icon={<MarkerIcon
-                                                    icon={context.getMarkerCategoryByCode(categoryCode)?.icon || ''}/>}
-                                                label={context.getMarkerCategoryByCode(categoryCode)?.label(locale) || categoryCode}
+                                                icon={<MarkerIcon icon={getMarkerCategoryByCode(categoryCode)?.icon || ''}/>}
+                                                label={getMarkerCategoryByCode(categoryCode)?.label(locale) || categoryCode}
                                                 variant="outlined"
                                             />
                                         )

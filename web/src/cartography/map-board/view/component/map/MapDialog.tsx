@@ -90,7 +90,7 @@ const MapDialog: React.FC<{
                     helperText={formErrors?.description}
                     margin="dense"
                     multiline
-                    rows={4}
+                    minRows={4}
                     id="description"
                     InputLabelProps={{
                         shrink: true,

@@ -67,9 +67,7 @@ export const useOpenedMap = (openedMap: Map) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-    const getMarkerCategoryByCode = (categoryCode: string): MarkerCategory|undefined => {
-        return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
-    };
+
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
     const openSelectedMarkerCategoriesDrawer = () => {
         setMarkerCategoriesDrawerState(true);
@@ -165,7 +163,6 @@ export const useOpenedMap = (openedMap: Map) => {
         isDraggableMarker,
         closeMarkerDrawer,
         openSearchResultDrawer,
-        getMarkerCategoryByCode, // todo
         enableMarkerEdition,
         moveMarker, // todo
         isMarkerDrawerOpened,
@@ -193,7 +190,6 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
-    getMarkerCategoryByCode: (categoryCode: string) => MarkerCategory|undefined,
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
@@ -218,7 +214,6 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker?: Marker) => false,
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
-    getMarkerCategoryByCode: (categoryCode: string) => undefined,
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
@@ -247,7 +242,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         isDraggableMarker,
         closeMarkerDrawer,
         openSearchResultDrawer,
-        getMarkerCategoryByCode,
         enableMarkerEdition,
         moveMarker,
         isMarkerDrawerOpened,
@@ -279,7 +273,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             isDraggableMarker,
             closeMarkerDrawer,
             openSearchResultDrawer,
-            getMarkerCategoryByCode,
             enableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
