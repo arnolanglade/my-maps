@@ -87,11 +87,13 @@ export const MarkerDetail: React.FC<{
     markerCategories: MarkerCategory[],
     isMarkerActionsDisplayed: boolean
     isPremiumActionsDisplayed: boolean
+    onDeleteMarker?: () => void,
 }> = ({
     marker,
     markerCategories,
     isMarkerActionsDisplayed,
     isPremiumActionsDisplayed,
+    onDeleteMarker,
 }) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
@@ -115,7 +117,7 @@ export const MarkerDetail: React.FC<{
                             data-testid="delete-action"
                             color="primary"
                             variant="contained"
-                            onClick={context.deleteMarkerFromTheMap}
+                            onClick={onDeleteMarker}
                             startIcon={<Delete />}
                         >
                             <FormattedMessage id="delete" />
@@ -427,6 +429,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     markerCategories={context.markerCategories}
                     isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
+                    onDeleteMarker={context.deleteMarkerFromTheMap}
                 />
             )
         }
