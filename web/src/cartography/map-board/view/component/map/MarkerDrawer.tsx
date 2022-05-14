@@ -254,10 +254,6 @@ export const MarkerEditionForm: React.FC<{
             .sort((a, b) => marker.categories().indexOf(a.code) - marker.categories().indexOf(b.code));
     }
 
-    const editMarkerProperty = (key: string, value: string|MarkerCategory[]|boolean) => {
-        setMarker(currentMarker.editMarker(key, value))
-    }
-
     return (
         <span data-testid="edition-marker-form">
             <MarkerTitle icon={context.getMarkerIcon(marker).icon}>
@@ -267,7 +263,7 @@ export const MarkerEditionForm: React.FC<{
                     inputProps={{ "data-testid": "marker-name" }}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('name', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('name', event.target.value))
                     }
                 />
             </MarkerTitle>
@@ -275,7 +271,7 @@ export const MarkerEditionForm: React.FC<{
                 <CategoryAutocomplete
                     markerCategories={markerCategories.filter((category: MarkerCategory) => category.icon !== '')}
                     value={getMarkerCategories(marker)}
-                    onChange={(selectedCategories: MarkerCategory[]): void => editMarkerProperty('categories', selectedCategories)}
+                    onChange={(selectedCategories: MarkerCategory[]): void => setMarker(currentMarker.editMarker('categories', selectedCategories))}
                 />
                 <TextField
                     value={currentMarker.address()}
@@ -288,7 +284,7 @@ export const MarkerEditionForm: React.FC<{
                     multiline
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('address', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('address', event.target.value))
                     }
                 />
                 <TextField
@@ -303,7 +299,7 @@ export const MarkerEditionForm: React.FC<{
                     minRows={8}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('description', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('description', event.target.value))
                     }
                 />
                 <TextField
@@ -316,7 +312,7 @@ export const MarkerEditionForm: React.FC<{
                     inputProps={{ "data-testid": "marker-link" }}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('link', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('link', event.target.value))
                     }
                 />
                 <FormControlLabel
@@ -325,7 +321,7 @@ export const MarkerEditionForm: React.FC<{
                             checked={currentMarker.hideOnMapAccessibleThroughLink()}
                             data-testid="marker-hideOnMapAccessibleThroughLink"
                             onChange={
-                                (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('hideOnMapAccessibleThroughLink', event.target.checked)
+                                (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('hideOnMapAccessibleThroughLink', event.target.checked))
                             }
                             color="primary"
                         />
