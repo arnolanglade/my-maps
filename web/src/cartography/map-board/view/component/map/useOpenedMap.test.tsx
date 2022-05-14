@@ -3,7 +3,7 @@ import {useOpenedMap} from "./InteractiveMap";
 import {aMap, aMapResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
-import {aMarker, aMarkerResponse, aSearchMarker} from "../../../domain/map/marker.test";
+import {aMarker, aMarkerResponse, aSearchResultMarker} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 
@@ -132,7 +132,7 @@ describe('useOpenedMap', () => {
             const { result} = await renderMapHook(aMap());
 
             act(() => {
-                result.current.openSearchResultDrawer(aSearchMarker()); // todo: temporal coupling
+                result.current.openSearchResultDrawer(aSearchResultMarker()); // todo: temporal coupling
             })
 
             act(() => {
@@ -189,13 +189,13 @@ describe('useOpenedMap', () => {
         });
     });
 
-    describe('Marker addition', () => {
+    describe('Marker saving', () => {
         test('the cartographer should be notified when the marker has been well added',  async () => {
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            result.current.addMarkerToTheMap(aMarker());
+            result.current.saveMaker(aSearchResultMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenAddedToMap'));
@@ -206,7 +206,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            result.current.addMarkerToTheMap(aMarker());
+            result.current.saveMaker(aSearchResultMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
@@ -214,29 +214,24 @@ describe('useOpenedMap', () => {
 
         test('the marker drawer should be opened (read only mode) after an addition',  async () => {
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse({
-                markers: [aMarkerResponse()]
+                markers: [aMarkerResponse({ markerId: 'markerId'})]
             }));
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
-            const marker = aMarker();
 
-            result.current.addMarkerToTheMap(marker);
+            result.current.saveMaker(aSearchResultMarker());
             await waitForNextUpdate();
 
-            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.openedMarker).toEqual(aMarker({ markerId: 'markerId'}));
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
 
-        // todo: refresh
-    });
-
-    describe('Marker edition', () => {
         test('the cartographer should be notified when the marker has been well edited',  async () => {
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            result.current.editMarkerOnTheMap(aMarker());
+            result.current.saveMaker(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenEdited'));
@@ -247,7 +242,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            result.current.editMarkerOnTheMap(aMarker());
+            result.current.saveMaker(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
@@ -261,7 +256,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             const marker = aMarker();
-            result.current.editMarkerOnTheMap(marker);
+            result.current.saveMaker(marker);
             await waitForNextUpdate();
 
             expect(result.current.openedMarker).toEqual(marker);

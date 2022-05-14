@@ -126,6 +126,10 @@ export const useOpenedMap = (openedMap: Map) => {
         }
     }
 
+    const saveMaker = async (marker: Marker) => {
+        marker.isAddedToTheMap() ? editMarkerOnTheMap(marker) : addMarkerToTheMap(marker);
+    }
+
     const deleteMarkerFromTheMap = async () => {
         if (!openedMarker) return;
         try {
@@ -190,6 +194,7 @@ export const useOpenedMap = (openedMap: Map) => {
         isMarkerDrawerOpened,
         addMarkerToTheMap,
         editMarkerOnTheMap,
+        saveMaker,
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
