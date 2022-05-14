@@ -275,7 +275,7 @@ export const MarkerEditionForm: React.FC<{
             </MarkerTitle>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
-                    markerCategories={context.markerCategories.filter((category: MarkerCategory) => category.icon !== '')}
+                    markerCategories={markerCategories.filter((category: MarkerCategory) => category.icon !== '')}
                     value={getMarkerCategories(marker)}
                     onChange={(selectedCategories: MarkerCategory[]): void => editMarkerProperty('categories', selectedCategories)}
                 />
@@ -302,7 +302,7 @@ export const MarkerEditionForm: React.FC<{
                     aria-label="marker-description"
                     inputProps={{ "data-testid": "marker-description" }}
                     multiline
-                    rows={8}
+                    minRows={8}
                     fullWidth={true}
                     onChange={
                         (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('description', event.target.value)

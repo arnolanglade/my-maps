@@ -285,12 +285,11 @@ describe('Marker drawer', () => {
     });
 
     describe('Marker Edition Form', () => {
-        test('should display the update button if the marker is already added on the map', async () => {
+        test('should display the edit button if the marker is already added on the map', async () => {
             act(() => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker({markerId: 'markerId'}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
                             <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} />
@@ -328,7 +327,6 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker({markerId: ''}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
                             <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
@@ -346,7 +344,6 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker({markerId: ''}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             addMarkerToTheMap: addMarkerOnSelectedMap,
                         })}>
@@ -367,7 +364,6 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker(),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             disableMarkerEdition: disableMarkerEdition,
                         })}>
@@ -388,7 +384,6 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker({markerId: ''}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             closeMarkerDrawer: closeMarkerDrawer,
                         })}>
