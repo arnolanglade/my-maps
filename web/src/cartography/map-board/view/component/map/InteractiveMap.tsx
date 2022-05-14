@@ -67,23 +67,6 @@ export const useOpenedMap = (openedMap: Map) => {
         setOpenedMarker(marker);
         enableMarkerEdition();
     };
-    const getMarkerIcon = (marker: Marker): Icon => {
-        for(const categoryCode in marker.categories()){
-            const markerCategory = markerCategories.filter((category: MarkerCategory) => category.code === marker.categories()[categoryCode] && category.icon !== '').shift();
-
-            if(markerCategory) {
-                return {
-                    icon: markerCategory.icon,
-                    color: markerCategory.iconColor,
-                };
-            }
-        }
-
-        return {
-            icon: 'marker',
-            color: '#2196F3',
-        };
-    };
     const getMarkerCategoryByCode = (categoryCode: string): MarkerCategory|undefined => {
         return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
     };
@@ -182,7 +165,6 @@ export const useOpenedMap = (openedMap: Map) => {
         isDraggableMarker,
         closeMarkerDrawer,
         openSearchResultDrawer,
-        getMarkerIcon, // todo
         getMarkerCategoryByCode, // todo
         enableMarkerEdition,
         moveMarker, // todo
@@ -211,7 +193,6 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker: Marker) => boolean,
     closeMarkerDrawer: () => void,
     openSearchResultDrawer: (marker: Marker) => void,
-    getMarkerIcon: (marker: Marker) => Icon,
     getMarkerCategoryByCode: (categoryCode: string) => MarkerCategory|undefined,
     enableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
@@ -237,13 +218,12 @@ export const InteractiveMapContext = React.createContext<{
     isDraggableMarker: (marker?: Marker) => false,
     closeMarkerDrawer: () => {},
     openSearchResultDrawer: (marker: Marker) => {},
-    getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
     getMarkerCategoryByCode: (categoryCode: string) => undefined,
     enableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
     saveMaker: (marker: Marker) => {},
-    deleteMarkerFromTheMap: () => false,
+    deleteMarkerFromTheMap: () => {},
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
 });
@@ -267,7 +247,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         isDraggableMarker,
         closeMarkerDrawer,
         openSearchResultDrawer,
-        getMarkerIcon,
         getMarkerCategoryByCode,
         enableMarkerEdition,
         moveMarker,
@@ -300,7 +279,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             isDraggableMarker,
             closeMarkerDrawer,
             openSearchResultDrawer,
-            getMarkerIcon,
             getMarkerCategoryByCode,
             enableMarkerEdition,
             moveMarker,

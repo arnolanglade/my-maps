@@ -35,7 +35,7 @@ export const MapMarker: React.FC<{
       }) => {
     const iconSize = 16;
     const context = useContext(InteractiveMapContext);
-    let icon = context.getMarkerIcon(marker);
+    let icon = marker.icon(context.markerCategories);
     const searchResultIcon = {
         icon: 'marker',
         color: '#ff2600',

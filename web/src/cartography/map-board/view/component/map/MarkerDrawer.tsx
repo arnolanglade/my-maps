@@ -98,7 +98,7 @@ export const MarkerDetail: React.FC<{
 
     return (
         <span data-testid="marker-detail">
-            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
+            <MarkerTitle icon={context.openedMarker.icon(context.markerCategories).icon}>
                 <CopyTextToClipboard
                     text={context.openedMarker.name()}
                     onCopy={() => toast.success(formatMessage({id: 'copied'}))}
@@ -256,7 +256,7 @@ export const MarkerEditionForm: React.FC<{
 
     return (
         <span data-testid="edition-marker-form">
-            <MarkerTitle icon={context.getMarkerIcon(marker).icon}>
+            <MarkerTitle icon={currentMarker.icon(markerCategories).icon}>
                 <TextField
                     value={currentMarker.name()}
                     aria-label="marker-name"
