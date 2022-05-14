@@ -1,37 +1,12 @@
 import React, {useContext} from "react";
 import {ChevronLeft} from "@material-ui/icons";
-import {Divider, Grid, Hidden, IconButton as Icon, Paper, styled,} from "@material-ui/core";
-import {DrawerHeaderWithTitle, MarkerIcon, MenuDrawer, useIsMobileDevice} from "../../../../../common";
+import {Divider, Hidden, IconButton as Icon, Paper, styled,} from "@material-ui/core";
+import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
 import {InteractiveMapContext} from "../InteractiveMap";
 import {AuthContext} from "../../../../../../application/auth";
 import {desktopDrawerWidth} from "../../../../../common/Drawer";
 import {MarkerDetail} from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
-
-const MarkerTitleContainer = styled("div")(({theme}) => ({
-    display: 'flex',
-    alignItems: 'center',
-    padding: theme.spacing(0, 1),
-    // necessary for content to be below app bar
-    ...theme.mixins.toolbar,
-    justifyContent: 'flex-end',
-    [theme.breakpoints.down('sm')]: {
-        minHeight: 48
-    },
-}));
-
-export const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
-    <MarkerTitleContainer data-testid="marker-title">
-        <Grid container alignItems="stretch">
-            <Grid item xs={1} style={{textAlign: 'center'}}>
-                <MarkerIcon icon={icon}/>
-            </Grid>
-            <Grid item xs={11}>
-                {children}
-            </Grid>
-        </Grid>
-    </MarkerTitleContainer>
-);
 
 const CloseMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);

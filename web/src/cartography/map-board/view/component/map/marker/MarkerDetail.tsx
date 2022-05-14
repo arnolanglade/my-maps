@@ -10,7 +10,7 @@ import {OpenSelectAssetDialogButton} from "../SelectAssetDialog";
 import {MarkerIcon} from "../../../../../common";
 import ThumbnailGallery from "react-photo-gallery";
 import CopyToClipboard from "react-copy-to-clipboard";
-import {MarkerTitle} from "./MarkerDrawer";
+import {MarkerTitle} from "./MarkerTitle";
 
 const MarkerActionButton = styled(Button)(({theme}) => ({
     margin: theme.spacing(0.5, 0),

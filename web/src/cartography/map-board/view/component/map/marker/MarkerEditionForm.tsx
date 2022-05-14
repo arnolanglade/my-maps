@@ -5,7 +5,7 @@ import {FormattedMessage, useIntl} from "react-intl";
 import {Button, Checkbox, FormControlLabel, styled, TextField} from "@material-ui/core";
 import CategoryAutocomplete from "../../marker-category/CategoryAutocomplete";
 import {Add, Cancel, Check} from "@material-ui/icons";
-import {MarkerTitle} from "./MarkerDrawer";
+import {MarkerTitle} from "./MarkerTitle";
 
 const MarkerInformation = styled("div")(({theme}) => ({
     padding: theme.spacing(0, 1),
