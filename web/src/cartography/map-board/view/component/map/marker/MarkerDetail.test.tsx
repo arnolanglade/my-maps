@@ -7,7 +7,7 @@ import {aMap} from "../../../../domain/map/map.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {MarkerDetail} from "./MarkerDetail";
 
-describe('MarkerDetail component', () => {
+describe('MarkerDetail', () => {
     test('should display the name of the marker', async () => {
         render(
             <IntlProvider>
