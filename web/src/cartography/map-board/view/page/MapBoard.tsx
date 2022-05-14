@@ -9,7 +9,7 @@ import PageLayout from "../../../common/PageLayout";
 import {MapActions,} from "../component/map/MapActions";
 import {AuthContext} from "../../../../application/auth";
 import MapListDrawer from "../component/map/MapListDrawer";
-import {EditionMarkerDrawer} from "../component/map/MarkerDrawer";
+import {EditionMarkerDrawer} from "../component/map/marker/MarkerDrawer";
 import {InteractiveMap, InteractiveMapProvider} from "../component/map/InteractiveMap";
 import MapDialog from "../component/map/MapDialog";
 import {MapTitle} from "../component/map/MapTitle";

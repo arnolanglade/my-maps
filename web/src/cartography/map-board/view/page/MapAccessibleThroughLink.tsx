@@ -1,6 +1,6 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {AppBar, IconButton, Toolbar, Typography} from "@material-ui/core";
-import {ReadOnlyMarkerDrawer} from "../component/map/MarkerDrawer";
+import {ReadOnlyMarkerDrawer} from "../component/map/marker/MarkerDrawer";
 import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "../component/map/InteractiveMap";
 import {AppContent} from "../../../common";
 import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";

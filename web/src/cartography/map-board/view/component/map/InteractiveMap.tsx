@@ -11,7 +11,7 @@ import {askForAllCategories} from "../../../services/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
-import {mobileMarkerDrawerHeight} from "./MarkerDrawer";
+import {mobileMarkerDrawerHeight} from "./marker/MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
 import {NotificationBar, useNotification} from "../../../../../application/notifications";
 
