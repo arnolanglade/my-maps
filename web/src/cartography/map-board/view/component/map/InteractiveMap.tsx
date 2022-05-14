@@ -94,13 +94,17 @@ export const useOpenedMap = (openedMap: Map) => {
     const getMarkerCategoryByCode = (categoryCode: string): MarkerCategory|undefined => {
         return markerCategories.filter((category: MarkerCategory) => category.code === categoryCode).shift();
     };
-    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
     const openSelectedMarkerCategoriesDrawer = () => {
         setMarkerCategoriesDrawerState(true);
         closeMarkerDrawer();
     };
     const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
+
+    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
+    const cancelMarkerEdition = () => {
+        openedMarker?.isAddedToTheMap() ? disableMarkerEdition() : closeMarkerDrawer();
+    };
 
     const addMarkerToTheMap = async (marker: Marker) => {
         try {
@@ -192,6 +196,7 @@ export const useOpenedMap = (openedMap: Map) => {
         deleteMarkerFromTheMap,
         editMarker,
         addAssetToMaker,
+        cancelMarkerEdition,
     }
 }
 
@@ -223,6 +228,7 @@ export const InteractiveMapContext = React.createContext<{
     deleteMarkerFromTheMap: () => void,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
+    cancelMarkerEdition: () => void,
 }>({
     map: Map.create(),
     markerCategories: [],
@@ -251,6 +257,7 @@ export const InteractiveMapContext = React.createContext<{
     deleteMarkerFromTheMap: () => false,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
     addAssetToMaker: (selectedAssets: string[]) => {},
+    cancelMarkerEdition: () => {},
 });
 
 export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
@@ -283,6 +290,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         deleteMarkerFromTheMap,
         editMarker,
         addAssetToMaker,
+        cancelMarkerEdition,
     } = useOpenedMap(openedMap);
 
     if (!map) {
@@ -318,6 +326,7 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             deleteMarkerFromTheMap,
             editMarker,
             addAssetToMaker,
+            cancelMarkerEdition,
         }}>
             {children}
             <NotificationBar notification={notification}  />

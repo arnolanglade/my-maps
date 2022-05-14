@@ -292,7 +292,7 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} />
+                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} onCancelButton={jest.fn()} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -311,7 +311,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             editMarkerOnTheMap: editMarkerOnMap,
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} />
+                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} onCancelButton={jest.fn()} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -329,7 +329,7 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={jest.fn()} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -347,7 +347,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             addMarkerToTheMap: addMarkerOnSelectedMap,
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={jest.fn()} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -358,16 +358,15 @@ describe('Marker drawer', () => {
             await waitFor(() => expect(addMarkerOnSelectedMap).toHaveBeenCalled())
         });
 
-        test('should go back the marker details from the marker edit form', async () => {
-            const disableMarkerEdition = jest.fn()
+        test('should call the onCancelEdition callback when the cancel button is clicked', async () => {
+            const onCancelButton = jest.fn()
             act(() => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            disableMarkerEdition: disableMarkerEdition,
                         })}>
-                            <MarkerEditionForm marker={aMarker()} markerCategories={[]} />
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={onCancelButton} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -375,27 +374,7 @@ describe('Marker drawer', () => {
 
             fireEvent.click(screen.getByTestId('cancel-action'));
 
-            await waitFor(() => expect(disableMarkerEdition).toHaveBeenCalled())
-        });
-
-        test('should close the search result drawer', async () => {
-            const closeMarkerDrawer = jest.fn()
-            act(() => {
-                render(
-                    <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                            closeMarkerDrawer: closeMarkerDrawer,
-                        })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
-                        </InteractiveMapContext.Provider>
-                    </IntlProvider>
-                );
-            });
-
-            fireEvent.click(screen.getByTestId('cancel-action'));
-
-            await waitFor(() => expect(closeMarkerDrawer).toHaveBeenCalled())
+            await waitFor(() => expect(onCancelButton).toHaveBeenCalled())
         });
     })
 

@@ -23,6 +23,8 @@ export const aMarker = (state: Partial<MarkerState> = {}) => new Marker({
     ...state
 });
 
+export const aSearchMarker = (state: Partial<MarkerState> = {}) => aMarker({...state, ...{markerId: ''}});
+
 export const aMarkerResponse = (state = {}): MarkerState => ({
     ...{
         markerId: 'markerId',

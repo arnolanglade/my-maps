@@ -3,7 +3,7 @@ import {useOpenedMap} from "./InteractiveMap";
 import {aMap, aMapResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
-import {aMarker, aMarkerResponse} from "../../../domain/map/marker.test";
+import {aMarker, aMarkerResponse, aSearchMarker} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 
@@ -126,6 +126,39 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
             expect(result.current.searchResult).toEqual(undefined);
             expect(result.current.isMarkerDrawerOpened()).toEqual(false);
+        });
+
+        test('should be closed when the cartographer cancel search result addition',  async () => {
+            const { result} = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.openSearchResultDrawer(aSearchMarker()); // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.cancelMarkerEdition();
+            })
+
+            expect(result.current.isMarkerDrawerOpened()).toEqual(false);
+            expect(result.current.searchResult).toEqual(undefined);
+        });
+
+        test('should disable the edition mode when the cartographer cancel a marker edition',  async () => {
+            const { result} = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.openMarkerDrawer(aMarker()); // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.enableMarkerEdition(); // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.cancelMarkerEdition();
+            })
+
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
     });
 
