@@ -241,9 +241,9 @@ export const MarkerDetail: React.FC<{
 export const MarkerEditionForm: React.FC<{
     marker: Marker
     markerCategories: MarkerCategory[],
-    onCancelButton: () => void,
+    onCancelMarkerEdition: () => void,
     onSaveMarker: (marker: Marker) => void,
-}> = ({marker, markerCategories, onCancelButton, onSaveMarker}) => {
+}> = ({marker, markerCategories, onCancelMarkerEdition, onSaveMarker}) => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [currentMarker, setMarker] = useState<Marker>(marker);
@@ -341,7 +341,7 @@ export const MarkerEditionForm: React.FC<{
                 <Button
                     color="primary"
                     variant="contained"
-                    onClick={onCancelButton}
+                    onClick={onCancelMarkerEdition}
                     startIcon={<Cancel />}
                 >
                     <FormattedMessage id="cancel" />
@@ -427,7 +427,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     data-testid="marker-edition-form"
                     marker={context.openedMarker}
                     markerCategories={context.markerCategories}
-                    onCancelButton={context.cancelMarkerEdition}
+                    onCancelMarkerEdition={context.cancelMarkerEdition}
                     onSaveMarker={context.saveMaker}
                 /> :
                 <MarkerDetail

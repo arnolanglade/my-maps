@@ -295,7 +295,7 @@ describe('Marker drawer', () => {
                             <MarkerEditionForm
                                 marker={aMarker()}
                                 markerCategories={[]}
-                                onCancelButton={jest.fn()}
+                                onCancelMarkerEdition={jest.fn()}
                                 onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
@@ -317,7 +317,7 @@ describe('Marker drawer', () => {
                             <MarkerEditionForm
                                 marker={aSearchResultMarker()}
                                 markerCategories={[]}
-                                onCancelButton={jest.fn()}
+                                onCancelMarkerEdition={jest.fn()}
                                 onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
@@ -340,7 +340,7 @@ describe('Marker drawer', () => {
                             <MarkerEditionForm
                                 marker={aMarker()}
                                 markerCategories={[]}
-                                onCancelButton={onCancelButton}
+                                onCancelMarkerEdition={onCancelButton}
                                 onSaveMarker={jest.fn()}
                             />
                         </InteractiveMapContext.Provider>
@@ -365,7 +365,7 @@ describe('Marker drawer', () => {
                             <MarkerEditionForm
                                 marker={marker}
                                 markerCategories={[]}
-                                onCancelButton={jest.fn()}
+                                onCancelMarkerEdition={jest.fn()}
                                 onSaveMarker={onSaveMarker}
                             />
                         </InteractiveMapContext.Provider>
