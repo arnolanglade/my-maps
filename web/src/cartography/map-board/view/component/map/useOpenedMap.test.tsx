@@ -187,16 +187,6 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
         });
-
-        test('should be turn to off',  async () => {
-            const { result } = await renderMapHook(aMap());
-
-            act(() => {
-                result.current.disableMarkerEdition()
-            })
-
-            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
-        });
     });
 
     describe('Marker addition', () => {

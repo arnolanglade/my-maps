@@ -39,7 +39,6 @@ export const interactiveMapContextValues = (values = {}) => ({
         getMarkerIcon: jest.fn(),
         getMarkerCategoryByCode: jest.fn(),
         enableMarkerEdition: jest.fn(),
-        disableMarkerEdition: jest.fn(),
         moveMarker: jest.fn(),
         isMarkerDrawerOpened: jest.fn(),
         addMarkerToTheMap: jest.fn(),

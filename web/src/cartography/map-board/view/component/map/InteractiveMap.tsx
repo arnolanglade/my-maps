@@ -39,6 +39,7 @@ export const useOpenedMap = (openedMap: Map) => {
     const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
     const hideSearchResultMarker = () => setSearchResult(undefined);
 
+    /** @private */
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
@@ -188,7 +189,6 @@ export const useOpenedMap = (openedMap: Map) => {
         getMarkerIcon, // todo
         getMarkerCategoryByCode, // todo
         enableMarkerEdition,
-        disableMarkerEdition,
         moveMarker, // todo
         isMarkerDrawerOpened,
         addMarkerToTheMap,
@@ -220,7 +220,6 @@ export const InteractiveMapContext = React.createContext<{
     getMarkerIcon: (marker: Marker) => Icon,
     getMarkerCategoryByCode: (categoryCode: string) => MarkerCategory|undefined,
     enableMarkerEdition: () => void,
-    disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
     addMarkerToTheMap: (marker: Marker) => void,
@@ -249,7 +248,6 @@ export const InteractiveMapContext = React.createContext<{
     getMarkerIcon: (marker: Marker) => {return { color: '', icon: '' }},
     getMarkerCategoryByCode: (categoryCode: string) => undefined,
     enableMarkerEdition: () => {},
-    disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
     addMarkerToTheMap: (marker: Marker) => false,
@@ -282,7 +280,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         getMarkerIcon,
         getMarkerCategoryByCode,
         enableMarkerEdition,
-        disableMarkerEdition,
         moveMarker,
         isMarkerDrawerOpened,
         addMarkerToTheMap,
@@ -318,7 +315,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             getMarkerIcon,
             getMarkerCategoryByCode,
             enableMarkerEdition,
-            disableMarkerEdition,
             moveMarker,
             isMarkerDrawerOpened,
             addMarkerToTheMap,
