@@ -102,11 +102,10 @@ export const useOpenedMap = (openedMap: Map) => {
     };
     const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
 
-    const addMarkerToTheMap = async () => {
-        if (!openedMarker) return;
+    const addMarkerToTheMap = async (marker: Marker) => {
         try {
-            const newMap = await usecase.addMarkerToMap(map.mapId(), openedMarker);
-            refreshMap(newMap, openedMarker);
+            const newMap = await usecase.addMarkerToMap(map.mapId(), marker);
+            refreshMap(newMap, marker);
             openMarkerDrawer(newMap.getLastAddedMarker());
             sendSuccessNotification('cartography.markerHasBeenAddedToMap');
         } catch (e) {
@@ -114,12 +113,11 @@ export const useOpenedMap = (openedMap: Map) => {
         }
     }
 
-    const editMarkerOnTheMap = async () => {
-        if (!openedMarker) return;
+    const editMarkerOnTheMap = async (marker: Marker) => {
         try {
-            const newMap = await usecase.editMarkerOnMap(map.mapId(), openedMarker);
-            refreshMap(newMap, openedMarker);
-            openMarkerDrawer(openedMarker);
+            const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
+            refreshMap(newMap, marker);
+            openMarkerDrawer(newMap.getMarkerById(marker.markerId()));
             sendSuccessNotification('cartography.markerHasBeenEdited');
         } catch (e) {
             sendErrorNotification('formSubmissionError');
@@ -220,8 +218,8 @@ export const InteractiveMapContext = React.createContext<{
     disableMarkerEdition: () => void,
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
-    addMarkerToTheMap: () => void,
-    editMarkerOnTheMap: () => void,
+    addMarkerToTheMap: (marker: Marker) => void,
+    editMarkerOnTheMap: (marker: Marker) => void,
     deleteMarkerFromTheMap: () => void,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
@@ -248,8 +246,8 @@ export const InteractiveMapContext = React.createContext<{
     disableMarkerEdition: () => {},
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
-    addMarkerToTheMap: () => false,
-    editMarkerOnTheMap: () => false,
+    addMarkerToTheMap: (marker: Marker) => false,
+    editMarkerOnTheMap: (marker: Marker) => false,
     deleteMarkerFromTheMap: () => false,
     editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
     addAssetToMaker: (selectedAssets: string[]) => {},

@@ -299,41 +299,6 @@ describe('Interactive Map', () => {
             await waitFor(() => expect(screen.queryByTestId('marker-detail')).not.toBeInTheDocument());
         });
 
-        test('should edit marker properties', async () => {
-            HttpMock.onPost().reply(200, {markers: [], markerCategories: [],});
-            HttpMock.onGet('/categories').reply(200, []);
-
-            await act(async () => {
-                render(
-                    <IntlProvider>
-                        <InteractiveMapProvider openedMap={aMap()}>
-                            <EditionMarkerDrawer/>
-                            <MemoryMap
-                                name="open-button"
-                                executeMapAction={(context) => {
-                                    context.openMarkerDrawer(aMarker({
-                                        markerId: 'markerId',
-                                        name: 'marker map',
-                                    }))
-                                }}
-                            />
-                        </InteractiveMapProvider>
-                        <ToastContainer
-                            position="bottom-right"
-                            pauseOnFocusLoss
-                        />
-                    </IntlProvider>
-                )
-            })
-
-            fireEvent.click(screen.getByTestId('open-button'));
-            fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
-            fireEvent.click(screen.getByTestId('update-action'));
-
-            await waitFor(() => expect(screen.getByText('The marker has been edited.')).toBeInTheDocument());
-            expect(screen.getByTestId('marker-detail')).toBeVisible();
-        });
-
         test('should delete a marker from the map', async () => {
             HttpMock.onDelete().reply(200, {markers: [], markerCategories: [],});
             HttpMock.onGet('/categories').reply(200, []);
@@ -365,40 +330,6 @@ describe('Interactive Map', () => {
             fireEvent.click(screen.getByTestId('delete-action'));
 
             await waitFor(() => expect(screen.getByText('The marker has been deleted.')).toBeInTheDocument());
-        });
-
-        test('should add a marker on the map', async () => {
-            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
-            HttpMock.onGet('/categories').reply(200, []);
-
-            await act(async () => {
-                render(
-                    <IntlProvider>
-                        <InteractiveMapProvider openedMap={aMap()}>
-                            <EditionMarkerDrawer/>
-                            <MemoryMap
-                                name="open-button"
-                                executeMapAction={(context) => {
-                                    context.openSearchResultDrawer(aMarker({
-                                        markerId: '',
-                                        name: 'marker map',
-                                    }))
-                                }}
-                            />
-                        </InteractiveMapProvider>
-                        <ToastContainer
-                            position="bottom-right"
-                            pauseOnFocusLoss
-                        />
-                    </IntlProvider>
-                )
-            })
-
-            fireEvent.click(screen.getByTestId('open-button'));
-            fireEvent.click(screen.getByTestId('add-action'));
-
-            await waitFor(() => expect(screen.getByText('The marker has been added.')).toBeInTheDocument());
-            expect(screen.getByTestId('marker-detail')).toBeVisible();
         });
     });
 });

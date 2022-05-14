@@ -1,4 +1,4 @@
-import React, {ReactNode, useContext} from "react";
+import React, {ReactNode, useContext, useEffect, useState} from "react";
 import {
     Add, Delete, Edit, Check, Description, Link, Room, ChevronLeft, Public, VpnLock, Cancel
 } from "@material-ui/icons";
@@ -238,41 +238,49 @@ export const MarkerDetail: React.FC<{
     );
 };
 
-export const MarkerEditionForm: React.FC = () => {
+export const MarkerEditionForm: React.FC<{
+    marker: Marker
+    markerCategories: MarkerCategory[]
+}> = ({marker, markerCategories}) => {
     const {formatMessage} = useIntl();
     const context = useContext(InteractiveMapContext);
+    const [currentMarker, setMarker] = useState<Marker>(marker);
 
-    if (!context.openedMarker) {
+    if (!marker) {
         return null;
     }
 
     const getMarkerCategories = (marker: Marker) => {
-        return context.markerCategories
-            .filter((category: MarkerCategory) => marker.categories().includes(category.code))
+        return markerCategories
+            .filter((category: MarkerCategory) => currentMarker.categories().includes(category.code))
             .sort((a, b) => marker.categories().indexOf(a.code) - marker.categories().indexOf(b.code));
+    }
+
+    const editMarkerProperty = (key: string, value: string|MarkerCategory[]|boolean) => {
+        setMarker(currentMarker.editMarker(key, value))
     }
 
     return (
         <span data-testid="edition-marker-form">
-            <MarkerTitle icon={context.getMarkerIcon(context.openedMarker).icon}>
+            <MarkerTitle icon={context.getMarkerIcon(marker).icon}>
                 <TextField
-                    value={context.openedMarker.name()}
+                    value={currentMarker.name()}
                     aria-label="marker-name"
                     inputProps={{ "data-testid": "marker-name" }}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('name', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('name', event.target.value)
                     }
                 />
             </MarkerTitle>
             <MarkerInformation data-testid="marker-edition-form">
                 <CategoryAutocomplete
                     markerCategories={context.markerCategories.filter((category: MarkerCategory) => category.icon !== '')}
-                    value={getMarkerCategories(context.openedMarker)}
-                    onChange={(selectedCategories: MarkerCategory[]): void => context.editMarker('categories', selectedCategories)}
+                    value={getMarkerCategories(marker)}
+                    onChange={(selectedCategories: MarkerCategory[]): void => editMarkerProperty('categories', selectedCategories)}
                 />
                 <TextField
-                    value={context.openedMarker.address()}
+                    value={currentMarker.address()}
                     label={formatMessage({id: 'address'})}
                     InputLabelProps={{
                         shrink: true,
@@ -282,11 +290,11 @@ export const MarkerEditionForm: React.FC = () => {
                     multiline
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('address', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('address', event.target.value)
                     }
                 />
                 <TextField
-                    value={context.openedMarker.description()}
+                    value={currentMarker.description()}
                     label={formatMessage({id: 'description'})}
                     InputLabelProps={{
                         shrink: true,
@@ -297,11 +305,11 @@ export const MarkerEditionForm: React.FC = () => {
                     rows={8}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('description', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('description', event.target.value)
                     }
                 />
                 <TextField
-                    value={context.openedMarker.link()}
+                    value={currentMarker.link()}
                     label={formatMessage({id: 'link'})}
                     InputLabelProps={{
                         shrink: true,
@@ -310,16 +318,16 @@ export const MarkerEditionForm: React.FC = () => {
                     inputProps={{ "data-testid": "marker-link" }}
                     fullWidth={true}
                     onChange={
-                        (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('link', event.target.value)
+                        (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('link', event.target.value)
                     }
                 />
                 <FormControlLabel
                     control={
                         <Checkbox
-                            checked={context.openedMarker.hideOnMapAccessibleThroughLink()}
+                            checked={currentMarker.hideOnMapAccessibleThroughLink()}
                             data-testid="marker-hideOnMapAccessibleThroughLink"
                             onChange={
-                                (event: React.ChangeEvent<HTMLInputElement>): void => context.editMarker('hideOnMapAccessibleThroughLink', event.target.checked)
+                                (event: React.ChangeEvent<HTMLInputElement>): void => editMarkerProperty('hideOnMapAccessibleThroughLink', event.target.checked)
                             }
                             color="primary"
                         />
@@ -332,19 +340,19 @@ export const MarkerEditionForm: React.FC = () => {
                     data-testid="cancel-action"
                     color="primary"
                     variant="contained"
-                    onClick={context.openedMarker.isAddedToTheMap() ? context.disableMarkerEdition : context.closeMarkerDrawer}
+                    onClick={marker.isAddedToTheMap() ? context.disableMarkerEdition : context.closeMarkerDrawer}
                     startIcon={<Cancel />}
                 >
                     <FormattedMessage id="cancel" />
                 </Button>
                 {' '}
                 {
-                    context.openedMarker.isAddedToTheMap() ?
+                    marker.isAddedToTheMap() ?
                         <Button
                             data-testid="update-action"
                             color="primary"
                             variant="contained"
-                            onClick={context.editMarkerOnTheMap}
+                            onClick={() => context.editMarkerOnTheMap(currentMarker)}
                             startIcon={<Check />}
                         >
                             <FormattedMessage id="validate" />
@@ -354,7 +362,7 @@ export const MarkerEditionForm: React.FC = () => {
                             data-testid="add-action"
                             color="primary"
                             variant="contained"
-                            onClick={context.addMarkerToTheMap}
+                            onClick={() => context.addMarkerToTheMap(currentMarker)}
                             startIcon={<Add />}
                         >
                             <FormattedMessage id="add" />
@@ -426,13 +434,19 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                 <CloseMarkerDrawer />
             </Hidden>
         {
-            context.isMarkerEditionModeEnabled ?
-            <MarkerEditionForm data-testid="marker-edition-form" /> :
-            <MarkerDetail
-                data-testid="marker-detail"
-                isMarkerActionsDisplayed={true}
-                isPremiumActionsDisplayed={isPremiumCartographer()}
-            />
+            context.openedMarker && (
+                context.isMarkerEditionModeEnabled ?
+                <MarkerEditionForm
+                    data-testid="marker-edition-form"
+                    marker={context.openedMarker}
+                    markerCategories={context.markerCategories}
+                /> :
+                <MarkerDetail
+                    data-testid="marker-detail"
+                    isMarkerActionsDisplayed={true}
+                    isPremiumActionsDisplayed={isPremiumCartographer()}
+                />
+            )
         }
         </MenuDrawer>
     );

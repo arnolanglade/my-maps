@@ -19,7 +19,7 @@ describe('useOpenedMap', () => {
         HttpMock.onGet('/categories').reply(200, [aMarkerCategoryResponse()]);
     });
 
-    describe('Initialization', async () => {
+    describe('Initialization', () => {
         test('it loads all marker categories',  async () => {
             const { result } = await renderMapHook(aMap());
 
@@ -173,11 +173,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            act(() => {
-                result.current.openMarkerDrawer(aMarker())
-            })
-
-            result.current.addMarkerToTheMap();
+            result.current.addMarkerToTheMap(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenAddedToMap'));
@@ -188,11 +184,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            act(() => {
-                result.current.openMarkerDrawer(aMarker())
-            })
-
-            result.current.addMarkerToTheMap();
+            result.current.addMarkerToTheMap(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
@@ -206,11 +198,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
             const marker = aMarker();
 
-            act(() => {
-                result.current.openMarkerDrawer(marker)
-            })
-
-            result.current.addMarkerToTheMap();
+            result.current.addMarkerToTheMap(marker);
             await waitForNextUpdate();
 
             expect(result.current.openedMarker).toEqual(marker);
@@ -227,11 +215,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            act(() => {
-                result.current.openMarkerDrawer(aMarker())
-            })
-
-            result.current.editMarkerOnTheMap();
+            result.current.editMarkerOnTheMap(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenEdited'));
@@ -242,11 +226,7 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
-            act(() => {
-                result.current.openMarkerDrawer(aMarker())
-            })
-
-            result.current.editMarkerOnTheMap();
+            result.current.editMarkerOnTheMap(aMarker());
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
@@ -260,11 +240,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap());
 
             const marker = aMarker();
-            act(() => {
-                result.current.openMarkerDrawer(marker)
-            })
-
-            result.current.editMarkerOnTheMap();
+            result.current.editMarkerOnTheMap(marker);
             await waitForNextUpdate();
 
             expect(result.current.openedMarker).toEqual(marker);

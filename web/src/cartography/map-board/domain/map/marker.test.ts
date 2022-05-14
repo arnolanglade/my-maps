@@ -2,7 +2,7 @@ import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Marker, MarkerState} from "./marker";
 import {MarkerCategory} from "../marker-category/marker-category";
 
-export const aMarker = (state = {}) => new Marker({
+export const aMarker = (state: Partial<MarkerState> = {}) => new Marker({
     ...{
         markerId: 'markerId',
         mapboxId: 'poi.432565463563',

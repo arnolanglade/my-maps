@@ -293,7 +293,7 @@ describe('Marker drawer', () => {
                             openedMarker: aMarker({markerId: 'markerId'}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -312,7 +312,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             editMarkerOnTheMap: editMarkerOnMap,
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -323,7 +323,7 @@ describe('Marker drawer', () => {
             await waitFor(() => expect(editMarkerOnMap).toHaveBeenCalled())
         });
 
-        test('should display the update add if the marker is not added on the map', async () => {
+        test('should display the add if the marker is not added on the map', async () => {
             act(() => {
                 render(
                     <IntlProvider>
@@ -331,7 +331,7 @@ describe('Marker drawer', () => {
                             openedMarker: aMarker({markerId: ''}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -350,7 +350,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             addMarkerToTheMap: addMarkerOnSelectedMap,
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -371,7 +371,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             disableMarkerEdition: disableMarkerEdition,
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker()} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -392,7 +392,7 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             closeMarkerDrawer: closeMarkerDrawer,
                         })}>
-                            <MarkerEditionForm/>
+                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -401,114 +401,6 @@ describe('Marker drawer', () => {
             fireEvent.click(screen.getByTestId('cancel-action'));
 
             await waitFor(() => expect(closeMarkerDrawer).toHaveBeenCalled())
-        });
-
-        test('should edit the name of the marker', async () => {
-            const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        editMarker: editMarker,
-                    })}>
-                        <MarkerEditionForm/>
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            )
-
-            fireEvent.change(
-                screen.getByTestId('marker-name'),
-                {target: {value: 'new marker name'}}
-            )
-
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('name', 'new marker name'))
-        });
-
-        test('should edit the address of the marker', async () => {
-            const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        editMarker: editMarker,
-                    })}>
-                        <MarkerEditionForm/>
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            fireEvent.change(
-                screen.getByTestId('marker-address'),
-                {target: {value: 'new marker address'}}
-            )
-
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('address', 'new marker address'))
-        });
-
-        test('should edit the description of the marker', async () => {
-            const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        editMarker: editMarker,
-                    })}>
-                        <MarkerEditionForm/>
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            fireEvent.change(
-                screen.getByTestId('marker-description'),
-                {target: {value: 'new marker description'}}
-            )
-
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('description', 'new marker description'))
-        });
-
-        test('should edit the link of the marker', async () => {
-            const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        editMarker: editMarker,
-                    })}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            )
-
-
-            fireEvent.change(
-                screen.getByTestId('marker-link'),
-                {target: {value: 'http://new-url.com'}}
-            )
-
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('link', 'http://new-url.com'))
-        });
-
-        test('should edit hideOnMapAccessibleThroughLink of the marker', async () => {
-            const editMarker = jest.fn()
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
-                        editMarker: editMarker,
-                    })}>
-                        <MarkerEditionForm />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            )
-
-            fireEvent.click(screen.getByTestId('marker-hideOnMapAccessibleThroughLink').querySelector('input[type="checkbox"]'))
-
-            await waitFor(() => expect(editMarker).toHaveBeenCalledWith('hideOnMapAccessibleThroughLink', true))
         });
     })
 
