@@ -54,9 +54,6 @@ export const useOpenedMap = (openedMap: Map) => {
         hideSearchResultMarker();
         disableMarkerEdition();
     }, [setOpenedMarker]);
-    const editMarker = (key: string, value: string|MarkerCategory[]|boolean) => {
-        setOpenedMarker(openedMarker?.editMarker(key, value));
-    };
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSearchResult(searchResult?.move(newLatitude, newLongitude))
         setOpenedMarker(marker.move(newLatitude, newLongitude));
@@ -194,7 +191,6 @@ export const useOpenedMap = (openedMap: Map) => {
         addMarkerToTheMap,
         editMarkerOnTheMap,
         deleteMarkerFromTheMap,
-        editMarker,
         addAssetToMaker,
         cancelMarkerEdition,
     }
@@ -225,7 +221,6 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: (marker: Marker) => void,
     editMarkerOnTheMap: (marker: Marker) => void,
     deleteMarkerFromTheMap: () => void,
-    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
     cancelMarkerEdition: () => void,
 }>({
@@ -253,7 +248,6 @@ export const InteractiveMapContext = React.createContext<{
     addMarkerToTheMap: (marker: Marker) => false,
     editMarkerOnTheMap: (marker: Marker) => false,
     deleteMarkerFromTheMap: () => false,
-    editMarker: (key: string, value: string|MarkerCategory[]|boolean) => {},
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
 });
@@ -285,7 +279,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
         addMarkerToTheMap,
         editMarkerOnTheMap,
         deleteMarkerFromTheMap,
-        editMarker,
         addAssetToMaker,
         cancelMarkerEdition,
     } = useOpenedMap(openedMap);
@@ -320,7 +313,6 @@ export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, op
             addMarkerToTheMap,
             editMarkerOnTheMap,
             deleteMarkerFromTheMap,
-            editMarker,
             addAssetToMaker,
             cancelMarkerEdition,
         }}>

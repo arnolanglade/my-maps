@@ -190,7 +190,6 @@ describe('useOpenedMap', () => {
     });
 
     describe('Marker addition', () => {
-        // todo: wee should give the marker to addMarkerToTheMap instead of openMarkerDrawer
         test('the cartographer should be notified when the marker has been well added',  async () => {
             HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
 
@@ -232,7 +231,6 @@ describe('useOpenedMap', () => {
     });
 
     describe('Marker edition', () => {
-        // todo: wee should give the marker to editMarkerOnTheMap instead of openMarkerDrawer
         test('the cartographer should be notified when the marker has been well edited',  async () => {
             HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
 
