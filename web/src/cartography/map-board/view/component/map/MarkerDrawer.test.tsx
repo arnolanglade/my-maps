@@ -22,6 +22,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -38,6 +40,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({categories: []}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({categories: []})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -54,6 +58,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({address: ''}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({address: ''})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -70,6 +76,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({description: ''}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({description: ''})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -86,6 +94,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({link: ''}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({link: ''})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -102,6 +112,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({accessibleThroughLink: false}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({accessibleThroughLink: false})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -119,6 +131,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({accessibleThroughLink: true}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({accessibleThroughLink: true})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -136,6 +150,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: true}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({hideOnMapAccessibleThroughLink: true})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -153,6 +169,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker({hideOnMapAccessibleThroughLink: false}),
                     })}>
                         <MarkerDetail
+                            marker={aMarker({hideOnMapAccessibleThroughLink: false})}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -167,9 +185,10 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         openedMarker: aMarker(),
-                        getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
                     </InteractiveMapContext.Provider>
@@ -186,6 +205,8 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
                     </InteractiveMapContext.Provider>
@@ -204,6 +225,8 @@ describe('Marker drawer', () => {
                         enableMarkerEdition: enableMarkerEdition,
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
                     </InteractiveMapContext.Provider>
@@ -224,6 +247,8 @@ describe('Marker drawer', () => {
                         deleteMarkerFromTheMap: deleteMarkerFromSelectedMap,
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
+                            isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
                     </InteractiveMapContext.Provider>
@@ -242,6 +267,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
                             isMarkerActionsDisplayed={true}
                             isPremiumActionsDisplayed={true}
                         />
@@ -259,6 +285,7 @@ describe('Marker drawer', () => {
                         openedMarker: aMarker(),
                     })}>
                         <MarkerDetail
+                            marker={aMarker()}
                             isMarkerActionsDisplayed={true}
                             isPremiumActionsDisplayed={false}
                         />
@@ -275,14 +302,12 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
-                            <MarkerEditionForm
-                                marker={aMarker()}
-                                markerCategories={[]}
-                                onCancelMarkerEdition={jest.fn()}
-                                onSaveMarker={jest.fn()}
-                            />
-                        </InteractiveMapContext.Provider>
+                        <MarkerEditionForm
+                            marker={aMarker()}
+                            markerCategories={[]}
+                            onCancelMarkerEdition={jest.fn()}
+                            onSaveMarker={jest.fn()}
+                        />
                     </IntlProvider>
                 );
             });
@@ -295,14 +320,12 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
-                            <MarkerEditionForm
-                                marker={aSearchResultMarker()}
-                                markerCategories={[]}
-                                onCancelMarkerEdition={jest.fn()}
-                                onSaveMarker={jest.fn()}
-                            />
-                        </InteractiveMapContext.Provider>
+                        <MarkerEditionForm
+                            marker={aSearchResultMarker()}
+                            markerCategories={[]}
+                            onCancelMarkerEdition={jest.fn()}
+                            onSaveMarker={jest.fn()}
+                        />
                     </IntlProvider>
                 );
             });
@@ -316,14 +339,12 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
-                            <MarkerEditionForm
-                                marker={aMarker()}
-                                markerCategories={[]}
-                                onCancelMarkerEdition={onCancelButton}
-                                onSaveMarker={jest.fn()}
-                            />
-                        </InteractiveMapContext.Provider>
+                        <MarkerEditionForm
+                            marker={aMarker()}
+                            markerCategories={[]}
+                            onCancelMarkerEdition={onCancelButton}
+                            onSaveMarker={jest.fn()}
+                        />
                     </IntlProvider>
                 );
             });
@@ -339,14 +360,12 @@ describe('Marker drawer', () => {
             act(() => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapContext.Provider value={interactiveMapContextValues()}>
-                            <MarkerEditionForm
-                                marker={marker}
-                                markerCategories={[]}
-                                onCancelMarkerEdition={jest.fn()}
-                                onSaveMarker={onSaveMarker}
-                            />
-                        </InteractiveMapContext.Provider>
+                        <MarkerEditionForm
+                            marker={marker}
+                            markerCategories={[]}
+                            onCancelMarkerEdition={jest.fn()}
+                            onSaveMarker={onSaveMarker}
+                        />
                     </IntlProvider>
                 );
             });

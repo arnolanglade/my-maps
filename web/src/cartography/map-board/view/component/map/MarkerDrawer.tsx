@@ -83,27 +83,29 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 );
 
 export const MarkerDetail: React.FC<{
+    marker: Marker,
     isMarkerActionsDisplayed: boolean
     isPremiumActionsDisplayed: boolean
 }> = ({
+    marker,
     isMarkerActionsDisplayed,
     isPremiumActionsDisplayed,
 }) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
 
-    if (!context.openedMarker) {
+    if (!marker) {
         return null;
     }
 
     return (
         <span data-testid="marker-detail">
-            <MarkerTitle icon={context.openedMarker.icon(context.markerCategories).icon}>
+            <MarkerTitle icon={marker.icon(context.markerCategories).icon}>
                 <CopyTextToClipboard
-                    text={context.openedMarker.name()}
+                    text={marker.name()}
                     onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                 >
-                    <span>{context.openedMarker.name()}</span>
+                    <span>{marker.name()}</span>
                 </CopyTextToClipboard>
             </MarkerTitle>
             <Divider/>
@@ -134,7 +136,7 @@ export const MarkerDetail: React.FC<{
                         {isPremiumActionsDisplayed &&
                             <OpenSelectAssetDialogButton
                                 mapId={context.map.mapId()}
-                                marker={context.openedMarker}
+                                marker={marker}
                             />
                         }
                     </MarkerAction>
@@ -150,7 +152,7 @@ export const MarkerDetail: React.FC<{
                         >
                             <MarkerCategories data-testid="marker-categories">
                                 {
-                                    context.openedMarker.categories().map(
+                                    marker.categories().map(
                                         (categoryCode: string): ReactNode => (
                                             <MarkerCategoryChip
                                                 data-testid="marker-category"
@@ -166,7 +168,7 @@ export const MarkerDetail: React.FC<{
                         </ListItem>
                     }
                     {
-                        context.openedMarker.address() &&
+                        marker.address() &&
                         <ListItem
                             disableGutters
                             data-testid="marker-address"
@@ -175,15 +177,15 @@ export const MarkerDetail: React.FC<{
                                 <Room />
                             </MarkerPropertyIcon>
                             <CopyTextToClipboard
-                                text={context.openedMarker.address()}
+                                text={marker.address()}
                                 onCopy={() => toast.success(formatMessage({id: 'copied'}))}
                             >
-                                <ListItemText primary={context.openedMarker.address()} />
+                                <ListItemText primary={marker.address()} />
                             </CopyTextToClipboard>
                         </ListItem>
                     }
                     {
-                        context.openedMarker.description() &&
+                        marker.description() &&
                         <ListItem
                             disableGutters
                             data-testid="marker-description"
@@ -191,11 +193,11 @@ export const MarkerDetail: React.FC<{
                             <MarkerPropertyIcon>
                                 <Description />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={context.openedMarker.description()} />
+                            <ListItemText primary={marker.description()} />
                         </ListItem>
                     }
                     {
-                        context.openedMarker.link() &&
+                        marker.link() &&
                         <ListItem
                             disableGutters
                             data-testid="marker-link"
@@ -203,7 +205,7 @@ export const MarkerDetail: React.FC<{
                             <MarkerPropertyIcon>
                                 <Link />
                             </MarkerPropertyIcon>
-                            <ListItemText primary={<a href={context.openedMarker.link()}>{context.openedMarker.link()}</a>}/>
+                            <ListItemText primary={<a href={marker.link()}>{marker.link()}</a>}/>
                         </ListItem>
                     }
                     {
@@ -213,7 +215,7 @@ export const MarkerDetail: React.FC<{
                             data-testid="marker-visibility"
                         >
                             {
-                                context.openedMarker.hideOnMapAccessibleThroughLink() ?
+                                marker.hideOnMapAccessibleThroughLink() ?
                                 <Chip
                                     icon={<VpnLock />}
                                     label={formatMessage({id: 'cartography.hiddenOnMapAccessibleThroughLink'})}
@@ -231,7 +233,7 @@ export const MarkerDetail: React.FC<{
                     }
                 </List>
                 <ThumbnailGallery
-                    photos={context.openedMarker.markerGalleryAssetThumbnail()}
+                    photos={marker.markerGalleryAssetThumbnail()}
                 />
             </MarkerInformation>
         </span>
@@ -423,6 +425,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                 /> :
                 <MarkerDetail
                     data-testid="marker-detail"
+                    marker={context.openedMarker}
                     isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
                 />
@@ -461,10 +464,15 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
             </DrawerHeaderWithTitle>
             <Divider />
 
-            <MarkerDetail
-                isMarkerActionsDisplayed={false}
-                isPremiumActionsDisplayed={false}
-            />
+            {
+                context.openedMarker &&
+                <MarkerDetail
+                    marker={context.openedMarker}
+                    isMarkerActionsDisplayed={false}
+                    isPremiumActionsDisplayed={false}
+                />
+            }
+
         </MenuDrawer>
     );
 };
