@@ -18,15 +18,11 @@ describe('Marker drawer', () => {
         test('should display the name of the marker', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -36,15 +32,11 @@ describe('Marker drawer', () => {
         test('should hide the categories if the marker does have any marker categories', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker({categories: []}),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker({categories: []})}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker({categories: []})}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -54,15 +46,11 @@ describe('Marker drawer', () => {
         test('should hide the address if the marker does have any address', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker({address: ''}),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker({address: ''})}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker({address: ''})}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -72,15 +60,11 @@ describe('Marker drawer', () => {
         test('should hide the description if the marker does have any description', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker({description: ''}),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker({description: ''})}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker({description: ''})}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -90,15 +74,11 @@ describe('Marker drawer', () => {
         test('should hide the link if the marker does have any link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker({link: ''}),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker({link: ''})}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker({link: ''})}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -108,15 +88,11 @@ describe('Marker drawer', () => {
         test('should hide the marker visibility if the map is not accessible through link', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker({accessibleThroughLink: false}),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker({accessibleThroughLink: false})}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker({accessibleThroughLink: false})}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -128,7 +104,6 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
-                        openedMarker: aMarker({accessibleThroughLink: true}),
                     })}>
                         <MarkerDetail
                             marker={aMarker({accessibleThroughLink: true})}
@@ -147,7 +122,6 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
-                        openedMarker: aMarker({hideOnMapAccessibleThroughLink: true}),
                     })}>
                         <MarkerDetail
                             marker={aMarker({hideOnMapAccessibleThroughLink: true})}
@@ -166,7 +140,6 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         map: aMap({accessibleThroughLink: true}),
-                        openedMarker: aMarker({hideOnMapAccessibleThroughLink: false}),
                     })}>
                         <MarkerDetail
                             marker={aMarker({hideOnMapAccessibleThroughLink: false})}
@@ -183,15 +156,11 @@ describe('Marker drawer', () => {
         test('should hide the marker actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
@@ -221,7 +190,6 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
                         enableMarkerEdition: enableMarkerEdition,
                     })}>
                         <MarkerDetail
@@ -243,7 +211,6 @@ describe('Marker drawer', () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
                         deleteMarkerFromTheMap: deleteMarkerFromSelectedMap,
                     })}>
                         <MarkerDetail
@@ -263,15 +230,11 @@ describe('Marker drawer', () => {
         test('should display premium actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            isMarkerActionsDisplayed={true}
-                            isPremiumActionsDisplayed={true}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        isMarkerActionsDisplayed={true}
+                        isPremiumActionsDisplayed={true}
+                    />
                 </IntlProvider>
             );
 
@@ -281,15 +244,11 @@ describe('Marker drawer', () => {
         test('should hide premium actions', async () => {
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            isMarkerActionsDisplayed={true}
-                            isPremiumActionsDisplayed={false}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        isMarkerActionsDisplayed={true}
+                        isPremiumActionsDisplayed={false}
+                    />
                 </IntlProvider>
             );
 
