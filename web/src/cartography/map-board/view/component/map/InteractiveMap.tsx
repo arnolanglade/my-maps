@@ -26,59 +26,15 @@ export const useOpenedMap = (openedMap: Map) => {
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
 
+    /** @private */
     const refreshMap = (map: Map, marker: Marker) => {
         setMap(map);
         setSelectedMarkerCategories(map.markerCategories()
             .filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode) || marker.categories().includes(categoryCode)));
     };
-    const displaySearchResultMarker = (marker: Marker) => setSearchResult(marker);
-    const hideSearchResultMarker = () => setSearchResult(undefined);
 
     /** @private */
     const disableMarkerEdition = () => {setIsMarkerEditionModeEnabled(false)};
-    const openMarkerDrawer = (marker?: Marker) => {
-        setOpenedMarker(marker);
-        disableMarkerEdition();
-        closeSelectedMarkerCategoriesDrawer();
-    };
-    const isMarkerDrawerOpened = (): boolean => {
-        return Boolean(openedMarker);
-    };
-    const closeMarkerDrawer = useCallback(() => {
-        setOpenedMarker(undefined);
-        hideSearchResultMarker();
-        disableMarkerEdition();
-    }, [setOpenedMarker]);
-    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
-        setSearchResult(searchResult?.move(newLatitude, newLongitude))
-        setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
-    };
-    const isDraggableMarker = (marker: Marker): boolean => {
-        return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
-    }
-    const addMarkerManually = (marker: Marker) => {
-        setOpenedMarker(marker);
-        enableMarkerEdition();
-        setMap(map.addMarker(marker));
-    };
-    const openSearchResultDrawer = (marker: Marker) => {
-        displaySearchResultMarker(marker);
-        setOpenedMarker(marker);
-        enableMarkerEdition();
-    };
-
-    const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
-    const openSelectedMarkerCategoriesDrawer = () => {
-        setMarkerCategoriesDrawerState(true);
-        closeMarkerDrawer();
-    };
-    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
-
-    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
-    const cancelMarkerEdition = () => {
-        openedMarker?.isAddedToTheMap() ? disableMarkerEdition() : closeMarkerDrawer();
-    };
 
     /** @private */
     const addMarkerToTheMap = async (marker: Marker) => {
@@ -88,6 +44,7 @@ export const useOpenedMap = (openedMap: Map) => {
 
         return newMap;
     }
+
     /** @private */
     const editMarkerOnTheMap = async (marker: Marker) => {
         const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
@@ -96,6 +53,59 @@ export const useOpenedMap = (openedMap: Map) => {
 
         return newMap;
     }
+
+    const openMarkerDrawer = (marker?: Marker) => {
+        setOpenedMarker(marker);
+        disableMarkerEdition();
+        closeSelectedMarkerCategoriesDrawer();
+    };
+
+    const isMarkerDrawerOpened = (): boolean => {
+        return Boolean(openedMarker);
+    };
+
+    const closeMarkerDrawer = useCallback(() => {
+        setOpenedMarker(undefined);
+        setSearchResult(undefined);
+        disableMarkerEdition();
+    }, [setOpenedMarker]);
+
+    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setSearchResult(searchResult?.move(newLatitude, newLongitude))
+        setOpenedMarker(marker.move(newLatitude, newLongitude));
+        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+    };
+
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
+    }
+
+    const addMarkerManually = (marker: Marker) => {
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+        setMap(map.addMarker(marker));
+    };
+
+    const openSearchResultDrawer = (marker: Marker) => {
+        setSearchResult(marker);
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+    };
+
+    const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
+
+    const openSelectedMarkerCategoriesDrawer = () => {
+        setMarkerCategoriesDrawerState(true);
+        closeMarkerDrawer();
+    };
+
+    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
+
+    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
+
+    const cancelMarkerEdition = () => {
+        openedMarker?.isAddedToTheMap() ? disableMarkerEdition() : closeMarkerDrawer();
+    };
 
     const saveMaker = async (marker: Marker)=> {
         try {
