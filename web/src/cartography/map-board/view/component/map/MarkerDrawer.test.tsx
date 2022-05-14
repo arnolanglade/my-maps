@@ -292,7 +292,11 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} onCancelButton={jest.fn()} />
+                            <MarkerEditionForm
+                                marker={aMarker()}
+                                markerCategories={[]}
+                                onCancelButton={jest.fn()}
+                            />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -307,11 +311,14 @@ describe('Marker drawer', () => {
                 render(
                     <IntlProvider>
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                            openedMarker: aMarker({markerId: 'markerId'}),
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             editMarkerOnTheMap: editMarkerOnMap,
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: 'markerId'})} markerCategories={[]} onCancelButton={jest.fn()} />
+                            <MarkerEditionForm
+                                marker={aMarker({markerId: 'markerId'})}
+                                markerCategories={[]}
+                                onCancelButton={jest.fn()}
+                            />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -329,7 +336,11 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={jest.fn()} />
+                            <MarkerEditionForm
+                                marker={aMarker({markerId: ''})}
+                                markerCategories={[]}
+                                onCancelButton={jest.fn()}
+                            />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -347,7 +358,11 @@ describe('Marker drawer', () => {
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                             addMarkerToTheMap: addMarkerOnSelectedMap,
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={jest.fn()} />
+                            <MarkerEditionForm
+                                marker={aMarker({markerId: ''})}
+                                markerCategories={[]}
+                                onCancelButton={jest.fn()}
+                            />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -366,7 +381,11 @@ describe('Marker drawer', () => {
                         <InteractiveMapContext.Provider value={interactiveMapContextValues({
                             getMarkerIcon: () => {return {icon: 'bar', color: '#FFF'}},
                         })}>
-                            <MarkerEditionForm marker={aMarker({markerId: ''})} markerCategories={[]} onCancelButton={onCancelButton} />
+                            <MarkerEditionForm
+                                marker={aMarker()}
+                                markerCategories={[]}
+                                onCancelButton={onCancelButton}
+                            />
                         </InteractiveMapContext.Provider>
                     </IntlProvider>
                 );
@@ -484,7 +503,7 @@ describe('Marker drawer', () => {
             expect(screen.getByTestId('marker-detail')).toBeInTheDocument();
         });
 
-        test('should display marker action when the marker details are displayed', async () => {
+        test('should always display the marker actions to let the cartographers edit the marker', async () => {
             render(
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
