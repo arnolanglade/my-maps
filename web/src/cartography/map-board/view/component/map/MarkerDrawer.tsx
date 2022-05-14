@@ -84,23 +84,21 @@ const MarkerTitle: React.FC<{ icon: string }> = ({icon, children}) => (
 
 export const MarkerDetail: React.FC<{
     marker: Marker,
+    markerCategories: MarkerCategory[],
     isMarkerActionsDisplayed: boolean
     isPremiumActionsDisplayed: boolean
 }> = ({
     marker,
+    markerCategories,
     isMarkerActionsDisplayed,
     isPremiumActionsDisplayed,
 }) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
 
-    if (!marker) {
-        return null;
-    }
-
     return (
         <span data-testid="marker-detail">
-            <MarkerTitle icon={marker.icon(context.markerCategories).icon}>
+            <MarkerTitle icon={marker.icon(markerCategories).icon}>
                 <CopyTextToClipboard
                     text={marker.name()}
                     onCopy={() => toast.success(formatMessage({id: 'copied'}))}
@@ -426,6 +424,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                 <MarkerDetail
                     data-testid="marker-detail"
                     marker={context.openedMarker}
+                    markerCategories={context.markerCategories}
                     isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
                 />
@@ -468,6 +467,7 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
                 context.openedMarker &&
                 <MarkerDetail
                     marker={context.openedMarker}
+                    markerCategories={context.markerCategories}
                     isMarkerActionsDisplayed={false}
                     isPremiumActionsDisplayed={false}
                 />

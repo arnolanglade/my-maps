@@ -20,6 +20,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker()}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -34,6 +35,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker({categories: []})}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -48,6 +50,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker({address: ''})}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -62,6 +65,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker({description: ''})}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -76,6 +80,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker({link: ''})}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -90,6 +95,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker({accessibleThroughLink: false})}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -107,6 +113,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker({accessibleThroughLink: true})}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
@@ -125,6 +132,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker({hideOnMapAccessibleThroughLink: true})}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
@@ -143,6 +151,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker({hideOnMapAccessibleThroughLink: false})}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                         />
@@ -158,6 +167,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker()}
+                        markerCategories={[]}
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                     />
@@ -175,6 +185,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker()}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
@@ -194,6 +205,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker()}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
@@ -215,6 +227,7 @@ describe('Marker drawer', () => {
                     })}>
                         <MarkerDetail
                             marker={aMarker()}
+                            markerCategories={[]}
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                         />
@@ -232,6 +245,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker()}
+                        markerCategories={[]}
                         isMarkerActionsDisplayed={true}
                         isPremiumActionsDisplayed={true}
                     />
@@ -246,6 +260,7 @@ describe('Marker drawer', () => {
                 <IntlProvider>
                     <MarkerDetail
                         marker={aMarker()}
+                        markerCategories={[]}
                         isMarkerActionsDisplayed={true}
                         isPremiumActionsDisplayed={false}
                     />
