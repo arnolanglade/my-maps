@@ -1,24 +1,19 @@
 import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState,} from "react";
-import {FormattedMessage, useIntl} from "react-intl";
+import {FormattedMessage} from "react-intl";
 import {MapEvent,} from "react-map-gl";
 import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 import {Map, MapViewport} from "../../../domain/map/map";
-import {Marker} from "../../../domain/map/marker";
+import {Icon, Marker} from "../../../domain/map/marker";
 import * as usecase from "../../../services/map";
+import {associateAssetsToMarker} from "../../../services/map";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import {askForAllCategories} from "../../../services/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
-import {associateAssetsToMarker} from "../../../services/map";
 import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
 import {NotificationBar, useNotification} from "../../../../../application/notifications";
-
-type Icon = {
-    color: string,
-    icon: string,
-}
 
 export const useOpenedMap = (openedMap: Map) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();

@@ -1,6 +1,7 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {Marker, MarkerAssetState, MarkerState} from "./marker";
 import {MarkerCategory} from "../marker-category/marker-category";
+import {aMarkerCategory} from "../marker-category/marker-category.test";
 
 export const aMarker = (state: Partial<MarkerState> = {}) => new Marker({
     ...{
@@ -290,5 +291,33 @@ describe('Marker model', () => {
                 height: 20,
             }
         ]);
+    });
+
+    test('should return the default marker if the marker categories does not match an existing marker categories', async () => {
+        const marker = aMarker({
+            categories: ['museum'],
+        });
+
+        expect(marker.icon([
+            aMarkerCategory({code: 'bar', icon: 'bar'}),
+            aMarkerCategory({code: 'pub', icon: 'pub'}),
+        ])).toEqual({
+            icon: 'marker',
+            color: '#2196F3',
+        });
+    });
+
+    test('should find the icon from the given marker categories that match the first marker category code', async () => {
+        const marker = aMarker({
+            categories: ['museum', 'pub'],
+        });
+
+        expect(marker.icon([
+            aMarkerCategory({code: 'restaurant', icon: 'restaurant'}),
+            aMarkerCategory({code: 'pub', icon: 'beer', iconColor: '#FF0000'}),
+        ])).toEqual({
+            icon: 'beer',
+            color: '#FF0000',
+        });
     });
 });

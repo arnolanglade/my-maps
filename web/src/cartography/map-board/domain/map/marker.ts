@@ -25,6 +25,11 @@ export type MarkerState = {
     markerGallery: AssetState[],
 }
 
+export type Icon = {
+    color: string,
+    icon: string,
+}
+
 export class Marker {
     constructor( private readonly state: MarkerState) {}
 
@@ -177,5 +182,25 @@ export class Marker {
 
     public addedAt(): Date {
         return new Date(this.state.addedAt);
+    }
+
+    public icon(markerCategories: MarkerCategory[]): Icon {
+        for(const categoryCode in this.state.categories){
+            const markerCategory = markerCategories.filter(
+                (category: MarkerCategory) => category.code === this.state.categories[categoryCode] && category.icon !== ''
+            ).shift();
+
+            if(markerCategory) {
+                return {
+                    icon: markerCategory.icon,
+                    color: markerCategory.iconColor,
+                };
+            }
+        }
+
+        return {
+            icon: 'marker',
+            color: '#2196F3',
+        };
     }
 }
