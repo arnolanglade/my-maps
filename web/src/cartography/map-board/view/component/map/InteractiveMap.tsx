@@ -3,7 +3,7 @@ import {FormattedMessage} from "react-intl";
 import {MapEvent,} from "react-map-gl";
 import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
 import {Map, MapViewport} from "../../../domain/map/map";
-import {Icon, Marker} from "../../../domain/map/marker";
+import {Marker} from "../../../domain/map/marker";
 import * as usecase from "../../../services/map";
 import {associateAssetsToMarker} from "../../../services/map";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";

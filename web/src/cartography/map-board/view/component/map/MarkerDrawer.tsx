@@ -245,7 +245,6 @@ export const MarkerEditionForm: React.FC<{
     onSaveMarker: (marker: Marker) => void,
 }> = ({marker, markerCategories, onCancelMarkerEdition, onSaveMarker}) => {
     const {formatMessage} = useIntl();
-    const context = useContext(InteractiveMapContext);
     const [currentMarker, setMarker] = useState<Marker>(marker);
 
     const getMarkerCategories = (marker: Marker) => {
