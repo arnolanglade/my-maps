@@ -248,10 +248,6 @@ export const MarkerEditionForm: React.FC<{
     const context = useContext(InteractiveMapContext);
     const [currentMarker, setMarker] = useState<Marker>(marker);
 
-    if (!marker) {
-        return null;
-    }
-
     const getMarkerCategories = (marker: Marker) => {
         return markerCategories
             .filter((category: MarkerCategory) => currentMarker.categories().includes(category.code))
