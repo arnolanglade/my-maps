@@ -88,12 +88,14 @@ export const MarkerDetail: React.FC<{
     isMarkerActionsDisplayed: boolean
     isPremiumActionsDisplayed: boolean
     onDeleteMarker?: () => void,
+    onEnableEditionForm?: () => void,
 }> = ({
     marker,
     markerCategories,
     isMarkerActionsDisplayed,
     isPremiumActionsDisplayed,
     onDeleteMarker,
+    onEnableEditionForm,
 }) => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
@@ -127,7 +129,7 @@ export const MarkerDetail: React.FC<{
                             data-testid="enable-edition-mode-action"
                             color="primary"
                             variant="contained"
-                            onClick={context.enableMarkerEdition}
+                            onClick={onEnableEditionForm}
                             startIcon={<Edit />}
                         >
                             <FormattedMessage id="edit" />
@@ -430,6 +432,7 @@ export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
                     isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
                     onDeleteMarker={context.deleteMarkerFromTheMap}
+                    onEnableEditionForm={context.enableMarkerEdition}
                 />
             )
         }

@@ -24,6 +24,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -40,6 +41,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -56,6 +58,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -72,6 +75,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -88,6 +92,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -104,6 +109,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -123,6 +129,7 @@ describe('Marker drawer', () => {
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                             onDeleteMarker={jest.fn()}
+                            onEnableEditionForm={jest.fn()}
                         />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -143,6 +150,7 @@ describe('Marker drawer', () => {
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                             onDeleteMarker={jest.fn()}
+                            onEnableEditionForm={jest.fn()}
                         />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -163,6 +171,7 @@ describe('Marker drawer', () => {
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={false}
                             onDeleteMarker={jest.fn()}
+                            onEnableEditionForm={jest.fn()}
                         />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -180,6 +189,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -199,6 +209,7 @@ describe('Marker drawer', () => {
                             isPremiumActionsDisplayed={false}
                             isMarkerActionsDisplayed={true}
                             onDeleteMarker={jest.fn()}
+                            onEnableEditionForm={jest.fn()}
                         />
                     </InteractiveMapContext.Provider>
                 </IntlProvider>
@@ -208,26 +219,23 @@ describe('Marker drawer', () => {
         });
 
         test('should enable the edition mode', async () => {
-            const enableMarkerEdition = jest.fn()
+            const onEnableEditionForm = jest.fn()
             render(
                 <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        enableMarkerEdition: enableMarkerEdition,
-                    })}>
-                        <MarkerDetail
-                            marker={aMarker()}
-                            markerCategories={[]}
-                            isPremiumActionsDisplayed={false}
-                            isMarkerActionsDisplayed={true}
-                            onDeleteMarker={jest.fn()}
-                        />
-                    </InteractiveMapContext.Provider>
+                    <MarkerDetail
+                        marker={aMarker()}
+                        markerCategories={[]}
+                        isPremiumActionsDisplayed={false}
+                        isMarkerActionsDisplayed={true}
+                        onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={onEnableEditionForm}
+                    />
                 </IntlProvider>
             );
 
-            fireEvent.click(screen.getByTestId('enable-edition-mode-action'));
+            fireEvent.click(screen.getByText('Edit'));
 
-            expect(enableMarkerEdition).toHaveBeenCalled();
+            expect(onEnableEditionForm).toHaveBeenCalled();
         });
 
         test('should delete the marker', async () => {
@@ -240,6 +248,7 @@ describe('Marker drawer', () => {
                         isPremiumActionsDisplayed={false}
                         isMarkerActionsDisplayed={true}
                         onDeleteMarker={onDeleteMarker}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -258,6 +267,7 @@ describe('Marker drawer', () => {
                         isMarkerActionsDisplayed={true}
                         isPremiumActionsDisplayed={true}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
@@ -274,6 +284,7 @@ describe('Marker drawer', () => {
                         isMarkerActionsDisplayed={true}
                         isPremiumActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
                     />
                 </IntlProvider>
             );
