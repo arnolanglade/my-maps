@@ -118,7 +118,7 @@ describe('useOpenedMap', () => {
             const marker = aMarker({markerId: 'custom-marker-id'});
 
             act(() => {
-                result.current.openMarkerDrawer(marker);
+                result.current.openMarkerDrawer(marker); // todo: temporal coupling
                 result.current.enableMarkerEdition();
             })
 
@@ -289,18 +289,17 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
 
-        // todo: refresh
+        // todo: test refreshMap
     });
 
     describe('Marker deletion', () => {
-        // todo: wee should give the marker to deleteMarkerFromTheMap instead of openMarkerDrawer
         test('the cartographer should be notified if the marker has been well deleted',  async () => {
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
-                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
             result.current.deleteMarkerFromTheMap();
@@ -315,7 +314,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
-                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
             result.current.deleteMarkerFromTheMap();
@@ -333,7 +332,7 @@ describe('useOpenedMap', () => {
 
             const marker = aMarker({markerId: 'marker-id'});
             act(() => {
-                result.current.openMarkerDrawer(marker)
+                result.current.openMarkerDrawer(marker) // todo: temporal coupling
             })
 
             result.current.deleteMarkerFromTheMap();
@@ -342,12 +341,10 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerDrawerOpened()).toEqual(false);
         });
 
-        // todo: refresh
+        // todo: test refresh
     });
 
-
     describe('Add asset to marker', () => {
-        // todo: wee should give the marker to addAssetToMaker instead of openMarkerDrawer
         test('the cartographer should be notified when assets has been well added to the marker',  async () => {
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
@@ -356,7 +353,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
-                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
             result.current.addAssetToMaker(['assetId']);
@@ -371,7 +368,7 @@ describe('useOpenedMap', () => {
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
 
             act(() => {
-                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'}))
+                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
             result.current.addAssetToMaker(['assetId']);
@@ -389,7 +386,7 @@ describe('useOpenedMap', () => {
 
             const marker = aMarker({markerId: 'marker-id'});
             act(() => {
-                result.current.openMarkerDrawer(marker)
+                result.current.openMarkerDrawer(marker) // todo: temporal coupling
             })
 
             result.current.addAssetToMaker(['assetId']);
@@ -398,7 +395,5 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
-
-        // todo: refresh
     });
 });
