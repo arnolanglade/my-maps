@@ -234,63 +234,14 @@ export const InteractiveMapContext = React.createContext<{
 });
 
 export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
-    const {
-        map,
-        markerCategories,
-        selectedMarkerCategories,
-        isMarkerCategoriesDrawerOpened,
-        openedMarker,
-        searchResult,
-        defaultMapViewport,
-        isMarkerEditionModeEnabled,
-        notification,
-        toggleSelectedMarkerCategories,
-        openSelectedMarkerCategoriesDrawer,
-        closeSelectedMarkerCategoriesDrawer,
-        addMarkerManually,
-        openMarkerDrawer,
-        isDraggableMarker,
-        closeMarkerDrawer,
-        openSearchResultDrawer,
-        enableMarkerEdition,
-        moveMarker,
-        isMarkerDrawerOpened,
-        saveMaker,
-        deleteMarkerFromTheMap,
-        addAssetToMaker,
-        cancelMarkerEdition,
-    } = useOpenedMap(openedMap);
+    const {notification, ...openMapHook} = useOpenedMap(openedMap);
 
-    if (!map) {
+    if (!openMapHook.map) {
         return null;
     }
 
     return (
-        <InteractiveMapContext.Provider value={{
-            map,
-            markerCategories,
-            selectedMarkerCategories,
-            isMarkerCategoriesDrawerOpened,
-            openedMarker,
-            searchResult,
-            defaultMapViewport,
-            isMarkerEditionModeEnabled,
-            toggleSelectedMarkerCategories,
-            openSelectedMarkerCategoriesDrawer,
-            closeSelectedMarkerCategoriesDrawer,
-            addMarkerManually,
-            openMarkerDrawer,
-            isDraggableMarker,
-            closeMarkerDrawer,
-            openSearchResultDrawer,
-            enableMarkerEdition,
-            moveMarker,
-            isMarkerDrawerOpened,
-            saveMaker,
-            deleteMarkerFromTheMap,
-            addAssetToMaker,
-            cancelMarkerEdition,
-        }}>
+        <InteractiveMapContext.Provider value={{...openMapHook}}>
             {children}
             <NotificationBar notification={notification}  />
         </InteractiveMapContext.Provider>
