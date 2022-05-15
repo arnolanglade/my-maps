@@ -1,0 +1,178 @@
+import {Map, MapViewport} from "../../../domain/map/map";
+import {useNotification} from "../../../../../application/notifications";
+import React, {useCallback, useEffect, useState} from "react";
+import {Marker} from "../../../domain/map/marker";
+import {MarkerCategory} from "../../../domain/marker-category/marker-category";
+import * as usecase from "../../../services/map";
+import {associateAssetsToMarker} from "../../../services/map";
+import {askForAllCategories} from "../../../services/marker-category";
+
+export const useOpenedMap = (openedMap: Map) => {
+    const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
+    const [map, setMap] = useState<Map>(openedMap);
+    const [openedMarker, setOpenedMarker] = useState<Marker>();
+    const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
+    const [searchResult, setSearchResult] = useState<Marker>();
+    const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
+    const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
+    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
+
+    /** @private */
+    const refreshMap = (map: Map, marker: Marker) => {
+        setMap(map);
+        setSelectedMarkerCategories(map.markerCategories()
+            .filter((categoryCode: string) => selectedMarkerCategories.includes(categoryCode) || marker.categories().includes(categoryCode)));
+    };
+
+    /** @private */
+    const disableMarkerEdition = () => {
+        setIsMarkerEditionModeEnabled(false)
+    };
+
+    /** @private */
+    const addMarkerToTheMap = async (marker: Marker) => {
+        const newMap = await usecase.addMarkerToMap(map.mapId(), marker);
+        openMarkerDrawer(newMap.getLastAddedMarker());
+        sendSuccessNotification('cartography.markerHasBeenAddedToMap');
+
+        return newMap;
+    }
+
+    /** @private */
+    const editMarkerOnTheMap = async (marker: Marker) => {
+        const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
+        openMarkerDrawer(newMap.getMarkerById(marker.markerId()));
+        sendSuccessNotification('cartography.markerHasBeenEdited');
+
+        return newMap;
+    }
+
+    const openMarkerDrawer = (marker?: Marker) => {
+        setOpenedMarker(marker);
+        disableMarkerEdition();
+        closeSelectedMarkerCategoriesDrawer();
+    };
+
+    const isMarkerDrawerOpened = (): boolean => {
+        return Boolean(openedMarker);
+    };
+
+    const closeMarkerDrawer = useCallback(() => {
+        setOpenedMarker(undefined);
+        setSearchResult(undefined);
+        disableMarkerEdition();
+    }, [setOpenedMarker]);
+
+    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
+        setSearchResult(searchResult?.move(newLatitude, newLongitude))
+        setOpenedMarker(marker.move(newLatitude, newLongitude));
+        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+    };
+
+    const isDraggableMarker = (marker: Marker): boolean => {
+        return marker.isIdentifiedBy(openedMarker?.markerId()) && isMarkerEditionModeEnabled;
+    }
+
+    const addMarkerManually = (marker: Marker) => {
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+        setMap(map.addMarker(marker));
+    };
+
+    const openSearchResultDrawer = (marker: Marker) => {
+        setSearchResult(marker);
+        setOpenedMarker(marker);
+        enableMarkerEdition();
+    };
+
+    const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
+
+    const openSelectedMarkerCategoriesDrawer = () => {
+        setMarkerCategoriesDrawerState(true);
+        closeMarkerDrawer();
+    };
+
+    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
+
+    const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
+
+    const cancelMarkerEdition = () => {
+        openedMarker?.isAddedToTheMap() ? disableMarkerEdition() : closeMarkerDrawer();
+    };
+
+    const saveMaker = async (marker: Marker) => {
+        try {
+            const newMap = marker.isAddedToTheMap() ? await editMarkerOnTheMap(marker) : await addMarkerToTheMap(marker);
+            refreshMap(newMap, marker);
+        } catch (e) {
+            sendErrorNotification('formSubmissionError');
+        }
+    }
+
+    const deleteMarkerFromTheMap = async () => {
+        if (!openedMarker) return;
+        try {
+            const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
+            refreshMap(newMap, openedMarker);
+            closeMarkerDrawer();
+            sendSuccessNotification('cartography.markerHasBeenDeletedFromMap');
+        } catch (e) {
+            sendErrorNotification('formSubmissionError');
+        }
+    }
+
+    const addAssetToMaker = async (selectedAssets: string[]) => {
+        if (!openedMarker) return;
+        try {
+            const map = await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
+            setMap(map);
+            setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
+            sendSuccessNotification('cartography.assetAssociatedToMarker');
+        } catch (error) {
+            sendErrorNotification('formSubmissionError');
+        }
+    }
+
+    const mapId = openedMap.mapId();
+    useEffect(() => {
+        setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+        setMap(openedMap);
+        setSelectedMarkerCategories(openedMap.markerCategories());
+        closeMarkerDrawer();
+    }, [openedMap, mapId, closeMarkerDrawer]);
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const markerCategories = await askForAllCategories();
+            setMarkerCategories(markerCategories);
+        })();
+    }, []);
+
+    return {
+        map,
+        markerCategories,
+        selectedMarkerCategories,
+        isMarkerCategoriesDrawerOpened,
+        openedMarker,
+        searchResult,
+        defaultMapViewport,
+        isMarkerEditionModeEnabled,
+        notification,
+        toggleSelectedMarkerCategories,
+        openSelectedMarkerCategoriesDrawer,
+        closeSelectedMarkerCategoriesDrawer,
+        addMarkerManually,
+        openMarkerDrawer,
+        isDraggableMarker,
+        closeMarkerDrawer,
+        openSearchResultDrawer,
+        enableMarkerEdition,
+        moveMarker, // todo
+        isMarkerDrawerOpened,
+        saveMaker,
+        deleteMarkerFromTheMap,
+        addAssetToMaker,
+        cancelMarkerEdition,
+    }
+}

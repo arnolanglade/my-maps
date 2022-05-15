@@ -1,11 +1,11 @@
 import React from 'react';
-import {useOpenedMap} from "./InteractiveMap";
 import {aMap, aMapResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
 import {aMarker, aMarkerResponse, aSearchResultMarker} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
+import {useOpenedMap} from "./InteractiveMapContext";
 
 const renderMapHook = async (map) => {
     const result = renderHook(() => useOpenedMap(map));
