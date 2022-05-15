@@ -5,9 +5,9 @@ import {OpenSelectAssetDialogButton, SelectAssetDialog} from "./SelectAssetDialo
 import {HttpMock} from "../../../../../setupTests";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "../../../domain/map/marker.test";
-import {InteractiveMapProvider} from "./InteractiveMap";
 import {aMap} from "../../../domain/map/map.test";
 import {aMapGallery} from "../../../domain/map-gallery/map-gallery.test";
+import {InteractiveMapProvider} from "./InteractiveMapContext";
 
 describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {

@@ -10,13 +10,14 @@ import {MapActions,} from "../component/map/MapActions";
 import {AuthContext} from "../../../../application/auth";
 import MapListDrawer from "../component/map/MapListDrawer";
 import {EditionMarkerDrawer} from "../component/map/marker/MarkerDrawer";
-import {InteractiveMap, InteractiveMapProvider} from "../component/map/InteractiveMap";
+import {InteractiveMap} from "../component/map/InteractiveMap";
 import MapDialog from "../component/map/MapDialog";
 import {MapTitle} from "../component/map/MapTitle";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../component/marker-category/MarkerCategoryFilterDrawer";
 import {useIsMobileDevice} from "../../../common";
+import {InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
 const MapBoard: React.FC = () => {
     const {formatMessage} = useIntl();

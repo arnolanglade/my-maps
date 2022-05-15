@@ -1,13 +1,14 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {AppBar, IconButton, Toolbar, Typography} from "@material-ui/core";
 import {ReadOnlyMarkerDrawer} from "../component/map/marker/MarkerDrawer";
-import {InteractiveMapContext, InteractiveMapProvider, MapWithMarker} from "../component/map/InteractiveMap";
+import {InteractiveMapContext, MapWithMarker} from "../component/map/InteractiveMap";
 import {AppContent} from "../../../common";
 import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";
 import {getMapAccessibleThroughLink} from "../../services/map";
 import {Menu} from "@material-ui/icons";
 import {Map} from "../../domain/map/map";
 import {useParams} from "react-router-dom";
+import {InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
 const MapName: React.FC = () => {
     const context = useContext(InteractiveMapContext);

@@ -1,11 +1,12 @@
 import {Map, MapViewport} from "../../../domain/map/map";
-import {useNotification} from "../../../../../application/notifications";
+import {NotificationBar, useNotification} from "../../../../../application/notifications";
 import React, {useCallback, useEffect, useState} from "react";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {associateAssetsToMarker} from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
+import {InteractiveMapContext} from "./InteractiveMap";
 
 export const useOpenedMap = (openedMap: Map) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
@@ -176,3 +177,17 @@ export const useOpenedMap = (openedMap: Map) => {
         cancelMarkerEdition,
     }
 }
+export const InteractiveMapProvider: React.FC<{ openedMap: Map }> = ({children, openedMap}) => {
+    const {notification, ...openMapHook} = useOpenedMap(openedMap);
+
+    if (!openMapHook.map) {
+        return null;
+    }
+
+    return (
+        <InteractiveMapContext.Provider value={{...openMapHook}}>
+            {children}
+            <NotificationBar notification={notification}/>
+        </InteractiveMapContext.Provider>
+    );
+};

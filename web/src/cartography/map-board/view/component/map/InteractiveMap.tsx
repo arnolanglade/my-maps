@@ -10,8 +10,6 @@ import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./marker/MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
-import {NotificationBar} from "../../../../../application/notifications";
-import {useOpenedMap} from "./InteractiveMapContext";
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
@@ -62,21 +60,6 @@ export const InteractiveMapContext = React.createContext<{
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
 });
-
-export const InteractiveMapProvider: React.FC<{openedMap: Map}> = ({children, openedMap}) => {
-    const {notification, ...openMapHook} = useOpenedMap(openedMap);
-
-    if (!openMapHook.map) {
-        return null;
-    }
-
-    return (
-        <InteractiveMapContext.Provider value={{...openMapHook}}>
-            {children}
-            <NotificationBar notification={notification}  />
-        </InteractiveMapContext.Provider>
-    );
-};
 
 export const MapWithoutMarker: React.FC = () => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({
