@@ -61,6 +61,21 @@ export const aMapResponse = (state = {}): MapState => ({
     ...state
 });
 
+export const aMapListResponse = (state = {}): MapState => ({
+    ...{
+        mapId: 'mapId',
+        owner: 'arn0',
+        name: 'map name',
+        description: 'description',
+        cartographersAllowedToEditMap: ['billy'],
+        accessibleThroughLink: false,
+        tag: 'city',
+        markers: [],
+        markerCategories: [],
+    },
+    ...state
+});
+
 describe('Map', () => {
     test('should initialize a map',  () => {
         expect(Map.create()).toEqual(

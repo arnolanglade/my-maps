@@ -4,12 +4,13 @@ import React, {useCallback, useEffect, useState} from "react";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
-import {associateAssetsToMarker} from "../../../services/map";
+import {associateAssetsToMarker, getMapList} from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 
-export const useOpenedMap = (openedMap: Map) => {
+export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(openedMap);
+    const [maps, setMaps] = useState<Map[]>();
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
@@ -146,11 +147,17 @@ export const useOpenedMap = (openedMap: Map) => {
         (async (): Promise<void> => {
             const markerCategories = await askForAllCategories();
             setMarkerCategories(markerCategories);
+
+            if (!isReadOnlyMap) {
+                const maps = await getMapList();
+                setMaps(maps);
+            }
         })();
     }, []);
 
     return {
         map,
+        maps,
         markerCategories,
         selectedMarkerCategories,
         isMarkerCategoriesDrawerOpened,
@@ -228,7 +235,7 @@ export const InteractiveMapContext = React.createContext<{
 });
 
 export const InteractiveMapProvider: React.FC<{ openedMap: Map }> = ({children, openedMap}) => {
-    const {notification, ...openMapHook} = useOpenedMap(openedMap);
+    const {notification, ...openMapHook} = useOpenedMap(openedMap, true);
 
     if (!openMapHook.map) {
         return null;

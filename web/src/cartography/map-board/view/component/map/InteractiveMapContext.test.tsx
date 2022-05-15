@@ -1,5 +1,5 @@
 import React from 'react';
-import {aMap, aMapResponse} from "../../../domain/map/map.test";
+import {aMap, aMapListResponse, aMapResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
 import {renderHook, act} from "@testing-library/react-hooks";
 import {aMarker, aMarkerResponse, aSearchResultMarker} from "../../../domain/map/marker.test";
@@ -7,8 +7,8 @@ import {errorNotification, successNotification} from "../../../../../application
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 import {useOpenedMap} from "./InteractiveMapContext";
 
-const renderMapHook = async (map) => {
-    const result = renderHook(() => useOpenedMap(map));
+const renderMapHook = async (map, isReadOnlyMap = false) => {
+    const result = renderHook(() => useOpenedMap(map, isReadOnlyMap));
     await result.waitForNextUpdate();
 
     return result;
@@ -17,6 +17,11 @@ const renderMapHook = async (map) => {
 describe('useOpenedMap', () => {
     beforeEach(() => {
         HttpMock.onGet('/categories').reply(200, [aMarkerCategoryResponse()]);
+
+        HttpMock.onGet('/maps').reply(200, [
+            aMapListResponse({name: 'Bons plans Nantes'}),
+            aMapListResponse({name: 'Bons plans Bordeaux'}),
+        ]);
     });
 
     describe('Initialization', () => {
@@ -24,6 +29,21 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook(aMap());
 
             expect(result.current.markerCategories).toEqual([aMarkerCategory()]);
+        });
+        
+        test('it loads all cartographer"s maps for editable map',  async () => {
+            const { result } = await renderMapHook(aMap());
+
+            expect(result.current.maps).toEqual([
+                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+            ]);
+        });
+
+        test('it does not load cartographer"s maps for read only map',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            expect(result.current.maps).toEqual(undefined);
         });
 
         test('it initialize the map',  async () => {
