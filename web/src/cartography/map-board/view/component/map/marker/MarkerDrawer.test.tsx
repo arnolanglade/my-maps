@@ -3,9 +3,9 @@ import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {EditionMarkerDrawer, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../../../../application/i18n";
 import {aMarker} from "../../../../domain/map/marker.test";
-import {InteractiveMapContext} from "../InteractiveMap";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {AuthContext} from "../../../../../../application/auth";
+import {InteractiveMapContext} from "../InteractiveMapContext";
 
 describe('Marker drawer', () => {
     describe('Read Only Marker Drawer', () => {

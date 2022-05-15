@@ -2,11 +2,11 @@ import React from 'react';
 import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import MarkerCategoryFilterDrawer, {OpenMarkerCategoryFilterDrawerButton} from "./MarkerCategoryFilterDrawer";
 import {aMap} from "../../../domain/map/map.test";
-import {InteractiveMapContext} from "../map/InteractiveMap";
 import IntlProvider from "../../../../../application/i18n";
 import userEvent from "@testing-library/user-event";
 import {interactiveMapContextValues} from "../map/InteractiveMap.test";
 import {aMarkerCategory} from "../../../domain/marker-category/marker-category.test";
+import {InteractiveMapContext} from "../map/InteractiveMapContext";
 
 describe('Marker category Drawer', () => {
     describe('Open Drawer Button', () => {

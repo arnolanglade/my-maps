@@ -2,11 +2,11 @@ import React, {useContext} from "react";
 import {ChevronLeft} from "@material-ui/icons";
 import {Divider, Hidden, IconButton as Icon, Paper, styled,} from "@material-ui/core";
 import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
-import {InteractiveMapContext} from "../InteractiveMap";
 import {AuthContext} from "../../../../../../application/auth";
 import {desktopDrawerWidth} from "../../../../../common/Drawer";
 import {MarkerDetail} from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
+import {InteractiveMapContext} from "../InteractiveMapContext";
 
 const CloseMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);

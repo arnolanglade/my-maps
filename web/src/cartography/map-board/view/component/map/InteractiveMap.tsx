@@ -10,56 +10,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./marker/MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
-
-export const InteractiveMapContext = React.createContext<{
-    map: Map,
-    markerCategories: MarkerCategory[],
-    selectedMarkerCategories: string[],
-    isMarkerCategoriesDrawerOpened: boolean,
-    openedMarker?: Marker,
-    searchResult?: Marker,
-    defaultMapViewport: MapViewport,
-    isMarkerEditionModeEnabled: boolean,
-    toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
-    openSelectedMarkerCategoriesDrawer: () => void,
-    closeSelectedMarkerCategoriesDrawer: () => void,
-    openMarkerDrawer: (marker?: Marker) => void,
-    addMarkerManually: (marker: Marker) => void,
-    isDraggableMarker: (marker: Marker) => boolean,
-    closeMarkerDrawer: () => void,
-    openSearchResultDrawer: (marker: Marker) => void,
-    enableMarkerEdition: () => void,
-    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
-    isMarkerDrawerOpened: () => boolean,
-    saveMaker: (marker: Marker) => void,
-    deleteMarkerFromTheMap: () => void,
-    addAssetToMaker: (selectedAssets: string[]) => void,
-    cancelMarkerEdition: () => void,
-}>({
-    map: Map.create(),
-    markerCategories: [],
-    selectedMarkerCategories: [],
-    isMarkerCategoriesDrawerOpened: false,
-    openedMarker: undefined,
-    searchResult: undefined,
-    defaultMapViewport: {width: 1, height: 1},
-    isMarkerEditionModeEnabled: false,
-    toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
-    openSelectedMarkerCategoriesDrawer: () => {},
-    closeSelectedMarkerCategoriesDrawer: () => {},
-    addMarkerManually: (marker: Marker) => {},
-    openMarkerDrawer: (marker?: Marker) => {},
-    isDraggableMarker: (marker?: Marker) => false,
-    closeMarkerDrawer: () => {},
-    openSearchResultDrawer: (marker: Marker) => {},
-    enableMarkerEdition: () => {},
-    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
-    isMarkerDrawerOpened: () => false,
-    saveMaker: (marker: Marker) => {},
-    deleteMarkerFromTheMap: () => {},
-    addAssetToMaker: (selectedAssets: string[]) => {},
-    cancelMarkerEdition: () => {},
-});
+import {InteractiveMapContext} from "./InteractiveMapContext";
 
 export const MapWithoutMarker: React.FC = () => {
     const [mapViewport, setMapViewport] = useState<MapViewport>({

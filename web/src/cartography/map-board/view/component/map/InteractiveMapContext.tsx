@@ -6,7 +6,6 @@ import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {associateAssetsToMarker} from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
-import {InteractiveMapContext} from "./InteractiveMap";
 
 export const useOpenedMap = (openedMap: Map) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
@@ -177,6 +176,57 @@ export const useOpenedMap = (openedMap: Map) => {
         cancelMarkerEdition,
     }
 }
+
+export const InteractiveMapContext = React.createContext<{
+    map: Map,
+    markerCategories: MarkerCategory[],
+    selectedMarkerCategories: string[],
+    isMarkerCategoriesDrawerOpened: boolean,
+    openedMarker?: Marker,
+    searchResult?: Marker,
+    defaultMapViewport: MapViewport,
+    isMarkerEditionModeEnabled: boolean,
+    toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
+    openSelectedMarkerCategoriesDrawer: () => void,
+    closeSelectedMarkerCategoriesDrawer: () => void,
+    openMarkerDrawer: (marker?: Marker) => void,
+    addMarkerManually: (marker: Marker) => void,
+    isDraggableMarker: (marker: Marker) => boolean,
+    closeMarkerDrawer: () => void,
+    openSearchResultDrawer: (marker: Marker) => void,
+    enableMarkerEdition: () => void,
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
+    isMarkerDrawerOpened: () => boolean,
+    saveMaker: (marker: Marker) => void,
+    deleteMarkerFromTheMap: () => void,
+    addAssetToMaker: (selectedAssets: string[]) => void,
+    cancelMarkerEdition: () => void,
+}>({
+    map: Map.create(),
+    markerCategories: [],
+    selectedMarkerCategories: [],
+    isMarkerCategoriesDrawerOpened: false,
+    openedMarker: undefined,
+    searchResult: undefined,
+    defaultMapViewport: {width: 1, height: 1},
+    isMarkerEditionModeEnabled: false,
+    toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
+    openSelectedMarkerCategoriesDrawer: () => {},
+    closeSelectedMarkerCategoriesDrawer: () => {},
+    addMarkerManually: (marker: Marker) => {},
+    openMarkerDrawer: (marker?: Marker) => {},
+    isDraggableMarker: (marker?: Marker) => false,
+    closeMarkerDrawer: () => {},
+    openSearchResultDrawer: (marker: Marker) => {},
+    enableMarkerEdition: () => {},
+    moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
+    isMarkerDrawerOpened: () => false,
+    saveMaker: (marker: Marker) => {},
+    deleteMarkerFromTheMap: () => {},
+    addAssetToMaker: (selectedAssets: string[]) => {},
+    cancelMarkerEdition: () => {},
+});
+
 export const InteractiveMapProvider: React.FC<{ openedMap: Map }> = ({children, openedMap}) => {
     const {notification, ...openMapHook} = useOpenedMap(openedMap);
 

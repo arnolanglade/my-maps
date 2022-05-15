@@ -15,7 +15,7 @@ import {styled} from "@material-ui/core";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerIcon} from "../../../../common";
-import {InteractiveMapContext} from "./InteractiveMap";
+import {InteractiveMapContext} from "./InteractiveMapContext";
 
 const MapMarkerIcon = styled(MarkerIcon)(({theme}) => ({
     cursor: 'pointer',

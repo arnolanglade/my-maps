@@ -2,7 +2,6 @@ import React, {ReactNode, useContext} from "react";
 import {Marker} from "../../../../domain/map/marker";
 import {MarkerCategory} from "../../../../domain/marker-category/marker-category";
 import {FormattedMessage, useIntl} from "react-intl";
-import {InteractiveMapContext} from "../InteractiveMap";
 import {toast} from "react-toastify";
 import {Box, Button, Chip, Divider, List, ListItem, ListItemIcon, ListItemText, styled} from "@material-ui/core";
 import {Delete, Description, Edit, Link, Public, Room, VpnLock} from "@material-ui/icons";
@@ -11,6 +10,7 @@ import {MarkerIcon} from "../../../../../common";
 import ThumbnailGallery from "react-photo-gallery";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {MarkerTitle} from "./MarkerTitle";
+import {InteractiveMapContext} from "../InteractiveMapContext";
 
 const MarkerActionButton = styled(Button)(({theme}) => ({
     margin: theme.spacing(0.5, 0),

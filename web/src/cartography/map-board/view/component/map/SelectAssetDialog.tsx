@@ -9,7 +9,7 @@ import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 import {Marker} from "../../../domain/map/marker";
-import {InteractiveMapContext} from "./InteractiveMap";
+import {InteractiveMapContext} from "./InteractiveMapContext";
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,

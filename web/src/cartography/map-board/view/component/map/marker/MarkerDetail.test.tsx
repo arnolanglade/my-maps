@@ -2,10 +2,10 @@ import React from 'react';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../../../../../application/i18n";
 import {aMarker} from "../../../../domain/map/marker.test";
-import {InteractiveMapContext} from "../InteractiveMap";
 import {aMap} from "../../../../domain/map/map.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {MarkerDetail} from "./MarkerDetail";
+import {InteractiveMapContext} from "../InteractiveMapContext";
 
 describe('MarkerDetail', () => {
     test('should display the name of the marker', async () => {

@@ -13,7 +13,7 @@ import MarkerCategoryFilterDrawer, {
 import {HttpMock} from "../../../../../setupTests";
 import {Map} from "../../../domain/map/map";
 import {aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
-import {InteractiveMapProvider} from "./InteractiveMapContext";
+import {InteractiveMapContext, InteractiveMapProvider} from "./InteractiveMapContext";
 
 beforeEach(() => {
     HttpMock.reset();

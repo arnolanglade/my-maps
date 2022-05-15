@@ -13,9 +13,9 @@ import {
 } from "@material-ui/core";
 import {ChevronLeft, FilterList} from "@material-ui/icons";
 import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../../../common";
-import {InteractiveMapContext} from "../map/InteractiveMap";
 import {FormattedMessage, useIntl} from "react-intl";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
+import {InteractiveMapContext} from "../map/InteractiveMapContext";
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
     padding: theme.spacing(1),
