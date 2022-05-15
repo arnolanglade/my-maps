@@ -4,7 +4,6 @@ import React, {useCallback, useEffect, useState} from "react";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
-import {associateAssetsToMarker, getMapList} from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 
 export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
@@ -126,13 +125,17 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     const addAssetToMaker = async (selectedAssets: string[]) => {
         if (!openedMarker) return;
         try {
-            const map = await associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
+            const map = await usecase.associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
             setMap(map);
             setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
             sendSuccessNotification('cartography.assetAssociatedToMarker');
         } catch (error) {
             sendErrorNotification('formSubmissionError');
         }
+    }
+
+    const findAllCartographerMaps = async () => {
+        setMaps(await usecase.getMapList());
     }
 
     const mapId = openedMap.mapId();
@@ -145,15 +148,13 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
 
     useEffect(() => {
         (async (): Promise<void> => {
-            const markerCategories = await askForAllCategories();
-            setMarkerCategories(markerCategories);
+            setMarkerCategories(await askForAllCategories());
 
             if (!isReadOnlyMap) {
-                const maps = await getMapList();
-                setMaps(maps);
+                await findAllCartographerMaps();
             }
         })();
-    }, []);
+    }, [isReadOnlyMap]);
 
     return {
         map,
@@ -181,6 +182,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
+        refreshCartographerMap: findAllCartographerMaps,
     }
 }
 

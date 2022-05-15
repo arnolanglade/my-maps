@@ -30,21 +30,6 @@ describe('useOpenedMap', () => {
 
             expect(result.current.markerCategories).toEqual([aMarkerCategory()]);
         });
-        
-        test('it loads all cartographer"s maps for editable map',  async () => {
-            const { result } = await renderMapHook(aMap());
-
-            expect(result.current.maps).toEqual([
-                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
-                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
-            ]);
-        });
-
-        test('it does not load cartographer"s maps for read only map',  async () => {
-            const { result } = await renderMapHook(aMap(), true);
-
-            expect(result.current.maps).toEqual(undefined);
-        });
 
         test('it initialize the map',  async () => {
             const map = aMap();
@@ -72,6 +57,38 @@ describe('useOpenedMap', () => {
             expect(result.current.openedMarker).toEqual(undefined);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
             expect(result.current.searchResult).toEqual(undefined);
+        });
+    });
+
+    describe('Cartographer\'s maps', () => {
+        test('All cartographer"s maps are loaded for editable map during the map initialization',  async () => {
+            const { result } = await renderMapHook(aMap());
+
+            expect(result.current.maps).toEqual([
+                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+            ]);
+        });
+
+        test('The cartographer\'s maps are not loaded for read only map during the map initialization',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            expect(result.current.maps).toEqual(undefined);
+        });
+
+        test('It load all cartographer\'s maps',  async () => {
+            HttpMock.onGet('/maps').reply(200, [
+                aMapListResponse({name: 'Bons plans'}),
+            ]);
+
+            const { result, waitForNextUpdate } = await renderMapHook(aMap(), true);
+
+            result.current.refreshCartographerMap()
+            await waitForNextUpdate();
+
+            expect(result.current.maps).toEqual([
+                aMap({name: 'Bons plans', markers: [], markerCategories: []}),
+            ]);
         });
     });
 
