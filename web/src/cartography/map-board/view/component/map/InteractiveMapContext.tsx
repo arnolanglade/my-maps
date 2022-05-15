@@ -168,7 +168,7 @@ export const useOpenedMap = (openedMap: Map) => {
         closeMarkerDrawer,
         openSearchResultDrawer,
         enableMarkerEdition,
-        moveMarker, // todo
+        moveMarker, // todo: test it/remove it
         isMarkerDrawerOpened,
         saveMaker,
         deleteMarkerFromTheMap,

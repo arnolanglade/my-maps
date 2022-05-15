@@ -20,13 +20,39 @@ describe('useOpenedMap', () => {
     });
 
     describe('Initialization', () => {
-        test('it loads all marker categories',  async () => {
+        test('it loads all available marker categories',  async () => {
             const { result } = await renderMapHook(aMap());
 
             expect(result.current.markerCategories).toEqual([aMarkerCategory()]);
         });
 
-        // todo: send useEffet
+        test('it initialize the map',  async () => {
+            const map = aMap();
+            const { result } = await renderMapHook(map);
+
+            expect(result.current.map).toEqual(map);
+        });
+
+        test('The default selected marker categories are the map ones',  async () => {
+            const { result } = await renderMapHook(aMap({markerCategories: ['restaurant']}));
+
+            expect(result.current.selectedMarkerCategories).toEqual(['restaurant']);
+        });
+
+        test('The default selected marker categories are the map ones',  async () => {
+            const map = aMap();
+            const { result } = await renderMapHook(map);
+
+            expect(result.current.defaultMapViewport).toEqual(map.refreshViewport({width: 1024, height: 768}));
+        });
+
+        test('The marker drawer is closed before opening the map',  async () => {
+            const { result } = await renderMapHook(aMap());
+
+            expect(result.current.openedMarker).toEqual(undefined);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+            expect(result.current.searchResult).toEqual(undefined);
+        });
     });
 
     describe('Marker categories filters', () => {
