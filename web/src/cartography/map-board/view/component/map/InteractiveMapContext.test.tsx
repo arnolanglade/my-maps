@@ -7,12 +7,18 @@ import {errorNotification, successNotification} from "../../../../../application
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 import {useOpenedMap} from "./InteractiveMapContext";
 import {Map} from "../../../domain/map/map";
+import {Router} from "react-router-dom";
+import {createMemoryHistory} from "history";
 
 const renderMapHook = async (map, isReadOnlyMap = false) => {
-    const result = renderHook(() => useOpenedMap(map, isReadOnlyMap));
+    const history = createMemoryHistory();
+    const result = renderHook(
+        () => useOpenedMap(map, isReadOnlyMap),
+        {wrapper: ({children}) => <Router history={history}>{children}</Router>}
+    );
     await result.waitForNextUpdate();
 
-    return result;
+    return {...result, history};
 }
 
 describe('useOpenedMap', () => {
@@ -115,10 +121,10 @@ describe('useOpenedMap', () => {
     describe('Cartographer\'s dialog', () => {
         test('The cartographer creates a new map',  async () => {
             HttpMock.onPost('/maps').reply(200,
-                aMapResponse({name: 'New map', markers: [], markerCategories: []})
+                aMapResponse({mapId: 'new-map-id', name: 'New map', markers: [], markerCategories: []})
             );
 
-            const { result, waitForNextUpdate } = await renderMapHook(aMap());
+            const { result, waitForNextUpdate, history } = await renderMapHook(aMap());
 
             act(() => {
                 result.current.openMapCreationDialog(); // todo: temporal coupling
@@ -130,8 +136,9 @@ describe('useOpenedMap', () => {
             expect(result.current.maps).toEqual([
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
                 aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
-                aMap({name: 'New map', markers: [], markerCategories: []}),
+                aMap({mapId: 'new-map-id', name: 'New map', markers: [], markerCategories: []}),
             ]);
+            expect(history.location.pathname).toEqual('/maps/new-map-id');
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenCreated'));
             expect(result.current.mapProperties).toEqual(undefined);
         });

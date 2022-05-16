@@ -5,8 +5,10 @@ import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
+import {useHistory} from "react-router-dom";
 
 export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
+    const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(openedMap);
     const [mapProperties, setMapProperties] = useState<Map>();
@@ -157,6 +159,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setMaps([...maps, newMap])
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
+        history.push(`/maps/${newMap.mapId()}`)
     }
 
     const editMap = async (map: Map) => {
