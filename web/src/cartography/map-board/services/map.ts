@@ -28,8 +28,10 @@ export const createNewMap = async (map: Map): Promise<Map> => {
     return Map.fromState(response.data);
 }
 
-export const editMap = async (map: Map): Promise<void> => {
-    await httpClient.post(`/maps/edit-map`, map.toDataToSubmit());
+export const editMap = async (map: Map): Promise<Map> => {
+    const response = await httpClient.post(`/maps/edit-map`, map.toDataToSubmit());
+
+    return Map.fromState(response.data);
 }
 
 export const addMarkerToMap = async (mapId: string, marker: Marker): Promise<Map> => {

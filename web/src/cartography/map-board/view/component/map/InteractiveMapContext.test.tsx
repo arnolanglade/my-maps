@@ -19,8 +19,8 @@ describe('useOpenedMap', () => {
         HttpMock.onGet('/categories').reply(200, [aMarkerCategoryResponse()]);
 
         HttpMock.onGet('/maps').reply(200, [
-            aMapListResponse({name: 'Bons plans Nantes'}),
-            aMapListResponse({name: 'Bons plans Bordeaux'}),
+            aMapListResponse({mapId: 'nantes-map-id', name: 'Bons plans Nantes'}),
+            aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
         ]);
     });
 
@@ -65,8 +65,8 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook(aMap());
 
             expect(result.current.maps).toEqual([
-                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
-                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+                aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
             ]);
         });
 
@@ -102,11 +102,28 @@ describe('useOpenedMap', () => {
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
-                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
-                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+                aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
                 aMap({name: 'New map', markers: [], markerCategories: []}),
             ]);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenCreated'));
+        });
+
+        test('The cartographer edit an existing map',  async () => {
+            HttpMock.onPost('/maps/edit-map').reply(200,
+                aMapResponse({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []})
+            );
+
+            const { result, waitForNextUpdate } = await renderMapHook(aMap());
+
+            result.current.editMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
+            await waitForNextUpdate();
+
+            expect(result.current.maps).toEqual([
+                aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),
+            ]);
+            expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
         });
     });
 

@@ -10,6 +10,7 @@ use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\SerializerInterface;
@@ -19,7 +20,8 @@ final class WebEditMap implements Controller
     public function __construct(
         private SerializerInterface $serializer,
         private CommandBus $commandBus,
-        private TokenStorageInterface $tokenStorage
+        private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface $kernel,
     ) {
     }
 
@@ -32,6 +34,10 @@ final class WebEditMap implements Controller
 
         $this->commandBus->handle($command);
 
-        return new JsonResponse(null, Response::HTTP_OK);
+        $attributes['_controller'] = WebOpenMap::class;
+        $attributes['mapId'] = $command->mapId();
+        $subRequest = $request->duplicate([], null, $attributes);
+
+        return $this->kernel->handle($subRequest, HttpKernelInterface::SUB_REQUEST);
     }
 }

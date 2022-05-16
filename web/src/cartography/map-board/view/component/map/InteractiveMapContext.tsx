@@ -145,6 +145,19 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         sendSuccessNotification('cartography.mapHaveBeenCreated');
     }
 
+    const editMap = async (map: Map) => {
+        const editedMap = await usecase.editMap(map);
+        setMaps(
+            maps?.map((map: Map) => {
+                if (map.mapId() === editedMap.mapId()) {
+                    return editedMap;
+                }
+                return map;
+            })||[]
+        );
+        sendSuccessNotification('cartography.mapHaveBeenEdited');
+    }
+
     const mapId = openedMap.mapId();
     useEffect(() => {
         setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
@@ -191,6 +204,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         cancelMarkerEdition,
         findAllCartographerMaps,
         createNewMap,
+        editMap,
     }
 }
 
