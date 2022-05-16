@@ -91,11 +91,21 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook(aMap(), true);
 
             act(() => {
-                result.current.toggleMapListDrawer();
+                result.current.toggleMapListDrawer(); // todo: temporal coupling
             })
 
             act(() => {
                 result.current.toggleMapListDrawer();
+            })
+
+            expect(result.current.isMapListOpened).toEqual(false);
+        });
+
+        test('The cartographer closes the map list drawer',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            act(() => {
+                result.current.closeMapListDrawer();
             })
 
             expect(result.current.isMapListOpened).toEqual(false);

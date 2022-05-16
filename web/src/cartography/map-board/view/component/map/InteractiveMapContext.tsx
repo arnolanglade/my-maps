@@ -140,6 +140,10 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setIsMapListOpened(!isMapListOpened)
     }
 
+    const closeMapListDrawer = () => {
+        setIsMapListOpened(false)
+    }
+
     const openMapCreationDialog = async () => {
         setMapProperties(Map.create);
     }
@@ -202,6 +206,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         notification,
         isMapListOpened,
         toggleMapListDrawer,
+        closeMapListDrawer,
         openMapCreationDialog,
         openMapEditionDialog,
         toggleSelectedMarkerCategories,
