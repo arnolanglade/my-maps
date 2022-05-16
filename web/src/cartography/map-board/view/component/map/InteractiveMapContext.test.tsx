@@ -77,6 +77,30 @@ describe('useOpenedMap', () => {
             expect(result.current.maps).toEqual(undefined);
         });
 
+        test('The cartographer opens the map list drawer',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            act(() => {
+                result.current.toggleMapListDrawer();
+            })
+
+            expect(result.current.isMapListOpened).toEqual(true);
+        });
+
+        test('The cartographer closes the map list drawer if the drawer is already opened',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            act(() => {
+                result.current.toggleMapListDrawer();
+            })
+
+            act(() => {
+                result.current.toggleMapListDrawer();
+            })
+
+            expect(result.current.isMapListOpened).toEqual(false);
+        });
+
         test('The cartographer creates a new map',  async () => {
             HttpMock.onPost('/maps').reply(200,
                 aMapResponse({name: 'New map', markers: [], markerCategories: []})

@@ -17,6 +17,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [isMapListOpened, setIsMapListOpened] = useState<boolean>(false);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
 
     /** @private */
@@ -135,6 +136,10 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         }
     }
 
+    const toggleMapListDrawer = () => {
+        setIsMapListOpened(!isMapListOpened)
+    }
+
     const openMapCreationDialog = async () => {
         setMapProperties(Map.create);
     }
@@ -195,6 +200,8 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         defaultMapViewport,
         isMarkerEditionModeEnabled,
         notification,
+        isMapListOpened,
+        toggleMapListDrawer,
         openMapCreationDialog,
         openMapEditionDialog,
         toggleSelectedMarkerCategories,
