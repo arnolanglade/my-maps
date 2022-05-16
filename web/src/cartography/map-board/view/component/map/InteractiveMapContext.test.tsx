@@ -83,12 +83,30 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate } = await renderMapHook(aMap(), true);
 
-            result.current.refreshCartographerMap()
+            result.current.findAllCartographerMaps()
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
                 aMap({name: 'Bons plans', markers: [], markerCategories: []}),
             ]);
+        });
+
+        test('The cartographer create a new map',  async () => {
+            HttpMock.onPost('/maps').reply(200,
+                aMapResponse({name: 'New map', markers: [], markerCategories: []})
+            );
+
+            const { result, waitForNextUpdate } = await renderMapHook(aMap());
+
+            result.current.createNewMap(aMap({name: 'New map', markers: [], markerCategories: []}))
+            await waitForNextUpdate();
+
+            expect(result.current.maps).toEqual([
+                aMap({name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                aMap({name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+                aMap({name: 'New map', markers: [], markerCategories: []}),
+            ]);
+            expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenCreated'));
         });
     });
 

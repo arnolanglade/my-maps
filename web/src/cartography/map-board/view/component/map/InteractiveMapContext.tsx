@@ -5,6 +5,7 @@ import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
+import {createNewMap} from "../../../services/map";
 
 export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
@@ -138,6 +139,12 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setMaps(await usecase.getMapList());
     }
 
+    const createNewMap = async (map: Map) => {
+        const newMap = await usecase.createNewMap(map);
+        setMaps([...maps, newMap])
+        sendSuccessNotification('cartography.mapHaveBeenCreated');
+    }
+
     const mapId = openedMap.mapId();
     useEffect(() => {
         setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
@@ -182,7 +189,8 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
-        refreshCartographerMap: findAllCartographerMaps,
+        findAllCartographerMaps,
+        createNewMap,
     }
 }
 
