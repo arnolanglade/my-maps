@@ -130,7 +130,7 @@ describe('useOpenedMap', () => {
                 result.current.openMapCreationDialog(); // todo: temporal coupling
             })
 
-            result.current.createNewMap(aMap({name: 'New map', markers: [], markerCategories: []}))
+            result.current.saveMapProperties(aMap({mapId: '', name: 'New map', markers: [], markerCategories: []}))
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
@@ -154,7 +154,7 @@ describe('useOpenedMap', () => {
                 result.current.openMapEditionDialog(); // todo: temporal coupling
             })
 
-            result.current.editMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
+            result.current.saveMapProperties(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([

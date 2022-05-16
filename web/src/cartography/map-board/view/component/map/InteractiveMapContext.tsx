@@ -52,6 +52,31 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         return newMap;
     }
 
+    /** @private */
+    const createNewMap = async (map: Map) => {
+        const newMap = await usecase.createNewMap(map);
+        setMaps([...maps, newMap])
+        sendSuccessNotification('cartography.mapHaveBeenCreated');
+        setMapProperties(undefined);
+        history.push(`/maps/${newMap.mapId()}`)
+    }
+
+    /** @private */
+    const editMap = async (map: Map) => {
+        const editedMap = await usecase.editMap(map);
+        setMap(editedMap);
+        setMaps(
+            maps?.map((map: Map) => {
+                if (map.mapId() === editedMap.mapId()) {
+                    return editedMap;
+                }
+                return map;
+            })||[]
+        );
+        sendSuccessNotification('cartography.mapHaveBeenEdited');
+        setMapProperties(undefined);
+    }
+
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
@@ -154,27 +179,8 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setMapProperties(map);
     }
 
-    const createNewMap = async (map: Map) => {
-        const newMap = await usecase.createNewMap(map);
-        setMaps([...maps, newMap])
-        sendSuccessNotification('cartography.mapHaveBeenCreated');
-        setMapProperties(undefined);
-        history.push(`/maps/${newMap.mapId()}`)
-    }
-
-    const editMap = async (map: Map) => {
-        const editedMap = await usecase.editMap(map);
-        setMap(editedMap);
-        setMaps(
-            maps?.map((map: Map) => {
-                if (map.mapId() === editedMap.mapId()) {
-                    return editedMap;
-                }
-                return map;
-            })||[]
-        );
-        sendSuccessNotification('cartography.mapHaveBeenEdited');
-        setMapProperties(undefined);
+    const saveMapProperties = async (map: Map) => {
+        map.mapId() ? await editMap(map) : await createNewMap(map);
     }
 
     const mapId = openedMap.mapId();
@@ -227,8 +233,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
-        createNewMap,
-        editMap,
+        saveMapProperties,
     }
 }
 
