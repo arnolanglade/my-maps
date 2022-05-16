@@ -151,6 +151,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         const newMap = await usecase.createNewMap(map);
         setMaps([...maps, newMap])
         sendSuccessNotification('cartography.mapHaveBeenCreated');
+        setMapProperties(undefined);
     }
 
     const editMap = async (map: Map) => {
@@ -164,6 +165,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
             })||[]
         );
         sendSuccessNotification('cartography.mapHaveBeenEdited');
+        setMapProperties(undefined);
     }
 
     const mapId = openedMap.mapId();

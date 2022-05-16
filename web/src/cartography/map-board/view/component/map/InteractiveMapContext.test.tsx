@@ -62,7 +62,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('Cartographer\'s maps', () => {
-        test('All cartographer"s maps are loaded for editable map during the map initialization',  async () => {
+        test('All cartographer"s maps are loaded for editable maps during the map initialization',  async () => {
             const { result } = await renderMapHook(aMap());
 
             expect(result.current.maps).toEqual([
@@ -71,7 +71,7 @@ describe('useOpenedMap', () => {
             ]);
         });
 
-        test('The cartographer\'s maps are not loaded for read only map during the map initialization',  async () => {
+        test('The cartographer\'s maps are not loaded for read only maps during the map initialization',  async () => {
             const { result } = await renderMapHook(aMap(), true);
 
             expect(result.current.maps).toEqual(undefined);
@@ -92,12 +92,16 @@ describe('useOpenedMap', () => {
             ]);
         });
 
-        test('The cartographer create a new map',  async () => {
+        test('The cartographer creates a new map',  async () => {
             HttpMock.onPost('/maps').reply(200,
                 aMapResponse({name: 'New map', markers: [], markerCategories: []})
             );
 
             const { result, waitForNextUpdate } = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.openMapCreationDialog(); // todo: temporal coupling
+            })
 
             result.current.createNewMap(aMap({name: 'New map', markers: [], markerCategories: []}))
             await waitForNextUpdate();
@@ -108,14 +112,19 @@ describe('useOpenedMap', () => {
                 aMap({name: 'New map', markers: [], markerCategories: []}),
             ]);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenCreated'));
+            expect(result.current.mapProperties).toEqual(undefined);
         });
 
-        test('The cartographer edit an existing map',  async () => {
+        test('The cartographer edits an existing map',  async () => {
             HttpMock.onPost('/maps/edit-map').reply(200,
                 aMapResponse({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []})
             );
 
             const { result, waitForNextUpdate } = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.openMapEditionDialog(); // todo: temporal coupling
+            })
 
             result.current.editMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
             await waitForNextUpdate();
@@ -125,6 +134,7 @@ describe('useOpenedMap', () => {
                 aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),
             ]);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
+            expect(result.current.mapProperties).toEqual(undefined);
         });
 
         test('The cartographer opens the map dialog to create a new map',  async () => {
