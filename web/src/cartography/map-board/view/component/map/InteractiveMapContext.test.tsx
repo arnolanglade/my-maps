@@ -25,7 +25,7 @@ describe('useOpenedMap', () => {
         ]);
     });
 
-    describe('Initialization', () => {
+    describe('Hook initialization', () => {
         test('it loads all available marker categories',  async () => {
             const { result } = await renderMapHook(aMap());
 
@@ -39,13 +39,13 @@ describe('useOpenedMap', () => {
             expect(result.current.map).toEqual(map);
         });
 
-        test('The default selected marker categories are the map ones',  async () => {
+        test('The default selected marker category filters are all map marker categories',  async () => {
             const { result } = await renderMapHook(aMap({markerCategories: ['restaurant']}));
 
             expect(result.current.selectedMarkerCategories).toEqual(['restaurant']);
         });
 
-        test('The default selected marker categories are the map ones',  async () => {
+        test('The default default map viewport is refresh on the map loading',  async () => {
             const map = aMap();
             const { result } = await renderMapHook(map);
 
@@ -110,7 +110,9 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMapListOpened).toEqual(false);
         });
+    });
 
+    describe('Cartographer\'s dialog', () => {
         test('The cartographer creates a new map',  async () => {
             HttpMock.onPost('/maps').reply(200,
                 aMapResponse({name: 'New map', markers: [], markerCategories: []})
@@ -134,7 +136,7 @@ describe('useOpenedMap', () => {
             expect(result.current.mapProperties).toEqual(undefined);
         });
 
-        test('The cartographer edits an existing map',  async () => {
+        test('The cartographer edits the property of an existing map',  async () => {
             HttpMock.onPost('/maps/edit-map').reply(200,
                 aMapResponse({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []})
             );
@@ -223,8 +225,8 @@ describe('useOpenedMap', () => {
         });
     });
 
-    describe('A marker', () => {
-        test('manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
+    describe('Marker manual addition', () => {
+        test('The manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -236,22 +238,10 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
             expect(result.current.map.getMarkerById('custom-marker-id')).toEqual(marker);
         });
-
-        test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
-            const { result } = await renderMapHook(aMap());
-            const marker = aMarker({markerId: 'custom-marker-id'});
-
-            act(() => {
-                result.current.openMarkerDrawer(marker); // todo: temporal coupling
-                result.current.enableMarkerEdition();
-            })
-
-            expect(result.current.isDraggableMarker(marker)).toEqual(true);
-        });
     });
 
-    describe('The marker drawer', () => {
-        test('opening should close other drawers and display the marker information (read only)',  async () => {
+    describe('Marker drawer', () => {
+        test('Other drawers are closed when the drawer is opened and display the marker information (read only)',  async () => {
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -265,7 +255,7 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerDrawerOpened()).toEqual(true);
         });
 
-        test('closing should hide marker information, hide search result and disable edition mode',  async () => {
+        test('The drawer closing should hide marker information, hide search result and disable edition mode',  async () => {
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -277,8 +267,23 @@ describe('useOpenedMap', () => {
             expect(result.current.searchResult).toEqual(undefined);
             expect(result.current.isMarkerDrawerOpened()).toEqual(false);
         });
+    });
 
-        test('should be closed when the cartographer cancel search result addition',  async () => {
+    describe('Search result', () => {
+        test('The search result opening should display the search result in the drawer with the edition mode and display the marker on the map',  async () => {
+            const { result } = await renderMapHook(aMap());
+            const marker = aMarker();
+
+            act(() => {
+                result.current.openSearchResultDrawer(marker)
+            })
+
+            expect(result.current.searchResult).toEqual(marker);
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
+        });
+
+        test('The marker drawer should be closed when the cartographer cancel search result addition',  async () => {
             const { result} = await renderMapHook(aMap());
 
             act(() => {
@@ -292,8 +297,83 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerDrawerOpened()).toEqual(false);
             expect(result.current.searchResult).toEqual(undefined);
         });
+    });
 
-        test('should disable the edition mode when the cartographer cancel a marker edition',  async () => {
+    describe('Marker saving', () => {
+        test('The cartographer should be notified when the marker has been well added',  async () => {
+            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            result.current.saveMaker(aSearchResultMarker());
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenAddedToMap'));
+        });
+
+        test('The cartographer should be notified when something wrong has happened during the addition',  async () => {
+            HttpMock.onPost('/maps/add-markers').reply(500);
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            result.current.saveMaker(aSearchResultMarker());
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
+        });
+
+        test('The marker drawer should be opened (read only mode) after an addition',  async () => {
+            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse({
+                markers: [aMarkerResponse({ markerId: 'markerId'})]
+            }));
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            result.current.saveMaker(aSearchResultMarker());
+            await waitForNextUpdate();
+
+            expect(result.current.openedMarker).toEqual(aMarker({ markerId: 'markerId'}));
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        test('The cartographer should be notified when the marker has been well edited',  async () => {
+            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            result.current.saveMaker(aMarker());
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenEdited'));
+        });
+
+        test('The cartographer should be notified when something wrong has happened during the edition',  async () => {
+            HttpMock.onPost('/maps/edit-markers').reply(500);
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            result.current.saveMaker(aMarker());
+            await waitForNextUpdate();
+
+            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
+        });
+
+        test('The marker drawer should remain opened (read only mode) after an edition',  async () => {
+            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse({
+                markers: [aMarkerResponse()]
+            }));
+
+            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+
+            const marker = aMarker();
+            result.current.saveMaker(marker);
+            await waitForNextUpdate();
+
+            expect(result.current.openedMarker).toEqual(marker);
+            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+        });
+
+        test('The edition mode is switch off when the cartographer cancel a marker edition',  async () => {
             const { result} = await renderMapHook(aMap());
 
             act(() => {
@@ -310,25 +390,8 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
-    });
 
-    describe('The search result drawer', () => {
-        test('opening should display the search result information, display the marker on the map and enable edition mode',  async () => {
-            const { result } = await renderMapHook(aMap());
-            const marker = aMarker();
-
-            act(() => {
-                result.current.openSearchResultDrawer(marker)
-            })
-
-            expect(result.current.searchResult).toEqual(marker);
-            expect(result.current.openedMarker).toEqual(marker);
-            expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
-        });
-    });
-
-    describe('The marker edition mode', () => {
-        test('should be turn to on',  async () => {
+        test('The cartographer should enable the marker edition mode',  async () => {
             const { result } = await renderMapHook(aMap());
 
             act(() => {
@@ -337,87 +400,24 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
         });
-    });
 
-    describe('Marker saving', () => {
-        test('the cartographer should be notified when the marker has been well added',  async () => {
-            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse());
+        test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
+            const { result } = await renderMapHook(aMap());
+            const marker = aMarker({markerId: 'custom-marker-id'});
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+            act(() => {
+                result.current.openMarkerDrawer(marker); // todo: temporal coupling
+                result.current.enableMarkerEdition();
+            })
 
-            result.current.saveMaker(aSearchResultMarker());
-            await waitForNextUpdate();
-
-            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenAddedToMap'));
-        });
-
-        test('the cartographer should be notified when something wrong has happened during the addition',  async () => {
-            HttpMock.onPost('/maps/add-markers').reply(500);
-
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
-
-            result.current.saveMaker(aSearchResultMarker());
-            await waitForNextUpdate();
-
-            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
-        });
-
-        test('the marker drawer should be opened (read only mode) after an addition',  async () => {
-            HttpMock.onPost('/maps/add-markers').reply(200, aMapResponse({
-                markers: [aMarkerResponse({ markerId: 'markerId'})]
-            }));
-
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
-
-            result.current.saveMaker(aSearchResultMarker());
-            await waitForNextUpdate();
-
-            expect(result.current.openedMarker).toEqual(aMarker({ markerId: 'markerId'}));
-            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
-        });
-
-        test('the cartographer should be notified when the marker has been well edited',  async () => {
-            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse());
-
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
-
-            result.current.saveMaker(aMarker());
-            await waitForNextUpdate();
-
-            expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenEdited'));
-        });
-
-        test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
-            HttpMock.onPost('/maps/edit-markers').reply(500);
-
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
-
-            result.current.saveMaker(aMarker());
-            await waitForNextUpdate();
-
-            expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
-        });
-
-        test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
-            HttpMock.onPost('/maps/edit-markers').reply(200, aMapResponse({
-                markers: [aMarkerResponse()]
-            }));
-
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
-
-            const marker = aMarker();
-            result.current.saveMaker(marker);
-            await waitForNextUpdate();
-
-            expect(result.current.openedMarker).toEqual(marker);
-            expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
+            expect(result.current.isDraggableMarker(marker)).toEqual(true);
         });
 
         // todo: test refreshMap
     });
 
     describe('Marker deletion', () => {
-        test('the cartographer should be notified if the marker has been well deleted',  async () => {
+        test('The cartographer should be notified if the marker has been well deleted',  async () => {
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse());
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -432,7 +432,7 @@ describe('useOpenedMap', () => {
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenDeletedFromMap'));
         });
 
-        test('the cartographer should be notified when something wrong has happened during the edition',  async () => {
+        test('The cartographer should be notified when something wrong has happened during the edition',  async () => {
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -447,7 +447,7 @@ describe('useOpenedMap', () => {
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
         });
 
-        test('the marker drawer should be closed after a deletion',  async () => {
+        test('The marker drawer should be closed after a deletion',  async () => {
             HttpMock.onDelete('/maps/map-id/markers/marker-id').reply(200, aMapResponse({
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
@@ -469,7 +469,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('Add asset to marker', () => {
-        test('the cartographer should be notified when assets has been well added to the marker',  async () => {
+        test('The cartographer should be notified when assets has been well added to the marker',  async () => {
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
@@ -486,7 +486,7 @@ describe('useOpenedMap', () => {
             expect(result.current.notification).toEqual(successNotification('cartography.assetAssociatedToMarker'));
         });
 
-        test('the cartographer should be notified when something wrong has happened during the asset addition',  async () => {
+        test('The cartographer should be notified when something wrong has happened during the asset addition',  async () => {
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(500);
 
             const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'map-id'}));
@@ -501,7 +501,7 @@ describe('useOpenedMap', () => {
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
         });
 
-        test('the marker drawer should remain opened (read only mode) after an edition',  async () => {
+        test('The marker drawer should remain opened (read only mode) after an edition',  async () => {
             HttpMock.onPost('/maps/map-id/markers/marker-id/add-assets').reply(200, aMapResponse({
                 markers: [aMarkerResponse()]
             }));
