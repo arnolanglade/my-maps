@@ -6,6 +6,7 @@ import {aMarker, aMarkerResponse, aSearchResultMarker} from "../../../domain/map
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
 import {useOpenedMap} from "./InteractiveMapContext";
+import {Map} from "../../../domain/map/map";
 
 const renderMapHook = async (map, isReadOnlyMap = false) => {
     const result = renderHook(() => useOpenedMap(map, isReadOnlyMap));
@@ -124,6 +125,27 @@ describe('useOpenedMap', () => {
                 aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),
             ]);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
+        });
+
+        test('The cartographer opens the map dialog to create a new map',  async () => {
+            const { result } = await renderMapHook(aMap());
+
+            act(() => {
+                result.current.openMapCreationDialog()
+            })
+
+            expect(result.current.mapProperties).toEqual(Map.create());
+        });
+
+        test('The cartographer opens the map dialog to edit the open map\'s properties',  async () => {
+            const map = aMap();
+            const { result } = await renderMapHook(map);
+
+            act(() => {
+                result.current.openMapEditionDialog()
+            })
+
+            expect(result.current.mapProperties).toEqual(map);
         });
     });
 

@@ -5,11 +5,11 @@ import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
-import {createNewMap} from "../../../services/map";
 
 export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(openedMap);
+    const [mapProperties, setMapProperties] = useState<Map>();
     const [maps, setMaps] = useState<Map[]>();
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
@@ -139,6 +139,14 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setMaps(await usecase.getMapList());
     }
 
+    const openMapCreationDialog = async () => {
+        setMapProperties(Map.create);
+    }
+
+    const openMapEditionDialog = async () => {
+        setMapProperties(map);
+    }
+
     const createNewMap = async (map: Map) => {
         const newMap = await usecase.createNewMap(map);
         setMaps([...maps, newMap])
@@ -179,6 +187,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     return {
         map,
         maps,
+        mapProperties,
         markerCategories,
         selectedMarkerCategories,
         isMarkerCategoriesDrawerOpened,
@@ -187,6 +196,8 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         defaultMapViewport,
         isMarkerEditionModeEnabled,
         notification,
+        openMapCreationDialog,
+        openMapEditionDialog,
         toggleSelectedMarkerCategories,
         openSelectedMarkerCategoriesDrawer,
         closeSelectedMarkerCategoriesDrawer,
