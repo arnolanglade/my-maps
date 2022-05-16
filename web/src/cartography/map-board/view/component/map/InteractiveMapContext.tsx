@@ -55,7 +55,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
     /** @private */
     const createNewMap = async (map: Map) => {
         const newMap = await usecase.createNewMap(map);
-        setMaps([...maps, newMap])
+        setMaps([...maps||[], newMap])
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
         history.push(`/maps/${newMap.mapId()}`)

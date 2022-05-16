@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from "react";
-import {FormattedMessage, useIntl} from "react-intl";
+import {FormattedMessage} from "react-intl";
 import {Snackbar} from "@material-ui/core";
 import {Alert} from "@material-ui/lab";
 import {SnackbarCloseReason} from "@material-ui/core/Snackbar/Snackbar";

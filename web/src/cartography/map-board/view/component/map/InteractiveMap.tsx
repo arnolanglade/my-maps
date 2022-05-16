@@ -2,9 +2,8 @@ import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState
 import {FormattedMessage} from "react-intl";
 import {MapEvent,} from "react-map-gl";
 import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
-import {Map, MapViewport} from "../../../domain/map/map";
+import {MapViewport} from "../../../domain/map/map";
 import {Marker} from "../../../domain/map/marker";
-import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
 import {makeStyles} from "@material-ui/core/styles";
 import clsx from "clsx";
