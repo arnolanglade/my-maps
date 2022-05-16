@@ -77,21 +77,6 @@ describe('useOpenedMap', () => {
             expect(result.current.maps).toEqual(undefined);
         });
 
-        test('It load all cartographer\'s maps',  async () => {
-            HttpMock.onGet('/maps').reply(200, [
-                aMapListResponse({name: 'Bons plans'}),
-            ]);
-
-            const { result, waitForNextUpdate } = await renderMapHook(aMap(), true);
-
-            result.current.findAllCartographerMaps()
-            await waitForNextUpdate();
-
-            expect(result.current.maps).toEqual([
-                aMap({name: 'Bons plans', markers: [], markerCategories: []}),
-            ]);
-        });
-
         test('The cartographer creates a new map',  async () => {
             HttpMock.onPost('/maps').reply(200,
                 aMapResponse({name: 'New map', markers: [], markerCategories: []})

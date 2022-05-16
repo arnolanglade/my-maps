@@ -135,10 +135,6 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         }
     }
 
-    const findAllCartographerMaps = async () => {
-        setMaps(await usecase.getMapList());
-    }
-
     const openMapCreationDialog = async () => {
         setMapProperties(Map.create);
     }
@@ -182,7 +178,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
             setMarkerCategories(await askForAllCategories());
 
             if (!isReadOnlyMap) {
-                await findAllCartographerMaps();
+                setMaps(await usecase.getMapList());
             }
         })();
     }, [isReadOnlyMap]);
@@ -216,7 +212,6 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         deleteMarkerFromTheMap,
         addAssetToMaker,
         cancelMarkerEdition,
-        findAllCartographerMaps,
         createNewMap,
         editMap,
     }
