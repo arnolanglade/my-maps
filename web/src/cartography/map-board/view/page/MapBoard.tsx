@@ -19,28 +19,17 @@ import MarkerCategoryFilterDrawer, {
 import {useIsMobileDevice} from "../../../common";
 import {InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
-const MapBoard: React.FC = () => {
+const MapBoard: React.FC<{map: Map}> = ({map}) => {
+    const [openedMap, setOpenedMap] = useState<Map>(map);
     const {formatMessage} = useIntl();
     const authContext = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
     const history = useHistory();
     const {mapId} = useParams<{ mapId: string }>();
-    const [openedMap, setOpenedMap] = useState<Map>();
     const [mapToEdit, setMapToEdit] = useState<Map>();
     const [mapToCreate, setMapToCreate] = useState<Map>();
     const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
     const [refreshMapList, toggleRefreshMapList] = useState<boolean>(false);
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await getMap(mapId);
-            setOpenedMap(map);
-        })();
-    }, [mapId]);
-
-    if (!openedMap) {
-        return null;
-    }
 
     const createMap = async (map: Map): Promise<void> => {
         const createdMap = await createNewMap(map);
@@ -110,7 +99,26 @@ const MapBoard: React.FC = () => {
             />
         </>
     );
+};
+
+export default () => {
+    const {mapId} = useParams<{ mapId: string }>();
+    const [openedMap, setOpenedMap] = useState<Map>();
+
+    useEffect(() => {
+        (async (): Promise<void> => {
+            const map = await getMap(mapId);
+            setOpenedMap(map);
+        })();
+    }, [mapId]);
+
+    if (!openedMap) {
+        return null;
+    }
+
+    return (
+        <InteractiveMapProvider openedMap={openedMap}>
+            <MapBoard map={openedMap} />
+        </InteractiveMapProvider>
+    );
 }
-
-export default MapBoard;
-

@@ -10,28 +10,37 @@ import {Map} from "../../domain/map/map";
 import {useParams} from "react-router-dom";
 import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
-const MapName: React.FC = () => {
+const MapAccessibleThroughLink: React.FC = () => {
     const context = useContext(InteractiveMapContext);
 
     return (
         <>
-            <IconButton
-                data-testid="app-bar-menu-button"
-                color="inherit"
-                aria-label="open drawer"
-                onClick={context.openSelectedMarkerCategoriesDrawer}
-                edge="start"
-            >
-                <Menu/>
-            </IconButton>
-            <Typography variant="h6" noWrap>
-                {context.map.name()}
-            </Typography>
+            <AppBar>
+                <Toolbar>
+                    <IconButton
+                        data-testid="app-bar-menu-button"
+                        color="inherit"
+                        aria-label="open drawer"
+                        onClick={context.openSelectedMarkerCategoriesDrawer}
+                        edge="start"
+                    >
+                        <Menu/>
+                    </IconButton>
+                    <Typography variant="h6" noWrap>
+                        {context.map.name()}
+                    </Typography>
+                </Toolbar>
+            </AppBar>
+            <AppContent>
+                <MarkerCategoryFilterDrawer/>
+                <ReadOnlyMarkerDrawer/>
+                <MapWithMarker hideMapGeocode={true}/>
+            </AppContent>
         </>
     );
 };
 
-const MapAccessibleThroughLink: React.FC = () => {
+export default () => {
     const [openedMap, setOpenedMap] = useState<Map>();
     const {mapId} = useParams<{ mapId: string }>();
 
@@ -48,19 +57,7 @@ const MapAccessibleThroughLink: React.FC = () => {
 
     return (
         <InteractiveMapProvider openedMap={openedMap}>
-            <AppBar>
-                <Toolbar>
-                    <MapName/>
-                </Toolbar>
-            </AppBar>
-            <AppContent>
-                <MarkerCategoryFilterDrawer/>
-                <ReadOnlyMarkerDrawer/>
-                <MapWithMarker hideMapGeocode={true}/>
-            </AppContent>
+            <MapAccessibleThroughLink />
         </InteractiveMapProvider>
     );
 };
-
-export default MapAccessibleThroughLink;
-
