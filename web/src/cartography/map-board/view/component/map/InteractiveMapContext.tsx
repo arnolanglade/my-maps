@@ -156,6 +156,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
 
     const editMap = async (map: Map) => {
         const editedMap = await usecase.editMap(map);
+        setMap(editedMap);
         setMaps(
             maps?.map((map: Map) => {
                 if (map.mapId() === editedMap.mapId()) {

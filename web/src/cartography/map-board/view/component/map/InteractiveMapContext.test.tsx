@@ -133,6 +133,7 @@ describe('useOpenedMap', () => {
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
                 aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),
             ]);
+            expect(result.current.map).toEqual(aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
             expect(result.current.mapProperties).toEqual(undefined);
         });
