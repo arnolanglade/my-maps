@@ -3,7 +3,7 @@ import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
 import {MemoryRouter, Route} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
-import PageLayout from "./PageLayout";
+import {PageLayout} from "./PageLayout";
 import {AuthContext} from "../../application/auth";
 import {HttpMock} from "../../setupTests";
 

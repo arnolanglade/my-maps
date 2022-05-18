@@ -1,7 +1,6 @@
-import React, {ReactElement, useContext, useEffect, useState} from "react";
+import React, {ReactElement, useContext, useState} from "react";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {getMapList} from "../../../services/map";
 import {
     AppBar,
     Button,
@@ -114,7 +113,7 @@ const MapList: React.FC<{
 };
 
 const MapListDrawer: React.FC<{
-    maps?: Map[],
+    maps?: Map[]|undefined,
     isDrawerOpened: boolean,
     onDrawerClose: () => void,
     onCreateMapButtonClick?: () => void,

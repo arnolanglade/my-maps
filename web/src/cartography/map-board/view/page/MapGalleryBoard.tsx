@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import {useIntl} from "react-intl";
-import PageLayout from "../../../common/PageLayout";
 import {Box, Button, ButtonGroup,} from '@material-ui/core';
 import {AddAPhoto, ArrowBackIos} from '@material-ui/icons';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
@@ -9,6 +8,7 @@ import {getMapGallery, sendAssetsToMapGalleryConfig} from "../../services/map-ga
 import MapListDrawer from "../component/map/MapListDrawer";
 import DropzoneDialog from "../component/map-gallery/DropzoneDialog";
 import AssetGallery from "../component/map-gallery/AssetGallery";
+import {PageLayout} from "../../../common";
 
 const MapGalleryBoard: React.FC = () => {
     const { formatMessage } = useIntl();

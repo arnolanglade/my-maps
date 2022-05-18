@@ -1,9 +1,6 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
-import {getMap,} from '../../services/map';
-import {Map} from "../../domain/map/map";
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
-import PageLayout from "../../../common/PageLayout";
 import {MapActions,} from "../component/map/MapActions";
 import {AuthContext} from "../../../../application/auth";
 import MapListDrawer from "../component/map/MapListDrawer";
@@ -14,10 +11,10 @@ import {MapTitle} from "../component/map/MapTitle";
 import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../component/marker-category/MarkerCategoryFilterDrawer";
-import {useIsMobileDevice} from "../../../common";
+import {PageLayout, useIsMobileDevice} from "../../../common";
 import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
-const MapBoard: React.FC<{map: Map}> = ({map}) => {
+const MapBoard: React.FC = () => {
     const context = useContext(InteractiveMapContext);
     const authContext = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
@@ -63,22 +60,10 @@ const MapBoard: React.FC<{map: Map}> = ({map}) => {
 
 export default () => {
     const {mapId} = useParams<{ mapId: string }>();
-    const [openedMap, setOpenedMap] = useState<Map>();
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await getMap(mapId);
-            setOpenedMap(map);
-        })();
-    }, [mapId]);
-
-    if (!openedMap) {
-        return null;
-    }
 
     return (
-        <InteractiveMapProvider openedMap={openedMap} isReadOnlyMap={false}>
-            <MapBoard map={openedMap} />
+        <InteractiveMapProvider mapId={mapId} isReadOnlyMap={false}>
+            <MapBoard />
         </InteractiveMapProvider>
     );
 }

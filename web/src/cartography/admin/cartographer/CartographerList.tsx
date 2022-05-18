@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import {useIntl} from "react-intl";
-import PageLayout from "../../common/PageLayout";
 import AdminMenuDrawer from "../component/AdminMenuDrawer";
 import CartographerDataGrid from "./CartographerDataGrid";
 import {getAllCartographerDataGridRows, toggleCartographerPremiumStatus} from "./use-cases/cartographer";
 import {CartographerDataGridRow} from "./domain/cartographer";
 import {toast} from "react-toastify";
+import {PageLayout} from "../../common";
 
 const CartographerList: React.FC = () => {
     const {formatMessage} = useIntl();

@@ -4,9 +4,7 @@ import {ReadOnlyMarkerDrawer} from "../component/map/marker/MarkerDrawer";
 import {MapWithMarker} from "../component/map/InteractiveMap";
 import {AppContent} from "../../../common";
 import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";
-import {getMapAccessibleThroughLink} from "../../services/map";
 import {Menu} from "@material-ui/icons";
-import {Map} from "../../domain/map/map";
 import {useParams} from "react-router-dom";
 import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
@@ -41,22 +39,10 @@ const MapAccessibleThroughLink: React.FC = () => {
 };
 
 export default () => {
-    const [openedMap, setOpenedMap] = useState<Map>();
     const {mapId} = useParams<{ mapId: string }>();
 
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const map = await getMapAccessibleThroughLink(mapId);
-            setOpenedMap(map);
-        })();
-    }, [mapId]);
-
-    if (!openedMap) {
-        return null;
-    }
-
     return (
-        <InteractiveMapProvider openedMap={openedMap} isReadOnlyMap={true}>
+        <InteractiveMapProvider mapId={mapId} isReadOnlyMap={true}>
             <MapAccessibleThroughLink />
         </InteractiveMapProvider>
     );

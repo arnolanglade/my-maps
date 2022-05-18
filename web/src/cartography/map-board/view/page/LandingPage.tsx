@@ -1,54 +1,47 @@
-import React, {useState} from 'react';
-import {Map} from "../../domain/map/map";
-import PageLayout from "../../../common/PageLayout";
+import React, {useContext} from 'react';
 import {CreateMapAction} from "../component/map/MapActions";
-import {createNewMap} from "../../services/map";
-import {toast} from "react-toastify";
-import {useIntl} from "react-intl";
-import {useHistory} from "react-router-dom";
+import {useParams} from "react-router-dom";
 import MapListDrawer from "../component/map/MapListDrawer";
 import {MapWithoutMarker} from "../component/map/InteractiveMap";
 import MapDialog from "../component/map/MapDialog";
+import {PageLayout} from "../../../common";
+import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
 
 const LandingPage: React.FC = () => {
-    const history = useHistory();
-    const {formatMessage} = useIntl();
-    const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [mapToCreate, setMapToCreate] = useState<Map>();
-
-    const createMap = async (map: Map): Promise<void> => {
-        const createdMap = await createNewMap(map);
-        setMapToCreate(undefined);
-        toast.success(formatMessage({id: 'cartography.mapHaveBeenCreated'}));
-        history.push(`/maps/${createdMap.mapId()}`)
-    }
-
-    const openMapDialog = () => setMapToCreate(Map.create());
+    const context = useContext(InteractiveMapContext);
 
     return (
-        <PageLayout
-            onOpenMenu={() => {
-                setMapListDrawerState(!isMapListDrawerOpen);
-            }}
-        >
+        <PageLayout onOpenMenu={context.toggleMapListDrawer}>
             <MapListDrawer
-                isDrawerOpened={isMapListDrawerOpen}
-                onCreateMapButtonClick={openMapDialog}
-                onDrawerClose={() => setMapListDrawerState(false)}
+                maps={context.maps}
+                isDrawerOpened={context.isMapListOpened}
+                onCreateMapButtonClick={context.openMapCreationDialog}
+                onDrawerClose={context.closeMapListDrawer}
             />
 
             <MapWithoutMarker />
 
-            <CreateMapAction onClick={openMapDialog} />
+            <CreateMapAction onClick={context.openMapCreationDialog} />
 
-            <MapDialog
-                map={mapToCreate}
-                onFormSubmission={createMap}
-                onClose={() => setMapToCreate(undefined)}
-            />
+            {context.mapProperties &&
+                <MapDialog
+                    map={context.mapProperties}
+                    onFormSubmission={context.saveMapProperties}
+                    onClose={context.closeMapDialog}
+                />
+            }
         </PageLayout>
     );
 }
 
-export default LandingPage;
+export default () => {
+    const {mapId} = useParams<{ mapId: string }>();
+
+    return (
+        <InteractiveMapProvider mapId={mapId} isReadOnlyMap={false}>
+            <LandingPage />
+        </InteractiveMapProvider>
+    );
+}
+
 

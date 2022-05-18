@@ -21,7 +21,7 @@ export const AppContent = styled("div")(({ theme }) => ({
     },
 }));
 
-const PageLayout: React.FC<{
+export const PageLayout: React.FC<{
     title?: string|ReactElement,
     children: ReactNode | ReactNode[],
     onOpenMenu: () => void,
@@ -77,5 +77,3 @@ const PageLayout: React.FC<{
         </>
     );
 };
-
-export default PageLayout;
