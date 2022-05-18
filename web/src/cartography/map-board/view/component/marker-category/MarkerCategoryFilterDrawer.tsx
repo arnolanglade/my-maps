@@ -58,7 +58,7 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
     return (
         <OpenDrawerButton
             data-testid="open-drawer"
-            onClick={context.openSelectedMarkerCategoriesDrawer}
+            onClick={context.openMarkerCategoryFiltersDrawer}
         >
             <FilterList />
         </OpenDrawerButton>
@@ -106,7 +106,7 @@ const MarkerCategoryFilterDrawer: React.FC = () => {
                 <DrawerTitle>
                     <FormattedMessage id="cartography.markerCategoryList" />
                 </DrawerTitle>
-                <IconButton data-testid="close-drawer" onClick={context.closeSelectedMarkerCategoriesDrawer}>
+                <IconButton data-testid="close-drawer" onClick={context.closeMarkerCategoryFiltersDrawer}>
                     <ChevronLeft/>
                 </IconButton>
             </DrawerHeader>

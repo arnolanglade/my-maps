@@ -114,7 +114,7 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook('mapId');
 
             act(() => {
-                result.current.openSelectedMarkerCategoriesDrawer(); // todo: temporal coupling
+                result.current.openMarkerCategoryFiltersDrawer(); // todo: temporal coupling
             })
 
             act(() => {
@@ -152,7 +152,7 @@ describe('useOpenedMap', () => {
                 result.current.openMapCreationDialog(); // todo: temporal coupling
             })
 
-            result.current.saveMapProperties(aMap({mapId: '', name: 'New map', markers: [], markerCategories: []}))
+            result.current.saveMap(aMap({mapId: '', name: 'New map', markers: [], markerCategories: []}))
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
@@ -176,7 +176,7 @@ describe('useOpenedMap', () => {
                 result.current.openMapEditionDialog(); // todo: temporal coupling
             })
 
-            result.current.saveMapProperties(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
+            result.current.saveMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
@@ -240,7 +240,7 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook('mapId');
 
             act(() => {
-                result.current.openSelectedMarkerCategoriesDrawer()
+                result.current.openMarkerCategoryFiltersDrawer()
             })
 
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(true);
@@ -250,7 +250,7 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook('mapId');
 
             act(() => {
-                result.current.openSelectedMarkerCategoriesDrawer()
+                result.current.openMarkerCategoryFiltersDrawer()
             })
 
             expect(result.current.openedMarker).toEqual(undefined);
@@ -262,7 +262,7 @@ describe('useOpenedMap', () => {
             const { result } = await renderMapHook('mapId');
 
             act(() => {
-                result.current.closeSelectedMarkerCategoriesDrawer()
+                result.current.closeMarkerCategoryFiltersDrawer()
             })
 
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
@@ -303,7 +303,7 @@ describe('useOpenedMap', () => {
             const marker = aMarker({markerId: 'custom-marker-id'});
 
             act(() => {
-                result.current.openSelectedMarkerCategoriesDrawer()
+                result.current.openMarkerCategoryFiltersDrawer()
             })
             act(() => {
                 result.current.toggleMapListDrawer()
@@ -489,7 +489,7 @@ describe('useOpenedMap', () => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
-            result.current.deleteMarkerFromTheMap();
+            result.current.deleteMarker();
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(successNotification('cartography.markerHasBeenDeletedFromMap'));
@@ -504,7 +504,7 @@ describe('useOpenedMap', () => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
-            result.current.deleteMarkerFromTheMap();
+            result.current.deleteMarker();
             await waitForNextUpdate();
 
             expect(result.current.notification).toEqual(errorNotification('formSubmissionError'));
@@ -521,7 +521,7 @@ describe('useOpenedMap', () => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
             })
 
-            result.current.deleteMarkerFromTheMap();
+            result.current.deleteMarker();
             await waitForNextUpdate();
 
             expect(result.current.isMarkerDrawerOpened()).toEqual(false);

@@ -26,7 +26,7 @@ const LandingPage: React.FC = () => {
             {context.mapProperties &&
                 <MapDialog
                     map={context.mapProperties}
-                    onFormSubmission={context.saveMapProperties}
+                    onFormSubmission={context.saveMap}
                     onClose={context.closeMapDialog}
                 />
             }

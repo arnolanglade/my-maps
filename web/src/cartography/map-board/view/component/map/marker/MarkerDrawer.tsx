@@ -80,7 +80,7 @@ export const EditionMarkerDrawer: React.FC= ({}) => {
                     markerCategories={context.markerCategories}
                     isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
-                    onDeleteMarker={context.deleteMarkerFromTheMap}
+                    onDeleteMarker={context.deleteMarker}
                     onEnableEditionForm={context.enableMarkerEdition}
                 />
             )

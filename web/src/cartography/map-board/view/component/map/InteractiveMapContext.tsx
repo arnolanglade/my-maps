@@ -62,7 +62,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     }
 
     /** @private */
-    const editMap = async (map: Map) => {
+    const editMapProperties = async (map: Map) => {
         const editedMap = await usecase.editMap(map);
         setMap(editedMap);
         setMaps(
@@ -80,7 +80,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
-        closeSelectedMarkerCategoriesDrawer();
+        closeMarkerCategoryFiltersDrawer();
         closeMapListDrawer();
     };
 
@@ -118,12 +118,12 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
 
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
 
-    const openSelectedMarkerCategoriesDrawer = () => {
+    const openMarkerCategoryFiltersDrawer = () => {
         setMarkerCategoriesDrawerState(true);
         closeMarkerDrawer();
     };
 
-    const closeSelectedMarkerCategoriesDrawer = () => setMarkerCategoriesDrawerState(false);
+    const closeMarkerCategoryFiltersDrawer = () => setMarkerCategoriesDrawerState(false);
 
     const enableMarkerEdition = () => setIsMarkerEditionModeEnabled(true);
 
@@ -140,7 +140,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         }
     }
 
-    const deleteMarkerFromTheMap = async () => {
+    const deleteMarker = async () => {
         if (!openedMarker) return;
         try {
             const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
@@ -168,7 +168,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         setIsMapListOpened(!isMapListOpened)
 
         if (!isMapListOpened) {
-            closeSelectedMarkerCategoriesDrawer();
+            closeMarkerCategoryFiltersDrawer();
             closeMarkerDrawer();
         }
     }
@@ -189,8 +189,8 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         setMapProperties(undefined);
     }
 
-    const saveMapProperties = async (map: Map) => {
-        map.mapId() ? await editMap(map) : await createNewMap(map);
+    const saveMap = async (map: Map) => {
+        map.mapId() ? await editMapProperties(map) : await createNewMap(map);
     }
 
     useEffect(() => {
@@ -233,8 +233,8 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         openMapEditionDialog,
         closeMapDialog,
         toggleSelectedMarkerCategories,
-        openSelectedMarkerCategoriesDrawer,
-        closeSelectedMarkerCategoriesDrawer,
+        openMarkerCategoryFiltersDrawer,
+        closeMarkerCategoryFiltersDrawer,
         addMarkerManually,
         openMarkerDrawer,
         isDraggableMarker,
@@ -244,10 +244,10 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         moveMarker, // todo: test it/remove it
         isMarkerDrawerOpened,
         saveMaker,
-        deleteMarkerFromTheMap,
+        deleteMarker,
         addAssetToMaker,
         cancelMarkerEdition,
-        saveMapProperties,
+        saveMap,
     }
 }
 
@@ -269,8 +269,8 @@ export const InteractiveMapContext = React.createContext<{
     openMapEditionDialog: () => void,
     closeMapDialog: () => void,
     toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
-    openSelectedMarkerCategoriesDrawer: () => void,
-    closeSelectedMarkerCategoriesDrawer: () => void,
+    openMarkerCategoryFiltersDrawer: () => void,
+    closeMarkerCategoryFiltersDrawer: () => void,
     openMarkerDrawer: (marker?: Marker) => void,
     addMarkerManually: (marker: Marker) => void,
     isDraggableMarker: (marker: Marker) => boolean,
@@ -280,10 +280,10 @@ export const InteractiveMapContext = React.createContext<{
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => void,
     isMarkerDrawerOpened: () => boolean,
     saveMaker: (marker: Marker) => void,
-    deleteMarkerFromTheMap: () => void,
+    deleteMarker: () => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
     cancelMarkerEdition: () => void,
-    saveMapProperties: (map: Map) => void,
+    saveMap: (map: Map) => void,
 }>({
     map: Map.create(),
     maps: [],
@@ -302,8 +302,8 @@ export const InteractiveMapContext = React.createContext<{
     openMapEditionDialog: () => {},
     closeMapDialog: () => {},
     toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
-    openSelectedMarkerCategoriesDrawer: () => {},
-    closeSelectedMarkerCategoriesDrawer: () => {},
+    openMarkerCategoryFiltersDrawer: () => {},
+    closeMarkerCategoryFiltersDrawer: () => {},
     addMarkerManually: (marker: Marker) => {},
     openMarkerDrawer: (marker?: Marker) => {},
     isDraggableMarker: (marker?: Marker) => false,
@@ -313,10 +313,10 @@ export const InteractiveMapContext = React.createContext<{
     moveMarker: (marker: Marker, newLatitude: number, newLongitude: number) => {},
     isMarkerDrawerOpened: () => false,
     saveMaker: (marker: Marker) => {},
-    deleteMarkerFromTheMap: () => {},
+    deleteMarker: () => {},
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
-    saveMapProperties: (map: Map) => {},
+    saveMap: (map: Map) => {},
 });
 
 export const InteractiveMapProvider: React.FC<{ mapId: string , isReadOnlyMap: boolean}> = ({children, mapId, isReadOnlyMap}) => {

@@ -19,7 +19,7 @@ const MapAccessibleThroughLink: React.FC = () => {
                         data-testid="app-bar-menu-button"
                         color="inherit"
                         aria-label="open drawer"
-                        onClick={context.openSelectedMarkerCategoriesDrawer}
+                        onClick={context.openMarkerCategoryFiltersDrawer}
                         edge="start"
                     >
                         <Menu/>

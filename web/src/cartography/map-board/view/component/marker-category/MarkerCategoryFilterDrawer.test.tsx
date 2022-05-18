@@ -16,7 +16,7 @@ describe('Marker category Drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         isMarkerCategoriesDrawerOpened: false,
-                        openSelectedMarkerCategoriesDrawer: openSelectedMarkerCategoriesDrawer,
+                        openMarkerCategoryFiltersDrawer: openSelectedMarkerCategoriesDrawer,
                     })}>
                         <OpenMarkerCategoryFilterDrawerButton />
                     </InteractiveMapContext.Provider>
@@ -121,7 +121,7 @@ describe('Marker category Drawer', () => {
                 <IntlProvider>
                     <InteractiveMapContext.Provider value={interactiveMapContextValues({
                         isMarkerCategoriesDrawerOpened: true,
-                        closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
+                        closeMarkerCategoryFiltersDrawer: closeSelectedMarkerCategoriesDrawer,
                         selectedMarkerCategories: ['bar'],
                         markerCategories: [],
                     })}>
