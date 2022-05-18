@@ -105,7 +105,9 @@ export const MarkerDetail: React.FC<{
                         {' '}
                         {isPremiumActionsDisplayed &&
                             <OpenSelectAssetDialogButton
+                                mapId={context.map.mapId()}
                                 marker={marker}
+                                addAssetToMaker={context.addAssetToMaker}
                             />
                         }
                     </MarkerAction>

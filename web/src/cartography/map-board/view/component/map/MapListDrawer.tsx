@@ -114,14 +114,14 @@ const MapList: React.FC<{
 };
 
 const MapListDrawer: React.FC<{
+    maps?: Map[],
     isDrawerOpened: boolean,
     onDrawerClose: () => void,
-    refreshMapList?: boolean,
     onCreateMapButtonClick?: () => void,
     onMapSelect?: () => void,
 }> = ({
+    maps,
     isDrawerOpened,
-    refreshMapList,
     onMapSelect,
     onDrawerClose,
     onCreateMapButtonClick
@@ -129,15 +129,7 @@ const MapListDrawer: React.FC<{
     const {formatMessage} = useIntl();
     const history = useHistory();
     const authContext = useContext(AuthContext);
-    const [maps, setMaps] = useState<Map[]>();
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
-
-    useEffect(() => {
-        (async (): Promise<void> => {
-            const maps = await getMapList();
-            setMaps(maps);
-        })();
-    }, [isDrawerOpened, refreshMapList]);
 
     if (!maps) {
         return null;

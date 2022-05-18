@@ -4,20 +4,10 @@ import MapListDrawer from "./MapListDrawer";
 import {MemoryRouter, Route} from "react-router-dom";
 import IntlProvider from "../../../../../application/i18n";
 import {AuthContext} from "../../../../../application/auth";
-import {HttpMock} from "../../../../../setupTests";
+import {aMap} from "../../../domain/map/map.test";
 
 describe('Map List Drawer', () => {
     test('should not display tag chip when the map tag is none', async () => {
-        HttpMock.onGet('/maps').reply(200, [
-            {
-                mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
-                name: 'Bons plans Nantes',
-                owner: 'arn0',
-                cartographersAllowedToEditMap: ['laure'],
-                tag: 'none'
-            },
-        ]);
-
         render(
             <IntlProvider>
                 <MemoryRouter initialEntries={["/maps"]}>
@@ -27,6 +17,7 @@ describe('Map List Drawer', () => {
                         login: jest.fn(),
                     }}>
                         <MapListDrawer
+                            maps={[aMap({tag: 'none'})]}
                             isDrawerOpened={true}
                             onDrawerClose={jest.fn()}
                         />
@@ -41,23 +32,6 @@ describe('Map List Drawer', () => {
     });
 
     test('should display your maps', async () => {
-        HttpMock.onGet('/maps').reply(200, [
-            {
-                mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
-                name: 'Bons plans Nantes',
-                owner: 'arn0',
-                cartographersAllowedToEditMap: ['laure'],
-                tag: 'city'
-            },
-            {
-                mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
-                name: 'Bons plans Bordeaux',
-                owner: 'laure',
-                cartographersAllowedToEditMap: [],
-                tag: 'city'
-            },
-        ]);
-
         render(
             <IntlProvider>
                 <MemoryRouter initialEntries={["/maps"]}>
@@ -67,6 +41,10 @@ describe('Map List Drawer', () => {
                         login: jest.fn(),
                     }}>
                         <MapListDrawer
+                            maps={[
+                                aMap({name: 'Bons plans Nantes', owner: 'arn0'}),
+                                aMap({name: 'Bons plans Bordeaux', owner: 'laure',  cartographersAllowedToEditMap: ['arn0']}),
+                            ]}
                             isDrawerOpened={true}
                             onDrawerClose={jest.fn()}
                         />
@@ -75,33 +53,11 @@ describe('Map List Drawer', () => {
             </IntlProvider>
         );
 
-        await waitFor(() => {
-            expect(within(screen.getByTestId('yourMapsTab')).getByText('Bons plans Nantes')).toBeInTheDocument();
-            expect(within(screen.getByTestId('yourMapsTab')).getByText('laure')).toBeInTheDocument();
-            expect(within(screen.getByTestId('yourMapsTab')).getByText('City')).toBeInTheDocument();
-
-            expect(within(screen.getByTestId('mapsSharedWithYouTab')).queryByText('Bons plans Bordeaux')).not.toBeInTheDocument();
-        });
+        expect(within(screen.getByTestId('mapsSharedWithYouTab')).queryByText('Bons plans Bordeaux')).not.toBeInTheDocument();
+        expect(within(screen.getByTestId('yourMapsTab')).getByText('Bons plans Nantes')).toBeInTheDocument();
     });
 
     test('should display the maps shared with you', async () => {
-        HttpMock.onGet('/maps').reply(200, [
-            {
-                mapId: '4ab4f010-0a3d-49b1-acde-0a0ec9b93ee0',
-                name: 'Bons plans Nantes',
-                owner: 'arn0',
-                cartographersAllowedToEditMap: [],
-                tag: 'city',
-            },
-            {
-                mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
-                name: 'Bons plans Bordeaux',
-                owner: 'laure',
-                cartographersAllowedToEditMap: ['arn0'],
-                tag: 'travel',
-            },
-        ]);
-
         render(
             <IntlProvider>
                 <MemoryRouter initialEntries={["/maps"]}>
@@ -111,6 +67,10 @@ describe('Map List Drawer', () => {
                         login: jest.fn(),
                     }}>
                         <MapListDrawer
+                            maps={[
+                                aMap({name: 'Bons plans Nantes', owner: 'arn0'}),
+                                aMap({name: 'Bons plans Bordeaux', owner: 'laure',  cartographersAllowedToEditMap: ['arn0']}),
+                            ]}
                             isDrawerOpened={true}
                             onDrawerClose={jest.fn()}
                         />
@@ -119,25 +79,18 @@ describe('Map List Drawer', () => {
             </IntlProvider>
         );
 
+        fireEvent.click(screen.getByText('Maps shared with you'));
 
-        await waitFor(() => {
-            fireEvent.click(screen.getByText('Maps shared with you'));
-
-            expect(within(screen.getByTestId('yourMapsTab')).queryByText('Bons plans Nantes')).not.toBeInTheDocument();
-            expect(within(screen.getByTestId('yourMapsTab')).queryByText('arn0')).not.toBeInTheDocument();
-            expect(within(screen.getByTestId('yourMapsTab')).queryByText('Travel')).not.toBeInTheDocument();
-
-            expect(within(screen.getByTestId('mapsSharedWithYouTab')).queryByText('Bons plans Bordeaux')).toBeInTheDocument();
-        });
+        expect(within(screen.getByTestId('yourMapsTab')).queryByText('Bons plans Nantes')).not.toBeInTheDocument();
+        expect(within(screen.getByTestId('mapsSharedWithYouTab')).getByText('Bons plans Bordeaux')).toBeInTheDocument();
     });
 
     test('should display a message when the cartographer does not have any map', async () => {
-        HttpMock.onGet('/maps').reply(200, []);
-
         render(
             <IntlProvider>
                 <MemoryRouter initialEntries={["/maps"]}>
                     <MapListDrawer
+                        maps={[]}
                         isDrawerOpened={true}
                         refreshMapList={false}
                         onCreateMapButtonClick={jest.fn()}
@@ -154,16 +107,6 @@ describe('Map List Drawer', () => {
     });
 
     test('should open a map', async () => {
-        HttpMock.onGet('/maps').reply(200, [
-            {
-                mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e',
-                name: 'Bons plans Bordeaux',
-                owner: 'arn0',
-                cartographersAllowedToEditMap: [],
-                tag: 'city'
-            },
-        ]);
-
         let testLocation;
         render(
             <IntlProvider>
@@ -174,6 +117,7 @@ describe('Map List Drawer', () => {
                         login: jest.fn(),
                     }}>
                         <MapListDrawer
+                            maps={[aMap({mapId: '06a4e859-af3f-4d93-9233-e10b92ba589e', name: 'Bons plans Bordeaux'})]}
                             isDrawerOpened={true}
                             onDrawerClose={jest.fn()}
                         />
@@ -189,10 +133,8 @@ describe('Map List Drawer', () => {
             </IntlProvider>
         );
 
-        await waitFor(() => {
-            fireEvent.click(screen.getByText('Bons plans Bordeaux'));
+        fireEvent.click(screen.getByText('Bons plans Bordeaux'));
 
-            expect(testLocation.pathname).toBe("/maps/06a4e859-af3f-4d93-9233-e10b92ba589e");
-        });
+        expect(testLocation.pathname).toBe("/maps/06a4e859-af3f-4d93-9233-e10b92ba589e");
     });
 });

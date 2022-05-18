@@ -65,7 +65,7 @@ export const OpenMarkerCategoryFilterDrawerButton: React.FC = () => {
     );
 };
 
-const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
+const MarkerCategoryFilterDrawer: React.FC = () => {
     const {formatMessage, locale} = useIntl();
     const context = useContext(InteractiveMapContext);
     const [areMarkerCategoriesSelected, setAreMarkerCategoriesSelected] = useState(true);
@@ -96,10 +96,6 @@ const MarkerCategoryFilterDrawer: React.FC<{close?: boolean}> = ({close}) => {
         !isChecked ? context.toggleSelectedMarkerCategories([]) : context.toggleSelectedMarkerCategories(context.map.markerCategories());
         setAreMarkerCategoriesSelected(isChecked);
     };
-
-    if (close) {
-        context.closeSelectedMarkerCategoriesDrawer();
-    }
 
     return (
         <MenuDrawer

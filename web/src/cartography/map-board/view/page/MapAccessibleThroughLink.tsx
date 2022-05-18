@@ -56,7 +56,7 @@ export default () => {
     }
 
     return (
-        <InteractiveMapProvider openedMap={openedMap}>
+        <InteractiveMapProvider openedMap={openedMap} isReadOnlyMap={true}>
             <MapAccessibleThroughLink />
         </InteractiveMapProvider>
     );

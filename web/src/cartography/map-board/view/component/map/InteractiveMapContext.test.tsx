@@ -107,6 +107,25 @@ describe('useOpenedMap', () => {
             expect(result.current.isMapListOpened).toEqual(false);
         });
 
+        test('The drawer should be closed when an other drawer is opened',  async () => {
+            const { result } = await renderMapHook(aMap(), true);
+
+            act(() => {
+                result.current.openSelectedMarkerCategoriesDrawer(); // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.openMarkerDrawer(); // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.toggleMapListDrawer();
+            })
+
+            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false); // todo: separate test
+            expect(result.current.isMarkerDrawerOpened()).toEqual(false); // todo: separate test
+        });
+
         test('The cartographer closes the map list drawer',  async () => {
             const { result } = await renderMapHook(aMap(), true);
 
@@ -186,6 +205,21 @@ describe('useOpenedMap', () => {
 
             expect(result.current.mapProperties).toEqual(map);
         });
+
+        test('The cartographer closes the map dialog',  async () => {
+            const map = aMap();
+            const { result } = await renderMapHook(map);
+
+            act(() => {
+                result.current.openMapEditionDialog() // todo: temporal coupling
+            })
+
+            act(() => {
+                result.current.closeMapDialog()
+            })
+
+            expect(result.current.mapProperties).toEqual(undefined);
+        });
     });
 
     describe('Marker categories filters', () => {
@@ -248,7 +282,7 @@ describe('useOpenedMap', () => {
     });
 
     describe('Marker drawer', () => {
-        test('Other drawers are closed when the drawer is opened and display the marker information (read only)',  async () => {
+        test('The marker information are displayed (read only) when a cartographer opens a markers',  async () => {
             const { result } = await renderMapHook(aMap());
             const marker = aMarker({markerId: 'custom-marker-id'});
 
@@ -258,8 +292,27 @@ describe('useOpenedMap', () => {
 
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
-            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
             expect(result.current.isMarkerDrawerOpened()).toEqual(true);
+        });
+
+        test('Other drawers are closed when the drawer is opened',  async () => {
+            const { result } = await renderMapHook(aMap());
+            const marker = aMarker({markerId: 'custom-marker-id'});
+
+            act(() => {
+                result.current.openSelectedMarkerCategoriesDrawer()
+            })
+            act(() => {
+                result.current.toggleMapListDrawer()
+            })
+
+            act(() => {
+                result.current.openMarkerDrawer(marker)
+            })
+
+            expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false); // todo: separate test
+            expect(result.current.isMapListOpened).toEqual(false); // todo: separate test
+
         });
 
         test('The drawer closing should hide marker information, hide search result and disable edition mode',  async () => {

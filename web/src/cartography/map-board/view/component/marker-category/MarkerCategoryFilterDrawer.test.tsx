@@ -135,22 +135,6 @@ describe('Marker category Drawer', () => {
             expect(closeSelectedMarkerCategoriesDrawer).toHaveBeenCalled();
         });
 
-        test('should close the drawer when the props close is true', async () => {
-            const closeSelectedMarkerCategoriesDrawer = jest.fn();
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        isMarkerCategoriesDrawerOpened: true,
-                        closeSelectedMarkerCategoriesDrawer: closeSelectedMarkerCategoriesDrawer,
-                    })}>
-                        <MarkerCategoryFilterDrawer close />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            );
-
-            expect(closeSelectedMarkerCategoriesDrawer).toHaveBeenCalled();
-        });
-
         test('should unselect all marker categories', async () => {
             const toggleSelection = (status) => {
                 const checkbox = within(screen.getByTestId('toggle-marker-categories-selection')).getByRole('checkbox');

@@ -13,17 +13,15 @@ describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {
         test('should open the modal', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
-            HttpMock.onGet('/categories').reply(200, []);
 
             render(
                 <IntlProvider>
-                    <InteractiveMapProvider openedMap={aMap()}>
-                        <OpenSelectAssetDialogButton
-                            mapId="mapId"
-                            marker={aMarker()}
-                            hide={false}
-                        />
-                    </InteractiveMapProvider>
+                    <OpenSelectAssetDialogButton
+                        mapId="mapId"
+                        marker={aMarker()}
+                        hide={false}
+                        addAssetToMaker={jest.fn()}
+                    />
                 </IntlProvider>
             );
 
@@ -34,18 +32,16 @@ describe('Select Asset Dialog', () => {
 
         test('should close the modal', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
-            HttpMock.onGet('/categories').reply(200, []);
 
             await act(async () => {
                 render(
                     <IntlProvider>
-                        <InteractiveMapProvider openedMap={aMap()}>
-                            <OpenSelectAssetDialogButton
-                                mapId="mapId"
-                                marker={aMarker()}
-                                hide={false}
-                            />
-                        </InteractiveMapProvider>
+                        <OpenSelectAssetDialogButton
+                            mapId="mapId"
+                            marker={aMarker()}
+                            hide={false}
+                            addAssetToMaker={jest.fn()}
+                        />
                     </IntlProvider>
                 );
             });

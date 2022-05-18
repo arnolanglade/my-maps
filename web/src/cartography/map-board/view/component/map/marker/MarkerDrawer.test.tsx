@@ -124,24 +124,6 @@ describe('Marker drawer', () => {
             expect(screen.getByTestId('marker-action')).toBeInTheDocument();
         });
 
-        test('should close the drawer when the props close is true', async () => {
-            const closeMarkerDrawer = jest.fn();
-            render(
-                <IntlProvider>
-                    <InteractiveMapContext.Provider value={interactiveMapContextValues({
-                        openedMarker: aMarker(),
-                        isMarkerDrawerOpened: () => true,
-                        isMarkerEditionModeEnabled: false,
-                        closeMarkerDrawer: closeMarkerDrawer,
-                    })}>
-                        <EditionMarkerDrawer close />
-                    </InteractiveMapContext.Provider>
-                </IntlProvider>
-            )
-
-            expect(closeMarkerDrawer).toHaveBeenCalled();
-        });
-
         test('should hide the add asset button for the non premium cartographer', async () => {
             render(
                 <IntlProvider>

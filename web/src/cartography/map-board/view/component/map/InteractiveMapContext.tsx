@@ -81,6 +81,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
         closeSelectedMarkerCategoriesDrawer();
+        closeMapListDrawer();
     };
 
     const isMarkerDrawerOpened = (): boolean => {
@@ -165,18 +166,27 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
 
     const toggleMapListDrawer = () => {
         setIsMapListOpened(!isMapListOpened)
+
+        if (!isMapListOpened) {
+            closeSelectedMarkerCategoriesDrawer();
+            closeMarkerDrawer();
+        }
     }
 
     const closeMapListDrawer = () => {
         setIsMapListOpened(false)
     }
 
-    const openMapCreationDialog = async () => {
+    const openMapCreationDialog = () => {
         setMapProperties(Map.create);
     }
 
-    const openMapEditionDialog = async () => {
+    const openMapEditionDialog = () => {
         setMapProperties(map);
+    }
+
+    const closeMapDialog = () => {
+        setMapProperties(undefined);
     }
 
     const saveMapProperties = async (map: Map) => {
@@ -218,6 +228,7 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
         closeMapListDrawer,
         openMapCreationDialog,
         openMapEditionDialog,
+        closeMapDialog,
         toggleSelectedMarkerCategories,
         openSelectedMarkerCategoriesDrawer,
         closeSelectedMarkerCategoriesDrawer,
@@ -239,6 +250,8 @@ export const useOpenedMap = (openedMap: Map, isReadOnlyMap: boolean) => {
 
 export const InteractiveMapContext = React.createContext<{
     map: Map,
+    maps?: Map[],
+    mapProperties?: Map,
     markerCategories: MarkerCategory[],
     selectedMarkerCategories: string[],
     isMarkerCategoriesDrawerOpened: boolean,
@@ -246,6 +259,12 @@ export const InteractiveMapContext = React.createContext<{
     searchResult?: Marker,
     defaultMapViewport: MapViewport,
     isMarkerEditionModeEnabled: boolean,
+    isMapListOpened: boolean,
+    toggleMapListDrawer: () => void,
+    closeMapListDrawer: () => void ,
+    openMapCreationDialog: () => void,
+    openMapEditionDialog: () => void,
+    closeMapDialog: () => void,
     toggleSelectedMarkerCategories: (markerCategories: string[]) => void,
     openSelectedMarkerCategoriesDrawer: () => void,
     closeSelectedMarkerCategoriesDrawer: () => void,
@@ -261,8 +280,11 @@ export const InteractiveMapContext = React.createContext<{
     deleteMarkerFromTheMap: () => void,
     addAssetToMaker: (selectedAssets: string[]) => void,
     cancelMarkerEdition: () => void,
+    saveMapProperties: (map: Map) => void,
 }>({
     map: Map.create(),
+    maps: [],
+    mapProperties: undefined,
     markerCategories: [],
     selectedMarkerCategories: [],
     isMarkerCategoriesDrawerOpened: false,
@@ -270,6 +292,12 @@ export const InteractiveMapContext = React.createContext<{
     searchResult: undefined,
     defaultMapViewport: {width: 1, height: 1},
     isMarkerEditionModeEnabled: false,
+    isMapListOpened: false,
+    toggleMapListDrawer: () => {},
+    closeMapListDrawer: () => {},
+    openMapCreationDialog: () => {},
+    openMapEditionDialog: () => {},
+    closeMapDialog: () => {},
     toggleSelectedMarkerCategories: (markerCategories:string[]) => [],
     openSelectedMarkerCategoriesDrawer: () => {},
     closeSelectedMarkerCategoriesDrawer: () => {},
@@ -285,10 +313,11 @@ export const InteractiveMapContext = React.createContext<{
     deleteMarkerFromTheMap: () => {},
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
+    saveMapProperties: (map: Map) => {},
 });
 
-export const InteractiveMapProvider: React.FC<{ openedMap: Map }> = ({children, openedMap}) => {
-    const {notification, ...openMapHook} = useOpenedMap(openedMap, true);
+export const InteractiveMapProvider: React.FC<{ openedMap: Map , isReadOnlyMap: boolean}> = ({children, openedMap, isReadOnlyMap}) => {
+    const {notification, ...openMapHook} = useOpenedMap(openedMap, isReadOnlyMap);
 
     if (!openMapHook.map) {
         return null;

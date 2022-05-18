@@ -50,14 +50,10 @@ const SearchResultDrawerPaper = styled(Paper)(({theme}) => ({
     },
 }));
 
-export const EditionMarkerDrawer: React.FC<{close?: boolean}> = ({close}) => {
+export const EditionMarkerDrawer: React.FC= ({}) => {
     const context = useContext(InteractiveMapContext);
     const {isPremiumCartographer} = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
-
-    if (close) {
-        context.closeMarkerDrawer();
-    }
 
     return (
         <MenuDrawer

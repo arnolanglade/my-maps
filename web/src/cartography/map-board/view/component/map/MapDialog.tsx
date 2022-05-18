@@ -21,7 +21,7 @@ import {MobileDialog} from "../../../../common";
 const MapDialog: React.FC<{
     map?: Map,
     onClose: () => void,
-    onFormSubmission: (map: Map) => Promise<void>,
+    onFormSubmission: (map: Map) => void,
 }> = ({map, onClose, onFormSubmission}) => {
     const {formatMessage} = useIntl();
     const [workingMap, setWorkingMap] = useState<Map>();
