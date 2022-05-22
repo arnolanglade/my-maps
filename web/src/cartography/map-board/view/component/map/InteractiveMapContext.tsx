@@ -77,6 +77,13 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         setMapProperties(undefined);
     }
 
+    /** @private */
+    const initMapAfterLoading = async (map: Map) => {
+        setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
+        setMap(map);
+        setSelectedMarkerCategories(map.markerCategories());
+    }
+
     const openMarkerDrawer = (marker?: Marker) => {
         setOpenedMarker(marker);
         disableMarkerEdition();
@@ -193,6 +200,16 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         map.mapId() ? await editMapProperties(map) : await createNewMap(map);
     }
 
+    const getMap = async (mapId: string) => {
+        const openedMap = await usecase.getMap(mapId);
+        initMapAfterLoading(openedMap);
+    }
+
+    const getMapAccessibleThroughLink = async (mapId: string) => {
+        const openedMap = await usecase.getMapAccessibleThroughLink(mapId);
+        initMapAfterLoading(openedMap);
+    }
+
     useEffect(() => {
         (async (): Promise<void> => {
             const openedMap = isReadOnlyMap ? await usecase.getMapAccessibleThroughLink(mapId) : await usecase.getMap(mapId);
@@ -248,6 +265,8 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         addAssetToMaker,
         cancelMarkerEdition,
         saveMap,
+        getMap,
+        getMapAccessibleThroughLink,
     }
 }
 
@@ -284,6 +303,8 @@ export const InteractiveMapContext = React.createContext<{
     addAssetToMaker: (selectedAssets: string[]) => void,
     cancelMarkerEdition: () => void,
     saveMap: (map: Map) => void,
+    getMap: (mapId: string) => void,
+    getMapAccessibleThroughLink: (mapId: string) => void,
 }>({
     map: Map.create(),
     maps: [],
@@ -317,6 +338,8 @@ export const InteractiveMapContext = React.createContext<{
     addAssetToMaker: (selectedAssets: string[]) => {},
     cancelMarkerEdition: () => {},
     saveMap: (map: Map) => {},
+    getMap: () => {},
+    getMapAccessibleThroughLink: () => {},
 });
 
 export const InteractiveMapProvider: React.FC<{ mapId: string , isReadOnlyMap: boolean}> = ({children, mapId, isReadOnlyMap}) => {

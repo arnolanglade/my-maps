@@ -40,33 +40,6 @@ describe('useOpenedMap', () => {
             expect(result.current.markerCategories).toEqual([aMarkerCategory()]);
         });
 
-        test('it loads the map for the map board',  async () => {
-            const { result } = await renderMapHook('mapId');
-
-            expect(result.current.map).toEqual(aMap({markerCategories: ['bar']}));
-        });
-
-        test('it loads the map the map accessible through a link',  async () => {
-            HttpMock.onGet('/maps/mapId/through-link').reply(200, aMapResponse());
-
-            const { result } = await renderMapHook('mapId', true);
-
-            expect(result.current.map).toEqual(aMap({markerCategories: ['bar']}));
-        });
-
-        test('The default selected marker category filters are all map marker categories',  async () => {
-            const { result } = await renderMapHook('mapId');
-
-            expect(result.current.selectedMarkerCategories).toEqual(['bar']);
-        });
-
-        test('The default default map viewport is refresh on the map loading',  async () => {
-            const map = aMap();
-            const { result } = await renderMapHook('mapId');
-
-            expect(result.current.defaultMapViewport).toEqual(map.refreshViewport({width: 1024, height: 768}));
-        });
-
         test('The marker drawer is closed before opening the map',  async () => {
             const { result } = await renderMapHook('mapId');
 
@@ -76,6 +49,37 @@ describe('useOpenedMap', () => {
         });
     });
 
+    describe('Map loading', () => {
+        test('it loads the map for the map board',  async () => {
+            const { result, waitForNextUpdate } = await renderMapHook('mapId');
+
+            result.current.getMap('mapId');
+            await waitForNextUpdate();
+
+            const map = aMap();
+            expect(result.current.map).toEqual(aMap({markerCategories: ['bar']}));
+            expect(result.current.selectedMarkerCategories).toEqual(['bar']);
+            expect(result.current.defaultMapViewport).toEqual(map.refreshViewport({width: 1024, height: 768}));
+
+        });
+
+        test('it loads the map the map accessible through a link',  async () => {
+            HttpMock.onGet('/maps/mapId/through-link').reply(200, aMapResponse({
+                markerCategories: ['bar', 'restaurant']
+            }));
+
+            const { result, waitForNextUpdate } = await renderMapHook('mapId', true);
+
+            result.current.getMapAccessibleThroughLink('mapId');
+            await waitForNextUpdate();
+
+            const map = aMap();
+            expect(result.current.map).toEqual(aMap({markerCategories: ['bar', 'restaurant']}));
+            expect(result.current.selectedMarkerCategories).toEqual(['bar', 'restaurant']);
+            expect(result.current.defaultMapViewport).toEqual(map.refreshViewport({width: 1024, height: 768}));
+            expect(result.current.maps).toEqual(undefined);
+        });
+    });
     describe('Cartographer\'s maps', () => {
         test('All cartographer"s maps are loaded for editable maps during the map initialization',  async () => {
             const { result } = await renderMapHook('mapId');
