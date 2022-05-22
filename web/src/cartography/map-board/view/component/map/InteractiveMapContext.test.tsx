@@ -82,7 +82,15 @@ describe('useOpenedMap', () => {
     });
     describe('Cartographer\'s maps', () => {
         test('All cartographer"s maps are loaded for editable maps during the map initialization',  async () => {
-            const { result } = await renderMapHook('mapId');
+            HttpMock.onGet('/maps').reply(200, [
+                aMapListResponse({mapId: 'nantes-map-id', name: 'Bons plans Nantes'}),
+                aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
+            ]);
+
+            const { result, waitForNextUpdate } = await renderMapHook('mapId');
+
+            result.current.getCartographerMaps();
+            await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),

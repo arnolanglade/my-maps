@@ -210,6 +210,10 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         initMapAfterLoading(openedMap);
     }
 
+    const getCartographerMaps = async () => {
+        setMaps(await usecase.getMapList());
+    }
+
     useEffect(() => {
         (async (): Promise<void> => {
             const openedMap = isReadOnlyMap ? await usecase.getMapAccessibleThroughLink(mapId) : await usecase.getMap(mapId);
@@ -267,6 +271,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         saveMap,
         getMap,
         getMapAccessibleThroughLink,
+        getCartographerMaps,
     }
 }
 
@@ -305,6 +310,7 @@ export const InteractiveMapContext = React.createContext<{
     saveMap: (map: Map) => void,
     getMap: (mapId: string) => void,
     getMapAccessibleThroughLink: (mapId: string) => void,
+    getCartographerMaps: () => void,
 }>({
     map: Map.create(),
     maps: [],
@@ -340,6 +346,7 @@ export const InteractiveMapContext = React.createContext<{
     saveMap: (map: Map) => {},
     getMap: () => {},
     getMapAccessibleThroughLink: () => {},
+    getCartographerMaps: () => {},
 });
 
 export const InteractiveMapProvider: React.FC<{ mapId: string , isReadOnlyMap: boolean}> = ({children, mapId, isReadOnlyMap}) => {
