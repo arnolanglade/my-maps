@@ -13,13 +13,14 @@ import {
     Tab,
     Tabs,
     Typography,
-} from "@material-ui/core";
-import {ChevronLeft, Face} from "@material-ui/icons";
+} from "@mui/material";
+import {ChevronLeft, Face} from "@mui/icons-material";
 import {Map} from "../../../domain/map/map";
-import {Alert, AlertTitle, TabContext, TabPanel} from "@material-ui/lab";
+import { Alert, AlertTitle } from '@mui/material';
+import { TabContext, TabPanel } from '@mui/lab';
 import {Cartographer} from "../../../domain/cartographer/cartographer";
 import {AuthContext} from "../../../../../application/auth";
-import {DrawerPaper, MenuDrawer, DrawerHeaderWithTitle} from "../../../../common";
+import {MenuDrawer, DrawerHeaderWithTitle} from "../../../../common";
 
 export const MapTabPanel = styled(TabPanel)(({theme}) => ({
     padding: theme.spacing(0),
@@ -137,7 +138,7 @@ const MapListDrawer: React.FC<{
     return (
         <MenuDrawer
             open={isDrawerOpened}
-            PaperProps={{ component : DrawerPaper }}
+            onClose={() => {}} onOpen={() => {}}
         >
             <DrawerHeaderWithTitle>
                 <Icon onClick={onDrawerClose}>

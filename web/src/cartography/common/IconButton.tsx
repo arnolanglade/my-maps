@@ -1,6 +1,6 @@
 import React, {ReactNode} from "react";
 import {useIntl} from "react-intl";
-import {Avatar, IconButton as Button, styled, Tooltip} from "@material-ui/core";
+import {Avatar, IconButton as Button, styled, Tooltip} from "@mui/material";
 
 const IconAvatar = styled(Avatar)(({ theme }) => ({
     background: theme.palette.primary.main,

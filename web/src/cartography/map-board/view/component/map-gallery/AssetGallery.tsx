@@ -1,18 +1,18 @@
 import React, {MouseEvent, useCallback, useEffect, useState} from "react";
-import {styled} from "@material-ui/core";
+import {styled} from "@mui/material";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 import {FormattedMessage} from "react-intl";
-import {Alert} from "@material-ui/lab";
+import { Alert } from '@mui/material';
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
 
-const CheckmarkContainer = styled(({selected, ...props}) => {
+const CheckmarkContainer = styled(({selected, onClick}: {selected: boolean, onClick: () => void}) => {
     if (selected) {
-        return <div {...props} />
+        return <div onClick={onClick} />
     }
 
-    return <div {...props} style={{border: "2px solid #FFF", borderRadius: "50%", width: 22, height: 22}}/>;
+    return <div onClick={onClick} style={{border: "2px solid #FFF", borderRadius: "50%", width: 22, height: 22}}/>;
 })(() => ({
     left: 4,
     top: 4,
@@ -20,22 +20,31 @@ const CheckmarkContainer = styled(({selected, ...props}) => {
     zIndex: 1,
 }));
 
-const CheckmarkCheckedBackground = styled(({selected, ...props}) => (
-    selected && <svg {...props}>
-        <circle cx="12.5" cy="12.2" r="8.292" />
+const CheckmarkCheckedBackground = styled(({selected}: {selected: boolean}) => {
+    if (selected) {
+        return null;
+    }
+
+    return <svg>
+        <circle cx="12.5" cy="12.2" r="8.292"/>
     </svg>
-))(() => ({
+})(() => ({
     position: "absolute",
     fill: "white",
     width: 24,
     height: 24,
 }));
 
-const CheckmarkChecked = styled(({selected, ...props}) => (
-    selected && <svg {...props}>
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+const CheckmarkChecked = styled(({selected}: {selected: boolean}) => {
+    if (selected) {
+        return null;
+    }
+
+    return <svg>
+        <path
+            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
     </svg>
-))(() => ({
+})(() => ({
     position: "absolute",
     fill: "#06befa",
     width: 24,

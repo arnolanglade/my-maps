@@ -2,7 +2,7 @@ import React from 'react';
 import {useIntl} from "react-intl";
 import {DataGrid, GridRenderEditCellParams} from "@mui/x-data-grid";
 import {CartographerDataGridRow} from "./domain/cartographer";
-import {Switch} from "@material-ui/core";
+import {Switch} from "@mui/material";
 
 const CartographerDataGrid: React.FC<{
     cartographers: CartographerDataGridRow[],

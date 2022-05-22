@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "@emotion/react": "^11.9.0",
+    "@emotion/styled": "^11.8.1",
     "@mapbox/mapbox-gl-geocoder": "^4.7",
-    "@material-ui/core": "^4.11",
-    "@material-ui/icons": "^4.9",
-    "@material-ui/lab": "^4.0.0-alpha.60",
-    "@mui/x-data-grid": "^4.0.1",
+    "@mui/icons-material": "^5.8.0",
+    "@mui/lab": "^5.0.0-alpha.82",
+    "@mui/material": "^5.8.0",
+    "@mui/styles": "^5.8.0",
+    "@mui/x-data-grid": "^5.11.1",
     "axios": "^0.21.0",
     "clsx": "^1.1.1",
     "css-mediaquery": "^0.1.2",
@@ -33,9 +36,7 @@
   },
   "browserslist": {
     "production": [
-      ">0.2% and supports es6-class",
-      "not dead",
-      "not op_mini all"
+      "> 0.5%, last 2 versions, Firefox ESR, not dead, not IE 11, maintained node versions"
     ],
     "development": [
       "last 1 chrome version",

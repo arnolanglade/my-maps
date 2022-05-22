@@ -1,16 +1,17 @@
 import React from "react";
-import {Grid, styled} from "@material-ui/core";
+import {Grid, styled} from "@mui/material";
 import {MarkerIcon} from "../../../../../common";
 
 const MarkerTitleContainer = styled("div")(({theme}) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
-    // necessary for content to be below app bar
-    ...theme.mixins.toolbar,
     justifyContent: 'flex-end',
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.up('xs')]: {
         minHeight: 48
+    },
+    [theme.breakpoints.up('md')]: {
+        minHeight: 64
     },
 }));
 

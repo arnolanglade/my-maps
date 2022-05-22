@@ -10,9 +10,9 @@ import {
     Switch,
     TextField,
     Typography,
-} from "@material-ui/core";
-import {ChevronLeft, FilterList} from "@material-ui/icons";
-import {DrawerPaper, MarkerIcon, MenuDrawer} from "../../../../common";
+} from "@mui/material";
+import {ChevronLeft, FilterList} from "@mui/icons-material";
+import {MarkerIcon, MenuDrawer} from "../../../../common";
 import {FormattedMessage, useIntl} from "react-intl";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import {InteractiveMapContext} from "../map/InteractiveMapContext";
@@ -28,8 +28,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
-    // necessary for content to be below app bar
-    ...theme.mixins.toolbar,
+    minHeight: 64,
     justifyContent: 'flex-end',
 }));
 
@@ -42,7 +41,7 @@ const OpenDrawerButton = styled(IconButton)(({ theme }) => ({
     backgroundColor: '#FFFFFF',
     border: '1px solid #C0C0C0',
     borderRadius: 6,
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.down('md')]: {
         top: 66,
         left: 10,
         padding: '12px 7px',
@@ -100,13 +99,16 @@ const MarkerCategoryFilterDrawer: React.FC = () => {
     return (
         <MenuDrawer
             open={context.isMarkerCategoriesDrawerOpened}
-            PaperProps={{ component : DrawerPaper }}
+            onClose={() => {}} onOpen={() => {}} // todo: migration
         >
             <DrawerHeader>
                 <DrawerTitle>
                     <FormattedMessage id="cartography.markerCategoryList" />
                 </DrawerTitle>
-                <IconButton data-testid="close-drawer" onClick={context.closeMarkerCategoryFiltersDrawer}>
+                <IconButton
+                    data-testid="close-drawer"
+                    onClick={context.closeMarkerCategoryFiltersDrawer}
+                    size="large">
                     <ChevronLeft/>
                 </IconButton>
             </DrawerHeader>

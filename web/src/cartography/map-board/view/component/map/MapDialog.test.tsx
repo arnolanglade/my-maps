@@ -5,6 +5,7 @@ import {ToastContainer} from "react-toastify";
 import MapDialog from "./MapDialog";
 import {Map} from "../../../domain/map/map";
 import {HttpMock} from "../../../../../setupTests";
+import {aMap} from "../../../domain/map/map.test";
 
 describe('Map dialog', () => {
     test('when users create a map with valid data, they are redirected to the login page and a success message is displayed', async () => {
@@ -39,9 +40,7 @@ describe('Map dialog', () => {
 
         fireEvent.click(screen.getByText('Validate'));
 
-        await waitFor(() => {
-            expect(onSuccess).toHaveBeenCalled();
-        });
+        await waitFor(() => expect(onSuccess).toHaveBeenCalled());
     });
 
     test('when form submission goes wrong, the popin stays open and an error message is displayed', async () => {
@@ -63,7 +62,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmission={(name: string, description: string) => {
+                    onFormSubmission={(map) => {
                         throw {
                             response: {
                                 status: 500,
@@ -81,9 +80,7 @@ describe('Map dialog', () => {
 
         fireEvent.click(screen.getByText('Validate'));
 
-        await waitFor(() => {
-            expect(screen.getByText('An error occurred, please try again.')).toBeTruthy();
-        });
+        await waitFor(() => expect(screen.getByText('An error occurred, please try again.')).toBeInTheDocument());
     });
 
     test('when data submitted are invalid, the popin stays open and form error are displayed', async () => {
@@ -104,7 +101,7 @@ describe('Map dialog', () => {
             }}>
                 <MapDialog
                     map={Map.create()}
-                    onFormSubmission={(name: string, description: string) => {
+                    onFormSubmission={(map) => {
                         throw {
                             response: {
                                 status: 400,
@@ -127,12 +124,10 @@ describe('Map dialog', () => {
 
         fireEvent.click(screen.getByText('Validate'));
 
-        await waitFor(() => {
-            expect(screen.getByText('name error')).toBeTruthy();
-        });
+        await waitFor(() => expect(screen.getByText('name error')).toBeInTheDocument());
     });
 
-    test('it displays the model for creation purposes: title + map link should not be displayed', async () => {
+    test('it displays the modal for creation purposes: title + map link should not be displayed', async () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.createNewMap": "Create new map",
@@ -157,24 +152,11 @@ describe('Map dialog', () => {
             </IntlProvider>
         );
 
-        await waitFor(async () => {
-            expect(screen.getByText('Create new map')).toBeTruthy();
-            expect(screen.queryByText('Click to copy the url')).toBeFalsy();
-        });
+        await waitFor(async () => expect(screen.getByText('Create new map')).toBeInTheDocument());
+        expect(screen.queryByText('Click to copy the url')).not.toBeInTheDocument();
     });
 
-    test('it displays the model for update purposes: title + map link should be displayed (the map is accessible through a link)', async () => {
-        const map = new Map({
-            mapId: 'mapId',
-            owner: 'arn0',
-            name: 'map name',
-            description: 'description',
-            cartographersAllowedToEditMap: ['billy'],
-            accessibleThroughLink: true,
-            markers: [],
-            tag: 'city'
-        });
-
+    test('it displays the modal for update purposes: title + map link should be displayed (the map is accessible through a link)', async () => {
         render(
             <IntlProvider locale='en' messages={{
                 "cartography.editMap": "Edit this map",
@@ -192,57 +174,13 @@ describe('Map dialog', () => {
                 "none": "None",
             }}>
                 <MapDialog
-                    map={map}
+                    map={aMap({accessibleThroughLink: true})}
                     onFormSubmission={jest.fn()}
                     onClose={jest.fn()}
                 />
             </IntlProvider>
         );
 
-        await waitFor(async () => {
-            expect(screen.getByText('Edit this map')).toBeTruthy();
-            expect(screen.getByText('Click to copy the url')).toBeTruthy();
-        });
-    });
-
-    test('it displays the model for update purposes: title + map link should be displayed (the map is not accessible through a link)', async () => {
-        const map = new Map({
-            mapId: 'mapId',
-            owner: 'arn0',
-            name: 'map name',
-            description: 'description',
-            cartographersAllowedToEditMap: ['billy'],
-            accessibleThroughLink: false,
-            markers: [],
-            tag: 'city'
-        });
-
-        render(
-            <IntlProvider locale='en' messages={{
-                "cartography.editMap": "Edit this map",
-                "cartography.cartographersAllowedToEditMap": "Cartographers allowed to edit the map",
-                "cartography.addCartographer": "Add cartographer",
-                "cartography.accessibleThroughLink": "Accessible through a link",
-                "cartography.clickToCopyUrl": "Click to copy the url",
-                "name": "Name",
-                "description": "Description",
-                "validate": "Validate",
-                "cancel": "Cancel",
-                "tags": "Tags",
-                "travel": "Travel",
-                "city": "City",
-                "none": "None",
-            }}>
-                <MapDialog
-                    map={map}
-                    onFormSubmission={jest.fn()}
-                    onClose={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        await waitFor(async () => {
-            expect(screen.queryByText('Click to copy the url')).toBeFalsy();
-        });
+        await waitFor(async () => expect(screen.getByText('Edit this map')).toBeInTheDocument());
     });
 });

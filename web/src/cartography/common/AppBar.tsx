@@ -1,8 +1,8 @@
 import React, {MouseEvent, ReactElement, useState} from "react";
 import {FormattedMessage} from "react-intl";
-import {AppBar, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@material-ui/core";
-import {Menu, ExitToApp, AccountCircle} from "@material-ui/icons";
-import SettingsIcon from '@material-ui/icons/Settings';
+import {AppBar, Button, Hidden, IconButton, Popover, styled, Toolbar, Typography} from "@mui/material";
+import {Menu, ExitToApp, AccountCircle} from "@mui/icons-material";
+import SettingsIcon from '@mui/icons-material/Settings';
 import Flag from "react-world-flags";
 
 export const AppMenu = styled(Toolbar)({
@@ -57,96 +57,94 @@ const MapAppBar: React.FC<{
 }) => {
     const [profilePopoverAnchor, setProfilePopoverAnchor] = useState<HTMLButtonElement>();
 
-    return (
-        <>
-            <AppBar>
-                <AppMenu>
-                    <IconButton
-                        data-testid="openDrawer"
-                        color="inherit"
-                        aria-label="open drawer"
-                        onClick={onOpenMenu}
-                        edge="start"
-                    >
-                        <Menu/>
-                    </IconButton>
-                    <MenuTitle
-                        variant="h6"
-                        noWrap
-                        onClick={onOpenMenu}
-                    >
-                        {title}
-                    </MenuTitle>
-                    {
-                        onOpenSettings &&
-                        <Hidden xsDown>
-                            <MenuAction
-                                data-testid="open-settings"
-                                onClick={onOpenSettings}
-                            >
-                                <SettingsIcon fontSize={"large"}/>
-                            </MenuAction>
-                        </Hidden>
-                    }
-                    <MenuAction
-                        edge="end"
-                        data-testid="open-profile"
-                        onClick={(event: MouseEvent<HTMLButtonElement>) => setProfilePopoverAnchor(event.currentTarget)}
-                    >
-                        <AccountCircle fontSize={"large"}/>
-                    </MenuAction>
-                </AppMenu>
-            </AppBar>
+    return <>
+        <AppBar>
+            <AppMenu>
+                <IconButton
+                    data-testid="openDrawer"
+                    color="inherit"
+                    aria-label="open drawer"
+                    onClick={onOpenMenu}
+                    edge="start"
+                    size="large">
+                    <Menu/>
+                </IconButton>
+                <MenuTitle
+                    variant="h6"
+                    noWrap
+                    onClick={onOpenMenu}
+                >
+                    {title}
+                </MenuTitle>
+                {
+                    onOpenSettings &&
+                    <Hidden smDown>
+                        <MenuAction
+                            data-testid="open-settings"
+                            onClick={onOpenSettings}
+                        >
+                            <SettingsIcon fontSize={"large"}/>
+                        </MenuAction>
+                    </Hidden>
+                }
+                <MenuAction
+                    edge="end"
+                    data-testid="open-profile"
+                    onClick={(event: MouseEvent<HTMLButtonElement>) => setProfilePopoverAnchor(event.currentTarget)}
+                >
+                    <AccountCircle fontSize={"large"}/>
+                </MenuAction>
+            </AppMenu>
+        </AppBar>
 
-            <Popover
-                open={Boolean(profilePopoverAnchor)}
-                anchorEl={profilePopoverAnchor}
-                onClose={() => setProfilePopoverAnchor(undefined)}
-                anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'center',
-                }}
-                transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'center',
-                }}
-            >
-                <ProfilePopoverContainer>
-                    <AccountCircle fontSize={"large"} color={"primary"}/>
-                    <Typography variant={"h5"}>{username}</Typography>
-                    <Typography variant={"subtitle1"}>{email}</Typography>
+        <Popover
+            open={Boolean(profilePopoverAnchor)}
+            anchorEl={profilePopoverAnchor}
+            onClose={() => setProfilePopoverAnchor(undefined)}
+            anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'center',
+            }}
+            transformOrigin={{
+                vertical: 'top',
+                horizontal: 'center',
+            }}
+        >
+            <ProfilePopoverContainer>
+                <AccountCircle fontSize={"large"} color={"primary"}/>
+                <Typography variant={"h5"}>{username}</Typography>
+                <Typography variant={"subtitle1"}>{email}</Typography>
 
-                    <LanguageButton
-                        variant="contained"
-                        data-testid={'en' === locale ? 'switch-locale-en-primary' : 'witch-locale-en-default'}
-                        color={'en' === locale ? 'primary' : 'default'}
-                        onClick={() => onLanguageSwitch('en')}
-                    >
-                        <Flag code="gb" height="20"/>
-                    </LanguageButton>
+                <LanguageButton
+                    variant="contained"
+                    data-testid={'en' === locale ? 'switch-locale-en-primary' : 'witch-locale-en-default'}
+                    color={'en' === locale ? 'primary' : 'inherit'}
+                    onClick={() => onLanguageSwitch('en')}
+                >
+                    <Flag code="gb" height="20"/>
+                </LanguageButton>
 
-                    <LanguageButton
-                        variant="contained"
-                        data-testid={'fr' === locale ? 'switch-locale-fr-primary' : 'witch-locale-fr-default'}
-                        color={'fr' === locale ? 'primary' : 'default'}
-                        onClick={() => onLanguageSwitch('fr')}
-                    >
-                        <Flag code="fr" height="20"/>
-                    </LanguageButton>
+                <LanguageButton
+                    variant="contained"
+                    data-testid={'fr' === locale ? 'switch-locale-fr-primary' : 'witch-locale-fr-default'}
+                    color={'fr' === locale ? 'primary' : 'inherit'}
+                    onClick={() => onLanguageSwitch('fr')}
+                >
+                    <Flag code="fr" height="20"/>
+                </LanguageButton>
 
-                    <LogoutButton
-                        variant="contained"
-                        color="primary"
-                        fullWidth={true}
-                        startIcon={<ExitToApp/>}
-                        onClick={onLogout}
-                    >
-                        <FormattedMessage id="logout" />
-                    </LogoutButton>
-                </ProfilePopoverContainer>
-            </Popover>
-        </>
-    );
+                <LogoutButton
+                    variant="contained"
+                    color="primary"
+                    fullWidth={true}
+                    startIcon={<ExitToApp/>}
+                    onClick={onLogout}
+                >
+                    <FormattedMessage id="logout" />
+                </LogoutButton>
+            </ProfilePopoverContainer>
+        </Popover>
+    </>;
 };
 
 export default MapAppBar;

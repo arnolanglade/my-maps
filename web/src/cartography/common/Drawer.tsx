@@ -1,30 +1,33 @@
 import React from "react"
-import {Paper, styled, SwipeableDrawer} from "@material-ui/core";
+import {styled, SwipeableDrawer} from "@mui/material";
+import {SwipeableDrawerProps} from "@mui/material/SwipeableDrawer/SwipeableDrawer";
 
 export const desktopDrawerWidth = 500;
 export const MenuDrawer = styled(
-    (props) => <SwipeableDrawer variant="persistent" onClose={() => {}} onOpen={() => {}} anchor={'left'} {...props} />
+    (props: SwipeableDrawerProps) => <SwipeableDrawer variant="persistent" onClose={() => {}} onOpen={() => {}} anchor={'left'} {...props} />
 )(({theme}) => ({
     flexShrink: 0,
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.up('xs')]: {
         width: '100%',
+        '& .MuiDrawer-paper': {
+            width: '100%',
+            boxSizing: 'border-box',
+            height: 'calc(100vh - 56px)',
+            position: 'absolute',
+            zIndex: 1300,
+            bottom: 0,
+        },
     },
     [theme.breakpoints.up('sm')]: {
         width: desktopDrawerWidth,
-    },
-}));
-
-export const DrawerPaper = styled(Paper)(({theme}) => ({
-    position: 'absolute',
-    zIndex: 1300,
-    bottom: 0,
-    [theme.breakpoints.down('sm')]: {
-        width: '100%',
-        height: 'calc(100vh - 56px)',
-    },
-    [theme.breakpoints.up('sm')]: {
-        width: 500,
-        height: 'calc(100vh - 64px)',
+        '& .MuiDrawer-paper': {
+            width: desktopDrawerWidth,
+            boxSizing: 'border-box',
+            height: 'calc(100vh - 64px)',
+            position: 'absolute',
+            zIndex: 1300,
+            bottom: 0,
+        },
     },
 }));
 

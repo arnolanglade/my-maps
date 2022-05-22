@@ -11,7 +11,7 @@ import {SearchResult} from "../../../domain/map/search-result";
 import {MapViewport} from "../../../domain/map/map";
 import {useIntl} from "react-intl";
 import Geocoder from "react-map-gl-geocoder";
-import {styled} from "@material-ui/core";
+import {styled} from "@mui/material";
 import {InteractiveMapProps} from "react-map-gl/src/components/interactive-map";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerIcon} from "../../../../common";
@@ -119,7 +119,7 @@ const MapGeocoderContainer = styled("div")(({theme}) => ({
     left: 10,
     top: 10,
     zIndex: 900,
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.down('md')]: {
         width: 'calc(100% - 20px)',
     },
     [theme.breakpoints.up('sm')]: {

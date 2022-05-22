@@ -1,12 +1,10 @@
 import React, {MouseEvent, useCallback, useContext, useEffect, useMemo, useState,} from "react";
 import {FormattedMessage} from "react-intl";
 import {MapEvent,} from "react-map-gl";
-import {Menu, MenuItem, PopoverPosition} from "@material-ui/core";
+import {Menu, MenuItem, PopoverPosition, styled} from "@mui/material";
 import {MapViewport} from "../../../domain/map/map";
 import {Marker} from "../../../domain/map/marker";
 import {MapGL, MapGlProps, MapMarker} from "./MapGL";
-import {makeStyles} from "@material-ui/core/styles";
-import clsx from "clsx";
 import {mobileMarkerDrawerHeight} from "./marker/MarkerDrawer";
 import {desktopDrawerWidth} from "../../../../common/Drawer";
 import {InteractiveMapContext} from "./InteractiveMapContext";
@@ -34,22 +32,22 @@ export const MapWithoutMarker: React.FC = () => {
     )
 }
 
-const useStyles = makeStyles((theme) => ({
-    content: {
-        flexGrow: 1,
-        transition: theme.transitions.create('margin', {
-            easing: theme.transitions.easing.sharp,
-            duration: theme.transitions.duration.leavingScreen,
-        }),
-        height: '100%',
-        [theme.breakpoints.up('sm')]: {
-            marginLeft: 0,
-        },
-        [theme.breakpoints.down('sm')]: {
-            marginBottom: 0,
-        }
+const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })<{
+    open?: boolean;
+}>(({ theme, open }) => ({
+    flexGrow: 1,
+    transition: theme.transitions.create('margin', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.leavingScreen,
+    }),
+    height: '100%',
+    [theme.breakpoints.up('sm')]: {
+        marginLeft: 0,
     },
-    contentShift: {
+    [theme.breakpoints.down('md')]: {
+        marginBottom: 0,
+    },
+    ...(open && {
         transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.easeOut,
             duration: theme.transitions.duration.enteringScreen,
@@ -57,11 +55,11 @@ const useStyles = makeStyles((theme) => ({
         [theme.breakpoints.up('sm')]: {
             marginLeft: desktopDrawerWidth,
         },
-        [theme.breakpoints.down('sm')]: {
+        [theme.breakpoints.down('md')]: {
             height: `calc(100% - ${mobileMarkerDrawerHeight}px)`,
             marginBottom: mobileMarkerDrawerHeight,
         }
-    },
+    }),
 }));
 
 type MapWithMarkerProps = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
@@ -72,8 +70,6 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
-    const classes = useStyles();
-
     const [mapViewport, setMapViewport] = useState<MapViewport>();
     const handleViewportChange = useCallback(
         (newMapViewport) => setMapViewport({
@@ -103,7 +99,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
     ), [context, onMarkerClick]);
 
     return (
-        <main className={clsx(classes.content, {[classes.contentShift]: context.isMarkerDrawerOpened() || context.isMarkerCategoriesDrawerOpened})}>
+        <Main open={context.isMarkerDrawerOpened() || context.isMarkerCategoriesDrawerOpened}>
             <MapGL
                 {...mapViewport}
                 {...props}
@@ -117,7 +113,7 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
                 {children}
                 {markers}
             </MapGL>
-        </main>
+        </Main>
     )
 }
 

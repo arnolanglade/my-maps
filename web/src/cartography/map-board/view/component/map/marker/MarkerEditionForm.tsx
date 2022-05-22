@@ -2,9 +2,9 @@ import React, {useState} from "react";
 import {Marker} from "../../../../domain/map/marker";
 import {MarkerCategory} from "../../../../domain/marker-category/marker-category";
 import {FormattedMessage, useIntl} from "react-intl";
-import {Button, Checkbox, FormControlLabel, styled, TextField} from "@material-ui/core";
+import {Button, Checkbox, FormControlLabel, styled, TextField} from "@mui/material";
 import CategoryAutocomplete from "../../marker-category/CategoryAutocomplete";
-import {Add, Cancel, Check} from "@material-ui/icons";
+import {Add, Cancel, Check} from "@mui/icons-material";
 import {MarkerTitle} from "./MarkerTitle";
 
 const MarkerInformation = styled("div")(({theme}) => ({
@@ -42,6 +42,7 @@ export const MarkerEditionForm: React.FC<{
                     aria-label="marker-name"
                     inputProps={{"data-testid": "marker-name"}}
                     fullWidth={true}
+                    variant="standard"
                     onChange={
                         (event: React.ChangeEvent<HTMLInputElement>): void => setMarker(currentMarker.editMarker('name', event.target.value))
                     }
