@@ -55,7 +55,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     /** @private */
     const createNewMap = async (map: Map) => {
         const newMap = await usecase.createNewMap(map);
-        setMaps([...maps||[], newMap])
+        setMaps([...(maps || []), newMap])
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
         history.push(`/maps/${newMap.mapId()}`)
@@ -202,7 +202,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
         })();
 
         closeMarkerDrawer();
-    }, [mapId, closeMarkerDrawer]);
+    }, [mapId, closeMarkerDrawer, isReadOnlyMap]);
 
     useEffect(() => {
         (async (): Promise<void> => {

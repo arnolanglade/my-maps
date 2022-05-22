@@ -1,7 +1,7 @@
 import React from "react";
 import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import {useIntl} from "react-intl";
-import {Button, DialogActions, DialogContent, DialogTitle} from "@material-ui/core";
+import {Button, DialogActions, DialogContent, DialogTitle} from "@mui/material";
 import 'react-dropzone-uploader/dist/styles.css';
 import {MobileDialog} from "../../../../common";
 

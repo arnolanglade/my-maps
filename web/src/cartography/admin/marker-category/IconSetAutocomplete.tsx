@@ -1,6 +1,6 @@
 import React from "react";
-import Autocomplete, {AutocompleteRenderInputParams} from "@material-ui/lab/Autocomplete";
-import {styled, TextField} from "@material-ui/core";
+import Autocomplete, {AutocompleteRenderInputParams} from '@mui/material/Autocomplete';
+import {Box, styled, TextField} from "@mui/material";
 import {iconSet, MarkerIcon} from "../../common";
 
 const Option = styled("span")(({ theme }) => ({
@@ -19,13 +19,13 @@ const IconSetAutocomplete: React.FC<{
     <Autocomplete
         options={iconSet.toArray()}
         className={className}
-        defaultValue={value}
+        value={value}
         fullWidth
-        renderOption={(icon: string) => (
-            <>
+        renderOption={(props, icon) => (
+            <Box component="li" marginX={1} marginY={1} {...props}>
                 <MarkerIcon icon={icon}/>
                 <Option>{icon}</Option>
-            </>
+            </Box>
         )}
         renderInput={(params: AutocompleteRenderInputParams) => {
             const inputProps = params.inputProps as { value?: string }

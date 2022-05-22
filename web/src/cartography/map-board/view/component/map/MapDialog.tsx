@@ -10,12 +10,12 @@ import {
     DialogTitle, FormControl,
     FormControlLabel, FormLabel, InputAdornment, Radio, RadioGroup,
     TextField,
-} from "@material-ui/core";
+} from "@mui/material";
 import CartographerAutocomplete from "../cartographer/CartographerAutocomplete";
-import {Done, FileCopy} from '@material-ui/icons';
+import {Done, FileCopy} from '@mui/icons-material';
 import {toast} from "react-toastify";
 import {CopyToClipboard} from 'react-copy-to-clipboard';
-import { green } from '@material-ui/core/colors';
+import { green } from '@mui/material/colors';
 import {MobileDialog} from "../../../../common";
 
 const MapDialog: React.FC<{

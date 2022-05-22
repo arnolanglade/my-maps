@@ -1,9 +1,18 @@
 import React, {ReactElement} from "react";
-import {Divider, IconButton, List, ListItem, ListItemIcon, ListItemText, styled, Typography} from "@material-ui/core";
-import {ChevronLeft, Map, Person, Room, Settings} from "@material-ui/icons";
+import {
+    Divider,
+    IconButton,
+    List,
+    ListItem,
+    ListItemIcon,
+    ListItemText,
+    styled,
+    Typography
+} from "@mui/material";
+import {ChevronLeft, Map, Person, Room, Settings} from "@mui/icons-material";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
-import {DrawerPaper, MenuDrawer} from "../../common";
+import {MenuDrawer} from "../../common";
 
 
 const DrawerTitle = styled(Typography)(({ theme }) => ({
@@ -17,8 +26,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0, 1),
-    // necessary for content to be below app bar
-    ...theme.mixins.toolbar,
+    minHeight: 64,
     justifyContent: 'flex-end',
 }));
 
@@ -59,18 +67,15 @@ const AdminMenuDrawer: React.FC<{
 
     return (
         <MenuDrawer
+            onClose={() => {}} onOpen={() => {}} // Todo: migration
             open={isDrawerOpen}
-            PaperProps={{ component : DrawerPaper }}
         >
             <DrawerHeader>
                 <Settings />
                 <DrawerTitle>
                      {formatMessage({id: 'administration'})}
                 </DrawerTitle>
-                <IconButton
-                    onClick={onDrawerClose}
-                    data-testid='closeDrawer'
-                >
+                <IconButton onClick={onDrawerClose} data-testid='closeDrawer' size="large">
                     <ChevronLeft/>
                 </IconButton>
             </DrawerHeader>

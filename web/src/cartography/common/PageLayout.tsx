@@ -6,12 +6,12 @@ import {logout} from "../../identity";
 import {AppBar} from "./index";
 import {useHistory} from "react-router-dom";
 import {AuthContext} from "../../application/auth";
-import {styled} from "@material-ui/core";
+import {styled} from "@mui/material";
 
 export const AppContent = styled("div")(({ theme }) => ({
     width: '100%',
     position: 'absolute',
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.down('md')]: {
         height: 'calc(100vh - 56px)',
         top: 56,
     },

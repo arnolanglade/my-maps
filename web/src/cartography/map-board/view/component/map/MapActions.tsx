@@ -1,15 +1,16 @@
 import React from "react";
-import {Backdrop, Box, styled, withStyles} from "@material-ui/core";
-import {Add, Edit, Photo} from "@material-ui/icons";
+import { Box, styled } from "@mui/material";
+import withStyles from '@mui/styles/withStyles';
+import {Add, Edit, Photo} from "@mui/icons-material";
 import {IconButton} from "../../../../common";
-import {SpeedDial, SpeedDialAction, SpeedDialIcon} from "@material-ui/lab";
+import { SpeedDial, SpeedDialAction, SpeedDialIcon } from '@mui/material';
 import {useIntl} from "react-intl";
 
 const MapActionsContainer = styled(Box)(({ theme }) => ({
     position: 'absolute',
     zIndex: 1000,
     width: 52,
-    [theme.breakpoints.down('sm')]: {
+    [theme.breakpoints.down('md')]: {
         bottom: 5,
         left: 5,
     },
@@ -31,13 +32,6 @@ export const CreateMapAction: React.FC<{onClick: () => void}> = ({onClick}) => (
         </IconButton>
     </MapActionsContainer>
 );
-
-const OpenMapActions = withStyles({
-    fab: {
-        width: 44,
-        height: 44,
-    }
-})(SpeedDial);
 
 const MapAction = withStyles({
     staticTooltipLabel: {
@@ -74,8 +68,7 @@ export const MapActions: React.FC<{
 
     return (
         <MapActionsContainer>
-            <Backdrop open={open} />
-            <OpenMapActions
+            <SpeedDial
                 ariaLabel="Map action"
                 data-testid="map-actions"
                 icon={<SpeedDialIcon />}
@@ -83,6 +76,9 @@ export const MapActions: React.FC<{
                 onOpen={openSpeedDail}
                 direction={direction}
                 open={open}
+                FabProps={{
+                    size: 'medium',
+                }}
             >
                 <MapAction
                     key="add"
@@ -124,7 +120,7 @@ export const MapActions: React.FC<{
                     />
                 }
 
-            </OpenMapActions>
+            </SpeedDial>
         </MapActionsContainer>
     );
 }

@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from "react";
 import {FormattedMessage} from "react-intl";
-import {Snackbar} from "@material-ui/core";
-import {Alert} from "@material-ui/lab";
-import {SnackbarCloseReason} from "@material-ui/core/Snackbar/Snackbar";
+import {Snackbar} from "@mui/material";
+import { Alert } from '@mui/material';
+import {SnackbarCloseReason} from "@mui/material/Snackbar/Snackbar";
 
 export type NotificationType = 'error' | 'success';
 export type Notification = {
@@ -35,7 +35,7 @@ export const useNotification = () => {
 export const NotificationBar: React.FC<{notification?: Notification, autoHideDuration?: number}> = ({notification, autoHideDuration}) => {
     const [open, setOpen] = React.useState(Boolean(notification));
 
-    const closeNotification = (event: React.SyntheticEvent<any>, reason: SnackbarCloseReason) => {
+    const closeNotification = (event: Event | React.SyntheticEvent<any>, reason: SnackbarCloseReason) => {
         if (reason !== 'clickaway') {
             setOpen(false);
         }

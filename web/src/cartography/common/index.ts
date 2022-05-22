@@ -3,5 +3,5 @@ export {default as AppBar} from './AppBar';
 export {useIsMobileDevice} from './useMediaQuery';
 export {MobileDialog} from './Dialog';
 export {iconSet, MarkerIcon} from './MarkerIcon';
-export {MenuDrawer, DrawerPaper, DrawerHeaderWithTitle} from './Drawer';
+export {MenuDrawer, DrawerHeaderWithTitle} from './Drawer';
 export {PageLayout, AppContent} from './PageLayout';

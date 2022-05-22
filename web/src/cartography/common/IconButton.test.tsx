@@ -1,7 +1,7 @@
 import React from 'react';
 import {fireEvent, render, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
-import DeleteIcon from "@material-ui/icons/Delete";
+import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "./IconButton";
 
 describe('Icon Button', () => {
@@ -11,11 +11,7 @@ describe('Icon Button', () => {
             <IntlProvider locale='en' messages={{
                 "title": "Button title",
             }}>
-                    <IconButton
-                        id='button-id'
-                        title='title'
-                        onClick={onClick}
-                    >
+                    <IconButton id='button-id' title='title' onClick={onClick} size="large">
                         <DeleteIcon/>
                     </IconButton>
             </IntlProvider>

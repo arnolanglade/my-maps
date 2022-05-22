@@ -1,6 +1,6 @@
 import React from "react";
 import {Map} from "../../../domain/map/map";
-import {Public, VpnLock} from "@material-ui/icons";
+import {Public, VpnLock} from "@mui/icons-material";
 
 export const MapTitle: React.FC<{ map: Map }> = ({map}) => {
     return (

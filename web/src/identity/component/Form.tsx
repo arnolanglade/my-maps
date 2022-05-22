@@ -1,4 +1,4 @@
-import {Button, styled} from "@material-ui/core";
+import {Button, styled} from "@mui/material";
 
 export const Form = styled("form")(({theme}) => ({
     width: '100%', // Fix IE 11 issue.
