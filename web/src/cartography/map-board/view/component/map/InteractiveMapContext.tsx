@@ -78,7 +78,7 @@ export const useOpenedMap = (defaultMap?: Map) => {
     }
 
     /** @private */
-    const initMapAfterLoading = async (map: Map) => {
+    const initMapAfterLoading = (map: Map) => {
         setDefaultMapViewport(map.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
         setMap(map);
         setSelectedMarkerCategories(map.markerCategories());
