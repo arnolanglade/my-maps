@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useEffect} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import {MapActions,} from "../component/map/MapActions";
@@ -19,6 +19,12 @@ const MapBoard: React.FC = () => {
     const authContext = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
     const history = useHistory();
+    const {mapId} = useParams<{ mapId: string }>();
+
+    useEffect(() => {
+       context.getMap(mapId)
+       context.getCartographerMaps()
+    }, [mapId]);
 
     return (
         <>

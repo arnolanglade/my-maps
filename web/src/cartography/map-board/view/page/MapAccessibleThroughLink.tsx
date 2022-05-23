@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useEffect} from 'react';
 import {AppBar, IconButton, Toolbar, Typography} from "@mui/material";
 import {ReadOnlyMarkerDrawer} from "../component/map/marker/MarkerDrawer";
 import {MapWithMarker} from "../component/map/InteractiveMap";
@@ -10,6 +10,11 @@ import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/In
 
 const MapAccessibleThroughLink: React.FC = () => {
     const context = useContext(InteractiveMapContext);
+    const {mapId} = useParams<{ mapId: string }>();
+
+    useEffect(() => {
+        context.getMapAccessibleThroughLink(mapId)
+    }, [mapId]);
 
     return <>
         <AppBar>

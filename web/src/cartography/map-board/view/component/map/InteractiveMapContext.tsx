@@ -215,25 +215,14 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     }
 
     useEffect(() => {
-        (async (): Promise<void> => {
-            const openedMap = isReadOnlyMap ? await usecase.getMapAccessibleThroughLink(mapId) : await usecase.getMap(mapId);
-            setDefaultMapViewport(openedMap.refreshViewport({width: window.innerWidth, height: window.innerHeight}));
-            setMap(openedMap);
-            setSelectedMarkerCategories(openedMap.markerCategories());
-        })();
-
         closeMarkerDrawer();
-    }, [mapId, closeMarkerDrawer, isReadOnlyMap]);
+    }, [mapId, closeMarkerDrawer]);
 
     useEffect(() => {
         (async (): Promise<void> => {
             setMarkerCategories(await askForAllCategories());
-
-            if (!isReadOnlyMap) {
-                setMaps(await usecase.getMapList());
-            }
         })();
-    }, [isReadOnlyMap]);
+    }, []);
 
     return {
         map,

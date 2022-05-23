@@ -81,7 +81,7 @@ describe('useOpenedMap', () => {
         });
     });
     describe('Cartographer\'s maps', () => {
-        test('All cartographer"s maps are loaded for editable maps during the map initialization',  async () => {
+        test('It get all cartographer maps',  async () => {
             HttpMock.onGet('/maps').reply(200, [
                 aMapListResponse({mapId: 'nantes-map-id', name: 'Bons plans Nantes'}),
                 aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
@@ -168,8 +168,6 @@ describe('useOpenedMap', () => {
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
-                aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
-                aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
                 aMap({mapId: 'new-map-id', name: 'New map', markers: [], markerCategories: []}),
             ]);
             expect(history.location.pathname).toEqual('/maps/new-map-id');
@@ -178,11 +176,24 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer edits the property of an existing map',  async () => {
+            HttpMock.onGet('/maps/bordeaux-map-id').reply(200, aMapResponse());
+
+            HttpMock.onGet('/maps').reply(200, [
+                aMapListResponse({mapId: 'nantes-map-id', name: 'Bons plans Nantes'}),
+                aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
+            ]);
+
             HttpMock.onPost('/maps/edit-map').reply(200,
-                aMapResponse({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []})
+                aMapResponse({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []})
             );
 
             const { result, waitForNextUpdate } = await renderMapHook('mapId');
+
+            result.current.getMap('bordeaux-map-id'); // todo: temporal coupling
+            await waitForNextUpdate();
+
+            result.current.getCartographerMaps(); // todo: temporal coupling
+            await waitForNextUpdate();
 
             act(() => {
                 result.current.openMapEditionDialog(); // todo: temporal coupling
@@ -193,9 +204,9 @@ describe('useOpenedMap', () => {
 
             expect(result.current.maps).toEqual([
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
-                aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),
+                aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}),
             ]);
-            expect(result.current.map).toEqual(aMap({mapId: 'bordeaux-map-id', name: 'New map', markers: [], markerCategories: []}),);
+            expect(result.current.map).toEqual(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}),);
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
             expect(result.current.mapProperties).toEqual(undefined);
         });
@@ -211,8 +222,10 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer opens the map dialog to edit the open map\'s properties',  async () => {
-            const map = aMap();
-            const { result } = await renderMapHook('mapId');
+            const { result, waitForNextUpdate } = await renderMapHook('mapId');
+
+            result.current.getMap('mapId'); // todo: temporal coupling
+            await waitForNextUpdate();
 
             act(() => {
                 result.current.openMapEditionDialog()
