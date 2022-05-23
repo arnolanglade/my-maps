@@ -77,7 +77,7 @@ describe('useOpenedMap', () => {
             expect(result.current.map).toEqual(aMap({markerCategories: ['bar', 'restaurant']}));
             expect(result.current.selectedMarkerCategories).toEqual(['bar', 'restaurant']);
             expect(result.current.defaultMapViewport).toEqual(map.refreshViewport({width: 1024, height: 768}));
-            expect(result.current.maps).toEqual(undefined);
+            expect(result.current.maps).toEqual([]);
         });
     });
     describe('Cartographer\'s maps', () => {

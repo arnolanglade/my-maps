@@ -12,7 +12,7 @@ export const useOpenedMap = (defaultMap?: Map) => {
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
     const [mapProperties, setMapProperties] = useState<Map>();
-    const [maps, setMaps] = useState<Map[]>();
+    const [maps, setMaps] = useState<Map[]>([]);
     const [openedMarker, setOpenedMarker] = useState<Marker>();
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
@@ -55,7 +55,7 @@ export const useOpenedMap = (defaultMap?: Map) => {
     /** @private */
     const createNewMap = async (map: Map) => {
         const newMap = await usecase.createNewMap(map);
-        setMaps([...(maps || []), newMap])
+        setMaps([...(maps), newMap])
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
         history.push(`/maps/${newMap.mapId()}`)
