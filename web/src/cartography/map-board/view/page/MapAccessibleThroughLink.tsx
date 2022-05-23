@@ -6,7 +6,7 @@ import {AppContent} from "../../../common";
 import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";
 import {Menu} from "@mui/icons-material";
 import {useParams} from "react-router-dom";
-import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
+import {InteractiveMapContext} from "../component/map/InteractiveMapContext";
 
 const MapAccessibleThroughLink: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -41,12 +41,4 @@ const MapAccessibleThroughLink: React.FC = () => {
     </>;
 };
 
-export default () => {
-    const {mapId} = useParams<{ mapId: string }>();
-
-    return (
-        <InteractiveMapProvider mapId={mapId} isReadOnlyMap={true}>
-            <MapAccessibleThroughLink />
-        </InteractiveMapProvider>
-    );
-};
+export default MapAccessibleThroughLink;

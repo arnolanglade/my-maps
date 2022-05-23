@@ -7,10 +7,10 @@ import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 import {useHistory} from "react-router-dom";
 
-export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
+export const useOpenedMap = (defaultMap?: Map) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
-    const [map, setMap] = useState<Map>(Map.create);
+    const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
     const [mapProperties, setMapProperties] = useState<Map>();
     const [maps, setMaps] = useState<Map[]>();
     const [openedMarker, setOpenedMarker] = useState<Marker>();
@@ -36,7 +36,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
 
     /** @private */
     const addMarkerToTheMap = async (marker: Marker) => {
-        const newMap = await usecase.addMarkerToMap(mapId, marker);
+        const newMap = await usecase.addMarkerToMap(map.mapId(), marker);
         openMarkerDrawer(newMap.getLastAddedMarker());
         sendSuccessNotification('cartography.markerHasBeenAddedToMap');
 
@@ -45,7 +45,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
 
     /** @private */
     const editMarkerOnTheMap = async (marker: Marker) => {
-        const newMap = await usecase.editMarkerOnMap(mapId, marker);
+        const newMap = await usecase.editMarkerOnMap(map.mapId(), marker);
         openMarkerDrawer(newMap.getMarkerById(marker.markerId()));
         sendSuccessNotification('cartography.markerHasBeenEdited');
 
@@ -150,7 +150,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     const deleteMarker = async () => {
         if (!openedMarker) return;
         try {
-            const newMap = await usecase.deleteMarkerFromMap(mapId, openedMarker);
+            const newMap = await usecase.deleteMarkerFromMap(map.mapId(), openedMarker);
             refreshMap(newMap, openedMarker);
             closeMarkerDrawer();
             sendSuccessNotification('cartography.markerHasBeenDeletedFromMap');
@@ -162,9 +162,9 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
     const addAssetToMaker = async (selectedAssets: string[]) => {
         if (!openedMarker) return;
         try {
-            const map = await usecase.associateAssetsToMarker(mapId, openedMarker.markerId(), selectedAssets);
-            setMap(map);
-            setOpenedMarker(map.getMarkerById(openedMarker.markerId()));
+            const newMap = await usecase.associateAssetsToMarker(map.mapId(), openedMarker.markerId(), selectedAssets);
+            setMap(newMap);
+            setOpenedMarker(newMap.getMarkerById(openedMarker.markerId()));
             sendSuccessNotification('cartography.assetAssociatedToMarker');
         } catch (error) {
             sendErrorNotification('formSubmissionError');
@@ -216,7 +216,7 @@ export const useOpenedMap = (mapId: string, isReadOnlyMap: boolean) => {
 
     useEffect(() => {
         closeMarkerDrawer();
-    }, [mapId, closeMarkerDrawer]);
+    }, [map.mapId(), closeMarkerDrawer]);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -338,8 +338,8 @@ export const InteractiveMapContext = React.createContext<{
     getCartographerMaps: () => {},
 });
 
-export const InteractiveMapProvider: React.FC<{ mapId: string , isReadOnlyMap: boolean}> = ({children, mapId, isReadOnlyMap}) => {
-    const {notification, ...openMapHook} = useOpenedMap(mapId, isReadOnlyMap);
+export const InteractiveMapProvider: React.FC = ({children}) => {
+    const {notification, ...openMapHook} = useOpenedMap();
 
     if (!openMapHook.map) {
         return null;

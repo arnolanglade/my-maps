@@ -12,7 +12,7 @@ import MarkerCategoryFilterDrawer, {
     OpenMarkerCategoryFilterDrawerButton
 } from "../component/marker-category/MarkerCategoryFilterDrawer";
 import {PageLayout, useIsMobileDevice} from "../../../common";
-import {InteractiveMapContext, InteractiveMapProvider} from "../component/map/InteractiveMapContext";
+import {InteractiveMapContext} from "../component/map/InteractiveMapContext";
 
 const MapBoard: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -64,12 +64,4 @@ const MapBoard: React.FC = () => {
     );
 };
 
-export default () => {
-    const {mapId} = useParams<{ mapId: string }>();
-
-    return (
-        <InteractiveMapProvider mapId={mapId} isReadOnlyMap={false}>
-            <MapBoard />
-        </InteractiveMapProvider>
-    );
-}
+export default MapBoard;

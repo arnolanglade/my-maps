@@ -7,6 +7,7 @@ import {CreateAccount, Login, AskForResetPassword, ResetPassword} from '../ident
 import {MarkerCategoryList, CartographerList} from '../cartography/admin';
 import {ToastContainer} from "react-toastify";
 import AuthProvider from "./auth";
+import {InteractiveMapProvider} from "../cartography/map-board/view/component/map/InteractiveMapContext";
 
 function App() {
     return (
@@ -17,8 +18,10 @@ function App() {
                         <Route exact path="/admin/categories" component={MarkerCategoryList}/>
                         <Route exact path="/admin/cartographers" component={CartographerList}/>
                         <Route exact path="/maps" component={LandingPage}/>
-                        <Route exact path="/maps/:mapId" component={MapBoard}/>
-                        <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
+                        <InteractiveMapProvider>
+                            <Route exact path="/maps/:mapId" component={MapBoard}/>
+                            <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
+                        </InteractiveMapProvider>
                         <Route exact path="/maps/:mapId/gallery" component={MapGallery}/>
                         <Route exact path="/login" component={Login}/>
                         <Route exact path="/accounts/create" component={CreateAccount}/>
