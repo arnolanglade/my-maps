@@ -7,13 +7,13 @@ import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 import {useHistory} from "react-router-dom";
 
-export const useOpenedMap = (defaultMap?: Map) => {
+export const useOpenedMap = (defaultMap?: Map, defaultOpenedMarker?: Marker) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
     const [mapProperties, setMapProperties] = useState<Map>();
     const [maps, setMaps] = useState<Map[]>([]);
-    const [openedMarker, setOpenedMarker] = useState<Marker>();
+    const [openedMarker, setOpenedMarker] = useState<Marker|undefined>(defaultOpenedMarker);
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker>();
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
@@ -126,6 +126,7 @@ export const useOpenedMap = (defaultMap?: Map) => {
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
 
     const openMarkerCategoryFiltersDrawer = () => {
+        console.error('fdsqfqsfd')
         setMarkerCategoriesDrawerState(true);
         closeMarkerDrawer();
     };
@@ -213,10 +214,6 @@ export const useOpenedMap = (defaultMap?: Map) => {
     const getCartographerMaps = async () => {
         setMaps(await usecase.getMapList());
     }
-
-    useEffect(() => {
-        closeMarkerDrawer();
-    }, [map.mapId(), closeMarkerDrawer]);
 
     useEffect(() => {
         (async (): Promise<void> => {
