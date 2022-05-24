@@ -126,7 +126,6 @@ export const useOpenedMap = (defaultMap?: Map, defaultOpenedMarker?: Marker) => 
     const toggleSelectedMarkerCategories = (markerCategories: string[]) => setSelectedMarkerCategories(markerCategories);
 
     const openMarkerCategoryFiltersDrawer = () => {
-        console.error('fdsqfqsfd')
         setMarkerCategoriesDrawerState(true);
         closeMarkerDrawer();
     };
