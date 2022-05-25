@@ -5,7 +5,7 @@ import {renderHook, act} from "@testing-library/react-hooks";
 import {aMarker, aMarkerResponse, aSearchResultMarker} from "../../../domain/map/marker.test";
 import {errorNotification, successNotification} from "../../../../../application/notifications";
 import {aMarkerCategory, aMarkerCategoryResponse} from "../../../domain/marker-category/marker-category.test";
-import {useOpenedMap} from "./InteractiveMapContext";
+import {useInteractiveMap} from "./InteractiveMapContext";
 import {Map} from "../../../domain/map/map";
 import {Router} from "react-router-dom";
 import {createMemoryHistory} from "history";
@@ -14,7 +14,7 @@ import {Marker} from "../../../domain/map/marker";
 const renderMapHook = async (map?: Map, marker?: Marker) => {
     const history = createMemoryHistory();
     const result = renderHook(
-        () => useOpenedMap(map, marker),
+        () => useInteractiveMap(map, marker),
         {wrapper: ({children}) => <Router history={history}>{children}</Router>}
     );
     await result.waitForNextUpdate();

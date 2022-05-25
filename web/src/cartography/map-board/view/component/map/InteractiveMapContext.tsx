@@ -7,7 +7,7 @@ import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 import {useHistory} from "react-router-dom";
 
-export const useOpenedMap = (defaultMap?: Map, defaultOpenedMarker?: Marker) => {
+export const useInteractiveMap = (defaultMap?: Map, defaultOpenedMarker?: Marker) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
@@ -335,7 +335,7 @@ export const InteractiveMapContext = React.createContext<{
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {
-    const {notification, ...openMapHook} = useOpenedMap();
+    const {notification, ...openMapHook} = useInteractiveMap();
 
     if (!openMapHook.map) {
         return null;
