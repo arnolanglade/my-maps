@@ -12,6 +12,7 @@ export const useInteractiveMap = (
     defaultMapProperties?: Map,
     defaultOpenedMarker?: Marker,
     defaultSearchResult?: Marker,
+    defaultMaps: Map[] = [],
     defaultIsMapListOpened: boolean = false,
     defaultIsMarkerCategoriesDrawerOpened: boolean = false
 ) => {
@@ -19,7 +20,7 @@ export const useInteractiveMap = (
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
     const [mapProperties, setMapProperties] = useState<Map|undefined>(defaultMapProperties);
-    const [maps, setMaps] = useState<Map[]>([]);
+    const [maps, setMaps] = useState<Map[]>(defaultMaps);
     const [openedMarker, setOpenedMarker] = useState<Marker|undefined>(defaultOpenedMarker);
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker|undefined>(defaultSearchResult);

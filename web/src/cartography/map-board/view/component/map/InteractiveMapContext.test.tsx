@@ -16,6 +16,7 @@ const renderMapHook = async (hookProps: {
     mapProperties?: Map,
     marker?: Marker,
     searchResult?: Marker,
+    maps?: Map[],
     isMapListOpened?: boolean
     isMarkerCategoriesDrawerOpened?: boolean
 } = {}) => {
@@ -26,8 +27,9 @@ const renderMapHook = async (hookProps: {
             hookProps.mapProperties,
             hookProps.marker,
             hookProps.searchResult,
-            hookProps.isMapListOpened,
-            hookProps.isMarkerCategoriesDrawerOpened,
+            hookProps.maps || [],
+            hookProps.isMapListOpened || false,
+            hookProps.isMarkerCategoriesDrawerOpened || false,
         ),
         {wrapper: ({children}) => <Router history={history}>{children}</Router>}
     );
@@ -171,30 +173,26 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer edits the property of an existing map',  async () => {
-            HttpMock.onGet('/maps/bordeaux-map-id').reply(200, aMapResponse());
-
-            HttpMock.onGet('/maps').reply(200, [
-                aMapListResponse({mapId: 'nantes-map-id', name: 'Bons plans Nantes'}),
-                aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
-            ]);
-
             HttpMock.onPost('/maps/edit-map').reply(200,
                 aMapResponse({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []})
             );
 
-            const { result, waitForNextUpdate } = await renderMapHook({map: aMap({mapId: 'bordeaux-map-id'})});
+            const { result, waitForNextUpdate } = await renderMapHook({
+                map: aMap({mapId: 'bordeaux-map-id'}),
+                maps: [
+                    aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
+                    aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
+                ]
+            });
 
-            result.current.getCartographerMaps(); // todo: temporal coupling
-            await waitForNextUpdate();
-
-            result.current.saveMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
+            result.current.saveMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name'}))
             await waitForNextUpdate();
 
             expect(result.current.maps).toEqual([
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
                 aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}),
             ]);
-            expect(result.current.map).toEqual(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}),);
+            expect(result.current.map).toEqual(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}));
             expect(result.current.notification).toEqual(successNotification('cartography.mapHaveBeenEdited'));
             expect(result.current.mapProperties).toEqual(undefined);
         });
@@ -479,11 +477,10 @@ describe('useOpenedMap', () => {
         test('The cartographer should be notified if the marker has been well deleted',  async () => {
             HttpMock.onDelete('/maps/mapId/markers/marker-id').reply(200, aMapResponse());
 
-            const { result, waitForNextUpdate} = await renderMapHook({map: aMap({mapId: 'mapId'})});
-
-            act(() => {
-                result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
-            })
+            const { result, waitForNextUpdate} = await renderMapHook({
+                map: aMap({mapId: 'mapId'}),
+                marker: aMarker({markerId: 'marker-id'}),
+            });
 
             result.current.deleteMarker();
             await waitForNextUpdate();
