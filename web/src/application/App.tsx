@@ -17,7 +17,11 @@ function App() {
                     <Switch>
                         <Route exact path="/admin/categories" component={MarkerCategoryList}/>
                         <Route exact path="/admin/cartographers" component={CartographerList}/>
-                        <Route exact path="/maps" component={LandingPage}/>
+                        <Route exact path="/maps">
+                            <InteractiveMapProvider>
+                                <LandingPage/>
+                            </InteractiveMapProvider>
+                        </Route>
                         <Route exact path="/maps/:mapId">
                             <InteractiveMapProvider>
                                 <MapBoard/>

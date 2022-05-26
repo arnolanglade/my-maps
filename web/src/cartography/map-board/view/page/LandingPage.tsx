@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useEffect} from 'react';
 import {CreateMapAction} from "../component/map/MapActions";
 import MapListDrawer from "../component/map/MapListDrawer";
 import {MapWithoutMarker} from "../component/map/InteractiveMap";
@@ -8,6 +8,10 @@ import {InteractiveMapContext} from "../component/map/InteractiveMapContext";
 
 const LandingPage: React.FC = () => {
     const context = useContext(InteractiveMapContext);
+
+    useEffect(() => {
+        context.getCartographerMaps()
+    }, []);
 
     return (
         <PageLayout onOpenMenu={context.toggleMapListDrawer}>
