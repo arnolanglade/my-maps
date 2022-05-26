@@ -87,6 +87,14 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
             anchor={isMobileDevice ? 'bottom' : 'left'}
             open={context.isMarkerDrawerOpened()}
             onClose={() => {}} onOpen={() => {}}
+            sx={{
+                '& .MuiDrawer-paper': {
+                    height: {
+                        xs: mobileMarkerDrawerHeight,
+                        sm: '100%',
+                    },
+                }
+            }}
         >
             <DrawerHeaderWithTitle>
                 <Icon data-testid="close-drawer" onClick={context.closeMarkerDrawer}>
