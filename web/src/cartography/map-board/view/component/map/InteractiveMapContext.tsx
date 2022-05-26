@@ -11,6 +11,7 @@ export const useInteractiveMap = (
     defaultMap?: Map,
     defaultOpenedMarker?: Marker,
     defaultIsMapListOpened: boolean = false,
+    defaultIsMarkerCategoriesDrawerOpened: boolean = false
 ) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
@@ -22,7 +23,7 @@ export const useInteractiveMap = (
     const [searchResult, setSearchResult] = useState<Marker>();
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
-    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
+    const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(defaultIsMarkerCategoriesDrawerOpened);
     const [isMapListOpened, setIsMapListOpened] = useState<boolean>(defaultIsMapListOpened);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
 

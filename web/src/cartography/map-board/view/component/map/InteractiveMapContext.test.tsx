@@ -15,10 +15,16 @@ const renderMapHook = async (hookProps: {
     map?: Map,
     marker?: Marker,
     isMapListOpened?: boolean
+    isMarkerCategoriesDrawerOpened?: boolean
 } = {}) => {
     const history = createMemoryHistory();
     const result = renderHook(
-        () => useInteractiveMap(hookProps.map, hookProps.marker, hookProps.isMapListOpened),
+        () => useInteractiveMap(
+            hookProps.map,
+            hookProps.marker,
+            hookProps.isMapListOpened,
+            hookProps.isMarkerCategoriesDrawerOpened,
+        ),
         {wrapper: ({children}) => <Router history={history}>{children}</Router>}
     );
     await result.waitForNextUpdate();
@@ -116,11 +122,11 @@ describe('useOpenedMap', () => {
         });
 
         test('The drawer should be closed when an other drawer is opened',  async () => {
-            const { result } = await renderMapHook({map: aMap(), marker: aMarker()});
-
-            act(() => {
-                result.current.openMarkerCategoryFiltersDrawer(); // todo: temporal coupling
-            })
+            const { result } = await renderMapHook({
+                map: aMap(),
+                marker: aMarker(),
+                isMarkerCategoriesDrawerOpened: true,
+            });
 
             act(() => {
                 result.current.toggleMapListDrawer();
