@@ -18,10 +18,16 @@ function App() {
                         <Route exact path="/admin/categories" component={MarkerCategoryList}/>
                         <Route exact path="/admin/cartographers" component={CartographerList}/>
                         <Route exact path="/maps" component={LandingPage}/>
-                        <InteractiveMapProvider>
-                            <Route exact path="/maps/:mapId" component={MapBoard}/>
-                            <Route exact path="/maps/:mapId/through-link" component={MapAccessibleThroughLink}/>
-                        </InteractiveMapProvider>
+                        <Route exact path="/maps/:mapId">
+                            <InteractiveMapProvider>
+                                <MapBoard/>
+                            </InteractiveMapProvider>
+                        </Route>
+                        <Route exact path="/maps/:mapId/through-link">
+                            <InteractiveMapProvider>
+                                <MapAccessibleThroughLink/>
+                            </InteractiveMapProvider>
+                        </Route>
                         <Route exact path="/maps/:mapId/gallery" component={MapGallery}/>
                         <Route exact path="/login" component={Login}/>
                         <Route exact path="/accounts/create" component={CreateAccount}/>
