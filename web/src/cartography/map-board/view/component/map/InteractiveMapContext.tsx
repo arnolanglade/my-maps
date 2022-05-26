@@ -9,6 +9,7 @@ import {useHistory} from "react-router-dom";
 
 export const useInteractiveMap = (
     defaultMap?: Map,
+    defaultMapProperties?: Map,
     defaultOpenedMarker?: Marker,
     defaultIsMapListOpened: boolean = false,
     defaultIsMarkerCategoriesDrawerOpened: boolean = false
@@ -16,7 +17,7 @@ export const useInteractiveMap = (
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
-    const [mapProperties, setMapProperties] = useState<Map>();
+    const [mapProperties, setMapProperties] = useState<Map|undefined>(defaultMapProperties);
     const [maps, setMaps] = useState<Map[]>([]);
     const [openedMarker, setOpenedMarker] = useState<Marker|undefined>(defaultOpenedMarker);
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);

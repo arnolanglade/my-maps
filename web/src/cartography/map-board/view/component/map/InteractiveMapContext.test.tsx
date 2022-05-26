@@ -13,6 +13,7 @@ import {Marker} from "../../../domain/map/marker";
 
 const renderMapHook = async (hookProps: {
     map?: Map,
+    mapProperties?: Map,
     marker?: Marker,
     isMapListOpened?: boolean
     isMarkerCategoriesDrawerOpened?: boolean
@@ -21,6 +22,7 @@ const renderMapHook = async (hookProps: {
     const result = renderHook(
         () => useInteractiveMap(
             hookProps.map,
+            hookProps.mapProperties,
             hookProps.marker,
             hookProps.isMapListOpened,
             hookProps.isMarkerCategoriesDrawerOpened,
@@ -155,10 +157,6 @@ describe('useOpenedMap', () => {
 
             const { result, waitForNextUpdate, history } = await renderMapHook();
 
-            act(() => {
-                result.current.openMapCreationDialog(); // todo: temporal coupling
-            })
-
             result.current.saveMap(aMap({mapId: '', name: 'New map', markers: [], markerCategories: []}))
             await waitForNextUpdate();
 
@@ -186,10 +184,6 @@ describe('useOpenedMap', () => {
 
             result.current.getCartographerMaps(); // todo: temporal coupling
             await waitForNextUpdate();
-
-            act(() => {
-                result.current.openMapEditionDialog(); // todo: temporal coupling
-            })
 
             result.current.saveMap(aMap({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []}))
             await waitForNextUpdate();
@@ -225,11 +219,11 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer closes the map dialog', async () => {
-            const { result } = await renderMapHook();
-
-            act(() => {
-                result.current.openMapEditionDialog() // todo: temporal coupling
-            })
+            const map = aMap();
+            const { result } = await renderMapHook({
+                map,
+                mapProperties: map
+            });
 
             act(() => {
                 result.current.closeMapDialog()
