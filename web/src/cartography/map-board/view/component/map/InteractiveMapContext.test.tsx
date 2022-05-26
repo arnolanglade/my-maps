@@ -15,6 +15,7 @@ const renderMapHook = async (hookProps: {
     map?: Map,
     mapProperties?: Map,
     marker?: Marker,
+    searchResult?: Marker,
     isMapListOpened?: boolean
     isMarkerCategoriesDrawerOpened?: boolean
 } = {}) => {
@@ -24,6 +25,7 @@ const renderMapHook = async (hookProps: {
             hookProps.map,
             hookProps.mapProperties,
             hookProps.marker,
+            hookProps.searchResult,
             hookProps.isMapListOpened,
             hookProps.isMarkerCategoriesDrawerOpened,
         ),
@@ -352,11 +354,9 @@ describe('useOpenedMap', () => {
         });
 
         test('The marker drawer should be closed when the cartographer cancel search result addition',  async () => {
-            const { result} = await renderMapHook();
-
-            act(() => {
-                result.current.openSearchResultDrawer(aSearchResultMarker()); // todo: temporal coupling
-            })
+            const { result} = await renderMapHook({
+                searchResult: aSearchResultMarker()
+            });
 
             act(() => {
                 result.current.cancelMarkerEdition();
