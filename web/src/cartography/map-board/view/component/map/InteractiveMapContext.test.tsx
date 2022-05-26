@@ -11,10 +11,14 @@ import {Router} from "react-router-dom";
 import {createMemoryHistory} from "history";
 import {Marker} from "../../../domain/map/marker";
 
-const renderMapHook = async (map?: Map, marker?: Marker) => {
+const renderMapHook = async (hookProps: {
+    map?: Map,
+    marker?: Marker,
+    isMapListOpened?: boolean
+} = {}) => {
     const history = createMemoryHistory();
     const result = renderHook(
-        () => useInteractiveMap(map, marker),
+        () => useInteractiveMap(hookProps.map, hookProps.marker, hookProps.isMapListOpened),
         {wrapper: ({children}) => <Router history={history}>{children}</Router>}
     );
     await result.waitForNextUpdate();
@@ -102,11 +106,7 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer closes the map list drawer if the drawer is already opened',  async () => {
-            const { result } = await renderMapHook();
-
-            act(() => {
-                result.current.toggleMapListDrawer(); // todo: temporal coupling
-            })
+            const { result } = await renderMapHook({isMapListOpened: true});
 
             act(() => {
                 result.current.toggleMapListDrawer();
@@ -116,7 +116,7 @@ describe('useOpenedMap', () => {
         });
 
         test('The drawer should be closed when an other drawer is opened',  async () => {
-            const { result } = await renderMapHook(aMap(), aMarker());
+            const { result } = await renderMapHook({map: aMap(), marker: aMarker()});
 
             act(() => {
                 result.current.openMarkerCategoryFiltersDrawer(); // todo: temporal coupling
@@ -176,10 +176,7 @@ describe('useOpenedMap', () => {
                 aMapResponse({mapId: 'bordeaux-map-id', name: 'New map name', markers: [], markerCategories: []})
             );
 
-            const { result, waitForNextUpdate } = await renderMapHook();
-
-            result.current.getMap('bordeaux-map-id'); // todo: temporal coupling
-            await waitForNextUpdate();
+            const { result, waitForNextUpdate } = await renderMapHook({map: aMap({mapId: 'bordeaux-map-id'})});
 
             result.current.getCartographerMaps(); // todo: temporal coupling
             await waitForNextUpdate();
@@ -211,20 +208,17 @@ describe('useOpenedMap', () => {
         });
 
         test('The cartographer opens the map dialog to edit the open map\'s properties',  async () => {
-            const { result, waitForNextUpdate } = await renderMapHook();
-
-            result.current.getMap('mapId'); // todo: temporal coupling
-            await waitForNextUpdate();
+            const map = aMap();
+            const { result } = await renderMapHook({map});
 
             act(() => {
                 result.current.openMapEditionDialog()
             })
 
-            expect(result.current.mapProperties).toEqual(aMap({markerCategories: ['bar']}));
+            expect(result.current.mapProperties).toEqual(map);
         });
 
-        test('The cartographer closes the map dialog',  async () => {
-            const map = aMap();
+        test('The cartographer closes the map dialog', async () => {
             const { result } = await renderMapHook();
 
             act(() => {
@@ -285,7 +279,7 @@ describe('useOpenedMap', () => {
 
     describe('Marker manual addition', () => {
         test('The manual addition should open the marker drawer with te edition mode enabled and add the marker to the map',  async () => {
-            const { result } = await renderMapHook(aMap());
+            const { result } = await renderMapHook({map: aMap()});
             const marker = aMarker({markerId: 'custom-marker-id'});
 
             act(() => {
@@ -313,14 +307,11 @@ describe('useOpenedMap', () => {
         });
 
         test('Other drawers are closed when the drawer is opened',  async () => {
-            const { result } = await renderMapHook();
+            const { result } = await renderMapHook({isMapListOpened: true});
             const marker = aMarker({markerId: 'custom-marker-id'});
 
             act(() => {
                 result.current.openMarkerCategoryFiltersDrawer()
-            })
-            act(() => {
-                result.current.toggleMapListDrawer()
             })
 
             act(() => {
@@ -404,7 +395,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse({ markerId: 'markerId'})]
             }));
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+            const { result, waitForNextUpdate} = await renderMapHook({map: aMap()});
 
             result.current.saveMaker(aSearchResultMarker());
             await waitForNextUpdate();
@@ -440,7 +431,7 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse()]
             }));
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap());
+            const { result, waitForNextUpdate} = await renderMapHook({map: aMap()});
 
             const marker = aMarker();
             result.current.saveMaker(marker);
@@ -451,7 +442,7 @@ describe('useOpenedMap', () => {
         });
 
         test('The edition mode is switch off when the cartographer cancel a marker edition',  async () => {
-            const { result} = await renderMapHook(aMap(), aMarker());
+            const { result} = await renderMapHook({map: aMap(), marker: aMarker()});
 
             act(() => {
                 result.current.cancelMarkerEdition();
@@ -472,7 +463,7 @@ describe('useOpenedMap', () => {
 
         test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
             const openedMarker = aMarker({markerId: 'custom-marker-id'});
-            const { result } = await renderMapHook(aMap(), openedMarker);
+            const { result } = await renderMapHook({map: aMap(), marker: openedMarker});
 
             act(() => {
                 result.current.enableMarkerEdition();
@@ -488,7 +479,7 @@ describe('useOpenedMap', () => {
         test('The cartographer should be notified if the marker has been well deleted',  async () => {
             HttpMock.onDelete('/maps/mapId/markers/marker-id').reply(200, aMapResponse());
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'mapId'}));
+            const { result, waitForNextUpdate} = await renderMapHook({map: aMap({mapId: 'mapId'})});
 
             act(() => {
                 result.current.openMarkerDrawer(aMarker({markerId: 'marker-id'})) // todo: temporal coupling
@@ -503,7 +494,10 @@ describe('useOpenedMap', () => {
         test('The cartographer should be notified when something wrong has happened during the edition',  async () => {
             HttpMock.onDelete('/maps/mapId/markers/marker-id').reply(500);
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap(), aMarker({markerId: 'marker-id'}));
+            const { result, waitForNextUpdate} = await renderMapHook({
+                map: aMap(),
+                marker: aMarker({markerId: 'marker-id'})
+            });
 
             result.current.deleteMarker();
             await waitForNextUpdate();
@@ -516,7 +510,10 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'mapId'}), aMarker({markerId: 'marker-id'}));
+            const { result, waitForNextUpdate} = await renderMapHook({
+                map: aMap({mapId: 'mapId'}),
+                marker: aMarker({markerId: 'marker-id'})
+            });
 
             result.current.deleteMarker();
             await waitForNextUpdate();
@@ -533,7 +530,10 @@ describe('useOpenedMap', () => {
                 markers: [aMarkerResponse({markerId: 'marker-id'})]
             }));
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'mapId'}), aMarker({markerId: 'marker-id'}));
+            const { result, waitForNextUpdate} = await renderMapHook({
+                map: aMap({mapId: 'mapId'}),
+                marker: aMarker({markerId: 'marker-id'})
+            });
 
             result.current.addAssetToMaker(['assetId']);
             await waitForNextUpdate();
@@ -544,7 +544,10 @@ describe('useOpenedMap', () => {
         test('The cartographer should be notified when something wrong has happened during the asset addition',  async () => {
             HttpMock.onPost('/maps/mapId/markers/marker-id/add-assets').reply(500);
 
-            const { result, waitForNextUpdate} = await renderMapHook(aMap(), aMarker({markerId: 'marker-id'}));
+            const { result, waitForNextUpdate} = await renderMapHook({
+                map: aMap(),
+                marker: aMarker({markerId: 'marker-id'})
+            });
 
             result.current.addAssetToMaker(['assetId']);
             await waitForNextUpdate();
@@ -558,7 +561,7 @@ describe('useOpenedMap', () => {
             }));
 
             const marker = aMarker({markerId: 'marker-id'});
-            const { result, waitForNextUpdate} = await renderMapHook(aMap({mapId: 'mapId'}), marker);
+            const { result, waitForNextUpdate} = await renderMapHook({map: aMap({mapId: 'mapId'}), marker});
 
             result.current.addAssetToMaker(['assetId']);
             await waitForNextUpdate();

@@ -7,7 +7,11 @@ import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 import {useHistory} from "react-router-dom";
 
-export const useInteractiveMap = (defaultMap?: Map, defaultOpenedMarker?: Marker) => {
+export const useInteractiveMap = (
+    defaultMap?: Map,
+    defaultOpenedMarker?: Marker,
+    defaultIsMapListOpened: boolean = false,
+) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
@@ -19,7 +23,7 @@ export const useInteractiveMap = (defaultMap?: Map, defaultOpenedMarker?: Marker
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(false);
-    const [isMapListOpened, setIsMapListOpened] = useState<boolean>(false);
+    const [isMapListOpened, setIsMapListOpened] = useState<boolean>(defaultIsMapListOpened);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
 
     /** @private */
