@@ -567,4 +567,29 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(false);
         });
     });
+    describe('Map Controls', () => {
+        test('The map controls should not be hidden when the marker drawer is opened on a mobile device',  async () => {
+            const { result } = await renderMapHook({marker: aMarker()});
+
+            expect(result.current.isMapControlsHidden(true)).toEqual(true);
+        });
+
+        test('The map controls should be hidden when the marker drawer is opened on a desktop app',  async () => {
+            const { result } = await renderMapHook({marker: aMarker()});
+
+            expect(result.current.isMapControlsHidden(false)).toEqual(false);
+        });
+
+        test('The map controls should not be hidden when the marker drawer is closed on a mobile device',  async () => {
+            const { result } = await renderMapHook();
+
+            expect(result.current.isMapControlsHidden(true)).toEqual(false);
+        });
+
+        test('The map controls should not be hidden when the marker drawer is close on a desktop app',  async () => {
+            const { result } = await renderMapHook();
+
+            expect(result.current.isMapControlsHidden(false)).toEqual(false);
+        });
+    });
 });
