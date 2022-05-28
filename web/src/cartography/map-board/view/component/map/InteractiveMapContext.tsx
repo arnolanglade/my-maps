@@ -226,6 +226,10 @@ export const useInteractiveMap = (
         return isMobileDevice && isMarkerDrawerOpened();
     }
 
+    const isMarkerCategoryFiltersButtonDisplayed = (isMobileDevice: boolean): boolean => {
+        return !isMobileDevice || isMobileDevice && !isMarkerDrawerOpened();
+    }
+
     useEffect(() => {
         (async (): Promise<void> => {
             setMarkerCategories(await askForAllCategories());
@@ -270,6 +274,7 @@ export const useInteractiveMap = (
         getMapAccessibleThroughLink,
         getCartographerMaps,
         isMapControlsHidden,
+        isMarkerCategoryFiltersButtonDisplayed,
     }
 }
 
@@ -310,6 +315,7 @@ export const InteractiveMapContext = React.createContext<{
     getMapAccessibleThroughLink: (mapId: string) => void,
     getCartographerMaps: () => void,
     isMapControlsDisplayed: (isMobileDevice: boolean) => boolean,
+    isMarkerCategoryFiltersButtonHidden: (isMobileDevice: boolean) => boolean,
 }>({
     map: Map.create(),
     maps: [],
@@ -347,6 +353,7 @@ export const InteractiveMapContext = React.createContext<{
     getMapAccessibleThroughLink: () => {},
     getCartographerMaps: () => {},
     isMapControlsHidden: () => false,
+    isMarkerCategoryFiltersButtonDisplayed: () => false,
 });
 
 export const InteractiveMapProvider: React.FC = ({children}) => {

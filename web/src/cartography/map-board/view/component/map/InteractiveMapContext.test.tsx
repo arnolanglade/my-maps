@@ -275,6 +275,30 @@ describe('useOpenedMap', () => {
 
             expect(result.current.isMarkerCategoriesDrawerOpened).toEqual(false);
         });
+
+        test('The drawer opening button should be displayed on desktop app when a marker is opened',  async () => {
+            const { result } = await renderMapHook({marker: aMarker()});
+
+            expect(result.current.isMarkerCategoryFiltersButtonDisplayed(false)).toEqual(true);
+        });
+
+        test('The drawer opening button should be displayed on desktop app when a marker is closed',  async () => {
+            const { result } = await renderMapHook();
+
+            expect(result.current.isMarkerCategoryFiltersButtonDisplayed(false)).toEqual(true);
+        });
+
+        test('The drawer opening button should not be displayed on a mobile device when a marker is opened',  async () => {
+            const { result } = await renderMapHook({marker: aMarker()});
+
+            expect(result.current.isMarkerCategoryFiltersButtonDisplayed(true)).toEqual(false);
+        });
+
+        test('The drawer opening button should be displayed on a mobile device when a marker is closed',  async () => {
+            const { result } = await renderMapHook();
+
+            expect(result.current.isMarkerCategoryFiltersButtonDisplayed(true)).toEqual(true);
+        });
     });
 
     describe('Marker manual addition', () => {
