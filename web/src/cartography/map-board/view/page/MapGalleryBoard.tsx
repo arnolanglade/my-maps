@@ -60,6 +60,7 @@ const MapGalleryBoard: React.FC = () => {
                     <Button
                         variant="contained"
                         startIcon={<ArrowBackIos />}
+                        color="inherit"
                         onClick={() => { history.push(`/maps/${mapId}`) }}>
                         {formatMessage({id: 'cartography.backToTheMap'})}
                     </Button>
