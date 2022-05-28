@@ -103,11 +103,11 @@ export const useInteractiveMap = (
         return Boolean(openedMarker);
     };
 
-    const closeMarkerDrawer = useCallback(() => {
+    const closeMarkerDrawer = () => {
         setOpenedMarker(undefined);
         setSearchResult(undefined);
         disableMarkerEdition();
-    }, [setOpenedMarker]);
+    };
 
     const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
         setSearchResult(searchResult?.move(newLatitude, newLongitude))

@@ -62,11 +62,8 @@ const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })<{
     }),
 }));
 
-type MapWithMarkerProps = MapGlProps&{onMarkerClick?: (marker: Marker) => void}
-
-export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
+export const MapWithMarker: React.FC<MapGlProps> = ({
     children,
-    onMarkerClick,
     ...props
 }) => {
     const context = useContext(InteractiveMapContext);
@@ -88,15 +85,12 @@ export const MapWithMarker: React.FC<MapWithMarkerProps> = ({
             <MapMarker
                 key={marker.markerId()}
                 marker={marker}
-                onClick={(marker: Marker) => {
-                    onMarkerClick && onMarkerClick(marker);
-                    context.openMarkerDrawer(marker);
-                }}
+                onClick={context.openMarkerDrawer}
                 draggable={context.isDraggableMarker(marker)}
                 onDraggedToNewLocation={context.moveMarker}
             />
         )
-    ), [context, onMarkerClick]);
+    ), [context]);
 
     return (
         <Main open={context.isMarkerDrawerOpened() || context.isMarkerCategoriesDrawerOpened}>

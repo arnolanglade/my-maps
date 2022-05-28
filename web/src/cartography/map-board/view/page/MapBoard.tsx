@@ -48,7 +48,6 @@ const MapBoard: React.FC = () => {
                 <InteractiveMap
                     hideMapGeocoder={context.isMapControlsHidden(isMobileDevice)}
                     hideMapControls={context.isMapControlsHidden(isMobileDevice)}
-                    onMarkerClick={() => context.closeMarkerDrawer}
                 />
 
                 <MarkerCategoryFilterDrawer/>
