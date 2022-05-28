@@ -129,7 +129,8 @@ const MapGeocoderContainer = styled("div")(({theme}) => ({
 
 
 export type MapGlProps = InteractiveMapProps & {
-    hideMapGeocode?: boolean,
+    hideMapGeocoder?: boolean,
+    hideMapControls?: boolean,
     searchResult?: Marker,
     onSearchResultSelect?: (marker: Marker) => void,
     onSearchResultClear?: () => void,
@@ -138,7 +139,8 @@ export type MapGlProps = InteractiveMapProps & {
 }
 
 export const MapGL: React.FC<MapGlProps> = ({
-    hideMapGeocode,
+    hideMapGeocoder,
+    hideMapControls,
     searchResult,
     onSearchResultSelect,
     onSearchResultClear,
@@ -171,7 +173,7 @@ export const MapGL: React.FC<MapGlProps> = ({
                 mapboxApiAccessToken="pk.eyJ1IjoiYXJub2xhbmdsYWRlIiwiYSI6ImNrMW96MnpqYzBsOTkzb29pb2hvNWRyeDQifQ.tZHIS8QcR0QB9i9mkQeTOg"
             >
                 {
-                    !hideMapGeocode && onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
+                    !hideMapGeocoder && onSearchResultSelect && onSearchResultClear && handleGeocoderViewportChange && onSearchResultDrag &&
                     <>
                         <MapGeocoder
                             data-testid="map-geocoder"
@@ -195,19 +197,23 @@ export const MapGL: React.FC<MapGlProps> = ({
 
                 {children}
 
-                <GeolocateControl
-                    positionOptions={{enableHighAccuracy: true}}
-                    style={{right: 10, bottom: 30}}
-                    trackUserLocation={true}
-                />
+                {
+                    !hideMapControls &&
+                    <>
+                        <GeolocateControl
+                            positionOptions={{enableHighAccuracy: true}}
+                            style={{right: 10, bottom: 30}}
+                            trackUserLocation={true}
+                        />
+                        <NavigationControl style={{right: 10, bottom: 64}}/>
+                        <ScaleControl
+                            maxWidth={100}
+                            style={{left: 100, bottom: 10}}
+                            unit="metric"
+                        />
+                    </>
+                }
 
-                <NavigationControl style={{right: 10, bottom: 64}}/>
-
-                <ScaleControl
-                    maxWidth={100}
-                    style={{left: 100, bottom: 10}}
-                    unit="metric"
-                />
             </ReactMapGL>
         </>
     )

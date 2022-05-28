@@ -2,7 +2,7 @@ import React, {useContext, useEffect} from 'react';
 import {AppBar, IconButton, Toolbar, Typography} from "@mui/material";
 import {ReadOnlyMarkerDrawer} from "../component/map/marker/MarkerDrawer";
 import {MapWithMarker} from "../component/map/InteractiveMap";
-import {AppContent} from "../../../common";
+import {AppContent, useIsMobileDevice} from "../../../common";
 import MarkerCategoryFilterDrawer from "../component/marker-category/MarkerCategoryFilterDrawer";
 import {Menu} from "@mui/icons-material";
 import {useParams} from "react-router-dom";
@@ -10,6 +10,7 @@ import {InteractiveMapContext} from "../component/map/InteractiveMapContext";
 
 const MapAccessibleThroughLink: React.FC = () => {
     const context = useContext(InteractiveMapContext);
+    const isMobileDevice = useIsMobileDevice();
     const {mapId} = useParams<{ mapId: string }>();
 
     useEffect(() => {
@@ -36,7 +37,10 @@ const MapAccessibleThroughLink: React.FC = () => {
         <AppContent>
             <MarkerCategoryFilterDrawer/>
             <ReadOnlyMarkerDrawer/>
-            <MapWithMarker hideMapGeocode={true}/>
+            <MapWithMarker
+                hideMapGeocoder={true}
+                hideMapControls={context.isMapControlsHidden(isMobileDevice)}
+            />
         </AppContent>
     </>;
 };

@@ -25,7 +25,7 @@ const MapBoard: React.FC = () => {
        context.getMap(mapId)
        context.getCartographerMaps()
     }, [mapId]);
-
+console.error(!isMobileDevice || isMobileDevice && !context.isMarkerDrawerOpened())
     return (
         <>
             <PageLayout
@@ -39,10 +39,19 @@ const MapBoard: React.FC = () => {
                     onDrawerClose={context.closeMapListDrawer}
                 />
 
-                <OpenMarkerCategoryFilterDrawerButton />
+                {
+                    context.isMarkerCategoryFiltersButtonDisplayed(isMobileDevice) &&
+                    <OpenMarkerCategoryFilterDrawerButton />
+                }
+
                 <EditionMarkerDrawer />
-                <InteractiveMap onMarkerClick={() => context.closeMarkerDrawer} />
-                <MarkerCategoryFilterDrawer />
+                <InteractiveMap
+                    hideMapGeocoder={context.isMapControlsHidden(isMobileDevice)}
+                    hideMapControls={context.isMapControlsHidden(isMobileDevice)}
+                    onMarkerClick={() => context.closeMarkerDrawer}
+                />
+
+                <MarkerCategoryFilterDrawer/>
 
                 <MapActions
                     isMobileDevice={isMobileDevice}

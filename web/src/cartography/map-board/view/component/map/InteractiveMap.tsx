@@ -26,7 +26,7 @@ export const MapWithoutMarker: React.FC = () => {
     return (
         <MapGL
             {...mapViewport}
-            hideMapGeocode={false}
+            hideMapGeocoder={false}
             onViewportChange={handleViewportChange}
         />
     )

@@ -314,8 +314,8 @@ export const InteractiveMapContext = React.createContext<{
     getMap: (mapId: string) => void,
     getMapAccessibleThroughLink: (mapId: string) => void,
     getCartographerMaps: () => void,
-    isMapControlsDisplayed: (isMobileDevice: boolean) => boolean,
-    isMarkerCategoryFiltersButtonHidden: (isMobileDevice: boolean) => boolean,
+    isMapControlsHidden: (isMobileDevice: boolean) => boolean,
+    isMarkerCategoryFiltersButtonDisplayed: (isMobileDevice: boolean) => boolean,
 }>({
     map: Map.create(),
     maps: [],
