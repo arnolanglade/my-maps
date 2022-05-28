@@ -44,7 +44,7 @@ const CartographerAutocomplete: React.FC<{
             renderInput={(params) => (
                 <TextField
                     {...params}
-                    variant="standard"
+                    variant="outlined"
                     margin="dense"
                     InputLabelProps={{
                         shrink: true,
