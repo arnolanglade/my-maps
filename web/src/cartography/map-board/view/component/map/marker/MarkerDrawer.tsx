@@ -3,7 +3,7 @@ import {ChevronLeft} from "@mui/icons-material";
 import {Divider, Hidden, IconButton as Icon} from "@mui/material";
 import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
 import {AuthContext} from "../../../../../../application/auth";
-import {MarkerDetail} from "./MarkerDetail";
+import {MarkerDetail, MarkerDetailHeader, MarkerProperties} from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
 
@@ -67,7 +67,6 @@ export const EditionMarkerDrawer: React.FC = () => {
                     data-testid="marker-detail"
                     marker={context.openedMarker}
                     markerCategories={context.markerCategories}
-                    isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={isPremiumCartographer()}
                     onDeleteMarker={context.deleteMarker}
                     onEnableEditionForm={context.enableMarkerEdition}
@@ -105,14 +104,17 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
 
             {
                 context.openedMarker &&
-                <MarkerDetail
-                    marker={context.openedMarker}
-                    markerCategories={context.markerCategories}
-                    isMarkerActionsDisplayed={false}
-                    isPremiumActionsDisplayed={false}
-                />
+                <span data-testid="marker-detail">
+                    <MarkerDetailHeader
+                        marker={context.openedMarker}
+                        markerCategories={context.markerCategories}
+                    />
+                    <MarkerProperties
+                        marker={context.openedMarker}
+                        markerCategories={context.markerCategories}
+                    />
+                </span>
             }
-
         </MenuDrawer>
     );
 };

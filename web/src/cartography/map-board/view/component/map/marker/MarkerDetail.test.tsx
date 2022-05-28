@@ -4,7 +4,7 @@ import IntlProvider from "../../../../../../application/i18n";
 import {aMarker} from "../../../../domain/map/marker.test";
 import {aMap} from "../../../../domain/map/map.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
-import {MarkerDetail} from "./MarkerDetail";
+import {MarkerDetail, MarkerProperties} from "./MarkerDetail";
 import {InteractiveMapContext} from "../InteractiveMapContext";
 
 describe('MarkerDetail', () => {
@@ -15,7 +15,6 @@ describe('MarkerDetail', () => {
                     marker={aMarker()}
                     markerCategories={[]}
                     isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={jest.fn()}
                 />
@@ -25,74 +24,6 @@ describe('MarkerDetail', () => {
         expect(screen.getByText('Marker name')).toBeInTheDocument();
     });
 
-    test('should hide the categories if the marker does have any marker categories', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker({categories: []})}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-category')).not.toBeInTheDocument();
-    });
-
-    test('should hide the address if the marker does have any address', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker({address: ''})}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-address')).not.toBeInTheDocument();
-    });
-
-    test('should hide the description if the marker does have any description', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker({description: ''})}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-description')).not.toBeInTheDocument();
-    });
-
-    test('should hide the link if the marker does have any link', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker({link: ''})}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-link')).not.toBeInTheDocument();
-    });
-
     test('should hide the marker visibility if the map is not accessible through link', async () => {
         render(
             <IntlProvider>
@@ -100,7 +31,6 @@ describe('MarkerDetail', () => {
                     marker={aMarker()}
                     markerCategories={[]}
                     isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={jest.fn()}
                 />
@@ -120,7 +50,6 @@ describe('MarkerDetail', () => {
                         marker={aMarker()}
                         markerCategories={[]}
                         isPremiumActionsDisplayed={false}
-                        isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
                     />
@@ -141,7 +70,6 @@ describe('MarkerDetail', () => {
                         marker={aMarker({hideOnMapAccessibleThroughLink: true})}
                         markerCategories={[]}
                         isPremiumActionsDisplayed={false}
-                        isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
                     />
@@ -162,7 +90,6 @@ describe('MarkerDetail', () => {
                         marker={aMarker({hideOnMapAccessibleThroughLink: false})}
                         markerCategories={[]}
                         isPremiumActionsDisplayed={false}
-                        isMarkerActionsDisplayed={false}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
                     />
@@ -173,23 +100,6 @@ describe('MarkerDetail', () => {
         expect(screen.getByText('Displayed on map accessible through link')).toBeInTheDocument();
     });
 
-    test('should hide the marker actions', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker()}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByTestId('marker-action')).not.toBeInTheDocument();
-    });
-
     test('should display the marker actions', async () => {
         render(
             <IntlProvider>
@@ -197,7 +107,6 @@ describe('MarkerDetail', () => {
                     marker={aMarker()}
                     markerCategories={[]}
                     isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={true}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={jest.fn()}
                 />
@@ -215,7 +124,6 @@ describe('MarkerDetail', () => {
                     marker={aMarker()}
                     markerCategories={[]}
                     isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={true}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={onEnableEditionForm}
                 />
@@ -235,7 +143,6 @@ describe('MarkerDetail', () => {
                     marker={aMarker()}
                     markerCategories={[]}
                     isPremiumActionsDisplayed={false}
-                    isMarkerActionsDisplayed={true}
                     onDeleteMarker={onDeleteMarker}
                     onEnableEditionForm={jest.fn()}
                 />
@@ -253,7 +160,6 @@ describe('MarkerDetail', () => {
                 <MarkerDetail
                     marker={aMarker()}
                     markerCategories={[]}
-                    isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={true}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={jest.fn()}
@@ -270,7 +176,6 @@ describe('MarkerDetail', () => {
                 <MarkerDetail
                     marker={aMarker()}
                     markerCategories={[]}
-                    isMarkerActionsDisplayed={true}
                     isPremiumActionsDisplayed={false}
                     onDeleteMarker={jest.fn()}
                     onEnableEditionForm={jest.fn()}
@@ -279,6 +184,60 @@ describe('MarkerDetail', () => {
         );
 
         expect(screen.queryByText('Add assets')).not.toBeInTheDocument();
+    });
+
+    describe('MarkerProperties', () => {
+        test('should hide the categories if the marker does have any marker categories', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerProperties
+                        marker={aMarker({categories: []})}
+                        markerCategories={[]}
+                    />
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-category')).not.toBeInTheDocument();
+        });
+
+        test('should hide the address if the marker does have any address', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerProperties
+                        marker={aMarker({address: ''})}
+                        markerCategories={[]}
+                    />
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-address')).not.toBeInTheDocument();
+        });
+
+        test('should hide the description if the marker does have any description', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerProperties
+                        marker={aMarker({description: ''})}
+                        markerCategories={[]}
+                    />
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-description')).not.toBeInTheDocument();
+        });
+
+        test('should hide the link if the marker does have any link', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerProperties
+                        marker={aMarker({link: ''})}
+                        markerCategories={[]}
+                    />
+                </IntlProvider>
+            );
+
+            expect(screen.queryByTestId('marker-link')).not.toBeInTheDocument();
+        });
     });
 });
 
