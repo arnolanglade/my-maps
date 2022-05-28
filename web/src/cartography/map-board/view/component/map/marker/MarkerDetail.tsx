@@ -1,5 +1,6 @@
 import React, {ReactNode, useContext} from "react";
 import {Marker} from "../../../../domain/map/marker";
+import {Map} from "../../../../domain/map/map";
 import {MarkerCategory} from "../../../../domain/marker-category/marker-category";
 import {FormattedMessage, useIntl} from "react-intl";
 import {toast} from "react-toastify";
@@ -49,7 +50,6 @@ export const MarkerDetail: React.FC<{
             <MarkerDetailHeader marker={marker} markerCategories={markerCategories} />
             <MarkerAction data-testid="marker-action">
                 <MarkerActionButton
-                    data-testid="delete-action"
                     color="primary"
                     variant="contained"
                     onClick={onDeleteMarker}
@@ -59,7 +59,6 @@ export const MarkerDetail: React.FC<{
                 </MarkerActionButton>
                 {' '}
                 <MarkerActionButton
-                    data-testid="enable-edition-mode-action"
                     color="primary"
                     variant="contained"
                     onClick={onEnableEditionForm}
@@ -77,30 +76,42 @@ export const MarkerDetail: React.FC<{
                 }
             </MarkerAction>
             <Divider/>
-            <MarkerProperties marker={marker} markerCategories={markerCategories}>
-             {
-                 context.map.accessibleThroughLink() &&
-                 <ListItem disableGutters data-testid="marker-visibility">
-                 {
-                     marker.hideOnMapAccessibleThroughLink() ?
-                         <Chip
-                             icon={<VpnLock/>}
-                             label={<FormattedMessage id="cartography.hiddenOnMapAccessibleThroughLink" />}
-                             color="primary"
-                             variant="outlined"
-                         /> :
-                         <Chip
-                             icon={<Public/>}
-                             label={<FormattedMessage id="cartography.displayedOnMapAccessibleThroughLink" />}
-                             color="secondary"
-                             variant="outlined"
-                         />
-                 }
-                 </ListItem>
-             }
-            </MarkerProperties>
+            <MarkerDetailProperties marker={marker} markerCategories={markerCategories}>
+                <MarkerVisibility map={context.map} marker={marker} />
+            </MarkerDetailProperties>
             <ThumbnailGallery photos={marker.markerGalleryAssetThumbnail()} />
         </span>
+    );
+};
+
+export const MarkerVisibility: React.FC<{
+    map: Map,
+    marker: Marker,
+}> = ({
+    map, marker,
+}) => {
+    if (!map.accessibleThroughLink()) {
+        return null;
+    }
+
+    return (
+        <ListItem disableGutters data-testid="marker-visibility">
+        {
+            marker.hideOnMapAccessibleThroughLink() ?
+            <Chip
+                icon={<VpnLock/>}
+                label={<FormattedMessage id="cartography.hiddenOnMapAccessibleThroughLink" />}
+                color="primary"
+                variant="outlined"
+            /> :
+            <Chip
+                icon={<Public/>}
+                label={<FormattedMessage id="cartography.displayedOnMapAccessibleThroughLink" />}
+                color="secondary"
+                variant="outlined"
+            />
+        }
+        </ListItem>
     );
 };
 
@@ -126,7 +137,7 @@ export const MarkerDetailHeader: React.FC<{
     );
 };
 
-export const MarkerProperties: React.FC<{
+export const MarkerDetailProperties: React.FC<{
     marker: Marker,
     markerCategories: MarkerCategory[],
     children?: ReactNode

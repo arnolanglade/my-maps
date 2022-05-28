@@ -3,7 +3,7 @@ import {ChevronLeft} from "@mui/icons-material";
 import {Divider, Hidden, IconButton as Icon} from "@mui/material";
 import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
 import {AuthContext} from "../../../../../../application/auth";
-import {MarkerDetail, MarkerDetailHeader, MarkerProperties} from "./MarkerDetail";
+import {MarkerDetail, MarkerDetailHeader, MarkerDetailProperties} from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
 
@@ -109,7 +109,7 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
                         marker={context.openedMarker}
                         markerCategories={context.markerCategories}
                     />
-                    <MarkerProperties
+                    <MarkerDetailProperties
                         marker={context.openedMarker}
                         markerCategories={context.markerCategories}
                     />
