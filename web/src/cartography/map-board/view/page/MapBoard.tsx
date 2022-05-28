@@ -25,7 +25,7 @@ const MapBoard: React.FC = () => {
        context.getMap(mapId)
        context.getCartographerMaps()
     }, [mapId]);
-console.error(!isMobileDevice || isMobileDevice && !context.isMarkerDrawerOpened())
+
     return (
         <>
             <PageLayout
