@@ -3,81 +3,76 @@ import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../../../../../application/i18n";
 import {aMarker} from "../../../../domain/map/marker.test";
 import {aMap} from "../../../../domain/map/map.test";
-import {interactiveMapContextValues} from "../InteractiveMap.test";
-import {MarkerDetail, MarkerDetailProperties, MarkerVisibility} from "./MarkerDetail";
-import {InteractiveMapContext} from "../InteractiveMapContext";
+import {MarkerActions, MarkerDetailProperties, MarkerVisibility} from "./MarkerDetail";
 
-describe('MarkerDetail', () => {
+describe('Marker detail components', () => {
+    describe('MarkerVisibility', () => {
+        test('should call onEnableEditionForm callback when the cartographer click edit button', async () => {
+            const onEnableEditionForm = jest.fn()
+            render(
+                <IntlProvider>
+                    <MarkerActions
+                        map={aMap()}
+                        marker={aMarker()}
+                        onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={onEnableEditionForm}
+                    />
+                </IntlProvider>
+            );
 
+            fireEvent.click(screen.getByText('Edit'));
 
-    test('should call onEnableEditionForm callback when the cartographer click edit button', async () => {
-        const onEnableEditionForm = jest.fn()
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker()}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={onEnableEditionForm}
-                />
-            </IntlProvider>
-        );
+            expect(onEnableEditionForm).toHaveBeenCalled();
+        });
 
-        fireEvent.click(screen.getByText('Edit'));
+        test('should call onDeleteMarker callback when the cartographer click delete button', async () => {
+            const onDeleteMarker = jest.fn()
+            render(
+                <IntlProvider>
+                    <MarkerActions
+                        map={aMap()}
+                        marker={aMarker()}
+                        onDeleteMarker={onDeleteMarker}
+                        onEnableEditionForm={jest.fn()}
+                    />
+                </IntlProvider>
+            );
 
-        expect(onEnableEditionForm).toHaveBeenCalled();
-    });
+            fireEvent.click(screen.getByText('Delete'));
 
-    test('should call onDeleteMarker callback when the cartographer click delete button', async () => {
-        const onDeleteMarker = jest.fn()
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker()}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    onDeleteMarker={onDeleteMarker}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
+            expect(onDeleteMarker).toHaveBeenCalled();
+        });
 
-        fireEvent.click(screen.getByText('Delete'));
+        test('should display add asset button button when onAddAssetToMaker is provided', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerActions
+                        map={aMap()}
+                        marker={aMarker()}
+                        onAddAssetToMaker={jest.fn()}
+                        onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
+                    />
+                </IntlProvider>
+            );
 
-        expect(onDeleteMarker).toHaveBeenCalled();
-    });
+            expect(screen.getByText('Add assets')).toBeInTheDocument();
+        });
 
-    test('should display premium actions', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker()}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={true}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
+        test('should hide add asset button button when onAddAssetToMaker is not provided', async () => {
+            render(
+                <IntlProvider>
+                    <MarkerActions
+                        map={aMap()}
+                        marker={aMarker()}
+                        onDeleteMarker={jest.fn()}
+                        onEnableEditionForm={jest.fn()}
+                    />
+                </IntlProvider>
+            );
 
-        expect(screen.getByText('Add assets')).toBeInTheDocument();
-    });
-
-    test('should hide premium actions', async () => {
-        render(
-            <IntlProvider>
-                <MarkerDetail
-                    marker={aMarker()}
-                    markerCategories={[]}
-                    isPremiumActionsDisplayed={false}
-                    onDeleteMarker={jest.fn()}
-                    onEnableEditionForm={jest.fn()}
-                />
-            </IntlProvider>
-        );
-
-        expect(screen.queryByText('Add assets')).not.toBeInTheDocument();
+            expect(screen.queryByText('Add assets')).not.toBeInTheDocument();
+        });
     });
 
     describe('MarkerVisibility', () => {

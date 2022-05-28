@@ -1,4 +1,4 @@
-import React, {ReactNode, useContext} from "react";
+import React, {ReactNode} from "react";
 import {Marker} from "../../../../domain/map/marker";
 import {Map} from "../../../../domain/map/map";
 import {MarkerCategory} from "../../../../domain/marker-category/marker-category";
@@ -8,10 +8,8 @@ import {Box, Button, Chip, Divider, List, ListItem, ListItemIcon, ListItemText, 
 import {Delete, Description, Edit, Link, Public, Room, VpnLock} from "@mui/icons-material";
 import {OpenSelectAssetDialogButton} from "../SelectAssetDialog";
 import {MarkerIcon} from "../../../../../common";
-import ThumbnailGallery from "react-photo-gallery";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {MarkerTitle} from "./MarkerTitle";
-import {InteractiveMapContext} from "../InteractiveMapContext";
 
 const MarkerActionButton = styled(Button)(({theme}) => ({
     margin: theme.spacing(0.5, 0),
@@ -25,62 +23,46 @@ const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
     minWidth: 34,
 }));
 
-const MarkerAction = styled("div")(({theme}) => ({
-    textAlign: 'center',
-    padding: theme.spacing(1, 0),
-}));
-
-export const MarkerDetail: React.FC<{
+export const MarkerActions: React.FC<{
+    map: Map,
     marker: Marker,
-    markerCategories: MarkerCategory[],
-    isPremiumActionsDisplayed: boolean
-    onDeleteMarker?: () => void,
-    onEnableEditionForm?: () => void,
+    onDeleteMarker: () => void,
+    onEnableEditionForm: () => void,
+    onAddAssetToMaker?: (selectedAssets: string[]) => void,
 }> = ({
-    marker,
-    markerCategories,
-    isPremiumActionsDisplayed,
-    onDeleteMarker,
-    onEnableEditionForm,
+    map, marker, onDeleteMarker, onEnableEditionForm, onAddAssetToMaker
 }) => {
-    const context = useContext(InteractiveMapContext);
-
     return (
-        <span data-testid="marker-detail">
-            <MarkerDetailHeader marker={marker} markerCategories={markerCategories} />
-            <MarkerAction data-testid="marker-action">
-                <MarkerActionButton
-                    color="primary"
-                    variant="contained"
-                    onClick={onDeleteMarker}
-                    startIcon={<Delete/>}
-                >
-                    <FormattedMessage id="delete"/>
-                </MarkerActionButton>
-                {' '}
-                <MarkerActionButton
-                    color="primary"
-                    variant="contained"
-                    onClick={onEnableEditionForm}
-                    startIcon={<Edit/>}
-                >
-                    <FormattedMessage id="edit"/>
-                </MarkerActionButton>
-                {' '}
-                {isPremiumActionsDisplayed &&
-                    <OpenSelectAssetDialogButton
-                        mapId={context.map.mapId()}
-                        marker={marker}
-                        addAssetToMaker={context.addAssetToMaker}
-                    />
-                }
-            </MarkerAction>
-            <Divider/>
-            <MarkerDetailProperties marker={marker} markerCategories={markerCategories}>
-                <MarkerVisibility map={context.map} marker={marker} />
-            </MarkerDetailProperties>
-            <ThumbnailGallery photos={marker.markerGalleryAssetThumbnail()} />
-        </span>
+        <Box data-testid="marker-action" sx={{
+            textAlign: 'center',
+            paddingY: 1,
+        }}>
+            <MarkerActionButton
+                color="primary"
+                variant="contained"
+                onClick={onDeleteMarker}
+                startIcon={<Delete/>}
+            >
+                <FormattedMessage id="delete"/>
+            </MarkerActionButton>
+            {' '}
+            <MarkerActionButton
+                color="primary"
+                variant="contained"
+                onClick={onEnableEditionForm}
+                startIcon={<Edit/>}
+            >
+                <FormattedMessage id="edit"/>
+            </MarkerActionButton>
+            {' '}
+            {onAddAssetToMaker &&
+                <OpenSelectAssetDialogButton
+                    mapId={map.mapId()}
+                    marker={marker}
+                    addAssetToMaker={onAddAssetToMaker}
+                />
+            }
+        </Box>
     );
 };
 

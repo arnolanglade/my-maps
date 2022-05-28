@@ -3,9 +3,15 @@ import {ChevronLeft} from "@mui/icons-material";
 import {Divider, Hidden, IconButton as Icon} from "@mui/material";
 import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
 import {AuthContext} from "../../../../../../application/auth";
-import {MarkerDetail, MarkerDetailHeader, MarkerDetailProperties} from "./MarkerDetail";
+import {
+    MarkerActions,
+    MarkerDetailHeader,
+    MarkerDetailProperties,
+    MarkerVisibility
+} from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
+import ThumbnailGallery from "react-photo-gallery";
 
 const CloseMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -63,14 +69,21 @@ export const EditionMarkerDrawer: React.FC = () => {
                     onCancelMarkerEdition={context.cancelMarkerEdition}
                     onSaveMarker={context.saveMaker}
                 /> :
-                <MarkerDetail
-                    data-testid="marker-detail"
-                    marker={context.openedMarker}
-                    markerCategories={context.markerCategories}
-                    isPremiumActionsDisplayed={isPremiumCartographer()}
-                    onDeleteMarker={context.deleteMarker}
-                    onEnableEditionForm={context.enableMarkerEdition}
-                />
+                <span data-testid="marker-detail">
+                    <MarkerDetailHeader marker={context.openedMarker} markerCategories={context.markerCategories} />
+                    <MarkerActions
+                        map={context.map}
+                        marker={context.openedMarker}
+                        onAddAssetToMaker={isPremiumCartographer() ? context.addAssetToMaker : undefined}
+                        onDeleteMarker={context.deleteMarker}
+                        onEnableEditionForm={context.enableMarkerEdition}
+                    />
+                    <Divider/>
+                    <MarkerDetailProperties marker={context.openedMarker} markerCategories={context.markerCategories}>
+                        <MarkerVisibility map={context.map} marker={context.openedMarker} />
+                    </MarkerDetailProperties>
+                    <ThumbnailGallery photos={context.openedMarker.markerGalleryAssetThumbnail()} />
+                </span>
             )
         }
         </MenuDrawer>
