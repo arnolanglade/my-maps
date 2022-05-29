@@ -124,8 +124,7 @@ export const MarkerEditionForm: React.FC<{
                     color="primary"
                     variant="contained"
                     onClick={() => onSaveMarker(currentMarker)}
-                    startIcon={marker.isAddedToTheMap() ? <Check data-testid="edit-icon"/> :
-                        <Add data-testid="add-icon"/>}
+                    startIcon={marker.isAddedToTheMap() ? <Check data-testid="edit-icon"/> : <Add data-testid="add-icon"/>}
                 >
                     {marker.isAddedToTheMap() ? <FormattedMessage id="validate"/> : <FormattedMessage id="add"/>}
                 </Button>

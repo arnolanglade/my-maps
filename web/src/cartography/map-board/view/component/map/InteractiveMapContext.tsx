@@ -29,6 +29,7 @@ export const useInteractiveMap = (
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(defaultIsMarkerCategoriesDrawerOpened);
     const [isMapListOpened, setIsMapListOpened] = useState<boolean>(defaultIsMapListOpened);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
+    const [newMarkerPosition, setNewMarkerPosition] = useState<{latitude: number, longitude: number}>();
 
     /** @private */
     const refreshMap = (map: Map, marker: Marker) => {
@@ -109,10 +110,15 @@ export const useInteractiveMap = (
         disableMarkerEdition();
     };
 
-    const moveMarker = (marker: Marker, newLatitude: number, newLongitude: number) => {
-        setSearchResult(searchResult?.move(newLatitude, newLongitude))
-        setOpenedMarker(marker.move(newLatitude, newLongitude));
-        setMap(map.moveMarkerToNewLocation(marker.markerId(), newLatitude, newLongitude));
+    const moveMarker = (marker: Marker, latitude: number, longitude: number) => {
+        if (searchResult) {
+            setSearchResult(searchResult.move(latitude, longitude))
+        }
+
+        if (openedMarker) {
+            setMap(map.moveMarkerToNewLocation(openedMarker.markerId(), latitude, longitude));
+            setNewMarkerPosition({latitude, longitude});
+        }
     };
 
     const isDraggableMarker = (marker: Marker): boolean => {
@@ -148,8 +154,12 @@ export const useInteractiveMap = (
 
     const saveMaker = async (marker: Marker) => {
         try {
-            const newMap = marker.isAddedToTheMap() ? await editMarkerOnTheMap(marker) : await addMarkerToTheMap(marker);
-            refreshMap(newMap, marker);
+            let newMarker = marker
+            if (newMarkerPosition) {
+                newMarker = marker.move(newMarkerPosition.latitude, newMarkerPosition.longitude);
+            }
+            const newMap = marker.isAddedToTheMap() ? await editMarkerOnTheMap(newMarker) : await addMarkerToTheMap(newMarker);
+            refreshMap(newMap, newMarker);
         } catch (e) {
             sendErrorNotification('formSubmissionError');
         }

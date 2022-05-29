@@ -616,4 +616,33 @@ describe('useOpenedMap', () => {
             expect(result.current.isMapControlsHidden(false)).toEqual(false);
         });
     });
+
+    describe('Move Marker', () => {
+        test('The cartographer move the search result to another location',  async () => {
+            const marker = aSearchResultMarker();
+            const { result } = await renderMapHook({searchResult: marker});
+
+            act(() => {
+                result.current.moveMarker(marker, 10,12)
+            })
+
+            expect(result.current.searchResult).toEqual(aSearchResultMarker({
+                latitude: 10,
+                longitude: 12,
+            }));
+        });
+
+        test('The cartographer move a marker to another location',  async () => {
+            const marker = aMarker({markerId: 'markerId'});
+            const { result } = await renderMapHook({map: aMap(), marker: marker});
+
+            act(() => {
+                result.current.moveMarker(marker, 10,12)
+            })
+
+            const actualMarker = result.current.map.getMarkerById('markerId');
+            expect(actualMarker.latitude()).toEqual(10);
+            expect(actualMarker.longitude()).toEqual(12);
+        });
+    });
 });
