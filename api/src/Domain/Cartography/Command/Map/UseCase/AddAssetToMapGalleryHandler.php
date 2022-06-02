@@ -23,7 +23,7 @@ final class AddAssetToMapGalleryHandler
         $map->addAssetsToMapGallery($command->assetId());
         $this->maps->add($map);
 
-        $asset = new Asset(
+        $asset = Asset::create(
             $command->assetId(),
             $command->mapId(),
             $command->fileName(),
@@ -31,6 +31,7 @@ final class AddAssetToMapGalleryHandler
             $command->height(),
             $command->content(),
             $command->cartographer(),
+            $command->tookAt(),
         );
 
         $this->mapGallery->add($asset);

@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Asset\TookAt;
 use PhpSpec\ObjectBehavior;
 
 class AssetSpec extends ObjectBehavior
@@ -17,7 +18,31 @@ class AssetSpec extends ObjectBehavior
             300,
             'content',
             'arn0',
+            new TookAt('15-12-2022'),
         );
+    }
+
+    function it create an asset()
+    {
+        $this::create(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            200,
+            300,
+            'content',
+            'arn0',
+            '15-12-2022',
+        )->shouldBeLike(new Asset(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            200,
+            300,
+            'content',
+            'arn0',
+            new TookAt('15-12-2022'),
+        ));
     }
 
     function it is initializable()
@@ -45,6 +70,7 @@ class AssetSpec extends ObjectBehavior
             300,
             'content',
             'arn0',
+            new TookAt('15-12-2022'),
         ))->shouldReturn(true);
 
         $this->hasSameState(new Asset(
@@ -55,6 +81,7 @@ class AssetSpec extends ObjectBehavior
             3200,
             'other content',
             'laure',
+            new TookAt('13-11-2022'),
         ))->shouldReturn(false);
     }
 
@@ -68,6 +95,7 @@ class AssetSpec extends ObjectBehavior
             'width' => 200,
             'height' => 300,
             'addedBy' => 'arn0',
+            'tookAt' => '15-12-2022',
         ]);
     }
 }

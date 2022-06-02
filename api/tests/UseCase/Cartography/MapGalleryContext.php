@@ -54,7 +54,7 @@ class MapGalleryContext implements Context
                 false,
                 'city',
                 $cartographer,
-                $this->createdMapIds[$mapName]
+                $this->createdMapIds[$mapName],
             )
         );
 
@@ -68,6 +68,7 @@ class MapGalleryContext implements Context
                     200,
                     200,
                     \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
+                    '13-12-2020',
                 ));
             }
         }

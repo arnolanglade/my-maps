@@ -16,6 +16,7 @@ final class AddAssetToMapGallery implements Command
         private int $width,
         private int $height,
         private string $content,
+        private string $tookAt,
     ) {
     }
 
@@ -52,5 +53,10 @@ final class AddAssetToMapGallery implements Command
     public function content(): string
     {
         return $this->content;
+    }
+
+    public function tookAt(): string
+    {
+        return $this->tookAt;
     }
 }

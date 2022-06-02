@@ -956,6 +956,7 @@ class MapContext implements Context
             432,
             233,
             \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
+            '13-12-2022'
         ));
     }
 

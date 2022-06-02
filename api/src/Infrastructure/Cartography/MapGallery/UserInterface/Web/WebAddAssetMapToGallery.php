@@ -37,6 +37,7 @@ final class WebAddAssetMapToGallery implements Controller
                 $width,
                 $height,
                 $file->getContent(),
+                ''
             ));
         }
 

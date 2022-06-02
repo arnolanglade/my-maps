@@ -16,7 +16,30 @@ final class Asset
         private int $height,
         private string $content,
         private string $addedBy,
+        private TookAt $tookAt,
     ) {
+    }
+
+    public static function create(
+        string $assetId,
+        string $mapId,
+        string $filename,
+        int $width,
+        int $height,
+        string $content,
+        string $addedBy,
+        string $tookAt,
+    ): self {
+        return new self(
+            $assetId,
+            $mapId,
+            $filename,
+            $width,
+            $height,
+            $content,
+            $addedBy,
+            new TookAt($tookAt),
+        );
     }
 
     public function path(): string
@@ -42,6 +65,7 @@ final class Asset
             'width' => $this->width,
             'height' => $this->height,
             'addedBy' => $this->addedBy,
+            'tookAt' => $this->tookAt->toState(),
         ];
     }
 
