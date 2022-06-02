@@ -1,6 +1,6 @@
 import {Map, MapViewport} from "../../../domain/map/map";
 import {NotificationBar, useNotification} from "../../../../../application/notifications";
-import React, {useCallback, useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
@@ -110,6 +110,9 @@ export const useInteractiveMap = (
         disableMarkerEdition();
     };
 
+    /**
+     * TODO: reset new marker position when the drawer is closed without being saved
+     */
     const moveMarker = (marker: Marker, latitude: number, longitude: number) => {
         if (searchResult) {
             setSearchResult(searchResult.move(latitude, longitude))
@@ -273,7 +276,7 @@ export const useInteractiveMap = (
         closeMarkerDrawer,
         openSearchResultDrawer,
         enableMarkerEdition,
-        moveMarker, // todo: test it/remove it
+        moveMarker,
         isMarkerDrawerOpened,
         saveMaker,
         deleteMarker,
