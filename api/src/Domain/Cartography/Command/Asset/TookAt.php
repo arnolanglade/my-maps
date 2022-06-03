@@ -6,12 +6,15 @@ namespace MyMaps\Domain\Cartography\Command\Asset;
 
 final class TookAt
 {
-    public function __construct(private string $date)
+    private \DateTimeImmutable $date;
+
+    public function __construct(string $date)
     {
+        $this->date = new \Safe\DateTimeImmutable($date);
     }
 
     public function toState(): string
     {
-        return $this->date;
+        return $this->date->format('Y-m-d H:i:s');
     }
 }

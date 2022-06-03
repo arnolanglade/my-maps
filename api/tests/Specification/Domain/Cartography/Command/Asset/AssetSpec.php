@@ -95,7 +95,7 @@ class AssetSpec extends ObjectBehavior
             'width' => 200,
             'height' => 300,
             'addedBy' => 'arn0',
-            'tookAt' => '15-12-2022',
+            'tookAt' => '2022-12-15 00:00:00',
         ]);
     }
 }

@@ -121,9 +121,10 @@ class MapGalleryContext implements Context
                 'path' => "maps/{$this->createdMapIds[$mapName]}/photo.jpeg",
                 'mapId' => $this->createdMapIds[$mapName],
                 'filename' => 'photo.jpeg',
-                'width' => 840,
-                'height' => 560,
+                'width' => 100,
+                'height' => 56,
                 'addedBy' => "Pepito",
+                'tookAt' => '2016-01-16 19:58:34+00',
             ],
         );
     }

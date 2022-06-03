@@ -71,7 +71,6 @@ class FlysystemOpenMapGallery implements OpenMapGallery
         return $map;
     }
 
-    /* @phpstan-ignore-next-line */
     private function fetchAsset(string $mapId): \Generator
     {
         try {

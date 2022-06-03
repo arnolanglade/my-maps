@@ -9,7 +9,7 @@ class TookAtSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('13-10-2002');
+        $this->beConstructedWith('2021-11-06 14:33:03');
     }
 
     function it is initializable()
@@ -19,6 +19,6 @@ class TookAtSpec extends ObjectBehavior
 
     function it turns object into its state representation()
     {
-        $this->toState()->shouldReturn('13-10-2002');
+        $this->toState()->shouldReturn('2021-11-06 14:33:03');
     }
 }

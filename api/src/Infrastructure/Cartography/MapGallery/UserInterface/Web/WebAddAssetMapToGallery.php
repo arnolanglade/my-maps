@@ -29,6 +29,8 @@ final class WebAddAssetMapToGallery implements Controller
 
         foreach ($files as $file) {
             list($width, $height) = \Safe\getimagesize($file->getRealPath());
+            $exifData = \exif_read_data($file->getRealPath());
+
             $this->commandBus->handle(new AddAssetToMapGallery(
                 Uuid::uuid4()->toString(),
                 $mapId,
@@ -37,7 +39,7 @@ final class WebAddAssetMapToGallery implements Controller
                 $width,
                 $height,
                 $file->getContent(),
-                ''
+                $exifData ? $exifData['DateTimeOriginal'] ?? '' : ''
             ));
         }
 
