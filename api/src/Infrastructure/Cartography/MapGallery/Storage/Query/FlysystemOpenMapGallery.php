@@ -80,6 +80,7 @@ class FlysystemOpenMapGallery implements OpenMapGallery
                 FROM asset 
                 INNER JOIN map ON "assetId" = ANY(map."mapGallery")
                 WHERE map."mapId" = :mapId
+                ORDER BY "tookAt" desc
                 SQL,
                 ['mapId' => $mapId]
             );
