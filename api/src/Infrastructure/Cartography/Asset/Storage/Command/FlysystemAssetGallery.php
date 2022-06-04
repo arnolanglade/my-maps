@@ -50,4 +50,18 @@ class FlysystemAssetGallery implements AssetGallery
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }
     }
+
+    /**
+     * @deprecated
+     *
+     * Only used in a migration
+     */
+    public function read(string $path): string
+    {
+        if (false === $content = $this->mapGalleryFilesystem->read($path)) {
+            throw new \Exception('Cannot read the asset');
+        }
+
+        return $content;
+    }
 }
