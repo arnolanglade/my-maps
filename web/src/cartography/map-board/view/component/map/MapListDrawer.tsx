@@ -2,9 +2,12 @@ import React, {ReactElement, useContext, useState} from "react";
 import {useIntl} from "react-intl";
 import {useHistory} from "react-router-dom";
 import {
+    Alert,
+    AlertTitle,
     AppBar,
     Button,
-    Chip, Divider,
+    Chip,
+    Divider,
     IconButton as Icon,
     List,
     ListItem,
@@ -16,11 +19,11 @@ import {
 } from "@mui/material";
 import {ChevronLeft, Face} from "@mui/icons-material";
 import {Map} from "../../../domain/map/map";
-import { Alert, AlertTitle } from '@mui/material';
-import { TabContext, TabPanel } from '@mui/lab';
+import {TabContext, TabPanel} from '@mui/lab';
 import {Cartographer} from "../../../domain/cartographer/cartographer";
 import {AuthContext} from "../../../../../application/auth";
-import {MenuDrawer, DrawerHeaderWithTitle} from "../../../../common";
+import {DrawerHeaderWithTitle, MenuDrawer} from "../../../../common";
+import * as usecase from "../../../services/map";
 
 export const MapTabPanel = styled(TabPanel)(({theme}) => ({
     padding: theme.spacing(0),
@@ -112,6 +115,34 @@ const MapList: React.FC<{
         </List>
     );
 };
+
+export const useMapListDrawer = (defaultMaps: Map[] = [], defaultIsMapListOpened: boolean = false) => {
+    const [isMapListDrawerOpened, setIsMapListDrawerOpened] = useState<boolean>(defaultIsMapListOpened);
+    const [maps, setMaps] = useState<Map[]>(defaultMaps);
+
+    /** @private */
+    const hasMap = (newMap) => maps.find((map: Map) => map.mapId() === newMap.mapId());
+
+    const getCartographerMaps = async () => {
+        setMaps(await usecase.getMapList());
+    }
+
+    const toggleMapListDrawer = () => {
+        setIsMapListDrawerOpened(!isMapListDrawerOpened)
+    }
+
+    const addMap = (newMap: Map) => {
+        setMaps(!hasMap(newMap) ? [...(maps), newMap] : maps.map((map: Map) => map.mapId() === newMap.mapId() ? newMap : map));
+    }
+
+    return {
+        maps,
+        isMapListOpened: isMapListDrawerOpened,
+        getCartographerMaps,
+        addMap,
+        toggleMapListDrawer,
+    }
+}
 
 const MapListDrawer: React.FC<{
     maps?: Map[]|undefined,
