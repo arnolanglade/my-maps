@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import {Box, Button, ButtonGroup,} from '@mui/material';
 import {AddAPhoto, ArrowBackIos} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
-import MapListDrawer from "../component/map/MapListDrawer";
+import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
 import DropzoneDialog from "../component/map-gallery/DropzoneDialog";
 import AssetGallery from "../component/map-gallery/AssetGallery";
 import {PageLayout} from "../../../common";
@@ -14,11 +14,11 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
     const [isAssetsDialogOpened, setIsAssetsDialogOpened] = useState<boolean>(defaultIsAssetsDialogOpened);
     const [mapGallery, setMapGallery] = useState<MapGallery>();
 
-    const getMapGallery = async (): Promise<void> => {
+    const getMapGallery = async () => {
         setMapGallery(await usecase.getMapGallery(mapId));
     };
 
-    const closeAddAssetsDialog = async (): Promise<void> => {
+    const closeAddAssetsDialog = async () => {
         setMapGallery(await usecase.getMapGallery(mapId));
         setIsAssetsDialogOpened(false);
     };
@@ -37,48 +37,37 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
 }
 
 const MapGalleryBoard: React.FC = () => {
-    const { formatMessage } = useIntl();
     const history = useHistory();
     const { mapId } = useParams<{ mapId: string }>();
-    const [mapGallery, setMapGallery] = useState<MapGallery>();
-    const [isMapListDrawerOpen, setMapListDrawerState] = useState<boolean>(false);
-    const [addAssetsDialogState, setAddAssetsDialogState] = useState<boolean>(false);
+    const {
+        mapGallery,
+        isAssetsDialogOpened,
+        getMapGallery,
+        closeAddAssetsDialog,
+        openAddAssetsDialog,
+    } = useMapGalleryBoard(mapId);
+
+    const {
+        maps,
+        isMapListDrawerOpened,
+        getCartographerMaps,
+        toggleMapListDrawer,
+    } = useMapListDrawer()
 
     useEffect(() => {
-        (async (): Promise<void> => {
-            const mapGallery = await usecase.getMapGallery(mapId);
-            setMapGallery(mapGallery);
-        })();
-    }, [mapId]);
-
-    const closeAddAssetsDialog = async (): Promise<void> => {
-        const mapGallery = await usecase.getMapGallery(mapId);
-        setMapGallery(mapGallery);
-        setAddAssetsDialogState(false);
-    };
-
-    const openAddAssetsDialog = (): void => {
-        setAddAssetsDialogState(true);
-    };
-
-    const closeMapListDrawer = (): void => {
-        setMapListDrawerState(false);
-    };
-
-    if (!mapGallery) {
-        return null;
-    }
+        getMapGallery();
+        getCartographerMaps();
+    }, []);
 
     return <>
         <PageLayout
-            title={mapGallery.mapName}
-            onOpenMenu={() => {
-                setMapListDrawerState(!isMapListDrawerOpen);
-            }}
+            title={mapGallery?.mapName}
+            onOpenMenu={toggleMapListDrawer}
         >
             <MapListDrawer
-                isDrawerOpened={isMapListDrawerOpen}
-                onDrawerClose={closeMapListDrawer}
+                maps={maps}
+                isDrawerOpened={isMapListDrawerOpened}
+                onDrawerClose={toggleMapListDrawer}
             />
 
             <Box sx={{textAlign: 'right', margin: '20px 5px'}}>
@@ -88,7 +77,7 @@ const MapGalleryBoard: React.FC = () => {
                         startIcon={<ArrowBackIos />}
                         color="inherit"
                         onClick={() => { history.push(`/maps/${mapId}`) }}>
-                        {formatMessage({id: 'cartography.backToTheMap'})}
+                        <FormattedMessage id="cartography.backToTheMap" />
                     </Button>
                     <Button
                         variant="contained"
@@ -96,18 +85,18 @@ const MapGalleryBoard: React.FC = () => {
                         startIcon={<AddAPhoto />}
                         onClick={openAddAssetsDialog}
                     >
-                        {formatMessage({id: 'cartography.addAssets'})}
+                        <FormattedMessage id="cartography.addAssets" />
                     </Button>
                 </ButtonGroup>
             </Box>
 
             <DropzoneDialog
-                open={addAssetsDialogState}
+                open={isAssetsDialogOpened}
                 closeAddAssetsDialog={closeAddAssetsDialog}
                 getUploadParams={() => usecase.sendAssetsToMapGalleryConfig(mapId)}
             />
-            
-            <AssetGallery mapGallery={mapGallery} />
+
+            {mapGallery && <AssetGallery mapGallery={mapGallery} />}
         </PageLayout>
     </>;
 }

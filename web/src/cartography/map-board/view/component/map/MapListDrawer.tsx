@@ -137,7 +137,7 @@ export const useMapListDrawer = (defaultMaps: Map[] = [], defaultIsMapListOpened
 
     return {
         maps,
-        isMapListOpened: isMapListDrawerOpened,
+        isMapListDrawerOpened,
         getCartographerMaps,
         addMap,
         toggleMapListDrawer,

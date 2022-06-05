@@ -34,7 +34,7 @@ describe('Map List Drawer', () => {
                 result.current.toggleMapListDrawer();
             })
 
-            expect(result.current.isMapListOpened).toEqual(true);
+            expect(result.current.isMapListDrawerOpened).toEqual(true);
         });
 
         test('should close the map list drawer if the drawer is already opened',  async () => {
@@ -44,7 +44,7 @@ describe('Map List Drawer', () => {
                 result.current.toggleMapListDrawer();
             })
 
-            expect(result.current.isMapListOpened).toEqual(false);
+            expect(result.current.isMapListDrawerOpened).toEqual(false);
         });
 
         test('should add a map to the list',  async () => {
