@@ -128,7 +128,11 @@ export const useMapListDrawer = (defaultMaps: Map[] = [], defaultIsMapListOpened
     }
 
     const toggleMapListDrawer = () => {
-        setIsMapListDrawerOpened(!isMapListDrawerOpened)
+        setIsMapListDrawerOpened(!isMapListDrawerOpened);
+    }
+
+    const closeMapListDrawer = () => {
+        setIsMapListDrawerOpened(false);
     }
 
     const addMap = (newMap: Map) => {
@@ -141,6 +145,7 @@ export const useMapListDrawer = (defaultMaps: Map[] = [], defaultIsMapListOpened
         getCartographerMaps,
         addMap,
         toggleMapListDrawer,
+        closeMapListDrawer,
     }
 }
 

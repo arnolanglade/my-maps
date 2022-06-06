@@ -6,6 +6,7 @@ import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
 import {useHistory} from "react-router-dom";
+import {useMapListDrawer} from "./MapListDrawer";
 
 export const useInteractiveMap = (
     defaultMap?: Map,
@@ -18,16 +19,16 @@ export const useInteractiveMap = (
 ) => {
     const history = useHistory();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
+    const mapListDrawer = useMapListDrawer(defaultMaps, defaultIsMapListOpened);
+
     const [map, setMap] = useState<Map>(defaultMap ? defaultMap : Map.create());
     const [mapProperties, setMapProperties] = useState<Map|undefined>(defaultMapProperties);
-    const [maps, setMaps] = useState<Map[]>(defaultMaps);
     const [openedMarker, setOpenedMarker] = useState<Marker|undefined>(defaultOpenedMarker);
     const [isMarkerEditionModeEnabled, setIsMarkerEditionModeEnabled] = useState<boolean>(false);
     const [searchResult, setSearchResult] = useState<Marker|undefined>(defaultSearchResult);
     const [defaultMapViewport, setDefaultMapViewport] = useState<MapViewport>({width: 1, height: 1});
     const [selectedMarkerCategories, setSelectedMarkerCategories] = React.useState<string[]>([]);
     const [isMarkerCategoriesDrawerOpened, setMarkerCategoriesDrawerState] = React.useState<boolean>(defaultIsMarkerCategoriesDrawerOpened);
-    const [isMapListOpened, setIsMapListOpened] = useState<boolean>(defaultIsMapListOpened);
     const [markerCategories, setMarkerCategories] = useState<MarkerCategory[]>([]);
     const [newMarkerPosition, setNewMarkerPosition] = useState<{latitude: number, longitude: number}>();
 
@@ -64,7 +65,7 @@ export const useInteractiveMap = (
     /** @private */
     const createNewMap = async (map: Map) => {
         const newMap = await usecase.createNewMap(map);
-        setMaps([...(maps), newMap])
+        mapListDrawer.addMap(newMap);
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
         history.push(`/maps/${newMap.mapId()}`)
@@ -74,14 +75,7 @@ export const useInteractiveMap = (
     const editMapProperties = async (map: Map) => {
         const editedMap = await usecase.editMap(map);
         setMap(editedMap);
-        setMaps(
-            maps?.map((map: Map) => {
-                if (map.mapId() === editedMap.mapId()) {
-                    return editedMap;
-                }
-                return map;
-            })||[]
-        );
+        mapListDrawer.addMap(editedMap);
         sendSuccessNotification('cartography.mapHaveBeenEdited');
         setMapProperties(undefined);
     }
@@ -97,7 +91,7 @@ export const useInteractiveMap = (
         setOpenedMarker(marker);
         disableMarkerEdition();
         closeMarkerCategoryFiltersDrawer();
-        closeMapListDrawer();
+        mapListDrawer.closeMapListDrawer();
     };
 
     const isMarkerDrawerOpened = (): boolean => {
@@ -193,16 +187,11 @@ export const useInteractiveMap = (
     }
 
     const toggleMapListDrawer = () => {
-        setIsMapListOpened(!isMapListOpened)
-
-        if (!isMapListOpened) {
+        mapListDrawer.toggleMapListDrawer();
+        if (!mapListDrawer.isMapListDrawerOpened) {
             closeMarkerCategoryFiltersDrawer();
             closeMarkerDrawer();
         }
-    }
-
-    const closeMapListDrawer = () => {
-        setIsMapListOpened(false)
     }
 
     const openMapCreationDialog = () => {
@@ -231,10 +220,6 @@ export const useInteractiveMap = (
         initMapAfterLoading(openedMap);
     }
 
-    const getCartographerMaps = async () => {
-        setMaps(await usecase.getMapList());
-    }
-
     const isMapControlsHidden = (isMobileDevice: boolean): boolean => {
         return isMobileDevice && isMarkerDrawerOpened();
     }
@@ -251,7 +236,7 @@ export const useInteractiveMap = (
 
     return {
         map,
-        maps,
+        maps: mapListDrawer.maps,
         mapProperties,
         markerCategories,
         selectedMarkerCategories,
@@ -261,9 +246,9 @@ export const useInteractiveMap = (
         defaultMapViewport,
         isMarkerEditionModeEnabled,
         notification,
-        isMapListOpened,
+        isMapListOpened: mapListDrawer.isMapListDrawerOpened,
         toggleMapListDrawer,
-        closeMapListDrawer,
+        closeMapListDrawer: mapListDrawer.closeMapListDrawer,
         openMapCreationDialog,
         openMapEditionDialog,
         closeMapDialog,
@@ -285,7 +270,7 @@ export const useInteractiveMap = (
         saveMap,
         getMap,
         getMapAccessibleThroughLink,
-        getCartographerMaps,
+        getCartographerMaps: mapListDrawer.getCartographerMaps,
         isMapControlsHidden,
         isMarkerCategoryFiltersButtonDisplayed,
     }

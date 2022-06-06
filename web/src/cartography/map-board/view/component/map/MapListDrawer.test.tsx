@@ -47,6 +47,16 @@ describe('Map List Drawer', () => {
             expect(result.current.isMapListDrawerOpened).toEqual(false);
         });
 
+        test('should close the map list drawer',  async () => {
+            const {result} = renderHook(() => useMapListDrawer([], true));
+
+            act(() => {
+                result.current.closeMapListDrawer();
+            })
+
+            expect(result.current.isMapListDrawerOpened).toEqual(false);
+        });
+
         test('should add a map to the list',  async () => {
             const {result} = renderHook(() => useMapListDrawer([]));
             const map = aMap();
