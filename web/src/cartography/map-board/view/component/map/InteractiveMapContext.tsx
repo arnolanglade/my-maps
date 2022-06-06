@@ -123,9 +123,7 @@ export const useInteractiveMap = (
     }
 
     const addMarkerManually = (marker: Marker) => {
-        setOpenedMarker(marker);
-        enableMarkerEdition();
-        setMap(map.addMarker(marker));
+        openSearchResultDrawer(marker);
     };
 
     const openSearchResultDrawer = (marker: Marker) => {

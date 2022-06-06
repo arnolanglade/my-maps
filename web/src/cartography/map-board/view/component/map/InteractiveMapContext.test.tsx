@@ -310,9 +310,9 @@ describe('useOpenedMap', () => {
                 result.current.addMarkerManually(marker)
             })
 
+            expect(result.current.searchResult).toEqual(marker);
             expect(result.current.openedMarker).toEqual(marker);
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
-            expect(result.current.map.getMarkerById('custom-marker-id')).toEqual(marker);
         });
     });
 

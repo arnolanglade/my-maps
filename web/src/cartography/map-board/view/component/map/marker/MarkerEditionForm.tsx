@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Marker} from "../../../../domain/map/marker";
 import {MarkerCategory} from "../../../../domain/marker-category/marker-category";
 import {FormattedMessage, useIntl} from "react-intl";
@@ -27,6 +27,8 @@ export const MarkerEditionForm: React.FC<{
 }> = ({marker, markerCategories, onCancelMarkerEdition, onSaveMarker}) => {
     const {formatMessage} = useIntl();
     const [currentMarker, setMarker] = useState<Marker>(marker);
+
+    useEffect(() => setMarker(marker), [marker])
 
     const getMarkerCategories = (marker: Marker) => {
         return markerCategories
