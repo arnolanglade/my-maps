@@ -13,6 +13,7 @@ up-dev: ~/.cache/yarn api/var api/var/media
 .PHONY: app-dev
 app-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 app-dev: up-dev dependencies db-restore
+	docker-compose up -d message-consumer
 
 .PHONY: down-dev
 down-dev: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml

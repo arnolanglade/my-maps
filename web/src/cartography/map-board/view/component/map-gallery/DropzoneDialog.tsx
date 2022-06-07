@@ -29,7 +29,6 @@ const DropzoneDialog: React.FC<{
             </DialogTitle>
             <DialogContent>
                 <Dropzone
-                    maxFiles={100}
                     inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
                     getUploadParams={getUploadParams}
                     accept="image/*"

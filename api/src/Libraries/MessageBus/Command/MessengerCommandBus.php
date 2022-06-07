@@ -7,12 +7,11 @@ namespace MyMaps\Libraries\MessageBus\Command;
 use MyMaps\Infrastructure\Application\Exception\InvalidFormException;
 use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Messenger\Exception\ValidationFailedException;
-use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final class MessengerCommandBus implements CommandBus
 {
-    use HandleTrait { handle as private handleMessage; }
+    private MessageBusInterface $messageBus;
 
     public function __construct(MessageBusInterface $commandBus)
     {
@@ -25,7 +24,7 @@ final class MessengerCommandBus implements CommandBus
     public function handle(Command $command): void
     {
         try {
-            $this->handleMessage($command);
+            $this->messageBus->dispatch($command);
         } catch (ValidationFailedException $exception) {
             throw new InvalidFormException($exception);
         } catch (HandlerFailedException $exception) {

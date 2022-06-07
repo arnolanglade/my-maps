@@ -42,6 +42,39 @@ services:
             POSTGRES_USER: '${POSTGRES_USER:-my_maps}'
             POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my_maps}'
             MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
+            MESSENGER_TRANSPORT_DSN: 'doctrine://default'
+            APP_ENV: '${APP_ENV:-prod}'
+            APP_DEBUG: '${APP_DEBUG:-0}'
+            APP_SECRET: '${APP_SECRET:-24678ae2b98d9febf7b6a8854d2f639d}'
+            XDEBUG_MODE: '${XDEBUG_MODE:-off}'
+            KDRIVE_ID: '${KDRIVE_ID:-kdrive_id}'
+            KDRIVE_LOGIN: '${KDRIVE_LOGIN:-login}'
+            KDRIVE_PASSWORD: '${KDRIVE_PASSWORD:-password}'
+        depends_on:
+            - 'database'
+        volumes:
+            - 'asset-cache:/srv/my-maps/var/media'
+
+    message-consumer:
+        build:
+            context: '.'
+            dockerfile: './docker/php/Dockerfile'
+            target: 'prod'
+            args:
+                USER_ID: '${USER_ID:-1000}'
+                GROUP_ID: '${GROUP_ID:-1000}'
+        image: 'my-maps/php:prod'
+        working_dir: '/srv/my-maps'
+        command: 'bin/console messenger:consume async'
+        deploy:
+            replicas: 2
+        environment:
+            POSTGRES_HOST: '${POSTGRES_HOST:-database}'
+            POSTGRES_DB: '${POSTGRES_DB:-my_maps}'
+            POSTGRES_USER: '${POSTGRES_USER:-my_maps}'
+            POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-my_maps}'
+            MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
+            MESSENGER_TRANSPORT_DSN: 'doctrine://default'
             APP_ENV: '${APP_ENV:-prod}'
             APP_DEBUG: '${APP_DEBUG:-0}'
             APP_SECRET: '${APP_SECRET:-24678ae2b98d9febf7b6a8854d2f639d}'

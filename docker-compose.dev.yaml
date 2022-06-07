@@ -31,6 +31,24 @@ services:
             - '${COMPOSER_HOME:-~/.cache/composer}:/home/.composer'
             - 'asset-cache:/srv/my-maps/var/media'
 
+    message-consumer:
+        build:
+            context: '.'
+            dockerfile: './docker/php/Dockerfile'
+            target: 'dev'
+        image: 'my-maps/php:dev'
+        user: '${USER_ID:-1000}:${GROUP_ID:-1000}'
+        environment:
+            MAILER_DSN: '${MAILER_DSN:-smtp://mailer:1025}'
+            APP_ENV: '${APP_ENV:-dev}'
+            APP_DEBUG: '${APP_DEBUG:-1}'
+            XDEBUG_CONFIG: 'client_host=172.17.0.1'
+            PHP_IDE_CONFIG: 'serverName=my-maps'
+            COMPOSER_HOME: '/home/.composer'
+        volumes:
+            - './api/:/srv/my-maps'
+            - 'asset-cache:/srv/my-maps/var/media'
+
     node:
         container_name: 'my-maps-node'
         image: 'node:lts'
