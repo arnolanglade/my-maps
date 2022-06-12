@@ -101,6 +101,7 @@ export const useInteractiveMap = (
     const closeMarkerDrawer = () => {
         setOpenedMarker(undefined);
         setSearchResult(undefined);
+        setNewMarkerPosition(undefined);
         disableMarkerEdition();
     };
 
@@ -155,6 +156,7 @@ export const useInteractiveMap = (
             }
             const newMap = marker.isAddedToTheMap() ? await editMarkerOnTheMap(newMarker) : await addMarkerToTheMap(newMarker);
             refreshMap(newMap, newMarker);
+            setNewMarkerPosition(undefined);
         } catch (e) {
             sendErrorNotification('formSubmissionError');
         }

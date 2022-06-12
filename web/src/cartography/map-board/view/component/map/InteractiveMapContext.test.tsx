@@ -483,7 +483,7 @@ describe('useOpenedMap', () => {
             expect(result.current.isMarkerEditionModeEnabled).toEqual(true);
         });
 
-        test('should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
+        test('The marker should be draggable when cartographer is editing it (opened marker drawer + edition mode enabled)',  async () => {
             const openedMarker = aMarker({markerId: 'custom-marker-id'});
             const { result } = await renderMapHook({map: aMap(), marker: openedMarker});
 
