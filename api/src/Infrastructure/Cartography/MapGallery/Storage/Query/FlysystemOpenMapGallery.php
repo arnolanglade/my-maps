@@ -10,13 +10,12 @@ use MyMaps\Domain\Cartography\Query\MapGallery\MapGallery;
 use MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGallery;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Routing\RouterInterface;
 
 class FlysystemOpenMapGallery implements OpenMapGallery
 {
     public function __construct(
         private Connection $connection,
-        private RouterInterface $router,
+        private UrlGeneratorInterface $router,
     ) {
     }
 
