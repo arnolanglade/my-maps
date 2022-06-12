@@ -10,7 +10,7 @@ import {styled} from "@mui/material";
 
 export const AppContent = styled("div")(({ theme }) => ({
     width: '100%',
-    position: 'absolute',
+    position: 'fixed',
     [theme.breakpoints.down('md')]: {
         height: 'calc(100vh - 56px)',
         top: 56,
