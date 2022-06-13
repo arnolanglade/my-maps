@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useHistory, useParams} from 'react-router-dom';
-import {FormattedMessage, useIntl} from "react-intl";
-import {Box, Button, ButtonGroup, Container,} from '@mui/material';
+import {FormattedMessage} from "react-intl";
+import {Box, Button, ButtonGroup} from '@mui/material';
 import {AddAPhoto, ArrowBackIos} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
