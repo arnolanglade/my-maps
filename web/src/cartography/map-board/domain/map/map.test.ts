@@ -346,9 +346,9 @@ describe('Map', () => {
         });
 
         expect(mapWithMarkers.refreshViewport({height: 1024, width: 1024})).toEqual({
-            longitude: -1.5798112499995307,
+            longitude: -1.579811250000014,
             latitude: 47.18478831914181,
-            zoom: 12.811092072967885,
+            zoom: 12.8110920729686,
             pitch: 0,
             bearing: 0,
             altitude: 1.5,
