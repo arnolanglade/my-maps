@@ -1,7 +1,7 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {createNewAccount} from "./account/use-cases";
 import TextField from '@mui/material/TextField';
 import IdentityPage from "./component/IdentityPage";
@@ -9,7 +9,7 @@ import {Form, SubmitButton} from "./component/Form";
 
 const CreateAccount: React.FC = () => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
@@ -21,7 +21,7 @@ const CreateAccount: React.FC = () => {
         try {
             await createNewAccount(username, password, passwordConfirm, email);
             toast.success(formatMessage({id: 'identity.accountHaveBeenCreated'}));
-            history.push(`/login`);
+            navigate(`/login`);
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {

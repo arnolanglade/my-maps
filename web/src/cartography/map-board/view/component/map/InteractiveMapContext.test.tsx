@@ -31,7 +31,7 @@ const renderMapHook = async (hookProps: {
             hookProps.isMapListOpened || false,
             hookProps.isMarkerCategoriesDrawerOpened || false,
         ),
-        {wrapper: ({children}) => <Router history={history}>{children}</Router>}
+        {wrapper: ({children}) => <Router location={history.location} navigator={history}>{children}</Router>}
     );
 
     return {...result, history};

@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import {ChevronLeft, Map, Person, Room, Settings} from "@mui/icons-material";
 import {useIntl} from "react-intl";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {MenuDrawer} from "../../common";
 
 
@@ -40,12 +40,12 @@ const MenuListItem: React.FC<{
     icon,
 }) => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     return (
         <ListItem
             button
-            onClick={() => history.push(path)}
+            onClick={() => navigate(path)}
         >
             <ListItemIcon>
                 {icon}

@@ -1,6 +1,6 @@
 import React, {ReactElement, useContext, useState} from "react";
 import {useIntl} from "react-intl";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {
     Alert,
     AlertTitle,
@@ -163,7 +163,7 @@ const MapListDrawer: React.FC<{
     onCreateMapButtonClick
 }) => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
     const authContext = useContext(AuthContext);
     const [openedTabIndex, setOpenedTabIndex] = useState<string>('yourMapsTab');
 
@@ -201,7 +201,7 @@ const MapListDrawer: React.FC<{
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();
-                            history.push(`/maps/${map.mapId()}`);
+                            navigate(`/maps/${map.mapId()}`);
                         }}
                         extractCartographerFromMap={(map) => map.cartographersAllowedToEditMap()}
                         emptyMapListMessage={
@@ -220,7 +220,7 @@ const MapListDrawer: React.FC<{
                         onMapItemClick={(map: Map) => {
                             onMapSelect && onMapSelect();
                             onDrawerClose();
-                            history.push(`/maps/${map.mapId()}`);
+                            navigate(`/maps/${map.mapId()}`);
                         }}
                         extractCartographerFromMap={
                             (map) => map.extractCartographersWithout(authContext?.profile?.username)

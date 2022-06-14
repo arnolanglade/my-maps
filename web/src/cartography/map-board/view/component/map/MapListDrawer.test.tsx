@@ -1,11 +1,12 @@
 import React from 'react';
 import {fireEvent, render, waitFor, screen, within, act, renderHook} from '@testing-library/react';
 import MapListDrawer, {useMapListDrawer} from "./MapListDrawer";
-import {MemoryRouter, Route} from "react-router-dom";
+import {MemoryRouter, Route, Router} from "react-router-dom";
 import IntlProvider from "../../../../../application/i18n";
 import {AuthContext} from "../../../../../application/auth";
 import {aMap, aMapListResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
+import {createMemoryHistory} from "history";
 
 describe('Map List Drawer', () => {
     describe('The hook', () => {
@@ -96,9 +97,7 @@ describe('Map List Drawer', () => {
                 </IntlProvider>
             );
 
-            await waitFor(() => {
-                expect(within(screen.getByTestId('yourMapsTab')).queryByText('None')).not.toBeInTheDocument();
-            });
+            await waitFor(() => expect(within(screen.getByTestId('yourMapsTab')).queryByText('None')).not.toBeInTheDocument());
         });
 
         test('should display your maps', async () => {
@@ -179,16 +178,16 @@ describe('Map List Drawer', () => {
                 </IntlProvider>
             );
 
-            await waitFor(() => {
-                screen.getByText('You have not created any map yet!');
-            });
+            await waitFor(() => expect(screen.getByText('You have not created any map yet!')).toBeInTheDocument());
         });
 
         test('should open a map', async () => {
-            let testLocation;
+            const history = createMemoryHistory();
+            history.push('/maps');
+
             render(
                 <IntlProvider>
-                    <MemoryRouter initialEntries={["/maps"]}>
+                    <Router location={history.location} navigator={history}>
                         <AuthContext.Provider value={{
                             profile: {username: 'arn0', email: 'arn0@gmail.com', isAdmin: false},
                             logout: jest.fn(),
@@ -203,20 +202,13 @@ describe('Map List Drawer', () => {
                                 onDrawerClose={jest.fn()}
                             />
                         </AuthContext.Provider>
-                        <Route
-                            path="*"
-                            render={({history, location}) => {
-                                testLocation = location;
-                                return null;
-                            }}
-                        />
-                    </MemoryRouter>
+                    </Router>
                 </IntlProvider>
             );
 
             fireEvent.click(screen.getByText('Bons plans Bordeaux'));
 
-            expect(testLocation.pathname).toBe("/maps/06a4e859-af3f-4d93-9233-e10b92ba589e");
+            expect(history.location.pathname).toBe("/maps/06a4e859-af3f-4d93-9233-e10b92ba589e");
         });
     });
 });

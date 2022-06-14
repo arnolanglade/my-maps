@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {useHistory, useParams} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 import {FormattedMessage} from "react-intl";
 import {Box, Button, ButtonGroup} from '@mui/material';
 import {AddAPhoto, ArrowBackIos} from '@mui/icons-material';
@@ -37,7 +37,7 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
 }
 
 const MapGalleryBoard: React.FC = () => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const { mapId } = useParams<{ mapId: string }>();
     const {
         mapGallery,
@@ -76,7 +76,7 @@ const MapGalleryBoard: React.FC = () => {
                         variant="contained"
                         startIcon={<ArrowBackIos />}
                         color="inherit"
-                        onClick={() => { history.push(`/maps/${mapId}`) }}>
+                        onClick={() => { navigate(`/maps/${mapId}`) }}>
                         <FormattedMessage id="cartography.backToTheMap" />
                     </Button>
                     <Button

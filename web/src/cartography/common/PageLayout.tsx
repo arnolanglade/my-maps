@@ -4,7 +4,7 @@ import {toast} from "react-toastify";
 import {IntlContext} from '../../application/i18n';
 import {logout} from "../../identity";
 import {AppBar} from "./index";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {AuthContext} from "../../application/auth";
 import {styled} from "@mui/material";
 
@@ -31,7 +31,7 @@ export const PageLayout: React.FC<{
     onOpenMenu
 }) => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
     const intlContext = useContext(IntlContext);
     const authContext = useContext(AuthContext);
 
@@ -44,7 +44,7 @@ export const PageLayout: React.FC<{
         try {
             await logout();
             authContext.logout();
-            history.push(`/login`);
+            navigate(`/login`);
         } catch (e) {
             toast.error(formatMessage({id: 'formSubmissionError'}));
         }
@@ -53,7 +53,7 @@ export const PageLayout: React.FC<{
     let openSettings;
     if (authContext?.profile?.isAdmin) {
         openSettings = () => {
-            history.push(`/admin/categories`);
+            navigate(`/admin/categories`);
         }
     }
 

@@ -3,15 +3,18 @@ import {act, render, screen} from '@testing-library/react';
 import MapBoard from "./MapBoard";
 import IntlProvider from "../../../../application/i18n";
 import {AuthContext} from "../../../../application/auth";
-import {MemoryRouter, Route} from "react-router-dom";
+import {Route, Router, Routes} from "react-router-dom";
 import {HttpMock} from "../../../../setupTests";
 import {aMapResponse} from "../../domain/map/map.test";
+import {createMemoryHistory} from "history";
 
 describe('Map edition view', () => {
     test('should display the map gallery button to premium cartographer', async () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
         HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, aMapResponse());
+        const history = createMemoryHistory();
+        history.push('/maps/4d352476-083b-43df-9675-6437a464d526');
 
         await act(async () => {
             render(
@@ -21,9 +24,11 @@ describe('Map edition view', () => {
                         login: jest.fn(),
                         isPremiumCartographer: () => true,
                     }}>
-                        <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                            <Route exact path="/maps/:mapId" component={MapBoard}/>
-                        </MemoryRouter>
+                        <Router location={history.location} navigator={history}>
+                            <Routes>
+                                <Route path="/maps/:mapId" element={<MapBoard />}/>
+                            </Routes>
+                        </Router>
                     </AuthContext.Provider>
                 </IntlProvider>
             )
@@ -36,6 +41,8 @@ describe('Map edition view', () => {
         HttpMock.onGet('/maps').reply(200, []);
         HttpMock.onGet('/categories').reply(200, []);
         HttpMock.onGet('/maps/4d352476-083b-43df-9675-6437a464d526').reply(200, aMapResponse());
+        const history = createMemoryHistory();
+        history.push('/maps/4d352476-083b-43df-9675-6437a464d526');
 
         await act(async () => {
             render(
@@ -45,9 +52,11 @@ describe('Map edition view', () => {
                         login: jest.fn(),
                         isPremiumCartographer: () => false,
                     }}>
-                        <MemoryRouter initialEntries={["/maps/4d352476-083b-43df-9675-6437a464d526"]}>
-                            <Route exact path="/maps/:mapId" component={MapBoard}/>
-                        </MemoryRouter>
+                        <Router location={history.location} navigator={history}>
+                            <Routes>
+                                <Route path="/maps/:mapId" element={<MapBoard />}/>
+                            </Routes>
+                        </Router>
                     </AuthContext.Provider>
                 </IntlProvider>
             )

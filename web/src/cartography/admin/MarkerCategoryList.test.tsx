@@ -3,6 +3,8 @@ import {render, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../application/i18n";
 import MarkerCategoryList from "./MarkerCategoryList";
 import {HttpMock} from "../../setupTests";
+import {createMemoryHistory} from "history";
+import {Router} from "react-router-dom";
 
 describe('Marker category list view', () => {
     test('should display a row', async () => {
@@ -15,9 +17,13 @@ describe('Marker category list view', () => {
             },
         ]);
 
+        const history = createMemoryHistory();
+
         render(
             <IntlProvider>
-                <MarkerCategoryList/>
+                <Router location={history.location} navigator={history}>
+                    <MarkerCategoryList/>
+                </Router>
             </IntlProvider>
         );
 
@@ -43,9 +49,13 @@ describe('Marker category list view', () => {
             },
         ]);
 
+        const history = createMemoryHistory();
+
         render(
             <IntlProvider>
-                <MarkerCategoryList/>
+                <Router location={history.location} navigator={history}>
+                    <MarkerCategoryList/>
+                </Router>
             </IntlProvider>
         );
 

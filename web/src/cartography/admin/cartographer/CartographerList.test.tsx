@@ -3,6 +3,8 @@ import {render, screen, waitFor} from '@testing-library/react';
 import CartographerList from "./CartographerList";
 import IntlProvider from "../../../application/i18n";
 import {HttpMock} from "../../../setupTests";
+import {createMemoryHistory} from "history";
+import {MemoryRouter, Router} from "react-router-dom";
 
 describe('Cartographer list view', () => {
     test('should display a data grid of a cartographer', async () => {
@@ -21,9 +23,9 @@ describe('Cartographer list view', () => {
 
         render(
             <IntlProvider>
-                <div style={{ height: 400, width: '100%' }}>
+                <MemoryRouter>
                     <CartographerList/>
-                </div>
+                </MemoryRouter>
             </IntlProvider>
         );
 

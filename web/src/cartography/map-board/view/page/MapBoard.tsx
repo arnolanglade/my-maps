@@ -1,5 +1,5 @@
 import React, {useContext, useEffect} from 'react';
-import {useHistory, useParams} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 import 'react-map-gl-geocoder/dist/mapbox-gl-geocoder.css'
 import {MapActions,} from "../component/map/MapActions";
 import {AuthContext} from "../../../../application/auth";
@@ -18,7 +18,7 @@ const MapBoard: React.FC = () => {
     const context = useContext(InteractiveMapContext);
     const authContext = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
-    const history = useHistory();
+    const navigate = useNavigate();
     const {mapId} = useParams<{ mapId: string }>();
 
     useEffect(() => {
@@ -57,7 +57,7 @@ const MapBoard: React.FC = () => {
                     isPremiumCartographer={authContext.isPremiumCartographer()}
                     onCreateMapActionClick={context.openMapCreationDialog}
                     onEditActionClick={context.openMapEditionDialog}
-                    onOpenGalleryActionClick={() => history.push(`/maps/${context.map.mapId()}/gallery`)}
+                    onOpenGalleryActionClick={() => navigate(`/maps/${context.map.mapId()}/gallery`)}
                 />
             </PageLayout>
 

@@ -1,16 +1,18 @@
 import React from 'react';
 import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
-import {MemoryRouter, Route} from "react-router-dom";
+import {MemoryRouter, Route, Router} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import Login from "./Login";
 import {HttpMock} from "../setupTests";
+import {createMemoryHistory} from "history";
 
 describe('Login', () => {
     test('when users successfully login they are redirected to the map page', async () => {
         HttpMock.onPost().reply(200);
+        const history = createMemoryHistory();
+        history.push('/login');
 
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "username": "Username",
@@ -20,30 +22,22 @@ describe('Login', () => {
                 "identity.buttonLogin": "Login",
                 "login": "Page Title",
             }}>
-                <MemoryRouter initialEntries={["/login"]}>
+                <Router location={history.location} navigator={history}>
                     <Login />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                </Router>
             </IntlProvider>
         );
 
         fireEvent.click(screen.getByText('Login'));
 
-        await waitFor(() => {
-            expect(testLocation.pathname).toBe("/maps");
-        });
+        await waitFor(() => expect(history.location.pathname).toBe("/maps"));
     });
 
     test('when authentication fails users stays to the login page and an error message is displayed', async () => {
         HttpMock.onPost().reply(500);
+        const history = createMemoryHistory();
+        history.push('/login');
 
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "username": "Username",
@@ -54,28 +48,16 @@ describe('Login', () => {
                 "login": "Page Title",
                 "identity.loginError": "Your e-mail or password seems to be wrong. Please, try again.",
             }}>
-                <MemoryRouter initialEntries={["/login"]}>
+                <Router location={history.location} navigator={history}>
                     <Login />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                    <ToastContainer />
+                </Router>
             </IntlProvider>
         );
 
         fireEvent.click(screen.getByText('Login'));
 
-        await waitFor(() => {
-            expect(testLocation.pathname).toBe("/login");
-            screen.getByText('Your e-mail or password seems to be wrong. Please, try again.');
-        });
+        await waitFor(() => expect(screen.getByText('Your e-mail or password seems to be wrong. Please, try again.')).toBeInTheDocument());
+        expect(history.location.pathname).toBe("/login");
     });
 });

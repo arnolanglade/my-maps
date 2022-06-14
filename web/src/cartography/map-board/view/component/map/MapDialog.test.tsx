@@ -32,10 +32,7 @@ describe('Map dialog', () => {
                         onFormSubmission={onSuccess}
                         onClose={jest.fn()}
                     />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
+                    <ToastContainer />
                 </IntlProvider>
             )
         });
@@ -74,10 +71,7 @@ describe('Map dialog', () => {
                         }}
                         onClose={jest.fn()}
                     />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
+                    <ToastContainer />
                 </IntlProvider>
             )
         });
@@ -120,10 +114,7 @@ describe('Map dialog', () => {
                         }}
                         onClose={jest.fn()}
                     />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
+                    <ToastContainer />
                 </IntlProvider>
             )
         });

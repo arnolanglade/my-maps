@@ -5,7 +5,7 @@ import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
 import {askForAllCategories} from "../../../services/marker-category";
-import {useHistory} from "react-router-dom";
+import {useNavigate} from "react-router-dom";
 import {useMapListDrawer} from "./MapListDrawer";
 
 export const useInteractiveMap = (
@@ -17,7 +17,7 @@ export const useInteractiveMap = (
     defaultIsMapListOpened: boolean = false,
     defaultIsMarkerCategoriesDrawerOpened: boolean = false
 ) => {
-    const history = useHistory();
+    const navigate = useNavigate();
     const {notification, sendErrorNotification, sendSuccessNotification} = useNotification();
     const mapListDrawer = useMapListDrawer(defaultMaps, defaultIsMapListOpened);
 
@@ -68,7 +68,7 @@ export const useInteractiveMap = (
         mapListDrawer.addMap(newMap);
         sendSuccessNotification('cartography.mapHaveBeenCreated');
         setMapProperties(undefined);
-        history.push(`/maps/${newMap.mapId()}`)
+        navigate(`/maps/${newMap.mapId()}`)
     }
 
     /** @private */

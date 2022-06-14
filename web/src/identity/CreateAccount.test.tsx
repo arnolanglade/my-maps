@@ -1,16 +1,18 @@
 import React from 'react';
 import {fireEvent, render, waitFor, screen} from '@testing-library/react';
 import {IntlProvider} from "react-intl";
-import {MemoryRouter, Route} from "react-router-dom";
+import {MemoryRouter, Route, Router} from "react-router-dom";
 import {ToastContainer} from "react-toastify";
 import CreateAccount from "./CreateAccount";
 import {HttpMock} from "../setupTests";
+import {createMemoryHistory} from "history";
 
 describe('Create an account', () => {
     test('when users create an account with valid data, they are redirected to the login page and a success message is displayed', async () => {
         HttpMock.onPost().reply(201);
+        const history = createMemoryHistory();
+        history.push('/account/create');
 
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "username": "Username",
@@ -21,35 +23,27 @@ describe('Create an account', () => {
                 "identity.buttonCreateAccount": "Create your account",
                 "identity.accountHaveBeenCreated": "Your account has been created.",
             }}>
-                <MemoryRouter initialEntries={["/account/create"]}>
+                <Router location={history.location} navigator={history}>
                     <CreateAccount />
                     <ToastContainer
                         position="bottom-right"
                         pauseOnFocusLoss
                     />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                </Router>
             </IntlProvider>
         );
 
         fireEvent.click(screen.getByText('Create your account'));
 
-        await waitFor(() => {
-            expect(testLocation.pathname).toBe("/login");
-            screen.getByText('Your account has been created.');
-        });
+        await waitFor(() => expect(history.location.pathname).toBe("/login"));
+        expect(screen.getByText('Your account has been created.')).toBeInTheDocument();
     });
 
     test('when form submission goes wrong, users stay on the account creation page and an error message is displayed', async () => {
         HttpMock.onPost().reply(500);
+        const history = createMemoryHistory();
+        history.push('/account/create');
 
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "username": "Username",
@@ -60,29 +54,17 @@ describe('Create an account', () => {
                 "identity.buttonCreateAccount": "Create your account",
                 "formSubmissionError": "An error occurred, please try again.",
             }}>
-                <MemoryRouter initialEntries={["/account/create"]}>
+                <Router location={history.location} navigator={history}>
                     <CreateAccount />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                    <ToastContainer />
+                </Router>
             </IntlProvider>
         );
 
         fireEvent.click(screen.getByText('Create your account'));
 
-        await waitFor(() => {
-            expect(testLocation.pathname).toBe("/account/create");
-            screen.getByText('An error occurred, please try again.');
-        });
+        await waitFor(() => expect(screen.getByText('An error occurred, please try again.')).toBeInTheDocument());
+        expect(history.location.pathname).toBe("/account/create");
     });
 
     test('when data submitted are invalid, users stay on the account creation page and form error are displayed', async () => {
@@ -101,8 +83,9 @@ describe('Create an account', () => {
                 }
             };
         });
+        const history = createMemoryHistory();
+        history.push('/account/create');
 
-        let testLocation;
         render(
             <IntlProvider locale='en' messages={{
                 "username": "Username",
@@ -112,31 +95,19 @@ describe('Create an account', () => {
                 "identity.createAccount": "From Title",
                 "identity.buttonCreateAccount": "Create your account",
             }}>
-                <MemoryRouter initialEntries={["/account/create"]}>
+                <Router location={history.location} navigator={history}>
                     <CreateAccount />
-                    <ToastContainer
-                        position="bottom-right"
-                        pauseOnFocusLoss
-                    />
-                    <Route
-                        path="*"
-                        render={({history, location}) => {
-                            testLocation = location;
-                            return null;
-                        }}
-                    />
-                </MemoryRouter>
+                    <ToastContainer />
+                </Router>
             </IntlProvider>
         );
 
         fireEvent.click(screen.getByText('Create your account'));
 
-        await waitFor(() => {
-            expect(testLocation.pathname).toBe("/account/create");
-            screen.getByText('username error');
-            screen.getByText('email error');
-            screen.getByText('password error');
-            screen.getByText('secondPassword error');
-        });
+        await waitFor(() => expect(screen.getByText('username error')).toBeInTheDocument());
+        expect(screen.getByText('email error')).toBeInTheDocument();
+        expect(screen.getByText('password error')).toBeInTheDocument();
+        expect(screen.getByText('secondPassword error')).toBeInTheDocument();
+        expect(history.location.pathname).toBe("/account/create");
     });
 });

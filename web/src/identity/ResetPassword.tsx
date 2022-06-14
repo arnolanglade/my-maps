@@ -1,6 +1,6 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {useIntl} from "react-intl";
-import {useHistory, useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 import {resetPassword} from "./account/use-cases";
 import TextField from '@mui/material/TextField';
 import Alert from '@mui/material/Alert';
@@ -10,7 +10,7 @@ import {Form, SubmitButton} from "./component/Form";
 
 const ResetPassword: React.FC = () => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
     const {token} = useParams<{token: string}>();
 
     const [password, setPassword] = useState<string>('');
@@ -21,7 +21,7 @@ const ResetPassword: React.FC = () => {
         try {
             await resetPassword(password, passwordConfirmed, token);
             toast.success(formatMessage({id: 'identity.passwordHasBeenReset'}));
-            history.push(`/login`);
+            navigate(`/login`);
         } catch (e) {
             const response = e.response;
             if (400 === response.status) {

@@ -1,17 +1,16 @@
 import React, {ChangeEvent, FormEvent, useState} from 'react';
 import {toast} from 'react-toastify';
 import {useIntl} from "react-intl";
-import {useHistory} from 'react-router-dom';
 import {login} from './account/use-cases';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import IdentityPage from "./component/IdentityPage";
 import {Form, SubmitButton} from "./component/Form";
 
 const Login: React.FC = () => {
     const {formatMessage} = useIntl();
-    const history = useHistory();
+    const navigate = useNavigate();
 
     const [username, setUsername] = useState<string>('');
     const [password, setPassword] = useState<string>('');
@@ -19,7 +18,7 @@ const Login: React.FC = () => {
     const onSubmit = async () => {
         try {
             await login(username, password);
-            history.push(`/maps`);
+            navigate(`/maps`);
         } catch (e) {
             toast.error(formatMessage({id: 'identity.loginError'}));
         }
