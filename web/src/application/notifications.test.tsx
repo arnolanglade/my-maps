@@ -7,8 +7,7 @@ import {
     successNotification,
     useNotification
 } from "./notifications";
-import {renderHook, act} from "@testing-library/react-hooks";
-import {render, screen, waitFor} from "@testing-library/react";
+import {act, render, renderHook, screen, waitFor} from "@testing-library/react";
 import {IntlProvider} from "react-intl";
 
 describe('Notifications', () => {

@@ -94,7 +94,7 @@ lint-web:
 .PHONY: unit-web
 unit-web: export COMPOSE_FILE=docker-compose.yaml:docker-compose.dev.yaml
 unit-web:
-	docker-compose run -e CI=true --rm node yarn react-scripts test --env=jest-environment-jsdom-sixteen
+	docker-compose run -e CI=true --rm node yarn react-scripts test
 
 .PHONY: web-tests
 web-tests: web/node_modules lint-web unit-web

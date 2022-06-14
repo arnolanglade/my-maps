@@ -1,12 +1,11 @@
 import React from 'react';
-import {fireEvent, render, waitFor, screen, within, act} from '@testing-library/react';
+import {fireEvent, render, waitFor, screen, within, act, renderHook} from '@testing-library/react';
 import MapListDrawer, {useMapListDrawer} from "./MapListDrawer";
 import {MemoryRouter, Route} from "react-router-dom";
 import IntlProvider from "../../../../../application/i18n";
 import {AuthContext} from "../../../../../application/auth";
 import {aMap, aMapListResponse} from "../../../domain/map/map.test";
 import {HttpMock} from "../../../../../setupTests";
-import {renderHook} from "@testing-library/react-hooks";
 
 describe('Map List Drawer', () => {
     describe('The hook', () => {
@@ -16,23 +15,20 @@ describe('Map List Drawer', () => {
                 aMapListResponse({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux'}),
             ]);
 
-            const {result, waitForNextUpdate} = renderHook(() => useMapListDrawer());
+            const {result} = renderHook(() => useMapListDrawer());
 
-            result.current.getCartographerMaps();
-            await waitForNextUpdate();
+            await act(async () => result.current.getCartographerMaps());
 
-            expect(result.current.maps).toEqual([
+            await waitFor(() => expect(result.current.maps).toEqual([
                 aMap({mapId: 'nantes-map-id', name: 'Bons plans Nantes', markers: [], markerCategories: []}),
                 aMap({mapId: 'bordeaux-map-id', name: 'Bons plans Bordeaux', markers: [], markerCategories: []}),
-            ]);
+            ]));
         });
 
         test('should open the map list drawer',  async () => {
             const {result} = renderHook(() => useMapListDrawer());
 
-            act(() => {
-                result.current.toggleMapListDrawer();
-            })
+            await act(async () => result.current.toggleMapListDrawer());
 
             expect(result.current.isMapListDrawerOpened).toEqual(true);
         });
