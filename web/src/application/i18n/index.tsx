@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {ReactNode, useState} from 'react';
 import {IntlProvider as IntlProviderReact} from 'react-intl';
 
 import en from './translation/en.json';
@@ -18,7 +18,7 @@ export const IntlContext = React.createContext<{locale:string, selectLanguage: (
     selectLanguage: (locale: string) => {},
 });
 
-const IntlProvider: React.FC = ({children}) => {
+const IntlProvider: React.FC<{children: ReactNode}> = ({children}) => {
     const [locale, setLocale] = useState(defaultLocale);
     const [messages, setMessages] = useState(translations[defaultLocale]);
 

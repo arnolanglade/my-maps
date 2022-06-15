@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {ReactNode, useState} from 'react';
 import {Profile} from "../../cartography/map-board/domain/cartographer/cartographer";
 import {getProfile} from "../../cartography/map-board/services/cartographer";
 
@@ -16,7 +16,7 @@ export const AuthContext = React.createContext<{
     isAdmin: () => false,
 });
 
-const AuthProvider: React.FC = ({children}) => {
+const AuthProvider: React.FC<{children: ReactNode}> = ({children}) => {
     const [profile, setProfile] = useState<Profile>();
 
     const login = async () => {

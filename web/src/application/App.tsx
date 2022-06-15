@@ -48,7 +48,7 @@ function App() {
                         />
                         <Route path="/maps/:mapId/gallery" element={<MapGallery />}/>
                         <Route path="/login" element={<Login />}/>
-                        <Route path="/accounts/create" element={CreateAccount}/>
+                        <Route path="/accounts/create" element={<CreateAccount />}/>
                         <Route path="/accounts/reset-password/:token" element={<ResetPassword />}/>
                         <Route path="/accounts/ask-for-reset-password" element={<AskForResetPassword />}/>
                         <Route path="/" element={<DefaultPage />}/>

@@ -1,6 +1,6 @@
 import {Map, MapViewport} from "../../../domain/map/map";
 import {NotificationBar, useNotification} from "../../../../../application/notifications";
-import React, {useEffect, useState} from "react";
+import React, {ReactNode, useEffect, useState} from "react";
 import {Marker} from "../../../domain/map/marker";
 import {MarkerCategory} from "../../../domain/marker-category/marker-category";
 import * as usecase from "../../../services/map";
@@ -354,7 +354,7 @@ export const InteractiveMapContext = React.createContext<{
     isMarkerCategoryFiltersButtonDisplayed: () => false,
 });
 
-export const InteractiveMapProvider: React.FC = ({children}) => {
+export const InteractiveMapProvider: React.FC<{children: ReactNode}> = ({children}) => {
     const {notification, ...openMapHook} = useInteractiveMap();
 
     if (!openMapHook.map) {
