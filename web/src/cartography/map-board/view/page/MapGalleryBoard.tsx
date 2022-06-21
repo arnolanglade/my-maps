@@ -59,7 +59,7 @@ const MapGalleryBoard: React.FC = () => {
         getCartographerMaps();
     }, []);
 
-    return <>
+    return (
         <PageLayout
             title={mapGallery?.mapName}
             onOpenMenu={toggleMapListDrawer}
@@ -109,7 +109,7 @@ const MapGalleryBoard: React.FC = () => {
                 </Box>
             }
         </PageLayout>
-    </>;
+    );
 }
 
 export default MapGalleryBoard;
