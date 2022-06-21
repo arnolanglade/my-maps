@@ -76,6 +76,7 @@
   "cartography.clickToCopyUrl": "Cliquer pour copier le lien",
   "cartography.addAssetsToGallery": "Ajouter de nouveaux assets",
   "cartography.backToTheMap": "Carte",
+  "cartography.refreshGallery": "Rafraichir",
   "cartography.assetsGalleryEmpty": "Votre gallery est vide",
   "cartography.dropzoneInput": "Glisser des fichiers ou cliquer pour choissir des fichiers",
   "cartography.cartographerList": "Cartographes",

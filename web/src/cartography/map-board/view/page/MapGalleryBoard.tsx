@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import {FormattedMessage} from "react-intl";
 import {Box, Button, ButtonGroup} from '@mui/material';
-import {AddAPhoto, ArrowBackIos} from '@mui/icons-material';
+import {AddAPhoto, ArrowBackIos, Refresh} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
 import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
@@ -70,7 +70,7 @@ const MapGalleryBoard: React.FC = () => {
                 onDrawerClose={toggleMapListDrawer}
             />
 
-            <Box sx={{textAlign: 'right', margin: '20px 5px'}}>
+            <Box textAlign="right" margin="20px 5px">
                 <ButtonGroup>
                     <Button
                         variant="contained"
@@ -78,6 +78,13 @@ const MapGalleryBoard: React.FC = () => {
                         color="inherit"
                         onClick={() => { navigate(`/maps/${mapId}`) }}>
                         <FormattedMessage id="cartography.backToTheMap" />
+                    </Button>
+                    <Button
+                        variant="contained"
+                        startIcon={<Refresh />}
+                        color="info"
+                        onClick={getMapGallery}>
+                        <FormattedMessage id="cartography.refreshGallery" />
                     </Button>
                     <Button
                         variant="contained"
