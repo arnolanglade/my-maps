@@ -104,7 +104,7 @@ const MapGalleryBoard: React.FC = () => {
             />
 
             {mapGallery &&
-                <Box sx={{maxHeight:'100%',  overflow: 'auto' }}>
+                <Box maxHeight="100%" overflow="auto">
                     <AssetGallery mapGallery={mapGallery} />
                 </Box>
             }
