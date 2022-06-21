@@ -3,12 +3,24 @@ import {act, renderHook, waitFor} from '@testing-library/react';
 import {HttpMock} from "../../../../setupTests";
 import {useMapGalleryBoard} from "./MapGalleryBoard";
 import {aMapGallery, aMapGalleryResponse} from "../../domain/map-gallery/map-gallery.test";
+import {Router} from "react-router-dom";
+import {createMemoryHistory} from "history";
+
+const renderPageHook = (mapId: string, isAssetsDialogOpened: boolean = false) => {
+    const history = createMemoryHistory();
+    const result = renderHook(
+        () => useMapGalleryBoard('mapId'),
+        {wrapper: ({children}) => <Router location={history.location} navigator={history}>{children}</Router>}
+    );
+
+    return {...result, history}
+}
 
 describe('Map gallery page', () => {
     test('should get the map gallery', async () => {
         HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
-        const {result} = renderHook(() => useMapGalleryBoard('mapId'));
+        const {result} = renderPageHook('mapId');
 
         result.current.getMapGallery();
 
@@ -16,7 +28,7 @@ describe('Map gallery page', () => {
     });
 
     test('should open the asset addition dialog', async () => {
-        const {result} = renderHook(() => useMapGalleryBoard('mapId'));
+        const {result} = renderPageHook('mapId');
 
         act(() => result.current.openAddAssetsDialog());
 
@@ -26,11 +38,25 @@ describe('Map gallery page', () => {
     test('should get the map gallery when the asset addition dialog is closed', async () => {
         HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
-        const {result } = renderHook(() => useMapGalleryBoard('mapId', true));
+        const {result } = renderPageHook('mapId', true);
 
         result.current.closeAddAssetsDialog();
 
         await waitFor(() => expect(result.current.mapGallery).toEqual(aMapGallery()));
         expect(result.current.isAssetsDialogOpened).toEqual(false);
+    });
+
+    test('should get the asset dropzone config', async () => {
+        const {result} = renderPageHook('mapId');
+
+        expect(result.current.getAssetDropzoneConfig()).toEqual({ url: `/api/maps/mapId/gallery` });
+    });
+
+    test('should redirect the cartographer to map board', async () => {
+        const {result, history} = renderPageHook('mapId');
+
+        result.current.goBackToMapBoard();
+
+        expect(history.location.pathname).toEqual('/maps/mapId');
     });
 });

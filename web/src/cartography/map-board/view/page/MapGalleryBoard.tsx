@@ -9,8 +9,10 @@ import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
 import DropzoneDialog from "../component/map-gallery/DropzoneDialog";
 import AssetGallery from "../component/map-gallery/AssetGallery";
 import {PageLayout} from "../../../common";
+import {IUploadParams} from "react-dropzone-uploader";
 
 export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: boolean = false) => {
+    const navigate = useNavigate();
     const [isAssetsDialogOpened, setIsAssetsDialogOpened] = useState<boolean>(defaultIsAssetsDialogOpened);
     const [mapGallery, setMapGallery] = useState<MapGallery>();
 
@@ -27,17 +29,26 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
         setIsAssetsDialogOpened(true);
     };
 
+    const getAssetDropzoneConfig = (): IUploadParams => {
+        return {url: `/api/maps/${mapId}/gallery`}
+    };
+
+    const goBackToMapBoard = (): void => {
+        navigate(`/maps/${mapId}`)
+    };
+
     return {
         mapGallery,
         isAssetsDialogOpened,
         getMapGallery,
         closeAddAssetsDialog,
         openAddAssetsDialog,
+        getAssetDropzoneConfig,
+        goBackToMapBoard,
     }
 }
 
 const MapGalleryBoard: React.FC = () => {
-    const navigate = useNavigate();
     const { mapId } = useParams<{ mapId: string }>();
     const {
         mapGallery,
@@ -45,6 +56,8 @@ const MapGalleryBoard: React.FC = () => {
         getMapGallery,
         closeAddAssetsDialog,
         openAddAssetsDialog,
+        getAssetDropzoneConfig,
+        goBackToMapBoard,
     } = useMapGalleryBoard(mapId);
 
     const {
@@ -76,7 +89,7 @@ const MapGalleryBoard: React.FC = () => {
                         variant="contained"
                         startIcon={<ArrowBackIos />}
                         color="inherit"
-                        onClick={() => { navigate(`/maps/${mapId}`) }}>
+                        onClick={goBackToMapBoard}>
                         <FormattedMessage id="cartography.backToTheMap" />
                     </Button>
                     <Button
@@ -100,7 +113,7 @@ const MapGalleryBoard: React.FC = () => {
             <DropzoneDialog
                 open={isAssetsDialogOpened}
                 closeAddAssetsDialog={closeAddAssetsDialog}
-                getUploadParams={() => usecase.sendAssetsToMapGalleryConfig(mapId)}
+                getUploadParams={getAssetDropzoneConfig}
             />
 
             {mapGallery &&
