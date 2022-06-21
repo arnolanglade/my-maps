@@ -98,6 +98,8 @@ services:
         environment:
             MINIO_ROOT_USER: 'root'
             MINIO_ROOT_PASSWORD: 'Password1'
+        volumes:
+            - './api/var/gallery:/data'
         labels:
             - "traefik.enable=true"
             - "traefik.http.routers.storage.entrypoints=my-maps"
