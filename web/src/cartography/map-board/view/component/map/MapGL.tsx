@@ -28,11 +28,11 @@ export const MapMarker: React.FC<{
     onClick?: (marker: Marker) => void,
     onDraggedToNewLocation: (marker: Marker, newLatitude: number, newLongitude: number) => void
 }> = ({
-          marker,
-          draggable,
-          onClick,
-          onDraggedToNewLocation
-      }) => {
+    marker,
+    draggable,
+    onClick,
+    onDraggedToNewLocation
+}) => {
     const iconSize = 16;
     const context = useContext(InteractiveMapContext);
     let icon = marker.icon(context.markerCategories);
@@ -87,12 +87,12 @@ export const MapGeocoder: React.FC<{
     onSearchResultClear: () => void,
     onViewportChange: (mapViewport: MapViewport) => void,
 }> = ({
-          geocoderContainerReference,
-          mapReference,
-          onSearchResultSelect,
-          onSearchResultClear,
-          onViewportChange,
-      }) => {
+    geocoderContainerReference,
+    mapReference,
+    onSearchResultSelect,
+    onSearchResultClear,
+    onViewportChange,
+}) => {
     const {formatMessage, locale} = useIntl();
     const {viewport} = useContext(MapContext);
 
@@ -119,7 +119,7 @@ const MapGeocoderContainer = styled("div")(({theme}) => ({
     left: 10,
     top: 10,
     zIndex: 900,
-    [theme.breakpoints.down('md')]: {
+    [theme.breakpoints.up('xs')]: {
         width: 'calc(100% - 20px)',
     },
     [theme.breakpoints.up('sm')]: {

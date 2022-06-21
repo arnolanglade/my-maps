@@ -41,7 +41,7 @@ const OpenDrawerButton = styled(IconButton)(({ theme }) => ({
     backgroundColor: '#FFFFFF',
     border: '1px solid #C0C0C0',
     borderRadius: 6,
-    [theme.breakpoints.down('md')]: {
+    [theme.breakpoints.down('sm')]: {
         top: 66,
         left: 10,
         padding: '12px 7px',
