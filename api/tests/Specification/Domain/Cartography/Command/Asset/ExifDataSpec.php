@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Infrastructure\Cartography\MapGallery;
+namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
-use MyMaps\Infrastructure\Cartography\MapGallery\ExifData;
+use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use PhpSpec\ObjectBehavior;
 
 class ExifDataSpec extends ObjectBehavior

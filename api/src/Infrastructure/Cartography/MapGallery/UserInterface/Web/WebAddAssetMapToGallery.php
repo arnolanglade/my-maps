@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
+use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;
-use MyMaps\Infrastructure\Cartography\MapGallery\ExifData;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
