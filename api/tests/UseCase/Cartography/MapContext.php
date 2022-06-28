@@ -953,10 +953,14 @@ class MapContext implements Context
             $this->createdMapIds[$mapName],
             $cartographer,
             $asset,
-            432,
-            233,
             \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
-            '2016:01:04 13:26:34'
+            [
+                'COMPUTED' => [
+                    'Width' => 432,
+                    'Height' => 233,
+                ],
+                'DateTimeOriginal' => '2016:01:04 13:26:34'
+            ],
         ));
     }
 

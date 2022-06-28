@@ -65,10 +65,14 @@ class MapGalleryContext implements Context
                     $this->createdMapIds[$mapName],
                     $cartographer,
                     $medium,
-                    200,
-                    200,
                     \file_get_contents(__DIR__."/Fixtures/photo.jpeg"),
-                    '13-12-2020',
+                    [
+                        'COMPUTED' => [
+                            'Width' => 200,
+                            'Height' => 200,
+                        ],
+                        'DateTimeOriginal' => '13-12-2020'
+                    ],
                 ));
             }
         }

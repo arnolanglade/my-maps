@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
@@ -30,18 +29,16 @@ final class WebAddAssetMapToGallery implements Controller
 
         foreach ($files as $file) {
             $data = @\exif_read_data($file->getRealPath());
-            /* @phpstan-ignore-next-line */
-            $exifData = new ExifData(false === $data ? [] : $data);
+            /** @var array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData */
+            $exifData = false === $data ? [] : $data;
 
             $this->commandBus->handle(new AddAssetToMapGallery(
                 Uuid::uuid4()->toString(),
                 $mapId,
                 $cartographer,
                 $file->getClientOriginalName(),
-                $exifData->width(),
-                $exifData->height(),
                 $file->getContent(),
-                $exifData->tookAt()
+                $exifData
             ));
         }
 

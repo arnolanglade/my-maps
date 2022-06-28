@@ -20,25 +20,28 @@ final class Asset
     ) {
     }
 
+    /**
+     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     */
     public static function create(
         string $assetId,
         string $mapId,
         string $filename,
-        int $width,
-        int $height,
         string $content,
         string $addedBy,
-        string $tookAt,
+        array $exifData,
     ): self {
+        $exifData = new ExifData($exifData);
+
         return new self(
             $assetId,
             $mapId,
             $filename,
-            $width,
-            $height,
+            $exifData->width(),
+            $exifData->height(),
             $content,
             $addedBy,
-            new TookAt($tookAt),
+            new TookAt($exifData->tookAt()),
         );
     }
 

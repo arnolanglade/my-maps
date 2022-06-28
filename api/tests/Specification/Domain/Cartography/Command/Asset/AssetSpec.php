@@ -28,11 +28,15 @@ class AssetSpec extends ObjectBehavior
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
-            200,
-            300,
             'content',
             'arn0',
-            '15-12-2022',
+            [
+                'COMPUTED' => [
+                    'Width' => 200,
+                    'Height' => 300,
+                ],
+                'DateTimeOriginal' => '15-12-2022'
+            ]
         )->shouldBeLike(new Asset(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
