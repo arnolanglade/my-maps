@@ -6,6 +6,7 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;
+use MyMaps\Infrastructure\Cartography\MapGallery\ExifData;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,18 +29,19 @@ final class WebAddAssetMapToGallery implements Controller
         $files = $request->files->all();
 
         foreach ($files as $file) {
-            list($width, $height) = \Safe\getimagesize($file->getRealPath());
-            $exifData = @\exif_read_data($file->getRealPath());
+            $data = @\exif_read_data($file->getRealPath());
+            /* @phpstan-ignore-next-line */
+            $exifData = new ExifData(false === $data ? [] : $data);
 
             $this->commandBus->handle(new AddAssetToMapGallery(
                 Uuid::uuid4()->toString(),
                 $mapId,
                 $cartographer,
                 $file->getClientOriginalName(),
-                $width,
-                $height,
+                $exifData->width(),
+                $exifData->height(),
                 $file->getContent(),
-                $exifData ? $exifData['DateTimeOriginal'] ?? '' : ''
+                $exifData->tookAt()
             ));
         }
 
