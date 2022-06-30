@@ -5,7 +5,7 @@ import {MobileDialog} from "../../../../common";
 import { FilePond } from "react-filepond";
 import 'filepond/dist/filepond.min.css';
 
-const DropzoneDialog: React.FC<{
+const AssetUploaderDialog: React.FC<{
     apiUrl: string,
     closeAddAssetsDialog: () => void,
 }> = ({
@@ -50,4 +50,4 @@ const DropzoneDialog: React.FC<{
     )
 };
 
-export default DropzoneDialog;
+export default AssetUploaderDialog;

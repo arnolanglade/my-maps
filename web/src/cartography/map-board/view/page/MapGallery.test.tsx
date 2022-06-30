@@ -1,7 +1,7 @@
 import React from 'react';
 import {act, renderHook, waitFor} from '@testing-library/react';
 import {HttpMock} from "../../../../setupTests";
-import {useMapGalleryBoard} from "./MapGalleryBoard";
+import {useMapGallery} from "./MapGallery";
 import {aMapGallery, aMapGalleryResponse} from "../../domain/map-gallery/map-gallery.test";
 import {Router} from "react-router-dom";
 import {createMemoryHistory} from "history";
@@ -9,7 +9,7 @@ import {createMemoryHistory} from "history";
 const renderPageHook = (mapId: string, isAssetsDialogOpened: boolean = false) => {
     const history = createMemoryHistory();
     const result = renderHook(
-        () => useMapGalleryBoard(mapId, isAssetsDialogOpened),
+        () => useMapGallery(mapId, isAssetsDialogOpened),
         {wrapper: ({children}) => <Router location={history.location} navigator={history}>{children}</Router>}
     );
 

@@ -6,11 +6,11 @@ import {AddAPhoto, ArrowBackIos, Refresh} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
 import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
-import DropzoneDialog from "../component/map-gallery/DropzoneDialog";
+import AssetUploaderDialog from "../component/map-gallery/AssetUploaderDialog";
 import AssetGallery from "../component/map-gallery/AssetGallery";
 import {PageLayout} from "../../../common";
 
-export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: boolean = false) => {
+export const useMapGallery = (mapId: string, defaultIsAssetsDialogOpened: boolean = false) => {
     const navigate = useNavigate();
     const [isAssetsDialogOpened, setIsAssetsDialogOpened] = useState<boolean>(defaultIsAssetsDialogOpened);
     const [mapGallery, setMapGallery] = useState<MapGallery>();
@@ -43,7 +43,7 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
     }
 }
 
-const MapGalleryBoard: React.FC = () => {
+const MapGalleryPage: React.FC = () => {
     const { mapId } = useParams<{ mapId: string }>();
     const {
         mapGallery,
@@ -53,7 +53,7 @@ const MapGalleryBoard: React.FC = () => {
         openAddAssetsDialog,
         apiUrl,
         goBackToMapBoard,
-    } = useMapGalleryBoard(mapId!);
+    } = useMapGallery(mapId!);
 
     const {
         maps,
@@ -106,7 +106,7 @@ const MapGalleryBoard: React.FC = () => {
             </Box>
 
             {isAssetsDialogOpened &&
-                <DropzoneDialog
+                <AssetUploaderDialog
                     closeAddAssetsDialog={closeAddAssetsDialog}
                     apiUrl={apiUrl}
                 />
@@ -121,5 +121,5 @@ const MapGalleryBoard: React.FC = () => {
     );
 }
 
-export default MapGalleryBoard;
+export default MapGalleryPage;
 
