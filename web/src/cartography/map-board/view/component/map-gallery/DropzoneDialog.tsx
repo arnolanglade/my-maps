@@ -1,24 +1,22 @@
 import React from "react";
-import Dropzone, { IUploadParams } from 'react-dropzone-uploader';
 import {useIntl} from "react-intl";
 import {Button, DialogActions, DialogContent, DialogTitle} from "@mui/material";
-import 'react-dropzone-uploader/dist/styles.css';
 import {MobileDialog} from "../../../../common";
+import { FilePond } from "react-filepond";
+import 'filepond/dist/filepond.min.css';
 
 const DropzoneDialog: React.FC<{
-    open: boolean,
-    closeAddAssetsDialog: () => void
-    getUploadParams: () => IUploadParams
+    apiUrl: string,
+    closeAddAssetsDialog: () => void,
 }> = ({
-    open,
     closeAddAssetsDialog,
-    getUploadParams,
+    apiUrl,
 }) => {
     const {formatMessage} = useIntl();
 
     return (
         <MobileDialog
-            open={open}
+            open={true}
             fullWidth={true}
             maxWidth="lg"
             onClose={closeAddAssetsDialog}
@@ -28,11 +26,19 @@ const DropzoneDialog: React.FC<{
                 {formatMessage({id: 'cartography.addAssetsToGallery'})}
             </DialogTitle>
             <DialogContent>
-                <Dropzone
-                    inputContent={formatMessage({id: 'cartography.dropzoneInput'})}
-                    getUploadParams={getUploadParams}
-                    accept="image/*"
-                    styles={{dropzone: {minHeight: 350, height: '100%', overflow: 'auto'}}}
+                <FilePond
+                    allowMultiple={true}
+                    allowRevert={false}
+                    maxParallelUploads={5}
+                    server={apiUrl}
+                    name="files"
+                    labelIdle={formatMessage({id: 'cartography.dropzoneInput'})}
+                    labelFileProcessing={formatMessage({id: 'cartography.labelFileProcessing'})}
+                    labelFileProcessingComplete={formatMessage({id: 'cartography.labelFileProcessingComplete'})}
+                    labelFileProcessingAborted={formatMessage({id: 'cartography.labelFileProcessingAborted'})}
+                    labelFileProcessingError={formatMessage({id: 'cartography.labelFileProcessingError'})}
+                    labelTapToCancel={formatMessage({id: 'cartography.labelTapToCancel'})}
+                    labelTapToRetry={formatMessage({id: 'cartography.labelTapToRetry'})}
                 />
             </DialogContent>
             <DialogActions>

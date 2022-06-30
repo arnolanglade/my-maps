@@ -9,7 +9,6 @@ import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
 import DropzoneDialog from "../component/map-gallery/DropzoneDialog";
 import AssetGallery from "../component/map-gallery/AssetGallery";
 import {PageLayout} from "../../../common";
-import {IUploadParams} from "react-dropzone-uploader";
 
 export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: boolean = false) => {
     const navigate = useNavigate();
@@ -29,10 +28,6 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
         setIsAssetsDialogOpened(true);
     };
 
-    const getAssetDropzoneConfig = (): IUploadParams => {
-        return {url: `/api/maps/${mapId}/gallery`}
-    };
-
     const goBackToMapBoard = (): void => {
         navigate(`/maps/${mapId}`)
     };
@@ -40,10 +35,10 @@ export const useMapGalleryBoard = (mapId: string, defaultIsAssetsDialogOpened: b
     return {
         mapGallery,
         isAssetsDialogOpened,
+        apiUrl: `/api/maps/${mapId}/gallery`,
         getMapGallery,
         closeAddAssetsDialog,
         openAddAssetsDialog,
-        getAssetDropzoneConfig,
         goBackToMapBoard,
     }
 }
@@ -56,9 +51,9 @@ const MapGalleryBoard: React.FC = () => {
         getMapGallery,
         closeAddAssetsDialog,
         openAddAssetsDialog,
-        getAssetDropzoneConfig,
+        apiUrl,
         goBackToMapBoard,
-    } = useMapGalleryBoard(mapId);
+    } = useMapGalleryBoard(mapId!);
 
     const {
         maps,
@@ -110,11 +105,12 @@ const MapGalleryBoard: React.FC = () => {
                 </ButtonGroup>
             </Box>
 
-            <DropzoneDialog
-                open={isAssetsDialogOpened}
-                closeAddAssetsDialog={closeAddAssetsDialog}
-                getUploadParams={getAssetDropzoneConfig}
-            />
+            {isAssetsDialogOpened &&
+                <DropzoneDialog
+                    closeAddAssetsDialog={closeAddAssetsDialog}
+                    apiUrl={apiUrl}
+                />
+            }
 
             {mapGallery &&
                 <Box maxHeight="calc(100% - 78px)" overflow="auto">

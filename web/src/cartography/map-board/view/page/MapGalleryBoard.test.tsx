@@ -9,7 +9,7 @@ import {createMemoryHistory} from "history";
 const renderPageHook = (mapId: string, isAssetsDialogOpened: boolean = false) => {
     const history = createMemoryHistory();
     const result = renderHook(
-        () => useMapGalleryBoard('mapId'),
+        () => useMapGalleryBoard(mapId, isAssetsDialogOpened),
         {wrapper: ({children}) => <Router location={history.location} navigator={history}>{children}</Router>}
     );
 
@@ -49,7 +49,7 @@ describe('Map gallery page', () => {
     test('should get the asset dropzone config', async () => {
         const {result} = renderPageHook('mapId');
 
-        expect(result.current.getAssetDropzoneConfig()).toEqual({ url: `/api/maps/mapId/gallery` });
+        expect(result.current.apiUrl).toEqual('/api/maps/mapId/gallery');
     });
 
     test('should redirect the cartographer to map board', async () => {
