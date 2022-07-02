@@ -16,6 +16,7 @@ class FlysystemOpenMapGallery implements OpenMapGallery
     public function __construct(
         private Connection $connection,
         private UrlGeneratorInterface $router,
+        private string $env
     ) {
     }
 
@@ -25,6 +26,7 @@ class FlysystemOpenMapGallery implements OpenMapGallery
         $asset = $this->fetchAsset($mapId);
 
         $context = $this->router->getContext();
+        $context->setScheme('prod' === $this->env ? 'https' : 'http');
         $context->setBaseUrl('/api');
 
         $generator = (function (iterable $asset) use ($mapId): \Generator {

@@ -157,6 +157,10 @@ services:
     MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
+    MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGallery:
+        arguments:
+            $env: "%kernel.environment%"
+
     Aws\S3\S3Client:
         arguments:
             -
