@@ -91,21 +91,17 @@ const AssetThumbnail: React.FC<{
 
 const PreviewLightbox: React.FC<{
     mapGallery: MapGallery,
-    open: boolean,
     selectedAssetIndex: number,
-    onSelectedAssetChange: (assetIndex: number) => void,
+    onNextAssetMove: () => void,
+    onPreviousAssetMove: () => void,
     onClose: () => void,
 }> = ({
     mapGallery,
-    open,
     selectedAssetIndex,
-    onSelectedAssetChange,
+    onNextAssetMove,
+    onPreviousAssetMove,
     onClose,
 }) => {
-    if (!open) {
-        return null;
-    }
-
     return (
         <Lightbox
             mainSrc={mapGallery.previews(selectedAssetIndex)}
@@ -113,8 +109,8 @@ const PreviewLightbox: React.FC<{
             prevSrc={mapGallery.previews(selectedAssetIndex - 1)}
             onCloseRequest={onClose}
             reactModalStyle={{overlay: {zIndex: 3000}}}
-            onMovePrevRequest={() => onSelectedAssetChange(selectedAssetIndex - 1)}
-            onMoveNextRequest={() =>  onSelectedAssetChange(selectedAssetIndex + 1)}
+            onMovePrevRequest={onPreviousAssetMove}
+            onMoveNextRequest={onNextAssetMove}
         />
     );
 };
@@ -203,33 +199,32 @@ const AssetGallery: React.FC<{
 }> = ({
     mapGallery
 }) => {
-    const [selectedAssetIndex, setSelectedAssetIndex] = useState<number>(0);
-    const [isPreviewLightboxOpened, setIsPreviewLightboxOpened] = useState(false);
-
-    const openPreviewLightbox = useCallback((index: number) => {
-        setSelectedAssetIndex(index as number);
-        setIsPreviewLightboxOpened(true);
-    }, []);
-
-    const closePreviewLightbox = () => {
-        setSelectedAssetIndex(0);
-        setIsPreviewLightboxOpened(false);
-    };
+    const {
+        isAssetLightboxOpened,
+        assetIndex,
+        openAssetLightbox,
+        closeAssetLightbox,
+        moveNextAssetIndex,
+        movePreviousAssetIndex
+    } = useAssetGallery();
 
     return (
         <>
-            <PreviewLightbox
-                mapGallery={mapGallery}
-                selectedAssetIndex={selectedAssetIndex}
-                onSelectedAssetChange={(assetIndex) => setSelectedAssetIndex(assetIndex)}
-                onClose={closePreviewLightbox}
-                open={isPreviewLightboxOpened}
-            />
+            {
+                isAssetLightboxOpened &&
+                <PreviewLightbox
+                    mapGallery={mapGallery}
+                    selectedAssetIndex={assetIndex}
+                    onNextAssetMove={moveNextAssetIndex}
+                    onPreviousAssetMove={movePreviousAssetIndex}
+                    onClose={closeAssetLightbox}
+                />
+            }
 
             <ThumbnailGrid
                 mapGallery={mapGallery}
                 enableAssetSelection={false}
-                onAssetClick={openPreviewLightbox}
+                onAssetClick={openAssetLightbox}
             />
         </>
     )
