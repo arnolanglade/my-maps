@@ -7,51 +7,39 @@ import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
 
-const CheckmarkContainer = styled(({selected, ...props}) => {
-    if (selected) {
-        return <div {...props} />
-    }
-
-    return <div {...props} style={{border: "2px solid #FFF", borderRadius: "50%", width: 22, height: 22}}/>;
-})(() => ({
-    left: 4,
-    top: 4,
-    position: "absolute",
-    zIndex: 1,
-}));
-
-const CheckmarkCheckedBackground = styled(({selected, ...props}) => (
-    selected && <svg {...props}>
-        <circle cx="12.5" cy="12.2" r="8.292" />
-    </svg>
-))(() => ({
-    position: "absolute",
-    fill: "white",
-    width: 24,
-    height: 24,
-}));
-
-const CheckmarkChecked = styled(({selected, ...props}) => (
-    selected && <svg {...props}>
+const CheckedCheckmarkSvg = styled((props) => (
+    <svg {...props}>
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
     </svg>
 ))(() => ({
-    position: "absolute",
     fill: "#06befa",
-    width: 24,
-    height: 24,
+    width: 22,
+    height: 22,
+    margin: '-1px',
 }));
 
 const Checkmark: React.FC<{selected: boolean, onClick: () => void}> = ({ selected, onClick }) => (
-    <CheckmarkContainer selected={selected} onClick={onClick}>
-        <CheckmarkCheckedBackground selected={selected} />
-        <CheckmarkChecked selected={selected} />
-    </CheckmarkContainer>
+    <Box
+        sx={{
+            left: 4,
+            top: 4,
+            position: "absolute",
+            zIndex: 1,
+            border: !selected ? "2px solid #FFF" : "none",
+            borderRadius: "50%",
+            backgroundColor: !selected ? "none" : "#FFF",
+            width: 22,
+            height: 22
+        }}
+        onClick={onClick}
+    >
+        {selected && <CheckedCheckmarkSvg />}
+    </Box>
 );
 
 type Asset = { title: string, width: number, height: number };
 
-const SelectedAsset: React.FC<{
+const AssetThumbnail: React.FC<{
     asset: Asset,
     selected: boolean,
     onAssetSelect: () => void,
@@ -76,10 +64,6 @@ const SelectedAsset: React.FC<{
         setIsSelected(!isSelected);
         isSelected ? onAssetUnselect() : onAssetSelect();
     };
-
-    useEffect(() => {
-        setIsSelected(selected);
-    }, [selected]);
 
     return (
         <Box sx={{
@@ -152,7 +136,7 @@ export const ThumbnailGrid: React.FC<{
 }) => {
     const renderSelectableAsset = useCallback(
         ({ key, photo }) => (
-            <SelectedAsset
+            <AssetThumbnail
                 selected={selectedAssets?.includes(key)||false}
                 key={key}
                 asset={photo}
