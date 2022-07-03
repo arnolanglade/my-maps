@@ -1,5 +1,5 @@
 import React, {MouseEvent, useCallback, useEffect, useState} from "react";
-import {styled} from "@mui/material";
+import {Box, styled} from "@mui/material";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 import {FormattedMessage} from "react-intl";
 import { Alert } from '@mui/material';
@@ -49,14 +49,6 @@ const Checkmark: React.FC<{selected: boolean, onClick: () => void}> = ({ selecte
     </CheckmarkContainer>
 );
 
-const AssetContainer = styled('div')(({theme}) => ({
-    backgroundColor: "#eee",
-    cursor: "pointer",
-    overflow: "hidden",
-    position: "relative",
-    margin: 2
-}));
-
 type Asset = { title: string, width: number, height: number };
 
 const SelectedAsset: React.FC<{
@@ -90,7 +82,15 @@ const SelectedAsset: React.FC<{
     }, [selected]);
 
     return (
-        <AssetContainer style={{height: asset.height, width: asset.width}}>
+        <Box sx={{
+            backgroundColor: "#eee",
+            cursor: "pointer",
+            overflow: "hidden",
+            position: "relative",
+            margin: '2px',
+            height: asset.height,
+            width: asset.width
+        }}>
             <Checkmark selected={isSelected} onClick={toggleAssetSelection} />
             <img
                 alt={asset.title}
@@ -101,7 +101,7 @@ const SelectedAsset: React.FC<{
                 {...asset}
                 onClick={toggleAssetSelection}
             />
-        </AssetContainer>
+        </Box>
     );
 };
 
