@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useNavigate, useParams} from 'react-router-dom';
 import {FormattedMessage} from "react-intl";
-import {Box, Button, ButtonGroup} from '@mui/material';
+import {Alert, Box, Button, ButtonGroup} from '@mui/material';
 import {AddAPhoto, ArrowBackIos, Refresh} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
@@ -114,7 +114,14 @@ const MapGalleryPage: React.FC = () => {
 
             {mapGallery &&
                 <Box maxHeight="calc(100% - 78px)" overflow="auto">
-                    <AssetGallery mapGallery={mapGallery} />
+                    <AssetGallery
+                        mapGallery={mapGallery}
+                        emptyGalleryMessage={
+                            <Alert severity="info">
+                                <FormattedMessage id="cartography.assetsGalleryEmpty" />
+                            </Alert>
+                        }
+                    />
                 </Box>
             }
         </PageLayout>

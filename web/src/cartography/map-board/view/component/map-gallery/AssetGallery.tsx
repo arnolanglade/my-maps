@@ -1,8 +1,6 @@
-import React, {MouseEvent, useCallback, useEffect, useState} from "react";
+import React, {ReactNode, useCallback, useState} from "react";
 import {Box, styled} from "@mui/material";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
-import {FormattedMessage} from "react-intl";
-import { Alert } from '@mui/material';
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
@@ -141,14 +139,6 @@ export const ThumbnailGrid: React.FC<{
         [enableAssetSelection, onAssetUnselect, onAssetSelect, selectedAssets]
     );
 
-    if (!mapGallery.hasAssets()) {
-        return (
-            <Alert severity="info">
-                <FormattedMessage id="cartography.assetsGalleryEmpty" />
-            </Alert>
-        )
-    }
-
     return (
         <ThumbnailGallery
             photos={mapGallery.thumbnails()}
@@ -193,9 +183,11 @@ export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAs
 }
 
 const AssetGallery: React.FC<{
-    mapGallery: MapGallery
+    mapGallery: MapGallery,
+    emptyGalleryMessage: ReactNode,
 }> = ({
-    mapGallery
+    mapGallery,
+    emptyGalleryMessage,
 }) => {
     const {
         isAssetLightboxOpened,
@@ -217,6 +209,10 @@ const AssetGallery: React.FC<{
                     onPreviousAssetMove={movePreviousAssetIndex}
                     onClose={closeAssetLightbox}
                 />
+            }
+
+            {
+                !mapGallery.hasAssets() && emptyGalleryMessage
             }
 
             <ThumbnailGrid
