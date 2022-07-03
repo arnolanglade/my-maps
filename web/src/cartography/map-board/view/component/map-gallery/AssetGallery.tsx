@@ -150,6 +150,7 @@ export const ThumbnailGrid: React.FC<{
     );
 };
 
+/** @internal */
 export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAssetIndex = 0} = {}) => {
     const [isAssetLightboxOpened, setIsAssetLightboxOpened] = useState(defaultIsAssetLightboxOpened);
     const [assetIndex, setAssetIndex] = useState<number>(defaultAssetIndex);
@@ -182,6 +183,7 @@ export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAs
     }
 }
 
+/** @container */
 const AssetGallery: React.FC<{
     mapGallery: MapGallery,
     emptyGalleryMessage: ReactNode,
