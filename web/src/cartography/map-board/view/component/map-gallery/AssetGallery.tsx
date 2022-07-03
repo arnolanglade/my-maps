@@ -166,6 +166,38 @@ export const ThumbnailGrid: React.FC<{
     );
 };
 
+export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAssetIndex = 0} = {}) => {
+    const [isAssetLightboxOpened, setIsAssetLightboxOpened] = useState(defaultIsAssetLightboxOpened);
+    const [assetIndex, setAssetIndex] = useState<number>(defaultAssetIndex);
+
+    const openAssetLightbox = (assetIndex: number) => {
+        setIsAssetLightboxOpened(true);
+        setAssetIndex(assetIndex);
+    }
+
+    const closeAssetLightbox = () => {
+        setIsAssetLightboxOpened(false);
+        setAssetIndex(0);
+    }
+
+    const moveNextAssetIndex = () => {
+        setAssetIndex(assetIndex + 1);
+    }
+
+    const movePreviousAssetIndex = () => {
+        setAssetIndex(assetIndex - 1);
+    }
+
+    return {
+        isAssetLightboxOpened,
+        assetIndex,
+        openAssetLightbox,
+        closeAssetLightbox,
+        moveNextAssetIndex,
+        movePreviousAssetIndex
+    }
+}
+
 const AssetGallery: React.FC<{
     mapGallery: MapGallery
 }> = ({
