@@ -41,17 +41,15 @@ type Asset = { title: string, width: number, height: number };
 
 const AssetThumbnail: React.FC<{
     asset: Asset,
-    selected: boolean,
+    isSelected: boolean,
     onAssetSelect: () => void,
     onAssetUnselect: () => void,
 }> = ({
    asset,
-   selected,
+   isSelected,
    onAssetSelect,
    onAssetUnselect,
 }) => {
-    const [isSelected, setIsSelected] = useState<boolean>(selected);
-
     let transform = ''
     if (isSelected) {
         //calculate x,y scale
@@ -60,10 +58,7 @@ const AssetThumbnail: React.FC<{
         transform = `translateZ(0px) scale3d(${sx}, ${sy}, 1)`;
     }
 
-    const toggleAssetSelection = () => {
-        setIsSelected(!isSelected);
-        isSelected ? onAssetUnselect() : onAssetSelect();
-    };
+    const onAssetClick = isSelected ? onAssetUnselect : onAssetSelect;
 
     return (
         <Box sx={{
@@ -75,7 +70,10 @@ const AssetThumbnail: React.FC<{
             height: asset.height,
             width: asset.width
         }}>
-            <Checkmark selected={isSelected} onClick={toggleAssetSelection} />
+            <Checkmark
+                selected={isSelected}
+                onClick={onAssetClick}
+            />
             <img
                 alt={asset.title}
                 style={{
@@ -83,7 +81,7 @@ const AssetThumbnail: React.FC<{
                     transform
                 }}
                 {...asset}
-                onClick={toggleAssetSelection}
+                onClick={onAssetClick}
             />
         </Box>
     );
@@ -133,7 +131,7 @@ export const ThumbnailGrid: React.FC<{
     const renderSelectableAsset = useCallback(
         ({ key, photo }) => (
             <AssetThumbnail
-                selected={selectedAssets?.includes(key)||false}
+                isSelected={selectedAssets?.includes(key)||false}
                 key={key}
                 asset={photo}
                 onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
