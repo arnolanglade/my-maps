@@ -49,6 +49,17 @@ describe('Asset collection', () => {
         expect(assetCollection.previews(12)).toEqual('');
     });
 
+    test('should extract all asset ids from the collection', async () => {
+        const assetCollection = anAssetCollection([
+            anAsset({assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5'}),
+            anAsset({assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e6'}),
+        ]);
+        expect(assetCollection.assetIds()).toEqual([
+            'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
+            'b10cbfc6-2d4d-4de9-af74-832dc77db8e6',
+        ]);
+    });
+
     describe('hasAssets method', () => {
         test('should return false if the gallery does not have any assets', async () => {
             const assetCollection = anEmptyAssetCollection();

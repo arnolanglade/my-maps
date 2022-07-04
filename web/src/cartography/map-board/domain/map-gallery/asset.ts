@@ -28,6 +28,10 @@ export class AssetCollection {
         return this.assets[index]?.preview || ''
     }
 
+    public assetIds(): string[] {
+        return this.assets.map((asset: Asset) => asset.assetId);
+    }
+
     public isEmpty(): boolean {
         return this.assets.length === 0;
     }
