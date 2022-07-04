@@ -186,7 +186,7 @@ export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAs
 /** @container */
 const AssetGallery: React.FC<{
     assetCollection: AssetCollection,
-    emptyGalleryMessage: ReactNode,
+    emptyGalleryMessage?: ReactNode,
 }> = ({
     assetCollection,
     emptyGalleryMessage,

@@ -1,7 +1,6 @@
 import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategory} from "../marker-category/marker-category";
-import {PhotoProps} from "react-photo-gallery";
 import {AssetCollection} from "../map-gallery/asset";
 
 type AssetState = {
@@ -113,15 +112,6 @@ export class Marker {
 
     public markerGalleryAssetId(): string[] {
         return this.state.markerGallery.map((asset: AssetState) => asset.assetId);
-    }
-
-    public markerGalleryAssetThumbnail(): PhotoProps[] {
-        return this.state.markerGallery.map((asset: AssetState) => ({
-            key: asset.assetId,
-            src: asset.thumbnail,
-            width: asset.width,
-            height: asset.height,
-        }));
     }
 
     public isAddedToTheMap(): boolean {

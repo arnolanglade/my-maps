@@ -11,7 +11,7 @@ import {
 } from "./MarkerDetail";
 import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
-import ThumbnailGallery from "react-photo-gallery";
+import AssetGallery from "../../map-gallery/AssetGallery";
 
 const CloseMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
@@ -82,7 +82,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                     <MarkerDetailProperties marker={context.openedMarker} markerCategories={context.markerCategories}>
                         <MarkerVisibility map={context.map} marker={context.openedMarker} />
                     </MarkerDetailProperties>
-                    <ThumbnailGallery photos={context.openedMarker.markerGalleryAssetThumbnail()} />
+                    <AssetGallery assetCollection={context.openedMarker.markerGallery()} />
                 </span>
             )
         }

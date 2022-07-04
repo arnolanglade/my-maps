@@ -1,5 +1,5 @@
 import {LngLat, LngLatBounds} from "mapbox-gl";
-import {Marker, MarkerAssetState, MarkerState} from "./marker";
+import {Marker, MarkerState} from "./marker";
 import {MarkerCategory} from "../marker-category/marker-category";
 import {aMarkerCategory} from "../marker-category/marker-category.test";
 
@@ -261,6 +261,7 @@ describe('Marker model', () => {
             markerGallery: [
                 {
                     assetId: 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
+                    preview: 'preview',
                     thumbnail: 'thumbnail',
                     width: 100,
                     height: 120,
@@ -269,28 +270,6 @@ describe('Marker model', () => {
         });
 
         expect(marker.markerGalleryAssetId()).toEqual(['f6dc7aa6-5d5e-4b95-9e80-88b6ed779139']);
-    });
-
-    test('should return marker gallery asset thumbnail', async () => {
-        const marker = aMarker({
-            markerGallery: [
-                {
-                    'assetId': 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
-                    'thumbnail': 'http://url.com',
-                    'width': 10,
-                    'height': 20,
-                }
-            ],
-        });
-
-        expect(marker.markerGalleryAssetThumbnail()).toEqual([
-            {
-                key: 'f6dc7aa6-5d5e-4b95-9e80-88b6ed779139',
-                src: 'http://url.com',
-                width: 10,
-                height: 20,
-            }
-        ]);
     });
 
     test('should return the default marker if the marker categories does not match an existing marker categories', async () => {
