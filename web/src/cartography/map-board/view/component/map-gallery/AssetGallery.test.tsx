@@ -1,7 +1,7 @@
 import React from 'react';
 import {act, render, renderHook, screen} from '@testing-library/react';
 import AssetGallery, {useAssetGallery} from "./AssetGallery";
-import {anEmptyAssetCollection} from "../../../domain/map-gallery/map-gallery.test";
+import {anEmptyAssetCollection} from "../../../domain/map-gallery/asset.test";
 
 describe('Assets gallery', () => {
     describe('AssetGallery', () => {

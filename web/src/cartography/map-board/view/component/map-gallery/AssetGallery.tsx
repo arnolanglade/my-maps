@@ -1,9 +1,9 @@
 import React, {ReactNode, useCallback, useState} from "react";
 import {Box, styled} from "@mui/material";
-import {AssetCollection} from "../../../domain/map-gallery/map-gallery";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
+import {AssetCollection} from "../../../domain/map-gallery/asset";
 
 const CheckedCheckmarkSvg = styled((props) => (
     <svg {...props}>

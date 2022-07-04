@@ -6,7 +6,7 @@ import {HttpMock} from "../../../../../setupTests";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "../../../domain/map/marker.test";
 import {aMap} from "../../../domain/map/map.test";
-import {aMapGallery, aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery.test";
+import {aMapGallery, aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test";
 import {InteractiveMapProvider} from "./InteractiveMapContext";
 
 describe('Select Asset Dialog', () => {

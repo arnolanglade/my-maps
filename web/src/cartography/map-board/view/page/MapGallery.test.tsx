@@ -2,7 +2,7 @@ import React from 'react';
 import {act, renderHook, waitFor} from '@testing-library/react';
 import {HttpMock} from "../../../../setupTests";
 import {useMapGallery} from "./MapGallery";
-import {aMapGallery, aMapGalleryResponse} from "../../domain/map-gallery/map-gallery.test";
+import {aMapGallery, aMapGalleryResponse} from "../../domain/map-gallery/map-gallery-test";
 import {Router} from "react-router-dom";
 import {createMemoryHistory} from "history";
 
