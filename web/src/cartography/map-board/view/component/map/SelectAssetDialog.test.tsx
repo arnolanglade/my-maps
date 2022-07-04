@@ -6,13 +6,13 @@ import {HttpMock} from "../../../../../setupTests";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "../../../domain/map/marker.test";
 import {aMap} from "../../../domain/map/map.test";
-import {aMapGallery} from "../../../domain/map-gallery/map-gallery.test";
+import {aMapGallery, aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery.test";
 import {InteractiveMapProvider} from "./InteractiveMapContext";
 
 describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {
         test('should open the modal', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             render(
                 <IntlProvider>
@@ -31,7 +31,7 @@ describe('Select Asset Dialog', () => {
         });
 
         test('should close the modal', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             await act(async () => {
                 render(
@@ -55,7 +55,7 @@ describe('Select Asset Dialog', () => {
 
     describe('SelectAssetDialog', () => {
         test('should call the onSubmit and onClose callback when the validate button is clicked', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onSubmit = jest.fn();
             const onClose = jest.fn();
@@ -81,7 +81,7 @@ describe('Select Asset Dialog', () => {
         });
 
         test('should display a error message when something goes wrong', async () => {
-            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGallery());
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onClose = jest.fn();
 

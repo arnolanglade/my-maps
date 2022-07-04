@@ -1,6 +1,6 @@
 import React, {ReactNode, useCallback, useState} from "react";
 import {Box, styled} from "@mui/material";
-import {MapGallery} from "../../../domain/map-gallery/map-gallery";
+import {AssetCollection} from "../../../domain/map-gallery/map-gallery";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
 import 'react-image-lightbox/style.css';
@@ -86,13 +86,13 @@ const AssetThumbnail: React.FC<{
 };
 
 const PreviewLightbox: React.FC<{
-    mapGallery: MapGallery,
+    assetCollection: AssetCollection,
     selectedAssetIndex: number,
     onNextAssetMove: () => void,
     onPreviousAssetMove: () => void,
     onClose: () => void,
 }> = ({
-    mapGallery,
+    assetCollection,
     selectedAssetIndex,
     onNextAssetMove,
     onPreviousAssetMove,
@@ -100,9 +100,9 @@ const PreviewLightbox: React.FC<{
 }) => {
     return (
         <Lightbox
-            mainSrc={mapGallery.previews(selectedAssetIndex)}
-            nextSrc={mapGallery.previews(selectedAssetIndex + 1)}
-            prevSrc={mapGallery.previews(selectedAssetIndex - 1)}
+            mainSrc={assetCollection.previews(selectedAssetIndex)}
+            nextSrc={assetCollection.previews(selectedAssetIndex + 1)}
+            prevSrc={assetCollection.previews(selectedAssetIndex - 1)}
             onCloseRequest={onClose}
             reactModalStyle={{overlay: {zIndex: 3000}}}
             onMovePrevRequest={onPreviousAssetMove}
@@ -112,14 +112,14 @@ const PreviewLightbox: React.FC<{
 };
 
 export const ThumbnailGrid: React.FC<{
-    mapGallery: MapGallery,
+    assetCollection: AssetCollection,
     enableAssetSelection: boolean,
     selectedAssets?: string[],
     onAssetClick?: (assetId: number) => void,
     onAssetSelect?: (assetId: string) => void,
     onAssetUnselect?: (assetId: string) => void,
 }> = ({
-    mapGallery,
+    assetCollection,
     enableAssetSelection,
     selectedAssets,
     onAssetClick,
@@ -141,7 +141,7 @@ export const ThumbnailGrid: React.FC<{
 
     return (
         <ThumbnailGallery
-            photos={mapGallery.thumbnails()}
+            photos={assetCollection.thumbnails()}
             onClick={
                 (event: MouseEvent<Element>, {index}: {index: number}) => !enableAssetSelection && onAssetClick && onAssetClick(index)
             }
@@ -185,10 +185,10 @@ export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAs
 
 /** @container */
 const AssetGallery: React.FC<{
-    mapGallery: MapGallery,
+    assetCollection: AssetCollection,
     emptyGalleryMessage: ReactNode,
 }> = ({
-    mapGallery,
+    assetCollection,
     emptyGalleryMessage,
 }) => {
     const {
@@ -205,7 +205,7 @@ const AssetGallery: React.FC<{
             {
                 isAssetLightboxOpened &&
                 <PreviewLightbox
-                    mapGallery={mapGallery}
+                    assetCollection={assetCollection}
                     selectedAssetIndex={assetIndex}
                     onNextAssetMove={moveNextAssetIndex}
                     onPreviousAssetMove={movePreviousAssetIndex}
@@ -214,11 +214,11 @@ const AssetGallery: React.FC<{
             }
 
             {
-                !mapGallery.hasAssets() && emptyGalleryMessage
+                assetCollection.isEmpty() && emptyGalleryMessage
             }
 
             <ThumbnailGrid
-                mapGallery={mapGallery}
+                assetCollection={assetCollection}
                 enableAssetSelection={false}
                 onAssetClick={openAssetLightbox}
             />

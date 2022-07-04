@@ -53,7 +53,7 @@ export const SelectAssetDialog: React.FC<{
             </DialogTitle>
             <DialogContent dividers={true}>
                 <ThumbnailGrid
-                    mapGallery={mapGallery}
+                    assetCollection={mapGallery.assets}
                     enableAssetSelection={true}
                     selectedAssets={selectedAssets}
                     onAssetSelect={(assetId: string) => {

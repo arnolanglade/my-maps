@@ -15,28 +15,11 @@ export type MapGalleryState = {
 
 export class MapGallery {
     public readonly mapName: string;
-    private assets: AssetState[];
+    public readonly assets: AssetCollection;
 
     constructor(state: MapGalleryState) {
         this.mapName = state.name;
-        this.assets = state.assets;
-    }
-
-    public thumbnails(): PhotoProps[] {
-        return this.assets.map((item: AssetState) => ({
-            src: item.thumbnail,
-            key: item.assetId,
-            width: item.width,
-            height: item.height,
-        }));
-    }
-
-    public previews(index: number): string {
-        return this.assets[index]?.preview || ''
-    }
-
-    public hasAssets(): boolean {
-        return this.assets.length !== 0;
+        this.assets = new AssetCollection(state.assets);
     }
 }
 

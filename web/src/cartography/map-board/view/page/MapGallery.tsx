@@ -115,7 +115,7 @@ const MapGalleryPage: React.FC = () => {
             {mapGallery &&
                 <Box maxHeight="calc(100% - 78px)" overflow="auto">
                     <AssetGallery
-                        mapGallery={mapGallery}
+                        assetCollection={mapGallery.assets}
                         emptyGalleryMessage={
                             <Alert severity="info">
                                 <FormattedMessage id="cartography.assetsGalleryEmpty" />

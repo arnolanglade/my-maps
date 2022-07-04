@@ -1,14 +1,14 @@
 import React from 'react';
 import {act, render, renderHook, screen} from '@testing-library/react';
 import AssetGallery, {useAssetGallery} from "./AssetGallery";
-import {aGalleryWithoutAsset} from "../../../domain/map-gallery/map-gallery.test";
+import {anEmptyAssetCollection} from "../../../domain/map-gallery/map-gallery.test";
 
 describe('Assets gallery', () => {
     describe('AssetGallery', () => {
         test('should display a message when the gallery is empty if a message is provided', () => {
             render(
                 <AssetGallery
-                    mapGallery={aGalleryWithoutAsset()}
+                    assetCollection={anEmptyAssetCollection()}
                     emptyGalleryMessage="Your gallery is empty"
                 />
             );
