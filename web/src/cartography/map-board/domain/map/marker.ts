@@ -2,9 +2,11 @@ import {SearchResult, SearchResultProperties} from "./search-result";
 import {LngLat, LngLatBounds} from "mapbox-gl";
 import {MarkerCategory} from "../marker-category/marker-category";
 import {PhotoProps} from "react-photo-gallery";
+import {AssetCollection} from "../map-gallery/asset";
 
 type AssetState = {
     assetId: string,
+    preview: string,
     thumbnail: string,
     width: number,
     height: number,
@@ -103,6 +105,10 @@ export class Marker {
 
     public hideOnMapAccessibleThroughLink(): boolean {
         return this.state.hideOnMapAccessibleThroughLink;
+    }
+
+    public markerGallery(): AssetCollection {
+        return new AssetCollection(this.state.markerGallery);
     }
 
     public markerGalleryAssetId(): string[] {
