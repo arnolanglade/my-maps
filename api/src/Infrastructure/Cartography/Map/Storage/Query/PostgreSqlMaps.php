@@ -87,7 +87,7 @@ class PostgreSqlMaps implements Maps
             foreach ($marker['markerGallery'] as $assetId) {
                 /* @phpstan-ignore-next-line */
                 $asset = $this->fetchAssetFilename($assetId);
-                $thymbnailUrl = $this->router->generate(
+                $thumbnailUrl = $this->router->generate(
                     'open_asset',
                     [
                         'mapId' => $mapId,
@@ -96,9 +96,19 @@ class PostgreSqlMaps implements Maps
                     ],
                     UrlGeneratorInterface::ABSOLUTE_URL
                 );
+                $previewUrl = $this->router->generate(
+                    'open_asset',
+                    [
+                        'mapId' => $mapId,
+                        'filter' => 'preview',
+                        'filename' => $asset['filename'],
+                    ],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                );
                 /* @phpstan-ignore-next-line */
                 $assets[$marker['markerId']][$assetId] = [
-                    'thumbnail' => $thymbnailUrl,
+                    'thumbnail' => $thumbnailUrl,
+                    'preview' => $previewUrl,
                     'width' => $asset['width'],
                     'height' => $asset['height'],
                 ];

@@ -8,7 +8,6 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
 use MyMaps\Domain\Cartography\Command\Asset\ExifData;
-use MyMaps\Domain\Cartography\Command\Asset\TookAt;
 use Symfony\Component\DependencyInjection\ContainerAwareInterface;
 use Symfony\Component\DependencyInjection\ContainerAwareTrait;
 

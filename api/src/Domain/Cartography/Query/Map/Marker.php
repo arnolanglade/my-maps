@@ -27,7 +27,7 @@ final class Marker implements ReadModel
         private string $addedAt,
         /** @var string[] */
         private array $markerGallery,
-        /** @var array<string, array<string, array{thumbnail: string, width: int, height: int}>> */
+        /** @var array<string, array<string, array{ preview: string, thumbnail: string, width: int, height: int}>> */
         private array $assetGallery,
     ) {
     }
@@ -46,7 +46,7 @@ final class Marker implements ReadModel
      *      markerGallery: string[],
      *      hideOnMapAccessibleThroughLink: bool,
      *      addedAt: string,
-     *      assetGallery: array<string, array<string, array{thumbnail: string, width: int, height: int}>>
+     *      assetGallery: array<string, array<string, array{ preview: string, thumbnail: string, width: int, height: int}>>
      * } $state
      *
      * @throws ArrayException
@@ -110,7 +110,7 @@ final class Marker implements ReadModel
      *     hideOnMapAccessibleThroughLink: bool,
      *     addedAt: string,
      *     categories: string[],
-     *     markerGallery: array<int, array{assetId: string, thumbnail: string, width: int, height: int}>
+     *     markerGallery: array<int, array{assetId: string, preview: string, thumbnail: string, width: int, height: int}>
      * }
      */
     public function normalize(): array
@@ -131,6 +131,7 @@ final class Marker implements ReadModel
                 function (string $assetId) {
                     return [
                         'assetId' => $assetId,
+                        'preview' => $this->assetGallery[$this->markerId][$assetId]['preview'],
                         'thumbnail' => $this->assetGallery[$this->markerId][$assetId]['thumbnail'],
                         'width' => $this->assetGallery[$this->markerId][$assetId]['width'],
                         'height' => $this->assetGallery[$this->markerId][$assetId]['height'],
