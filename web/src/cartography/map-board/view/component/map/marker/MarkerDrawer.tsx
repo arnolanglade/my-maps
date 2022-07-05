@@ -28,8 +28,17 @@ const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
 export const mobileMarkerDrawerHeight = 300;
 
 /** @internal */
-export const useEditionMarkerDrawer = ({isDialogOpened}: {isDialogOpened: boolean}) => {
+export const useEditionMarkerDrawer = ({isDialogOpened, assetIds}: {isDialogOpened: boolean, assetIds: string[]}) => {
     const [isAssetDialogOpened, setIsAssetDialogOpened] = useState<boolean>(isDialogOpened);
+    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
+
+    const addAssetIds = (assetId: string) => {
+        setSelectedAssetIds([...selectedAssetIds, assetId]);
+    }
+
+    const removeAssetIds = (assetId: string) => {
+        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
+    }
 
     const openAssetDialog = () => {
         setIsAssetDialogOpened(true);
@@ -41,8 +50,11 @@ export const useEditionMarkerDrawer = ({isDialogOpened}: {isDialogOpened: boolea
 
     return {
         isAssetDialogOpened,
+        selectedAssetIds,
         openAssetDialog,
         closeAssetDialog,
+        addAssetIds,
+        removeAssetIds,
     }
 }
 
@@ -55,7 +67,11 @@ export const EditionMarkerDrawer: React.FC = () => {
         isAssetDialogOpened,
         openAssetDialog,
         closeAssetDialog,
-    } = useEditionMarkerDrawer({isDialogOpened: false});
+    } = useEditionMarkerDrawer({
+        isDialogOpened: false,
+        assetIds: context.openedMarker?.markerGalleryAssetId() || []
+    });
+
     return (
         <MenuDrawer
             anchor={isMobileDevice ? 'bottom' : 'left'}
@@ -91,7 +107,10 @@ export const EditionMarkerDrawer: React.FC = () => {
                     onSaveMarker={context.saveMaker}
                 /> :
                 <span data-testid="marker-detail">
-                    <MarkerDetailHeader marker={context.openedMarker} markerCategories={context.markerCategories} />
+                    <MarkerDetailHeader
+                        marker={context.openedMarker}
+                        markerCategories={context.markerCategories}
+                    />
                     <MarkerActions
                         isPremiumCartographer={isPremiumCartographer()}
                         onAssetDialogOpen={openAssetDialog}
@@ -99,7 +118,10 @@ export const EditionMarkerDrawer: React.FC = () => {
                         onEnableEditionForm={context.enableMarkerEdition}
                     />
                     <Divider/>
-                    <MarkerDetailProperties marker={context.openedMarker} markerCategories={context.markerCategories}>
+                    <MarkerDetailProperties
+                        marker={context.openedMarker}
+                        markerCategories={context.markerCategories}
+                    >
                         <MarkerVisibility map={context.map} marker={context.openedMarker} />
                     </MarkerDetailProperties>
                     <AssetGallery assetCollection={context.openedMarker.markerGallery()} />

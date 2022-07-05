@@ -3,30 +3,10 @@ import {FormattedMessage} from "react-intl";
 import {
     Button, DialogActions, DialogContent, DialogTitle,
 } from "@mui/material";
-import {AddAPhoto} from '@mui/icons-material';
 import {MobileDialog} from "../../../../common";
 import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
-import {Marker} from "../../../domain/map/marker";
-
-export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
-    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
-
-    const addAssetIds = (assetId: string) => {
-        setSelectedAssetIds([...selectedAssetIds, assetId]);
-    }
-
-    const removeAssetIds = (assetId: string) => {
-        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
-    }
-
-    return {
-        selectedAssetIds,
-        addAssetIds,
-        removeAssetIds,
-    }
-}
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,

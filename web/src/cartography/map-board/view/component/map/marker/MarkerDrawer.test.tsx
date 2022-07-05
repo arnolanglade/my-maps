@@ -6,6 +6,7 @@ import {aMarker} from "../../../../domain/map/marker.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {AuthContext} from "../../../../../../application/auth";
 import {InteractiveMapContext} from "../InteractiveMapContext";
+import {useSelectAsset} from "../SelectAssetDialog";
 
 describe('Marker drawer', () => {
     describe('Read Only Marker Drawer', () => {
@@ -143,7 +144,9 @@ describe('Marker drawer', () => {
 
     describe('useEditionMarkerDrawer', () => {
         test('should open the asset dialog', async () => {
-            const { result } = renderHook(() => useEditionMarkerDrawer({isDialogOpened: false}));
+            const { result } = renderHook(
+                () => useEditionMarkerDrawer({isDialogOpened: false, assetIds: []})
+            );
 
             act(() => result.current.openAssetDialog())
 
@@ -151,11 +154,41 @@ describe('Marker drawer', () => {
         });
 
         test('should close the asset dialog', async () => {
-            const { result } = renderHook(() => useEditionMarkerDrawer({isDialogOpened: true}));
+            const { result } = renderHook(
+                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: []})
+            );
 
             act(() => result.current.closeAssetDialog())
 
             expect(result.current.isAssetDialogOpened).toEqual(false);
+        });
+
+        test('should initialize the selected asset ids',  () => {
+            const {result} = renderHook(
+                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
+            );
+
+            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
+        });
+
+        test('should add an asset id to the asset selection',  () => {
+            const {result} = renderHook(
+                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
+            );
+
+            act(() => result.current.addAssetIds('id4'));
+
+            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
+        });
+
+        test('should remove an asset id to the asset selection',  () => {
+            const {result} = renderHook(
+                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
+            );
+
+            act(() => result.current.removeAssetIds('id3'));
+
+            expect(result.current.selectedAssetIds).toEqual(['id1']);
         });
     });
 });
