@@ -1,4 +1,4 @@
-import React, {useContext} from "react";
+import React, {useContext, useState} from "react";
 import {ChevronLeft} from "@mui/icons-material";
 import {Divider, Hidden, IconButton as Icon} from "@mui/material";
 import {DrawerHeaderWithTitle, MenuDrawer, useIsMobileDevice} from "../../../../../common";
@@ -25,6 +25,24 @@ const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
 );
 
 export const mobileMarkerDrawerHeight = 300;
+
+export const useEditionMarkerDrawer = ({isDialogOpened}: {isDialogOpened: boolean}) => {
+    const [isAssetDialogOpened, setIsAssetDialogOpened] = useState<boolean>(isDialogOpened);
+
+    const openAssetDialog = () => {
+        setIsAssetDialogOpened(true);
+    }
+
+    const closeAssetDialog = () => {
+        setIsAssetDialogOpened(false);
+    }
+
+    return {
+        isAssetDialogOpened,
+        openAssetDialog,
+        closeAssetDialog,
+    }
+}
 
 export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);

@@ -1,6 +1,6 @@
 import React from 'react';
-import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {EditionMarkerDrawer, ReadOnlyMarkerDrawer} from "./MarkerDrawer";
+import {act, fireEvent, render, renderHook, screen, waitFor} from '@testing-library/react';
+import {EditionMarkerDrawer, ReadOnlyMarkerDrawer, useEditionMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../../../../application/i18n";
 import {aMarker} from "../../../../domain/map/marker.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
@@ -138,6 +138,24 @@ describe('Marker drawer', () => {
             )
 
             expect(screen.queryByText('Add Asset')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('useEditionMarkerDrawer', () => {
+        test('should open the asset dialog', async () => {
+            const { result } = renderHook(() => useEditionMarkerDrawer({isDialogOpened: false}));
+
+            act(() => result.current.openAssetDialog())
+
+            expect(result.current.isAssetDialogOpened).toEqual(true);
+        });
+
+        test('should close the asset dialog', async () => {
+            const { result } = renderHook(() => useEditionMarkerDrawer({isDialogOpened: true}));
+
+            act(() => result.current.closeAssetDialog())
+
+            expect(result.current.isAssetDialogOpened).toEqual(false);
         });
     });
 });
