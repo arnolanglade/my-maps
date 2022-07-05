@@ -6,7 +6,7 @@ import {aMap} from "../../../../domain/map/map.test";
 import {MarkerActions, MarkerDetailProperties, MarkerVisibility} from "./MarkerDetail";
 
 describe('Marker detail components', () => {
-    describe('MarkerVisibility', () => {
+    describe('MarkerActions', () => {
         test('should call onEnableEditionForm callback when the cartographer click edit button', async () => {
             const onEnableEditionForm = jest.fn()
             render(
@@ -129,7 +129,7 @@ describe('Marker detail components', () => {
         });
     });
 
-    describe('MarkerProperties', () => {
+    describe('MarkerDetailProperties', () => {
         test('should hide the categories if the marker does have any marker categories', async () => {
             render(
                 <IntlProvider>
