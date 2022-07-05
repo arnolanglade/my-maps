@@ -17,9 +17,14 @@ export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
         setSelectedAssetIds([...selectedAssetIds, assetId]);
     }
 
+    const removeAssetIds = (assetId: string) => {
+        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
+    }
+
     return {
         selectedAssetIds,
         addAssetIds,
+        removeAssetIds,
     }
 }
 

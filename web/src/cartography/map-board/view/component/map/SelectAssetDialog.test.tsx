@@ -107,15 +107,22 @@ describe('Select Asset Dialog', () => {
         test('should initialize the selected asset ids',  () => {
             const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
 
-             expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
+            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
         });
 
-        test('should add asset id to the asset selection',  () => {
+        test('should add an asset id to the asset selection',  () => {
             const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
 
             act(() => result.current.addAssetIds('id4'));
 
-             expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
+            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
+        });
+        test('should remove an asset id to the asset selection',  () => {
+            const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
+
+            act(() => result.current.removeAssetIds('id3'));
+
+            expect(result.current.selectedAssetIds).toEqual(['id1']);
         });
     });
 });
