@@ -15,18 +15,19 @@ import AssetGallery from "../../map-gallery/AssetGallery";
 import {SelectAssetDialog} from "../SelectAssetDialog";
 
 const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
-    <Hidden smUp>
+    <>
         <DrawerHeaderWithTitle>
             <Icon data-testid="close-drawer" onClick={onClick}>
                 <ChevronLeft/>
             </Icon>
         </DrawerHeaderWithTitle>
         <Divider />
-    </Hidden>
+    </>
 );
 
 export const mobileMarkerDrawerHeight = 300;
 
+/** @internal */
 export const useEditionMarkerDrawer = ({isDialogOpened}: {isDialogOpened: boolean}) => {
     const [isAssetDialogOpened, setIsAssetDialogOpened] = useState<boolean>(isDialogOpened);
 
@@ -45,6 +46,7 @@ export const useEditionMarkerDrawer = ({isDialogOpened}: {isDialogOpened: boolea
     }
 }
 
+/** @container */
 export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
     const {isPremiumCartographer} = useContext(AuthContext);
@@ -75,7 +77,9 @@ export const EditionMarkerDrawer: React.FC = () => {
                 }
             }}
         >
-        <CloseMarkerDrawer onClick={context.closeMarkerDrawer} />
+        <Hidden smUp>
+            <CloseMarkerDrawer onClick={context.closeMarkerDrawer} />
+        </Hidden>
         {
             context.openedMarker && (
                 context.isMarkerEditionModeEnabled ?
@@ -132,13 +136,7 @@ export const ReadOnlyMarkerDrawer: React.FC = () => {
                 }
             }}
         >
-            <DrawerHeaderWithTitle>
-                <Icon data-testid="close-drawer" onClick={context.closeMarkerDrawer}>
-                    <ChevronLeft/>
-                </Icon>
-            </DrawerHeaderWithTitle>
-            <Divider />
-
+            <CloseMarkerDrawer onClick={context.closeMarkerDrawer} />
             {
                 context.openedMarker &&
                 <span data-testid="marker-detail">
