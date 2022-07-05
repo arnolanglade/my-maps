@@ -12,17 +12,17 @@ import {Marker} from "../../../domain/map/marker";
 
 export const SelectAssetDialog: React.FC<{
     mapId: string,
-    markerGallery: string[],
+    selectedAssetIds: string[],
     onSubmit: (selectedAssets: string[]) => void,
     onClose: () => void,
 }> = ({
     mapId,
-    markerGallery,
+    selectedAssetIds,
     onSubmit,
     onClose,
 }) => {
     const [mapGallery, setMapGallery] = useState<MapGallery>();
-    const [selectedAssets, setSelectedAssets] = useState<string[]>(markerGallery);
+    const [selectedAssets, setSelectedAssets] = useState<string[]>(selectedAssetIds);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -93,7 +93,7 @@ export const OpenSelectAssetDialogButton: React.FC<{
             {isDialogOpened &&
                 <SelectAssetDialog
                     mapId={mapId}
-                    markerGallery={marker.markerGalleryAssetId()}
+                    selectedAssetIds={marker.markerGalleryAssetId()}
                     onSubmit={addAssetToMaker}
                     onClose={closeDialog}
                 />
