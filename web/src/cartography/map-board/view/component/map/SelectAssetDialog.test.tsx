@@ -1,13 +1,11 @@
 import React from 'react';
-import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {act, fireEvent, render, renderHook, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../../../../application/i18n";
-import {OpenSelectAssetDialogButton, SelectAssetDialog} from "./SelectAssetDialog";
+import {OpenSelectAssetDialogButton, SelectAssetDialog, useSelectAsset} from "./SelectAssetDialog";
 import {HttpMock} from "../../../../../setupTests";
 import {ToastContainer} from "react-toastify";
 import {aMarker} from "../../../domain/map/marker.test";
-import {aMap} from "../../../domain/map/map.test";
-import {aMapGallery, aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test";
-import {InteractiveMapProvider} from "./InteractiveMapContext";
+import {aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test";
 
 describe('Select Asset Dialog', () => {
     describe('OpenSelectAssetDialogButton', () => {
@@ -102,6 +100,14 @@ describe('Select Asset Dialog', () => {
             fireEvent.click(screen.getByText('Cancel'));
 
             expect(onClose).toHaveBeenCalled()
+        });
+    });
+
+    describe('useSelectAsset', () => {
+        test('should initialize the selected asset ids', async () => {
+            const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
+
+             expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
         });
     });
 });

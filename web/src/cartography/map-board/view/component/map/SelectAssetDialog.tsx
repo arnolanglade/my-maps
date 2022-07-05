@@ -10,6 +10,14 @@ import {getMapGallery} from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 import {Marker} from "../../../domain/map/marker";
 
+export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
+    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
+
+    return {
+        selectedAssetIds,
+    }
+}
+
 export const SelectAssetDialog: React.FC<{
     mapId: string,
     selectedAssetIds: string[],
