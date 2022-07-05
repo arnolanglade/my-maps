@@ -117,6 +117,7 @@ describe('Select Asset Dialog', () => {
 
             expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
         });
+
         test('should remove an asset id to the asset selection',  () => {
             const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
 

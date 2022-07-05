@@ -13,20 +13,16 @@ import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
 import AssetGallery from "../../map-gallery/AssetGallery";
 
-const CloseMarkerDrawer: React.FC = () => {
-    const context = useContext(InteractiveMapContext);
-
-    return (
-        <>
-            <DrawerHeaderWithTitle>
-                <Icon data-testid="close-drawer" onClick={context.closeMarkerDrawer}>
-                    <ChevronLeft/>
-                </Icon>
-            </DrawerHeaderWithTitle>
-            <Divider />
-        </>
-    );
-};
+const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
+    <Hidden smUp>
+        <DrawerHeaderWithTitle>
+            <Icon data-testid="close-drawer" onClick={onClick}>
+                <ChevronLeft/>
+            </Icon>
+        </DrawerHeaderWithTitle>
+        <Divider />
+    </Hidden>
+);
 
 export const mobileMarkerDrawerHeight = 300;
 
@@ -56,9 +52,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                 }
             }}
         >
-            <Hidden smUp>
-                <CloseMarkerDrawer />
-            </Hidden>
+        <CloseMarkerDrawer onClick={context.closeMarkerDrawer} />
         {
             context.openedMarker && (
                 context.isMarkerEditionModeEnabled ?
