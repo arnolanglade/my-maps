@@ -13,8 +13,13 @@ import {Marker} from "../../../domain/map/marker";
 export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
     const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
 
+    const addAssetIds = (assetId: string) => {
+        setSelectedAssetIds([...selectedAssetIds, assetId]);
+    }
+
     return {
         selectedAssetIds,
+        addAssetIds,
     }
 }
 
