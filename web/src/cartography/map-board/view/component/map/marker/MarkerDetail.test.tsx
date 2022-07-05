@@ -49,7 +49,7 @@ describe('Marker detail components', () => {
                     <MarkerActions
                         map={aMap()}
                         marker={aMarker()}
-                        onAddAssetToMaker={jest.fn()}
+                        onAssetDialogOpen={jest.fn()}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
                     />

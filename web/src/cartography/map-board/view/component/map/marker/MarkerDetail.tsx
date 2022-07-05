@@ -5,8 +5,7 @@ import {MarkerCategory} from "../../../../domain/marker-category/marker-category
 import {FormattedMessage, useIntl} from "react-intl";
 import {toast} from "react-toastify";
 import {Box, Button, Chip, Divider, List, ListItem, ListItemIcon, ListItemText, styled} from "@mui/material";
-import {Delete, Description, Edit, Link, Public, Room, VpnLock} from "@mui/icons-material";
-import {OpenSelectAssetDialogButton} from "../SelectAssetDialog";
+import {AddAPhoto, Delete, Description, Edit, Link, Public, Room, VpnLock} from "@mui/icons-material";
 import {MarkerIcon} from "../../../../../common";
 import CopyToClipboard from "react-copy-to-clipboard";
 import {MarkerTitle} from "./MarkerTitle";
@@ -24,13 +23,11 @@ const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
 }));
 
 export const MarkerActions: React.FC<{
-    map: Map,
-    marker: Marker,
     onDeleteMarker: () => void,
     onEnableEditionForm: () => void,
-    onAddAssetToMaker?: (selectedAssets: string[]) => void,
+    onAssetDialogOpen: () => void,
 }> = ({
-    map, marker, onDeleteMarker, onEnableEditionForm, onAddAssetToMaker
+    onDeleteMarker, onEnableEditionForm, onAssetDialogOpen
 }) => {
     return (
         <Box data-testid="marker-action" sx={{
@@ -55,12 +52,16 @@ export const MarkerActions: React.FC<{
                 <FormattedMessage id="edit"/>
             </MarkerActionButton>
             {' '}
-            {onAddAssetToMaker &&
-                <OpenSelectAssetDialogButton
-                    mapId={map.mapId()}
-                    marker={marker}
-                    addAssetToMaker={onAddAssetToMaker}
-                />
+            {
+                onAssetDialogOpen &&
+                <Button
+                    color="primary"
+                    variant="contained"
+                    onClick={onAssetDialogOpen}
+                    startIcon={<AddAPhoto />}
+                >
+                    <FormattedMessage id="cartography.addAssets" />
+                </Button>
             }
         </Box>
     );

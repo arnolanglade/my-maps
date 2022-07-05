@@ -93,37 +93,3 @@ export const SelectAssetDialog: React.FC<{
         </MobileDialog>
     );
 };
-
-export const OpenSelectAssetDialogButton: React.FC<{
-    mapId: string,
-    marker: Marker,
-    addAssetToMaker: (selectedAssets: string[]) => void,
-}> = ({
-    mapId, marker, addAssetToMaker
-}) => {
-    const [isDialogOpened, setIsDialogOpened] = useState<boolean>(false);
-
-    const openDialog = () => setIsDialogOpened(true);
-    const closeDialog = () => setIsDialogOpened(false);
-
-    return (
-        <>
-            {isDialogOpened &&
-                <SelectAssetDialog
-                    mapId={mapId}
-                    selectedAssetIds={marker.markerGalleryAssetId()}
-                    onSubmit={addAssetToMaker}
-                    onClose={closeDialog}
-                />
-            }
-            <Button
-                color="primary"
-                variant="contained"
-                onClick={openDialog}
-                startIcon={<AddAPhoto />}
-            >
-                <FormattedMessage id="cartography.addAssets" />
-            </Button>
-        </>
-    );
-};

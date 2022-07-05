@@ -12,6 +12,7 @@ import {
 import {MarkerEditionForm} from "./MarkerEditionForm";
 import {InteractiveMapContext} from "../InteractiveMapContext";
 import AssetGallery from "../../map-gallery/AssetGallery";
+import {SelectAssetDialog} from "../SelectAssetDialog";
 
 const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
     <Hidden smUp>
@@ -48,7 +49,11 @@ export const EditionMarkerDrawer: React.FC = () => {
     const context = useContext(InteractiveMapContext);
     const {isPremiumCartographer} = useContext(AuthContext);
     const isMobileDevice = useIsMobileDevice();
-
+    const {
+        isAssetDialogOpened,
+        openAssetDialog,
+        closeAssetDialog,
+    } = useEditionMarkerDrawer({isDialogOpened: false});
     return (
         <MenuDrawer
             anchor={isMobileDevice ? 'bottom' : 'left'}
@@ -84,9 +89,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                 <span data-testid="marker-detail">
                     <MarkerDetailHeader marker={context.openedMarker} markerCategories={context.markerCategories} />
                     <MarkerActions
-                        map={context.map}
-                        marker={context.openedMarker}
-                        onAddAssetToMaker={isPremiumCartographer() ? context.addAssetToMaker : undefined}
+                        onAssetDialogOpen={isPremiumCartographer() ? openAssetDialog : undefined}
                         onDeleteMarker={context.deleteMarker}
                         onEnableEditionForm={context.enableMarkerEdition}
                     />
@@ -95,6 +98,14 @@ export const EditionMarkerDrawer: React.FC = () => {
                         <MarkerVisibility map={context.map} marker={context.openedMarker} />
                     </MarkerDetailProperties>
                     <AssetGallery assetCollection={context.openedMarker.markerGallery()} />
+                    {isAssetDialogOpened &&
+                        <SelectAssetDialog
+                            mapId={context.map.mapId()}
+                            selectedAssetIds={context.openedMarker.markerGalleryAssetId()}
+                            onSubmit={context.addAssetToMaker}
+                            onClose={closeAssetDialog}
+                        />
+                    }
                 </span>
             )
         }
