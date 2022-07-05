@@ -23,11 +23,12 @@ const MarkerPropertyIcon = styled(ListItemIcon)(() => ({
 }));
 
 export const MarkerActions: React.FC<{
+    isPremiumCartographer: boolean,
     onDeleteMarker: () => void,
     onEnableEditionForm: () => void,
     onAssetDialogOpen: () => void,
 }> = ({
-    onDeleteMarker, onEnableEditionForm, onAssetDialogOpen
+    isPremiumCartographer, onDeleteMarker, onEnableEditionForm, onAssetDialogOpen
 }) => {
     return (
         <Box data-testid="marker-action" sx={{
@@ -53,7 +54,7 @@ export const MarkerActions: React.FC<{
             </MarkerActionButton>
             {' '}
             {
-                onAssetDialogOpen &&
+                isPremiumCartographer &&
                 <Button
                     color="primary"
                     variant="contained"

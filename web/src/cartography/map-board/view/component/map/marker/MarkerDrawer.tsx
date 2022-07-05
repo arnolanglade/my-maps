@@ -89,7 +89,8 @@ export const EditionMarkerDrawer: React.FC = () => {
                 <span data-testid="marker-detail">
                     <MarkerDetailHeader marker={context.openedMarker} markerCategories={context.markerCategories} />
                     <MarkerActions
-                        onAssetDialogOpen={isPremiumCartographer() ? openAssetDialog : undefined}
+                        isPremiumCartographer={isPremiumCartographer()}
+                        onAssetDialogOpen={openAssetDialog}
                         onDeleteMarker={context.deleteMarker}
                         onEnableEditionForm={context.enableMarkerEdition}
                     />

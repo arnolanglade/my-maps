@@ -12,8 +12,8 @@ describe('Marker detail components', () => {
             render(
                 <IntlProvider>
                     <MarkerActions
-                        map={aMap()}
-                        marker={aMarker()}
+                        isPremiumCartographer={false}
+                        onAssetDialogOpen={jest.fn()}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={onEnableEditionForm}
                     />
@@ -30,8 +30,8 @@ describe('Marker detail components', () => {
             render(
                 <IntlProvider>
                     <MarkerActions
-                        map={aMap()}
-                        marker={aMarker()}
+                        isPremiumCartographer={false}
+                        onAssetDialogOpen={jest.fn()}
                         onDeleteMarker={onDeleteMarker}
                         onEnableEditionForm={jest.fn()}
                     />
@@ -43,12 +43,11 @@ describe('Marker detail components', () => {
             expect(onDeleteMarker).toHaveBeenCalled();
         });
 
-        test('should display add asset button button when onAddAssetToMaker is provided', async () => {
+        test('should display add asset button button when onAddAssetToMaker is true', async () => {
             render(
                 <IntlProvider>
                     <MarkerActions
-                        map={aMap()}
-                        marker={aMarker()}
+                        isPremiumCartographer={true}
                         onAssetDialogOpen={jest.fn()}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
@@ -59,12 +58,12 @@ describe('Marker detail components', () => {
             expect(screen.getByText('Add assets')).toBeInTheDocument();
         });
 
-        test('should hide add asset button button when onAddAssetToMaker is not provided', async () => {
+        test('should hide add asset button button when isPremiumCartographer is false', async () => {
             render(
                 <IntlProvider>
                     <MarkerActions
-                        map={aMap()}
-                        marker={aMarker()}
+                        isPremiumCartographer={false}
+                        onAssetDialogOpen={jest.fn()}
                         onDeleteMarker={jest.fn()}
                         onEnableEditionForm={jest.fn()}
                     />
