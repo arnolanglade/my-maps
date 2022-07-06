@@ -8,6 +8,24 @@ import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 
+export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
+    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
+
+    const addAssetIds = (assetId: string) => {
+        setSelectedAssetIds([...selectedAssetIds, assetId]);
+    }
+
+    const removeAssetIds = (assetId: string) => {
+        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
+    }
+
+    return {
+        selectedAssetIds,
+        addAssetIds,
+        removeAssetIds,
+    }
+}
+
 export const SelectAssetDialog: React.FC<{
     mapId: string,
     selectedAssetIds: string[],

@@ -28,33 +28,28 @@ const CloseMarkerDrawer: React.FC<{onClick: () => void}> = ({onClick}) => (
 export const mobileMarkerDrawerHeight = 300;
 
 /** @internal */
-export const useEditionMarkerDrawer = ({isDialogOpened, assetIds}: {isDialogOpened: boolean, assetIds: string[]}) => {
+export const useEditionMarkerDrawer = ({
+    addAssetToMaker, isDialogOpened
+}: {
+    addAssetToMaker: (selectedAssets: string[]) => void,
+    isDialogOpened: boolean
+}) => {
     const [isAssetDialogOpened, setIsAssetDialogOpened] = useState<boolean>(isDialogOpened);
-    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
 
-    const addAssetIds = (assetId: string) => {
-        setSelectedAssetIds([...selectedAssetIds, assetId]);
-    }
+    const openAssetDialog = () => setIsAssetDialogOpened(true);
 
-    const removeAssetIds = (assetId: string) => {
-        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
-    }
+    const closeAssetDialog = () => setIsAssetDialogOpened(false);
 
-    const openAssetDialog = () => {
-        setIsAssetDialogOpened(true);
-    }
-
-    const closeAssetDialog = () => {
-        setIsAssetDialogOpened(false);
+    const addAssetToMakerGallery = (selectedAssets: string[]) => {
+        addAssetToMaker(selectedAssets);
+        closeAssetDialog();
     }
 
     return {
         isAssetDialogOpened,
-        selectedAssetIds,
         openAssetDialog,
         closeAssetDialog,
-        addAssetIds,
-        removeAssetIds,
+        addAssetToMakerGallery,
     }
 }
 
@@ -67,11 +62,11 @@ export const EditionMarkerDrawer: React.FC = () => {
         isAssetDialogOpened,
         openAssetDialog,
         closeAssetDialog,
+        addAssetToMakerGallery,
     } = useEditionMarkerDrawer({
-        isDialogOpened: false,
-        assetIds: context.openedMarker?.markerGalleryAssetId() || []
+        addAssetToMaker: context.addAssetToMaker,
+        isDialogOpened: false
     });
-
     return (
         <MenuDrawer
             anchor={isMobileDevice ? 'bottom' : 'left'}
@@ -107,10 +102,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                     onSaveMarker={context.saveMaker}
                 /> :
                 <span data-testid="marker-detail">
-                    <MarkerDetailHeader
-                        marker={context.openedMarker}
-                        markerCategories={context.markerCategories}
-                    />
+                    <MarkerDetailHeader marker={context.openedMarker} markerCategories={context.markerCategories} />
                     <MarkerActions
                         isPremiumCartographer={isPremiumCartographer()}
                         onAssetDialogOpen={openAssetDialog}
@@ -118,10 +110,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                         onEnableEditionForm={context.enableMarkerEdition}
                     />
                     <Divider/>
-                    <MarkerDetailProperties
-                        marker={context.openedMarker}
-                        markerCategories={context.markerCategories}
-                    >
+                    <MarkerDetailProperties marker={context.openedMarker} markerCategories={context.markerCategories}>
                         <MarkerVisibility map={context.map} marker={context.openedMarker} />
                     </MarkerDetailProperties>
                     <AssetGallery assetCollection={context.openedMarker.markerGallery()} />
@@ -129,7 +118,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                         <SelectAssetDialog
                             mapId={context.map.mapId()}
                             selectedAssetIds={context.openedMarker.markerGalleryAssetId()}
-                            onSubmit={context.addAssetToMaker}
+                            onSubmit={addAssetToMakerGallery}
                             onClose={closeAssetDialog}
                         />
                     }

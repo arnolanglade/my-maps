@@ -2,11 +2,12 @@ import React from 'react';
 import {act, fireEvent, render, renderHook, screen, waitFor} from '@testing-library/react';
 import {EditionMarkerDrawer, ReadOnlyMarkerDrawer, useEditionMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../../../../application/i18n";
-import {aMarker} from "../../../../domain/map/marker.test";
+import {aMarker, aMarkerResponse} from "../../../../domain/map/marker.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {AuthContext} from "../../../../../../application/auth";
-import {InteractiveMapContext} from "../InteractiveMapContext";
-import {useSelectAsset} from "../SelectAssetDialog";
+import {InteractiveMapContext, InteractiveMapProvider} from "../InteractiveMapContext";
+import {HttpMock} from "../../../../../../setupTests";
+import {aMapResponse} from "../../../../domain/map/map.test";
 
 describe('Marker drawer', () => {
     describe('Read Only Marker Drawer', () => {
@@ -144,9 +145,7 @@ describe('Marker drawer', () => {
 
     describe('useEditionMarkerDrawer', () => {
         test('should open the asset dialog', async () => {
-            const { result } = renderHook(
-                () => useEditionMarkerDrawer({isDialogOpened: false, assetIds: []})
-            );
+            const { result } = renderHook(() => useEditionMarkerDrawer({addAssetToMaker: jest.fn(), isDialogOpened: false}));
 
             act(() => result.current.openAssetDialog())
 
@@ -154,41 +153,24 @@ describe('Marker drawer', () => {
         });
 
         test('should close the asset dialog', async () => {
-            const { result } = renderHook(
-                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: []})
-            );
+            const { result } = renderHook(() => useEditionMarkerDrawer({addAssetToMaker: jest.fn(), isDialogOpened: true}));
 
             act(() => result.current.closeAssetDialog())
 
             expect(result.current.isAssetDialogOpened).toEqual(false);
         });
 
-        test('should initialize the selected asset ids',  () => {
-            const {result} = renderHook(
-                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
+        test('should close the dialog after an asset addition', async () => {
+            const addAssetToMaker= jest.fn();
+
+            const { result } = renderHook(
+                () => useEditionMarkerDrawer({addAssetToMaker, isDialogOpened: true})
             );
 
-            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
-        });
+            act(() => result.current.addAssetToMakerGallery(['assetId']))
 
-        test('should add an asset id to the asset selection',  () => {
-            const {result} = renderHook(
-                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
-            );
-
-            act(() => result.current.addAssetIds('id4'));
-
-            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
-        });
-
-        test('should remove an asset id to the asset selection',  () => {
-            const {result} = renderHook(
-                () => useEditionMarkerDrawer({isDialogOpened: true, assetIds: ['id1', 'id3']})
-            );
-
-            act(() => result.current.removeAssetIds('id3'));
-
-            expect(result.current.selectedAssetIds).toEqual(['id1']);
+            expect(result.current.isAssetDialogOpened).toEqual(false);
+            expect(addAssetToMaker).toHaveBeenCalledWith(['assetId']);
         });
     });
 });
