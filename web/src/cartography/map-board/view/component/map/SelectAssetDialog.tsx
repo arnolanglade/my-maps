@@ -8,19 +8,19 @@ import {ThumbnailGrid} from "../map-gallery/AssetGallery";
 import {getMapGallery} from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 
-export const useSelectAsset = ({assetIds}: {assetIds: string[]}) => {
-    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(assetIds);
+export const useSelectAsset = ({selectedAssetIds}: {selectedAssetIds: string[]}) => {
+    const [assetIds, setAssetIds] = useState<string[]>(selectedAssetIds);
 
     const addAssetIds = (assetId: string) => {
-        setSelectedAssetIds([...selectedAssetIds, assetId]);
+        setAssetIds([...assetIds, assetId]);
     }
 
     const removeAssetIds = (assetId: string) => {
-        setSelectedAssetIds(selectedAssetIds.filter((id: string) => id !== assetId));
+        setAssetIds(assetIds.filter((id: string) => id !== assetId));
     }
 
     return {
-        selectedAssetIds,
+        assetIds,
         addAssetIds,
         removeAssetIds,
     }
@@ -37,8 +37,12 @@ export const SelectAssetDialog: React.FC<{
     onSubmit,
     onClose,
 }) => {
+    const {
+        assetIds,
+        addAssetIds,
+        removeAssetIds,
+    } = useSelectAsset({selectedAssetIds})
     const [mapGallery, setMapGallery] = useState<MapGallery>();
-    const [selectedAssets, setSelectedAssets] = useState<string[]>(selectedAssetIds);
 
     useEffect(() => {
         (async (): Promise<void> => {
@@ -46,11 +50,6 @@ export const SelectAssetDialog: React.FC<{
             setMapGallery(gallery);
         })();
     }, [mapId]);
-
-    const submitForm = async () => {
-        onSubmit(selectedAssets);
-        onClose();
-    }
 
     if (!mapGallery) {
         return null;
@@ -71,20 +70,16 @@ export const SelectAssetDialog: React.FC<{
                 <ThumbnailGrid
                     assetCollection={mapGallery.assets}
                     enableAssetSelection={true}
-                    selectedAssets={selectedAssets}
-                    onAssetSelect={(assetId: string) => {
-                        setSelectedAssets([...selectedAssets, assetId]);
-                    }}
-                    onAssetUnselect={(unselectAssetId: string) => {
-                        setSelectedAssets(selectedAssets.filter((assetId: string) => assetId !== unselectAssetId));
-                    }}
+                    selectedAssets={assetIds}
+                    onAssetSelect={addAssetIds}
+                    onAssetUnselect={removeAssetIds}
                 />
             </DialogContent>
             <DialogActions>
                 <Button onClick={onClose} color="primary">
                     <FormattedMessage id="cancel"/>
                 </Button>
-                <Button onClick={submitForm} color="primary">
+                <Button onClick={() => onSubmit(assetIds)} color="primary">
                     <FormattedMessage id="validate"/>
                 </Button>
             </DialogActions>

@@ -8,11 +8,10 @@ import {aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test"
 
 describe('Select Asset Dialog', () => {
     describe('SelectAssetDialog', () => {
-        test('should call the onSubmit and onClose callback when the validate button is clicked', async () => {
+        test('should call the onSubmit and onSubmit callback when the validate button is clicked', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onSubmit = jest.fn();
-            const onClose = jest.fn();
 
             await act(async () => {
                 render(
@@ -21,7 +20,7 @@ describe('Select Asset Dialog', () => {
                             mapId="mapId"
                             selectedAssetIds={[]}
                             onSubmit={onSubmit}
-                            onClose={onClose}
+                            onClose={jest.fn()}
                         />
                         <ToastContainer/>
                     </IntlProvider>
@@ -30,11 +29,10 @@ describe('Select Asset Dialog', () => {
 
             fireEvent.click(screen.getByText('Validate'));
 
-            expect(onSubmit).toHaveBeenCalled()
-            expect(onClose).toHaveBeenCalled()
+            expect(onSubmit).toHaveBeenCalled();
         });
 
-        test('should display a error message when something goes wrong', async () => {
+        test('should call the onSubmit and onClose callback when the cancel button is clicked', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onClose = jest.fn();
@@ -55,31 +53,31 @@ describe('Select Asset Dialog', () => {
 
             fireEvent.click(screen.getByText('Cancel'));
 
-            expect(onClose).toHaveBeenCalled()
+            expect(onClose).toHaveBeenCalled();
         });
     });
 
     describe('useSelectAsset', () => {
         test('should initialize the selected asset ids',  () => {
-            const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
+            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
 
-            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3']);
+            expect(result.current.assetIds).toEqual(['id1', 'id3']);
         });
 
         test('should add an asset id to the asset selection',  () => {
-            const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
+            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
 
             act(() => result.current.addAssetIds('id4'));
 
-            expect(result.current.selectedAssetIds).toEqual(['id1', 'id3', 'id4']);
+            expect(result.current.assetIds).toEqual(['id1', 'id3', 'id4']);
         });
 
         test('should remove an asset id to the asset selection',  () => {
-            const {result} = renderHook(() => useSelectAsset({assetIds: ['id1', 'id3']}));
+            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
 
             act(() => result.current.removeAssetIds('id3'));
 
-            expect(result.current.selectedAssetIds).toEqual(['id1']);
+            expect(result.current.assetIds).toEqual(['id1']);
         });
     });
 });
