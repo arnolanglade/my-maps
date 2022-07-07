@@ -1,9 +1,11 @@
 import React, {ReactNode, useCallback, useState} from "react";
-import {Box, styled} from "@mui/material";
+import {Box, IconButton, styled} from "@mui/material";
+import {ZoomIn} from "@mui/icons-material";
 import ThumbnailGallery from "react-photo-gallery";
 import Lightbox from "react-image-lightbox";
-import 'react-image-lightbox/style.css';
 import {AssetCollection} from "../../../domain/map-gallery/asset";
+import {grey} from '@mui/material/colors';
+import 'react-image-lightbox/style.css';
 
 const CheckedCheckmarkSvg = styled((props) => (
     <svg {...props}>
@@ -42,11 +44,13 @@ const AssetThumbnail: React.FC<{
     isSelected: boolean,
     onAssetSelect: () => void,
     onAssetUnselect: () => void,
+    onAssetZoom: () => void,
 }> = ({
-   asset,
-   isSelected,
-   onAssetSelect,
-   onAssetUnselect,
+    asset,
+    isSelected,
+    onAssetSelect,
+    onAssetUnselect,
+    onAssetZoom,
 }) => {
     let transform = ''
     if (isSelected) {
@@ -81,6 +85,24 @@ const AssetThumbnail: React.FC<{
                 {...asset}
                 onClick={onAssetClick}
             />
+            <IconButton
+                onClick={onAssetZoom}
+                color="default"
+                sx={{
+                    right: 0,
+                    bottom: 0,
+                    zIndex: 1000,
+                    position: 'absolute',
+                }}
+            >
+                <ZoomIn
+                    color="secondary"
+                    fontSize="large"
+                    sx={{
+                        color: grey[50],
+                    }}
+                />
+            </IconButton>
         </Box>
     );
 };
@@ -127,13 +149,14 @@ const ThumbnailGrid: React.FC<{
     onAssetUnselect,
 }) => {
     const renderSelectableAsset = useCallback(
-        ({ key, photo }) => (
+        ({ key, photo, index }) => (
             <AssetThumbnail
                 isSelected={selectedAssets.includes(key)}
                 key={key}
                 asset={photo}
-                onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
-                onAssetUnselect={() => enableAssetSelection && onAssetUnselect && onAssetUnselect(key)}
+                onAssetSelect={() => onAssetSelect && onAssetSelect(key)}
+                onAssetUnselect={() => onAssetUnselect && onAssetUnselect(key)}
+                onAssetZoom={() => onAssetClick && onAssetClick(index)}
             />
         ),
         [enableAssetSelection, onAssetUnselect, onAssetSelect, selectedAssets]
