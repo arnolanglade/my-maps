@@ -5,27 +5,30 @@ import {
 } from "@mui/material";
 import {MobileDialog} from "../../../../common";
 import {ThumbnailGrid} from "../map-gallery/AssetGallery";
-import {getMapGallery} from "../../../services/map-gallery";
+import * as usecase from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 
+/** @internal */
 export const useSelectAsset = ({selectedAssetIds}: {selectedAssetIds: string[]}) => {
     const [assetIds, setAssetIds] = useState<string[]>(selectedAssetIds);
+    const [mapGallery, setMapGallery] = useState<MapGallery>();
 
-    const addAssetIds = (assetId: string) => {
-        setAssetIds([...assetIds, assetId]);
-    }
+    const addAssetIds = (assetId: string) => setAssetIds([...assetIds, assetId]);
 
-    const removeAssetIds = (assetId: string) => {
-        setAssetIds(assetIds.filter((id: string) => id !== assetId));
-    }
+    const removeAssetIds = (assetId: string) => setAssetIds(assetIds.filter((id: string) => id !== assetId));
+
+    const getMapGallery = async (mapId: string) => setMapGallery(await usecase.getMapGallery(mapId));
 
     return {
+        mapGallery,
         assetIds,
         addAssetIds,
         removeAssetIds,
+        getMapGallery,
     }
 }
 
+/** @container */
 export const SelectAssetDialog: React.FC<{
     mapId: string,
     selectedAssetIds: string[],
@@ -39,16 +42,14 @@ export const SelectAssetDialog: React.FC<{
 }) => {
     const {
         assetIds,
+        mapGallery,
         addAssetIds,
         removeAssetIds,
+        getMapGallery,
     } = useSelectAsset({selectedAssetIds})
-    const [mapGallery, setMapGallery] = useState<MapGallery>();
 
     useEffect(() => {
-        (async (): Promise<void> => {
-            const gallery = await getMapGallery(mapId);
-            setMapGallery(gallery);
-        })();
+        (async () => await getMapGallery(mapId))();
     }, [mapId]);
 
     if (!mapGallery) {

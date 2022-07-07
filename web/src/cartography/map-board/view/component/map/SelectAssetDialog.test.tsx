@@ -1,14 +1,14 @@
 import React from 'react';
-import {act, fireEvent, render, renderHook, screen} from '@testing-library/react';
+import {act, fireEvent, render, renderHook, screen, waitFor} from '@testing-library/react';
 import IntlProvider from "../../../../../application/i18n";
 import {SelectAssetDialog, useSelectAsset} from "./SelectAssetDialog";
 import {HttpMock} from "../../../../../setupTests";
 import {ToastContainer} from "react-toastify";
-import {aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test";
+import {aMapGallery, aMapGalleryResponse} from "../../../domain/map-gallery/map-gallery-test";
 
 describe('Select Asset Dialog', () => {
     describe('SelectAssetDialog', () => {
-        test('should call the onSubmit and onSubmit callback when the validate button is clicked', async () => {
+        test('should call the onSubmit callback when the validate button is clicked', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onSubmit = jest.fn();
@@ -32,7 +32,7 @@ describe('Select Asset Dialog', () => {
             expect(onSubmit).toHaveBeenCalled();
         });
 
-        test('should call the onSubmit and onClose callback when the cancel button is clicked', async () => {
+        test('should call the onClose callback when the cancel button is clicked', async () => {
             HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
 
             const onClose = jest.fn();
@@ -59,13 +59,17 @@ describe('Select Asset Dialog', () => {
 
     describe('useSelectAsset', () => {
         test('should initialize the selected asset ids',  () => {
-            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
+            const {result} = renderHook(
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+            );
 
             expect(result.current.assetIds).toEqual(['id1', 'id3']);
         });
 
         test('should add an asset id to the asset selection',  () => {
-            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
+            const {result} = renderHook(
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+            );
 
             act(() => result.current.addAssetIds('id4'));
 
@@ -73,11 +77,25 @@ describe('Select Asset Dialog', () => {
         });
 
         test('should remove an asset id to the asset selection',  () => {
-            const {result} = renderHook(() => useSelectAsset({selectedAssetIds: ['id1', 'id3']}));
+            const {result} = renderHook(
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+            );
 
             act(() => result.current.removeAssetIds('id3'));
 
             expect(result.current.assetIds).toEqual(['id1']);
+        });
+
+        test('should load the map gallery when the dialog id opened',  async () => {
+            HttpMock.onGet('/maps/mapId/gallery').reply(200, aMapGalleryResponse());
+
+            const {result} = renderHook(
+                () => useSelectAsset({selectedAssetIds: []})
+            );
+
+            await act(async () => result.current.getMapGallery('mapId'));
+
+            await waitFor(() => expect(result.current.mapGallery).toEqual(aMapGallery()));
         });
     });
 });
