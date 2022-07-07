@@ -52,10 +52,6 @@ export const SelectAssetDialog: React.FC<{
         (async () => await getMapGallery(mapId))();
     }, [mapId]);
 
-    if (!mapGallery) {
-        return null;
-    }
-
     return (
         <MobileDialog
             open={true}
@@ -68,6 +64,8 @@ export const SelectAssetDialog: React.FC<{
                 <FormattedMessage id="cartography.addAssetToMarker"/>
             </DialogTitle>
             <DialogContent dividers={true}>
+            {
+                mapGallery &&
                 <ThumbnailGrid
                     assetCollection={mapGallery.assets}
                     enableAssetSelection={true}
@@ -75,6 +73,7 @@ export const SelectAssetDialog: React.FC<{
                     onAssetSelect={addAssetIds}
                     onAssetUnselect={removeAssetIds}
                 />
+            }
             </DialogContent>
             <DialogActions>
                 <Button onClick={onClose} color="primary">
