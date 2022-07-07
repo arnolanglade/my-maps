@@ -63,9 +63,11 @@ const MapGalleryPage: React.FC = () => {
     } = useMapListDrawer()
 
     useEffect(() => {
-        getMapGallery();
-        getCartographerMaps();
-    }, []);
+        (async () => {
+            await getMapGallery();
+            await getCartographerMaps();
+        })();
+    }, [getMapGallery, getCartographerMaps]);
 
     return (
         <PageLayout
