@@ -4,7 +4,7 @@ import {
     Button, DialogActions, DialogContent, DialogTitle,
 } from "@mui/material";
 import {MobileDialog} from "../../../../common";
-import {ThumbnailGrid} from "../map-gallery/AssetGallery";
+import AssetGallery from "../map-gallery/AssetGallery";
 import * as usecase from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
 
@@ -66,7 +66,7 @@ export const SelectAssetDialog: React.FC<{
             <DialogContent dividers={true}>
             {
                 mapGallery &&
-                <ThumbnailGrid
+                <AssetGallery
                     assetCollection={mapGallery.assets}
                     enableAssetSelection={true}
                     selectedAssets={assetIds}

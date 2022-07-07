@@ -111,10 +111,10 @@ const PreviewLightbox: React.FC<{
     );
 };
 
-export const ThumbnailGrid: React.FC<{
+const ThumbnailGrid: React.FC<{
     assetCollection: AssetCollection,
     enableAssetSelection: boolean,
-    selectedAssets?: string[],
+    selectedAssets: string[],
     onAssetClick?: (assetId: number) => void,
     onAssetSelect?: (assetId: string) => void,
     onAssetUnselect?: (assetId: string) => void,
@@ -129,7 +129,7 @@ export const ThumbnailGrid: React.FC<{
     const renderSelectableAsset = useCallback(
         ({ key, photo }) => (
             <AssetThumbnail
-                isSelected={selectedAssets?.includes(key)||false}
+                isSelected={selectedAssets.includes(key)}
                 key={key}
                 asset={photo}
                 onAssetSelect={() => enableAssetSelection && onAssetSelect && onAssetSelect(key)}
@@ -142,10 +142,8 @@ export const ThumbnailGrid: React.FC<{
     return (
         <ThumbnailGallery
             photos={assetCollection.thumbnails()}
-            onClick={
-                (event: MouseEvent<Element>, {index}: {index: number}) => !enableAssetSelection && onAssetClick && onAssetClick(index)
-            }
-            renderImage={enableAssetSelection ? renderSelectableAsset : undefined}
+            onClick={(event, {index}: {index: number}) => onAssetClick && onAssetClick(index)}
+            renderImage={enableAssetSelection ? renderSelectableAsset : null}
         />
     );
 };
@@ -187,9 +185,17 @@ export const useAssetGallery = ({defaultIsAssetLightboxOpened = false, defaultAs
 const AssetGallery: React.FC<{
     assetCollection: AssetCollection,
     emptyGalleryMessage?: ReactNode,
+    enableAssetSelection?: boolean,
+    selectedAssets?: string[],
+    onAssetSelect?: (assetId: string) => void,
+    onAssetUnselect?: (assetId: string) => void,
 }> = ({
     assetCollection,
     emptyGalleryMessage,
+    enableAssetSelection,
+    selectedAssets,
+    onAssetUnselect,
+    onAssetSelect,
 }) => {
     const {
         isAssetLightboxOpened,
@@ -213,14 +219,15 @@ const AssetGallery: React.FC<{
                 />
             }
 
-            {
-                assetCollection.isEmpty() && emptyGalleryMessage
-            }
+            {assetCollection.isEmpty() && emptyGalleryMessage}
 
             <ThumbnailGrid
                 assetCollection={assetCollection}
-                enableAssetSelection={false}
+                enableAssetSelection={enableAssetSelection}
                 onAssetClick={openAssetLightbox}
+                onAssetSelect={onAssetSelect}
+                onAssetUnselect={onAssetUnselect}
+                selectedAssets={selectedAssets||[]}
             />
         </>
     )
