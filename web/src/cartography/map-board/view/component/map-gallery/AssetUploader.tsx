@@ -1,8 +1,8 @@
 import React from "react";
-import {useIntl} from "react-intl";
+import {FormattedMessage, useIntl} from "react-intl";
 import {Button, DialogActions, DialogContent, DialogTitle} from "@mui/material";
 import {MobileDialog} from "../../../../common";
-import { FilePond } from "react-filepond";
+import {FilePond} from "react-filepond";
 import 'filepond/dist/filepond.min.css';
 
 export const AssetUploader: React.FC<{apiUrl: string}> = ({apiUrl}) => {
@@ -32,30 +32,26 @@ const AssetUploaderDialog: React.FC<{
 }> = ({
     closeAddAssetsDialog,
     apiUrl,
-}) => {
-    const {formatMessage} = useIntl();
-
-    return (
-        <MobileDialog
-            open={true}
-            fullWidth={true}
-            maxWidth="lg"
-            onClose={closeAddAssetsDialog}
-            aria-labelledby="form-dialog-title"
-        >
-            <DialogTitle id="form-dialog-title">
-                {formatMessage({id: 'cartography.addAssetsToGallery'})}
-            </DialogTitle>
-            <DialogContent>
-                <AssetUploader apiUrl={apiUrl} />
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={closeAddAssetsDialog} color="primary">
-                    {formatMessage({id: 'close'})}
-                </Button>
-            </DialogActions>
-        </MobileDialog>
-    )
-};
+}) => (
+    <MobileDialog
+        open={true}
+        fullWidth={true}
+        maxWidth="lg"
+        onClose={closeAddAssetsDialog}
+        aria-labelledby="form-dialog-title"
+    >
+        <DialogTitle id="form-dialog-title">
+            <FormattedMessage id="cartography.addAssetsToGallery" />
+        </DialogTitle>
+        <DialogContent>
+            <AssetUploader apiUrl={apiUrl} />
+        </DialogContent>
+        <DialogActions>
+            <Button onClick={closeAddAssetsDialog} color="primary">
+                <FormattedMessage id="close" />
+            </Button>
+        </DialogActions>
+    </MobileDialog>
+);
 
 export default AssetUploaderDialog;
