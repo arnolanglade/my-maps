@@ -50,7 +50,7 @@ export const SelectAssetDialog: React.FC<{
 
     useEffect(() => {
         (async () => await getMapGallery(mapId))();
-    }, [mapId, getMapGallery]);
+    }, [mapId]);
 
     return (
         <MobileDialog
