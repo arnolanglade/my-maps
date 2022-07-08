@@ -67,7 +67,7 @@ const MapGalleryPage: React.FC = () => {
             await getMapGallery();
             await getCartographerMaps();
         })();
-    }, [getMapGallery, getCartographerMaps]);
+    }, []);
 
     return (
         <PageLayout
