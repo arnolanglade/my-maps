@@ -6,7 +6,7 @@ import {AddAPhoto, ArrowBackIos, Refresh} from '@mui/icons-material';
 import {MapGallery} from "../../domain/map-gallery/map-gallery";
 import * as usecase from "../../services/map-gallery";
 import MapListDrawer, {useMapListDrawer} from "../component/map/MapListDrawer";
-import AssetUploaderDialog from "../component/map-gallery/AssetUploaderDialog";
+import AssetUploaderDialog from "../component/map-gallery/AssetUploader";
 import AssetGallery from "../component/map-gallery/AssetGallery";
 import {PageLayout} from "../../../common";
 

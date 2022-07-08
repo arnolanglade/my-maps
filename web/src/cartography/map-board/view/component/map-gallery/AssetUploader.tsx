@@ -5,6 +5,27 @@ import {MobileDialog} from "../../../../common";
 import { FilePond } from "react-filepond";
 import 'filepond/dist/filepond.min.css';
 
+export const AssetUploader: React.FC<{apiUrl: string}> = ({apiUrl}) => {
+    const {formatMessage} = useIntl();
+
+    return (
+        <FilePond
+            allowMultiple={true}
+            allowRevert={false}
+            maxParallelUploads={5}
+            server={apiUrl}
+            name="files"
+            labelIdle={formatMessage({id: 'cartography.dropzoneInput'})}
+            labelFileProcessing={formatMessage({id: 'cartography.labelFileProcessing'})}
+            labelFileProcessingComplete={formatMessage({id: 'cartography.labelFileProcessingComplete'})}
+            labelFileProcessingAborted={formatMessage({id: 'cartography.labelFileProcessingAborted'})}
+            labelFileProcessingError={formatMessage({id: 'cartography.labelFileProcessingError'})}
+            labelTapToCancel={formatMessage({id: 'cartography.labelTapToCancel'})}
+            labelTapToRetry={formatMessage({id: 'cartography.labelTapToRetry'})}
+        />
+    )
+};
+
 const AssetUploaderDialog: React.FC<{
     apiUrl: string,
     closeAddAssetsDialog: () => void,
@@ -26,20 +47,7 @@ const AssetUploaderDialog: React.FC<{
                 {formatMessage({id: 'cartography.addAssetsToGallery'})}
             </DialogTitle>
             <DialogContent>
-                <FilePond
-                    allowMultiple={true}
-                    allowRevert={false}
-                    maxParallelUploads={5}
-                    server={apiUrl}
-                    name="files"
-                    labelIdle={formatMessage({id: 'cartography.dropzoneInput'})}
-                    labelFileProcessing={formatMessage({id: 'cartography.labelFileProcessing'})}
-                    labelFileProcessingComplete={formatMessage({id: 'cartography.labelFileProcessingComplete'})}
-                    labelFileProcessingAborted={formatMessage({id: 'cartography.labelFileProcessingAborted'})}
-                    labelFileProcessingError={formatMessage({id: 'cartography.labelFileProcessingError'})}
-                    labelTapToCancel={formatMessage({id: 'cartography.labelTapToCancel'})}
-                    labelTapToRetry={formatMessage({id: 'cartography.labelTapToRetry'})}
-                />
+                <AssetUploader apiUrl={apiUrl} />
             </DialogContent>
             <DialogActions>
                 <Button onClick={closeAddAssetsDialog} color="primary">
