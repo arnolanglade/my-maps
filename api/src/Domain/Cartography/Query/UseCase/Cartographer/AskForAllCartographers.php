@@ -8,12 +8,7 @@ use MyMaps\Libraries\MessageBus\Query\Query;
 
 final class AskForAllCartographers implements Query
 {
-    public function __construct(private string $cartographer)
+    public function __construct(public string $cartographer)
     {
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
     }
 }

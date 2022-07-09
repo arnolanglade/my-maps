@@ -15,6 +15,6 @@ final class OpenProfileHandler
 
     public function __invoke(OpenProfile $query): ReadModel
     {
-        return $this->profiles->openProfile($query->username());
+        return $this->profiles->openProfile($query->username);
     }
 }

@@ -16,6 +16,6 @@ final class GetAllCartographersDataGridRowsHandler implements Query
 
     public function __invoke(GetAllCartographersDataGridRows $query): ReadModel
     {
-        return $this->profiles->getAllCartographersDataGridRows($query->username());
+        return $this->profiles->getAllCartographersDataGridRows($query->username);
     }
 }
