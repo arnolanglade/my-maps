@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
+namespace Specification\MyMaps\Domain\Cartography\Command\Map\Asset;
 
-use MyMaps\Domain\Cartography\Command\Asset\Content;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Content;
 use PhpSpec\ObjectBehavior;
 
 class ContentSpec extends ObjectBehavior

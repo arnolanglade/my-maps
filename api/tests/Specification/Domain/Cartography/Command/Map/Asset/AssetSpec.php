@@ -1,12 +1,12 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
+namespace Specification\MyMaps\Domain\Cartography\Command\Map\Asset;
 
-use MyMaps\Domain\Cartography\Command\Asset\Asset;
-use MyMaps\Domain\Cartography\Command\Asset\AssetId;
-use MyMaps\Domain\Cartography\Command\Asset\Content;
-use MyMaps\Domain\Cartography\Command\Asset\ExifData;
-use MyMaps\Domain\Cartography\Command\Asset\Filename;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Map\Asset\AssetId;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Content;
+use MyMaps\Domain\Cartography\Command\Map\Asset\ExifData;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Filename;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use PhpSpec\ObjectBehavior;

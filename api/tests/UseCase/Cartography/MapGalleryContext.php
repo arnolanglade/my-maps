@@ -10,7 +10,7 @@ use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
-use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
+use MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;

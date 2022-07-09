@@ -6,7 +6,7 @@ namespace MyMaps\Infrastructure\Application\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;

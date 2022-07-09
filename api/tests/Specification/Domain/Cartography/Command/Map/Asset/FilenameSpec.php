@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
+namespace Specification\MyMaps\Domain\Cartography\Command\Map\Asset;
 
-use MyMaps\Domain\Cartography\Command\Asset\Filename;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Filename;
 use PhpSpec\ObjectBehavior;
 
 class FilenameSpec extends ObjectBehavior

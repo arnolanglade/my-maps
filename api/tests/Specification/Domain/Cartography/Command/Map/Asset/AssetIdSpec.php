@@ -1,8 +1,8 @@
 <?php
 
-namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
+namespace Specification\MyMaps\Domain\Cartography\Command\Map\Asset;
 
-use MyMaps\Domain\Cartography\Command\Asset\AssetId;
+use MyMaps\Domain\Cartography\Command\Map\Asset\AssetId;
 use PhpSpec\ObjectBehavior;
 
 class AssetIdSpec extends ObjectBehavior

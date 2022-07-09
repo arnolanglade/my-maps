@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Domain\Cartography\Command\Asset;
+namespace MyMaps\Domain\Cartography\Command\Map\Asset;
 
 final class ExifData
 {

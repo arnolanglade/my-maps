@@ -139,7 +139,7 @@ services:
     Liip\ImagineBundle\Service\FilterService: '@liip_imagine.service.filter'
     League\Flysystem\FilesystemInterface $assetCacheFilesystem: '@oneup_flysystem.asset_cache_filesystem'
     League\Flysystem\FilesystemInterface $mapGalleryFilesystem: '@oneup_flysystem.map_gallery_filesystem'
-    MyMaps\Domain\Cartography\Command\Asset\AssetGallery:
+    MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery:
         alias: 'MyMaps\Infrastructure\Cartography\Asset\Storage\Command\FlysystemAssetGallery'
         public: true # Use in a migration
 

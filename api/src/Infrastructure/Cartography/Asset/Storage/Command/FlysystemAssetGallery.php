@@ -7,8 +7,8 @@ namespace MyMaps\Infrastructure\Cartography\Asset\Storage\Command;
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
-use MyMaps\Domain\Cartography\Command\Asset\Asset;
-use MyMaps\Domain\Cartography\Command\Asset\AssetGallery;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery;
 
 class FlysystemAssetGallery implements AssetGallery
 {
