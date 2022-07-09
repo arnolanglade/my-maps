@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface OpenMapGallery
+interface GetMapGallery
 {
     /**
      * @throws \LogicException
