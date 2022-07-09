@@ -16,6 +16,6 @@ final class OpenAssetHandler
 
     public function __invoke(OpenAsset $query): ReadModel
     {
-        return ($this->openAsset)($query->mapId(), $query->filter(), $query->filename());
+        return ($this->openAsset)($query->mapId, $query->filter, $query->filename);
     }
 }
