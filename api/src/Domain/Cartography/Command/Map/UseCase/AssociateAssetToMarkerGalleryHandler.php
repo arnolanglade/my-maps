@@ -16,8 +16,8 @@ final class AssociateAssetToMarkerGalleryHandler
 
     public function __invoke(AssociateAssetToMarkerGallery $command): void
     {
-        $map = $this->maps->get(new MapId($command->mapId()));
-        $map->associateAssetsToMarkerGallery($command->markerId(), $command->assets());
+        $map = $this->maps->get(new MapId($command->mapId));
+        $map->associateAssetsToMarkerGallery($command->markerId, $command->assets);
         $this->maps->add($map);
     }
 }
