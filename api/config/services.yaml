@@ -88,7 +88,7 @@ services:
         public: true # Use in a migration
 
     MyMaps\Domain\Cartography\Query\Map\GetMap: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgresqlGetMap'
-    MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'
+    MyMaps\Domain\Cartography\Query\Map\FindCartographerMaps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgresqlFindCartographerMaps'
 
     MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
