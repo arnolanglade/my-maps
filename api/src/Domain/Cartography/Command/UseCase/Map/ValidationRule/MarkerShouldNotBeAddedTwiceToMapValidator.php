@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule;
+
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
+use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
+use Symfony\Component\Validator\Constraint;
+use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+
+final class MarkerShouldNotBeAddedTwiceToMapValidator extends ConstraintValidator
+{
+    public function __construct(private Maps $maps)
+    {
+    }
+
+    /**
+     * {@inheritdoc}
+     *
+     * @param AddMarkerToMap $command
+     */
+    public function validate($command, Constraint $constraint): void
+    {
+        if (!$constraint instanceof MarkerShouldNotBeAddedTwiceToMap) {
+            throw new UnexpectedTypeException($constraint, MarkerShouldNotBeAddedTwiceToMap::class);
+        }
+
+        try {
+            $map = $this->maps->get(new MapId($command->mapId()));
+
+            if ($map->hasMarker(new MarkerId($command->markerId()))) {
+                $this->context->buildViolation('map.markerIsAlreadyAddedToMap')
+                    ->addViolation();
+            }
+        } catch (UnknownMap) {
+        }
+    }
+}

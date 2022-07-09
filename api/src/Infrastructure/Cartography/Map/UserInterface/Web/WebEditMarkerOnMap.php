@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarkerOnMap;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\EditMarkerOnMap;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;

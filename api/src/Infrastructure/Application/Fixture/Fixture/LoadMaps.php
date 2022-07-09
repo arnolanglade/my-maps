@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Application\Fixture\Fixture;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMap;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMap;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
 use MyMaps\Infrastructure\Application\Fixture\Fixture;
 use MyMaps\Libraries\MessageBus\Command\MessengerCommandBus;
 use Ramsey\Uuid\Uuid;

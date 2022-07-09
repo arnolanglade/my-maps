@@ -11,7 +11,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\Email;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
-use MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatus;
+use MyMaps\Domain\Cartography\Command\UseCase\Cartographer\ToggleCartographerPremiumStatus;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;

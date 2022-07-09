@@ -63,7 +63,7 @@ services:
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
     MyMaps\Domain\Cartography\Query\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlCartographers'
 
-    MyMaps\Domain\Cartography\Command\Cartographer\UseCase\RegisterCartographerAfterAccountCreation:
+    MyMaps\Domain\Cartography\Command\UseCase\Cartographer\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
     MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfileHandler:
@@ -78,7 +78,7 @@ services:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
-    MyMaps\Domain\Cartography\Command\Cartographer\UseCase\ToggleCartographerPremiumStatusHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Cartographer\ToggleCartographerPremiumStatusHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
         autoconfigure: false
 
@@ -89,19 +89,19 @@ services:
 
     MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\CreateMapHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddMarkerToMapHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\DeleteMarkerFromMapHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\DeleteMarkerFromMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMapHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\EditMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\EditMarkerOnMapHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\EditMarkerOnMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
@@ -110,11 +110,11 @@ services:
     MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MapShouldExistValidator: ~
-    MyMaps\Domain\Cartography\Command\Map\UseCase\ValidationRule\MarkerShouldNotBeAddedTwiceToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMapValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\OnlyCartographyCanCreateMapValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MapShouldExistValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MarkerShouldNotBeAddedTwiceToMapValidator: ~
 
     ### MarkerCategory
     MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories:
@@ -123,7 +123,7 @@ services:
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\AskForAllCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLAskForAllCategories'
     MyMaps\Domain\Cartography\Query\MarkerCategory\GetAllMarkerCategoryDataGridRows: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLGetAllMarkerCategoryDataGridRows'
-    MyMaps\Domain\Cartography\Command\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
@@ -131,7 +131,7 @@ services:
     MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\GetAllMarkerCategoryDataGridRowsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Command\MarkerCategory\UseCase\ChangeCategoryIconHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\MarkerCategory\ChangeCategoryIconHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     ### Map Gallery
@@ -145,10 +145,10 @@ services:
     MyMaps\Domain\Cartography\Query\Asset\OpenAsset: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Query\FlysystemOpenAsset'
     MyMaps\Domain\Cartography\Query\MapGallery\OpenMapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGallery'
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGalleryHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Command\Map\UseCase\AssociateAssetToMarkerHandler:
+    MyMaps\Domain\Cartography\Command\UseCase\Map\AssociateAssetToMarkerHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
     MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAssetHandler:

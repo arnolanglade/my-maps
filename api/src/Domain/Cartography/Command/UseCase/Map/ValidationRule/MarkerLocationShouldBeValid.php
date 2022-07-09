@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule;
+
+use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
+
+final class MarkerLocationShouldBeValid
+{
+    /**
+     * @param AddMarkerToMap $command
+     */
+    public static function validate($command, ExecutionContextInterface $context): void
+    {
+        try {
+            new Location($command->latitude(), $command->longitude());
+        } catch (\OutOfRangeException) {
+            $context->buildViolation('map.markerLocationShouldBeValid')
+                ->addViolation();
+        }
+    }
+}

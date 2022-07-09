@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule;
+
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
+use Symfony\Component\Validator\Constraint;
+use Symfony\Component\Validator\ConstraintValidator;
+use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+
+final class MapShouldExistValidator extends ConstraintValidator
+{
+    public function __construct(private Maps $maps)
+    {
+    }
+
+    /**
+     * @param string $mapId
+     *
+     * {@inheritdoc}
+     */
+    public function validate($mapId, Constraint $constraint): void
+    {
+        if (!$constraint instanceof MapShouldExist) {
+            throw new UnexpectedTypeException($constraint, MapShouldExist::class);
+        }
+
+        try {
+            $this->maps->get(new MapId($mapId));
+        } catch (UnknownMap|\InvalidArgumentException) {
+            $this->context->buildViolation('map.unknownMap')
+                ->addViolation();
+        }
+    }
+}

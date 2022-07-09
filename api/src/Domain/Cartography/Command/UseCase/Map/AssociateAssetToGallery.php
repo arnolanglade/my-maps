@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
+
+use MyMaps\Libraries\MessageBus\Command\Command;
+
+final class AssociateAssetToGallery implements Command
+{
+    public function __construct(
+        public string $mapId,
+        public string $markerId,
+        /** @var string[] */
+        public array $assets,
+        public string $cartographer,
+    ) {
+    }
+}
