@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\UseCase;
 
 use MyMaps\Libraries\MessageBus\Command\Command;
 
-final class AssociateAssetToMarkerGallery implements Command
+final class AssociateAssetToGallery implements Command
 {
     public function __construct(
         public string $mapId,

@@ -969,7 +969,7 @@ class MapContext implements Context
     public function pepitoAssociatesAnAssetTo($cartographer, $asset, $markerName, $mapName)
     {
         $this->httpResponse = $this->httpClient->login($cartographer)->post(
-            route: 'associate_asset_to_marker_gallery',
+            route: 'associate_asset_to_marker',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
                 'markerId' => $this->addedMarkerIds[$markerName],
