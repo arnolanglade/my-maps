@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 
 final class Asset
 {
     public function __construct(
         private string $assetId,
-        private string $mapId,
+        private MapId $mapId,
         private string $filename,
         private string $content,
         private Username $addedBy,
@@ -32,7 +33,7 @@ final class Asset
     ): self {
         return new self(
             $assetId,
-            $mapId,
+            new MapId($mapId),
             $filename,
             $content,
             new Username($addedBy),
@@ -58,7 +59,7 @@ final class Asset
         return [
             'assetId' => $this->assetId,
             'path' => $this->path(),
-            'mapId' => $this->mapId,
+            'mapId' => (string) $this->mapId,
             'filename' => $this->filename(),
             'width' => $this->exifData->width(),
             'height' => $this->exifData->height(),

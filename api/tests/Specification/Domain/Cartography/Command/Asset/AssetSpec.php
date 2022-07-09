@@ -5,6 +5,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\MapId;
 use PhpSpec\ObjectBehavior;
 
 class AssetSpec extends ObjectBehavior
@@ -13,7 +14,7 @@ class AssetSpec extends ObjectBehavior
     {
         $this->beConstructedWith(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
             'my photo.jpg',
             'content',
             new Username('arn0'),
@@ -46,7 +47,7 @@ class AssetSpec extends ObjectBehavior
             ]
         )->shouldBeLike(new Asset(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
             'my photo.jpg',
             'content',
             new Username('arn0'),
@@ -79,38 +80,34 @@ class AssetSpec extends ObjectBehavior
 
     function it checks if the assets has same state than other one()
     {
-        $this->hasSameState(new Asset(
+        $this->hasSameState(Asset::create(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             'content',
-            new Username('arn0'),
-            new ExifData(
-                [
-                    'COMPUTED' => [
-                        'Width' => 200,
-                        'Height' => 300,
-                    ],
-                    'DateTimeOriginal' => '15-12-2022'
-                ]
-            ),
+            'arn0',
+            [
+                'COMPUTED' => [
+                    'Width' => 200,
+                    'Height' => 300,
+                ],
+                'DateTimeOriginal' => '15-12-2022'
+            ],
         ))->shouldReturn(true);
 
-        $this->hasSameState(new Asset(
+        $this->hasSameState(Asset::create(
             '4dee3920-387f-4e18-8229-501a909ced02',
-            'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'photo2.jpg', 
             'other content',
-            new Username('laure'),
-            new ExifData(
-                [
-                    'COMPUTED' => [
-                        'Width' => 1200,
-                        'Height' => 1300,
-                    ],
-                    'DateTimeOriginal' => '25-11-2021'
-                ]
-            ),
+            'laure',
+            [
+                'COMPUTED' => [
+                    'Width' => 1200,
+                    'Height' => 1300,
+                ],
+                'DateTimeOriginal' => '25-11-2021'
+            ],
         ))->shouldReturn(false);
     }
 
