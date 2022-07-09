@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Asset;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 
 final class Asset
@@ -13,7 +14,7 @@ final class Asset
         private string $mapId,
         private string $filename,
         private string $content,
-        private string $addedBy,
+        private Username $addedBy,
         private ExifData $exifData,
     ) {
     }
@@ -34,7 +35,7 @@ final class Asset
             $mapId,
             $filename,
             $content,
-            $addedBy,
+            new Username($addedBy),
             new ExifData($exifData),
         );
     }
@@ -61,7 +62,7 @@ final class Asset
             'filename' => $this->filename(),
             'width' => $this->exifData->width(),
             'height' => $this->exifData->height(),
-            'addedBy' => $this->addedBy,
+            'addedBy' => (string) $this->addedBy,
             'tookAt' => $this->exifData->tookAt()->format('Y-m-d H:i:s'),
         ];
     }

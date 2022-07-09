@@ -4,7 +4,7 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Asset\ExifData;
-use MyMaps\Domain\Cartography\Command\Asset\TookAt;
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use PhpSpec\ObjectBehavior;
 
 class AssetSpec extends ObjectBehavior
@@ -16,7 +16,7 @@ class AssetSpec extends ObjectBehavior
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             'content',
-            'arn0',
+            new Username('arn0'),
             new ExifData(
                 [
                     'COMPUTED' => [
@@ -49,7 +49,7 @@ class AssetSpec extends ObjectBehavior
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             'content',
-            'arn0',
+            new Username('arn0'),
             new ExifData(
                 [
                     'COMPUTED' => [
@@ -84,7 +84,7 @@ class AssetSpec extends ObjectBehavior
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             'content',
-            'arn0',
+            new Username('arn0'),
             new ExifData(
                 [
                     'COMPUTED' => [
@@ -101,7 +101,7 @@ class AssetSpec extends ObjectBehavior
             'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
             'photo2.jpg', 
             'other content',
-            'laure',
+            new Username('laure'),
             new ExifData(
                 [
                     'COMPUTED' => [
