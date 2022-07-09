@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMarkerGallery;
+use MyMaps\Domain\Cartography\Command\Map\UseCase\AssociateAssetToMarkerGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
-final class WebAddAssetMarkerToGallery implements Controller
+final class WebAssociateAssetMarkerToGallery implements Controller
 {
     public function __construct(
         private CommandBus $commandBus,
@@ -22,7 +22,7 @@ final class WebAddAssetMarkerToGallery implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/markers/{markerId}/add-assets', name: 'add_asset_to_marker_gallery', format: 'json', methods: ['POST'])]
+    #[Route('/maps/{mapId}/markers/{markerId}/add-assets', name: 'associate_asset_to_marker_gallery', format: 'json', methods: ['POST'])]
     public function __invoke(string $mapId, string $markerId, Request $request): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
@@ -32,7 +32,7 @@ final class WebAddAssetMarkerToGallery implements Controller
         $assets = \Safe\json_decode($content, true);
 
         $this->commandBus->handle(
-            new AddAssetToMarkerGallery(
+            new AssociateAssetToMarkerGallery(
                 $mapId,
                 $markerId,
                 $assets,

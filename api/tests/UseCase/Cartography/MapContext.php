@@ -9,7 +9,6 @@ use Behat\Behat\Context\Context;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Tag;
 use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery;
-use MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMarkerGallery;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\MarkerCategory\MarkerCategoryCode;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
@@ -965,12 +964,12 @@ class MapContext implements Context
     }
 
     /**
-     * @When :cartographer adds an asset :asset to :markerName on :mapName
+     * @When :cartographer associates an asset :asset to :markerName on :mapName
      */
     public function pepitoAssociatesAnAssetTo($cartographer, $asset, $markerName, $mapName)
     {
         $this->httpResponse = $this->httpClient->login($cartographer)->post(
-            route: 'add_asset_to_marker_gallery',
+            route: 'associate_asset_to_marker_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
                 'markerId' => $this->addedMarkerIds[$markerName],

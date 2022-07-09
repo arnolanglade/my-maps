@@ -222,5 +222,5 @@ Feature: Map edition
     Given a cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     And Pepito has added an asset "photo.jpg" to "Bons plans Nantes"
-    When Pepito adds an asset "photo.jpg" to "Bubar" on "Bons plans Nantes"
+    When Pepito associates an asset "photo.jpg" to "Bubar" on "Bons plans Nantes"
     Then the marker gallery of "Bubar" on "Bons plans Nantes" has the asset "photo.jpg"

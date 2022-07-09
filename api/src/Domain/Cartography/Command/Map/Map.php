@@ -310,7 +310,7 @@ final class Map implements \Stringable
     /**
      * @param string[] $assets
      */
-    public function addAssetsToMarkerGallery(string $markerId, array $assets): void
+    public function associateAssetsToMarkerGallery(string $markerId, array $assets): void
     {
         $marker = $this->getMarkerById(new MarkerId($markerId));
         $marker->addAssetsToMarkerGallery($assets);
