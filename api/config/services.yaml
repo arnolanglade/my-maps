@@ -87,6 +87,7 @@ services:
         alias: 'MyMaps\Infrastructure\Cartography\Map\Storage\Command\PostgreSqlMaps'
         public: true # Use in a migration
 
+    MyMaps\Domain\Cartography\Query\Map\GetMap: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgresqlGetMap'
     MyMaps\Domain\Cartography\Query\Map\Maps: '@MyMaps\Infrastructure\Cartography\Map\Storage\Query\PostgreSqlMaps'
 
     MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMapHandler:
