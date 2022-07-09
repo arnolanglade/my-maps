@@ -289,7 +289,7 @@ final class Map implements \Stringable
         return 1 === \count($foundMarker);
     }
 
-    public function isEditabledBy(Username $addedBy): bool
+    public function isEditableBy(Username $addedBy): bool
     {
         if ($this->owner->equals($addedBy)) {
             return true;

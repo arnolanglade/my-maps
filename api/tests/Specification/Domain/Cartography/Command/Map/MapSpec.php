@@ -325,9 +325,9 @@ class MapSpec extends ObjectBehavior
 
     function it checks if a cartographer can edit the map()
     {
-        $this->isEditabledBy(new Username('Pepita'))->shouldReturn(false);
-        $this->isEditabledBy(new Username('Pepito'))->shouldReturn(true);
-        $this->isEditabledBy(new Username('Arnaud'))->shouldReturn(true);
+        $this->isEditableBy(new Username('Pepita'))->shouldReturn(false);
+        $this->isEditableBy(new Username('Pepito'))->shouldReturn(true);
+        $this->isEditableBy(new Username('Arnaud'))->shouldReturn(true);
     }
 
     function it checks if marker has been added to the map()
