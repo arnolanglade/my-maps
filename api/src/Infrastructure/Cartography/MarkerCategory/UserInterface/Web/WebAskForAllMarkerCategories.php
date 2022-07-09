@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\MarkerCategory\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategories;
+use MyMaps\Domain\Cartography\Query\UseCase\MarkerCategory\AskForAllCategories;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Map\UnknownMap;
-use MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMap;
+use MyMaps\Domain\Cartography\Query\UseCase\Map\OpenMap;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;

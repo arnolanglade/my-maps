@@ -34,26 +34,26 @@ services:
     ### Account
     MyMaps\Domain\Identity\Command\Account\Accounts: '@MyMaps\Infrastructure\Identity\Account\Storage\PostgreSqlAccounts'
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\UsernameShouldBeUniqueValidator: ~
-    MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
-    MyMaps\Domain\Identity\Command\Account\UseCase\ValidationRule\ActionOnlyAvailableForAdminValidator: ~
+    MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\UsernameShouldBeUniqueValidator: ~
+    MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\RenewalPasswordTokenShouldBeGeneratedValidator: ~
+    MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\ActionOnlyAvailableForAdminValidator: ~
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccountHandler:
+    MyMaps\Domain\Identity\Command\UseCase\Account\Creation\CreateAnAccountHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPasswordHandler:
+    MyMaps\Domain\Identity\Command\UseCase\Account\ResetPassword\AskForNewPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\ResetMyPasswordHandler:
+    MyMaps\Domain\Identity\Command\UseCase\Account\ResetPassword\ResetMyPasswordHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole\GrantRoleHandler:
+    MyMaps\Domain\Identity\Command\UseCase\Account\GrantRole\GrantRoleHandler:
         tags: [ { name: messenger.message_handler, bus: command.bus } ]
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\SendNotificationAfterAskingForNewPassword:
+    MyMaps\Domain\Identity\Command\UseCase\Account\ResetPassword\SendNotificationAfterAskingForNewPassword:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
-    MyMaps\Domain\Identity\Command\Account\UseCase\Creation\SendNotificationAfterCreatingAccount:
+    MyMaps\Domain\Identity\Command\UseCase\Account\Creation\SendNotificationAfterCreatingAccount:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
     # Notification
@@ -66,15 +66,15 @@ services:
     MyMaps\Domain\Cartography\Command\UseCase\Cartographer\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
 
-    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\OpenProfileHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Cartographer\OpenProfileHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
-    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\AskForAllCartographersHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Cartographer\AskForAllCartographersHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
-    MyMaps\Domain\Cartography\Query\Cartographer\UseCase\GetAllCartographersDataGridRowsHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Cartographer\GetAllCartographersDataGridRowsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
         autoconfigure: false
 
@@ -104,10 +104,10 @@ services:
     MyMaps\Domain\Cartography\Command\UseCase\Map\EditMarkerOnMapHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Query\Map\UseCase\GetCartographerMapsHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Map\GetCartographerMapsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Query\Map\UseCase\OpenMapHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Map\OpenMapHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MarkerShouldBeAddedToMapValidator: ~
@@ -125,10 +125,10 @@ services:
     MyMaps\Domain\Cartography\Query\MarkerCategory\GetAllMarkerCategoryDataGridRows: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLGetAllMarkerCategoryDataGridRows'
     MyMaps\Domain\Cartography\Command\UseCase\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
 
-    MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\AskForAllCategoriesHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\MarkerCategory\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Query\MarkerCategory\UseCase\GetAllMarkerCategoryDataGridRowsHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\MarkerCategory\GetAllMarkerCategoryDataGridRowsHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Domain\Cartography\Command\UseCase\MarkerCategory\ChangeCategoryIconHandler:
@@ -151,10 +151,10 @@ services:
     MyMaps\Domain\Cartography\Command\UseCase\Map\AssociateAssetToMarkerHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
-    MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAssetHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\Asset\OpenAssetHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
-    MyMaps\Domain\Cartography\Query\MapGallery\UseCase\OpenMapGalleryHandler:
+    MyMaps\Domain\Cartography\Query\UseCase\MapGallery\OpenMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
     MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenMapGallery:

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\UseCase\Cartographer\ToggleCartographerPremiumStatus;
-use MyMaps\Domain\Identity\Command\Account\UseCase\GrantRole\GrantRole;
+use MyMaps\Domain\Identity\Command\UseCase\Account\GrantRole\GrantRole;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;

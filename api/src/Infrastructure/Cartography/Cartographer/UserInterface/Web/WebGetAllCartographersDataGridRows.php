@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\Cartographer\UseCase\GetAllCartographersDataGridRows;
+use MyMaps\Domain\Cartography\Query\UseCase\Cartographer\GetAllCartographersDataGridRows;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;

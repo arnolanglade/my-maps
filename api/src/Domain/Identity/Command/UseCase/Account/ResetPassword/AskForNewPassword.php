@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Identity\Command\UseCase\Account\ResetPassword;
+
+use MyMaps\Libraries\MessageBus\Command\Command;
+use Symfony\Component\Validator\Constraints as Assert;
+
+final class AskForNewPassword implements Command
+{
+    public function __construct(
+        #[Assert\Callback(["MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\EmailShouldBeValid", 'validate'])]
+        private string $email,
+        public string $renewalPasswordToken = ''
+    ) {
+    }
+
+    public function email(): string
+    {
+        return $this->email;
+    }
+
+    public function renewalPasswordToken(): string
+    {
+        return $this->renewalPasswordToken;
+    }
+}

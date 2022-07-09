@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Identity\Account\UserInterface\Web;
 
-use MyMaps\Domain\Identity\Command\Account\UseCase\ResetPassword\AskForNewPassword;
+use MyMaps\Domain\Identity\Command\UseCase\Account\ResetPassword\AskForNewPassword;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;

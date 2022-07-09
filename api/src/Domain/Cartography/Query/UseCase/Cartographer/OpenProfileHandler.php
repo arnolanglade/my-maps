@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Query\UseCase\Cartographer;
+
+use MyMaps\Domain\Cartography\Query\Cartographer\Cartographers;
+use MyMaps\Libraries\MessageBus\Query\ReadModel;
+
+final class OpenProfileHandler
+{
+    public function __construct(private Cartographers $profiles)
+    {
+    }
+
+    public function __invoke(OpenProfile $query): ReadModel
+    {
+        return $this->profiles->openProfile($query->username());
+    }
+}

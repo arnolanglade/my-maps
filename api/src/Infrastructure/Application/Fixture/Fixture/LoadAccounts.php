@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Application\Fixture\Fixture;
 
-use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\UseCase\Account\Creation\CreateAnAccount;
 use MyMaps\Infrastructure\Application\Fixture\Fixture;
 use MyMaps\Libraries\MessageBus\Command\MessengerCommandBus;
 

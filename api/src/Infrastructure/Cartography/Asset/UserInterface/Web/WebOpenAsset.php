@@ -6,7 +6,7 @@ namespace MyMaps\Infrastructure\Cartography\Asset\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
 use MyMaps\Domain\Cartography\Query\Asset\UnknownAsset;
-use MyMaps\Domain\Cartography\Query\Asset\UseCase\OpenAsset;
+use MyMaps\Domain\Cartography\Query\UseCase\Asset\OpenAsset;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\Response;

@@ -13,7 +13,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\IsPremium;
 use MyMaps\Domain\Cartography\Command\Cartographer\IsAdmin;
 use MyMaps\Domain\Cartography\Command\UseCase\Cartographer\ToggleCartographerPremiumStatus;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Identity\Command\Account\UseCase\Creation\CreateAnAccount;
+use MyMaps\Domain\Identity\Command\UseCase\Account\Creation\CreateAnAccount;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use MyMaps\Tests\HttpClient;
