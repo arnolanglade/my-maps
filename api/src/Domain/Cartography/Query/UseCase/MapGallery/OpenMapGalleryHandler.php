@@ -16,6 +16,6 @@ final class OpenMapGalleryHandler
 
     public function __invoke(OpenMapGallery $query): ReadModel
     {
-        return ($this->getMapGallery)($query->mapId());
+        return ($this->getMapGallery)($query->mapId);
     }
 }

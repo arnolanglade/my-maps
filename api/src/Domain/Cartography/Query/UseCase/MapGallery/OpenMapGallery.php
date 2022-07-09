@@ -9,18 +9,8 @@ use MyMaps\Libraries\MessageBus\Query\Query;
 final class OpenMapGallery implements Query
 {
     public function __construct(
-        private string $cartographer,
-        private string $mapId,
+        public string $cartographer,
+        public string $mapId,
     ) {
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
-    }
-
-    public function mapId(): string
-    {
-        return $this->mapId;
     }
 }
