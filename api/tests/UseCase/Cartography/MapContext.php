@@ -264,7 +264,7 @@ class MapContext implements Context
     public function pepitoGetsHisMaps($username)
     {
         $this->httpResponse = $this->httpClient->login($username)->get(
-            route: 'map_list'
+            route: 'find_cartographer_maps'
         );
     }
 
