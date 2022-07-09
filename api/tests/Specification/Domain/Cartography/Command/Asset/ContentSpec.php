@@ -17,8 +17,8 @@ class ContentSpec extends ObjectBehavior
         $this->shouldHaveType(Content::class);
     }
 
-    function it has a state()
+    function it is stringable()
     {
-        $this->toState()->shouldReturn('content');
+        $this->__toString()->shouldReturn('content');
     }
 }

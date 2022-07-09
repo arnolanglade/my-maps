@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Asset;
 
-final class Content
+final class Content implements \Stringable
 {
     public function __construct(private string $content)
     {}
 
-    public function toState(): string
+    public function __toString(): string
     {
         return $this->content;
     }

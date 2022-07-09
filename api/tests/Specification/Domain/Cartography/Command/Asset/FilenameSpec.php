@@ -9,7 +9,7 @@ class FilenameSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith('filename.jpg');
+        $this->beConstructedWith('my photo.jpg');
     }
 
     function it is initializable()
@@ -17,8 +17,8 @@ class FilenameSpec extends ObjectBehavior
         $this->shouldHaveType(Filename::class);
     }
 
-    function it has a state()
+    function it is stringable()
     {
-        $this->toState()->shouldReturn('filename.jpg');
+        $this->__toString()->shouldReturn('my-photo.jpg');
     }
 }

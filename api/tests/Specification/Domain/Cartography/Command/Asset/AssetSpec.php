@@ -3,7 +3,9 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Asset\Content;
 use MyMaps\Domain\Cartography\Command\Asset\ExifData;
+use MyMaps\Domain\Cartography\Command\Asset\Filename;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use PhpSpec\ObjectBehavior;
@@ -15,8 +17,8 @@ class AssetSpec extends ObjectBehavior
         $this->beConstructedWith(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
-            'my photo.jpg',
-            'content',
+            new Filename('my photo.jpg'),
+            new Content('content'),
             new Username('arn0'),
             new ExifData(
                 [
@@ -48,8 +50,8 @@ class AssetSpec extends ObjectBehavior
         )->shouldBeLike(new Asset(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
-            'my photo.jpg',
-            'content',
+            new Filename('my photo.jpg'),
+            new Content('content'),
             new Username('arn0'),
             new ExifData(
                 [

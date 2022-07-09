@@ -4,13 +4,20 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Asset;
 
-final class Filename
+use Symfony\Component\String\Slugger\AsciiSlugger;
+
+final class Filename implements \Stringable
 {
     public function __construct(private string $filename)
     {}
 
-    public function toState(): string
+    public function __toString(): string
     {
-        return $this->filename;
+        $fileInfo = new \SplFileInfo($this->filename);
+        $extension = $fileInfo->getExtension();
+        $basename = $fileInfo->getBasename($fileInfo->getExtension());
+        $filename = (new AsciiSlugger())->slug($basename)->toString();
+
+        return "{$filename}.{$extension}";
     }
 }
