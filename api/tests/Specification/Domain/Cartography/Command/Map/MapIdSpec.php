@@ -17,7 +17,6 @@ class MapIdSpec extends ObjectBehavior
         $this->shouldHaveType(MapId::class);
     }
 
-
     function it raises an error if the given id is not valid()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('__construct', ['']);

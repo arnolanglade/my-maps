@@ -22,9 +22,9 @@ final class MapId implements \Stringable
         $this->uuid = $uuid;
     }
 
-    public function equals(MapId $accountId): bool
+    public function equals(MapId $mapId): bool
     {
-        return $this->uuid === $accountId->uuid;
+        return $this->uuid === $mapId->uuid;
     }
 
     public function __toString(): string

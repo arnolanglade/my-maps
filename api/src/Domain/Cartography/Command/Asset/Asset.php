@@ -10,7 +10,7 @@ use MyMaps\Domain\Cartography\Command\Map\MapId;
 final class Asset
 {
     public function __construct(
-        private string $assetId,
+        private AssetId $assetId,
         private MapId $mapId,
         private Filename $filename,
         private Content $content,
@@ -31,7 +31,7 @@ final class Asset
         array $exifData,
     ): self {
         return new self(
-            $assetId,
+            new AssetId($assetId),
             new MapId($mapId),
             new Filename($filename),
             new Content($content),
@@ -56,7 +56,7 @@ final class Asset
     public function toState(): array
     {
         return [
-            'assetId' => $this->assetId,
+            'assetId' => (string) $this->assetId,
             'path' => $this->path(),
             'mapId' => (string) $this->mapId,
             'filename' => (string) $this->filename,

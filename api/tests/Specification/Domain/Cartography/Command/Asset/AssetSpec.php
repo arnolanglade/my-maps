@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Asset\AssetId;
 use MyMaps\Domain\Cartography\Command\Asset\Content;
 use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use MyMaps\Domain\Cartography\Command\Asset\Filename;
@@ -15,7 +16,7 @@ class AssetSpec extends ObjectBehavior
     function let()
     {
         $this->beConstructedWith(
-            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'),
             new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
             new Filename('my photo.jpg'),
             new Content('content'),
@@ -48,7 +49,7 @@ class AssetSpec extends ObjectBehavior
                 'DateTimeOriginal' => '15-12-2022'
             ]
         )->shouldBeLike(new Asset(
-            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'),
             new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
             new Filename('my photo.jpg'),
             new Content('content'),
