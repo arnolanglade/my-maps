@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\Storage\Query;
 
 use Doctrine\DBAL\Connection;
-use MyMaps\Domain\Cartography\Query\Map\FindCartographerMaps;
+use MyMaps\Domain\Cartography\Query\Map\FindMapsByCartographer;
 use MyMaps\Domain\Cartography\Query\Map\Map;
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 
-class PostgresqlFindCartographerMaps implements FindCartographerMaps
+class PostgresqlFindMapsByCartographer implements FindMapsByCartographer
 {
     public function __construct(
         private Connection $connection,

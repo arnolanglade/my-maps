@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\UseCase\Map;
 
 use MyMaps\Libraries\MessageBus\Query\Query;
 
-final class GetCartographerMaps implements Query
+final class FindCartographerMaps implements Query
 {
     public function __construct(public string $username)
     {

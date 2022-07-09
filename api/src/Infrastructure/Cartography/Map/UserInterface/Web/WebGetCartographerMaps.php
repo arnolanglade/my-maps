@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
-use MyMaps\Domain\Cartography\Query\UseCase\Map\GetCartographerMaps;
+use MyMaps\Domain\Cartography\Query\UseCase\Map\FindCartographerMaps;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Query\QueryBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -25,7 +25,7 @@ final class WebGetCartographerMaps implements Controller
     public function __invoke(Request $request): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';
-        $response = $this->queryBus->handle(new GetCartographerMaps($cartographer))->normalize();
+        $response = $this->queryBus->handle(new FindCartographerMaps($cartographer))->normalize();
 
         return new JsonResponse($response);
     }

@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\Map;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-interface FindCartographerMaps
+interface FindMapsByCartographer
 {
     /**
      * @throws \LogicException
