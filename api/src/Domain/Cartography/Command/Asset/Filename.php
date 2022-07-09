@@ -9,7 +9,8 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 final class Filename implements \Stringable
 {
     public function __construct(private string $filename)
-    {}
+    {
+    }
 
     public function __toString(): string
     {

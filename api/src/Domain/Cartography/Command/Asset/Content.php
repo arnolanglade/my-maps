@@ -7,7 +7,8 @@ namespace MyMaps\Domain\Cartography\Command\Asset;
 final class Content implements \Stringable
 {
     public function __construct(private string $content)
-    {}
+    {
+    }
 
     public function __toString(): string
     {
