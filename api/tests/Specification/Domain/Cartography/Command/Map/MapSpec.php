@@ -98,7 +98,6 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
             'tag' => 'city',
-            'mapGallery' => '["005ae65b-9810-40f0-aa2b-2d169b67c640"]',
             'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.76574675","latitude":12.2679890987,"longitude":87.213124322, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false, "markerGallery": [],"addedAt": "2021-11-06 14:33:03.262470+0000"}]',
         ]);
 
@@ -111,7 +110,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud', 'Laure']),
                 false,
                 Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -347,7 +346,6 @@ class MapSpec extends ObjectBehavior
             'accessibleThroughLink' => true,
             'tag' => 'city',
             'markerCategories' => '{bar}',
-            'mapGallery' => '{005ae65b-9810-40f0-aa2b-2d169b67c640}',
             'markers' => [
                 [
                     'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',

@@ -77,10 +77,9 @@ class FlysystemGetMapGallery implements GetMapGallery
         try {
             $statement = $this->connection->executeQuery(
                 <<<SQL
-                SELECT "assetId", path, map."mapId", filename, width, height 
+                SELECT "assetId", path, "mapId", filename, width, height 
                 FROM asset 
-                INNER JOIN map ON "assetId" = ANY(map."mapGallery")
-                WHERE map."mapId" = :mapId
+                WHERE asset."mapId" = :mapId
                 ORDER BY "tookAt" desc
                 SQL,
                 ['mapId' => $mapId]

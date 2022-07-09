@@ -30,7 +30,6 @@ class PostgreSqlMaps implements Maps
                 map.description,
                 map."accessibleThroughLink",
                 map.tag,
-                array_to_json(map."mapGallery") AS "mapGallery",
                 array_to_json(map."cartographersAllowedToEditMap") AS "cartographersAllowedToEditMap", 
                 COALESCE(json_agg(marker) FILTER (WHERE marker."markerId" IS NOT NULL), '[]') AS markers
             FROM map
@@ -54,8 +53,8 @@ class PostgreSqlMaps implements Maps
         $state = $map->toState();
 
         $sql = <<<SQL
-            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag, "markerCategories", "mapGallery") 
-            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag, :markerCategories, :mapGallery)
+            INSERT INTO map ("mapId", owner, name, description, "cartographersAllowedToEditMap", "accessibleThroughLink", tag, "markerCategories") 
+            VALUES (:mapId, :owner, :name, :description, :cartographersAllowedToEditMap, :accessibleThroughLink, :tag, :markerCategories)
             ON CONFLICT ("mapId")
             DO UPDATE SET 
                 name = :name, 
@@ -63,7 +62,6 @@ class PostgreSqlMaps implements Maps
                 "accessibleThroughLink" = :accessibleThroughLink, 
                 "cartographersAllowedToEditMap" = :cartographersAllowedToEditMap,
                 "markerCategories" = :markerCategories,
-                "mapGallery" = :mapGallery,
                 tag = :tag;
         SQL;
 

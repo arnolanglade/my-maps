@@ -86,7 +86,6 @@ final class Map implements \Stringable
                     'cartographersAllowedToEditMap',
                     'accessibleThroughLink',
                     'tag',
-                    'mapGallery',
                 ]
             ))->toObject(function (array $state) {
                 try {
@@ -102,13 +101,6 @@ final class Map implements \Stringable
                     $markers = [];
                 }
 
-                try {
-                    /** @var string[] $mapGallery */
-                    $mapGallery = \Safe\json_decode($state['mapGallery'], true);
-                } catch (\Throwable) {
-                    $mapGallery = [];
-                }
-
                 $map = new self(
                     new MapId($state['mapId']),
                     new Username($state['owner']),
@@ -117,7 +109,7 @@ final class Map implements \Stringable
                     new CartographersAllowedToEditMap($cartographersAllowedToEditMap),
                     $state['accessibleThroughLink'],
                     new Tag($state['tag']),
-                    $mapGallery,
+                    [],
                     ...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -330,7 +322,6 @@ final class Map implements \Stringable
             'accessibleThroughLink' => $this->accessibleThroughLink,
             'tag' => $this->tag->toState(),
             'markerCategories' => $this->toMarkerCategoriesState(),
-            'mapGallery' => '{'.implode(',', $this->mapGallery).'}',
             'markers' => \array_map(
                 fn (Marker $marker) => $marker->toArray(),
                 $this->markers
