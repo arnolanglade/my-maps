@@ -123,7 +123,7 @@ services:
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\AskForAllCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLAskForAllCategories'
     MyMaps\Domain\Cartography\Query\MarkerCategory\GetAllMarkerCategoryDataGridRows: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLGetAllMarkerCategoryDataGridRows'
-    MyMaps\Domain\Cartography\Command\UseCase\ValidationRule\OnlyAdministratorCanEditCategoriesValidator: ~
+    MyMaps\Domain\Cartography\Command\UseCase\ValidationRule\ActionCanOnlyBePerformedByAnAdministratorValidator: ~
 
     MyMaps\Domain\Cartography\Query\UseCase\MarkerCategory\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]

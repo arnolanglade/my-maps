@@ -12,7 +12,7 @@ use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
-final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValidator
+final class ActionCanOnlyBePerformedByAnAdministratorValidator extends ConstraintValidator
 {
     public function __construct(private Cartographers $cartographers)
     {
@@ -23,8 +23,8 @@ final class OnlyAdministratorCanEditCategoriesValidator extends ConstraintValida
      */
     public function validate($command, Constraint $constraint): void
     {
-        if (!$constraint instanceof OnlyAdministratorCanEditCategories) {
-            throw new UnexpectedTypeException($constraint, OnlyAdministratorCanEditCategories::class);
+        if (!$constraint instanceof ActionCanOnlyBePerformedByAnAdministrator) {
+            throw new UnexpectedTypeException($constraint, ActionCanOnlyBePerformedByAnAdministrator::class);
         }
 
         try {

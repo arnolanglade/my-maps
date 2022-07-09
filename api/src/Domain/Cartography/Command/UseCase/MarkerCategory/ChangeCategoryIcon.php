@@ -9,7 +9,7 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Assert\GroupSequence(['ChangeCategoryIcon', 'Business'])]
-#[ValidationRule\OnlyAdministratorCanEditCategories(groups: ['Business'])]
+#[ValidationRule\ActionCanOnlyBePerformedByAnAdministrator(groups: ['Business'])]
 final class ChangeCategoryIcon implements Command
 {
     public function __construct(

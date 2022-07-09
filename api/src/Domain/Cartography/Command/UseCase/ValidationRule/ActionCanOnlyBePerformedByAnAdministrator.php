@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Cartography\Command\UseCase\ValidationRule;
 use Symfony\Component\Validator\Constraint;
 
 #[\Attribute]
-final class OnlyAdministratorCanEditCategories extends Constraint
+final class ActionCanOnlyBePerformedByAnAdministrator extends Constraint
 {
     public function getTargets(): string
     {

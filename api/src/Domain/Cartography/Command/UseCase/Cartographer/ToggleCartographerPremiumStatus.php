@@ -7,7 +7,7 @@ namespace MyMaps\Domain\Cartography\Command\UseCase\Cartographer;
 use MyMaps\Domain\Cartography\Command\UseCase\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 
-#[ValidationRule\OnlyAdministratorCanEditCategories()]
+#[ValidationRule\ActionCanOnlyBePerformedByAnAdministrator()]
 final class ToggleCartographerPremiumStatus implements Command
 {
     public function __construct(
