@@ -18,81 +18,18 @@ final class AddMarkerToMap implements Command
      */
     public function __construct(
         #[ValidationRule\MapShouldExist]
-        private string $mapId,
+        public string $mapId,
         public string $markerId,
-        private float $latitude,
-        private float $longitude,
-        private string $name,
-        private string $address,
-        private string $description,
-        private string $link,
-        private array $categories,
-        private string $mapboxId,
-        private string $cartographer,
-        private bool $hideOnMapAccessibleThroughLink,
+        public float $latitude,
+        public float $longitude,
+        public string $name,
+        public string $address,
+        public string $description,
+        public string $link,
+        public array $categories,
+        public string $mapboxId,
+        public string $cartographer,
+        public bool $hideOnMapAccessibleThroughLink,
     ) {
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
-    }
-
-    public function mapId(): string
-    {
-        return $this->mapId;
-    }
-
-    public function markerId(): string
-    {
-        return $this->markerId;
-    }
-
-    public function mapboxId(): string
-    {
-        return $this->mapboxId;
-    }
-
-    public function latitude(): float
-    {
-        return $this->latitude;
-    }
-
-    public function longitude(): float
-    {
-        return $this->longitude;
-    }
-
-    public function name(): string
-    {
-        return $this->name;
-    }
-
-    public function address(): string
-    {
-        return $this->address;
-    }
-
-    public function description(): string
-    {
-        return $this->description;
-    }
-
-    public function link(): string
-    {
-        return $this->link;
-    }
-
-    /**
-     * @return string[]
-     */
-    public function categories(): array
-    {
-        return $this->categories;
-    }
-
-    public function hideOnMapAccessibleThroughLink(): bool
-    {
-        return $this->hideOnMapAccessibleThroughLink;
     }
 }

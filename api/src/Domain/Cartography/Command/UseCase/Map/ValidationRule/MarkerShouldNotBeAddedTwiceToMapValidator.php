@@ -31,9 +31,9 @@ final class MarkerShouldNotBeAddedTwiceToMapValidator extends ConstraintValidato
         }
 
         try {
-            $map = $this->maps->get(new MapId($command->mapId()));
+            $map = $this->maps->get(new MapId($command->mapId));
 
-            if ($map->hasMarker(new MarkerId($command->markerId()))) {
+            if ($map->hasMarker(new MarkerId($command->markerId))) {
                 $this->context->buildViolation('map.markerIsAlreadyAddedToMap')
                     ->addViolation();
             }

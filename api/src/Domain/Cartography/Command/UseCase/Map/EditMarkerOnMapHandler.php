@@ -21,7 +21,7 @@ final class EditMarkerOnMapHandler
 
     public function __invoke(EditMarkerOnMap $command): void
     {
-        foreach ($command->categories() as $categoryCode) {
+        foreach ($command->categories as $categoryCode) {
             try {
                 $this->categories->get(new MarkerCategoryCode($categoryCode));
             } catch (UnknownMarkerCategory) {
@@ -30,18 +30,18 @@ final class EditMarkerOnMapHandler
             }
         }
 
-        $map = $this->maps->get(new MapId($command->mapId()));
+        $map = $this->maps->get(new MapId($command->mapId));
 
         $map->editMarker(
-            $command->markerId(),
-            $command->name(),
-            $command->address(),
-            $command->description(),
-            $command->link(),
-            $command->latitude(),
-            $command->longitude(),
-            $command->categories(),
-            $command->hideOnMapAccessibleThroughLink(),
+            $command->markerId,
+            $command->name,
+            $command->address,
+            $command->description,
+            $command->link,
+            $command->latitude,
+            $command->longitude,
+            $command->categories,
+            $command->hideOnMapAccessibleThroughLink,
         );
 
         $this->maps->add($map);

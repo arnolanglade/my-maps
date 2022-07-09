@@ -31,9 +31,9 @@ final class OnlyMapOwnerAndAllowedCartographersCanEditMapValidator extends Const
         }
 
         try {
-            $map = $this->maps->get(new MapId($command->mapId()));
+            $map = $this->maps->get(new MapId($command->mapId));
 
-            if (!$map->isEditableBy(new Username($command->cartographer()))) {
+            if (!$map->isEditableBy(new Username($command->cartographer))) {
                 $this->context->buildViolation('map.onlyMapOwnerAndAllowedCartographersCanEditMap', ['%mapName%' => (string) $map])
                     ->addViolation();
             }

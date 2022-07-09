@@ -16,8 +16,8 @@ final class ToggleCartographerPremiumStatusHandler
 
     public function __invoke(ToggleCartographerPremiumStatus $command): void
     {
-        $cartographer = $this->cartographers->get(new Username($command->cartographer()));
-        $cartographer->toggleCartographerPremiumStatus($command->isPremium());
+        $cartographer = $this->cartographers->get(new Username($command->cartographer));
+        $cartographer->toggleCartographerPremiumStatus($command->isPremium);
 
         $this->cartographers->add($cartographer);
     }

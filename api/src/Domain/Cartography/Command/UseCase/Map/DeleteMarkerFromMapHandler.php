@@ -16,9 +16,9 @@ final class DeleteMarkerFromMapHandler
 
     public function __invoke(DeleteMarkerFromMap $command): void
     {
-        $map = $this->maps->get(new MapId($command->mapId()));
+        $map = $this->maps->get(new MapId($command->mapId));
 
-        $map->deleteMarker(new MarkerId($command->markerId()));
+        $map->deleteMarker(new MarkerId($command->markerId));
 
         $this->maps->add($map);
     }

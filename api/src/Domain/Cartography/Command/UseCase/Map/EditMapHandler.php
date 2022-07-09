@@ -15,13 +15,13 @@ final class EditMapHandler
 
     public function __invoke(EditMap $command): void
     {
-        $map = $this->maps->get(new MapId($command->mapId()));
+        $map = $this->maps->get(new MapId($command->mapId));
         $map->edit(
-            $command->name(),
-            $command->description(),
-            $command->cartographersAllowedToEditMap(),
-            $command->accessibleThroughLink(),
-            $command->tag()
+            $command->name,
+            $command->description,
+            $command->cartographersAllowedToEditMap,
+            $command->accessibleThroughLink,
+            $command->tag
         );
 
         $this->maps->add($map);

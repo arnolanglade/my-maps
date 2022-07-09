@@ -54,7 +54,7 @@ final class WebAddMarkerToMap implements Controller
         }
 
         $attributes['_controller'] = WebOpenMap::class;
-        $attributes['mapId'] = $command->mapId();
+        $attributes['mapId'] = $command->mapId;
         $subRequest = $request->duplicate([], null, $attributes);
 
         return $this->kernel->handle($subRequest, HttpKernelInterface::SUB_REQUEST);

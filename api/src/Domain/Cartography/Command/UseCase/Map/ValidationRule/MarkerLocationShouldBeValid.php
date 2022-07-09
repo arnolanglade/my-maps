@@ -16,7 +16,7 @@ final class MarkerLocationShouldBeValid
     public static function validate($command, ExecutionContextInterface $context): void
     {
         try {
-            new Location($command->latitude(), $command->longitude());
+            new Location($command->latitude, $command->longitude);
         } catch (\OutOfRangeException) {
             $context->buildViolation('map.markerLocationShouldBeValid')
                 ->addViolation();

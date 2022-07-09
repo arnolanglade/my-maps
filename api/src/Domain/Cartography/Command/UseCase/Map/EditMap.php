@@ -15,53 +15,15 @@ final class EditMap implements Command
      * @param string[] $cartographersAllowedToEditMap
      */
     public function __construct(
-        private string $mapId,
+        public string $mapId,
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MapNameShouldBeValid", 'validate'])]
-        private string $name,
-        private string $description,
-        private bool $accessibleThroughLink,
-        private array $cartographersAllowedToEditMap,
+        public string $name,
+        public string $description,
+        public bool $accessibleThroughLink,
+        public array $cartographersAllowedToEditMap,
         #[Assert\Callback(["MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\MapTagShouldBeValid", 'validate'])]
-        private string $tag,
+        public string $tag,
         public string $cartographer = ''
     ) {
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
-    }
-
-    public function mapId(): string
-    {
-        return $this->mapId;
-    }
-
-    public function name(): string
-    {
-        return $this->name;
-    }
-
-    public function description(): string
-    {
-        return $this->description;
-    }
-
-    public function accessibleThroughLink(): bool
-    {
-        return $this->accessibleThroughLink;
-    }
-
-    public function tag(): string
-    {
-        return $this->tag;
-    }
-
-    /**
-     * @return string[]
-     */
-    public function cartographersAllowedToEditMap(): array
-    {
-        return $this->cartographersAllowedToEditMap;
     }
 }

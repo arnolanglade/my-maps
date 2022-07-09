@@ -49,10 +49,10 @@ final class WebToggleCartographerPremiumStatus implements Controller
 
         $this->commandBus->handle($command);
 
-        if ($command->isPremium()) {
-            $this->commandBus->handle(new GrantRole($command->administrator(), $command->cartographer(), 'ROLE_PREMIUM_USER'));
+        if ($command->isPremium) {
+            $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_PREMIUM_USER'));
         } else {
-            $this->commandBus->handle(new GrantRole($command->administrator(), $command->cartographer(), 'ROLE_USER'));
+            $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_USER'));
         }
 
         return new JsonResponse();

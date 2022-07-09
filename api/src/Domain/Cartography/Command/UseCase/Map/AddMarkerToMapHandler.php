@@ -21,7 +21,7 @@ final class AddMarkerToMapHandler
 
     public function __invoke(AddMarkerToMap $command): void
     {
-        foreach ($command->categories() as $categoryCode) {
+        foreach ($command->categories as $categoryCode) {
             try {
                 $this->categories->get(new MarkerCategoryCode($categoryCode));
             } catch (UnknownMarkerCategory) {
@@ -30,19 +30,19 @@ final class AddMarkerToMapHandler
             }
         }
 
-        $map = $this->maps->get(new MapId($command->mapId()));
+        $map = $this->maps->get(new MapId($command->mapId));
         $map->addMarker(
-            $command->markerId(),
-            $command->cartographer(),
-            $command->mapboxId(),
-            $command->latitude(),
-            $command->longitude(),
-            $command->name(),
-            $command->address(),
-            $command->description(),
-            $command->link(),
-            $command->categories(),
-            $command->hideOnMapAccessibleThroughLink(),
+            $command->markerId,
+            $command->cartographer,
+            $command->mapboxId,
+            $command->latitude,
+            $command->longitude,
+            $command->name,
+            $command->address,
+            $command->description,
+            $command->link,
+            $command->categories,
+            $command->hideOnMapAccessibleThroughLink,
             'now',
         );
 

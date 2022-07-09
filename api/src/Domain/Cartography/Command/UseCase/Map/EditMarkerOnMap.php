@@ -19,75 +19,17 @@ final class EditMarkerOnMap implements Command
      */
     public function __construct(
         #[ValidationRule\MapShouldExist]
-        private string $mapId,
-        private string $markerId,
-        private string $name,
-        private string $address,
-        private string $description,
-        private string $link,
-        private float $latitude,
-        private float $longitude,
-        private array $categories,
-        private bool $hideOnMapAccessibleThroughLink,
+        public string $mapId,
+        public string $markerId,
+        public string $name,
+        public string $address,
+        public string $description,
+        public string $link,
+        public float $latitude,
+        public float $longitude,
+        public array $categories,
+        public bool $hideOnMapAccessibleThroughLink,
         public string $cartographer = ''
     ) {
-    }
-
-    public function cartographer(): string
-    {
-        return $this->cartographer;
-    }
-
-    public function mapId(): string
-    {
-        return $this->mapId;
-    }
-
-    public function markerId(): string
-    {
-        return $this->markerId;
-    }
-
-    public function name(): string
-    {
-        return $this->name;
-    }
-
-    public function address(): string
-    {
-        return $this->address;
-    }
-
-    public function description(): string
-    {
-        return $this->description;
-    }
-
-    public function link(): string
-    {
-        return $this->link;
-    }
-
-    public function latitude(): float
-    {
-        return $this->latitude;
-    }
-
-    public function longitude(): float
-    {
-        return $this->longitude;
-    }
-
-    /**
-     * @return string[]
-     */
-    public function categories(): array
-    {
-        return $this->categories;
-    }
-
-    public function hideOnMapAccessibleThroughLink(): bool
-    {
-        return $this->hideOnMapAccessibleThroughLink;
     }
 }
