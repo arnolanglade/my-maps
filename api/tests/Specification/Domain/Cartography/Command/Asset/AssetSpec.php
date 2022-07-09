@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Asset;
 
 use MyMaps\Domain\Cartography\Command\Asset\Asset;
+use MyMaps\Domain\Cartography\Command\Asset\ExifData;
 use MyMaps\Domain\Cartography\Command\Asset\TookAt;
 use PhpSpec\ObjectBehavior;
 
@@ -14,11 +15,17 @@ class AssetSpec extends ObjectBehavior
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
-            200, 
-            300,
             'content',
             'arn0',
-            new TookAt('15-12-2022'),
+            new ExifData(
+                [
+                    'COMPUTED' => [
+                        'Width' => 200,
+                        'Height' => 300,
+                    ],
+                    'DateTimeOriginal' => '15-12-2022'
+                ]
+            ),
         );
     }
 
@@ -41,11 +48,17 @@ class AssetSpec extends ObjectBehavior
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
-            200,
-            300,
             'content',
             'arn0',
-            new TookAt('15-12-2022'),
+            new ExifData(
+                [
+                    'COMPUTED' => [
+                        'Width' => 200,
+                        'Height' => 300,
+                    ],
+                    'DateTimeOriginal' => '15-12-2022'
+                ]
+            ),
         ));
     }
 
@@ -70,22 +83,34 @@ class AssetSpec extends ObjectBehavior
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
-            200, 
-            300,
             'content',
             'arn0',
-            new TookAt('15-12-2022'),
+            new ExifData(
+                [
+                    'COMPUTED' => [
+                        'Width' => 200,
+                        'Height' => 300,
+                    ],
+                    'DateTimeOriginal' => '15-12-2022'
+                ]
+            ),
         ))->shouldReturn(true);
 
         $this->hasSameState(new Asset(
             '4dee3920-387f-4e18-8229-501a909ced02',
             'd78ac5e7-3491-4bd9-b1c7-4er5613442eb',
             'photo2.jpg', 
-            2200, 
-            3200,
             'other content',
             'laure',
-            new TookAt('13-11-2022'),
+            new ExifData(
+                [
+                    'COMPUTED' => [
+                        'Width' => 1200,
+                        'Height' => 1300,
+                    ],
+                    'DateTimeOriginal' => '25-11-2021'
+                ]
+            ),
         ))->shouldReturn(false);
     }
 

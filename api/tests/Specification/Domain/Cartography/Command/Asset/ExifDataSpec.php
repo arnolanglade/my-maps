@@ -68,11 +68,13 @@ class ExifDataSpec extends ObjectBehavior
         $this->beConstructedWith([
             'DateTimeOriginal' => '2009:11:17 12:13:49'
         ]);
-        $this->tookAt()->shouldReturn('2009:11:17 12:13:49');
+        $this->tookAt()->shouldBeLike(new \Safe\DateTimeImmutable('2009:11:17 12:13:49'));
     }
 
     function it does have a took at date()
     {
-        $this->tookAt()->shouldReturn('');
+        $this->tookAt()->format('Y-m-d H:i')->shouldReturn(
+            (new \Safe\DateTimeImmutable('now'))->format('Y-m-d H:i')
+        );
     }
 }

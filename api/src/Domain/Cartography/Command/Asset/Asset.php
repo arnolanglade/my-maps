@@ -12,11 +12,9 @@ final class Asset
         private string $assetId,
         private string $mapId,
         private string $filename,
-        private int $width,
-        private int $height,
         private string $content,
         private string $addedBy,
-        private TookAt $tookAt,
+        private ExifData $exifData,
     ) {
     }
 
@@ -31,17 +29,13 @@ final class Asset
         string $addedBy,
         array $exifData,
     ): self {
-        $exifData = new ExifData($exifData);
-
         return new self(
             $assetId,
             $mapId,
             $filename,
-            $exifData->width(),
-            $exifData->height(),
             $content,
             $addedBy,
-            new TookAt($exifData->tookAt()),
+            new ExifData($exifData),
         );
     }
 
@@ -65,10 +59,10 @@ final class Asset
             'path' => $this->path(),
             'mapId' => $this->mapId,
             'filename' => $this->filename(),
-            'width' => $this->width,
-            'height' => $this->height,
+            'width' => $this->exifData->width(),
+            'height' => $this->exifData->height(),
             'addedBy' => $this->addedBy,
-            'tookAt' => $this->tookAt->toState(),
+            'tookAt' => $this->exifData->tookAt()->format('Y-m-d H:i:s'),
         ];
     }
 

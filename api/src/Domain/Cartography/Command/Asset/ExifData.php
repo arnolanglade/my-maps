@@ -23,9 +23,9 @@ final class ExifData
         return $this->exifData['COMPUTED'][$this->isPortraitAsset() ? 'Width' : 'Height'];
     }
 
-    public function tookAt(): string
+    public function tookAt(): \DateTimeInterface
     {
-        return $this->exifData['DateTimeOriginal'] ?? '';
+        return new \Safe\DateTimeImmutable($this->exifData['DateTimeOriginal'] ?? 'now');
     }
 
     private function isPortraitAsset(): bool
