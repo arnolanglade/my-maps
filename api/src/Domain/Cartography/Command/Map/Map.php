@@ -50,7 +50,7 @@ final class Map implements \Stringable
     /**
      * @param string[] $cartographerAllowedToEditMap
      */
-    public static function create(
+    public static function whatever(
         string $mapId,
         string $addedBy,
         string $name,
@@ -59,7 +59,7 @@ final class Map implements \Stringable
         bool $accessibleThroughLink,
         string $tag,
     ): self {
-        return new self(
+        $map = new self(
             new MapId($mapId),
             new Username($addedBy),
             new MapName($name),
@@ -68,6 +68,10 @@ final class Map implements \Stringable
             $accessibleThroughLink,
             new Tag($tag),
         );
+
+        $map->eraseRecordedEvents();
+
+        return $map;
     }
 
     /**
@@ -122,6 +126,29 @@ final class Map implements \Stringable
 
                 return $map;
             });
+    }
+
+    /**
+     * @param string[] $cartographerAllowedToEditMap
+     */
+    public static function create(
+        string $mapId,
+        string $addedBy,
+        string $name,
+        string $description,
+        array $cartographerAllowedToEditMap,
+        bool $accessibleThroughLink,
+        string $tag,
+    ): self {
+        return new self(
+            new MapId($mapId),
+            new Username($addedBy),
+            new MapName($name),
+            new Description($description),
+            new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
+            $accessibleThroughLink,
+            new Tag($tag),
+        );
     }
 
     public function id(): MapId

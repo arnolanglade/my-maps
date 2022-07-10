@@ -88,6 +88,32 @@ class MapSpec extends ObjectBehavior
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
     }
 
+    function it builds a map from whatever()
+    {
+        $map = $this::whatever(
+            'e9a01a8a-9d40-476e-a946-06b159cd484a',
+            'Pepito',
+            'Bons plans sur Nantes',
+            'Ma vie sur Nantes',
+            ['Arnaud'],
+            true,
+            'travel',
+        );
+
+        $map->hasSameState(
+            new Map(
+                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+                new Username('Pepito'),
+                new MapName('Bons plans sur Nantes'),
+                new Description('Ma vie sur Nantes'),
+                new CartographersAllowedToEditMap(['Arnaud']),
+                true,
+                Tag::travel(),
+            )
+        )->shouldReturn(true);
+        $map->recordedMessages()->shouldReturn([]);
+    }
+
     function it creates a map from state()
     {
         $map = $this::fromState([
