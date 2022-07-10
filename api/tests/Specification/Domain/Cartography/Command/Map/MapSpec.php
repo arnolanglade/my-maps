@@ -429,21 +429,13 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
     }
 
-    function it checks if another map has the same state()
+    function it returns true if another map has the same state()
     {
-        $this->hasSameState(
-            Map::whatever(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                'Pepito',
-                'Bons plans sur Nantes',
-                'Ma vie sur Nantes',
-                ['Arnaud'],
-                false,
-                'city',
-                Marker::whatever(),
-            )
-        )->shouldReturn(true);
+        $this->hasSameState(Map::whatever(markers: Marker::whatever()))->shouldReturn(true);
+    }
 
+    function it returns false if another map does not have the same state()
+    {
         $this->hasSameState(
             Map::whatever(
                 'e9a01a8a-0000-0000-0000-06b159cd484a',
