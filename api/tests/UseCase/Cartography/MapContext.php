@@ -646,14 +646,14 @@ class MapContext implements Context
     public function theMapHasBeenEdited($mapName)
     {
         $map = $this->maps->get(new MapId($this->createdMapIds[$mapName]));
-        $expectedMap = new Map(
-            new MapId($this->createdMapIds[$mapName]),
-            new Username('Pepito'),
-            new MapName('Bons plans Bordeaux'),
-            new Description('Ma vie sur Bordeaux'),
-            new CartographersAllowedToEditMap(['Arnaud']),
+        $expectedMap = Map::whatever(
+            $this->createdMapIds[$mapName],
+            'Pepito',
+            'Bons plans Bordeaux',
+            'Ma vie sur Bordeaux',
+            ['Arnaud'],
             true,
-            Tag::travel(),
+            'travel',
         );
 
         if (!$map->hasSameState($expectedMap)) {

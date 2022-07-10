@@ -31,7 +31,7 @@ final class Map implements \Stringable
         private MapName $name,
         private Description $description,
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
-        private bool $accessibleThroughLink,
+        private AccessibleThroughLink $accessibleThroughLink,
         private Tag $tag,
         /**
          * @phpstan-ignore-next-line
@@ -63,7 +63,7 @@ final class Map implements \Stringable
             new MapName($name),
             new Description($description),
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
-            $accessibleThroughLink,
+            new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
             [],
             ...\array_values($markers),
@@ -111,7 +111,7 @@ final class Map implements \Stringable
                     new MapName($state['name']),
                     new Description($state['description']),
                     new CartographersAllowedToEditMap($cartographersAllowedToEditMap),
-                    $state['accessibleThroughLink'],
+                    new AccessibleThroughLink($state['accessibleThroughLink']),
                     new Tag($state['tag']),
                     [],
                     ...\array_map(
@@ -142,7 +142,7 @@ final class Map implements \Stringable
             $name = new MapName($name),
             $description = new Description($description),
             $cartographerAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
-            $accessibleThroughLink,
+            $accessibleThroughLink = new AccessibleThroughLink($accessibleThroughLink),
             $tag = new Tag($tag),
         );
 
@@ -152,6 +152,7 @@ final class Map implements \Stringable
             $name,
             $description,
             $cartographerAllowedToEditMap,
+            $accessibleThroughLink,
             $tag,
         ));
 
@@ -177,7 +178,7 @@ final class Map implements \Stringable
         $this->description = new Description($description);
         $this->cartographersAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap);
         $this->tag = new Tag($tag);
-        $this->accessibleThroughLink = $accessibleThroughLink;
+        $this->accessibleThroughLink = new AccessibleThroughLink($accessibleThroughLink);
 
         $this->recordEvent(new MapEdited(
             $this->mapId,
@@ -353,7 +354,7 @@ final class Map implements \Stringable
             'name' => (string) $this->name,
             'description' => (string) $this->description,
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
-            'accessibleThroughLink' => $this->accessibleThroughLink,
+            'accessibleThroughLink' => $this->accessibleThroughLink->toState(),
             'tag' => $this->tag->toState(),
             'markerCategories' => $this->toMarkerCategoriesState(),
             'markers' => \array_map(

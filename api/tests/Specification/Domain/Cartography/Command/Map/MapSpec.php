@@ -3,6 +3,7 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\AccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
@@ -37,7 +38,7 @@ class MapSpec extends ObjectBehavior
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            false,
+            AccessibleThroughLink::no(),
             Tag::city(),
             ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
             Marker::whatever()
@@ -148,7 +149,7 @@ class MapSpec extends ObjectBehavior
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            false,
+            AccessibleThroughLink::no(),
             Tag::city(),
             [],
         );
@@ -333,7 +334,7 @@ class MapSpec extends ObjectBehavior
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            true,
+            AccessibleThroughLink::no(),
             Tag::city(),
             ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
             new Marker(
@@ -377,7 +378,7 @@ class MapSpec extends ObjectBehavior
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            true,
+            AccessibleThroughLink::yes(),
             Tag::city(),
             [],
         );
@@ -391,7 +392,7 @@ class MapSpec extends ObjectBehavior
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
-                true,
+                AccessibleThroughLink::yes(),
                 Tag::city(),
                 ['ffd71981-591b-4e86-926d-b37ec19661f3'],
             )
@@ -409,7 +410,7 @@ class MapSpec extends ObjectBehavior
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
-                false,
+                AccessibleThroughLink::no(),
                 Tag::city(),
                 ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
                 new Marker(

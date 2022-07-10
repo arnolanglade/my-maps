@@ -15,6 +15,7 @@ final class MapCreated implements Event
         public MapName $name,
         public Description $description,
         public CartographersAllowedToEditMap $cartographersAllowedToEditMap,
+        public AccessibleThroughLink $accessibleThroughLink,
         public Tag $tag,
     ) {
     }
