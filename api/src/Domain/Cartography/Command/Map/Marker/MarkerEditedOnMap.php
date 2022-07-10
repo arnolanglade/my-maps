@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MyMaps\Domain\Cartography\Command\Map\Marker;
+
+use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Libraries\MessageBus\Command\Event;
+
+final class MarkerEditedOnMap implements Event
+{
+    public function __construct(
+        public MapId $mapId,
+        public MarkerId $markerId,
+        public MarkerName $name,
+        public Address $address,
+        public MarkerDescription $description,
+        public Link $link,
+        public Location $location,
+        public MarkerCategories $newCategories,
+        public HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
+    ) {
+    }
+}
