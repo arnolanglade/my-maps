@@ -69,7 +69,7 @@ final class Map implements \Stringable
             $accessibleThroughLink,
             new Tag($tag),
             [],
-            ...$markers,
+            ...\array_values($markers),
         );
 
         $map->eraseRecordedEvents();
@@ -369,7 +369,6 @@ final class Map implements \Stringable
             $this->tag == $map->tag &&
             $this->cartographersAllowedToEditMap == $map->cartographersAllowedToEditMap &&
             $this->accessibleThroughLink == $map->accessibleThroughLink &&
-            $this->mapGallery == $map->mapGallery &&
             $this->markers == $map->markers
        ;
     }

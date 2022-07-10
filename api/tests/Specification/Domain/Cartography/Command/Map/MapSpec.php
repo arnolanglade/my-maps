@@ -37,7 +37,7 @@ class MapSpec extends ObjectBehavior
             new MapName('Bons plans sur Nantes'),
             new Description('Ma vie sur Nantes'),
             new CartographersAllowedToEditMap(['Arnaud']),
-            true,
+            false,
             Tag::city(),
             ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
             Marker::whatever(
@@ -153,6 +153,17 @@ class MapSpec extends ObjectBehavior
 
     function it adds marker to the map()
     {
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username('Pepito'),
+            new MapName('Bons plans sur Nantes'),
+            new Description('Ma vie sur Nantes'),
+            new CartographersAllowedToEditMap(['Arnaud']),
+            false,
+            Tag::city(),
+            [],
+        );
+
         $this->addMarker(
             '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
             'arn0',
@@ -168,45 +179,21 @@ class MapSpec extends ObjectBehavior
             '2021-12-06 14:33:03.262470+0000',
         )->shouldReturn(null);
 
-        $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
-                new CartographersAllowedToEditMap(['Arnaud']),
-                true,
-                Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-                new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.76574675'),
-                    new Username('Pepito'),
-                    new Location(12.2679890987, 87.213124322),
-                    new MarkerName('Bubar'),
-                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar'),
-                    HideOnMapAccessibleThroughLink::yes(),
-                    [],
-                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-                ),
-                new Marker(
-                    new MarkerId('1342dc2e-dd40-4ef4-ba68-9f9fb40a2554'),
-                    new MapboxId('poi.21344567'),
-                    new Username('arn0'),
-                    new Location(23.252353245, 43.5432563457),
-                    new MarkerName('Bubar'),
-                    new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('bar'),
-                    HideOnMapAccessibleThroughLink::no(),
-                    [],
-                    new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
-                )
-            )
+        $this->hasSameState(Map::whatever(
+            markers: Marker::whatever(
+                '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
+                'poi.21344567',
+                'arn0',
+                23.252353245, 43.5432563457,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                'marker description',
+                'http://url.com',
+                ['bar'],
+                false,
+                [],
+                '2021-12-06 14:33:03.262470+0000',
+            ))
         )->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
@@ -227,28 +214,20 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(null);
 
         $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
-                new CartographersAllowedToEditMap(['Arnaud']),
-                true,
-                Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-                new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.76574675'),
-                    new Username('Pepito'),
-                    new Location(25.536562543, 21.64365356),
-                    new MarkerName('Bubar pub'),
-                    new Address('15 Rue Louis Blanc, 44200 Nantes'),
-                    new MarkerDescription('new marker description'),
-                    new Link('http://url.fr'),
-                    MarkerCategories::fromCodes('beer'),
-                    new HideOnMapAccessibleThroughLink(false),
+            Map::whatever(
+                markers: Marker::whatever(
+                    'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+                    'poi.76574675',
+                    'Pepito',
+                    25.536562543, 21.64365356,
+                    'Bubar pub',
+                    '15 Rue Louis Blanc, 44200 Nantes',
+                    'new marker description',
+                    'http://url.fr',
+                    ['beer'],
+                    false,
                     [],
-                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+                    '2021-11-06 14:33:03.262470+0000',
                 ),
             )
         )->shouldReturn(true);
@@ -275,18 +254,7 @@ class MapSpec extends ObjectBehavior
     {
         $this->deleteMarker(new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'))->shouldReturn(null);
 
-        $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
-                new CartographersAllowedToEditMap(['Arnaud']),
-                true,
-                Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640']
-            )
-        )->shouldReturn(true);
+        $this->hasSameState(Map::whatever())->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
@@ -302,15 +270,14 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(null);
 
         $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Bordeaux'),
-                new Description('Ma vie sur Bordeaux'),
-                new CartographersAllowedToEditMap(['Laure', 'Arnaud']),
+            Map::whatever(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'Pepito',
+                'Bons plans sur Bordeaux',
+                'Ma vie sur Bordeaux',
+                ['Laure', 'Arnaud'],
                 false,
-                Tag::travel(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                'travel',
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.76574675'),
@@ -364,7 +331,7 @@ class MapSpec extends ObjectBehavior
             'name' => 'Bons plans sur Nantes',
             'description' => 'Ma vie sur Nantes',
             'cartographersAllowedToEditMap' => '{Arnaud}',
-            'accessibleThroughLink' => true,
+            'accessibleThroughLink' => false,
             'tag' => 'city',
             'markerCategories' => '{bar}',
             'markers' => [
@@ -471,7 +438,7 @@ class MapSpec extends ObjectBehavior
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
-                true,
+                false,
                 Tag::city(),
                 ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
                 new Marker(
@@ -501,7 +468,7 @@ class MapSpec extends ObjectBehavior
                 new MapName('Bons plans sur Nantes'),
                 new Description('Ma vie sur Nantes'),
                 new CartographersAllowedToEditMap(['Arnaud']),
-                true,
+                false,
                 Tag::city(),
                 ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
                 new Marker(
