@@ -12,7 +12,9 @@ final class MapEdited implements Event
         public MapId $mapId,
         public MapName $mapName,
         public Description $description,
-        public CartographersAllowedToEditMap $cartographersAllowedToEditMap
+        public CartographersAllowedToEditMap $cartographersAllowedToEditMap,
+        public Tag $tag,
+        public AccessibleThroughLink $accessibleThroughLink,
     ) {
     }
 }

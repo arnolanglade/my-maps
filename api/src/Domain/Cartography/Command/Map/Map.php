@@ -184,7 +184,9 @@ final class Map implements \Stringable
             $this->mapId,
             $this->name,
             $this->description,
-            $this->cartographersAllowedToEditMap
+            $this->cartographersAllowedToEditMap,
+            $this->tag,
+            $this->accessibleThroughLink,
         ));
     }
 
@@ -205,31 +207,19 @@ final class Map implements \Stringable
         bool $hideOnMapAccessibleThroughLink,
         string $addedAt,
     ): void {
-        $markerId = new MarkerId($markerId);
-        $mapboxId = new MapboxId($mapboxId);
-        $addedBy = new Username($addedBy);
-        $location = new Location($latitude, $longitude);
-        $name = new MarkerName($name);
-        $address = new Address($address);
-        $description = new MarkerDescription($description);
-        $link = new Link($link);
-        $categories = MarkerCategories::fromCodes(...$categories);
-        $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
-        $addedAt = new \Safe\DateTimeImmutable($addedAt);
-
         $this->markers[] = new Marker(
-            $markerId,
-            $mapboxId,
-            $addedBy,
-            $location,
-            $name,
-            $address,
-            $description,
-            $link,
-            $categories,
-            $hideOnMapAccessibleThroughLink,
+            $markerId = new MarkerId($markerId),
+            $mapboxId = new MapboxId($mapboxId),
+            $addedBy = new Username($addedBy),
+            $location = new Location($latitude, $longitude),
+            $name = new MarkerName($name),
+            $address = new Address($address),
+            $description = new MarkerDescription($description),
+            $link = new Link($link),
+            $categories = MarkerCategories::fromCodes(...$categories),
+            $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
             [],
-            $addedAt,
+            $addedAt = new \Safe\DateTimeImmutable($addedAt),
         );
 
         $this->recordEvent(
@@ -237,6 +227,7 @@ final class Map implements \Stringable
                 $this->mapId,
                 $markerId,
                 $mapboxId,
+                $addedBy,
                 $name,
                 $address,
                 $description,
@@ -244,6 +235,7 @@ final class Map implements \Stringable
                 $location,
                 $categories,
                 $hideOnMapAccessibleThroughLink,
+                $addedAt,
             )
         );
     }
@@ -263,24 +255,16 @@ final class Map implements \Stringable
         bool $hideOnMapAccessibleThroughLink,
     ): void {
         $markerId = new MarkerId($markerId);
-        $name = new MarkerName($name);
-        $address = new Address($address);
-        $description = new MarkerDescription($description);
-        $link = new Link($link);
-        $location = new Location($latitude, $longitude);
-        $categories = MarkerCategories::fromCodes(...$categories);
-        $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink);
-
         $marker = $this->getMarkerById($markerId);
 
         $marker->edit(
-            $name,
-            $address,
-            $description,
-            $link,
-            $location,
-            $categories,
-            $hideOnMapAccessibleThroughLink,
+            $name = new MarkerName($name),
+            $address = new Address($address),
+            $description = new MarkerDescription($description),
+            $link = new Link($link),
+            $location = new Location($latitude, $longitude),
+            $categories = MarkerCategories::fromCodes(...$categories),
+            $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
         );
 
         $this->recordEvent(new MarkerEditedOnMap(

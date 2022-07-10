@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\Map;
 
+use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
@@ -21,6 +22,7 @@ final class MarkerAddedToMap implements Event
         public MapId $mapId,
         public MarkerId $markerId,
         public MapboxId $mapboxId,
+        public Username $addedBy,
         public MarkerName $name,
         public Address $address,
         public MarkerDescription $description,
@@ -28,6 +30,7 @@ final class MarkerAddedToMap implements Event
         public Location $location,
         public MarkerCategories $newCategories,
         public HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
+        public \DateTimeInterface $addedAt,
     ) {
     }
 }
