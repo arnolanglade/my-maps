@@ -10,18 +10,8 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 final class MarkerDeletedFromMap implements Event
 {
     public function __construct(
-        private MapId $mapId,
-        private MarkerId $markerId
+        public MapId $mapId,
+        public MarkerId $markerId
     ) {
-    }
-
-    public function mapId(): MapId
-    {
-        return $this->mapId;
-    }
-
-    public function markerId(): MarkerId
-    {
-        return $this->markerId;
     }
 }

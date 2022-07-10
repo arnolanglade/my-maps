@@ -17,60 +17,15 @@ use MyMaps\Libraries\MessageBus\Command\Event;
 final class MarkerEditedOnMap implements Event
 {
     public function __construct(
-        private MapId $mapId,
-        private MarkerId $markerId,
-        private MarkerName $name,
-        private Address $address,
-        private MarkerDescription $description,
-        private Link $link,
-        private Location $location,
-        private MarkerCategories $newCategories,
-        private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
+        public MapId $mapId,
+        public MarkerId $markerId,
+        public MarkerName $name,
+        public Address $address,
+        public MarkerDescription $description,
+        public Link $link,
+        public Location $location,
+        public MarkerCategories $newCategories,
+        public HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
     ) {
-    }
-
-    public function mapId(): MapId
-    {
-        return $this->mapId;
-    }
-
-    public function markerId(): MarkerId
-    {
-        return $this->markerId;
-    }
-
-    public function name(): MarkerName
-    {
-        return $this->name;
-    }
-
-    public function address(): Address
-    {
-        return $this->address;
-    }
-
-    public function description(): MarkerDescription
-    {
-        return $this->description;
-    }
-
-    public function link(): Link
-    {
-        return $this->link;
-    }
-
-    public function location(): Location
-    {
-        return $this->location;
-    }
-
-    public function newCategories(): MarkerCategories
-    {
-        return $this->newCategories;
-    }
-
-    public function hideOnMapAccessibleThroughLink(): HideOnMapAccessibleThroughLink
-    {
-        return $this->hideOnMapAccessibleThroughLink;
     }
 }
