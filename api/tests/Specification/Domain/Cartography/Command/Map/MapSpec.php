@@ -432,55 +432,40 @@ class MapSpec extends ObjectBehavior
     function it checks if another map has the same state()
     {
         $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
-                new CartographersAllowedToEditMap(['Arnaud']),
+            Map::whatever(
+                'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'Pepito',
+                'Bons plans sur Nantes',
+                'Ma vie sur Nantes',
+                ['Arnaud'],
                 false,
-                Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-                new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.21344567'),
-                    new Username('arn0'),
-                    new Location(23.252353245, 43.5432563457),
-                    new MarkerName('marker name'),
-                    new Address('marker address'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('cat1', 'cat2'),
-                    HideOnMapAccessibleThroughLink::no(),
-                    ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
-                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-                ),
+                'city',
+                Marker::whatever(),
             )
         )->shouldReturn(true);
 
         $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-0000-0000-0000-06b159cd484a'),
-                new Username('arn0'),
-                new MapName('Bons plans sur Bordeaux'),
-                new Description('Ma vie sur Bordeaux'),
-                new CartographersAllowedToEditMap(['Laure']),
+            Map::whatever(
+                'e9a01a8a-0000-0000-0000-06b159cd484a',
+                'arn0',
+                'Bons plans sur Bordeaux',
+                'Ma vie sur Bordeaux',
+                ['Laure'],
                 true,
-                Tag::travel(),
-                ['bcb56835-0000-0000-0000-9e3d68fc3247'],
-                new Marker(
-                    new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
-                    new MapboxId('poi.123456789'),
-                    new Username('arn0'),
-                    new Location(23.252353245, 43.5432563457),
-                    new MarkerName('new Bubar'),
-                    new Address('5 Rue Louis Blanc, 44200 Bordeaux'),
-                    new MarkerDescription('new marker description'),
-                    new Link('http://new-url.com'),
-                    MarkerCategories::fromCodes('pub'),
-                    HideOnMapAccessibleThroughLink::no(),
+                'travel',
+                Marker::whatever(
+                    'bcb56835-0000-0000-0000-9e3d68fc3247',
+                    'poi.123456789',
+                    'arn0',
+                    23.252353245, 43.5432563457,
+                    'new Bubar',
+                    '5 Rue Louis Blanc, 44200 Bordeaux',
+                    'new marker description',
+                    'http://new-url.com',
+                    ['pub'],
+                    true,
                     [],
-                    new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
+                    '2021-12-06 14:33:03.262470+0000',
                 )
             )
         )->shouldReturn(false);
