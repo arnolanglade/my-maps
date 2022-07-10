@@ -51,13 +51,13 @@ final class Map implements \Stringable
      * @param string[] $cartographerAllowedToEditMap
      */
     public static function whatever(
-        string $mapId,
-        string $addedBy,
-        string $name,
-        string $description,
-        array $cartographerAllowedToEditMap,
-        bool $accessibleThroughLink,
-        string $tag,
+        string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+        string $addedBy = 'Pepito',
+        string $name = 'Bons plans sur Nantes',
+        string $description = 'Ma vie sur Nantes',
+        array $cartographerAllowedToEditMap = ['Arnaud'],
+        bool $accessibleThroughLink = false,
+        string $tag = 'city',
     ): self {
         $map = new self(
             new MapId($mapId),
