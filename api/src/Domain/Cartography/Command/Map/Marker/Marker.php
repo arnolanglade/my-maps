@@ -31,19 +31,19 @@ final class Marker
      * @param string[] $markerGallery
      */
     public static function whatever(
-        string $markerId,
-        string $mapboxId,
-        string $addedBy,
-        float $latitude,
-        float $longitude,
-        string $name,
-        string $address,
-        string $description,
-        string $link,
-        array $categories,
-        bool $hideOnMapAccessibleThroughLink,
-        array $markerGallery,
-        string $addedAt,
+        string $markerId = 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+        string $mapboxId = 'poi.21344567',
+        string $addedBy = 'arn0',
+        float $latitude = 23.252353245,
+        float $longitude = 43.5432563457,
+        string $name = 'marker name',
+        string $address = 'marker address',
+        string $description = 'marker description',
+        string $link = 'http://url.com',
+        array $categories = ['cat1', 'cat2'],
+        bool $hideOnMapAccessibleThroughLink = false,
+        array $markerGallery = ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+        string $addedAt = '2021-11-06 14:33:03.262470+0000',
     ): self {
         return new self(
             new MarkerId($markerId),
