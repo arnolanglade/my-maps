@@ -98,6 +98,7 @@ class MapSpec extends ObjectBehavior
             ['Arnaud'],
             true,
             'travel',
+            Marker::whatever()
         );
 
         $map->hasSameState(
@@ -109,6 +110,8 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 true,
                 Tag::travel(),
+                [],
+                Marker::whatever(),
             )
         )->shouldReturn(true);
         $map->recordedMessages()->shouldReturn([]);

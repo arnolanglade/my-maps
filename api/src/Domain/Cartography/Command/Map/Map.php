@@ -58,6 +58,7 @@ final class Map implements \Stringable
         array $cartographerAllowedToEditMap = ['Arnaud'],
         bool $accessibleThroughLink = false,
         string $tag = 'city',
+        Marker ...$markers
     ): self {
         $map = new self(
             new MapId($mapId),
@@ -67,6 +68,8 @@ final class Map implements \Stringable
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             $accessibleThroughLink,
             new Tag($tag),
+            [],
+            ...$markers,
         );
 
         $map->eraseRecordedEvents();
