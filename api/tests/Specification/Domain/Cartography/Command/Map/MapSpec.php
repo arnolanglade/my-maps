@@ -136,6 +136,7 @@ class MapSpec extends ObjectBehavior
                 '2021-11-06 14:33:03.262470+0000',
             )
         ))->shouldReturn(true);
+
         $map->areRecordedEventsEmpties()->shouldReturn(true);
     }
 

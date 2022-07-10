@@ -33,18 +33,15 @@ final class Map implements \Stringable
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         private bool $accessibleThroughLink,
         private Tag $tag,
-        /** @var string[] */
+        /**
+         * @phpstan-ignore-next-line
+         *
+         * @var string[]
+         */
         private array $mapGallery = [],
         Marker ...$markers
     ) {
         $this->markers = $markers;
-
-        $this->recordEvent(new MapCreated(
-            $mapId,
-            $name,
-            $description,
-            $cartographersAllowedToEditMap
-        ));
     }
 
     /**
@@ -108,7 +105,7 @@ final class Map implements \Stringable
                     $markers = [];
                 }
 
-                $map = new self(
+                return new self(
                     new MapId($state['mapId']),
                     new Username($state['owner']),
                     new MapName($state['name']),
@@ -124,10 +121,6 @@ final class Map implements \Stringable
                         $markers
                     )
                 );
-
-                $map->eraseRecordedEvents();
-
-                return $map;
             });
     }
 
@@ -143,15 +136,26 @@ final class Map implements \Stringable
         bool $accessibleThroughLink,
         string $tag,
     ): self {
-        return new self(
-            new MapId($mapId),
-            new Username($addedBy),
-            new MapName($name),
-            new Description($description),
-            new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
+        $map = new self(
+            $mapId = new MapId($mapId),
+            $addedBy = new Username($addedBy),
+            $name = new MapName($name),
+            $description = new Description($description),
+            $cartographerAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             $accessibleThroughLink,
-            new Tag($tag),
+            $tag = new Tag($tag),
         );
+
+        $map->recordEvent(new MapCreated(
+            $mapId,
+            $addedBy,
+            $name,
+            $description,
+            $cartographerAllowedToEditMap,
+            $tag,
+        ));
+
+        return $map;
     }
 
     public function id(): MapId
