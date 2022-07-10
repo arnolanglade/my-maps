@@ -40,20 +40,7 @@ class MapSpec extends ObjectBehavior
             false,
             Tag::city(),
             ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-            Marker::whatever(
-                'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
-                'poi.21344567',
-                'arn0',
-                23.252353245, 43.5432563457,
-                'marker name',
-                'marker address',
-                'marker description',
-                'http://url.com',
-                ['cat1', 'cat2'],
-                false,
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
-                '2021-11-06 14:33:03.262470+0000',
-            )
+            Marker::whatever()
         );
     }
 
@@ -109,6 +96,7 @@ class MapSpec extends ObjectBehavior
             'travel',
             Marker::whatever(),
         ))->shouldReturn(true);
+
         $map->recordedMessages()->shouldReturn([]);
     }
 
@@ -216,18 +204,13 @@ class MapSpec extends ObjectBehavior
         $this->hasSameState(
             Map::whatever(
                 markers: Marker::whatever(
-                    'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
-                    'poi.21344567',
-                    'arn0',
-                    25.536562543, 21.64365356,
-                    'Bubar pub',
-                    '15 Rue Louis Blanc, 44200 Nantes',
-                    'new marker description',
-                    'http://url.fr',
-                    ['beer'],
-                    false,
-                    ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
-                    '2021-11-06 14:33:03.262470+0000',
+                    latitude: 25.536562543, longitude:  21.64365356,
+                    name: 'Bubar pub',
+                    address: '15 Rue Louis Blanc, 44200 Nantes',
+                    description: 'new marker description',
+                    link: 'http://url.fr',
+                    categories: ['beer'],
+                    hideOnMapAccessibleThroughLink: false,
                 ),
             )
         )->shouldReturn(true);
@@ -238,7 +221,7 @@ class MapSpec extends ObjectBehavior
     function it raises an error if an unknown marker is edited()
     {
         $this->shouldThrow(\InvalidArgumentException::class)->during('editMarker', [
-            'poi.2134456733654365688673421',
+            'wrong-id',
             'Bubar pub',
             '15 Rue Louis Blanc, 44200 Nantes',
             'new marker description',
@@ -259,7 +242,7 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
 
-    function it edits the map()
+    function it edits the map properties()
     {
         $this->edit(
             'Bons plans sur Bordeaux', 
@@ -278,20 +261,7 @@ class MapSpec extends ObjectBehavior
                 ['Laure', 'Arnaud'],
                 false,
                 'travel',
-                new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.21344567'),
-                    new Username('arn0'),
-                    new Location(23.252353245, 43.5432563457),
-                    new MarkerName('marker name'),
-                    new Address('marker address'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('cat1', 'cat2'),
-                    HideOnMapAccessibleThroughLink::no(),
-                    ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
-                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-                )
+                Marker::whatever()
             )
         )->shouldReturn(true);
 
