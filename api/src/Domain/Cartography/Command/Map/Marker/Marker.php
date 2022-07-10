@@ -27,6 +27,41 @@ final class Marker
     }
 
     /**
+     * @param string[] $categories
+     * @param string[] $markerGallery
+     */
+    public static function whatever(
+        string $markerId,
+        string $mapboxId,
+        string $addedBy,
+        float $latitude,
+        float $longitude,
+        string $name,
+        string $address,
+        string $description,
+        string $link,
+        array $categories,
+        bool $hideOnMapAccessibleThroughLink,
+        array $markerGallery,
+        string $addedAt,
+    ): self {
+        return new self(
+            new MarkerId($markerId),
+            new MapboxId($mapboxId),
+            new Username($addedBy),
+            new Location($latitude, $longitude),
+            new MarkerName($name),
+            new Address($address),
+            new MarkerDescription($description),
+            new Link($link),
+            MarkerCategories::fromCodes(...$categories),
+            new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
+            $markerGallery,
+            new \Safe\DateTimeImmutable($addedAt),
+        );
+    }
+
+    /**
      * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string} $state
      */
     public static function fromState(array $state): self

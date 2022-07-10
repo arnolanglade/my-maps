@@ -46,6 +46,42 @@ class MarkerSpec extends ObjectBehavior
         $this->shouldHaveType(Marker::class);
     }
 
+    function it builds a marker from whatever()
+    {
+        $marker = $this::whatever(
+            'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+            'poi.21344567',
+            'arn0',
+            23.252353245,
+            43.5432563457,
+            'marker name',
+            'marker address',
+            'marker description',
+            'http://url.com',
+            ['cat1', 'cat2'],
+            false,
+            ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+            '2021-11-06 14:33:03.262470+0000',
+        );
+
+        $marker->shouldBeLike(
+            new Marker(
+                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                new MapboxId('poi.21344567'),
+                new Username('arn0'),
+                new Location(23.252353245, 43.5432563457),
+                new MarkerName('marker name'),
+                new Address('marker address'),
+                new MarkerDescription('marker description'),
+                new Link('http://url.com'),
+                MarkerCategories::fromCodes('cat1', 'cat2'),
+                new HideOnMapAccessibleThroughLink(false),
+                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+            )
+        );
+    }
+
     function it builds a marker from state()
     {
         $this::fromState([
