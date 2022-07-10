@@ -40,7 +40,7 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             AccessibleThroughLink::no(),
             Tag::city(),
-            ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+            [],
             Marker::whatever()
         );
     }
@@ -71,6 +71,7 @@ class MapSpec extends ObjectBehavior
             true,
             'travel',
         ))->shouldReturn(true);
+
         $map->hasRecordedEvent(MapCreated::class)->shouldReturn(true);
     }
 
@@ -336,7 +337,7 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             AccessibleThroughLink::no(),
             Tag::city(),
-            ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+            [],
             new Marker(
                 new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                 new MapboxId('poi.21344567'),
@@ -412,7 +413,7 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 AccessibleThroughLink::no(),
                 Tag::city(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                [],
                 new Marker(
                     new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
                     new MapboxId('poi.21344567'),

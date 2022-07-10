@@ -350,16 +350,10 @@ final class Map implements \Stringable
 
     public function hasSameState(Map $map): bool
     {
-        return
-            $this->mapId == $map->mapId &&
-            $this->owner == $map->owner &&
-            $this->name == $map->name &&
-            $this->description == $map->description &&
-            $this->tag == $map->tag &&
-            $this->cartographersAllowedToEditMap == $map->cartographersAllowedToEditMap &&
-            $this->accessibleThroughLink == $map->accessibleThroughLink &&
-            $this->markers == $map->markers
-       ;
+        $that = clone $this;
+        $that->eraseRecordedEvents();
+
+        return $that == $map;
     }
 
     public function __toString(): string
