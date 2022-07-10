@@ -40,19 +40,19 @@ class MapSpec extends ObjectBehavior
             true,
             Tag::city(),
             ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.76574675'),
-                new Username('Pepito'),
-                new Location(12.2679890987, 87.213124322),
-                new MarkerName('Bubar'),
-                new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar'),
-                HideOnMapAccessibleThroughLink::yes(),
+            Marker::whatever(
+                'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+                'poi.76574675',
+                'Pepito',
+                12.2679890987, 87.213124322,
+                'Bubar',
+                '5 Rue Louis Blanc, 44200 Nantes',
+                'marker description',
+                'http://url.com',
+                ['bar'],
+                true,
                 [],
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+                '2021-11-06 14:33:03.262470+0000',
             )
         );
     }
