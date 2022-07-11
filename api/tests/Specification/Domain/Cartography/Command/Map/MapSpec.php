@@ -327,50 +327,6 @@ class MapSpec extends ObjectBehavior
         ]);
     }
 
-    function it gathers all marker categories when it is turned into an array()
-    {
-        $this->beConstructedWith(
-            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-            new Username('Pepito'),
-            new MapName('Bons plans sur Nantes'),
-            new Description('Ma vie sur Nantes'),
-            new CartographersAllowedToEditMap(['Arnaud']),
-            AccessibleThroughLink::no(),
-            Tag::city(),
-            [],
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
-                new Username('arn0'),
-                new Location(23.252353245, 43.5432563457),
-                new MarkerName('marker name'),
-                new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar', 'restaurant'),
-                HideOnMapAccessibleThroughLink::yes(),
-                [],
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-            ),
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3248'),
-                new MapboxId('poi.76574676'),
-                new Username('arn0'),
-                new Location(23.252353245, 43.5432563457),
-                new MarkerName('Bradies'),
-                new Address('marker adress'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('bar', 'pub'),
-                HideOnMapAccessibleThroughLink::yes(),
-                [],
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-            )
-        );
-
-        $this->toState()['markerCategories']->shouldReturn('{bar,pub,restaurant}');
-    }
-
     function it adds assets to the map gallery()
     {
         $this->beConstructedWith(
