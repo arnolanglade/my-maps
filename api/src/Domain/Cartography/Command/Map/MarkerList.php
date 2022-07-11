@@ -17,6 +17,11 @@ final class MarkerList
         $this->markers = $markers;
     }
 
+    public function add(Marker $marker): MarkerList
+    {
+        return new MarkerList($marker, ...$this->markers);
+    }
+
     public function getById(MarkerId $markerId): Marker
     {
         $marker = \current(
@@ -67,6 +72,14 @@ final class MarkerList
                 ])
             ),
             [],
+        );
+    }
+
+    public function toState(): array
+    {
+        return \array_map(
+            fn (Marker $marker) => $marker->toArray(),
+            $this->markers
         );
     }
 }

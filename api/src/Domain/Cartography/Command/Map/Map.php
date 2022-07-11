@@ -25,8 +25,7 @@ final class Map implements \Stringable
 {
     use EventRecorderCapabilities;
 
-    /** @var Marker[] */
-    private array $markers;
+    private MarkerList $markers;
 
     public function __construct(
         private MapId $mapId,
@@ -44,7 +43,7 @@ final class Map implements \Stringable
         private array $mapGallery = [],
         Marker ...$markers
     ) {
-        $this->markers = $markers;
+        $this->markers = new MarkerList(...$markers);
     }
 
     /**
@@ -210,7 +209,7 @@ final class Map implements \Stringable
         bool $hideOnMapAccessibleThroughLink,
         string $addedAt,
     ): void {
-        $this->markers[] = new Marker(
+        $this->markers = $this->markers->add(new Marker(
             $markerId = new MarkerId($markerId),
             $mapboxId = new MapboxId($mapboxId),
             $addedBy = new Username($addedBy),
@@ -223,7 +222,7 @@ final class Map implements \Stringable
             $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
             [],
             $addedAt = new \Safe\DateTimeImmutable($addedAt),
-        );
+        ));
 
         $this->recordEvent(
             new MarkerAddedToMap(
@@ -258,7 +257,7 @@ final class Map implements \Stringable
         bool $hideOnMapAccessibleThroughLink,
     ): void {
         $markerId = new MarkerId($markerId);
-        $marker = $this->getMarkerById($markerId);
+        $marker = $this->markers->getById($markerId);
 
         $marker->edit(
             $name = new MarkerName($name),
@@ -285,22 +284,14 @@ final class Map implements \Stringable
 
     public function deleteMarker(MarkerId $markerId): void
     {
-        $this->markers = \array_filter(
-            $this->markers,
-            fn (Marker $marker) => !$marker->equals($markerId)
-        );
+        $this->markers = $this->markers->remove($markerId);
 
         $this->recordEvent(new MarkerDeletedFromMap($this->mapId, $markerId));
     }
 
     public function hasMarker(MarkerId $markerId): bool
     {
-        $foundMarker = \array_filter(
-            $this->markers,
-            fn (Marker $marker) => $marker->equals($markerId)
-        );
-
-        return 1 === \count($foundMarker);
+        return $this->markers->has($markerId);
     }
 
     public function isEditableBy(Username $addedBy): bool
@@ -326,7 +317,7 @@ final class Map implements \Stringable
      */
     public function associateAssetsToMarker(string $markerId, array $assets): void
     {
-        $marker = $this->getMarkerById(new MarkerId($markerId));
+        $marker = $this->markers->getById(new MarkerId($markerId));
         $marker->addAssetsToMarkerGallery($assets);
     }
 
@@ -344,10 +335,7 @@ final class Map implements \Stringable
             'accessibleThroughLink' => $this->accessibleThroughLink->toState(),
             'tag' => $this->tag->toState(),
             'markerCategories' => $this->toMarkerCategoriesState(),
-            'markers' => \array_map(
-                fn (Marker $marker) => $marker->toArray(),
-                $this->markers
-            ),
+            'markers' => $this->markers->toState(),
         ];
     }
 
@@ -366,33 +354,6 @@ final class Map implements \Stringable
 
     private function toMarkerCategoriesState(): string
     {
-        $markerCategories = \array_reduce(
-            $this->markers,
-            fn (array $markerCategories, Marker $marker) => \array_values(
-                \array_unique([
-                    ...$marker->markerCategoriesCode(),
-                    ...$markerCategories,
-                ])
-            ),
-            [],
-        );
-
-        return '{'.implode(',', $markerCategories).'}';
-    }
-
-    private function getMarkerById(MarkerId $markerId): Marker
-    {
-        $marker = \current(
-            \array_filter(
-                $this->markers,
-                fn (Marker $marker) => $marker->equals($markerId)
-            )
-        );
-
-        if (false === $marker) {
-            throw new \InvalidArgumentException('The marker does not exist.');
-        }
-
-        return $marker;
+        return '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}';
     }
 }

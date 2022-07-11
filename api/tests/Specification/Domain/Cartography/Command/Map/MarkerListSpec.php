@@ -19,6 +19,16 @@ class MarkerListSpec extends ObjectBehavior
         $this->shouldHaveType(MarkerList::class);
     }
 
+    function it adds a marker to the list()
+    {
+        $marker = Marker::whatever(markerId: 'id3');
+        $this->add($marker)->shouldBeLike(new MarkerList(
+            $marker,
+            Marker::whatever(markerId: 'id1'),
+            Marker::whatever(markerId: 'id2'),
+        ));
+    }
+
     function it gets a marker by its id()
     {
         $this->getById(new MarkerId('id2'))->shouldBeLike(Marker::whatever(markerId: 'id2'));
@@ -53,5 +63,10 @@ class MarkerListSpec extends ObjectBehavior
         );
 
         $this->getMarkerCategoryCodes()->shouldReturn(['restaurant', 'pub', 'bar']);
+    }
+
+    function it turns the marker list a its state representation()
+    {
+        $this->toState()->shouldHaveCount(2);
     }
 }
