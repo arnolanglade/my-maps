@@ -75,6 +75,9 @@ final class MarkerList
         );
     }
 
+    /**
+     * @return array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string, markerGallery: string}>
+     */
     public function toState(): array
     {
         return \array_map(
