@@ -330,6 +330,18 @@ class MapSpec extends ObjectBehavior
                     'markerGallery' => '{fe636f43-a6aa-4b74-a1d4-fd9935403aaf}',
                 ],
             ],
+            'mapGallery' => [
+                [
+                    'assetId' => '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+                    'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
+                    'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+                    'filename' => 'my-photo.jpg',
+                    'width' => 200,
+                    'height' => 300,
+                    'addedBy' => 'arn0',
+                    'tookAt' => '2022-12-15 00:00:00',
+                ]
+            ],
         ]);
     }
 
