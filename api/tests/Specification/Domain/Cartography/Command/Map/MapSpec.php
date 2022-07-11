@@ -24,6 +24,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerAddedToMap;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDeletedFromMap;
+use MyMaps\Domain\Cartography\Command\Map\MarkerList;
 use MyMaps\Domain\Cartography\Command\Map\Tag;
 use PhpSpec\ObjectBehavior;
 use Webmozart\Assert\Assert;
@@ -41,7 +42,7 @@ class MapSpec extends ObjectBehavior
             AccessibleThroughLink::no(),
             Tag::city(),
             [],
-            Marker::whatever()
+            new MarkerList(Marker::whatever()),
         );
     }
 
@@ -153,6 +154,7 @@ class MapSpec extends ObjectBehavior
             AccessibleThroughLink::no(),
             Tag::city(),
             [],
+            MarkerList::empty(),
         );
 
         $this->addMarker(
@@ -338,6 +340,7 @@ class MapSpec extends ObjectBehavior
             AccessibleThroughLink::yes(),
             Tag::city(),
             [],
+            MarkerList::empty(),
         );
 
         $this->addAssetsToMapGallery('ffd71981-591b-4e86-926d-b37ec19661f3')->shouldReturn(null);
@@ -352,6 +355,7 @@ class MapSpec extends ObjectBehavior
                 AccessibleThroughLink::yes(),
                 Tag::city(),
                 ['ffd71981-591b-4e86-926d-b37ec19661f3'],
+                MarkerList::empty(),
             )
         )->shouldReturn(true);
     }
@@ -370,19 +374,21 @@ class MapSpec extends ObjectBehavior
                 AccessibleThroughLink::no(),
                 Tag::city(),
                 [],
-                new Marker(
-                    new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                    new MapboxId('poi.21344567'),
-                    new Username('arn0'),
-                    new Location(23.252353245, 43.5432563457),
-                    new MarkerName('marker name'),
-                    new Address('marker address'),
-                    new MarkerDescription('marker description'),
-                    new Link('http://url.com'),
-                    MarkerCategories::fromCodes('cat1', 'cat2'),
-                    HideOnMapAccessibleThroughLink::no(),
-                    ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-                    new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+                new MarkerList(
+                    new Marker(
+                        new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
+                        new MapboxId('poi.21344567'),
+                        new Username('arn0'),
+                        new Location(23.252353245, 43.5432563457),
+                        new MarkerName('marker name'),
+                        new Address('marker address'),
+                        new MarkerDescription('marker description'),
+                        new Link('http://url.com'),
+                        MarkerCategories::fromCodes('cat1', 'cat2'),
+                        HideOnMapAccessibleThroughLink::no(),
+                        ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
+                        new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+                    )
                 )
             )
         )->shouldReturn(true);

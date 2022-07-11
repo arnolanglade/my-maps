@@ -25,8 +25,6 @@ final class Map implements \Stringable
 {
     use EventRecorderCapabilities;
 
-    private MarkerList $markers;
-
     public function __construct(
         private MapId $mapId,
         private Username $owner,
@@ -40,10 +38,9 @@ final class Map implements \Stringable
          *
          * @var string[]
          */
-        private array $mapGallery = [],
-        Marker ...$markers
+        private array $mapGallery,
+        private MarkerList $markers
     ) {
-        $this->markers = new MarkerList(...$markers);
     }
 
     /**
@@ -68,7 +65,7 @@ final class Map implements \Stringable
             new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
             [],
-            ...\array_values($markers),
+            new MarkerList(...\array_values($markers)),
         );
 
         $map->eraseRecordedEvents();
@@ -109,12 +106,12 @@ final class Map implements \Stringable
                     new AccessibleThroughLink($state['accessibleThroughLink']),
                     new Tag($state['tag']),
                     [],
-                    ...\array_map(
+                    new MarkerList(...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
                         /* @phpstan-ignore-next-line */
                         $markers
-                    )
+                    ))
                 );
             });
     }
@@ -139,6 +136,8 @@ final class Map implements \Stringable
             $cartographerAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             $accessibleThroughLink = new AccessibleThroughLink($accessibleThroughLink),
             $tag = new Tag($tag),
+            [],
+            MarkerList::empty(),
         );
 
         $map->recordEvent(new MapCreated(
