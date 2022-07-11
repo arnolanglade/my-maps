@@ -151,18 +151,6 @@ class MapSpec extends ObjectBehavior
 
     function it adds marker to the map()
     {
-        $this->beConstructedWith(
-            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-            new Username('Pepito'),
-            new MapName('Bons plans sur Nantes'),
-            new Description('Ma vie sur Nantes'),
-            new CartographersAllowedToEditMap(['Arnaud']),
-            AccessibleThroughLink::no(),
-            Tag::city(),
-            [],
-            MarkerList::empty(),
-        );
-
         $this->addMarker(
             '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
             'arn0',
@@ -194,6 +182,7 @@ class MapSpec extends ObjectBehavior
                     [],
                     '2021-12-06 14:33:03.262470+0000',
                 ),
+                Marker::whatever(),
             ])
         )->shouldReturn(true);
 
