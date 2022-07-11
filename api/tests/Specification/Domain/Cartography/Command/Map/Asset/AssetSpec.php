@@ -47,7 +47,8 @@ class AssetSpec extends ObjectBehavior
                         'Width' => 200,
                         'Height' => 300,
                     ],
-                    'DateTimeOriginal' => '15-12-2022'
+                    'DateTimeOriginal' => '15-12-2022',
+                    'Orientation' => 1,
                 ]
             ),
         );
@@ -63,7 +64,8 @@ class AssetSpec extends ObjectBehavior
                     'Width' => 200,
                     'Height' => 300,
                 ],
-                'DateTimeOriginal' => '15-12-2022'
+                'DateTimeOriginal' => '15-12-2022',
+                'Orientation' => 1,
             ]
         )->shouldBeLike($asset);
         $this::whatever()->shouldBeLike($asset);

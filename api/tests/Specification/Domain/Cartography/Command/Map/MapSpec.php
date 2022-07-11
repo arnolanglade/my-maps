@@ -373,8 +373,8 @@ class MapSpec extends ObjectBehavior
 
         $this->hasSameState(
             Map::whatever(
-                mapGallery: [$asset],
                 markers: [Marker::whatever()],
+                mapGallery: [$asset],
             )
         )->shouldReturn(true);
     }

@@ -48,7 +48,7 @@ final class Map implements \Stringable
     /**
      * @param string[] $cartographerAllowedToEditMap
      * @param Marker[] $markers
-     * @param Asset[] $mapGallery
+     * @param Asset[]  $mapGallery
      */
     public static function whatever(
         string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
@@ -307,7 +307,7 @@ final class Map implements \Stringable
         return false;
     }
 
-    public function addAssets(Asset $asset)
+    public function addAssets(Asset $asset): void
     {
         $this->mapGallery = $this->mapGallery->add($asset);
     }
