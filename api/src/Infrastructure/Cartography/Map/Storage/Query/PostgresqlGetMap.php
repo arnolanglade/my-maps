@@ -86,24 +86,8 @@ class PostgresqlGetMap implements GetMap
             foreach ($marker['markerGallery'] as $assetId) {
                 /* @phpstan-ignore-next-line */
                 $asset = $this->fetchAssetFilename($assetId);
-                $thumbnailUrl = $this->router->generate(
-                    'open_asset',
-                    [
-                        'mapId' => $mapId,
-                        'filter' => 'thumbnail',
-                        'filename' => $asset['filename'],
-                    ],
-                    UrlGeneratorInterface::ABSOLUTE_URL
-                );
-                $previewUrl = $this->router->generate(
-                    'open_asset',
-                    [
-                        'mapId' => $mapId,
-                        'filter' => 'preview',
-                        'filename' => $asset['filename'],
-                    ],
-                    UrlGeneratorInterface::ABSOLUTE_URL
-                );
+                $thumbnailUrl = $this->generateAssetRoute($mapId, $asset['filename'], 'thumbnail');
+                $previewUrl = $this->generateAssetRoute($mapId, $asset['filename'], 'preview');
                 /* @phpstan-ignore-next-line */
                 $assets[$marker['markerId']][$assetId] = [
                     'thumbnail' => $thumbnailUrl,
@@ -144,5 +128,18 @@ class PostgresqlGetMap implements GetMap
         }
 
         throw new \LogicException('SQL query failed');
+    }
+
+    private function generateAssetRoute(string $mapId, string $filename, string $filter): string
+    {
+        return $this->router->generate(
+            'open_asset',
+            [
+                'mapId' => $mapId,
+                'filter' => $filter,
+                'filename' => $filename,
+            ],
+            UrlGeneratorInterface::ABSOLUTE_URL
+        );
     }
 }
