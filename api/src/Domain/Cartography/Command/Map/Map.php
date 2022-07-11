@@ -45,6 +45,7 @@ final class Map implements \Stringable
 
     /**
      * @param string[] $cartographerAllowedToEditMap
+     * @param Marker[] $markers
      */
     public static function whatever(
         string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
@@ -54,7 +55,7 @@ final class Map implements \Stringable
         array $cartographerAllowedToEditMap = ['Arnaud'],
         bool $accessibleThroughLink = false,
         string $tag = 'city',
-        Marker ...$markers
+        array $markers = [],
     ): self {
         $map = new self(
             new MapId($mapId),
@@ -65,7 +66,7 @@ final class Map implements \Stringable
             new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
             [],
-            new MarkerList(...\array_values($markers)),
+            new MarkerList(...$markers),
         );
 
         $map->eraseRecordedEvents();

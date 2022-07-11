@@ -86,7 +86,9 @@ class MapSpec extends ObjectBehavior
             ['Arnaud'],
             true,
             'travel',
-            Marker::whatever()
+            [
+                Marker::whatever(),
+            ]
         );
 
         $map->hasSameState(Map::whatever(
@@ -97,7 +99,9 @@ class MapSpec extends ObjectBehavior
             ['Arnaud'],
             true,
             'travel',
-            Marker::whatever(),
+            [
+                Marker::whatever(),
+            ]
         ))->shouldReturn(true);
 
         $map->recordedMessages()->shouldReturn([]);
@@ -124,20 +128,22 @@ class MapSpec extends ObjectBehavior
             ['Arnaud', 'Laure'],
             false,
             'city',
-            Marker::whatever(
-                'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
-                'poi.21344567',
-                'arn0',
-                23.252353245, 43.5432563457,
-                'Bubar',
-                '5 Rue Louis Blanc, 44200 Nantes',
-                'marker description',
-                'http://url.com',
-                ['bar'],
-                false,
-                [],
-                '2021-11-06 14:33:03.262470+0000',
-            )
+            [
+                Marker::whatever(
+                    'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+                    'poi.21344567',
+                    'arn0',
+                    23.252353245, 43.5432563457,
+                    'Bubar',
+                    '5 Rue Louis Blanc, 44200 Nantes',
+                    'marker description',
+                    'http://url.com',
+                    ['bar'],
+                    false,
+                    [],
+                    '2021-11-06 14:33:03.262470+0000',
+                ),
+            ]
         ))->shouldReturn(true);
 
         $map->areRecordedEventsEmpties()->shouldReturn(true);
@@ -173,20 +179,22 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(null);
 
         $this->hasSameState(Map::whatever(
-            markers: Marker::whatever(
-                '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
-                'poi.21344567',
-                'arn0',
-                23.252353245, 43.5432563457,
-                'Bubar',
-                '5 Rue Louis Blanc, 44200 Nantes',
-                'marker description',
-                'http://url.com',
-                ['bar'],
-                false,
-                [],
-                '2021-12-06 14:33:03.262470+0000',
-            ))
+            markers: [
+                Marker::whatever(
+                    '1342dc2e-dd40-4ef4-ba68-9f9fb40a2554',
+                    'poi.21344567',
+                    'arn0',
+                    23.252353245, 43.5432563457,
+                    'Bubar',
+                    '5 Rue Louis Blanc, 44200 Nantes',
+                    'marker description',
+                    'http://url.com',
+                    ['bar'],
+                    false,
+                    [],
+                    '2021-12-06 14:33:03.262470+0000',
+                ),
+            ])
         )->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
@@ -208,15 +216,17 @@ class MapSpec extends ObjectBehavior
 
         $this->hasSameState(
             Map::whatever(
-                markers: Marker::whatever(
-                    latitude: 25.536562543, longitude:  21.64365356,
-                    name: 'Bubar pub',
-                    address: '15 Rue Louis Blanc, 44200 Nantes',
-                    description: 'new marker description',
-                    link: 'http://url.fr',
-                    categories: ['beer'],
-                    hideOnMapAccessibleThroughLink: false,
-                ),
+                markers: [
+                    Marker::whatever(
+                        latitude: 25.536562543, longitude:  21.64365356,
+                        name: 'Bubar pub',
+                        address: '15 Rue Louis Blanc, 44200 Nantes',
+                        description: 'new marker description',
+                        link: 'http://url.fr',
+                        categories: ['beer'],
+                        hideOnMapAccessibleThroughLink: false,
+                    ),
+                ],
             )
         )->shouldReturn(true);
 
@@ -266,7 +276,9 @@ class MapSpec extends ObjectBehavior
                 ['Laure', 'Arnaud'],
                 false,
                 'travel',
-                Marker::whatever()
+                [
+                    Marker::whatever()
+                ]
             )
         )->shouldReturn(true);
 
@@ -396,7 +408,7 @@ class MapSpec extends ObjectBehavior
 
     function it returns true if another map has the same state()
     {
-        $this->hasSameState(Map::whatever(markers: Marker::whatever()))->shouldReturn(true);
+        $this->hasSameState(Map::whatever(markers: [Marker::whatever()]))->shouldReturn(true);
     }
 
     function it returns false if another map does not have the same state()
@@ -410,20 +422,22 @@ class MapSpec extends ObjectBehavior
                 ['Laure'],
                 true,
                 'travel',
-                Marker::whatever(
-                    'bcb56835-0000-0000-0000-9e3d68fc3247',
-                    'poi.123456789',
-                    'arn0',
-                    23.252353245, 43.5432563457,
-                    'new Bubar',
-                    '5 Rue Louis Blanc, 44200 Bordeaux',
-                    'new marker description',
-                    'http://new-url.com',
-                    ['pub'],
-                    true,
-                    [],
-                    '2021-12-06 14:33:03.262470+0000',
-                )
+                [
+                    Marker::whatever(
+                        'bcb56835-0000-0000-0000-9e3d68fc3247',
+                        'poi.123456789',
+                        'arn0',
+                        23.252353245, 43.5432563457,
+                        'new Bubar',
+                        '5 Rue Louis Blanc, 44200 Bordeaux',
+                        'new marker description',
+                        'http://new-url.com',
+                        ['pub'],
+                        true,
+                        [],
+                        '2021-12-06 14:33:03.262470+0000',
+                    )
+                ],
             )
         )->shouldReturn(false);
     }
