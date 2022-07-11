@@ -95,13 +95,6 @@ final class Map implements \Stringable
                 ]
             ))->toObject(function (array $state) {
                 try {
-                    /** @var string[] $cartographersAllowedToEditMap */
-                    $cartographersAllowedToEditMap = \Safe\json_decode($state['cartographersAllowedToEditMap'] ?? '[]');
-                } catch (\Throwable) {
-                    $cartographersAllowedToEditMap = [];
-                }
-
-                try {
                     $markers = \Safe\json_decode($state['markers'], true);
                 } catch (\Throwable) {
                     $markers = [];
@@ -112,7 +105,7 @@ final class Map implements \Stringable
                     new Username($state['owner']),
                     new MapName($state['name']),
                     new Description($state['description']),
-                    new CartographersAllowedToEditMap($cartographersAllowedToEditMap),
+                    CartographersAllowedToEditMap::fromState($state['cartographersAllowedToEditMap'] ?? '[]'),
                     new AccessibleThroughLink($state['accessibleThroughLink']),
                     new Tag($state['tag']),
                     [],

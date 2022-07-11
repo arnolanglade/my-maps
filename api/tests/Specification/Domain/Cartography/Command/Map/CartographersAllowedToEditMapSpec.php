@@ -18,6 +18,11 @@ class CartographersAllowedToEditMapSpec extends ObjectBehavior
         $this->shouldHaveType(CartographersAllowedToEditMap::class);
     }
 
+    function it creates cartographers allowed to edit map from the state()
+    {
+        $this::fromState('["Arnaud","Laure"]')->shouldBeLike(new CartographersAllowedToEditMap(['Arnaud','Laure']));
+    }
+
     function it checks cartographer allowed to edit map contains a a cartographer()
     {
         $this->contains(new Username('Pepito'))->shouldReturn(true);

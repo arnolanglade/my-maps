@@ -15,6 +15,12 @@ final class CartographersAllowedToEditMap implements \Stringable
     {
     }
 
+    public static function fromState(string $state): CartographersAllowedToEditMap
+    {
+        /* @phpstan-ignore-next-line */
+        return new self(\Safe\json_decode($state, true));
+    }
+
     public function contains(Username $username): bool
     {
         return \in_array((string) $username, $this->cartographers);
