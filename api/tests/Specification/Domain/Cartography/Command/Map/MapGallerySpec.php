@@ -30,4 +30,9 @@ class MapGallerySpec extends ObjectBehavior
             Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'),
         ));
     }
+
+    function it turns the marker list a its state representation()
+    {
+        $this->toState()->shouldHaveCount(1);
+    }
 }

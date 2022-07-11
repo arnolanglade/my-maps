@@ -304,6 +304,19 @@ class MapSpec extends ObjectBehavior
 
     function it turns an map into an array()
     {
+        $this->beConstructedWith(
+            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
+            new Username('Pepito'),
+            new MapName('Bons plans sur Nantes'),
+            new Description('Ma vie sur Nantes'),
+            new CartographersAllowedToEditMap(['Arnaud']),
+            AccessibleThroughLink::no(),
+            Tag::city(),
+            [],
+            new MarkerList(Marker::whatever()),
+            new MapGallery(Asset::whatever()),
+        );
+
         $this->toState()->shouldReturn([
             'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
             'owner' => 'Pepito',

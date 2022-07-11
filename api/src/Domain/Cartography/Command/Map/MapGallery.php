@@ -25,4 +25,15 @@ final class MapGallery
     {
         return new MapGallery($asset, ...$this->asset);
     }
+
+    /**
+     * @return array<int, array{path: string, mapId: string, filename: string, width: int, height: int, addedBy: string}>
+     */
+    public function toState(): array
+    {
+        return \array_map(
+            fn (Asset $asset) => $asset->toState(),
+            $this->asset
+        );
+    }
 }

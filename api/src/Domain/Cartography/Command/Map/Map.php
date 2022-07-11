@@ -341,6 +341,7 @@ final class Map implements \Stringable
             'tag' => $this->tag->toState(),
             'markerCategories' => '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}',
             'markers' => $this->markers->toState(),
+            'mapGallery' => $this->mapGallery->toState(),
         ];
     }
 
