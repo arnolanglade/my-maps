@@ -17,7 +17,12 @@ final class MarkerList
         $this->markers = $markers;
     }
 
-    public function add(Marker $marker): MarkerList
+    public static function empty(): self
+    {
+        return new MarkerList();
+    }
+
+    public function add(Marker $marker): self
     {
         return new MarkerList($marker, ...$this->markers);
     }
@@ -48,7 +53,7 @@ final class MarkerList
         return 1 === \count($foundMarker);
     }
 
-    public function remove(MarkerId $markerId): MarkerList
+    public function remove(MarkerId $markerId): self
     {
         return new self(
             ...\array_filter(

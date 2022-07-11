@@ -19,6 +19,11 @@ class MarkerListSpec extends ObjectBehavior
         $this->shouldHaveType(MarkerList::class);
     }
 
+    function it create an empty marker list()
+    {
+        $this::empty()->shouldBeLike(new MarkerList());
+    }
+
     function it adds a marker to the list()
     {
         $marker = Marker::whatever(markerId: 'id3');
