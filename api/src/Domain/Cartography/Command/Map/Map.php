@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
@@ -47,6 +48,7 @@ final class Map implements \Stringable
     /**
      * @param string[] $cartographerAllowedToEditMap
      * @param Marker[] $markers
+     * @param Asset[] $mapGallery
      */
     public static function whatever(
         string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
@@ -116,7 +118,7 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    new MapGallery(/*$state['mapGallery']*/),
+                    new MapGallery(/* $state['mapGallery'] */),
                 );
             });
     }
