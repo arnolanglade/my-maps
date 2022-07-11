@@ -38,8 +38,9 @@ final class Map implements \Stringable
          *
          * @var string[]
          */
-        private array $mapGallery,
-        private MarkerList $markers
+        private array $oldmapGallery,
+        private MarkerList $markers,
+        private MapGallery $mapGallery,
     ) {
     }
 
@@ -56,6 +57,7 @@ final class Map implements \Stringable
         bool $accessibleThroughLink = false,
         string $tag = 'city',
         array $markers = [],
+        array $mapGallery = [],
     ): self {
         $map = new self(
             new MapId($mapId),
@@ -65,8 +67,9 @@ final class Map implements \Stringable
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
-            [],
+            [], // todo: remove
             new MarkerList(...$markers),
+            new MapGallery(...$mapGallery),
         );
 
         $map->eraseRecordedEvents();
@@ -112,7 +115,8 @@ final class Map implements \Stringable
                         fn (array $marker): Marker => Marker::fromState($marker),
                         /* @phpstan-ignore-next-line */
                         $markers
-                    ))
+                    )),
+                    new MapGallery(/*$state['mapGallery']*/),
                 );
             });
     }
@@ -139,6 +143,7 @@ final class Map implements \Stringable
             $tag = new Tag($tag),
             [],
             MarkerList::empty(),
+            MapGallery::empty(),
         );
 
         $map->recordEvent(new MapCreated(
@@ -302,7 +307,7 @@ final class Map implements \Stringable
 
     public function addAssetsToMapGallery(string $assetId): void
     {
-        $this->mapGallery[] = $assetId;
+        $this->oldmapGallery[] = $assetId;
     }
 
     /**

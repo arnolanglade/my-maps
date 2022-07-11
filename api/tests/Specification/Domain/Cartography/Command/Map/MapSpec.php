@@ -4,10 +4,12 @@ namespace Specification\MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\AccessibleThroughLink;
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
 use MyMaps\Domain\Cartography\Command\Map\Description;
 use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapCreated;
+use MyMaps\Domain\Cartography\Command\Map\MapGallery;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\MapEdited;
@@ -43,6 +45,7 @@ class MapSpec extends ObjectBehavior
             Tag::city(),
             [],
             new MarkerList(Marker::whatever()),
+            MapGallery::empty(),
         );
     }
 
@@ -342,6 +345,7 @@ class MapSpec extends ObjectBehavior
             Tag::city(),
             [],
             MarkerList::empty(),
+            MapGallery::empty(),
         );
 
         $this->addAssetsToMapGallery('ffd71981-591b-4e86-926d-b37ec19661f3')->shouldReturn(null);
@@ -357,6 +361,7 @@ class MapSpec extends ObjectBehavior
                 Tag::city(),
                 ['ffd71981-591b-4e86-926d-b37ec19661f3'],
                 MarkerList::empty(),
+                MapGallery::empty(),
             )
         )->shouldReturn(true);
     }
@@ -390,7 +395,8 @@ class MapSpec extends ObjectBehavior
                         ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
                         new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
                     )
-                )
+                ),
+                MapGallery::empty(),
             )
         )->shouldReturn(true);
     }
