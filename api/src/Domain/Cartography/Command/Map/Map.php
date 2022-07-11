@@ -334,7 +334,7 @@ final class Map implements \Stringable
             'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
             'accessibleThroughLink' => $this->accessibleThroughLink->toState(),
             'tag' => $this->tag->toState(),
-            'markerCategories' => $this->toMarkerCategoriesState(),
+            'markerCategories' => '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}',
             'markers' => $this->markers->toState(),
         ];
     }
@@ -350,10 +350,5 @@ final class Map implements \Stringable
     public function __toString(): string
     {
         return (string) $this->name;
-    }
-
-    private function toMarkerCategoriesState(): string
-    {
-        return '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}';
     }
 }
