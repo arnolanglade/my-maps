@@ -341,10 +341,10 @@ final class Map implements \Stringable
 
     public function hasSameState(Map $map): bool
     {
-        $that = clone $this;
-        $that->eraseRecordedEvents();
+        $mapWithoutEvent = clone $this;
+        $mapWithoutEvent->eraseRecordedEvents();
 
-        return $that == $map;
+        return $mapWithoutEvent == $map;
     }
 
     public function __toString(): string
