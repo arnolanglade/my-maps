@@ -333,7 +333,7 @@ class MapSpec extends ObjectBehavior
         ]);
     }
 
-    function it adds assets to the map gallery()
+    function it adds assets to the map gallery old()
     {
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
@@ -362,6 +362,19 @@ class MapSpec extends ObjectBehavior
                 ['ffd71981-591b-4e86-926d-b37ec19661f3'],
                 MarkerList::empty(),
                 MapGallery::empty(),
+            )
+        )->shouldReturn(true);
+    }
+
+    function it adds assets to the map gallery()
+    {
+        $asset = Asset::whatever();
+        $this->addAssets($asset)->shouldReturn(null);
+
+        $this->hasSameState(
+            Map::whatever(
+                mapGallery: [$asset],
+                markers: [Marker::whatever()],
             )
         )->shouldReturn(true);
     }
