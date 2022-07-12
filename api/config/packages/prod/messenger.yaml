@@ -6,4 +6,4 @@ framework:
                 options:
                     auto_setup: false
         routing:
-            MyMaps\Domain\Cartography\Command\Map\UseCase\AddAssetToMapGallery: async
+            MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery: async
