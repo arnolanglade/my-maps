@@ -31,8 +31,25 @@ class MapGallerySpec extends ObjectBehavior
         ));
     }
 
-    function it turns the marker list a its state representation()
+    function it turns the marker list into its state representation()
     {
-        $this->toState()->shouldHaveCount(1);
+        $this->toState()->shouldReturn([
+            'mapGallery' => [
+                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')->toState(),
+            ],
+            'assetToCreate' => [],
+        ]);
+    }
+
+    function it turns the marker list with an added asset into its state representation()
+    {
+        $this->add(Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'));
+
+        $this->toState()->shouldReturn([
+            'mapGallery' => [
+                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')->toState(),
+            ],
+            'assetToCreate' => ['3b83d6bf-c65a-490b-9382-7cef645922f0'],
+        ]);
     }
 }

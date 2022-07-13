@@ -10,6 +10,8 @@ final class MapGallery
 {
     /** @var Asset[] */
     private array $asset;
+    /** @var string[] */
+    private array $addedAsset = [];
 
     public function __construct(Asset ...$asset)
     {
@@ -23,6 +25,8 @@ final class MapGallery
 
     public function add(Asset $asset): self
     {
+        $this->addedAsset[] = (string) $asset->id();
+
         return new MapGallery($asset, ...$this->asset);
     }
 
@@ -31,9 +35,12 @@ final class MapGallery
      */
     public function toState(): array
     {
-        return \array_map(
-            fn (Asset $asset) => $asset->toState(),
-            $this->asset
-        );
+        return [
+            'mapGallery' => \array_map(
+                fn (Asset $asset) => $asset->toState(),
+                $this->asset
+            ),
+            'assetToCreate' => $this->addedAsset,
+        ];
     }
 }

@@ -304,6 +304,9 @@ class MapSpec extends ObjectBehavior
 
     function it turns an map into an array()
     {
+        $mapGallery = new MapGallery(Asset::whatever());
+        $markerList = new MarkerList(Marker::whatever());
+
         $this->beConstructedWith(
             new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
             new Username('Pepito'),
@@ -313,49 +316,23 @@ class MapSpec extends ObjectBehavior
             AccessibleThroughLink::no(),
             Tag::city(),
             [],
-            new MarkerList(Marker::whatever()),
-            new MapGallery(Asset::whatever()),
+            $markerList,
+            $mapGallery,
         );
 
-        $this->toState()->shouldReturn([
-            'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
-            'owner' => 'Pepito',
-            'name' => 'Bons plans sur Nantes',
-            'description' => 'Ma vie sur Nantes',
-            'cartographersAllowedToEditMap' => '{Arnaud}',
-            'accessibleThroughLink' => false,
-            'tag' => 'city',
-            'markerCategories' => '{cat1,cat2}',
-            'markers' => [
-                [
-                    'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
-                    'mapboxId' => 'poi.21344567',
-                    'latitude' => 23.252353245,
-                    'longitude' => 43.5432563457,
-                    'name' => 'marker name',
-                    'address' => 'marker address',
-                    'description' => 'marker description',
-                    'link' => 'http://url.com',
-                    'categories' => "{cat1,cat2}",
-                    'addedBy' => "arn0",
-                    'hideOnMapAccessibleThroughLink' => false,
-                    'addedAt' => '2021-11-06 14:33:03.262470+0000',
-                    'markerGallery' => '{fe636f43-a6aa-4b74-a1d4-fd9935403aaf}',
-                ],
-            ],
-            'mapGallery' => [
-                [
-                    'assetId' => '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-                    'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
-                    'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-                    'filename' => 'my-photo.jpg',
-                    'width' => 200,
-                    'height' => 300,
-                    'addedBy' => 'arn0',
-                    'tookAt' => '2022-12-15 00:00:00',
-                ]
-            ],
-        ]);
+        $this->toState()->shouldReturn(
+            [
+                'mapId' => 'e9a01a8a-9d40-476e-a946-06b159cd484a',
+                'owner' => 'Pepito',
+                'name' => 'Bons plans sur Nantes',
+                'description' => 'Ma vie sur Nantes',
+                'cartographersAllowedToEditMap' => '{Arnaud}',
+                'accessibleThroughLink' => false,
+                'tag' => 'city',
+                'markerCategories' => '{cat1,cat2}',
+                'markers' => $markerList->toState(),
+            ] + $mapGallery->toState()
+        );
     }
 
     function it adds assets to the map gallery old()

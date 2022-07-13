@@ -102,6 +102,11 @@ class AssetSpec extends ObjectBehavior
         ));
     }
 
+    function it has an id()
+    {
+        $this->id()->shouldBeLike(new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'));
+    }
+
     function it is initializable()
     {
         $this->shouldHaveType(Asset::class);

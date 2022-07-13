@@ -68,6 +68,11 @@ final class Asset
         );
     }
 
+    public function id(): AssetId
+    {
+        return $this->assetId;
+    }
+
     public function path(): string
     {
         return "maps/{$this->mapId}/{$this->filename}";
