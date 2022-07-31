@@ -327,11 +327,6 @@ final class Map implements \Stringable
         $this->mapGallery = $this->mapGallery->add($asset);
     }
 
-    public function addAssetsToMapGallery(string $assetId): void
-    {
-        $this->oldmapGallery[] = $assetId;
-    }
-
     /**
      * @param string[] $assets
      */

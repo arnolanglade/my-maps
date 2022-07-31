@@ -336,39 +336,6 @@ class MapSpec extends ObjectBehavior
         );
     }
 
-    function it adds assets to the map gallery old()
-    {
-        $this->beConstructedWith(
-            new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-            new Username('Pepito'),
-            new MapName('Bons plans sur Nantes'),
-            new Description('Ma vie sur Nantes'),
-            new CartographersAllowedToEditMap(['Arnaud']),
-            AccessibleThroughLink::yes(),
-            Tag::city(),
-            [],
-            MarkerList::empty(),
-            MapGallery::empty(),
-        );
-
-        $this->addAssetsToMapGallery('ffd71981-591b-4e86-926d-b37ec19661f3')->shouldReturn(null);
-
-        $this->hasSameState(
-            new Map(
-                new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'),
-                new Username('Pepito'),
-                new MapName('Bons plans sur Nantes'),
-                new Description('Ma vie sur Nantes'),
-                new CartographersAllowedToEditMap(['Arnaud']),
-                AccessibleThroughLink::yes(),
-                Tag::city(),
-                ['ffd71981-591b-4e86-926d-b37ec19661f3'],
-                MarkerList::empty(),
-                MapGallery::empty(),
-            )
-        )->shouldReturn(true);
-    }
-
     function it adds assets to the map gallery()
     {
         $this->addAssets(

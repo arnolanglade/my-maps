@@ -24,18 +24,7 @@ final class Version20220104205111 extends AbstractMigration implements Container
 
     public function up(Schema $schema): void
     {
-        /** @var Maps $maps */
-        $maps = $this->container->get(Maps::class);
-
-        $statement = $this->connection->executeQuery('SELECT "mapId", "assetId" FROM asset');
-
-        /** @var Asset $asset */
-        foreach ($statement->fetchAllAssociative() as $asset) {
-            /** @var Map $map */
-            $map = $maps->get(new MapId($asset['mapId']));
-            $map->addAssetsToMapGallery($asset['assetId']);
-            $maps->add($map);
-        }
+        // Don't need it anymore, design changed
     }
 
     public function down(Schema $schema): void
