@@ -8,9 +8,8 @@ use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
-use MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery;
 
-class FlysystemAssetGallery implements AssetGallery
+class FlysystemAssetGallery
 {
     public function __construct(
         private FilesystemInterface $mapGalleryFilesystem,
@@ -49,19 +48,5 @@ class FlysystemAssetGallery implements AssetGallery
         } catch (\Exception $e) {
             throw new \LogicException("SQL query failed {$e->getMessage()}", 0, $e);
         }
-    }
-
-    /**
-     * @deprecated
-     *
-     * Only used in a migration
-     */
-    public function read(string $path): string
-    {
-        if (false === $content = $this->mapGalleryFilesystem->read($path)) {
-            throw new \Exception('Cannot read the asset');
-        }
-
-        return $content;
     }
 }

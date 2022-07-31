@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
 
-use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
-use MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use function Aws\map;

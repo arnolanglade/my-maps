@@ -10,7 +10,6 @@ use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
-use MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;
@@ -31,7 +30,6 @@ class MapGalleryContext implements Context
     public function __construct(
         private CommandBus $commandBus,
         private HttpClient $httpClient,
-        private AssetGallery $mapGallery,
         private FilesystemInterface $mapGalleryFilesystem,
         private CacheManager $assetCacheManager,
         private Connection $dbConnection,
