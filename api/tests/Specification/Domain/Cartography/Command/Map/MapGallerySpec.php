@@ -30,6 +30,15 @@ class MapGallerySpec extends ObjectBehavior
         $this::empty()->shouldBeLike(new MapGallery([]));
     }
 
+    function disable it builds a map gallery from state()
+    {
+        $assets = Asset::whatever();
+
+        $this::fromState([$assets->toState()])->shouldBeLike(
+            new MapGallery([$assets], [])
+        );
+    }
+
     function it adds an asset to the map gallery()
     {
         $this->add(Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'))->shouldBeLike(new MapGallery(

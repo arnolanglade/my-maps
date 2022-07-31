@@ -60,23 +60,18 @@ final class Asset
         );
     }
 
-    public static function fromState(
-        string $assetId = '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-        string $mapId = 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-        string $filename = 'my photo.jpg',
-        string $content = 'content',
-        string $addedBy = 'arn0',
-        int $width = 200,
-        int $height = 300,
-        string $tookAt = '15-12-2022',
-    ): self {
+    /**
+     * @param  array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string} $state
+     */
+    public static function fromState(array $state): self
+    {
         return new self(
-            new AssetId($assetId),
-            new MapId($mapId),
-            new Filename($filename),
-            new Content($content),
-            new Username($addedBy),
-            new ExifData($width, $height, new \Safe\DateTimeImmutable($tookAt)),
+            new AssetId($state['assetId']),
+            new MapId($state['mapId']),
+            new Filename($state['filename']),
+            new Content($state['content']),
+            new Username($state['addedBy']),
+            new ExifData($state['width'], $state['height'], new \Safe\DateTimeImmutable($state['tookAt'])),
         );
     }
 
@@ -105,6 +100,7 @@ final class Asset
             'path' => $this->path(),
             'mapId' => (string) $this->mapId,
             'filename' => (string) $this->filename,
+            'content' => (string) $this->content,
             'width' => $this->exifData->width(),
             'height' => $this->exifData->height(),
             'addedBy' => (string) $this->addedBy,

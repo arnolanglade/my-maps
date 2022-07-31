@@ -91,16 +91,16 @@ class AssetSpec extends ObjectBehavior
 
     function it builds an asset from state()
     {
-        $this::fromState(
-            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-            'my photo.jpg',
-            'content',
-            'arn0',
-             200,
-             300,
-            '15-12-2022',
-        )->shouldBeLike(Asset::whatever(
+        $this::fromState([
+            'assetId' => '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+             'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+             'filename' => 'my photo.jpg',
+             'content' => 'content',
+             'addedBy' => 'arn0',
+             'width' => 200,
+             'height' => 300,
+             'tookAt' => '15-12-2022',
+        ])->shouldBeLike(Asset::whatever(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
@@ -168,6 +168,7 @@ class AssetSpec extends ObjectBehavior
             'path' => 'maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg',
             'mapId' => 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'filename' => 'my-photo.jpg',
+            'content' => 'content',
             'width' => 200,
             'height' => 300,
             'addedBy' => 'arn0',

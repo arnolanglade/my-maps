@@ -18,6 +18,20 @@ final class MapGallery
     ) {
     }
 
+    /**
+     * @param array $assets
+     */
+    public static function fromState(array $assets): self
+    {
+        return new self(
+            \array_map(
+                fn (array $asset): Asset => Asset::fromState($asset),
+                $assets
+            ),
+            []
+        );
+    }
+
     public static function empty(): self
     {
         return new self([]);
