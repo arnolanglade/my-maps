@@ -71,7 +71,7 @@ final class Map implements \Stringable
             new Tag($tag),
             [], // todo: remove
             new MarkerList(...$markers),
-            new MapGallery($mapGallery, \array_map(fn ($asset) => $asset->id(), $mapGallery)),
+            new MapGallery($mapGallery, \array_map(fn ($asset) => (string) $asset->id(), $mapGallery)),
         );
 
         $map->eraseRecordedEvents();
@@ -307,6 +307,9 @@ final class Map implements \Stringable
         return false;
     }
 
+    /**
+     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     */
     public function addAssets(
         string $assetId,
         string $mapId,
@@ -337,7 +340,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>}
+     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>, mapGallery: Asset[]}
      */
     public function toState(): array
     {

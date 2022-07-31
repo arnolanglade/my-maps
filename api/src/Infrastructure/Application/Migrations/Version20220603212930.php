@@ -6,7 +6,6 @@ namespace MyMaps\Infrastructure\Application\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
-use MyMaps\Domain\Cartography\Command\Map\Asset\TookAt;
 use Symfony\Component\DependencyInjection\ContainerAwareInterface;
 use Symfony\Component\DependencyInjection\ContainerAwareTrait;
 

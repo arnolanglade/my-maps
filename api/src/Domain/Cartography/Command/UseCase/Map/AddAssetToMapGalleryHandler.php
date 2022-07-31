@@ -6,7 +6,6 @@ namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
-use function Aws\map;
 
 final class AddAssetToMapGalleryHandler
 {

@@ -9,7 +9,7 @@ use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 final class MapGallery
 {
     /**
-     * @param Asset[] $assets
+     * @param Asset[]  $assets
      * @param string[] $addedAssetIds
      */
     public function __construct(
