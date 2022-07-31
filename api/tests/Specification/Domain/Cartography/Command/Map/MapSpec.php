@@ -331,7 +331,8 @@ class MapSpec extends ObjectBehavior
                 'tag' => 'city',
                 'markerCategories' => '{cat1,cat2}',
                 'markers' => $markerList->toState(),
-            ] + $mapGallery->toState()
+                'mapGallery' => $mapGallery->toState(),
+            ]
         );
     }
 

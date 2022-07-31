@@ -341,7 +341,8 @@ final class Map implements \Stringable
             'tag' => $this->tag->toState(),
             'markerCategories' => '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}',
             'markers' => $this->markers->toState(),
-        ] + $this->mapGallery->toState();
+            'mapGallery' => $this->mapGallery->toState(),
+        ];
     }
 
     public function hasSameState(Map $map): bool
