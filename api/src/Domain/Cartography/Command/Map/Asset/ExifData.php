@@ -13,6 +13,14 @@ final class ExifData
     {
     }
 
+    /**
+     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     */
+    public static function fromArray(array $exifData)
+    {
+        return new self($exifData);
+    }
+
     public function width(): int
     {
         return $this->exifData['COMPUTED'][$this->isPortraitAsset() ? 'Height' : 'Width'];

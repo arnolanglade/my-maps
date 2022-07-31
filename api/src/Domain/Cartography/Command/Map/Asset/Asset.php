@@ -43,7 +43,7 @@ final class Asset
             new Filename($filename),
             new Content($content),
             new Username($addedBy),
-            new ExifData($exifData),
+            ExifData::fromArray($exifData),
         );
     }
 
@@ -64,8 +64,13 @@ final class Asset
             new Filename($filename),
             new Content($content),
             new Username($addedBy),
-            new ExifData($exifData),
+            ExifData::fromArray($exifData),
         );
+    }
+
+    public static function fromState($argument1, $argument2, $argument3, $argument4, $argument5, $argument6, $argument7, $argument8)
+    {
+        // TODO: write logic here
     }
 
     public function id(): AssetId

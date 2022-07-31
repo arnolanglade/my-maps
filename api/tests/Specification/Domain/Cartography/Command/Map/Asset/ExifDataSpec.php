@@ -17,6 +17,23 @@ class ExifDataSpec extends ObjectBehavior
         $this->shouldHaveType(ExifData::class);
     }
 
+    function it builds exif data from an array()
+    {
+        $this::fromArray([
+            'COMPUTED' => [
+                'Width' => 200,
+                'Height' => 300,
+            ],
+            'DateTimeOriginal' => '15-12-2022'
+        ])->shouldBeLike(new ExifData([
+            'COMPUTED' => [
+                'Width' => 200,
+                'Height' => 300,
+            ],
+            'DateTimeOriginal' => '15-12-2022'
+        ]));
+    }
+
     function it has a width()
     {
         $this->beConstructedWith([
