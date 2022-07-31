@@ -34,7 +34,7 @@ class AssetSpec extends ObjectBehavior
         );
     }
 
-    function it create an asset from whatever()
+    function it builds an asset from whatever()
     {
         $asset = new Asset(
             new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'),
@@ -42,16 +42,7 @@ class AssetSpec extends ObjectBehavior
             new Filename('my photo.jpg'),
             new Content('content'),
             new Username('arn0'),
-            ExifData::fromArray(
-                [
-                    'COMPUTED' => [
-                        'Width' => 200,
-                        'Height' => 300,
-                    ],
-                    'DateTimeOriginal' => '15-12-2022',
-                    'Orientation' => 1,
-                ]
-            ),
+            new ExifData(200, 300, new \Safe\DateTimeImmutable('15-12-2022')),
         );
 
         $this::whatever(
@@ -60,19 +51,14 @@ class AssetSpec extends ObjectBehavior
             'my photo.jpg',
             'content',
             'arn0',
-            [
-                'COMPUTED' => [
-                    'Width' => 200,
-                    'Height' => 300,
-                ],
-                'DateTimeOriginal' => '15-12-2022',
-                'Orientation' => 1,
-            ]
+            200,
+            300,
+            '15-12-2022',
         )->shouldBeLike($asset);
         $this::whatever()->shouldBeLike($asset);
     }
 
-    function it create an asset()
+    function it creates an asset()
     {
         $this::create(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
@@ -92,15 +78,9 @@ class AssetSpec extends ObjectBehavior
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my photo.jpg',
             'content',
-            'arn0',
-            [
-                'COMPUTED' => [
-                    'Width' => 200,
-                    'Height' => 300,
-                ],
-                'Orientation' => 1,
-                'DateTimeOriginal' => '15-12-2022'
-            ]
+            'arn0',200,
+            300,
+            '15-12-2022',
         ));
     }
 

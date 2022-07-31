@@ -28,14 +28,9 @@ final class Asset
         string $filename = 'my photo.jpg',
         string $content = 'content',
         string $addedBy = 'arn0',
-        array $exifData = [
-            'COMPUTED' => [
-                'Width' => 200,
-                'Height' => 300,
-            ],
-            'DateTimeOriginal' => '15-12-2022',
-            'Orientation' => 1,
-        ],
+        int $width = 200,
+        int $height = 300,
+        string $tookAt = '15-12-2022',
     ): self {
         return new self(
             new AssetId($assetId),
@@ -43,7 +38,7 @@ final class Asset
             new Filename($filename),
             new Content($content),
             new Username($addedBy),
-            ExifData::fromArray($exifData),
+            new ExifData($width, $height, new \Safe\DateTimeImmutable($tookAt)),
         );
     }
 
