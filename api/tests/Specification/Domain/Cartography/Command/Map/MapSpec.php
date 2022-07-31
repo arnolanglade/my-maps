@@ -43,7 +43,6 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             AccessibleThroughLink::no(),
             Tag::city(),
-            [],
             new MarkerList(Marker::whatever()),
             MapGallery::empty(),
         );
@@ -315,7 +314,6 @@ class MapSpec extends ObjectBehavior
             new CartographersAllowedToEditMap(['Arnaud']),
             AccessibleThroughLink::no(),
             Tag::city(),
-            [],
             $markerList,
             $mapGallery,
         );
@@ -375,7 +373,6 @@ class MapSpec extends ObjectBehavior
                 new CartographersAllowedToEditMap(['Arnaud']),
                 AccessibleThroughLink::no(),
                 Tag::city(),
-                [],
                 new MarkerList(
                     new Marker(
                         new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),

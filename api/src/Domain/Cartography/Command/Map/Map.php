@@ -34,12 +34,6 @@ final class Map implements \Stringable
         private CartographersAllowedToEditMap $cartographersAllowedToEditMap,
         private AccessibleThroughLink $accessibleThroughLink,
         private Tag $tag,
-        /**
-         * @phpstan-ignore-next-line
-         *
-         * @var string[]
-         */
-        private array $oldmapGallery,
         private MarkerList $markers,
         private MapGallery $mapGallery,
     ) {
@@ -69,7 +63,6 @@ final class Map implements \Stringable
             new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
-            [], // todo: remove
             new MarkerList(...$markers),
             new MapGallery($mapGallery, \array_map(fn ($asset) => (string) $asset->id(), $mapGallery)),
         );
@@ -111,7 +104,6 @@ final class Map implements \Stringable
                     CartographersAllowedToEditMap::fromState($state['cartographersAllowedToEditMap'] ?? '[]'),
                     new AccessibleThroughLink($state['accessibleThroughLink']),
                     new Tag($state['tag']),
-                    [],
                     new MarkerList(...\array_map(
                         /* @phpstan-ignore-next-line */
                         fn (array $marker): Marker => Marker::fromState($marker),
@@ -143,7 +135,6 @@ final class Map implements \Stringable
             $cartographerAllowedToEditMap = new CartographersAllowedToEditMap($cartographerAllowedToEditMap),
             $accessibleThroughLink = new AccessibleThroughLink($accessibleThroughLink),
             $tag = new Tag($tag),
-            [],
             MarkerList::empty(),
             MapGallery::empty(),
         );
