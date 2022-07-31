@@ -371,13 +371,26 @@ class MapSpec extends ObjectBehavior
 
     function it adds assets to the map gallery()
     {
-        $asset = Asset::whatever();
-        $this->addAssets($asset)->shouldReturn(null);
+        $this->addAssets(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            'content',
+            'arn0',
+            [
+                'COMPUTED' => [
+                    'Width' => 200,
+                    'Height' => 300,
+                ],
+                'DateTimeOriginal' => '15-12-2022',
+                'Orientation' => 1,
+            ]
+        )->shouldReturn(null);
 
         $this->hasSameState(
             Map::whatever(
                 markers: [Marker::whatever()],
-                mapGallery: [$asset],
+                mapGallery: [Asset::whatever()],
             )
         )->shouldReturn(true);
     }

@@ -307,8 +307,23 @@ final class Map implements \Stringable
         return false;
     }
 
-    public function addAssets(Asset $asset): void
-    {
+    public function addAssets(
+        string $assetId,
+        string $mapId,
+        string $filename,
+        string $content,
+        string $addedBy,
+        array $exifData,
+    ): void {
+        $asset = Asset::create(
+            $assetId,
+            $mapId,
+            $filename,
+            $content,
+            $addedBy,
+            $exifData
+        );
+
         $this->mapGallery = $this->mapGallery->add($asset);
     }
 
