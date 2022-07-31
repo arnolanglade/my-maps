@@ -34,28 +34,9 @@ class AssetSpec extends ObjectBehavior
         );
     }
 
-    function it builds an asset from whatever()
+    function it is initializable()
     {
-        $asset = new Asset(
-            new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'),
-            new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
-            new Filename('my photo.jpg'),
-            new Content('content'),
-            new Username('arn0'),
-            new ExifData(200, 300, new \Safe\DateTimeImmutable('15-12-2022')),
-        );
-
-        $this::whatever(
-            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
-            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-            'my photo.jpg',
-            'content',
-            'arn0',
-            200,
-            300,
-            '15-12-2022',
-        )->shouldBeLike($asset);
-        $this::whatever()->shouldBeLike($asset);
+        $this->shouldHaveType(Asset::class);
     }
 
     function it creates an asset()
@@ -84,15 +65,58 @@ class AssetSpec extends ObjectBehavior
         ));
     }
 
+    function it builds an asset from whatever()
+    {
+        $asset = new Asset(
+            new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'),
+            new MapId('d78ac5e7-3491-4bd9-b1c7-4e65613442eb'),
+            new Filename('my photo.jpg'),
+            new Content('content'),
+            new Username('arn0'),
+            new ExifData(200, 300, new \Safe\DateTimeImmutable('15-12-2022')),
+        );
+
+        $this::whatever(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            'content',
+            'arn0',
+            200,
+            300,
+            '15-12-2022',
+        )->shouldBeLike($asset);
+        $this::whatever()->shouldBeLike($asset);
+    }
+
+    function it builds an asset from state()
+    {
+        $this::fromState(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            'content',
+            'arn0',
+             200,
+             300,
+            '15-12-2022',
+        )->shouldBeLike(Asset::whatever(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my photo.jpg',
+            'content',
+            'arn0',
+            200,
+            300,
+            '15-12-2022',
+        ));
+    }
+
     function it has an id()
     {
         $this->id()->shouldBeLike(new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'));
     }
 
-    function it is initializable()
-    {
-        $this->shouldHaveType(Asset::class);
-    }
 
     function it has a path()
     {
