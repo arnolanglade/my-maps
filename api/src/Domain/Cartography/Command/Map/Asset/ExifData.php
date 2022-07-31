@@ -6,38 +6,39 @@ namespace MyMaps\Domain\Cartography\Command\Map\Asset;
 
 final class ExifData
 {
-    /**
-     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
-     */
-    public function __construct(private array $exifData)
-    {
+    public function __construct(
+        private int $width,
+        private int $height,
+        private \DateTimeImmutable $tookAt,
+    ) {
     }
 
     /**
      * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
      */
-    public static function fromArray(array $exifData)
+    public static function fromArray(array $exifData): self
     {
-        return new self($exifData);
+        $isPortraitAsset = fn() => \in_array($exifData['Orientation'] ?? 0, [6, 8]);
+
+        return new self(
+            $exifData['COMPUTED'][$isPortraitAsset() ? 'Height' : 'Width'],
+            $exifData['COMPUTED'][$isPortraitAsset() ? 'Width' : 'Height'],
+            new \Safe\DateTimeImmutable($exifData['DateTimeOriginal'] ?? 'now')
+        );
     }
 
     public function width(): int
     {
-        return $this->exifData['COMPUTED'][$this->isPortraitAsset() ? 'Height' : 'Width'];
+        return $this->width;
     }
 
     public function height(): int
     {
-        return $this->exifData['COMPUTED'][$this->isPortraitAsset() ? 'Width' : 'Height'];
+        return $this->height;
     }
 
     public function tookAt(): \DateTimeInterface
     {
-        return new \Safe\DateTimeImmutable($this->exifData['DateTimeOriginal'] ?? 'now');
-    }
-
-    private function isPortraitAsset(): bool
-    {
-        return \in_array($this->exifData['Orientation'] ?? 0, [6, 8]);
+        return $this->tookAt;
     }
 }

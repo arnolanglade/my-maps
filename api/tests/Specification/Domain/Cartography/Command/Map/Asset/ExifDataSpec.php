@@ -9,7 +9,7 @@ class ExifDataSpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith([]);
+        $this->beConstructedWith(340, 500, new \Safe\DateTimeImmutable('now'));
     }
 
     function it is initializable()
@@ -17,74 +17,70 @@ class ExifDataSpec extends ObjectBehavior
         $this->shouldHaveType(ExifData::class);
     }
 
-    function it builds exif data from an array()
-    {
-        $this::fromArray([
-            'COMPUTED' => [
-                'Width' => 200,
-                'Height' => 300,
-            ],
-            'DateTimeOriginal' => '15-12-2022'
-        ])->shouldBeLike(new ExifData([
-            'COMPUTED' => [
-                'Width' => 200,
-                'Height' => 300,
-            ],
-            'DateTimeOriginal' => '15-12-2022'
-        ]));
-    }
-
     function it has a width()
     {
-        $this->beConstructedWith([
+        $this->beConstructedThrough('fromArray', [[
             'COMPUTED' => [
+                'Height' => 420,
                 'Width' => 340,
             ],
-        ]);
+            'Orientation' => 1,
+            'DateTimeOriginal' => '2009:11:17 12:13:49',
+        ]]);
         $this->width()->shouldReturn(340);
     }
 
     function it has a height()
     {
-        $this->beConstructedWith([
+        $this->beConstructedThrough('fromArray', [[
             'COMPUTED' => [
                 'Height' => 420,
+                'Width' => 420,
             ],
-        ]);
+            'Orientation' => 1,
+            'DateTimeOriginal' => '2009:11:17 12:13:49',
+        ]]);
         $this->height()->shouldReturn(420);
     }
 
     function it reverses the width and the height when orientation is 6()
     {
-        $this->beConstructedWith([
+        $this->beConstructedThrough('fromArray', [[
             'COMPUTED' => [
                 'Height' => 140,
                 'Width' => 420,
             ],
-            'Orientation' => 6
-        ]);
+            'Orientation' => 6,
+            'DateTimeOriginal' => '2009:11:17 12:13:49',
+        ]]);
         $this->height()->shouldReturn(420);
         $this->width()->shouldReturn(140);
     }
 
     function it reverses the width and the height when orientation is 8()
     {
-        $this->beConstructedWith([
+        $this->beConstructedThrough('fromArray', [[
             'COMPUTED' => [
                 'Height' => 140,
                 'Width' => 420,
             ],
-            'Orientation' => 8
-        ]);
+            'Orientation' => 8,
+            'DateTimeOriginal' => '2009:11:17 12:13:49'
+        ]]);
         $this->height()->shouldReturn(420);
         $this->width()->shouldReturn(140);
     }
 
     function it has a took at date()
     {
-        $this->beConstructedWith([
-            'DateTimeOriginal' => '2009:11:17 12:13:49'
-        ]);
+        $this->beConstructedThrough('fromArray', [[
+            'COMPUTED' => [
+                'Height' => 140,
+                'Width' => 420,
+            ],
+            'Orientation' => 1,
+            'DateTimeOriginal' => '2009:11:17 12:13:49',
+        ]]);
         $this->tookAt()->shouldBeLike(new \Safe\DateTimeImmutable('2009:11:17 12:13:49'));
     }
 

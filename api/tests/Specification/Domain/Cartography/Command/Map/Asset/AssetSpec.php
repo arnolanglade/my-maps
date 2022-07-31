@@ -21,12 +21,13 @@ class AssetSpec extends ObjectBehavior
             new Filename('my photo.jpg'),
             new Content('content'),
             new Username('arn0'),
-            new ExifData(
+            ExifData::fromArray(
                 [
                     'COMPUTED' => [
                         'Width' => 200,
                         'Height' => 300,
                     ],
+                    'Orientation' => 1,
                     'DateTimeOriginal' => '15-12-2022'
                 ]
             ),
@@ -41,7 +42,7 @@ class AssetSpec extends ObjectBehavior
             new Filename('my photo.jpg'),
             new Content('content'),
             new Username('arn0'),
-            new ExifData(
+            ExifData::fromArray(
                 [
                     'COMPUTED' => [
                         'Width' => 200,
@@ -97,6 +98,7 @@ class AssetSpec extends ObjectBehavior
                     'Width' => 200,
                     'Height' => 300,
                 ],
+                'Orientation' => 1,
                 'DateTimeOriginal' => '15-12-2022'
             ]
         ));
