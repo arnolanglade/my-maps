@@ -10,7 +10,14 @@ class MapGallerySpec extends ObjectBehavior
 {
     function let()
     {
-        $this->beConstructedWith(Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'));
+        $this->beConstructedWith(
+            [
+                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')
+            ],
+            [
+                '9c804f1a-9460-41de-b861-2eef986118e8'
+            ]
+        );
     }
 
     function it is initializable()
@@ -20,36 +27,36 @@ class MapGallerySpec extends ObjectBehavior
 
     function it creates an empty map gallery()
     {
-        $this::empty()->shouldBeLike(new MapGallery());
+        $this::empty()->shouldBeLike(new MapGallery([]));
     }
 
     function it adds an asset to the map gallery()
     {
         $this->add(Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'))->shouldBeLike(new MapGallery(
-            Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'),
-            Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'),
+            [
+                Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'),
+                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'),
+            ],
+            [
+                '3b83d6bf-c65a-490b-9382-7cef645922f0',
+                '9c804f1a-9460-41de-b861-2eef986118e8',
+            ],
         ));
     }
 
-    function it turns the marker list into its state representation()
+    function its state is an empty when there is no added asset()
     {
-        $this->toState()->shouldReturn([
-            'assets' => [
-                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')->toState(),
-            ],
-            'toCreate' => [],
+        $this->beConstructedWith([
+            Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')
         ]);
+
+        $this->toState()->shouldReturn([]);
     }
 
-    function it turns the marker list with an added asset into its state representation()
+    function its state only contains added asset()
     {
-        $this->add(Asset::whatever(assetId: '3b83d6bf-c65a-490b-9382-7cef645922f0'));
-
-        $this->toState()->shouldReturn([
-            'assets' => [
-                Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')->toState(),
-            ],
-            'toCreate' => ['3b83d6bf-c65a-490b-9382-7cef645922f0'],
+        $this->toState()->shouldBeLike([
+            Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'),
         ]);
     }
 }

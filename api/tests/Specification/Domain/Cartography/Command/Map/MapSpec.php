@@ -304,7 +304,7 @@ class MapSpec extends ObjectBehavior
 
     function it turns an map into an array()
     {
-        $mapGallery = new MapGallery(Asset::whatever());
+        $mapGallery = new MapGallery([Asset::whatever()]);
         $markerList = new MarkerList(Marker::whatever());
 
         $this->beConstructedWith(

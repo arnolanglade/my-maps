@@ -8,39 +8,37 @@ use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 
 final class MapGallery
 {
-    /** @var Asset[] */
-    private array $asset;
-    /** @var string[] */
-    private array $addedAsset = [];
-
-    public function __construct(Asset ...$asset)
-    {
-        $this->asset = $asset;
+    /**
+     * @param Asset[] $assets
+     * @param string[] $addedAssetIds
+     */
+    public function __construct(
+        private array $assets,
+        private array $addedAssetIds = [],
+    ) {
     }
 
     public static function empty(): self
     {
-        return new self();
+        return new self([]);
     }
 
     public function add(Asset $asset): self
     {
-        $this->addedAsset[] = (string) $asset->id();
-
-        return new MapGallery($asset, ...$this->asset);
+        return new MapGallery(
+            [$asset, ...$this->assets],
+            [(string) $asset->id(), ...$this->addedAssetIds]
+        );
     }
 
     /**
-     * @return array<int, array{path: string, mapId: string, filename: string, width: int, height: int, addedBy: string}>
+     * @return Asset[]
      */
     public function toState(): array
     {
-        return [
-            'assets' => \array_map(
-                fn (Asset $asset) => $asset->toState(),
-                $this->asset
-            ),
-            'toCreate' => $this->addedAsset,
-        ];
+        return \array_filter(
+            $this->assets,
+            fn (Asset $asset) => \in_array((string) $asset->id(), $this->addedAssetIds),
+        );
     }
 }

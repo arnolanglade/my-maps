@@ -71,7 +71,7 @@ final class Map implements \Stringable
             new Tag($tag),
             [], // todo: remove
             new MarkerList(...$markers),
-            new MapGallery(...$mapGallery),
+            new MapGallery($mapGallery, \array_map(fn ($asset) => $asset->id(), $mapGallery)),
         );
 
         $map->eraseRecordedEvents();
@@ -118,7 +118,7 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    new MapGallery(/* $state['mapGallery'] */),
+                    new MapGallery([]/* $state['mapGallery'] */),
                 );
             });
     }
