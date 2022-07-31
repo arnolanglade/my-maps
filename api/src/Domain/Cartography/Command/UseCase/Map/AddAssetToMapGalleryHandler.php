@@ -20,9 +20,6 @@ final class AddAssetToMapGalleryHandler
     public function __invoke(AddAssetToMapGallery $command): void
     {
         $map = $this->maps->get(new MapId($command->mapId));
-        $map->addAssetsToMapGallery($command->assetId);
-        $this->maps->add($map);
-
         $asset = Asset::create(
             $command->assetId,
             $command->mapId,
@@ -31,7 +28,6 @@ final class AddAssetToMapGalleryHandler
             $command->cartographer,
             $command->exifData
         );
-
-        $this->mapGallery->add($asset);
+        $map->addAssets($asset);
     }
 }

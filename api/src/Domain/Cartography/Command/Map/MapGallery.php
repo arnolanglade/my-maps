@@ -36,11 +36,11 @@ final class MapGallery
     public function toState(): array
     {
         return [
-            'mapGallery' => \array_map(
+            'assets' => \array_map(
                 fn (Asset $asset) => $asset->toState(),
                 $this->asset
             ),
-            'assetToCreate' => $this->addedAsset,
+            'toCreate' => $this->addedAsset,
         ];
     }
 }
