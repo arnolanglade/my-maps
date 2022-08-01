@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Asset\Storage\Command;
+namespace MyMaps\Infrastructure\Cartography\Map\Storage\Command;
 
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Service\FilterService;
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 
-class FlysystemAssetGallery
+class AssetStorage
 {
     public function __construct(
         private FilesystemInterface $mapGalleryFilesystem,

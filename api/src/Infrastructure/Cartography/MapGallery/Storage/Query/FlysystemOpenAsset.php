@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Asset\Storage\Query;
+namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use League\Flysystem\FileNotFoundException;
 use League\Flysystem\FilesystemInterface;

@@ -139,11 +139,8 @@ services:
     Liip\ImagineBundle\Service\FilterService: '@liip_imagine.service.filter'
     League\Flysystem\FilesystemInterface $assetCacheFilesystem: '@oneup_flysystem.asset_cache_filesystem'
     League\Flysystem\FilesystemInterface $mapGalleryFilesystem: '@oneup_flysystem.map_gallery_filesystem'
-    MyMaps\Domain\Cartography\Command\Map\Asset\AssetGallery:
-        alias: 'MyMaps\Infrastructure\Cartography\Asset\Storage\Command\FlysystemAssetGallery'
-        public: true # Use in a migration
 
-    MyMaps\Domain\Cartography\Query\Asset\OpenAsset: '@MyMaps\Infrastructure\Cartography\Asset\Storage\Query\FlysystemOpenAsset'
+    MyMaps\Domain\Cartography\Query\Asset\OpenAsset: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenAsset'
     MyMaps\Domain\Cartography\Query\MapGallery\GetMapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemGetMapGallery'
 
     MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGalleryHandler:

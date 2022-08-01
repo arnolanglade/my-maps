@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
+namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;

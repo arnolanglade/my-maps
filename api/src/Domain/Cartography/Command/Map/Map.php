@@ -112,7 +112,7 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    // TODO: we don't need to load asset because we don't perform any action on assets
+                    // TODO: we don't need to load asset because we don't perform any update action on assets
                     MapGallery::fromState('[]'),
                 );
             });

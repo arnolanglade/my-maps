@@ -10,14 +10,13 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
-use MyMaps\Infrastructure\Cartography\Asset\Storage\Command\FlysystemAssetGallery;
 use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlMaps implements Maps
 {
     public function __construct(
         private Connection $connection,
-        private FlysystemAssetGallery $assetGallery,
+        private AssetStorage $assetGallery,
         private EventBus $eventBus
     ) {
     }

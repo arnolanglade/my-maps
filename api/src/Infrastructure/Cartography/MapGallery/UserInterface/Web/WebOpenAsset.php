@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyMaps\Infrastructure\Cartography\Asset\UserInterface\Web;
+namespace MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Query\Asset\Asset;
 use MyMaps\Domain\Cartography\Query\Asset\UnknownAsset;
