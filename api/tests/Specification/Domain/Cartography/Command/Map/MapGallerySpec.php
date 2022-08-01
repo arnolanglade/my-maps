@@ -65,7 +65,7 @@ class MapGallerySpec extends ObjectBehavior
     function its state only contains added asset()
     {
         $this->toState()->shouldBeLike([
-            Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8'),
+            Asset::whatever(assetId: '9c804f1a-9460-41de-b861-2eef986118e8')->toState(),
         ]);
     }
 }

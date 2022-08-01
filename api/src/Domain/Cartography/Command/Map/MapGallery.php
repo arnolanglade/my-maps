@@ -49,13 +49,16 @@ final class MapGallery
     }
 
     /**
-     * @return Asset[]
+     * @return AssetState[]
      */
     public function toState(): array
     {
-        return \array_filter(
-            $this->assets,
-            fn (Asset $asset) => \in_array((string) $asset->id(), $this->addedAssetIds),
+        return \array_map(
+            fn (Asset $asset) => $asset->toState(),
+            \array_filter(
+                $this->assets,
+                fn (Asset $asset) => \in_array((string) $asset->id(), $this->addedAssetIds),
+            )
         );
     }
 }

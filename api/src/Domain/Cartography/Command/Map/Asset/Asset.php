@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 
 /**
- * @phpstan-type State array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}
+ * @phpstan-type State array{assetId: string, path: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}
  * @phpstan-type PhpExifData array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int}
  */
 final class Asset
@@ -84,16 +84,6 @@ final class Asset
         return $this->assetId;
     }
 
-    public function path(): string
-    {
-        return "maps/{$this->mapId}/{$this->filename}";
-    }
-
-    public function content(): string
-    {
-        return (string) $this->content;
-    }
-
     /**
      * @return State
      */
@@ -101,7 +91,7 @@ final class Asset
     {
         return [
             'assetId' => (string) $this->assetId,
-            'path' => $this->path(),
+            'path' => "maps/{$this->mapId}/{$this->filename}",
             'mapId' => (string) $this->mapId,
             'filename' => (string) $this->filename,
             'content' => (string) $this->content,

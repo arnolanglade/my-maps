@@ -117,17 +117,6 @@ class AssetSpec extends ObjectBehavior
         $this->id()->shouldBeLike(new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'));
     }
 
-
-    function it has a path()
-    {
-        $this->path()->shouldReturn('maps/d78ac5e7-3491-4bd9-b1c7-4e65613442eb/my-photo.jpg');
-    }
-
-    function it has a content()
-    {
-        $this->content()->shouldReturn('content');
-    }
-
     function it checks if the assets has same state than other one()
     {
         $this->hasSameState(Asset::create(

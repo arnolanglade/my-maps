@@ -22,6 +22,9 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 use MyMaps\Libraries\State;
 
+/**
+ * @phpstan-import-type State from Asset as AssetState
+ */
 final class Map implements \Stringable
 {
     use EventRecorderCapabilities;
@@ -334,7 +337,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>, mapGallery: Asset[]}
+     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>, mapGallery: AssetState[]}
      */
     public function toState(): array
     {
