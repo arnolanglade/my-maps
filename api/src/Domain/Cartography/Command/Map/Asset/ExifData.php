@@ -14,7 +14,7 @@ final class ExifData
     }
 
     /**
-     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string|null, Orientation: int|null} $exifData
      */
     public static function fromArray(array $exifData): self
     {

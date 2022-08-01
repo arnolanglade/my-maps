@@ -19,7 +19,7 @@ final class MapGallery
     }
 
     /**
-     * @param array $assets
+     * @param array<int, array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}> $assets
      */
     public static function fromState(array $assets): self
     {

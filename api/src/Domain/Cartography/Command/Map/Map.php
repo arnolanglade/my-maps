@@ -43,6 +43,7 @@ final class Map implements \Stringable
      * @param string[] $cartographerAllowedToEditMap
      * @param Marker[] $markers
      * @param Asset[]  $mapGallery
+     * @param string[]  $addedAssetIds
      */
     public static function whatever(
         string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
