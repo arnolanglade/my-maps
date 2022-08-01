@@ -6,6 +6,9 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 
+/**
+ * @phpstan-import-type State from Asset as AssetState
+ */
 final class MapGallery
 {
     /**
@@ -20,7 +23,7 @@ final class MapGallery
 
     public static function fromState(string $state): self
     {
-        /** @var array<int, array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}> $mapGallery */
+        /** @var AssetState[] $mapGallery */
         $mapGallery = \Safe\json_decode($state, true);
 
         return new self(

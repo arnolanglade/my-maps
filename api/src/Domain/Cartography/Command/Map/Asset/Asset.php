@@ -6,8 +6,11 @@ namespace MyMaps\Domain\Cartography\Command\Map\Asset;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
-use MyMaps\Libraries\State;
 
+/**
+ * @phpstan-type State array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}
+ * @phpstan-type PhpExifData array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int}
+ */
 final class Asset
 {
     public function __construct(
@@ -21,7 +24,7 @@ final class Asset
     }
 
     /**
-     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     * @param PhpExifData $exifData
      */
     public static function create(
         string $assetId,
@@ -62,33 +65,18 @@ final class Asset
     }
 
     /**
-     * @param array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string} $state
+     * @param State $state
      */
     public static function fromState(array $state): self
     {
-        /* @phpstan-ignore-next-line */
-        return (new State(
-            $state,
-            [
-                'assetId',
-                'mapId',
-                'filename',
-                'content',
-                'addedBy',
-                'width',
-                'height',
-                'tookAt',
-            ]
-        ))->toObject(function (array $state) {
-            return new self(
-                new AssetId($state['assetId']),
-                new MapId($state['mapId']),
-                new Filename($state['filename']),
-                new Content($state['content']),
-                new Username($state['addedBy']),
-                new ExifData($state['width'], $state['height'], new \Safe\DateTimeImmutable($state['tookAt'])),
-            );
-        });
+        return new self(
+            new AssetId($state['assetId']),
+            new MapId($state['mapId']),
+            new Filename($state['filename']),
+            new Content($state['content']),
+            new Username($state['addedBy']),
+            new ExifData($state['width'], $state['height'], new \Safe\DateTimeImmutable($state['tookAt'])),
+        );
     }
 
     public function id(): AssetId
@@ -107,7 +95,7 @@ final class Asset
     }
 
     /**
-     * @return array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}
+     * @return State
      */
     public function toState(): array
     {

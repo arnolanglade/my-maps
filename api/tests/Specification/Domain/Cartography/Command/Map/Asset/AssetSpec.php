@@ -112,13 +112,6 @@ class AssetSpec extends ObjectBehavior
         ));
     }
 
-    function it raises an error if the given state do not has expected keys()
-    {
-        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
-            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
-        ]]);
-    }
-
     function it has an id()
     {
         $this->id()->shouldBeLike(new AssetId('02765496-a379-4a06-b7a5-4699ef2e2c8a'));
