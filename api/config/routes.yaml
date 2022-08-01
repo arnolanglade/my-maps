@@ -21,7 +21,3 @@ map:
 map_gallery:
     resource: ../src/Infrastructure/Cartography/MapGallery/UserInterface/Web
     type: annotation
-
-asset:
-    resource: ../src/Infrastructure/Cartography/Asset/UserInterface/Web
-    type: annotation
