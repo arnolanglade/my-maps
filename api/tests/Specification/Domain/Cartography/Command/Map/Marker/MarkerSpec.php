@@ -156,7 +156,7 @@ class MarkerSpec extends ObjectBehavior
 
     function it turns a marker into an array()
     {
-        $this->toArray()->shouldReturn([
+        $this->toState()->shouldReturn([
             'markerId' => 'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
             'mapboxId' => 'poi.21344567',
             'latitude' => 23.252353245,

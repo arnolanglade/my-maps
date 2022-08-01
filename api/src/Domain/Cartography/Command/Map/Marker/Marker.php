@@ -132,7 +132,7 @@ final class Marker
     /**
      * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string, markerGallery: string}
      */
-    public function toArray(): array
+    public function toState(): array
     {
         $marker = [
             'markerId' => (string) $this->markerId,

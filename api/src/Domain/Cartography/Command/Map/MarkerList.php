@@ -86,7 +86,7 @@ final class MarkerList
     public function toState(): array
     {
         return \array_map(
-            fn (Marker $marker) => $marker->toArray(),
+            fn (Marker $marker) => $marker->toState(),
             $this->markers
         );
     }
