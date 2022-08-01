@@ -30,7 +30,7 @@ class MapGallerySpec extends ObjectBehavior
         $this::empty()->shouldBeLike(new MapGallery([]));
     }
 
-    function disable it builds a map gallery from state()
+    function it builds a map gallery from state()
     {
         $assets = Asset::whatever();
 

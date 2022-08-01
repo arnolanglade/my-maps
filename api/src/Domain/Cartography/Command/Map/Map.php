@@ -54,6 +54,7 @@ final class Map implements \Stringable
         string $tag = 'city',
         array $markers = [],
         array $mapGallery = [],
+        array $addedAssetIds = [],
     ): self {
         $map = new self(
             new MapId($mapId),
@@ -64,7 +65,7 @@ final class Map implements \Stringable
             new AccessibleThroughLink($accessibleThroughLink),
             new Tag($tag),
             new MarkerList(...$markers),
-            new MapGallery($mapGallery, \array_map(fn ($asset) => (string) $asset->id(), $mapGallery)),
+            new MapGallery($mapGallery, $addedAssetIds),
         );
 
         $map->eraseRecordedEvents();
@@ -88,12 +89,18 @@ final class Map implements \Stringable
                     'cartographersAllowedToEditMap',
                     'accessibleThroughLink',
                     'tag',
+                    'mapGallery',
                 ]
             ))->toObject(function (array $state) {
                 try {
                     $markers = \Safe\json_decode($state['markers'], true);
                 } catch (\Throwable) {
                     $markers = [];
+                }
+                try {
+                    $mapGallery = \Safe\json_decode($state['mapGallery'], true);
+                } catch (\Throwable) {
+                    $mapGallery = [];
                 }
 
                 return new self(
@@ -110,7 +117,7 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    new MapGallery([]/* $state['mapGallery'] */),
+                    MapGallery::fromState($mapGallery),
                 );
             });
     }

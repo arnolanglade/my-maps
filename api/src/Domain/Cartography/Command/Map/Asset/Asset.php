@@ -43,7 +43,7 @@ final class Asset
     public static function whatever(
         string $assetId = '02765496-a379-4a06-b7a5-4699ef2e2c8a',
         string $mapId = 'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
-        string $filename = 'my photo.jpg',
+        string $filename = 'my-photo.jpg',
         string $content = 'content',
         string $addedBy = 'arn0',
         int $width = 200,
