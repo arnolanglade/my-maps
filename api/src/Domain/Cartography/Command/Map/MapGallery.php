@@ -18,15 +18,15 @@ final class MapGallery
     ) {
     }
 
-    /**
-     * @param array<int, array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}> $assets
-     */
-    public static function fromState(array $assets): self
+    public static function fromState(string $state): self
     {
+        /** @var array<int, array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}> $mapGallery */
+        $mapGallery = \Safe\json_decode($state, true);
+
         return new self(
             \array_map(
                 fn (array $asset): Asset => Asset::fromState($asset),
-                $assets
+                $mapGallery
             ),
             []
         );

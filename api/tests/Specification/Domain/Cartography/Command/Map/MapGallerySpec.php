@@ -34,7 +34,7 @@ class MapGallerySpec extends ObjectBehavior
     {
         $assets = Asset::whatever();
 
-        $this::fromState([$assets->toState()])->shouldBeLike(
+        $this::fromState(\Safe\json_encode([$assets->toState()]))->shouldBeLike(
             new MapGallery([$assets], [])
         );
     }

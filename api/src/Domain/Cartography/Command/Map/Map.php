@@ -98,11 +98,6 @@ final class Map implements \Stringable
                 } catch (\Throwable) {
                     $markers = [];
                 }
-                try {
-                    $mapGallery = \Safe\json_decode($state['mapGallery'], true);
-                } catch (\Throwable) {
-                    $mapGallery = [];
-                }
 
                 return new self(
                     new MapId($state['mapId']),
@@ -118,7 +113,7 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    MapGallery::fromState($mapGallery),
+                    MapGallery::fromState($state['mapGallery']),
                 );
             });
     }
