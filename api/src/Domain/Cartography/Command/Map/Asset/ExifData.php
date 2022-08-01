@@ -18,7 +18,7 @@ final class ExifData
      */
     public static function fromArray(array $exifData): self
     {
-        $isPortraitAsset = fn() => \in_array($exifData['Orientation'] ?? 0, [6, 8]);
+        $isPortraitAsset = fn () => \in_array($exifData['Orientation'] ?? 0, [6, 8]);
 
         return new self(
             $exifData['COMPUTED'][$isPortraitAsset() ? 'Height' : 'Width'],

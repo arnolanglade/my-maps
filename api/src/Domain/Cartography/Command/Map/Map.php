@@ -43,7 +43,7 @@ final class Map implements \Stringable
      * @param string[] $cartographerAllowedToEditMap
      * @param Marker[] $markers
      * @param Asset[]  $mapGallery
-     * @param string[]  $addedAssetIds
+     * @param string[] $addedAssetIds
      */
     public static function whatever(
         string $mapId = 'e9a01a8a-9d40-476e-a946-06b159cd484a',
@@ -90,7 +90,6 @@ final class Map implements \Stringable
                     'cartographersAllowedToEditMap',
                     'accessibleThroughLink',
                     'tag',
-                    'mapGallery',
                 ]
             ))->toObject(function (array $state) {
                 try {
@@ -113,7 +112,8 @@ final class Map implements \Stringable
                         /* @phpstan-ignore-next-line */
                         $markers
                     )),
-                    MapGallery::fromState($state['mapGallery']),
+                    // TODO: we don't need to load asset because we don't perform any action on assets
+                    MapGallery::fromState('[]'),
                 );
             });
     }
