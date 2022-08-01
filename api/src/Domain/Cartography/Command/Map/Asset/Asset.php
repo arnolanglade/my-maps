@@ -6,6 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map\Asset;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
+use MyMaps\Libraries\State;
 
 final class Asset
 {
@@ -61,18 +62,32 @@ final class Asset
     }
 
     /**
-     * @param  array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string} $state
+     * @param array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string} $state
      */
     public static function fromState(array $state): self
     {
-        return new self(
-            new AssetId($state['assetId']),
-            new MapId($state['mapId']),
-            new Filename($state['filename']),
-            new Content($state['content']),
-            new Username($state['addedBy']),
-            new ExifData($state['width'], $state['height'], new \Safe\DateTimeImmutable($state['tookAt'])),
-        );
+        return (new State(
+            $state,
+            [
+                'assetId',
+                'mapId',
+                'filename',
+                'content',
+                'addedBy',
+                'width',
+                'height',
+                'tookAt',
+            ]
+        ))->toObject(function (array $state) {
+            return new self(
+                new AssetId($state['assetId']),
+                new MapId($state['mapId']),
+                new Filename($state['filename']),
+                new Content($state['content']),
+                new Username($state['addedBy']),
+                new ExifData($state['width'], $state['height'], new \Safe\DateTimeImmutable($state['tookAt'])),
+            );
+        });
     }
 
     public function id(): AssetId
@@ -91,7 +106,7 @@ final class Asset
     }
 
     /**
-     * @return array{path: string, mapId: string, filename: string, width: int, height: int, addedBy: string}
+     * @return array{assetId: string, mapId: string, filename: string, content: string, width: int, height: int, addedBy: string, tookAt: string}
      */
     public function toState(): array
     {
