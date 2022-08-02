@@ -21,12 +21,20 @@ final class PsqlArrayType extends Type
         return self::PSQL_ARRAY;
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform)
+    /**
+     * @param string $value
+     *
+     * @return string[]
+     */
+    public function convertToPHPValue($value, AbstractPlatform $platform): array
     {
         return \explode(',', \trim($value, '{}'));
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform)
+    /**
+     * @param string[] $value
+     */
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): string
     {
         return '{'.implode(',', $value).'}';
     }

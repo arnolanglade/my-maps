@@ -29,8 +29,8 @@ class CartographersAllowedToEditMapSpec extends ObjectBehavior
         $this->contains(new Username('Arnaud'))->shouldReturn(false);
     }
 
-    function it turns cartographer into a string()
+    function it turns cartographer into its state format()
     {
-        $this->__toString()->shouldReturn('{Pepito,arn0}');
+        $this->toState()->shouldReturn(['Pepito','arn0']);
     }
 }

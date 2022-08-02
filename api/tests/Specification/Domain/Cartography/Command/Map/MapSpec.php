@@ -326,10 +326,10 @@ class MapSpec extends ObjectBehavior
                 'owner' => 'Pepito',
                 'name' => 'Bons plans sur Nantes',
                 'description' => 'Ma vie sur Nantes',
-                'cartographersAllowedToEditMap' => '{Arnaud}',
+                'cartographersAllowedToEditMap' => ['Arnaud'],
                 'accessibleThroughLink' => false,
                 'tag' => 'city',
-                'markerCategories' => '{cat1,cat2}',
+                'markerCategories' => ['cat1', 'cat2'],
                 'markers' => $markerList->toState(),
                 'mapGallery' => $mapGallery->toState(),
             ]

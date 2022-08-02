@@ -165,11 +165,11 @@ class MarkerSpec extends ObjectBehavior
             'address' => 'marker address',
             'description' => 'marker description',
             'link' => 'http://url.com',
-            'categories' => "{cat1,cat2}",
+            'categories' => ['cat1', 'cat2'],
             'addedBy' => "arn0",
             'hideOnMapAccessibleThroughLink' => true,
             'addedAt' => '2021-11-06 14:33:03.262470+0000',
-            'markerGallery' => '{fe636f43-a6aa-4b74-a1d4-fd9935403aaf}',
+            'markerGallery' => ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
         ]);
     }
 

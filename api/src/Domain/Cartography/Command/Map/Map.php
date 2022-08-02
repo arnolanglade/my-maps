@@ -346,10 +346,10 @@ final class Map implements \Stringable
             'owner' => (string) $this->owner,
             'name' => (string) $this->name,
             'description' => (string) $this->description,
-            'cartographersAllowedToEditMap' => (string) $this->cartographersAllowedToEditMap,
+            'cartographersAllowedToEditMap' => $this->cartographersAllowedToEditMap->toState(),
             'accessibleThroughLink' => $this->accessibleThroughLink->toState(),
             'tag' => $this->tag->toState(),
-            'markerCategories' => '{'.implode(',', $this->markers->getMarkerCategoryCodes()).'}',
+            'markerCategories' => $this->markers->getMarkerCategoryCodes(),
             'markers' => $this->markers->toState(),
             'mapGallery' => $this->mapGallery->toState(),
         ];

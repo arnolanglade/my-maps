@@ -144,11 +144,11 @@ final class Marker
             'address' => (string) $this->address,
             'description' => (string) $this->description,
             'link' => (string) $this->link,
-            'categories' => '{'.implode(',', $this->categories->toArray()).'}',
+            'categories' => $this->categories->toArray(),
             'addedBy' => (string) $this->addedBy,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink->toState(),
             'addedAt' => $this->addedAt->format('Y-m-d H:i:s.uO'),
-            'markerGallery' => '{'.implode(',', $this->markerGallery).'}',
+            'markerGallery' => $this->markerGallery,
         ];
     }
 

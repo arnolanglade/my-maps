@@ -10,6 +10,7 @@ use MyMaps\Domain\Cartography\Command\Map\Map;
 use MyMaps\Domain\Cartography\Command\Map\MapId;
 use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\Map\UnknownMap;
+use MyMaps\Infrastructure\Application\Database\PsqlArrayType;
 use MyMaps\Libraries\MessageBus\Command\EventBus;
 
 class PostgreSqlMaps implements Maps
@@ -68,6 +69,8 @@ class PostgreSqlMaps implements Maps
 
         $this->executeQuery($sql, $state, [
             'accessibleThroughLink' => \PDO::PARAM_BOOL,
+            'cartographersAllowedToEditMap' => PsqlArrayType::PSQL_ARRAY,
+            'markerCategories' => PsqlArrayType::PSQL_ARRAY,
         ]);
 
         $this->executeQuery('DELETE FROM marker WHERE "mapId" = :mapId;', ['mapId' => (string) $map->id()]);
@@ -78,6 +81,8 @@ class PostgreSqlMaps implements Maps
             SQL;
             $this->executeQuery($sql, $marker + ['mapId' => (string) $map->id()], [
                 'hideOnMapAccessibleThroughLink' => \PDO::PARAM_BOOL,
+                'categories' => PsqlArrayType::PSQL_ARRAY,
+                'markerGallery' => PsqlArrayType::PSQL_ARRAY,
             ]);
         }
 
@@ -117,7 +122,7 @@ class PostgreSqlMaps implements Maps
 
     /**
      * @param array<string, mixed> $data
-     * @param array<string, int>   $types
+     * @param array<string, int|string> $types
      */
     private function executeQuery(string $sql, array $data, array $types = []): Result
     {

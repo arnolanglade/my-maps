@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
 
-final class CartographersAllowedToEditMap implements \Stringable
+final class CartographersAllowedToEditMap
 {
     /**
      * @param string[] $cartographers
@@ -26,8 +26,11 @@ final class CartographersAllowedToEditMap implements \Stringable
         return \in_array((string) $username, $this->cartographers);
     }
 
-    public function __toString(): string
+    /**
+     * @return string[]
+     */
+    public function toState(): array
     {
-        return '{'.implode(',', $this->cartographers).'}';
+        return $this->cartographers;
     }
 }
