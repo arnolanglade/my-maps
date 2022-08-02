@@ -10,3 +10,5 @@ doctrine:
                 host: '%env(resolve:POSTGRES_HOST)%'
                 user: '%env(resolve:POSTGRES_USER)%'
                 password: '%env(resolve:POSTGRES_PASSWORD)%'
+        types:
+            psql_array: 'MyMaps\Infrastructure\Application\Database\PsqlArrayType'
