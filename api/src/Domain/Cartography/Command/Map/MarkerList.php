@@ -7,6 +7,9 @@ namespace MyMaps\Domain\Cartography\Command\Map;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 
+/**
+ * @phpstan-import-type State from Marker as MarkerState
+ */
 final class MarkerList
 {
     /** @var Marker[] */
@@ -81,7 +84,7 @@ final class MarkerList
     }
 
     /**
-     * @return array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string, markerGallery: string}>
+     * @return MarkerState[]
      */
     public function toState(): array
     {

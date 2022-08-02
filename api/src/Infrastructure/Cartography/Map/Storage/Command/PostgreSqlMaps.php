@@ -121,7 +121,7 @@ class PostgreSqlMaps implements Maps
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<string, mixed>      $data
      * @param array<string, int|string> $types
      */
     private function executeQuery(string $sql, array $data, array $types = []): Result

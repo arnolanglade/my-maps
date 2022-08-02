@@ -24,6 +24,7 @@ use MyMaps\Libraries\State;
 
 /**
  * @phpstan-import-type State from Asset as AssetState
+ * @phpstan-import-type State from Marker as MarkerState
  */
 final class Map implements \Stringable
 {
@@ -337,7 +338,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, owner: string, name: string, markers: array<int, array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string}>, mapGallery: AssetState[]}
+     * @return array{mapId: string, owner: string, name: string, markers: MarkerState[], mapGallery: AssetState[]}
      */
     public function toState(): array
     {

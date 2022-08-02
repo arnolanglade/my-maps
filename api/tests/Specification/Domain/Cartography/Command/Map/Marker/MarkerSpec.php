@@ -116,14 +116,6 @@ class MarkerSpec extends ObjectBehavior
         );
     }
 
-    function it raises an error if the given state do not has expected keys()
-    {
-        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
-            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
-            'field' => 'value',
-        ]]);
-    }
-
     function it edits marker properties()
     {
         $this->edit(

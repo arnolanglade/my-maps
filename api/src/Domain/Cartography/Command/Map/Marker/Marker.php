@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Libraries\State;
 
+/**
+ * @phpstan-type State array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, description: string, link: string, categories: string[], addedAt: string, addedBy: string, hideOnMapAccessibleThroughLink: bool, markerGallery: string[]}
+ */
 final class Marker
 {
     public function __construct(
@@ -62,45 +64,24 @@ final class Marker
     }
 
     /**
-     * @param array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string} $state
+     * @param State $state
      */
     public static function fromState(array $state): self
     {
-        /* @phpstan-ignore-next-line */
-        return (new State(
-            $state,
-            [
-                'markerId',
-                'mapboxId',
-                'addedBy',
-                'latitude',
-                'longitude',
-                'name',
-                'address',
-                'description',
-                'link',
-                'categories',
-                'hideOnMapAccessibleThroughLink',
-                'markerGallery',
-                'addedAt',
-            ]
-        ))
-            ->toObject(function (array $state) {
-                return new self(
-                    new MarkerId($state['markerId']),
-                    new MapboxId($state['mapboxId']),
-                    new Username($state['addedBy']),
-                    new Location($state['latitude'], $state['longitude']),
-                    new MarkerName($state['name']),
-                    new Address($state['address']),
-                    new MarkerDescription($state['description']),
-                    new Link($state['link']),
-                    MarkerCategories::fromCodes(...$state['categories']),
-                    new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink']),
-                    $state['markerGallery'],
-                    new \Safe\DateTimeImmutable($state['addedAt']),
-                );
-            });
+        return new self(
+            new MarkerId($state['markerId']),
+            new MapboxId($state['mapboxId']),
+            new Username($state['addedBy']),
+            new Location($state['latitude'], $state['longitude']),
+            new MarkerName($state['name']),
+            new Address($state['address']),
+            new MarkerDescription($state['description']),
+            new Link($state['link']),
+            MarkerCategories::fromCodes(...$state['categories']),
+            new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink']),
+            $state['markerGallery'],
+            new \Safe\DateTimeImmutable($state['addedAt']),
+        );
     }
 
     public function edit(
@@ -130,7 +111,7 @@ final class Marker
     }
 
     /**
-     * @return array{markerId: string, mapboxId: string, latitude: float, longitude: float, name: string, address: string, categories: string, markerGallery: string}
+     * @return State
      */
     public function toState(): array
     {
