@@ -20,7 +20,6 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerEditedOnMap;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
-use MyMaps\Libraries\State;
 
 /**
  * @phpstan-import-type State from Asset as AssetState
@@ -83,43 +82,29 @@ final class Map implements \Stringable
      */
     public static function fromState(array $state): self
     {
-        /* @phpstan-ignore-next-line */
-        return (new State(
-                $state,
-                [
-                    'mapId',
-                    'owner',
-                    'description',
-                    'name',
-                    'cartographersAllowedToEditMap',
-                    'accessibleThroughLink',
-                    'tag',
-                ]
-            ))->toObject(function (array $state) {
-                try {
-                    $markers = \Safe\json_decode($state['markers'], true);
-                } catch (\Throwable) {
-                    $markers = [];
-                }
+        try {
+            $markers = \Safe\json_decode($state['markers'], true);
+        } catch (\Throwable) {
+            $markers = [];
+        }
 
-                return new self(
-                    new MapId($state['mapId']),
-                    new Username($state['owner']),
-                    new MapName($state['name']),
-                    new Description($state['description']),
-                    CartographersAllowedToEditMap::fromState($state['cartographersAllowedToEditMap'] ?? '[]'),
-                    new AccessibleThroughLink($state['accessibleThroughLink']),
-                    new Tag($state['tag']),
-                    new MarkerList(...\array_map(
-                        /* @phpstan-ignore-next-line */
-                        fn (array $marker): Marker => Marker::fromState($marker),
-                        /* @phpstan-ignore-next-line */
-                        $markers
-                    )),
-                    // TODO: we don't need to load asset because we don't perform any update action on assets
-                    MapGallery::fromState('[]'),
-                );
-            });
+        return new self(
+            new MapId($state['mapId']),
+            new Username($state['owner']),
+            new MapName($state['name']),
+            new Description($state['description']),
+            CartographersAllowedToEditMap::fromState($state['cartographersAllowedToEditMap'] ?? '[]'),
+            new AccessibleThroughLink($state['accessibleThroughLink']),
+            new Tag($state['tag']),
+            new MarkerList(...\array_map(
+                /* @phpstan-ignore-next-line */
+                fn (array $marker): Marker => Marker::fromState($marker),
+                /* @phpstan-ignore-next-line */
+                $markers
+            )),
+            // TODO: we don't need to load asset because we don't perform any update action on assets
+            MapGallery::fromState('[]'),
+        );
     }
 
     /**
