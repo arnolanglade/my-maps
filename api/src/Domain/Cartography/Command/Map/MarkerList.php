@@ -25,6 +25,17 @@ final class MarkerList
         return new MarkerList();
     }
 
+    public static function fromState(string $state): self
+    {
+        /** @var MarkerState $markers */
+        $markers = \Safe\json_decode($state, true);
+
+        return new self(...\array_map(
+            fn (array $marker): Marker => Marker::fromState($marker),
+            $markers
+        ));
+    }
+
     public function add(Marker $marker): self
     {
         return new MarkerList($marker, ...$this->markers);

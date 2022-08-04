@@ -24,6 +24,7 @@ use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 /**
  * @phpstan-import-type State from Asset as AssetState
  * @phpstan-import-type State from Marker as MarkerState
+ * @phpstan-type State array{mapId: string, addedBy: string, name: string, markers: string, tag: string, description: string, owner: string, markers: string, cartographersAllowedToEditMap: string|null, accessibleThroughLink: bool}
  */
 final class Map implements \Stringable
 {
@@ -78,16 +79,10 @@ final class Map implements \Stringable
     }
 
     /**
-     * @param array{mapId: string, addedBy: string, name: string, markers: string} $state
+     * @param State $state
      */
     public static function fromState(array $state): self
     {
-        try {
-            $markers = \Safe\json_decode($state['markers'], true);
-        } catch (\Throwable) {
-            $markers = [];
-        }
-
         return new self(
             new MapId($state['mapId']),
             new Username($state['owner']),
@@ -96,12 +91,7 @@ final class Map implements \Stringable
             CartographersAllowedToEditMap::fromState($state['cartographersAllowedToEditMap'] ?? '[]'),
             new AccessibleThroughLink($state['accessibleThroughLink']),
             new Tag($state['tag']),
-            new MarkerList(...\array_map(
-                /* @phpstan-ignore-next-line */
-                fn (array $marker): Marker => Marker::fromState($marker),
-                /* @phpstan-ignore-next-line */
-                $markers
-            )),
+            MarkerList::fromState($state['markers']),
             // TODO: we don't need to load asset because we don't perform any update action on assets
             MapGallery::fromState('[]'),
         );

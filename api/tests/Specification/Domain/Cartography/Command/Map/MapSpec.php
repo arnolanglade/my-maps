@@ -278,13 +278,6 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MapEdited::class)->shouldReturn(true);
     }
 
-    function it raises an error if the given state do not has expected keys()
-    {
-        $this->shouldThrow(\InvalidArgumentException::class)->during('fromState', [[
-            'mapId' => 'c011063b-f183-4977-9d0f-e1bcd255d018',
-        ]]);
-    }
-
     function it has a id()
     {
         $this->id()->shouldBeLike(new MapId('e9a01a8a-9d40-476e-a946-06b159cd484a'));
