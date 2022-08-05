@@ -30,14 +30,6 @@ final class MarkerGallery
     }
 
     /**
-     * @param string[] $assetIds
-     */
-    public function add(array $assetIds): self
-    {
-        return new self(...[...$this->assetIds, ...self::turnIntoAssetId($assetIds)]);
-    }
-
-    /**
      * @return string[]
      */
     public function toState(): array

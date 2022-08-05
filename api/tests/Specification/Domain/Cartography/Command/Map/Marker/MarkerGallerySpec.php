@@ -33,15 +33,6 @@ class MarkerGallerySpec extends ObjectBehavior
         $this::empty()->shouldBeLike(new MarkerGallery());
     }
 
-    function it adds an asset to the marker gallery()
-    {
-        $this->add(['7c01ed0c-e712-49c5-9ff7-56f23300d89c'])->shouldBeLike(new MarkerGallery(
-            new AssetId('ea526960-5d9f-4762-b886-9752781ce828'),
-            new AssetId('be750b4a-2aa5-4a84-8a60-f47f249e0353'),
-            new AssetId('7c01ed0c-e712-49c5-9ff7-56f23300d89c'),
-        ));
-    }
-
     function it turns the marker gallery to its state()
     {
         $this->toState()->shouldReturn([
