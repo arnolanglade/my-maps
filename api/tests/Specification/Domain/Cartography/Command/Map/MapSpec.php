@@ -120,8 +120,7 @@ class MapSpec extends ObjectBehavior
             'cartographersAllowedToEditMap' => '["Arnaud","Laure"]',
             'accessibleThroughLink' => false,
             'tag' => 'city',
-            'markers' => '[{"markerId":"bcb56835-7753-4e6f-acb1-9e3d68fc3247","addedBy":"arn0","mapboxId":"poi.21344567","latitude":23.252353245,"longitude":43.5432563457, "name": "Bubar", "address": "5 Rue Louis Blanc, 44200 Nantes", "description": "marker description", "link": "http://url.com", "categories": ["bar"], "hideOnMapAccessibleThroughLink": false, "markerGallery": [],"addedAt": "2021-11-06 14:33:03.262470+0000"}]',
-            'mapGallery' => \Safe\json_encode([Asset::whatever()->toState()])
+            'markers' => \Safe\json_encode([Marker::whatever()->toState()]),
         ]);
 
         $map->hasSameState(Map::whatever(
@@ -133,20 +132,7 @@ class MapSpec extends ObjectBehavior
             false,
             'city',
             [
-                Marker::whatever(
-                    'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
-                    'poi.21344567',
-                    'arn0',
-                    23.252353245, 43.5432563457,
-                    'Bubar',
-                    '5 Rue Louis Blanc, 44200 Nantes',
-                    'marker description',
-                    'http://url.com',
-                    ['bar'],
-                    false,
-                    [],
-                    '2021-11-06 14:33:03.262470+0000',
-                ),
+                Marker::whatever(),
             ],
             []
         ))->shouldReturn(true);
@@ -194,7 +180,7 @@ class MapSpec extends ObjectBehavior
         $this->hasRecordedEvent(MarkerAddedToMap::class)->shouldReturn(true);
     }
 
-    function it edits marker on the map()
+    function it edits marker properties()
     {
         $this->editMarker(
             'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
@@ -246,7 +232,7 @@ class MapSpec extends ObjectBehavior
     {
         $this->deleteMarker(new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'))->shouldReturn(null);
 
-        $this->hasSameState(Map::whatever())->shouldReturn(true);
+        $this->hasSameState(Map::whatever(markers: []))->shouldReturn(true);
 
         $this->hasRecordedEvent(MarkerDeletedFromMap::class)->shouldReturn(true);
     }
@@ -257,20 +243,18 @@ class MapSpec extends ObjectBehavior
             'Bons plans sur Bordeaux', 
             'Ma vie sur Bordeaux', 
             ['Laure', 'Arnaud'], 
-            false,
+            true,
             'travel',
         )->shouldReturn(null);
 
         $this->hasSameState(
             Map::whatever(
-                'e9a01a8a-9d40-476e-a946-06b159cd484a',
-                'Pepito',
-                'Bons plans sur Bordeaux',
-                'Ma vie sur Bordeaux',
-                ['Laure', 'Arnaud'],
-                false,
-                'travel',
-                [
+                name: 'Bons plans sur Bordeaux',
+                description: 'Ma vie sur Bordeaux',
+                cartographerAllowedToEditMap: ['Laure', 'Arnaud'],
+                accessibleThroughLink: true,
+                tag: 'travel',
+                markers: [
                     Marker::whatever()
                 ]
             )
@@ -297,7 +281,7 @@ class MapSpec extends ObjectBehavior
         $this->hasMarker(new MarkerId('7990c80c-f835-4e82-b6d4-b69c485ff26b'))->shouldReturn(false);
     }
 
-    function it turns an map into an array()
+    function it turns an map into its state()
     {
         $mapGallery = new MapGallery([Asset::whatever()]);
         $markerList = new MarkerList(Marker::whatever());
