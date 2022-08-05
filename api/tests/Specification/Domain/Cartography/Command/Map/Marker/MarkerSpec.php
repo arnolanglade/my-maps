@@ -94,19 +94,19 @@ class MarkerSpec extends ObjectBehavior
             'markerGallery' => ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
             'addedAt' => '2021-11-06 14:33:03.262470+0000',
         ])->shouldBeLike(
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
-                new Username('arn0'),
-                new Location(23.252353245, 43.5432563457),
-                new MarkerName('marker name'),
-                new Address('marker address'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('cat1', 'cat2'),
-                new HideOnMapAccessibleThroughLink(false),
-                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
+            Marker::whatever(
+                'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+                'poi.21344567',
+                'arn0',
+                23.252353245, 43.5432563457,
+                'marker name',
+                'marker address',
+                'marker description',
+                'http://url.com',
+                ['cat1', 'cat2'],
+                false,
+                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                '2021-11-06 14:33:03.262470+0000',
             )
         );
     }
@@ -123,22 +123,15 @@ class MarkerSpec extends ObjectBehavior
             HideOnMapAccessibleThroughLink::no(),
         )->shouldBeLike(null);
 
-        $this->hasSameState(
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
-                new Username('arn0'),
-                new Location(25.536562543, 21.64365356),
-                new MarkerName('Bubar'),
-                new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('new marker description'),
-                new Link('http://url.fr'),
-                MarkerCategories::fromCodes('beer'),
-                HideOnMapAccessibleThroughLink::no(),
-                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-            )
-        )->shouldReturn(true);
+        $this->hasSameState(Marker::whatever(
+            latitude: 25.536562543, longitude: 21.64365356,
+            name: 'Bubar',
+            address: '5 Rue Louis Blanc, 44200 Nantes',
+            description: 'new marker description',
+            link: 'http://url.fr',
+            categories: ['beer'],
+            hideOnMapAccessibleThroughLink: false,
+        ))->shouldReturn(true);
     }
 
     function it turns a marker into an array()
@@ -162,39 +155,22 @@ class MarkerSpec extends ObjectBehavior
 
     function it checks if another marker has the same state()
     {
-        $this->hasSameState(
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
-                new Username('arn0'),
-                new Location(23.252353245, 43.5432563457),
-                new MarkerName('marker name'),
-                new Address('marker address'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('cat1', 'cat2'),
-                HideOnMapAccessibleThroughLink::yes(),
-                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-            )
-        )->shouldReturn(true);
+        $this->hasSameState(Marker::whatever())->shouldReturn(true);
 
-        $this->hasSameState(
-            new Marker(
-                new MarkerId('bcb56835-0000-0000-0000-9e3d68fc3247'),
-                new MapboxId('poi.42345'),
-                new Username('laure'),
-                new Location(12.2679890987, 87.213124322),
-                new MarkerName('Bubar'),
-                new Address('5 Rue Louis Blanc, 44200 Nantes'),
-                new MarkerDescription('new marker description'),
-                new Link('http://new-url.com'),
-                MarkerCategories::fromCodes('bar'),
-                HideOnMapAccessibleThroughLink::no(),
-                MarkerGallery::fromStringIds([]),
-                new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
-            )
-        )->shouldReturn(false);
+        $this->hasSameState(Marker::whatever(
+            'bcb56835-0000-0000-0000-9e3d68fc3247',
+            'poi.42345',
+            'laure',
+            12.2679890987, 87.213124322,
+            'Bubar',
+            '5 Rue Louis Blanc, 44200 Nantes',
+            'new marker description',
+            'http://new-url.com',
+            ['bar'],
+            false,
+            [],
+            '2021-12-06 14:33:03.262470+0000',
+        ))->shouldReturn(false);
     }
 
     function it adds assets to the marker gallery()
