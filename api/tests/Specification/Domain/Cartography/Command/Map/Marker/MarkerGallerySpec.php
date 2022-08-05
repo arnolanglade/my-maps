@@ -28,6 +28,11 @@ class MarkerGallerySpec extends ObjectBehavior
         ));
     }
 
+    function it creates an empty marker list()
+    {
+        $this::empty()->shouldBeLike(new MarkerGallery());
+    }
+
     function it adds an asset to the marker gallery()
     {
         $this->add(['7c01ed0c-e712-49c5-9ff7-56f23300d89c'])->shouldBeLike(new MarkerGallery(

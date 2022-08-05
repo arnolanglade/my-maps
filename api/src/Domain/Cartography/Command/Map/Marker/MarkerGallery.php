@@ -24,6 +24,11 @@ final class MarkerGallery
         return new self(...self::turnIntoAssetId($assetIds));
     }
 
+    public static function empty(): self
+    {
+        return new self();
+    }
+
     /**
      * @param string[] $assetIds
      */

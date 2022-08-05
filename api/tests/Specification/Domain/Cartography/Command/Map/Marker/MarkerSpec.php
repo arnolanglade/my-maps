@@ -3,11 +3,6 @@
 namespace Specification\MyMaps\Domain\Cartography\Command\Map\Marker;
 
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
-use MyMaps\Domain\Cartography\Command\Map\CartographersAllowedToEditMap;
-use MyMaps\Domain\Cartography\Command\Map\Description;
-use MyMaps\Domain\Cartography\Command\Map\Map;
-use MyMaps\Domain\Cartography\Command\Map\MapId;
-use MyMaps\Domain\Cartography\Command\Map\MapName;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Address;
 use MyMaps\Domain\Cartography\Command\Map\Marker\HideOnMapAccessibleThroughLink;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Link;
@@ -16,9 +11,9 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Marker;
 use MyMaps\Domain\Cartography\Command\Map\Marker\Location;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerGallery;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
-use MyMaps\Domain\Cartography\Command\Map\Tag;
 use PhpSpec\ObjectBehavior;
 
 class MarkerSpec extends ObjectBehavior
@@ -36,7 +31,7 @@ class MarkerSpec extends ObjectBehavior
             new Link('http://url.com'),
             MarkerCategories::fromCodes('cat1', 'cat2'),
             HideOnMapAccessibleThroughLink::yes(),
-            ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+            MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
             new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
         );
     }
@@ -76,7 +71,7 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
                 new HideOnMapAccessibleThroughLink(false),
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
@@ -110,7 +105,7 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
                 new HideOnMapAccessibleThroughLink(false),
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         );
@@ -140,7 +135,7 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://url.fr'),
                 MarkerCategories::fromCodes('beer'),
                 HideOnMapAccessibleThroughLink::no(),
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(true);
@@ -179,7 +174,7 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://url.com'),
                 MarkerCategories::fromCodes('cat1', 'cat2'),
                 HideOnMapAccessibleThroughLink::yes(),
-                ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+                MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
                 new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(true);
@@ -196,30 +191,18 @@ class MarkerSpec extends ObjectBehavior
                 new Link('http://new-url.com'),
                 MarkerCategories::fromCodes('bar'),
                 HideOnMapAccessibleThroughLink::no(),
-                [],
+                MarkerGallery::fromStringIds([]),
                 new \Safe\DateTimeImmutable('2021-12-06 14:33:03.262470+0000'),
             )
         )->shouldReturn(false);
     }
+
     function it adds assets to the marker gallery()
     {
         $this->addAssetsToMarkerGallery(['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
 
         $this->hasSameState(
-            new Marker(
-                new MarkerId('bcb56835-7753-4e6f-acb1-9e3d68fc3247'),
-                new MapboxId('poi.21344567'),
-                new Username('arn0'),
-                new Location(23.252353245, 43.5432563457),
-                new MarkerName('marker name'),
-                new Address('marker address'),
-                new MarkerDescription('marker description'),
-                new Link('http://url.com'),
-                MarkerCategories::fromCodes('cat1', 'cat2'),
-                HideOnMapAccessibleThroughLink::yes(),
-                ['005ae65b-9810-40f0-aa2b-2d169b67c640'],
-                new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
-            )
+            Marker::whatever(markerGallery: ['005ae65b-9810-40f0-aa2b-2d169b67c640'])
         )->shouldReturn(true);
     }
 

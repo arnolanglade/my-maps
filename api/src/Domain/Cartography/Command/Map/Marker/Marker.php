@@ -22,8 +22,7 @@ final class Marker
         private Link $link,
         private MarkerCategories $categories,
         private HideOnMapAccessibleThroughLink $hideOnMapAccessibleThroughLink,
-        /** @var string[] */
-        private array $markerGallery,
+        private MarkerGallery $markerGallery,
         private \DateTimeImmutable $addedAt,
     ) {
     }
@@ -43,7 +42,7 @@ final class Marker
         string $description = 'marker description',
         string $link = 'http://url.com',
         array $categories = ['cat1', 'cat2'],
-        bool $hideOnMapAccessibleThroughLink = false,
+        bool $hideOnMapAccessibleThroughLink = true,
         array $markerGallery = ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
         string $addedAt = '2021-11-06 14:33:03.262470+0000',
     ): self {
@@ -58,7 +57,7 @@ final class Marker
             new Link($link),
             MarkerCategories::fromCodes(...$categories),
             new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
-            $markerGallery,
+            MarkerGallery::fromStringIds($markerGallery),
             new \Safe\DateTimeImmutable($addedAt),
         );
     }
@@ -79,7 +78,7 @@ final class Marker
             new Link($state['link']),
             MarkerCategories::fromCodes(...$state['categories']),
             new HideOnMapAccessibleThroughLink($state['hideOnMapAccessibleThroughLink']),
-            $state['markerGallery'],
+            MarkerGallery::fromStringIds($state['markerGallery']),
             new \Safe\DateTimeImmutable($state['addedAt']),
         );
     }
@@ -107,7 +106,7 @@ final class Marker
      */
     public function addAssetsToMarkerGallery(array $assets): void
     {
-        $this->markerGallery = $assets;
+        $this->markerGallery = MarkerGallery::fromStringIds($assets);
     }
 
     /**
@@ -129,7 +128,7 @@ final class Marker
             'addedBy' => (string) $this->addedBy,
             'hideOnMapAccessibleThroughLink' => $this->hideOnMapAccessibleThroughLink->toState(),
             'addedAt' => $this->addedAt->format('Y-m-d H:i:s.uO'),
-            'markerGallery' => $this->markerGallery,
+            'markerGallery' => $this->markerGallery->toState(),
         ];
     }
 

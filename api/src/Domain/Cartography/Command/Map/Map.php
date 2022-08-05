@@ -17,6 +17,7 @@ use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerCategories;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDeletedFromMap;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerDescription;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerEditedOnMap;
+use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerGallery;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerId;
 use MyMaps\Domain\Cartography\Command\Map\Marker\MarkerName;
 use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
@@ -193,7 +194,7 @@ final class Map implements \Stringable
             $link = new Link($link),
             $categories = MarkerCategories::fromCodes(...$categories),
             $hideOnMapAccessibleThroughLink = new HideOnMapAccessibleThroughLink($hideOnMapAccessibleThroughLink),
-            [],
+            MarkerGallery::empty(),
             $addedAt = new \Safe\DateTimeImmutable($addedAt),
         ));
 

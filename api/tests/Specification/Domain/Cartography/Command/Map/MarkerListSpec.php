@@ -25,7 +25,7 @@ class MarkerListSpec extends ObjectBehavior
         $this::fromState(\Safe\json_encode([$marker->toState()]))->shouldBeLike(new MarkerList($marker));
     }
 
-    function it create an empty marker list()
+    function it creates an empty marker list()
     {
         $this::empty()->shouldBeLike(new MarkerList());
     }
