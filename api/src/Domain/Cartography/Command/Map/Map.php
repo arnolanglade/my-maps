@@ -26,7 +26,8 @@ use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
  * @phpstan-import-type State from Asset as AssetState
  * @phpstan-import-type PhpExifData from Asset
  * @phpstan-import-type State from Marker as MarkerState
- * @phpstan-type State array{mapId: string, addedBy: string, name: string, markers: string, tag: string, description: string, owner: string, markers: string, cartographersAllowedToEditMap: string|null, accessibleThroughLink: bool}
+ * @phpstan-type InState array{mapId: string, addedBy: string, name: string, markers: string, tag: string, description: string, owner: string, markers: string, cartographersAllowedToEditMap: string|null, accessibleThroughLink: bool}
+ * @phpstan-type OutState array{mapId: string, owner: string, name: string, markers: MarkerState[], mapGallery: AssetState[]}
  */
 final class Map implements \Stringable
 {
@@ -81,7 +82,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @param State $state
+     * @param InState $state
      */
     public static function fromState(array $state): self
     {
@@ -315,7 +316,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @return array{mapId: string, owner: string, name: string, markers: MarkerState[], mapGallery: AssetState[]}
+     * @return OutState
      */
     public function toState(): array
     {
