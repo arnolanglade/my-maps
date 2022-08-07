@@ -24,6 +24,7 @@ use MyMaps\Libraries\MessageBus\Command\EventRecorderCapabilities;
 
 /**
  * @phpstan-import-type State from Asset as AssetState
+ * @phpstan-import-type PhpExifData from Asset
  * @phpstan-import-type State from Marker as MarkerState
  * @phpstan-type State array{mapId: string, addedBy: string, name: string, markers: string, tag: string, description: string, owner: string, markers: string, cartographersAllowedToEditMap: string|null, accessibleThroughLink: bool}
  */
@@ -282,7 +283,7 @@ final class Map implements \Stringable
     }
 
     /**
-     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     * @param PhpExifData $exifData
      */
     public function addAssets(
         string $assetId,
