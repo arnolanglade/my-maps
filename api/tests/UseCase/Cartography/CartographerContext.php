@@ -106,6 +106,7 @@ class CartographerContext implements Context
 
     /**
      * @Given a premium cartographer :cartographers
+     * @Given the following premium cartographers :cartographers
      */
     public function theFollowingPremiumCartographers($cartographers)
     {

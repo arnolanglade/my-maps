@@ -6,10 +6,13 @@ namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
 
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Libraries\MessageBus\Command\Command;
+use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @phpstan-import-type PhpExifData from Asset
  */
+#[Assert\GroupSequence(['AddAssetToMapGallery', 'Business'])]
+#[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
 final class AddAssetToMapGallery implements Command
 {
     /**

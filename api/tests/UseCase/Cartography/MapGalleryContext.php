@@ -9,12 +9,14 @@ use Behat\Behat\Context\Context;
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMarkerGallery;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use MyMaps\Tests\Comparison;
 use MyMaps\Tests\HttpClient;
+use MyMaps\Tests\UseCase\MessageValidationContext;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,6 +37,7 @@ class MapGalleryContext implements Context
         private FilesystemInterface $mapGalleryFilesystem,
         private CacheManager $assetCacheManager,
         private Connection $dbConnection,
+        private MessageValidationContext $validator,
     ) {
     }
 
@@ -342,5 +345,36 @@ class MapGalleryContext implements Context
         }
 
         return \array_map('trim', \explode(',', $listOfAssetss));
+    }
+
+    /**
+     * @When :cartographer tries to adds an asset to the map :mapName
+     */
+    public function arnaudTriesToAddsAnAssetToTheMap($cartographer, $mapName)
+    {
+        $this->validator->validateMessage(new AddAssetToMapGallery(
+            Uuid::uuid4()->toString(),
+            $this->createdMapIds[$mapName],
+            $cartographer,
+            '',
+            '',
+            []
+        ));
+    }
+
+    /**
+     * @When :cartographer tries to add an asset to the marker :markerName on :mapName
+     */
+    public function arnaudTriesToAddAnAssetToTheMarkerOn($cartographer, $markerName, $mapName)
+    {
+        $this->validator->validateMessage(new AddAssetToMarkerGallery(
+            Uuid::uuid4()->toString(),
+            $this->addedMarkerIds[$markerName],
+            $this->createdMapIds[$mapName],
+            $cartographer,
+            '',
+            '',
+            []
+        ));
     }
 }

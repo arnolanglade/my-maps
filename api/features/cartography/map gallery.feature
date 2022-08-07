@@ -11,6 +11,12 @@ Feature: Map gallery
     When Pepito adds an asset to the map "Bons plans sur Nantes"
     Then the gallery of "Bons plans sur Nantes" has a new asset
 
+  Scenario: A cartographer can't add any asset on someone else's map gallery
+    Given the following premium cartographers "Pepito, Arnaud"
+    And a map "Bons plans sur Nantes" created by "Pepito" without any assets
+    When Arnaud tries to adds an asset to the map "Bons plans sur Nantes"
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans sur Nantes'"
+
 ### Add a assets to the marker gallery
 
   Scenario: An asset is added to the map gallery before being associated to the marker
@@ -18,6 +24,12 @@ Feature: Map gallery
     And a map "Bons plans sur Nantes" created by "Pepito" with a marker "Bubar" without any assets
     When Pepito adds an asset to the marker "Bubar" on "Bons plans sur Nantes"
     Then the marker "Bubar" on "Bons plans sur Nantes" has a new asset
+
+  Scenario: A cartographer can't add any asset on someone else's marker gallery
+    Given the following premium cartographers "Pepito, Arnaud"
+    And a map "Bons plans sur Nantes" created by "Pepito" with a marker "Bubar" without any assets
+    When Arnaud tries to add an asset to the marker "Bubar" on "Bons plans sur Nantes"
+    Then Pepito gets the error "You're not allowed to edit the map 'Bons plans sur Nantes'"
 
 ### Open a assets
 
