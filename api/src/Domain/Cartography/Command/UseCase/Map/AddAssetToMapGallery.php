@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
 
+use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Libraries\MessageBus\Command\Command;
 
+/**
+ * @phpstan-import-type PhpExifData from Asset
+ */
 final class AddAssetToMapGallery implements Command
 {
     /**
-     * @param array{COMPUTED: array{Height: int, Width: int}, DateTimeOriginal: string, Orientation: int} $exifData
+     * @param PhpExifData $exifData
      */
     public function __construct(
         public string $assetId,
