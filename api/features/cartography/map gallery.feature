@@ -3,13 +3,21 @@ Feature: Map gallery
   As cartographer
   I need to add assets to the map gallery
 
-### Add a assets
+### Add a assets to the map
 
   Scenario: A cartographer adds a photo to the map gallery
     Given a premium cartographer "Pepito"
     And a map "Bons plans sur Nantes" created by "Pepito" without any assets
     When Pepito adds a photo to the map "Bons plans sur Nantes" 
     Then the gallery of "Bons plans sur Nantes" has a new photo
+
+### Add a assets to the marker
+
+  Scenario: A cartographer adds a photo to the marker gallery
+    Given a premium cartographer "Pepito"
+    And a map "Bons plans sur Nantes" created by "Pepito" with a marker "Bubar" without any assets
+    When Pepito adds an asset to the marker "Bubar" on "Bons plans sur Nantes"
+    Then the marker "Bubar" on "Bons plans sur Nantes" has a new asset
 
 ### Open a assets
 

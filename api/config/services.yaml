@@ -146,6 +146,9 @@ services:
     MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 
+    MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMarkerGalleryHandler:
+        tags: [{ name: messenger.message_handler, bus: command.bus }]
+
     MyMaps\Domain\Cartography\Command\UseCase\Map\AssociateAssetToMarkerHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
 

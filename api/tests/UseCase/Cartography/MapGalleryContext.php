@@ -9,6 +9,8 @@ use Behat\Behat\Context\Context;
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
+use MyMaps\Domain\Cartography\Command\Map\Maps;
+use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
@@ -24,6 +26,7 @@ class MapGalleryContext implements Context
     use Comparison;
 
     private array $createdMapIds;
+    private array $addedMarkerIds;
     private string $assetContent;
     private Response $httpResponse;
 
@@ -38,9 +41,10 @@ class MapGalleryContext implements Context
 
     /**
      * @Given a map :mapName created by :cartographer without any assets
+     * @Given a map :mapName created by :cartographer with a marker :markerName without any assets
      * @Given a map :mapName created by :cartographer with a/the medium/assets :assets
      */
-    public function aMapWithoutAnyAssets($mapName, $cartographer, $assets = null)
+    public function aMapWithoutAnyAssets($mapName, $cartographer, $markerName = null, $assets = null)
     {
         $this->createdMapIds[$mapName] = Uuid::uuid4()->toString();
 
@@ -55,6 +59,27 @@ class MapGalleryContext implements Context
                 $this->createdMapIds[$mapName],
             )
         );
+
+        if (null !== $markerName) {
+            $this->addedMarkerIds[$markerName] = '20f15f56-c401-48bf-a364-5c7e87a3039d';
+
+            $this->commandBus->handle(
+                new AddMarkerToMap(
+                    $this->createdMapIds[$mapName],
+                    $this->addedMarkerIds[$markerName],
+                    34.42523532,
+                    54.45234523,
+                    $markerName,
+                    'address',
+                    'description',
+                    'http://url.com',
+                    ['bar'],
+                    'poi.123456876',
+                    $cartographer,
+                    true
+                )
+            );
+        }
 
         if (null !== $assets) {
             foreach ($assets as $medium) {
@@ -128,6 +153,84 @@ class MapGalleryContext implements Context
                 'addedBy' => "Pepito",
                 'tookAt' => '2016-01-16 19:58:34+00',
             ],
+        );
+    }
+    /**
+     * @Then the marker :markerName on :mapName has a new asset
+     */
+    public function theMarkerGalleryOfTheMapHasANewPhoto($mapName, $markerName)
+    {
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+
+        $path = "maps/{$this->createdMapIds[$mapName]}/photo.jpeg";
+        Assert::true(
+            $this->mapGalleryFilesystem->has($path),
+            'The assets is not stored in the file storage'
+        );
+        Assert::true(
+            $this->assetCacheManager->isStored($path, 'thumbnail'),
+            'The thumbnail is not cached'
+        );
+        Assert::true(
+            $this->assetCacheManager->isStored($path, 'preview'),
+            'The preview is not cached'
+        );
+
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+                "mapId":"{$this->createdMapIds[$mapName]}",
+                "name":"$mapName",
+                "description":"Map description",
+                "cartographersAllowedToEditMap": [],
+                "accessibleThroughLink":false,
+                "owner":"Pepito",
+                "tag":"city",
+                "markerCategories": ["bar"],
+                "markers":[
+                    {
+                        "markerId":"@uuid@",
+                        "mapboxId":"poi.123456876",
+                        "latitude":34.42523532,
+                        "longitude":54.45234523,
+                        "name":"$markerName",
+                        "address":"address",
+                        "description":"description",
+                        "link":"http:\/\/url.com",
+                        "categories":["bar"],
+                        "hideOnMapAccessibleThroughLink": true,
+                        "addedAt": "@datetime@",
+                        "markerGallery": [
+                            {
+                                "assetId":"@uuid@",
+                                "preview":"http:\/\/localhost\/api\/maps\/{$this->createdMapIds[$mapName]}\/gallery\/preview\/photo.jpeg",
+                                "thumbnail":"http:\/\/localhost\/api\/maps\/{$this->createdMapIds[$mapName]}\/gallery\/thumbnail\/photo.jpeg",
+                                "width":100,
+                                "height":56
+                            }
+                        ]
+                    }
+                ]
+            }
+            JSON
+        );
+    }
+
+    /**
+     * @When :cartographer adds an asset to the marker :markerName on :mapName
+     */
+    public function pepitoAddsAnAssetToTheMarker($cartographer, $markerName, $mapName)
+    {
+        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+            route: 'add_asset_to_marker_gallery',
+            routeParameters: [
+                'mapId' => $this->createdMapIds[$mapName],
+                'markerId' => $this->addedMarkerIds[$markerName],
+            ],
+            files: [
+                new UploadedFile(__DIR__.'/Fixtures/photo.jpeg', 'photo.jpeg'),
+            ]
         );
     }
 
