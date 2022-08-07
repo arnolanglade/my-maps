@@ -27,7 +27,7 @@ final class MarkerList
 
     public static function fromState(string $state): self
     {
-        /** @var MarkerState $markers */
+        /** @var MarkerState[] $markers */
         $markers = \Safe\json_decode($state, true);
 
         return new self(...\array_map(
