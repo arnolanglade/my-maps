@@ -18,7 +18,7 @@ final class AddAssetToMapGalleryHandler
     {
         $map = $this->maps->get(new MapId($command->mapId));
 
-        $map->addAssets(
+        $map->addAssetsToMapGallery(
             $command->assetId,
             $command->mapId,
             $command->filename,

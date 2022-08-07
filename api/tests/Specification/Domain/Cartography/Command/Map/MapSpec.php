@@ -316,7 +316,7 @@ class MapSpec extends ObjectBehavior
 
     function it adds assets to the map gallery()
     {
-        $this->addAssets(
+        $this->addAssetsToMapGallery(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
             'my-photo.jpg',
@@ -343,7 +343,7 @@ class MapSpec extends ObjectBehavior
 
     function it adds assets to the marker()
     {
-        $this->addAssetsToMarker(
+        $this->addAssetsToMarkerGallery(
             '02765496-a379-4a06-b7a5-4699ef2e2c8a',
             'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
             'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',

@@ -286,7 +286,7 @@ final class Map implements \Stringable
     /**
      * @param PhpExifData $exifData
      */
-    public function addAssets(
+    public function addAssetsToMapGallery(
         string $assetId,
         string $mapId,
         string $filename,
@@ -309,7 +309,7 @@ final class Map implements \Stringable
     /**
      * @param PhpExifData $exifData
      */
-    public function addAssetsToMarker(
+    public function addAssetsToMarkerGallery(
         string $assetId,
         string $markerId,
         string $mapId,

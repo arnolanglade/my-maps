@@ -18,7 +18,7 @@ final class AddAssetToMarkerGalleryHandler
     {
         $map = $this->maps->get(new MapId($command->mapId));
 
-        $map->addAssetsToMarker(
+        $map->addAssetsToMarkerGallery(
             $command->assetId,
             $command->markerId,
             $command->mapId,

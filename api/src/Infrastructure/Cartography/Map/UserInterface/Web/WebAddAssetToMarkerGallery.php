@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
-use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMarkerGallery;
 use MyMaps\Infrastructure\Application\Controller;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
@@ -54,5 +53,6 @@ final class WebAddAssetToMarkerGallery implements Controller
         $attributes['mapId'] = $mapId;
         $subRequest = $request->duplicate([], null, $attributes);
 
-        return $this->kernel->handle($subRequest, HttpKernelInterface::SUB_REQUEST);    }
+        return $this->kernel->handle($subRequest, HttpKernelInterface::SUB_REQUEST);
+    }
 }

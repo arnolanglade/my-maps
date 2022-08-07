@@ -28,6 +28,7 @@ final class MarkerGallery
     {
         return new self();
     }
+
     /**
      * @param string[] $assetIds
      */
