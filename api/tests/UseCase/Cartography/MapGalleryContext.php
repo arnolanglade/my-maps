@@ -121,8 +121,6 @@ class MapGalleryContext implements Context
      */
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_CREATED);
-
         $path = "maps/{$this->createdMapIds[$mapName]}/photo.jpeg";
         Assert::true(
             $this->mapGalleryFilesystem->has($path),
@@ -136,22 +134,24 @@ class MapGalleryContext implements Context
             $this->assetCacheManager->isStored($path, 'preview'),
             'The preview is not cached'
         );
-        $statement = $this->dbConnection->executeQuery(
-            'SELECT * FROM asset where "mapId" = :mapId',
-            ['mapId' => $this->createdMapIds[$mapName]]
-        );
-        $this->assertSameArrays(
-            $statement->fetchAssociative(),
-            [
-                'assetId' => '@uuid@',
-                'path' => "maps/{$this->createdMapIds[$mapName]}/photo.jpeg",
-                'mapId' => $this->createdMapIds[$mapName],
-                'filename' => 'photo.jpeg',
-                'width' => 100,
-                'height' => 56,
-                'addedBy' => "Pepito",
-                'tookAt' => '2016-01-16 19:58:34+00',
-            ],
+
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        $this->assertSameJsonResponse(
+            $this->httpResponse->getContent(),
+            <<<JSON
+            {
+                "name": "$mapName",
+                "assets": [
+                    {
+                        "assetId": "@uuid@",
+                        "thumbnail": "http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/thumbnail/photo.jpeg",
+                        "preview": "http://localhost/api/maps/{$this->createdMapIds[$mapName]}/gallery/preview/photo.jpeg",
+                        "width": 100,
+                        "height": 56
+                    }
+                ]
+            }
+            JSON
         );
     }
     /**

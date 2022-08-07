@@ -6,10 +6,12 @@ namespace MyMaps\Infrastructure\Cartography\Map\UserInterface\Web;
 
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
 use MyMaps\Infrastructure\Application\Controller;
+use MyMaps\Infrastructure\Cartography\MapGallery\UserInterface\Web\WebOpenMapGallery;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
@@ -18,6 +20,7 @@ final class WebAddAssetMapToGallery implements Controller
     public function __construct(
         private CommandBus $commandBus,
         private TokenStorageInterface $tokenStorage,
+        private HttpKernelInterface $kernel,
     ) {
     }
 
@@ -42,6 +45,10 @@ final class WebAddAssetMapToGallery implements Controller
             ));
         }
 
-        return new Response('', Response::HTTP_CREATED);
+        $attributes['_controller'] = WebOpenMapGallery::class;
+        $attributes['mapId'] = $mapId;
+        $subRequest = $request->duplicate([], null, $attributes);
+
+        return $this->kernel->handle($subRequest, HttpKernelInterface::SUB_REQUEST);
     }
 }
