@@ -9,7 +9,6 @@ use Behat\Behat\Context\Context;
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemInterface;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
-use MyMaps\Domain\Cartography\Command\Map\Maps;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddMarkerToMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\CreateMap;
 use MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGallery;
@@ -102,7 +101,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @When :cartographer adds a photo to the map :mapName
+     * @When :cartographer adds an asset to the map :mapName
      */
     public function pepitoAddsAPhotoToTheMap($cartographer, $mapName)
     {
@@ -118,7 +117,7 @@ class MapGalleryContext implements Context
     }
 
     /**
-     * @Then the gallery of :mapName has a new photo
+     * @Then the gallery of :mapName has a new asset
      */
     public function theGalleryOfTheMapHasANewPhoto($mapName)
     {
