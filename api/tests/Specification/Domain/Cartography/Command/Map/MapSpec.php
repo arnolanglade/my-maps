@@ -341,6 +341,34 @@ class MapSpec extends ObjectBehavior
         )->shouldReturn(true);
     }
 
+    function it adds assets to the marker()
+    {
+        $this->addAssetsToMarker(
+            '02765496-a379-4a06-b7a5-4699ef2e2c8a',
+            'bcb56835-7753-4e6f-acb1-9e3d68fc3247',
+            'd78ac5e7-3491-4bd9-b1c7-4e65613442eb',
+            'my-photo.jpg',
+            'content',
+            'arn0',
+            [
+                'COMPUTED' => [
+                    'Width' => 200,
+                    'Height' => 300,
+                ],
+                'DateTimeOriginal' => '15-12-2022',
+                'Orientation' => 1,
+            ]
+        )->shouldReturn(null);
+
+        $this->hasSameState(
+            Map::whatever(
+                markers: [Marker::whatever(markerGallery: ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf', '02765496-a379-4a06-b7a5-4699ef2e2c8a'])],
+                mapGallery: [Asset::whatever(assetId: '02765496-a379-4a06-b7a5-4699ef2e2c8a')],
+                addedAssetIds: ['02765496-a379-4a06-b7a5-4699ef2e2c8a']
+            )
+        )->shouldReturn(true);
+    }
+
     function it adds assets to the marker gallery()
     {
         $this->associateAssetsToMarker('bcb56835-7753-4e6f-acb1-9e3d68fc3247', ['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);

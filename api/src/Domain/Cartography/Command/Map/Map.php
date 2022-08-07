@@ -307,6 +307,32 @@ final class Map implements \Stringable
     }
 
     /**
+     * @param PhpExifData $exifData
+     */
+    public function addAssetsToMarker(
+        string $assetId,
+        string $markerId,
+        string $mapId,
+        string $filename,
+        string $content,
+        string $addedBy,
+        array $exifData,
+    ): void {
+        $asset = Asset::create(
+            $assetId,
+            $mapId,
+            $filename,
+            $content,
+            $addedBy,
+            $exifData
+        );
+        $this->mapGallery = $this->mapGallery->add($asset);
+
+        $marker = $this->markers->getById(new MarkerId($markerId));
+        $marker->addAssetsToMarkerGallery([$assetId]);
+    }
+
+    /**
      * @param string[] $assetIds
      */
     public function associateAssetsToMarker(string $markerId, array $assetIds): void
