@@ -28,6 +28,13 @@ final class MarkerGallery
     {
         return new self();
     }
+    /**
+     * @param string[] $assetIds
+     */
+    public function add(array $assetIds): self
+    {
+        return new self(...[...$this->assetIds, ...self::turnIntoAssetId($assetIds)]);
+    }
 
     /**
      * @return string[]
