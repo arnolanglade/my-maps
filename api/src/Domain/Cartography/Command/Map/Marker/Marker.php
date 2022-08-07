@@ -110,6 +110,14 @@ final class Marker
     }
 
     /**
+     * @param string[] $assetIds
+     */
+    public function addAssetsToMarkerGallery(array $assetIds): void
+    {
+        $this->markerGallery = $this->markerGallery->add($assetIds);
+    }
+
+    /**
      * @return State
      */
     public function toState(): array

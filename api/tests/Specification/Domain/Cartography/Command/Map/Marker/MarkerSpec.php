@@ -182,6 +182,15 @@ class MarkerSpec extends ObjectBehavior
         )->shouldReturn(true);
     }
 
+    function it adds assets to the marker gallery()
+    {
+        $this->addAssetsToMarkerGallery(['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
+
+        $this->hasSameState(
+            Marker::whatever(markerGallery: ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf', '005ae65b-9810-40f0-aa2b-2d169b67c640']),
+        )->shouldReturn(true);
+    }
+
     function it has marker categories code()
     {
         $this->markerCategoriesCode()->shouldReturn(['cat1', 'cat2']);
