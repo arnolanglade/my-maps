@@ -102,11 +102,11 @@ final class Marker
     }
 
     /**
-     * @param string[] $assets
+     * @param string[] $assetIds
      */
-    public function setAssetsToMarkerGallery(array $assets): void
+    public function setAssetsToMarkerGallery(array $assetIds): void
     {
-        $this->markerGallery = MarkerGallery::fromStringIds($assets);
+        $this->markerGallery = MarkerGallery::fromStringIds($assetIds);
     }
 
     /**
