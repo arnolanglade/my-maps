@@ -362,7 +362,7 @@ class MapSpec extends ObjectBehavior
 
         $this->hasSameState(
             Map::whatever(
-                markers: [Marker::whatever(markerGallery: ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf', '02765496-a379-4a06-b7a5-4699ef2e2c8a'])],
+                markers: [Marker::whatever(markerGallery: ['02765496-a379-4a06-b7a5-4699ef2e2c8a'])],
                 mapGallery: [Asset::whatever(assetId: '02765496-a379-4a06-b7a5-4699ef2e2c8a')],
                 addedAssetIds: ['02765496-a379-4a06-b7a5-4699ef2e2c8a']
             )

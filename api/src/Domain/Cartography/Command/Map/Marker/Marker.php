@@ -43,7 +43,7 @@ final class Marker
         string $link = 'http://url.com',
         array $categories = ['cat1', 'cat2'],
         bool $hideOnMapAccessibleThroughLink = true,
-        array $markerGallery = ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+        array $markerGallery = [],
         string $addedAt = '2021-11-06 14:33:03.262470+0000',
     ): self {
         return new self(

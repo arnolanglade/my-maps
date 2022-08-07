@@ -31,7 +31,7 @@ class MarkerSpec extends ObjectBehavior
             new Link('http://url.com'),
             MarkerCategories::fromCodes('cat1', 'cat2'),
             HideOnMapAccessibleThroughLink::yes(),
-            MarkerGallery::fromStringIds(['fe636f43-a6aa-4b74-a1d4-fd9935403aaf']),
+            MarkerGallery::empty(),
             new \Safe\DateTimeImmutable('2021-11-06 14:33:03.262470+0000'),
         );
     }
@@ -149,7 +149,7 @@ class MarkerSpec extends ObjectBehavior
             'addedBy' => "arn0",
             'hideOnMapAccessibleThroughLink' => true,
             'addedAt' => '2021-11-06 14:33:03.262470+0000',
-            'markerGallery' => ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf'],
+            'markerGallery' => [],
         ]);
     }
 
@@ -168,7 +168,7 @@ class MarkerSpec extends ObjectBehavior
             'http://new-url.com',
             ['bar'],
             false,
-            [],
+            ['4028916b-8d06-48c9-a73d-e0c53567762b'],
             '2021-12-06 14:33:03.262470+0000',
         ))->shouldReturn(false);
     }
@@ -187,7 +187,7 @@ class MarkerSpec extends ObjectBehavior
         $this->addAssetsToMarkerGallery(['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
 
         $this->hasSameState(
-            Marker::whatever(markerGallery: ['fe636f43-a6aa-4b74-a1d4-fd9935403aaf', '005ae65b-9810-40f0-aa2b-2d169b67c640']),
+            Marker::whatever(markerGallery: ['005ae65b-9810-40f0-aa2b-2d169b67c640']),
         )->shouldReturn(true);
     }
 
