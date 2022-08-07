@@ -173,9 +173,9 @@ class MarkerSpec extends ObjectBehavior
         ))->shouldReturn(false);
     }
 
-    function it adds assets to the marker gallery()
+    function it sets assets to the marker gallery()
     {
-        $this->addAssetsToMarkerGallery(['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
+        $this->setAssetsToMarkerGallery(['005ae65b-9810-40f0-aa2b-2d169b67c640'])->shouldReturn(null);
 
         $this->hasSameState(
             Marker::whatever(markerGallery: ['005ae65b-9810-40f0-aa2b-2d169b67c640'])

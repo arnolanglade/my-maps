@@ -104,7 +104,7 @@ final class Marker
     /**
      * @param string[] $assets
      */
-    public function addAssetsToMarkerGallery(array $assets): void
+    public function setAssetsToMarkerGallery(array $assets): void
     {
         $this->markerGallery = MarkerGallery::fromStringIds($assets);
     }

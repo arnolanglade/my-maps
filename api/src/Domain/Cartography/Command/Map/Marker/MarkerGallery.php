@@ -8,7 +8,7 @@ use MyMaps\Domain\Cartography\Command\Map\Asset\AssetId;
 
 final class MarkerGallery
 {
-    /** @var AssetId[]  */
+    /** @var AssetId[] */
     private array $assetIds;
 
     public function __construct(AssetId ...$assetIds)
@@ -35,7 +35,7 @@ final class MarkerGallery
     public function toState(): array
     {
         return \array_map(
-            fn(AssetId $assetId) => (string) $assetId,
+            fn (AssetId $assetId) => (string) $assetId,
             $this->assetIds
         );
     }
@@ -48,7 +48,7 @@ final class MarkerGallery
     private static function turnIntoAssetId(array $assetIds): array
     {
         return \array_map(
-            fn(string $assetId) => new AssetId($assetId),
+            fn (string $assetId) => new AssetId($assetId),
             $assetIds
         );
     }

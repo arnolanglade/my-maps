@@ -310,7 +310,7 @@ final class Map implements \Stringable
     public function associateAssetsToMarker(string $markerId, array $assets): void
     {
         $marker = $this->markers->getById(new MarkerId($markerId));
-        $marker->addAssetsToMarkerGallery($assets);
+        $marker->setAssetsToMarkerGallery($assets);
     }
 
     /**
