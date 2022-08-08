@@ -29,7 +29,6 @@ class MapGalleryContext implements Context
     private array $createdMapIds;
     private array $addedMarkerIds;
     private string $assetContent;
-    private Response $httpResponse;
 
     public function __construct(
         private CommandBus $commandBus,
@@ -108,7 +107,7 @@ class MapGalleryContext implements Context
      */
     public function pepitoAddsAPhotoToTheMap($cartographer, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+        $this->httpClient->login($cartographer)->post(
             route: 'add_asset_to_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName]
@@ -138,9 +137,9 @@ class MapGalleryContext implements Context
             'The preview is not cached'
         );
 
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                 "name": "$mapName",
@@ -162,7 +161,7 @@ class MapGalleryContext implements Context
      */
     public function theMarkerGalleryOfTheMapHasANewPhoto($mapName, $markerName)
     {
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
 
         $path = "maps/{$this->createdMapIds[$mapName]}/photo.jpeg";
         Assert::true(
@@ -179,7 +178,7 @@ class MapGalleryContext implements Context
         );
 
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                 "mapId":"{$this->createdMapIds[$mapName]}",
@@ -233,7 +232,7 @@ class MapGalleryContext implements Context
      */
     public function pepitoAddsAnAssetToTheMarker($cartographer, $markerName, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+        $this->httpClient->login($cartographer)->post(
             route: 'add_asset_to_marker_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -251,7 +250,7 @@ class MapGalleryContext implements Context
     public function pepitoOpensAFromTheGallery($cartographer, $photo, $mapName)
     {
         ob_start();
-        $this->httpResponse = $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
+        $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
             route: 'open_asset',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -270,9 +269,9 @@ class MapGalleryContext implements Context
      */
     public function pepitoHasThe($photo)
     {
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
-        Assert::eq($this->httpResponse->headers->get('Content-Transfer-Encoding'), 'binary');
-        Assert::eq($this->httpResponse->headers->get('Content-Type'), 'image/jpeg');
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->headers->get('Content-Transfer-Encoding'), 'binary');
+        Assert::eq($this->httpClient->getHttpResponse()->headers->get('Content-Type'), 'image/jpeg');
         Assert::notEmpty($this->assetContent);
     }
 
@@ -281,7 +280,7 @@ class MapGalleryContext implements Context
      */
     public function pepitoOpensGallery($cartographer, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
+        $this->httpClient->login($cartographer, ['ROLE_PREMIUM_USER'])->get(
             route: 'open_map_gallery',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -297,9 +296,9 @@ class MapGalleryContext implements Context
         $assetsRegexPart = implode('|', $assets);
         $assetCount = \count($assets);
 
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                 "name": "$mapName",
@@ -314,7 +313,7 @@ class MapGalleryContext implements Context
             JSON
         );
 
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
     }
 
     /**
@@ -323,7 +322,7 @@ class MapGalleryContext implements Context
     public function theGalleryOfIsEmpty($mapName)
     {
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                 "name": "@string@",
@@ -332,7 +331,7 @@ class MapGalleryContext implements Context
             JSON
         );
 
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_OK);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_OK);
     }
 
     /**
@@ -340,8 +339,8 @@ class MapGalleryContext implements Context
      */
     public function pepitoCannotOpenTheAssets()
     {
-        Assert::isEmpty($this->httpResponse->getContent());
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_NOT_FOUND);
+        Assert::isEmpty($this->httpClient->getHttpResponse()->getContent());
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_NOT_FOUND);
     }
 
     /**

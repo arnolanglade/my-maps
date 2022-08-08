@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MyMaps\Domain\Cartography\Command\UseCase\MarkerCategory;
 
 use MyMaps\Domain\AdministratorAwareMessage;
-use MyMaps\Domain\Cartography\Command\UseCase\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 

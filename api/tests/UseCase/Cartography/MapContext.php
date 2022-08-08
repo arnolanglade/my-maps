@@ -40,7 +40,6 @@ class MapContext implements Context
     
     private array $createdMapIds;
     private array $addedMarkerIds;
-    private Response $httpResponse;
     private array $cartographersAllowedToEditMap = [];
     private array $createdAssetIds = [];
 
@@ -77,7 +76,7 @@ class MapContext implements Context
      */
     public function pepitoWantsToCreateAMap($username, $mapName, $cartographersAllowedToEditMap)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'create_map',
             body: [
                 'name' => $mapName,
@@ -113,7 +112,7 @@ class MapContext implements Context
     public function pepitoCanEditTheMap($mapName, $username)
     {
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                "mapId":"@uuid@",
@@ -247,7 +246,7 @@ class MapContext implements Context
      */
     public function pepitoGetsTheMapWithoutHiddenMarkers($mapName, $markerNames)
     {
-        $map = \json_decode($this->httpResponse->getContent(), true);
+        $map = \json_decode($this->httpClient->getHttpResponse()->getContent(), true);
         
         Assert::eq($map['name'], $mapName);
 
@@ -263,7 +262,7 @@ class MapContext implements Context
      */
     public function pepitoGetsHisMaps($username)
     {
-        $this->httpResponse = $this->httpClient->login($username)->get(
+        $this->httpClient->login($username)->get(
             route: 'find_cartographer_maps'
         );
     }
@@ -275,7 +274,7 @@ class MapContext implements Context
     {
         $this->assertResponseContainsElement(
             'name',
-            \json_decode($this->httpResponse->getContent(), true),
+            \json_decode($this->httpClient->getHttpResponse()->getContent(), true),
             $mapNames
         );
     }
@@ -287,7 +286,7 @@ class MapContext implements Context
     {
         $this->assertReadModelSetDoNotContainElement(
             'name',
-            \json_decode($this->httpResponse->getContent(), true),
+            \json_decode($this->httpClient->getHttpResponse()->getContent(), true),
             $mapNames
         );
     }
@@ -298,7 +297,7 @@ class MapContext implements Context
      */
     public function pepitoAddsAMarkerOnTheMap($username, $markerName, $mapName, $categories = ['bar'])
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'add_marker_to_map',
             body: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -321,7 +320,7 @@ class MapContext implements Context
      */
     public function pepitoAddsAMarkerOnTheMapWithAnUnknownCategory($username, $markerName, $mapName, $categories)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'add_marker_to_map',
             body: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -346,7 +345,7 @@ class MapContext implements Context
     {
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                "mapId":"{$this->createdMapIds[$mapName]}",
@@ -500,7 +499,7 @@ class MapContext implements Context
      */
     public function aUnregisteredCartographerOpensTheMap($mapName)
     {
-        $this->httpResponse = $this->httpClient->get(
+        $this->httpClient->get(
             'open_map',
             [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -512,7 +511,7 @@ class MapContext implements Context
      */
     public function aUnregisteredCartographerOpensTheMapAccessibleThroughLink($mapName)
     {
-        $this->httpResponse = $this->httpClient->get(
+        $this->httpClient->get(
             'open_map_accessible_through_link',
             [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -526,9 +525,9 @@ class MapContext implements Context
     public function theUnregisteredCartographerCannotOpenTheMap($mapName)
     {
         Assert::eq(
-            $this->httpResponse->getStatusCode(),
+            $this->httpClient->getHttpResponse()->getStatusCode(),
             401,
-            "The response should be empty (http code: {$this->httpResponse->getStatusCode()})"
+            "The response should be empty (http code: {$this->httpClient->getHttpResponse()->getStatusCode()})"
         );
     }
 
@@ -537,7 +536,7 @@ class MapContext implements Context
      */
     public function pepitoOpensTheMap($mapName, $username)
     {
-        $this->httpResponse = $this->httpClient->login($username)->get(
+        $this->httpClient->login($username)->get(
             route: 'open_map',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -550,7 +549,7 @@ class MapContext implements Context
      */
     public function pepitoOpensTheMapAccessibleThroughLink($mapName, $username)
     {
-        $this->httpResponse = $this->httpClient->login($username)->get(
+        $this->httpClient->login($username)->get(
             route: 'open_map_accessible_through_link',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -565,7 +564,7 @@ class MapContext implements Context
      */
     public function pepitoGetsTheMap($mapName)
     {
-        $map = \json_decode($this->httpResponse->getContent(), true);
+        $map = \json_decode($this->httpClient->getHttpResponse()->getContent(), true);
         if ($map['name'] !== $mapName) {
             throw new \Exception("The map $mapName must not belong to result");
         }
@@ -577,7 +576,7 @@ class MapContext implements Context
     public function arnaudCannotOpenTheMap($username)
     {
         Assert::eq(
-            $this->httpResponse->getStatusCode(),
+            $this->httpClient->getHttpResponse()->getStatusCode(),
             Response::HTTP_NOT_FOUND,
             "$username can open the map but he/she should not"
         );
@@ -599,7 +598,7 @@ class MapContext implements Context
      */
     public function petitoDeletesFrom($username, $placeName, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($username)->delete(
+        $this->httpClient->login($username)->delete(
             route: 'delete_marker_from_map',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -627,7 +626,7 @@ class MapContext implements Context
      */
     public function pepitoEditsTo($username, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'edit_map',
             body: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -711,7 +710,7 @@ class MapContext implements Context
      */
     public function pepitoEditsTheMarkerOnTheMapWithNewProperties($username, $markerName, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'edit_marker_on_map',
             body: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -736,7 +735,7 @@ class MapContext implements Context
         $cartographersAllowedToEditMap = \json_encode($this->cartographersAllowedToEditMap);
 
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                "mapId":"{$this->createdMapIds[$mapName]}",
@@ -863,7 +862,7 @@ class MapContext implements Context
      */
     public function pepitoEditsAMarkerOnTheMapWithUnknownCategories($username, $markerName, $mapName, $categories)
     {
-        $this->httpResponse = $this->httpClient->login($username)->post(
+        $this->httpClient->login($username)->post(
             route: 'edit_marker_on_map',
             body: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -968,7 +967,7 @@ class MapContext implements Context
      */
     public function pepitoAssociatesAnAssetTo($cartographer, $asset, $markerName, $mapName)
     {
-        $this->httpResponse = $this->httpClient->login($cartographer)->post(
+        $this->httpClient->login($cartographer)->post(
             route: 'associate_asset_to_marker',
             routeParameters: [
                 'mapId' => $this->createdMapIds[$mapName],
@@ -985,9 +984,9 @@ class MapContext implements Context
      */
     public function theMarkerGalleryOfHasTheAsset($markerName, $mapName, $asset)
     {
-        Assert::eq($this->httpResponse->getStatusCode(), 200);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), 200);
         $this->assertSameJsonResponse(
-            $this->httpResponse->getContent(),
+            $this->httpClient->getHttpResponse()->getContent(),
             <<<JSON
             {
                "mapId":"@uuid@",
