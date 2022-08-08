@@ -220,6 +220,14 @@ class MapGalleryContext implements Context
     }
 
     /**
+     * @Then :cartographer gets the error because he/she is not a premium cartographer
+     */
+    public function pepitoGetsTheErrorBecauseHeIsNotAPremiumCartographer()
+    {
+        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_FORBIDDEN);
+    }
+
+    /**
      * @When :cartographer adds an asset to the marker :markerName on :mapName
      */
     public function pepitoAddsAnAssetToTheMarker($cartographer, $markerName, $mapName)

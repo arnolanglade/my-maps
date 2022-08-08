@@ -220,7 +220,7 @@ Feature: Map edition
 ### Associate assets to a maker
 
   Scenario: A cartographer can associate assets to a marker
-    Given a cartographer "Pepito"
+    Given a premium cartographer "Pepito"
     And Pepito has created a map "Bons plans Nantes" with a marker "Bubar"
     And Pepito has added an asset "photo.jpg" to "Bons plans Nantes"
     When Pepito associates an asset "photo.jpg" to "Bubar" on "Bons plans Nantes"

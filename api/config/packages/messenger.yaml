@@ -6,6 +6,7 @@ framework:
                 middleware:
                     - validation
                     - dispatch_after_current_bus
+                    - MyMaps\Infrastructure\Cartography\Cartographer\CheckCartographerAccessPermission
                     - MyMaps\Libraries\MessageBus\Command\Middleware\WrapCommandHandlingIntoDatabaseTransaction
             query.bus: ~
             event.bus:

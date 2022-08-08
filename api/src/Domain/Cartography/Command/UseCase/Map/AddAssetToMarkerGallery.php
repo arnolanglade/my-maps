@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Cartography\Command\UseCase\Map;
 
+use MyMaps\Domain\OnlyPerformedByPremiumCartographer;
 use MyMaps\Domain\Cartography\Command\Map\Asset\Asset;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -13,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 #[Assert\GroupSequence(['AddAssetToMarkerGallery', 'Business'])]
 #[ValidationRule\OnlyMapOwnerAndAllowedCartographersCanEditMap(groups: ['Business'])]
-final class AddAssetToMarkerGallery implements Command
+final class AddAssetToMarkerGallery implements Command, OnlyPerformedByPremiumCartographer
 {
     /**
      * @param PhpExifData $exifData
@@ -27,5 +28,10 @@ final class AddAssetToMarkerGallery implements Command
         public string $content,
         public array $exifData,
     ) {
+    }
+
+    public function cartographer(): string
+    {
+        return $this->cartographer;
     }
 }
