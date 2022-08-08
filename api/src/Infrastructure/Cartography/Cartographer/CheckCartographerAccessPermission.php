@@ -2,6 +2,7 @@
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer;
 
+use MyMaps\Domain\AdministratorAwareMessage;
 use MyMaps\Domain\OnlyPerformedByPremiumCartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
@@ -25,14 +26,19 @@ class CheckCartographerAccessPermission implements MiddlewareInterface
         /** @var OnlyPerformedByPremiumCartographer $message */
         $message = $envelope->getMessage();
 
-        if (!$message instanceof OnlyPerformedByPremiumCartographer) {
-            return $stack->next()->handle($envelope, $stack);
-        }
-
         try {
-            $cartographer = $this->cartographers->get(new Username($message->cartographer()));
-            if (!$cartographer->isPremium()) {
-                throw new AccessDenied();
+            if ($message instanceof OnlyPerformedByPremiumCartographer) {
+                $cartographer = $this->cartographers->get(new Username($message->cartographer()));
+                if (!$cartographer->isPremium()) {
+                    throw new AccessDenied();
+                }
+            }
+
+            if ($message instanceof AdministratorAwareMessage) {
+                $cartographer = $this->cartographers->get(new Username($message->administrator()));
+                if (!$cartographer->isAdmin()) {
+                    throw new AccessDenied();
+                }
             }
         } catch (UnknownCartographer) {
             throw new AccessDenied();

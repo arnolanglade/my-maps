@@ -220,16 +220,4 @@ class CartographerContext implements Context
 
         Assert::true($cartographer->isPremium());
     }
-
-    /**
-     * @When :administrator tries to grant :cartographer to premium cartographer
-     */
-    public function laureTriesToGrantPepitoToPremiumCartographer($administrator, $cartographer)
-    {
-        $this->validator->validateMessage(new ToggleCartographerPremiumStatus(
-            $administrator,
-            $cartographer,
-            true,
-        ));
-    }
 }

@@ -7,10 +7,12 @@ namespace MyMaps\Infrastructure\Cartography\Cartographer\UserInterface\Web;
 use MyMaps\Domain\Cartography\Command\UseCase\Cartographer\ToggleCartographerPremiumStatus;
 use MyMaps\Domain\Identity\Command\UseCase\Account\GrantRole\GrantRole;
 use MyMaps\Infrastructure\Application\Controller;
+use MyMaps\Libraries\MessageBus\Command\AccessDenied;
 use MyMaps\Libraries\MessageBus\Command\CommandBus;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
@@ -46,13 +48,16 @@ final class WebToggleCartographerPremiumStatus implements Controller
                 ],
             ]
         );
+        try {
+            $this->commandBus->handle($command);
 
-        $this->commandBus->handle($command);
-
-        if ($command->isPremium) {
-            $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_PREMIUM_USER'));
-        } else {
-            $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_USER'));
+            if ($command->isPremium) {
+                $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_PREMIUM_USER'));
+            } else {
+                $this->commandBus->handle(new GrantRole($command->administrator, $command->cartographer, 'ROLE_USER'));
+            }
+        } catch (AccessDenied $exception) {
+            throw new AccessDeniedHttpException('Access denied', $exception);
         }
 
         return new JsonResponse();

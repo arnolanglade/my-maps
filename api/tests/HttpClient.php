@@ -68,6 +68,11 @@ final class HttpClient
         return $this;
     }
 
+    public function getHttpResponse(): Response
+    {
+        return $this->kernelBrowser->getResponse();
+    }
+
     /**
      * @throws \Exception
      */

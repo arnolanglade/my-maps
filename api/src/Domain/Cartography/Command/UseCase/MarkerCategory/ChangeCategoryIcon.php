@@ -10,7 +10,6 @@ use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Assert\GroupSequence(['ChangeCategoryIcon', 'Business'])]
-#[ValidationRule\ActionCanOnlyBePerformedByAnAdministrator(groups: ['Business'])]
 final class ChangeCategoryIcon implements Command, AdministratorAwareMessage
 {
     public function __construct(

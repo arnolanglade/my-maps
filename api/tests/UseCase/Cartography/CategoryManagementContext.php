@@ -90,14 +90,6 @@ class CategoryManagementContext implements Context
     }
 
     /**
-     * @When :administrator tries to change the icon of :categoryCode to :icon
-     */
-    public function pepitoTriesToChangeTheIconOfTo($administrator, $categoryCode, $icon)
-    {
-        $this->validator->validateMessage(new ChangeCategoryIcon($categoryCode, $icon, $administrator));
-    }
-
-    /**
      * @When :username asks for all categories
      */
     public function petitoAsksForAllCategories($username)

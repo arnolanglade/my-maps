@@ -38,8 +38,8 @@ Feature: Cartographer
 
   Scenario: Only an administrators can toggles premium status
     And the following cartographers "Pepito, Laure"
-    When Laure tries to grant Pepito to premium cartographer
-    Then Pepito gets the error "Only administrator can perform this action"
+    When Laure grants Pepito to premium cartographer
+    Then laure gets the error because he is not a premium cartographer
 
   @BFF
   Scenario: Administrators toggles cartographer premium status

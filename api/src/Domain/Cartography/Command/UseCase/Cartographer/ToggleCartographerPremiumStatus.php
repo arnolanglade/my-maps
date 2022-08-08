@@ -8,7 +8,6 @@ use MyMaps\Domain\AdministratorAwareMessage;
 use MyMaps\Domain\Cartography\Command\UseCase\ValidationRule;
 use MyMaps\Libraries\MessageBus\Command\Command;
 
-#[ValidationRule\ActionCanOnlyBePerformedByAnAdministrator()]
 final class ToggleCartographerPremiumStatus implements Command, AdministratorAwareMessage
 {
     public function __construct(

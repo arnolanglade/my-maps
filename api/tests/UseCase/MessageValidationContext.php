@@ -24,7 +24,7 @@ class MessageValidationContext implements Context
     }
 
     /**
-     * @Then Pepito gets the error :error
+     * @Then :cartographer gets the error :error
      * @Then the error :error is raised
      */
     public function PepitoGetsTheError(string $error): void

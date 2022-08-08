@@ -14,8 +14,8 @@ Feature: Category management
   Scenario: Cartographer cannot edit categories
     Given a cartographer "Pepito"
     And the following categories "bar, restaurant, concert-hall"
-    When Pepito tries to change the icon of "concert-hall" to "music"
-    Then Pepito gets the error "Only administrator can perform this action"
+    When Pepito changes the icon of "concert-hall" to "music"
+    Then laure gets the error because he is not a premium cartographer
 
 ### Ask for all marker categories
 

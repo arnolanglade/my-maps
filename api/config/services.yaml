@@ -62,7 +62,6 @@ services:
     # Cartographer
     MyMaps\Domain\Cartography\Command\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Command\PostgreSqlCartographer'
     MyMaps\Domain\Cartography\Query\Cartographer\Cartographers: '@MyMaps\Infrastructure\Cartography\Cartographer\Storage\Query\PostgreSqlCartographers'
-    MyMaps\Domain\Cartography\Command\UseCase\Map\ValidationRule\OnlyPremiumCartographerCanEditAssetGalleriesValidator: ~
 
     MyMaps\Domain\Cartography\Command\UseCase\Cartographer\RegisterCartographerAfterAccountCreation:
         tags: [ { name: messenger.message_handler, bus: event.bus } ]
@@ -125,7 +124,6 @@ services:
 
     MyMaps\Domain\Cartography\Query\MarkerCategory\AskForAllCategories: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLAskForAllCategories'
     MyMaps\Domain\Cartography\Query\MarkerCategory\GetAllMarkerCategoryDataGridRows: '@MyMaps\Infrastructure\Cartography\MarkerCategory\Storage\Query\PostgreSQLGetAllMarkerCategoryDataGridRows'
-    MyMaps\Domain\Cartography\Command\UseCase\ValidationRule\ActionCanOnlyBePerformedByAnAdministratorValidator: ~
 
     MyMaps\Domain\Cartography\Query\UseCase\MarkerCategory\AskForAllCategoriesHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]

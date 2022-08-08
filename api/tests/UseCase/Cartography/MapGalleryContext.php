@@ -221,10 +221,11 @@ class MapGalleryContext implements Context
 
     /**
      * @Then :cartographer gets the error because he/she is not a premium cartographer
+     * @Then :cartographer gets the error because he/she is not an administrator
      */
     public function pepitoGetsTheErrorBecauseHeIsNotAPremiumCartographer()
     {
-        Assert::eq($this->httpResponse->getStatusCode(), Response::HTTP_FORBIDDEN);
+        Assert::eq($this->httpClient->getHttpResponse()->getStatusCode(), Response::HTTP_FORBIDDEN);
     }
 
     /**
