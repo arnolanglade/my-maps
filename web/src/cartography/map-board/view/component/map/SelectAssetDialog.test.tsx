@@ -18,6 +18,7 @@ describe('Select Asset Dialog', () => {
                     <IntlProvider>
                         <SelectAssetDialog
                             mapId="mapId"
+                            assetUploadUrl="maps/mapId/marker/markerId/gallery"
                             selectedAssetIds={[]}
                             onSubmit={onSubmit}
                             onClose={jest.fn()}
@@ -42,6 +43,7 @@ describe('Select Asset Dialog', () => {
                     <IntlProvider>
                         <SelectAssetDialog
                             mapId="mapId"
+                            assetUploadUrl="maps/mapId/marker/markerId/gallery"
                             selectedAssetIds={[]}
                             onSubmit={jest.fn()}
                             onClose={onClose}
@@ -60,7 +62,7 @@ describe('Select Asset Dialog', () => {
     describe('useSelectAsset', () => {
         test('should initialize the selected asset ids',  () => {
             const {result} = renderHook(
-                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3']})
             );
 
             expect(result.current.assetIds).toEqual(['id1', 'id3']);
@@ -68,7 +70,7 @@ describe('Select Asset Dialog', () => {
 
         test('should add an asset id to the asset selection',  () => {
             const {result} = renderHook(
-                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3']})
             );
 
             act(() => result.current.addAssetIds('id4'));
@@ -78,7 +80,7 @@ describe('Select Asset Dialog', () => {
 
         test('should remove an asset id to the asset selection',  () => {
             const {result} = renderHook(
-                () => useSelectAsset({selectedAssetIds: ['id1', 'id3'], mapId: 'mapId'})
+                () => useSelectAsset({selectedAssetIds: ['id1', 'id3']})
             );
 
             act(() => result.current.removeAssetIds('id3'));

@@ -7,6 +7,7 @@ import {MobileDialog} from "../../../../common";
 import AssetGallery from "../map-gallery/AssetGallery";
 import * as usecase from "../../../services/map-gallery";
 import {MapGallery} from "../../../domain/map-gallery/map-gallery";
+import {AssetUploader} from "../map-gallery/AssetUploader";
 
 /** @internal */
 export const useSelectAsset = ({selectedAssetIds}: {selectedAssetIds: string[]}) => {
@@ -31,11 +32,13 @@ export const useSelectAsset = ({selectedAssetIds}: {selectedAssetIds: string[]})
 /** @container */
 export const SelectAssetDialog: React.FC<{
     mapId: string,
+    assetUploadUrl: string,
     selectedAssetIds: string[],
     onSubmit: (selectedAssets: string[]) => void,
     onClose: () => void,
 }> = ({
     mapId,
+    assetUploadUrl,
     selectedAssetIds,
     onSubmit,
     onClose,
@@ -64,6 +67,7 @@ export const SelectAssetDialog: React.FC<{
                 <FormattedMessage id="cartography.addAssetToMarker"/>
             </DialogTitle>
             <DialogContent dividers={true}>
+                <AssetUploader apiUrl={assetUploadUrl} />
             {
                 mapGallery &&
                 <AssetGallery

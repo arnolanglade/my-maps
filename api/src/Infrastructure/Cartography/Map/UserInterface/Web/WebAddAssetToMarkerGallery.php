@@ -29,7 +29,7 @@ final class WebAddAssetToMarkerGallery implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/marker/{markerId}', name: 'add_asset_to_marker_gallery', format: 'json', methods: ['POST'])]
+    #[Route('/maps/{mapId}/marker/{markerId}/gallery', name: 'add_asset_to_marker_gallery', format: 'json', methods: ['POST'])]
     public function __invoke(string $mapId, string $markerId, Request $request): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';

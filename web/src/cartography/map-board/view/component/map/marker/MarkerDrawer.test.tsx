@@ -2,12 +2,11 @@ import React from 'react';
 import {act, fireEvent, render, renderHook, screen, waitFor} from '@testing-library/react';
 import {EditionMarkerDrawer, ReadOnlyMarkerDrawer, useEditionMarkerDrawer} from "./MarkerDrawer";
 import IntlProvider from "../../../../../../application/i18n";
-import {aMarker, aMarkerResponse} from "../../../../domain/map/marker.test";
+import {aMarker} from "../../../../domain/map/marker.test";
 import {interactiveMapContextValues} from "../InteractiveMap.test";
 import {AuthContext} from "../../../../../../application/auth";
-import {InteractiveMapContext, InteractiveMapProvider} from "../InteractiveMapContext";
-import {HttpMock} from "../../../../../../setupTests";
-import {aMapResponse} from "../../../../domain/map/map.test";
+import {InteractiveMapContext} from "../InteractiveMapContext";
+import {useSelectAsset} from "../SelectAssetDialog";
 
 describe('Marker drawer', () => {
     describe('Read Only Marker Drawer', () => {
@@ -171,6 +170,16 @@ describe('Marker drawer', () => {
 
             expect(result.current.isAssetDialogOpened).toEqual(false);
             expect(addAssetToMaker).toHaveBeenCalledWith(['assetId']);
+        });
+
+        test('should compute the asset upload url',  () => {
+            const addAssetToMaker= jest.fn();
+
+            const {result} = renderHook(
+                () => useEditionMarkerDrawer({addAssetToMaker, isDialogOpened: true})
+            );
+
+            expect(result.current.assetUploadUrl('mapId', 'markerId')).toEqual('/api/maps/mapId/marker/markerId/gallery');
         });
     });
 });

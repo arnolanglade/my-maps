@@ -45,11 +45,16 @@ export const useEditionMarkerDrawer = ({
         closeAssetDialog();
     }
 
+    const assetUploadUrl = (mapId: string, markerId: string) => {
+        return `/api/maps/${mapId}/marker/${markerId}/gallery`;
+    }
+
     return {
         isAssetDialogOpened,
         openAssetDialog,
         closeAssetDialog,
         addAssetToMakerGallery,
+        assetUploadUrl,
     }
 }
 
@@ -63,6 +68,7 @@ export const EditionMarkerDrawer: React.FC = () => {
         openAssetDialog,
         closeAssetDialog,
         addAssetToMakerGallery,
+        assetUploadUrl,
     } = useEditionMarkerDrawer({
         addAssetToMaker: context.addAssetToMaker,
         isDialogOpened: false
@@ -117,6 +123,7 @@ export const EditionMarkerDrawer: React.FC = () => {
                     {isAssetDialogOpened &&
                         <SelectAssetDialog
                             mapId={context.map.mapId()}
+                            assetUploadUrl={assetUploadUrl(context.map.mapId(), context.openedMarker.markerId())}
                             selectedAssetIds={context.openedMarker.markerGalleryAssetId()}
                             onSubmit={addAssetToMakerGallery}
                             onClose={closeAssetDialog}
