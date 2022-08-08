@@ -2,7 +2,7 @@
 
 namespace MyMaps\Domain;
 
-interface AdministratorAwareMessage
+interface OnlyPerformedAdministrator
 {
     public function administrator(): string;
 }

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\UseCase\Account\GrantRole;
 
-use MyMaps\Domain\AdministratorAwareMessage;
+use MyMaps\Domain\OnlyPerformedAdministrator;
 use MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\ActionOnlyAvailableForAdmin;
 use MyMaps\Libraries\MessageBus\Command\Command;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Assert\GroupSequence(['GrantRole', 'Business'])]
 #[ActionOnlyAvailableForAdmin(groups: ['Business'])]
-final class GrantRole implements Command, AdministratorAwareMessage
+final class GrantRole implements Command, OnlyPerformedAdministrator
 {
     public function __construct(
         #[Assert\Callback(["MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule\UsernameShouldBeValid", 'validate'])]

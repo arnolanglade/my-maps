@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule;
 
-use MyMaps\Domain\AdministratorAwareMessage;
+use MyMaps\Domain\OnlyPerformedAdministrator;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\Username;
@@ -19,7 +19,7 @@ final class ActionOnlyAvailableForAdminValidator extends ConstraintValidator
     }
 
     /**
-     * @param AdministratorAwareMessage $command
+     * @param OnlyPerformedAdministrator $command
      */
     public function validate($command, Constraint $constraint): void
     {

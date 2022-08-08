@@ -2,7 +2,7 @@
 
 namespace MyMaps\Infrastructure\Cartography\Cartographer;
 
-use MyMaps\Domain\AdministratorAwareMessage;
+use MyMaps\Domain\OnlyPerformedAdministrator;
 use MyMaps\Domain\Cartography\Command\Cartographer\Cartographers;
 use MyMaps\Domain\Cartography\Command\Cartographer\UnknownCartographer;
 use MyMaps\Domain\Cartography\Command\Cartographer\Username;
@@ -34,7 +34,7 @@ class CheckCartographerAccessPermission implements MiddlewareInterface
                 }
             }
 
-            if ($message instanceof AdministratorAwareMessage) {
+            if ($message instanceof OnlyPerformedAdministrator) {
                 $cartographer = $this->cartographers->get(new Username($message->administrator()));
                 if (!$cartographer->isAdmin()) {
                     throw new AccessDenied();
