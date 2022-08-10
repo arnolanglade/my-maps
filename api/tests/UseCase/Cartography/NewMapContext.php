@@ -128,7 +128,7 @@ class NewMapContext implements Context
     public function opensTheGalleryOfForTheMarker($cartographer, $mapName, $markerName)
     {
         $this->httpClient->login($cartographer)->get(
-            route: 'open_map_gallery_for_marker',
+            route: 'open_map_gallery_to_associate_asset_to_marker',
             routeParameters: [
                 'mapId' => $this->mapIds[$mapName],
                 'markerId' => $this->markerIds[$markerName]

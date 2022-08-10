@@ -6,7 +6,7 @@ namespace MyMaps\Domain\Cartography\Query\UseCase\MapGallery;
 
 use MyMaps\Libraries\MessageBus\Query\Query;
 
-final class OpenMapGalleryForMarker implements Query
+final class OpenMapGalleryToAssociateAssetToMarker implements Query
 {
     public function __construct(
         public string $cartographer,

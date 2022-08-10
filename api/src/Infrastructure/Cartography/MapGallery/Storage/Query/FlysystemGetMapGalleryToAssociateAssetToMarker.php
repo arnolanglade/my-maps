@@ -6,12 +6,12 @@ namespace MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query;
 
 use Doctrine\DBAL\Connection;
 use MyMaps\Domain\Cartography\Query\MapGallery\Asset;
-use MyMaps\Domain\Cartography\Query\MapGallery\GetMapGalleryForMarker;
+use MyMaps\Domain\Cartography\Query\MapGallery\GetMapGalleryToAssociateAssetToMarker;
 use MyMaps\Domain\Cartography\Query\MapGallery\MapGalleryWithMarkerGallery;
 use MyMaps\Libraries\MessageBus\Query\SetOfReadModel;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
-class FlysystemGetMapGalleryForMarker implements GetMapGalleryForMarker
+class FlysystemGetMapGalleryToAssociateAssetToMarker implements GetMapGalleryToAssociateAssetToMarker
 {
     public function __construct(
         private Connection $connection,
