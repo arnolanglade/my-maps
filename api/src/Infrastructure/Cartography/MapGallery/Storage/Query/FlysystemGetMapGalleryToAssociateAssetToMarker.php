@@ -90,8 +90,7 @@ class FlysystemGetMapGalleryToAssociateAssetToMarker implements GetMapGalleryToA
         }
 
         if (false === $markerGallery = $statement->fetchOne()) {
-            // TODO
-            throw new \Exception('');
+            throw new \LogicException('Cannot get the marker gallery');
         }
 
         return \Safe\json_decode($markerGallery);
