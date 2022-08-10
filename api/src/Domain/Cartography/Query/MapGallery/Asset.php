@@ -6,7 +6,10 @@ namespace MyMaps\Domain\Cartography\Query\MapGallery;
 
 use MyMaps\Libraries\MessageBus\Query\ReadModel;
 
-final class Asset implements ReadModel
+/**
+ * @phpstan-type NormalizedAsset array{assetId: string,thumbnail: string, preview: string, width: int, height: int}
+ */
+final class Asset  implements ReadModel
 {
     public function __construct(
         private string $assetId,
@@ -18,7 +21,7 @@ final class Asset implements ReadModel
     }
 
     /**
-     * @return array{assetId: string,thumbnail: string, preview: string, width: int, height: int}
+     * @return NormalizedAsset
      */
     public function normalize(): array
     {
