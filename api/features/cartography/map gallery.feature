@@ -70,3 +70,13 @@ Feature: Map gallery
     And a map "Bons plans sur Nantes" created by "Pepito" without any assets
     When Pepito opens the gallery of "Bons plans sur Nantes" 
     Then the gallery of "Bons plans sur Nantes" is empty
+
+  Scenario: A cartographer opens a map gallery to associate asset to a marker
+    Given a premium cartographer Pepito
+    And a map "Bons plans sur Nantes" created by "Pepito"
+    And the map "Bons plans sur Nantes" has a gallery with the following assets "photo.jpeg, another-photo.jpeg, photo2.jpeg"
+    And the map "Bons plans sur Nantes" a marker "Bubar"
+    And the marker "Bubar" on "Bons plans sur Nantes" has a gallery with the following assets "photo.jpeg"
+    When "Pepito" opens the gallery of "Bons plans sur Nantes" for the marker "Bubar"
+    Then the map gallery of "Bons plans sur Nantes" has the assets "photo.jpeg, another-photo.jpeg, photo2.jpeg"
+    And the marker gallery of "Bubar" has the assets "photo.jpeg"

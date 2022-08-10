@@ -11,6 +11,7 @@ default:
                 - MyMaps\Tests\UseCase\Cartography\MapContext
                 - MyMaps\Tests\UseCase\Cartography\CategoryManagementContext
                 - MyMaps\Tests\UseCase\Cartography\MapGalleryContext
+                - MyMaps\Tests\UseCase\Cartography\NewMapContext
         integration:
             paths:
                 features: '%paths.base%/../../tests/Integration'

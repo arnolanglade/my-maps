@@ -141,6 +141,7 @@ services:
 
     MyMaps\Domain\Cartography\Query\Asset\OpenAsset: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemOpenAsset'
     MyMaps\Domain\Cartography\Query\MapGallery\GetMapGallery: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemGetMapGallery'
+    MyMaps\Domain\Cartography\Query\MapGallery\GetMapGalleryForMarker: '@MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemGetMapGalleryForMarker'
 
     MyMaps\Domain\Cartography\Command\UseCase\Map\AddAssetToMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: command.bus }]
@@ -157,7 +158,14 @@ services:
     MyMaps\Domain\Cartography\Query\UseCase\MapGallery\OpenMapGalleryHandler:
         tags: [{ name: messenger.message_handler, bus: query.bus }]
 
+    MyMaps\Domain\Cartography\Query\UseCase\MapGallery\OpenMapGalleryForMarkerHandler:
+        tags: [{ name: messenger.message_handler, bus: query.bus }]
+
     MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemGetMapGallery:
+        arguments:
+            $env: "%kernel.environment%"
+
+    MyMaps\Infrastructure\Cartography\MapGallery\Storage\Query\FlysystemGetMapGalleryForMarker:
         arguments:
             $env: "%kernel.environment%"
 

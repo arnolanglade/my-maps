@@ -33,7 +33,7 @@ class MapGallerySpec extends ObjectBehavior
          $this->normalize()->shouldHaveKeyWithValue('name', 'map name');
     }
 
-    function it normalizes the gallery item()
+    function it normalizes the map gallery()
     {
         $this->normalize()->shouldReturn([
             'name' => 'map name',
