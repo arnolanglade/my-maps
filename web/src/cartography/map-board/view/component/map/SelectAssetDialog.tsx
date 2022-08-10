@@ -67,7 +67,7 @@ export const SelectAssetDialog: React.FC<{
                 <FormattedMessage id="cartography.addAssetToMarker"/>
             </DialogTitle>
             <DialogContent dividers={true}>
-                <AssetUploader apiUrl={assetUploadUrl} />
+                <AssetUploader apiUrl={assetUploadUrl} onUploadDone={async () => await getMapGallery(mapId)}/>
             {
                 mapGallery &&
                 <AssetGallery

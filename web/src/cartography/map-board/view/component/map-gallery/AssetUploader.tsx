@@ -5,7 +5,7 @@ import {MobileDialog} from "../../../../common";
 import {FilePond} from "react-filepond";
 import 'filepond/dist/filepond.min.css';
 
-export const AssetUploader: React.FC<{apiUrl: string}> = ({apiUrl}) => {
+export const AssetUploader: React.FC<{apiUrl: string, onUploadDone?: () => void}> = ({apiUrl, onUploadDone}) => {
     const {formatMessage} = useIntl();
 
     return (
@@ -14,6 +14,7 @@ export const AssetUploader: React.FC<{apiUrl: string}> = ({apiUrl}) => {
             allowRevert={false}
             maxParallelUploads={5}
             server={apiUrl}
+            onprocessfiles={onUploadDone}
             name="files"
             labelIdle={formatMessage({id: 'cartography.dropzoneInput'})}
             labelFileProcessing={formatMessage({id: 'cartography.labelFileProcessing'})}
