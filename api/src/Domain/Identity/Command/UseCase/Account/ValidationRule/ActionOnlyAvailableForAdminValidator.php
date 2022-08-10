@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MyMaps\Domain\Identity\Command\UseCase\Account\ValidationRule;
 
-use MyMaps\Domain\OnlyPerformedAdministrator;
 use MyMaps\Domain\Identity\Command\Account\Accounts;
 use MyMaps\Domain\Identity\Command\Account\UnknownAccount;
 use MyMaps\Domain\Identity\Command\Account\Username;
+use MyMaps\Domain\OnlyPerformedAdministrator;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
