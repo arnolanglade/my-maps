@@ -23,6 +23,17 @@ class AssetSpec extends ObjectBehavior
         $this->shouldHaveType(Asset::class);
     }
 
+    function it builds an asset from whatever()
+    {
+        $this::whatever()->shouldBeLike(new Asset(
+            'd587270f-8f7e-4d6e-85be-7b86e2a4342d',
+            'http://localhost/map/thumbnail/photo.jpg',
+            'http://localhost/map/preview/photo.jpg',
+            200,
+            300
+        ));
+    }
+
     function it normalizes thumbnail()
     {
         $this->normalize()->shouldReturn([
