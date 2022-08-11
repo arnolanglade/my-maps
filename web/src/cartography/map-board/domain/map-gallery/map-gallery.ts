@@ -1,24 +1,27 @@
-import {AssetCollection} from "./asset";
-
-export type AssetState = {
-    assetId: string,
-    thumbnail: string,
-    preview: string,
-    width: number,
-    height: number,
-}
-
-export type MapGalleryState = {
-    name: string,
-    assets: AssetState[],
-}
+import {Asset, AssetCollection} from "./asset";
 
 export class MapGallery {
     public readonly mapName: string;
     public readonly assets: AssetCollection;
 
-    constructor(state: MapGalleryState) {
+    constructor(state: {
+        name: string,
+        assets: Asset[],
+    }) {
         this.mapName = state.name;
         this.assets = new AssetCollection(state.assets);
+    }
+}
+
+export class MapGalleryWithMarkerGallery {
+    public readonly markerGallery: string[];
+    public readonly mapGallery: AssetCollection;
+
+    constructor(state: {
+        markerGallery: string[],
+        mapGallery: Asset[],
+    }) {
+        this.markerGallery = state.markerGallery;
+        this.mapGallery = new AssetCollection(state.mapGallery);
     }
 }

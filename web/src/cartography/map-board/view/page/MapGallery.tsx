@@ -16,11 +16,11 @@ export const useMapGallery = (mapId: string, defaultIsAssetsDialogOpened: boolea
     const [mapGallery, setMapGallery] = useState<MapGallery>();
 
     const getMapGallery = async () => {
-        setMapGallery(await usecase.getMapGallery(mapId));
+        setMapGallery(await usecase.openMapGallery(mapId));
     };
 
     const closeAddAssetsDialog = async () => {
-        setMapGallery(await usecase.getMapGallery(mapId));
+        setMapGallery(await usecase.openMapGallery(mapId));
         setIsAssetsDialogOpened(false);
     };
 
@@ -36,7 +36,7 @@ export const useMapGallery = (mapId: string, defaultIsAssetsDialogOpened: boolea
         mapGallery,
         isAssetsDialogOpened,
         apiUrl: `/api/maps/${mapId}/gallery`,
-        getMapGallery,
+        openMapGalleryToAssociateAssetsToMarker: getMapGallery,
         closeAddAssetsDialog,
         openAddAssetsDialog,
         goBackToMapBoard,

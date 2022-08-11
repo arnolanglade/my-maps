@@ -6,40 +6,44 @@ import {
 import {MobileDialog} from "../../../../common";
 import AssetGallery from "../map-gallery/AssetGallery";
 import * as usecase from "../../../services/map-gallery";
-import {MapGallery} from "../../../domain/map-gallery/map-gallery";
+import {MapGalleryWithMarkerGallery} from "../../../domain/map-gallery/map-gallery";
 import {AssetUploader} from "../map-gallery/AssetUploader";
 
 /** @internal */
 export const useSelectAsset = ({selectedAssetIds}: {selectedAssetIds: string[]}) => {
     const [assetIds, setAssetIds] = useState<string[]>(selectedAssetIds);
-    const [mapGallery, setMapGallery] = useState<MapGallery>();
+    const [mapGallery, setMapGallery] = useState<MapGalleryWithMarkerGallery>();
 
     const addAssetIds = (assetId: string) => setAssetIds([...assetIds, assetId]);
 
     const removeAssetIds = (assetId: string) => setAssetIds(assetIds.filter((id: string) => id !== assetId));
 
-    const getMapGallery = async (mapId: string) => setMapGallery(await usecase.getMapGallery(mapId));
+    const openMapGalleryToAssociateAssetsToMarker = async (mapId: string, markerId: string) => {
+        const mapGalleryWithMarkerGallery = await usecase.openMapGalleryToAssociateAssetsToMarker(mapId, markerId);
+        setMapGallery(mapGalleryWithMarkerGallery);
+        setAssetIds(mapGalleryWithMarkerGallery.markerGallery);
+    };
 
     return {
         mapGallery,
         assetIds,
         addAssetIds,
         removeAssetIds,
-        getMapGallery,
+        openMapGalleryToAssociateAssetsToMarker,
     }
 }
 
 /** @container */
 export const SelectAssetDialog: React.FC<{
     mapId: string,
+    markerId: string,
     assetUploadUrl: string,
-    selectedAssetIds: string[],
     onSubmit: (selectedAssets: string[]) => void,
     onClose: () => void,
 }> = ({
     mapId,
+    markerId,
     assetUploadUrl,
-    selectedAssetIds,
     onSubmit,
     onClose,
 }) => {
@@ -48,11 +52,11 @@ export const SelectAssetDialog: React.FC<{
         mapGallery,
         addAssetIds,
         removeAssetIds,
-        getMapGallery,
-    } = useSelectAsset({selectedAssetIds})
+        openMapGalleryToAssociateAssetsToMarker,
+    } = useSelectAsset({selectedAssetIds: []});
 
     useEffect(() => {
-        (async () => await getMapGallery(mapId))();
+        (async () => await openMapGalleryToAssociateAssetsToMarker(mapId, markerId))();
     }, [mapId]);
 
     return (
@@ -67,17 +71,20 @@ export const SelectAssetDialog: React.FC<{
                 <FormattedMessage id="cartography.addAssetToMarker"/>
             </DialogTitle>
             <DialogContent dividers={true}>
-                <AssetUploader apiUrl={assetUploadUrl} onUploadDone={async () => await getMapGallery(mapId)}/>
-            {
-                mapGallery &&
-                <AssetGallery
-                    assetCollection={mapGallery.assets}
-                    enableAssetSelection={true}
-                    selectedAssets={assetIds}
-                    onAssetSelect={addAssetIds}
-                    onAssetUnselect={removeAssetIds}
+                <AssetUploader
+                    apiUrl={assetUploadUrl}
+                    onUploadDone={async () => await openMapGalleryToAssociateAssetsToMarker(mapId, markerId)}
                 />
-            }
+                {
+                    mapGallery &&
+                    <AssetGallery
+                        assetCollection={mapGallery.mapGallery}
+                        enableAssetSelection={true}
+                        selectedAssets={assetIds}
+                        onAssetSelect={addAssetIds}
+                        onAssetUnselect={removeAssetIds}
+                    />
+                }
             </DialogContent>
             <DialogActions>
                 <Button onClick={onClose} color="primary">

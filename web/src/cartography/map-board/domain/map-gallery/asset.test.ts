@@ -1,7 +1,6 @@
-import {AssetState} from "./map-gallery";
-import {AssetCollection} from "./asset";
+import {Asset, AssetCollection} from "./asset";
 
-export const anAsset = (state = {}): AssetState => ({
+export const anAsset = (state = {}): Asset => ({
     ...{
         assetId: 'b10cbfc6-2d4d-4de9-af74-832dc77db8e5',
         thumbnail: 'http://localhost/map/thumbnail/photo.jpeg',
@@ -11,7 +10,7 @@ export const anAsset = (state = {}): AssetState => ({
     },
     ...state
 });
-export const anAssetCollection = (assets: AssetState[] = []) => new AssetCollection(assets);
+export const anAssetCollection = (assets: Asset[] = []) => new AssetCollection(assets);
 export const anEmptyAssetCollection = () => anAssetCollection();
 export const anAssetCollectionWithAnAsset = () => anAssetCollection([anAsset()]);
 

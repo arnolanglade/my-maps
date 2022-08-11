@@ -74,6 +74,9 @@ class FlysystemGetMapGalleryToAssociateAssetToMarker implements GetMapGalleryToA
         }
     }
 
+    /**
+     * @return string[]
+     */
     private function fetchMarkerGallery(string $markerId): array
     {
         try {
@@ -93,6 +96,7 @@ class FlysystemGetMapGalleryToAssociateAssetToMarker implements GetMapGalleryToA
             throw new \LogicException('Cannot get the marker gallery');
         }
 
+        /* @phpstan-ignore-next-line */
         return \Safe\json_decode($markerGallery);
     }
 

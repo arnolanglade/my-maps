@@ -22,7 +22,7 @@ describe('Map gallery page', () => {
 
         const {result} = renderPageHook('mapId');
 
-        result.current.getMapGallery();
+        result.current.openMapGalleryToAssociateAssetsToMarker();
 
         await waitFor(() => expect(result.current.mapGallery).toEqual(aMapGallery()));
     });

@@ -20,7 +20,7 @@ final class WebOpenMapGalleryToAssociateAssetToMarker implements Controller
     ) {
     }
 
-    #[Route('/maps/{mapId}/markerId/{markerId}/gallery', name: 'open_map_gallery_to_associate_asset_to_marker', format: 'json', methods: ['GET'])]
+    #[Route('/maps/{mapId}/markers/{markerId}/gallery', name: 'open_map_gallery_to_associate_asset_to_marker', format: 'json', methods: ['GET'])]
     public function __invoke(string $mapId, string $markerId): Response
     {
         $cartographer = $this->tokenStorage->getToken()?->getUserIdentifier() ?? '';

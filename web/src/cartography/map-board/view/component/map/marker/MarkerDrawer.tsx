@@ -123,8 +123,8 @@ export const EditionMarkerDrawer: React.FC = () => {
                     {isAssetDialogOpened &&
                         <SelectAssetDialog
                             mapId={context.map.mapId()}
+                            markerId={context.openedMarker.markerId()}
                             assetUploadUrl={assetUploadUrl(context.map.mapId(), context.openedMarker.markerId())}
-                            selectedAssetIds={context.openedMarker.markerGalleryAssetId()}
                             onSubmit={addAssetToMakerGallery}
                             onClose={closeAssetDialog}
                         />
