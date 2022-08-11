@@ -19,7 +19,7 @@ class RegisterCartographerAfterAccountCreation
         $cartographer = Cartographer::register(
             (string) $event->username(),
             (string) $event->email(),
-            (bool) ((string) $event->role())
+            $event->role()->isAdmin(),
         );
 
         $this->cartographers->add($cartographer);
