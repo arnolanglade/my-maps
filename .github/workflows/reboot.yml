@@ -31,4 +31,4 @@ jobs:
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
                   sudo docker/install-docker-compose.sh
-                  make up-prod
+                  COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
