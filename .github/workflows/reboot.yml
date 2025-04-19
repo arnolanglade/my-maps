@@ -30,5 +30,6 @@ jobs:
                   chmod 700 ~/.ssh
                   echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
                   chmod 644 ~/.ssh/known_hosts
+                  ssh -o StrictHostKeyChecking=no debian@vps784960.ovh.net 'docker version'
                   sudo docker/install-docker-compose.sh
                   COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up -d
