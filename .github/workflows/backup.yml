@@ -28,7 +28,7 @@ jobs:
                   sudo docker/install-docker-compose.sh
                   make dump.sql
             - name: Save artefact
-              uses: actions/upload-artifact@v2
+              uses: actions/upload-artifact@v3
               with:
                   name: pg-backup
                   path: dump.sql
